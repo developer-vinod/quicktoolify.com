@@ -9,11 +9,7 @@ export default function Header() {
       <div className="container header-inner">
         {/* Logo */}
         <a href="/" className="brand">
-          <span className="brand-mark">
-            <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
-              <path d="M10 32L18 10L24 24L29 16L34 32" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </span>
+          <img src="/logo/Transparent PNG Logo.png" alt="QuickToolify" className="brand-logo-img" />
           <span className="brand-name">
             <span className="brand-quick">Quick</span><span className="brand-toolify">Toolify</span>
           </span>

@@ -171,9 +171,7 @@ export default function Hero() {
 
               {/* Sphere */}
               <div className="orb-sphere">
-                <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
-                  <path d="M18 72L36 18L50 50L62 32L72 72" stroke="white" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
+                <img src="/logo/Professional 3D Logo.png" alt="QuickToolify" className="orb-logo-img" />
               </div>
 
               {/* Pedestal tiers */}

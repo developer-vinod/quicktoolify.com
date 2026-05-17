@@ -57,16 +57,12 @@ button, input { font: inherit; }
   flex-shrink: 0;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #a78bfa 100%);
-  box-shadow: 0 0 0 3px rgba(99,102,241,0.2), 0 0 0 6px rgba(99,102,241,0.07);
+.brand-logo-img {
+  width: 2.8rem;
+  height: 2.8rem;
+  object-fit: contain;
   flex-shrink: 0;
+  display: block;
 }
 
 .brand-name {
@@ -425,16 +421,27 @@ button, input { font: inherit; }
   justify-content: center;
 }
 
-/* Soft background wave glow */
+/* Soft background wave glow — matches the purple/blue flowing wave in design */
 .hero-bg-glow {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 70% at 60% 55%, rgba(139,92,246,0.13) 0%, transparent 65%),
-    radial-gradient(ellipse 60% 50% at 80% 75%, rgba(99,102,241,0.10) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 40% at 40% 80%, rgba(180,83,9,0.06) 0%, transparent 55%);
+    radial-gradient(ellipse 90% 80% at 55% 60%, rgba(139,92,246,0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 85% 80%, rgba(99,102,241,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 30% 85%, rgba(180,83,9,0.07) 0%, transparent 50%);
   pointer-events: none;
   z-index: 0;
+}
+
+/* Flowing wave SVG overlay */
+.hero-bg-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 30% at 70% 90%, rgba(167,139,250,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 25% at 90% 50%, rgba(196,181,253,0.12) 0%, transparent 55%);
+  pointer-events: none;
 }
 
 /* ── ORB SCENE ── */
@@ -476,26 +483,31 @@ button, input { font: inherit; }
   to   { transform: translate(-50%, -60%) rotate(360deg); }
 }
 
-/* Sphere */
+/* Sphere — transparent container, logo image provides the 3D look */
 .orb-sphere {
-  width: 210px;
-  height: 210px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #60a5fa 0%, #818cf8 30%, #8b5cf6 60%, #a78bfa 85%, #c4b5fd 100%);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   z-index: 3;
   box-shadow:
-    0 0 0 14px rgba(139,92,246,0.10),
-    0 0 0 30px rgba(139,92,246,0.05),
-    0 50px 100px -20px rgba(99,102,241,0.6),
-    inset 0 -20px 40px rgba(0,0,0,0.15),
-    inset 0 10px 30px rgba(255,255,255,0.2);
-  /* 3D border effect */
-  border: 3px solid rgba(255,255,255,0.3);
-  outline: 4px solid rgba(99,102,241,0.25);
+    0 0 0 16px rgba(139,92,246,0.08),
+    0 0 0 34px rgba(139,92,246,0.04),
+    0 50px 100px -20px rgba(99,102,241,0.45);
+  overflow: visible;
+}
+
+.orb-logo-img {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 20px 40px rgba(99,102,241,0.5));
 }
 
 /* Pedestal */
@@ -503,32 +515,36 @@ button, input { font: inherit; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: -4px;
+  margin-top: -6px;
   z-index: 2;
 }
 
 .pedestal-tier {
   border-radius: 50%;
-  background: linear-gradient(180deg, #f8f6f0 0%, #e8e0cc 50%, #d4c9a8 100%);
+  background: linear-gradient(180deg, #faf7f0 0%, #ede3cc 40%, #d4c49a 100%);
   box-shadow:
-    0 4px 16px rgba(0,0,0,0.12),
-    inset 0 2px 4px rgba(255,255,255,0.8),
-    inset 0 -2px 4px rgba(0,0,0,0.08);
-  border: 1.5px solid rgba(212,193,168,0.6);
+    0 6px 20px rgba(0,0,0,0.14),
+    0 2px 6px rgba(0,0,0,0.08),
+    inset 0 3px 6px rgba(255,255,255,0.9),
+    inset 0 -3px 6px rgba(0,0,0,0.1);
+  border: 2px solid rgba(220,200,160,0.7);
 }
 
 .pedestal-t1 {
-  width: 240px;
-  height: 28px;
+  width: 260px;
+  height: 32px;
   border-radius: 50%;
 }
 
 .pedestal-t2 {
-  width: 200px;
-  height: 20px;
+  width: 210px;
+  height: 22px;
   border-radius: 50%;
-  margin-top: 4px;
-  background: linear-gradient(180deg, #ede8dc 0%, #d4c9a8 100%);
+  margin-top: 5px;
+  background: linear-gradient(180deg, #ede8dc 0%, #c8b888 100%);
+  box-shadow:
+    0 4px 14px rgba(0,0,0,0.12),
+    inset 0 2px 4px rgba(255,255,255,0.7);
 }
 
 /* ── FLOATING BADGES ── */
