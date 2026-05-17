@@ -1221,3 +1221,56 @@ button, input { font: inherit; }
   .footer-stats { grid-template-columns: 1fr 1fr; }
   .ft-cta-btn { width: 100%; justify-content: center; }
 }
+
+/* ═══════════════════════════════════════
+   AD PLACEMENTS
+═══════════════════════════════════════ */
+.ad-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* 728x90 Leaderboard */
+.ad-728x90-wrap {
+  padding: 0.75rem 0;
+  background: #f8f9fc;
+  border-top: 1px solid rgba(99,102,241,0.07);
+  border-bottom: 1px solid rgba(99,102,241,0.07);
+}
+
+/* 300x250 Rectangle */
+.ad-300x250-wrap {
+  padding: 2rem 0;
+  background: #f8f9fc;
+}
+
+/* 160x600 Skyscraper — sticky sidebar */
+.ad-160x600-wrap {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  background: transparent;
+  padding: 0;
+}
+
+/* Native banner */
+.ad-native-wrap {
+  padding: 1.5rem 0;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Hide skyscraper on smaller screens */
+@media (max-width: 1400px) {
+  .ad-160x600-wrap { display: none; }
+}
+@media (max-width: 768px) {
+  .ad-728x90-wrap { padding: 0.5rem 0; }
+  .ad-728x90-wrap iframe { max-width: 100% !important; }
+}
