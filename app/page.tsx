@@ -7,40 +7,56 @@ import {
   VignetteAd,
   InPagePushAd,
   SocialBarAd,
-  Banner728x90,
-  Banner300x250,
-  Banner160x600,
+  StickyLeftAd,
+  StickyRightAd,
+  Banner728,
+  Banner300,
   NativeBanner,
 } from '../components/AdSlots';
 
 export default function HomePage() {
   return (
     <main>
-      {/* Global ads — load once */}
+      {/* ── Global background ads ── */}
       <VignetteAd />
       <InPagePushAd />
       <SocialBarAd />
 
+      {/* ── Sticky left + right skyscrapers ── */}
+      <StickyLeftAd />
+      <StickyRightAd />
+
       <Header />
+
+      {/* 1. Hero */}
       <Hero />
 
-      {/* After Hero — Leaderboard 728x90 (high visibility) */}
-      <Banner728x90 />
+      {/* After Hero — Leaderboard */}
+      <Banner728 label="after-hero" />
 
+      {/* 2. Sections (comparison, how it works, why, all-in-one) */}
       <Sections />
 
-      {/* After Sections — Native Banner (blends with content) */}
-      <NativeBanner id="container-62a04801372140a106e46c78da1dbbcd" />
+      {/* After Sections — Native (blends with content) */}
+      <NativeBanner label="after-sections" />
 
+      {/* Between sections — 300x250 rectangle */}
+      <Banner300 label="mid-1" />
+
+      {/* 3. Sections2 (pricing, categories, what can you do, faq, cta) */}
       <Sections2 />
 
-      {/* After Sections2 — 300x250 Rectangle (high CTR) */}
-      <Banner300x250 id="ad-300x250-mid" />
+      {/* After Sections2 — Leaderboard */}
+      <Banner728 label="after-sections2" />
 
+      {/* Native banner mid-page */}
+      <NativeBanner label="after-sections2-native" />
+
+      {/* 4. Footer */}
       <Footer />
 
-      {/* After Footer — 728x90 bottom leaderboard */}
-      <Banner728x90 />
+      {/* Bottom leaderboard — last impression */}
+      <Banner728 label="bottom" />
     </main>
   );
 }

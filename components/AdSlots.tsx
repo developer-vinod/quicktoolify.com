@@ -1,31 +1,48 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
 
-/* ── Vignette (BEST - loads once globally) ── */
+/* ── helper: inject script into a container div ── */
+function injectScript(containerId: string, src: string, options?: Record<string, any>) {
+  const el = document.getElementById(containerId);
+  if (!el || el.dataset.loaded) return;
+  el.dataset.loaded = '1';
+  if (options) (window as any).atOptions = options;
+  const s = document.createElement('script');
+  s.src = src;
+  el.appendChild(s);
+}
+
+/* ════════════════════════════════════════
+   GLOBAL ADS — mount once
+════════════════════════════════════════ */
 export function VignetteAd() {
   useEffect(() => {
+    if ((window as any).__vignetteLoaded) return;
+    (window as any).__vignetteLoaded = true;
     const s = document.createElement('script');
     s.dataset.zone = '9221950';
     s.src = 'https://n6wxm.com/vignette.min.js';
-    ([document.documentElement, document.body].filter(Boolean).pop() as HTMLElement).appendChild(s);
+    document.body.appendChild(s);
   }, []);
   return null;
 }
 
-/* ── In-Page Push (loads once globally) ── */
 export function InPagePushAd() {
   useEffect(() => {
+    if ((window as any).__inpagePushLoaded) return;
+    (window as any).__inpagePushLoaded = true;
     const s = document.createElement('script');
     s.dataset.zone = '9221959';
     s.src = 'https://nap5k.com/tag.min.js';
-    ([document.documentElement, document.body].filter(Boolean).pop() as HTMLElement).appendChild(s);
+    document.body.appendChild(s);
   }, []);
   return null;
 }
 
-/* ── Social Bar (loads once globally) ── */
 export function SocialBarAd() {
   useEffect(() => {
+    if ((window as any).__socialBarLoaded) return;
+    (window as any).__socialBarLoaded = true;
     const s = document.createElement('script');
     s.src = 'https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js';
     document.head.appendChild(s);
@@ -33,84 +50,94 @@ export function SocialBarAd() {
   return null;
 }
 
-/* ── Banner 728x90 (Leaderboard) ── */
-export function Banner728x90() {
+/* ════════════════════════════════════════
+   STICKY LEFT + RIGHT SKYSCRAPERS 160x600
+════════════════════════════════════════ */
+export function StickyLeftAd() {
   useEffect(() => {
-    const win = window as any;
-    win.atOptions = {
-      key: '4f22110b23539aa8545bdc4af62dbe47',
-      format: 'iframe',
-      height: 90,
-      width: 728,
-      params: {},
-    };
-    const s = document.createElement('script');
-    s.src = 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
-    document.getElementById('ad-728x90')?.appendChild(s);
-  }, []);
-  return (
-    <div className="ad-wrap ad-728x90-wrap">
-      <div id="ad-728x90" />
-    </div>
-  );
-}
-
-/* ── Banner 300x250 (Rectangle) ── */
-export function Banner300x250({ id = 'ad-300x250' }: { id?: string }) {
-  useEffect(() => {
-    const win = window as any;
-    win.atOptions = {
-      key: 'e47928d3c730444390ade2bdbbd2ba07',
-      format: 'iframe',
-      height: 250,
-      width: 300,
-      params: {},
-    };
-    const s = document.createElement('script');
-    s.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js';
-    document.getElementById(id)?.appendChild(s);
-  }, []);
-  return (
-    <div className="ad-wrap ad-300x250-wrap">
-      <div id={id} />
-    </div>
-  );
-}
-
-/* ── Banner 160x600 (Wide Skyscraper) ── */
-export function Banner160x600({ id = 'ad-160x600' }: { id?: string }) {
-  useEffect(() => {
-    const win = window as any;
-    win.atOptions = {
+    injectScript('sticky-left-ad', 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js', {
       key: 'a3ca3f48e5849a4068fb64286f5619be',
-      format: 'iframe',
-      height: 600,
-      width: 160,
-      params: {},
-    };
-    const s = document.createElement('script');
-    s.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
-    document.getElementById(id)?.appendChild(s);
+      format: 'iframe', height: 600, width: 160, params: {},
+    });
   }, []);
   return (
-    <div className="ad-wrap ad-160x600-wrap">
-      <div id={id} />
+    <div className="sticky-side-ad sticky-left-ad">
+      <div id="sticky-left-ad" />
     </div>
   );
 }
 
-/* ── Native Banner ── */
-export function NativeBanner({ id = 'container-62a04801372140a106e46c78da1dbbcd' }: { id?: string }) {
+export function StickyRightAd() {
   useEffect(() => {
+    injectScript('sticky-right-ad', 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js', {
+      key: 'a3ca3f48e5849a4068fb64286f5619be',
+      format: 'iframe', height: 600, width: 160, params: {},
+    });
+  }, []);
+  return (
+    <div className="sticky-side-ad sticky-right-ad">
+      <div id="sticky-right-ad" />
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════
+   BANNER 728x90 — unique ID each render
+════════════════════════════════════════ */
+export function Banner728({ label = '' }: { label?: string }) {
+  const uid = `ad728-${label || Math.random().toString(36).slice(2, 7)}`;
+  useEffect(() => {
+    injectScript(uid, 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js', {
+      key: '4f22110b23539aa8545bdc4af62dbe47',
+      format: 'iframe', height: 90, width: 728, params: {},
+    });
+  }, [uid]);
+  return (
+    <div className="ad-strip ad-728-strip">
+      <div className="ad-label">Advertisement</div>
+      <div id={uid} />
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════
+   BANNER 300x250 — unique ID each render
+════════════════════════════════════════ */
+export function Banner300({ label = '' }: { label?: string }) {
+  const uid = `ad300-${label || Math.random().toString(36).slice(2, 7)}`;
+  useEffect(() => {
+    injectScript(uid, 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js', {
+      key: 'e47928d3c730444390ade2bdbbd2ba07',
+      format: 'iframe', height: 250, width: 300, params: {},
+    });
+  }, [uid]);
+  return (
+    <div className="ad-strip ad-300-strip">
+      <div className="ad-label">Advertisement</div>
+      <div id={uid} />
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════
+   NATIVE BANNER — unique ID each render
+════════════════════════════════════════ */
+export function NativeBanner({ label = '' }: { label?: string }) {
+  const uid = `adnative-${label || Math.random().toString(36).slice(2, 7)}`;
+  useEffect(() => {
+    const el = document.getElementById(uid);
+    if (!el || el.dataset.loaded) return;
+    el.dataset.loaded = '1';
     const s = document.createElement('script');
     s.async = true;
     s.setAttribute('data-cfasync', 'false');
     s.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
-    document.getElementById(id)?.parentElement?.appendChild(s);
-  }, []);
+    el.appendChild(s);
+  }, [uid]);
   return (
-    <div className="ad-wrap ad-native-wrap">
-      <div id={id} />
+    <div className="ad-strip ad-native-strip">
+      <div className="ad-label">Advertisement</div>
+      <div id={uid} />
     </div>
   );
 }
