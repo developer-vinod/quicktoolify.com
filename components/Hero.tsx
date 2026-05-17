@@ -121,52 +121,89 @@ export default function Hero() {
             <div className="travel-dot td-3" />
             <div className="travel-dot td-4" />
 
-            {/* Tool cards */}
+            {/* Tool cards — realistic colorful icons */}
             <div className="tool-card tc-ai-writer">
-              <span className="tc-ico tc-blue">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span className="tc-ico" style={{background:'linear-gradient(135deg,#e0e7ff,#c7d2fe)'}}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3c-1.5 0-3 .5-4 1.5L4 8l2 2 1-1v9a1 1 0 001 1h8a1 1 0 001-1V9l1 1 2-2-4-3.5C15 3.5 13.5 3 12 3z" fill="#6366f1" opacity="0.15"/>
+                  <path d="M8 12h8M8 15h5" stroke="#4f46e5" strokeWidth="1.8" strokeLinecap="round"/>
+                  <path d="M15 3.5L12 2l-3 1.5V6h6V3.5z" fill="#4f46e5"/>
+                  <rect x="6" y="6" width="12" height="14" rx="1.5" stroke="#4f46e5" strokeWidth="1.6" fill="none"/>
+                </svg>
               </span>
               <span className="tc-lbl">AI Writer</span>
             </div>
 
             <div className="tool-card tc-converters">
-              <span className="tc-ico tc-indigo">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+              <span className="tc-ico" style={{background:'linear-gradient(135deg,#e0f2fe,#bae6fd)'}}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" fill="#0ea5e9" opacity="0.12"/>
+                  <path d="M8 7h8" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round"/>
+                  <path d="M14 5l2 2-2 2" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M16 17H8" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round"/>
+                  <path d="M10 15l-2 2 2 2" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
               </span>
               <span className="tc-lbl">Converters</span>
             </div>
 
             <div className="tool-card tc-image-tools">
-              <span className="tc-ico tc-blue">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span className="tc-ico" style={{background:'linear-gradient(135deg,#dbeafe,#93c5fd)'}}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="3" fill="#3b82f6" opacity="0.15"/>
+                  <rect x="3" y="3" width="18" height="18" rx="3" stroke="#2563eb" strokeWidth="1.6"/>
+                  <circle cx="8.5" cy="8.5" r="1.8" fill="#f59e0b"/>
+                  <path d="M3 16l5-5 4 4 3-3 6 6" stroke="#2563eb" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+                </svg>
               </span>
               <span className="tc-lbl">Image Tools</span>
             </div>
 
             <div className="tool-card tc-text-tools">
-              <span className="tc-ico tc-purple">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="1.8"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+              <span className="tc-ico" style={{background:'linear-gradient(135deg,#f3e8ff,#d8b4fe)'}}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="3" fill="#a855f7" opacity="0.12"/>
+                  <path d="M8 7h8" stroke="#7c3aed" strokeWidth="2" strokeLinecap="round"/>
+                  <path d="M12 7v10" stroke="#7c3aed" strokeWidth="2" strokeLinecap="round"/>
+                  <path d="M7 17h10" stroke="#7c3aed" strokeWidth="1.5" strokeLinecap="round" opacity="0.5"/>
+                </svg>
               </span>
               <span className="tc-lbl">Text Tools</span>
             </div>
 
             <div className="tool-card tc-pdf-tools">
-              <span className="tc-ico tc-red">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" strokeWidth="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+              <span className="tc-ico" style={{background:'linear-gradient(135deg,#fee2e2,#fca5a5)'}}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" fill="#ef4444" opacity="0.15"/>
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="#dc2626" strokeWidth="1.6" fill="none"/>
+                  <path d="M14 2v6h6" stroke="#dc2626" strokeWidth="1.6" fill="none"/>
+                  <text x="6" y="17" fontSize="5.5" fontWeight="800" fill="#dc2626" fontFamily="Arial">PDF</text>
+                </svg>
               </span>
               <span className="tc-lbl">PDF Tools</span>
             </div>
 
             <div className="tool-card tc-seo-tools">
-              <span className="tc-ico tc-green">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <span className="tc-ico" style={{background:'linear-gradient(135deg,#dcfce7,#86efac)'}}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="7" fill="#22c55e" opacity="0.15"/>
+                  <circle cx="11" cy="11" r="7" stroke="#16a34a" strokeWidth="1.6"/>
+                  <path d="M21 21l-4-4" stroke="#16a34a" strokeWidth="1.8" strokeLinecap="round"/>
+                  <path d="M8 11h6M11 8v6" stroke="#16a34a" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
               </span>
               <span className="tc-lbl">SEO Tools</span>
             </div>
 
             <div className="tool-card tc-dev-tools">
-              <span className="tc-ico tc-indigo">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span className="tc-ico" style={{background:'linear-gradient(135deg,#e0e7ff,#a5b4fc)'}}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="3" width="20" height="16" rx="2" fill="#4f46e5" opacity="0.12"/>
+                  <rect x="2" y="3" width="20" height="16" rx="2" stroke="#4f46e5" strokeWidth="1.5" fill="none"/>
+                  <path d="M8 10l-3 3 3 3" stroke="#4f46e5" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M16 10l3 3-3 3" stroke="#4f46e5" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M13 8l-2 8" stroke="#6366f1" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
               </span>
               <span className="tc-lbl">Developer Tools</span>
             </div>
@@ -192,27 +229,7 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* ── STATS BAR ── */}
-      <div className="stats-bar">
-        <div className="container stats-inner">
-          {[
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>, val: '12M+', lbl: 'Files Processed' },
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>, val: '150+', lbl: 'Powerful Tools' },
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, val: '99.9%', lbl: 'Success Rate' },
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, val: '4.2 sec', lbl: 'Avg. Processing Time' },
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>, val: '1M+', lbl: 'Happy Users' },
-            { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>, val: '24/7', lbl: 'Support Available' },
-          ].map((s, i) => (
-            <div key={i} className="stat-item">
-              <span className="stat-ico">{s.icon}</span>
-              <div className="stat-text">
-                <strong>{s.val}</strong>
-                <span>{s.lbl}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+
     </>
   );
 }
