@@ -35,8 +35,7 @@ export default function Hero() {
               Fast. Smart. Private. <span className="hero-purple">100% Free Forever.</span>
             </p>
             <p className="hero-sub">
-              All the tools you need in one place. No sign up. No limits.<br />
-              Professional results in seconds, from any device.
+              All the tools you need in one place. No sign up. Professional results in seconds, from any device.
             </p>
 
             {/* 4 feature pills */}

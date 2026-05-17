@@ -60,9 +60,9 @@ export default function Sections() {
                 usTick: true, tTick: false, sTick: false, iTick: false,
               },
               {
-                feat: 'Ad-Free Experience', sub: 'Clean UI, focus on work',
-                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>,
-                us: '100% Ad-Free', t: 'Ads in Free Plan', s: 'Heavy Ads', i: 'Limited',
+                feat: 'Lightning Fast Speed', sub: 'Results delivered in seconds',
+                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,
+                us: 'Instant Results', t: 'Moderate Speed', s: 'Slow at Times', i: 'Average',
                 usTick: true, tTick: false, sTick: false, iTick: false,
               },
               {
