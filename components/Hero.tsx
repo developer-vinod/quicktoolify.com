@@ -1,3 +1,5 @@
+'use client';
+
 export default function Hero() {
   return (
     <>
@@ -35,7 +37,6 @@ export default function Hero() {
               No sign up. No hidden charges. Just instant solutions.
             </p>
 
-            {/* Feature pills */}
             <div className="feature-pills">
               <div className="feature-pill">
                 <span className="fp-icon fp-icon-yellow">
@@ -75,7 +76,6 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* CTA */}
             <div className="hero-actions">
               <a href="#tools" className="btn-explore">
                 Explore All Tools
@@ -87,7 +87,6 @@ export default function Hero() {
               </a>
             </div>
 
-            {/* Trust row */}
             <div className="hero-trust">
               <div className="avatar-strip">
                 {[1,2,3,4,5].map(i => (
@@ -98,10 +97,8 @@ export default function Hero() {
               <span className="trust-text">Trusted by 1M+ users worldwide</span>
               <span className="trust-divider">|</span>
               <span className="trust-stars">
-                <span className="star-filled">★</span>
-                <span className="star-filled">★</span>
-                <span className="star-filled">★</span>
-                <span className="star-filled">★</span>
+                <span className="star-filled">★</span><span className="star-filled">★</span>
+                <span className="star-filled">★</span><span className="star-filled">★</span>
                 <span className="star-half">★</span>
               </span>
               <span className="trust-rating">4.9/5</span>
@@ -110,76 +107,87 @@ export default function Hero() {
 
           {/* ── RIGHT VISUAL ── */}
           <div className="hero-visual">
-            {/* Background wave/glow */}
-            <div className="hero-bg-glow" />
 
-            {/* Floating badges */}
+            {/* Ambient background glow */}
+            <div className="vis-glow-bg" />
+
+            {/* Particle dots */}
+            <span className="particle p1" /><span className="particle p2" />
+            <span className="particle p3" /><span className="particle p4" />
+            <span className="particle p5" /><span className="particle p6" />
+
+            {/* Floating tool badges */}
             <div className="vbadge vb-ai-writer">
               <span className="vb-icon vb-icon-blue">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               </span>
               AI Writer
             </div>
-
             <div className="vbadge vb-converters">
               <span className="vb-icon vb-icon-indigo">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
               </span>
               Converters
             </div>
-
             <div className="vbadge vb-image-tools">
               <span className="vb-icon vb-icon-blue">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
               </span>
               Image Tools
             </div>
-
             <div className="vbadge vb-text-tools">
               <span className="vb-icon vb-icon-indigo">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
               </span>
               Text Tools
             </div>
-
             <div className="vbadge vb-pdf-tools">
               <span className="vb-icon vb-icon-blue">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
               </span>
               PDF Tools
             </div>
-
             <div className="vbadge vb-dev-tools">
               <span className="vb-icon vb-icon-indigo">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               </span>
               Developer Tools
             </div>
-
             <div className="vbadge vb-seo-tools">
               <span className="vb-icon vb-icon-blue">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
               </span>
               SEO Tools
             </div>
 
-            {/* Central 3D orb + pedestal */}
+            {/* ── 3D ORB SCENE ── */}
             <div className="orb-scene">
-              {/* Glow rings */}
-              <div className="orb-ring orb-ring-1" />
-              <div className="orb-ring orb-ring-2" />
+              {/* Outer pulse rings */}
+              <div className="pulse-ring pulse-ring-1" />
+              <div className="pulse-ring pulse-ring-2" />
+              <div className="pulse-ring pulse-ring-3" />
 
-              {/* Sphere */}
-              <div className="orb-sphere">
-                <img src="/logo/Professional 3D Logo.png" alt="QuickToolify" className="orb-logo-img" />
+              {/* Spinning orbit rings */}
+              <div className="orbit-ring orbit-ring-1" />
+              <div className="orbit-ring orbit-ring-2" />
+
+              {/* The logo orb — floats up/down */}
+              <div className="orb-float-wrap">
+                <div className="orb-shadow-ground" />
+                <img
+                  src="/logo/logo-icon-with background.png"
+                  alt="QuickToolify"
+                  className="orb-logo-img"
+                />
               </div>
 
-              {/* Pedestal tiers */}
+              {/* Pedestal */}
               <div className="pedestal">
-                <div className="pedestal-tier pedestal-t1" />
-                <div className="pedestal-tier pedestal-t2" />
+                <div className="pedestal-t1" />
+                <div className="pedestal-t2" />
               </div>
             </div>
+
           </div>
         </div>
       </section>
