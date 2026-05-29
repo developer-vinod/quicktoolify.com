@@ -20,6 +20,17 @@ export interface Category {
 
 export const categories: Category[] = [
   {
+    name: 'Image Tools',
+    slug: 'image-tools',
+    desc: 'Edit, convert & enhance images instantly.',
+    color: '#3b82f6',
+    bg: '#dbeafe',
+    count: '1',
+    tools: [
+      { name: 'Image Background Remover', slug: 'image-background-remover', desc: 'Remove image backgrounds instantly with AI. 100% free, no signup needed.', isLive: true, badge: 'LIVE' },
+    ],
+  },
+  {
     name: 'AI Writer Tools',
     slug: 'ai-writer-tools',
     desc: 'Write, rewrite & generate content with AI.',

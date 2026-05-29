@@ -4,6 +4,8 @@ import Features from '@/components/Features'
 import HowItWorks from '@/components/HowItWorks'
 import CTABanner from '@/components/CTABanner'
 import { Metadata } from 'next'
+import { getCategoryBySlug, categories } from '@/lib/categories'
+import { notFound } from 'next/navigation'
 
 export const metadata: Metadata = {
   title: 'Image Background Remover - QuickToolify',
@@ -20,6 +22,12 @@ export const metadata: Metadata = {
 }
 
 export default function ImageBackgroundRemoverPage() {
+  const toolSlug = 'image-background-remover';
+  const tool = categories.flatMap(cat => cat.tools).find(t => t.slug === toolSlug);
+  
+  if (!tool) {
+    notFound();
+  }
   return (
     <main className="min-h-screen bg-gradient-to-b from-white to-gray-50">
       <Hero 
