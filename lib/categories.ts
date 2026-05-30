@@ -1,0 +1,286 @@
+import type { Tool } from '@/types';
+
+export interface Tool {
+  name: string;
+  slug: string;
+  desc: string;
+  isLive: boolean;
+  badge?: string;
+  keyword?: string;
+}
+
+export interface Category {
+  name: string;
+  slug: string;
+  desc: string;
+  color: string;
+  bg: string;
+  count: string;
+  tools: Tool[];
+}
+
+export const categories: Category[] = [
+  {
+    name: 'Image Tools',
+    slug: 'image-tools',
+    desc: 'Compress, resize, convert & enhance images online free. Best free image tools for everyone.',
+    color: '#3b82f6',
+    bg: '#dbeafe',
+    count: '1',
+    tools: [
+      { name: 'Image Background Remover', slug: 'image-background-remover', desc: 'Remove image background instantly with AI. 100% free, no signup needed.', isLive: true, badge: 'LIVE', keyword: 'remove background from image free online' },
+    ],
+  },
+  {
+    name: 'SEO Tools',
+    slug: 'seo-tools',
+    desc: 'Free SEO tools for website analysis, keyword research & ranking. Boost your Google ranking now!',
+    color: '#ec4899',
+    bg: '#fce7f3',
+    count: '10',
+    tools: [
+      { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', desc: 'Analyze meta title, description, keywords & tags. Check SEO score free.', isLive: false, keyword: 'free meta tag analyzer online' },
+      { name: 'Google SERP Preview', slug: 'serp-preview', desc: 'Preview how your website appears in Google search results. Optimize CTR.', isLive: false, keyword: 'google serp preview tool' },
+      { name: 'Keyword Density Checker', slug: 'keyword-density-checker', desc: 'Check keyword density in your content. Analyze SEO optimization.', isLive: false, keyword: 'keyword density checker free' },
+      { name: 'Robots.txt Generator', slug: 'robots-txt-generator', desc: 'Generate robots.txt file for your website. Control search engine crawling.', isLive: false, keyword: 'generate robots.txt free' },
+      { name: 'XML Sitemap Generator', slug: 'generate-sitemap-online', desc: 'Create XML sitemap for your website. Submit to Google Search Console.', isLive: false, keyword: 'generate sitemap online free' },
+      { name: 'Backlink Checker', slug: 'backlink-checker', desc: 'Check backlinks to any website. Analyze domain authority & link profile.', isLive: false, keyword: 'free backlink checker online' },
+      { name: 'Website Speed Test', slug: 'page-speed-test', desc: 'Test website loading speed & performance. Get Core Web Vitals score.', isLive: false, keyword: 'website speed test free' },
+      { name: 'SSL Certificate Checker', slug: 'ssl-checker', desc: 'Check SSL certificate status. Verify HTTPS is working properly.', isLive: false, keyword: 'ssl certificate checker free' },
+      { name: 'Canonical URL Checker', slug: 'canonical-url-checker', desc: 'Find canonical URL issues. Fix duplicate content problems.', isLive: false, keyword: 'canonical url checker free' },
+      { name: 'Schema Markup Generator', slug: 'schema-generator', desc: 'Generate JSON-LD schema markup. Get rich snippets in Google.', isLive: false, keyword: 'generate schema markup free' },
+    ],
+  },
+  {
+    name: 'PDF Tools',
+    slug: 'pdf-tools',
+    desc: 'Convert, merge, split, compress & edit PDF files online free. No installation needed.',
+    color: '#8b5cf6',
+    bg: '#ede9fe',
+    count: '7',
+    tools: [
+      { name: 'PDF to JPG Converter', slug: 'pdf-to-jpg', desc: 'Convert PDF pages to high-quality JPG images. Download as ZIP.', isLive: false, keyword: 'convert pdf to jpg free online' },
+      { name: 'JPG to PDF Converter', slug: 'jpg-to-pdf', desc: 'Convert JPG images to PDF document. Merge multiple images into one PDF.', isLive: false, keyword: 'convert jpg to pdf free online' },
+      { name: 'PDF Compressor', slug: 'pdf-compressor', desc: 'Compress PDF file size. Reduce PDF without losing quality.', isLive: false, keyword: 'compress pdf file size free' },
+      { name: 'PDF Merger', slug: 'pdf-merger', desc: 'Merge multiple PDF files into one. Combine pages easily.', isLive: false, keyword: 'merge pdf files free online' },
+      { name: 'PDF Splitter', slug: 'pdf-splitter', desc: 'Split PDF into separate pages. Extract specific pages from PDF.', isLive: false, keyword: 'split pdf pages free online' },
+      { name: 'PDF Password Protector', slug: 'pdf-password-protector', desc: 'Add password protection to PDF files. Encrypt with AES-256.', isLive: false, keyword: 'password protect pdf free' },
+      { name: 'PDF to Text Extractor', slug: 'pdf-to-text', desc: 'Extract text content from PDF. Copy-paste from scanned documents.', isLive: false, keyword: 'extract text from pdf free' },
+    ],
+  },
+  {
+    name: 'SEO Tools',
+    slug: 'seo-tools',
+    desc: 'Optimize, analyze & rank higher on search.',
+    color: '#ec4899',
+    bg: '#fce7f3',
+    count: '0',
+    tools: []
+  },
+  {
+    name: 'PDF Tools',
+    slug: 'pdf-tools',
+    desc: 'Convert, edit & manage PDFs with ease.',
+    color: '#8b5cf6',
+    bg: '#ede9fe',
+    count: '0',
+    tools: []
+  },
+  {
+    name: 'Developer Tools',
+    slug: 'developer-tools',
+    desc: 'Code, format, convert & debug like a pro.',
+    color: '#4f46e5',
+    bg: '#e0e7ff',
+    count: '0',
+    tools: []
+  },
+  {
+    name: 'Text Tools',
+    slug: 'text-tools',
+    desc: 'Modify, analyze & improve your text.',
+    color: '#10b981',
+    bg: '#d1fae5',
+    count: '0',
+    tools: []
+  },
+  {
+    name: 'Converter Tools',
+    slug: 'converter-tools',
+    desc: 'Free online converters for currency, units, timestamp & more. Convert anything instantly.',
+    color: '#7c3aed',
+    bg: '#f5f3ff',
+    count: '6',
+    tools: [
+      { name: 'Unit Converter', slug: 'unit-converter', desc: 'Convert length, weight, temperature, volume & 1000+ units.', isLive: false, keyword: 'unit converter online free' },
+      { name: 'Currency Converter', slug: 'currency-converter', desc: 'Convert currency with live exchange rates. 150+ currencies supported.', isLive: false, keyword: 'currency converter free online' },
+      { name: 'Timestamp Converter', slug: 'timestamp-converter', desc: 'Convert Unix timestamp to date & time. Also vice versa.', isLive: false, keyword: 'unix timestamp converter online' },
+      { name: 'Binary to Text', slug: 'binary-to-text', desc: 'Convert binary code to text and vice versa. Decode binary strings.', isLive: false, keyword: 'binary to text converter free' },
+      { name: 'Base64 Encoder/Decoder', slug: 'base64-encoder', desc: 'Encode & decode Base64 strings. Safe transmission for data.', isLive: false, keyword: 'base64 encode decode online' },
+      { name: 'HTML to Markdown', slug: 'html-to-markdown', desc: 'Convert HTML code to Markdown format. Perfect for developers.', isLive: false, keyword: 'html to markdown converter free' },
+    ],
+  },
+  {
+    name: 'Text Tools',
+    slug: 'text-tools',
+    desc: 'Free text tools: word counter, case converter, duplicate remover & more. Essential for writers.',
+    color: '#10b981',
+    bg: '#d1fae5',
+    count: '6',
+    tools: [
+      { name: 'Word Counter', slug: 'word-counter', desc: 'Count words, characters, sentences & paragraphs. Check reading time.', isLive: false, keyword: 'count words online free' },
+      { name: 'Text Case Converter', slug: 'text-case-converter', desc: 'Convert text to uppercase, lowercase, title case & more.', isLive: false, keyword: 'convert text case free online' },
+      { name: 'Remove Duplicate Lines', slug: 'remove-duplicates', desc: 'Remove duplicate lines from text. Clean up content instantly.', isLive: false, keyword: 'remove duplicate lines free' },
+      { name: 'Sort Text Alphabetically', slug: 'sort-text', desc: 'Sort lines A-Z or Z-A. Ascending or descending order.', isLive: false, keyword: 'sort text alphabetically free' },
+      { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', desc: 'Generate placeholder text. Perfect for design & development.', isLive: false, keyword: 'generate lorem ipsum free' },
+      { name: 'Text to Speech', slug: 'text-to-speech', desc: 'Convert text to natural speech. Multiple languages & voices.', isLive: false, keyword: 'text to speech free online' },
+    ],
+  },
+  {
+    name: 'Color Tools',
+    slug: 'color-tools',
+    desc: 'Free color converters, pickers & contrast checker. Perfect for web designers.',
+    color: '#f59e0b',
+    bg: '#fef3c7',
+    count: '5',
+    tools: [
+      { name: 'Hex to RGB Converter', slug: 'hex-to-rgb', desc: 'Convert Hex color codes to RGB values. Copy-paste ready.', isLive: false, keyword: 'hex to rgb converter free' },
+      { name: 'RGB to Hex Converter', slug: 'rgb-to-hex', desc: 'Convert RGB values to Hex color codes. Get exact color.', isLive: false, keyword: 'rgb to hex converter free' },
+      { name: 'Color Picker', slug: 'color-picker', desc: 'Pick any color from screen. Get hex, rgb, hsl values.', isLive: false, keyword: 'online color picker free' },
+      { name: 'Color Contrast Checker', slug: 'contrast-checker', desc: 'Check color contrast ratio. Meet WCAG accessibility standards.', isLive: false, keyword: 'color contrast checker free' },
+      { name: 'Color Palette Generator', slug: 'palette-generator', desc: 'Generate beautiful color palettes. Get complementary colors.', isLive: false, keyword: 'generate color palette free' },
+    ],
+  },
+  {
+    name: 'Developer Tools',
+    slug: 'developer-tools',
+    desc: 'Free developer tools: JSON formatter, SQL beautifier, JWT decoder & more.',
+    color: '#4f46e5',
+    bg: '#e0e7ff',
+    count: '7',
+    tools: [
+      { name: 'JSON Formatter', slug: 'json-formatter', desc: 'Format, validate & prettify JSON. Minify JSON also.', isLive: false, keyword: 'format json online free' },
+      { name: 'SQL Formatter', slug: 'sql-formatter', desc: 'Beautify & format SQL queries. Improve readability.', isLive: false, keyword: 'sql formatter online free' },
+      { name: 'URL Encoder/Decoder', slug: 'url-encoder', desc: 'Encode & decode URL strings. Handle special characters.', isLive: false, keyword: 'url encode decode free' },
+      { name: 'JWT Decoder', slug: 'jwt-decoder', desc: 'Decode JWT tokens. View payload & header JSON.', isLive: false, keyword: 'decode jwt token free' },
+      { name: 'Regex Tester', slug: 'regex-tester', desc: 'Test regular expressions. Match & replace patterns.', isLive: false, keyword: 'test regex online free' },
+      { name: 'UUID Generator', slug: 'uuid-generator', desc: 'Generate unique UUIDs. Version 1, 4 & 7 supported.', isLive: false, keyword: 'generate uuid free online' },
+      { name: 'Hash Generator', slug: 'hash-generator', desc: 'Generate MD5, SHA-1, SHA-256 hashes. Verify file integrity.', isLive: false, keyword: 'generate hash free online' },
+    ],
+  },
+  {
+    name: 'Video Tools',
+    slug: 'video-tools',
+    desc: 'Compress, convert, trim & edit videos online free. No software needed.',
+    color: '#06b6d4',
+    bg: '#cffafe',
+    count: '4',
+    tools: [
+      { name: 'Video Compressor', slug: 'video-compressor', desc: 'Compress video file size. Reduce quality for smaller size.', isLive: false, keyword: 'compress video online free' },
+      { name: 'Video to GIF Converter', slug: 'video-to-gif', desc: 'Convert video to animated GIF. Trim & set frame rate.', isLive: false, keyword: 'convert video to gif free' },
+      { name: 'Video Trimmer', slug: 'video-trimmer', desc: 'Trim video to desired length. Cut start & end points.', isLive: false, keyword: 'trim video online free' },
+      { name: 'Add Watermark to Video', slug: 'add-watermark-video', desc: 'Add text or image watermark to videos. Batch processing.', isLive: false, keyword: 'add watermark to video free' },
+    ],
+  },
+  {
+    name: 'Audio Tools',
+    slug: 'audio-tools',
+    desc: 'Convert, trim & enhance audio files online free. MP3, WAV, AAC & more.',
+    color: '#ec4899',
+    bg: '#fce7f3',
+    count: '3',
+    tools: [
+      { name: 'Audio Trimmer', slug: 'audio-trimmer', desc: 'Trim audio files. Cut unwanted parts from start or end.', isLive: false, keyword: 'trim audio online free' },
+      { name: 'Audio Converter', slug: 'audio-converter', desc: 'Convert audio between MP3, WAV, AAC, OGG, FLAC formats.', isLive: false, keyword: 'convert audio format free online' },
+      { name: 'Volume Booster', slug: 'volume-booster', desc: 'Increase audio volume. Boost quiet audio files.', isLive: false, keyword: 'increase audio volume free' },
+    ],
+  },
+  {
+    name: 'Web Tools',
+    slug: 'web-tools',
+    desc: 'Free web analysis tools: IP lookup, DNS check, HTTP status & more.',
+    color: '#3b82f6',
+    bg: '#dbeafe',
+    count: '4',
+    tools: [
+      { name: 'What is My IP', slug: 'what-is-my-ip', desc: 'Check your public IP address. View location details.', isLive: false, keyword: 'check my ip address free' },
+      { name: 'DNS Lookup', slug: 'dns-lookup', desc: 'Check DNS records. View A, MX, CNAME, TXT records.', isLive: false, keyword: 'dns lookup free online' },
+      { name: 'HTTP Status Checker', slug: 'http-status-checker', desc: 'Check HTTP status codes. 200, 301, 404, 500 & more.', isLive: false, keyword: 'check http status code free' },
+      { name: 'SSL Certificate Info', slug: 'ssl-certificate-info', desc: 'View SSL certificate details. Expiry, issuer, encryption.', isLive: false, keyword: 'ssl certificate checker free' },
+    ],
+  },
+  {
+    name: 'Random Tools',
+    slug: 'random-tools',
+    desc: 'Free random generators: numbers, passwords, coin flip, name picker & more.',
+    color: '#10b981',
+    bg: '#d1fae5',
+    count: '4',
+    tools: [
+      { name: 'Random Number Generator', slug: 'random-number-generator', desc: 'Generate random numbers. Set min, max & quantity.', isLive: false, keyword: 'random number generator free' },
+      { name: 'Password Generator', slug: 'password-generator', desc: 'Generate strong random passwords. Custom length & complexity.', isLive: false, keyword: 'generate strong password free' },
+      { name: 'Coin Flip', slug: 'coin-flip', desc: 'Flip a coin. Heads or tails. Make decisions easily.', isLive: false, keyword: 'flip coin online free' },
+      { name: 'Random Name Picker', slug: 'random-name-picker', desc: 'Pick random names from a list. Perfect for contests.', isLive: false, keyword: 'random name selector free' },
+    ],
+  },
+  {
+    name: 'Date & Time Tools',
+    slug: 'date-time-tools',
+    desc: 'Free date & time calculators: timestamp, timezone, days between dates & more.',
+    color: '#ef4444',
+    bg: '#fee2e2',
+    count: '3',
+    tools: [
+      { name: 'Unix Timestamp Converter', slug: 'unix-timestamp-converter', desc: 'Convert Unix timestamp to human date. Also reverse.', isLive: false, keyword: 'unix timestamp converter free' },
+      { name: 'Time Zone Converter', slug: 'timezone-converter', desc: 'Convert time between different time zones. World clock.', isLive: false, keyword: 'time zone converter free online' },
+      { name: 'Date Calculator', slug: 'date-calculator', desc: 'Calculate days between two dates. Add or subtract days.', isLive: false, keyword: 'days between dates calculator' },
+    ],
+  },
+  {
+    name: 'File Tools',
+    slug: 'file-tools',
+    desc: 'Split, merge, compress & manage files online. Handle any file type.',
+    color: '#f59e0b',
+    bg: '#fef3c7',
+    count: '4',
+    tools: [
+      { name: 'File Compressor', slug: 'file-compressor', desc: 'Compress files to ZIP format. Reduce upload size.', isLive: false, keyword: 'compress files to zip free' },
+      { name: 'File Splitter', slug: 'file-splitter', desc: 'Split large files into smaller parts. Merge later.', isLive: false, keyword: 'split large file free online' },
+      { name: 'File Merger', slug: 'file-merger', desc: 'Merge multiple files. Combine documents easily.', isLive: false, keyword: 'merge files free online' },
+      { name: 'Archive Extractor', slug: 'archive-extractor', desc: 'Extract ZIP, RAR, 7Z files online. No installation.', isLive: false, keyword: 'extract zip file free online' },
+    ],
+  },
+  {
+    name: 'AI Writer Tools',
+    slug: 'ai-writer-tools',
+    desc: 'AI-powered writing tools: content generator, rewriter, summarizer & more.',
+    color: '#ef4444',
+    bg: '#fee2e2',
+    count: '5',
+    tools: [
+      { name: 'AI Content Generator', slug: 'ai-content-generator', desc: 'Generate articles, blogs, product descriptions with AI.', isLive: false, keyword: 'ai content generator free' },
+      { name: 'AI Article Rewriter', slug: 'ai-rewriter', desc: 'Rewrite content to avoid plagiarism. Improve quality.', isLive: false, keyword: 'ai article rewriter free' },
+      { name: 'AI Summarizer', slug: 'ai-summarizer', desc: 'Summarize long articles into brief key points.', isLive: false, keyword: 'ai summarizer free online' },
+      { name: 'Grammar Checker', slug: 'grammar-checker', desc: 'Check grammar & spelling mistakes. Improve writing.', isLive: false, keyword: 'grammar checker free online' },
+      { name: 'Blog Post Ideas', slug: 'blog-ideas-generator', desc: 'Generate creative blog post ideas & titles.', isLive: false, keyword: 'blog ideas generator free' },
+    ],
+  },
+  {
+    name: 'Excel Tools',
+    slug: 'excel-tools',
+    desc: 'Free Excel tools: converter, formula builder, data cleaner & more.',
+    color: '#16a34a',
+    bg: '#dcfce7',
+    count: '4',
+    tools: [
+      { name: 'Excel to JSON Converter', slug: 'excel-to-json', desc: 'Convert Excel files to JSON format. Download instantly.', isLive: false, keyword: 'convert excel to json free' },
+      { name: 'CSV to Excel Converter', slug: 'csv-to-excel', desc: 'Convert CSV to XLSX. Batch processing supported.', isLive: false, keyword: 'convert csv to excel free' },
+      { name: 'Excel Formula Builder', slug: 'excel-formula-builder', desc: 'Build Excel formulas easily. No coding needed.', isLive: false, keyword: 'excel formula builder free' },
+      { name: 'Remove Empty Rows', slug: 'remove-empty-rows', desc: 'Clean Excel data by removing empty rows & columns.', isLive: false, keyword: 'remove empty rows excel free' },
+    ],
+  }
+];
+
+export function getCategoryBySlug(slug: string): Category | undefined {
+  return categories.find((c) => c.slug === slug);
+}
