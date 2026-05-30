@@ -19,6 +19,14 @@ const nextConfig = {
       ]
     }
 
+    // Fix: ort.webgpu.bundle uses import.meta which Terser can't minify in CJS context
+    config.module = config.module || {}
+    config.module.rules = config.module.rules || []
+    config.module.rules.push({
+      test: /ort\.webgpu\.bundle\.min\.mjs$/,
+      type: 'javascript/esm',
+    })
+
     return config
   },
 
