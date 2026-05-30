@@ -19,11 +19,24 @@ const nextConfig = {
       ]
     }
 
-    // Fix: ort.webgpu.bundle uses import.meta which Terser can't minify in CJS context
+    // Fix: ort bundles use import.meta which Terser can't minify in CJS context
+    // Disable minimization for all ort .mjs bundles
+    if (!isServer) {
+      const TerserPlugin = config.optimization.minimizer?.find(
+        (p) => p.constructor.name === 'TerserPlugin'
+      )
+      if (TerserPlugin) {
+        const originalExclude = TerserPlugin.options.exclude
+        TerserPlugin.options.exclude = originalExclude
+          ? [originalExclude, /ort.*\.mjs$/]
+          : /ort.*\.mjs$/
+      }
+    }
+
     config.module = config.module || {}
     config.module.rules = config.module.rules || []
     config.module.rules.push({
-      test: /ort\.webgpu\.bundle\.min\.mjs$/,
+      test: /ort.*\.mjs$/,
       type: 'javascript/esm',
     })
 
