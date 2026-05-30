@@ -1,114 +1,94 @@
-import Hero from '@/components/Hero'
-import ToolDescription from '@/components/ToolDescription'
-import Features from '@/components/Features'
-import HowItWorks from '@/components/HowItWorks'
-import CTABanner from '@/components/CTABanner'
 import { Metadata } from 'next'
-import { getCategoryBySlug, categories } from '@/lib/categories'
-import { notFound } from 'next/navigation'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import ImageBgUploaderClient from './ImageBgUploaderClient'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import FAQ from '@/components/FAQ'
+import CTABanner from '@/components/CTABanner'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
-  title: 'Image Background Remover - QuickToolify',
-  description: 'Remove backgrounds from images instantly with our AI-powered online tool',
-  openGraph: {
-    title: 'Image Background Remover - QuickToolify',
-    description: 'Remove backgrounds from images instantly with our AI-powered online tool',
-    url: 'https://quicktoolify.com/image-background-remover',
-    siteName: 'QuickToolify',
-  },
-  alternates: {
-    canonical: '/image-background-remover'
-  }
+  title: 'Image Background Remover - Remove Background from Image Free | QuickToolify',
+  description: 'Remove background from any image instantly with AI. 100% free, no signup required. Supports PNG, JPG & WebP.',
 }
 
 export default function ImageBackgroundRemoverPage() {
-  const toolSlug = 'image-background-remover';
-  const tool = categories.flatMap(cat => cat.tools).find(t => t.slug === toolSlug);
-  
-  if (!tool) {
-    notFound();
-  }
   return (
-    <main className="min-h-screen bg-gradient-to-b from-white to-gray-50">
-      <Hero 
+    <ToolLayout activeCategorySlug="image-tools">
+      <ToolHeader
         title="Image Background Remover"
-        subtitle="Transform your images with AI-powered precision"
-        ctaText="Remove Background"
-        image={{
-          src: '/images/tool-hero-removebg.png',
-          alt: 'Image Background Removal Tool Interface'
-        }}
-        variant="dark"
-      />
-      
-      <ToolDescription 
-        title="AI-Powered Image Background Removal"
-        description="Our advanced AI tool automatically detects and removes backgrounds from any image in seconds. Perfect for product photos, portraits, or any image that needs a clean, professional look."
-        points={[
-          "Smart AI detection for precise removal",
-          "No manual editing required",
-          "Supports PNG and JPEG formats",
-          "100% free, no registration needed"
-        ]}
-        ctaText="Try It Free"
-        image={{
-          src: '/images/tool-description-removebg.png',
-          alt: 'Image example showing before and after background removal'
-        }}
-        reverse
+        subtitle="Remove backgrounds from any image instantly with AI-powered precision."
+        description="100% free, no signup required. Supports PNG, JPG & WebP."
+        rating={4.9}
+        reviews="10.2K+ Reviews"
+        category="Image Tools"
+        categorySlug="image-tools"
+        slug="image-background-remover"
+        iconBg="#dbeafe"
+        iconColor="#3b82f6"
       />
 
-      <Features 
-        title="Advanced Features"
-        items={[
-          {
-            title: "Automatic Processing",
-            description: "Watch as our AI intelligently identifies and separates foreground objects from the background",
-            icon: "Auto"
-          },
-          {
-            title: "Quality Preservation",
-            description: "Maintains original image quality while removing backgrounds with pixel-perfect accuracy",
-            icon: "Quality"
-          },
-          {
-            title: "Fast Results",
-            description: "Get professional results in seconds regardless of image complexity",
-            icon: "Speed"
-          },
-          {
-            title: "Multiple Formats",
-            description: "Download your cleaned images in PNG with transparent background or JPG format",
-            icon: "Formats"
-          }
-        ]}
-      />
+      <SimpleAdSlots position="top" />
 
-      <HowItWorks 
+      {/* Client uploader — handles file selection + redirect to processing */}
+      <ImageBgUploaderClient />
+
+      {/* Ad above How It Works */}
+      <SimpleAdSlots position="between" />
+
+      <HowItWorks
         title="How It Works"
+        subtitle="3 simple steps"
         steps={[
-          {
-            title: "Upload Image",
-            description: "Drag and drop your image or select from your device",
-            number: "01"
-          },
-          {
-            title: "AI Processing",
-            description: "Our AI analyzes and removes the background automatically",
-            number: "02"
-          },
-          {
-            title: "Download Result",
-            description: "Get your professional transparent-background image instantly",
-            number: "03"
-          }
+          { number: '1', title: 'Upload', description: 'Upload your image file' },
+          { number: '2', title: 'Remove BG', description: 'AI removes the background' },
+          { number: '3', title: 'Download', description: 'Download transparent PNG' },
         ]}
       />
 
-      <CTABanner 
-        title="Ready To Transform Your Images?"
-        ctaText="Start Removing Backgrounds Now"
+      <WhyChoose
+        title="Why Choose Our Image Background Remover?"
+        features={[
+          { title: 'AI-Powered Accuracy', description: 'Smart AI detects edges with pixel-perfect precision' },
+          { title: 'Instant Results', description: 'Background removed in seconds, not minutes' },
+          { title: 'Transparent PNG Output', description: 'Download clean PNG with transparent background' },
+          { title: 'No Limits', description: 'Remove backgrounds from as many images as you want' },
+        ]}
       />
-    </main>
+
+      <SimpleAdSlots position="middle" />
+
+      <RelatedTools
+        title="More Image Tools You'll Love"
+        tools={[
+          { name: 'Image Compressor', description: 'Compress images without losing quality', slug: 'image-compressor' },
+          { name: 'Image Resizer', description: 'Resize images to any dimension', slug: 'image-resizer' },
+          { name: 'JPG to PNG Converter', description: 'Convert JPG images to PNG format', slug: 'jpg-to-png' },
+          { name: 'PNG to JPG Converter', description: 'Convert PNG images to JPG format', slug: 'png-to-jpg' },
+          { name: 'Image Cropper', description: 'Crop images to any size or ratio', slug: 'image-cropper' },
+          { name: 'Add Watermark', description: 'Add text or image watermark to photos', slug: 'add-watermark' },
+        ]}
+      />
+
+      {/* Ad above FAQ */}
+      <SimpleAdSlots position="between" />
+
+      <FAQ
+        title="Frequently Asked Questions"
+        subtitle="Find answers to common questions about Image Background Remover"
+        faqs={[
+          { question: 'Is this Image Background Remover really free?', answer: 'Yes, completely free with no hidden charges or limits.' },
+          { question: 'What image formats are supported?', answer: 'We support PNG, JPG, JPEG, and WebP formats.' },
+          { question: 'Is my image data secure?', answer: 'Your images are processed entirely in your browser — they never leave your device.' },
+          { question: 'Do I need to create an account?', answer: 'No account required. Just upload your image and remove the background.' },
+          { question: 'What format will the output be in?', answer: 'The result is downloaded as a transparent PNG file.' },
+          { question: 'Can I remove backgrounds from product photos?', answer: 'Yes! Our AI works great on product photos, portraits, logos, and more.' },
+        ]}
+      />
+
+      <CTABanner />
+    </ToolLayout>
   )
 }

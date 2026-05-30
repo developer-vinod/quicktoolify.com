@@ -1,5 +1,3 @@
-import type { Tool } from '@/types';
-
 export interface Tool {
   name: string;
   slug: string;
@@ -57,8 +55,9 @@ export const categories: Category[] = [
     desc: 'Convert, merge, split, compress & edit PDF files online free. No installation needed.',
     color: '#8b5cf6',
     bg: '#ede9fe',
-    count: '7',
+    count: '8',
     tools: [
+      { name: 'PDF to Word Converter', slug: 'pdf-to-word-converter', desc: 'Convert PDF files to editable Word documents in seconds. 100% free, secure & easy to use.', isLive: true, badge: 'LIVE', keyword: 'convert pdf to word free online' },
       { name: 'PDF to JPG Converter', slug: 'pdf-to-jpg', desc: 'Convert PDF pages to high-quality JPG images. Download as ZIP.', isLive: false, keyword: 'convert pdf to jpg free online' },
       { name: 'JPG to PDF Converter', slug: 'jpg-to-pdf', desc: 'Convert JPG images to PDF document. Merge multiple images into one PDF.', isLive: false, keyword: 'convert jpg to pdf free online' },
       { name: 'PDF Compressor', slug: 'pdf-compressor', desc: 'Compress PDF file size. Reduce PDF without losing quality.', isLive: false, keyword: 'compress pdf file size free' },

@@ -27,7 +27,7 @@ export default function Hero() {
             </div>
 
             <h1 className="hero-heading">
-              150+ Free<br />
+              211+ Free<br />
               <span className="hero-purple">AI-Powered</span> Tools
             </h1>
 
