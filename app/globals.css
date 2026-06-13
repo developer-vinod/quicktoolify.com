@@ -1303,11 +1303,17 @@ button, input { font: inherit; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 0;
+  padding: 0.4rem 0;
+  background: transparent;
+  gap: 0.25rem;
+  overflow: hidden;
+}
+/* Only show background/border when an ad iframe actually loads inside */
+.ad-strip:has(iframe) {
   background: #f8f9fc;
   border-top: 1px solid rgba(99,102,241,0.07);
   border-bottom: 1px solid rgba(99,102,241,0.07);
-  gap: 0.3rem;
+  padding: 0.6rem 0;
 }
 .ad-label {
   font-size: 0.62rem;
@@ -1315,10 +1321,19 @@ button, input { font: inherit; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 500;
+  /* Hide label when no ad content is present */
+  display: none;
 }
-.ad-728-strip    { min-height: 106px; }
-.ad-300-strip    { min-height: 266px; }
-.ad-native-strip { min-height: 120px; padding: 1rem 0; }
+.ad-strip:has(iframe) .ad-label {
+  display: block;
+}
+/* Remove fixed min-heights so empty strips take no space */
+.ad-728-strip    { min-height: 0; }
+.ad-300-strip    { min-height: 0; }
+.ad-native-strip { min-height: 0; padding: 0; }
+.ad-728-strip:has(iframe)    { min-height: 106px; }
+.ad-300-strip:has(iframe)    { min-height: 266px; }
+.ad-native-strip:has(iframe) { min-height: 120px; padding: 1rem 0; }
 
 /* ═══════════════════════════════════════
    RESPONSIVE
@@ -3871,11 +3886,16 @@ button, input { font: inherit; }
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  padding: 0;
+  background: transparent;
+  width: 100%;
+  overflow: hidden;
+}
+.simple-ad-wrap:has(iframe) {
   padding: 8px 0;
   background: #f8f9fc;
   border-top: 1px solid rgba(99,102,241,0.06);
   border-bottom: 1px solid rgba(99,102,241,0.06);
-  width: 100%;
 }
 .simple-ad-label {
   font-size: 0.58rem;
@@ -3883,15 +3903,19 @@ button, input { font: inherit; }
   color: #94a3b8;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  display: none;
+}
+.simple-ad-wrap:has(iframe) .simple-ad-label {
+  display: block;
 }
 .simple-ad-728-box {
   width: 728px;
   max-width: 100%;
-  min-height: 90px;
-  height: 90px; /* explicit height so iframe renders correctly */
+  min-height: 0;
   overflow: visible;
   position: relative;
 }
+.simple-ad-728-box:has(iframe) { min-height: 90px; height: 90px; }
 /* iframe injected by ad network */
 .simple-ad-728-box iframe {
   width: 728px !important;
@@ -3902,13 +3926,13 @@ button, input { font: inherit; }
 }
 .simple-ad-native-box {
   width: 100%;
-  min-height: 100px;
+  min-height: 0;
   overflow: visible;
 }
+.simple-ad-native-box:has(iframe) { min-height: 100px; }
 /* between variant */
-.simple-ad-between {
-  background: #f8f9fc;
-}
+.simple-ad-between { background: transparent; }
+.simple-ad-between:has(iframe) { background: #f8f9fc; }
 
 /* ═══════════════════════════════════════════════════════
    TOOL AD SLOTS — processing/result pages
@@ -3919,6 +3943,7 @@ button, input { font: inherit; }
   align-items: center;
   gap: 4px;
   width: 100%;
+  overflow: hidden;
 }
 .tad-label {
   font-size: 0.58rem;
@@ -3926,13 +3951,18 @@ button, input { font: inherit; }
   color: #94a3b8;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  display: none;
 }
+.tad-wrap:has(iframe) .tad-label { display: block; }
 .tad-container {
   overflow: visible;
 }
+/* Remove fixed min-heights on empty containers */
+.tad-container { min-height: 0 !important; }
 
 /* 728×90 */
-.tad-728 { padding: 6px 0; }
+.tad-728 { padding: 0; }
+.tad-728:has(iframe) { padding: 6px 0; }
 .tad-728 .tad-container { width: 728px; max-width: 100%; min-height: 90px; height: 90px; }
 .tad-728 .tad-container iframe { width: 728px !important; max-width: 100% !important; height: 90px !important; border: none !important; display: block !important; }
 

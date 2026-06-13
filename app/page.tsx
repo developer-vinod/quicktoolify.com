@@ -2,24 +2,15 @@ import Hero from '../components/Hero';
 import Sections from '../components/Sections';
 import Sections2 from '../components/Sections2';
 import {
-  VignetteAd,
-  InPagePushAd,
-  SocialBarAd,
   StickyLeftAd,
   StickyRightAd,
   Banner728,
-  Banner300,
   NativeBanner,
 } from '../components/AdSlots';
 
 export default function HomePage() {
   return (
     <main>
-      {/* ── Global background ads ── */}
-      <VignetteAd />
-      <InPagePushAd />
-      <SocialBarAd />
-
       {/* ── Sticky left + right skyscrapers ── */}
       <StickyLeftAd />
       <StickyRightAd />
@@ -33,22 +24,13 @@ export default function HomePage() {
       {/* 2. Sections (comparison, how it works, why, all-in-one) */}
       <Sections />
 
-      {/* After Sections — Native (blends with content) */}
-      <NativeBanner label="after-sections" />
-
-      {/* Between sections — 300x250 rectangle */}
-      <Banner300 label="mid-1" />
+      {/* Between sections — Native (blends with content, high CTR) */}
+      <NativeBanner label="mid" />
 
       {/* 3. Sections2 (pricing, categories, what can you do, faq, cta) */}
       <Sections2 />
 
-      {/* After Sections2 — Leaderboard */}
-      <Banner728 label="after-sections2" />
-
-      {/* Native banner mid-page */}
-      <NativeBanner label="after-sections2-native" />
-
-      {/* Bottom leaderboard — last impression */}
+      {/* Bottom leaderboard */}
       <Banner728 label="bottom" />
     </main>
   );
