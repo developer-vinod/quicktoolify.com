@@ -1,8 +1,6 @@
-import Header from '../components/Header';
 import Hero from '../components/Hero';
 import Sections from '../components/Sections';
 import Sections2 from '../components/Sections2';
-import Footer from '../components/Footer';
 import {
   VignetteAd,
   InPagePushAd,
@@ -25,8 +23,6 @@ export default function HomePage() {
       {/* ── Sticky left + right skyscrapers ── */}
       <StickyLeftAd />
       <StickyRightAd />
-
-      <Header />
 
       {/* 1. Hero */}
       <Hero />
@@ -51,9 +47,6 @@ export default function HomePage() {
 
       {/* Native banner mid-page */}
       <NativeBanner label="after-sections2-native" />
-
-      {/* 4. Footer */}
-      <Footer />
 
       {/* Bottom leaderboard — last impression */}
       <Banner728 label="bottom" />

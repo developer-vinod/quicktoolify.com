@@ -1,6 +1,4 @@
 import { categories, getCategoryBySlug } from '../../../lib/categories';
-import Header from '../../../components/Header';
-import Footer from '../../../components/Footer';
 import { notFound } from 'next/navigation';
 
 export async function generateStaticParams() {
@@ -25,7 +23,6 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
 
   return (
     <>
-      <Header />
       <main className="cat-page-main">
 
         {/* ── HERO BANNER ── */}
@@ -136,7 +133,6 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         </section>
 
       </main>
-      <Footer />
     </>
   );
 }
