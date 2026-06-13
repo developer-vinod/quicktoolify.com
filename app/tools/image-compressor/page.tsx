@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
-import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
+import ImageCompressorClient from './ImageCompressorClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
@@ -90,13 +90,7 @@ export default function ImageCompressorPage() {
 
         <SimpleAdSlots position="top" />
 
-        <ImageToolUploaderClient
-          toolSlug="image-compressor"
-          toolName="Image Compressor"
-          outputExt="jpg"
-          actionLabel="Compress Image"
-          accentColor="#16a34a"
-        />
+        <ImageCompressorClient />
 
         <SimpleAdSlots position="between" />
 

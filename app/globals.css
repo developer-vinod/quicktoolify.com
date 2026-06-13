@@ -4649,3 +4649,83 @@ button, input { font: inherit; }
   .tool-seo-section { padding: 1.3rem 1.1rem; }
   .tool-seo-section h2 { font-size: 1.05rem; }
 }
+
+/* ═══════════════════════════════════════════════════════
+   IMAGE COMPRESSOR UI
+═══════════════════════════════════════════════════════ */
+.ic-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.5rem;
+  margin: 1.2rem 0;
+}
+@media (max-width: 860px) { .ic-layout { grid-template-columns: 1fr; } }
+
+.ic-preview-col { display: flex; flex-direction: column; }
+.ic-preview-box {
+  position: relative; border-radius: 14px; overflow: hidden;
+  border: 1.5px solid rgba(99,102,241,0.12); background: #f8f9ff;
+  min-height: 200px; display: flex; align-items: center; justify-content: center;
+}
+.ic-preview-img { max-width: 100%; max-height: 280px; object-fit: contain; display: block; }
+.ic-preview-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(15,23,42,0.65));
+  padding: 1.5rem 0.75rem 0.5rem; text-align: center;
+  font-size: 0.7rem; color: white; font-weight: 600;
+}
+
+/* Estimate card */
+.ic-estimate-card {
+  background: #f0fdf4; border: 1.5px solid rgba(22,163,74,0.15);
+  border-radius: 12px; padding: 0.9rem 1rem; margin-top: 0.7rem;
+}
+.ic-est-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.ic-est-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ic-est-label { font-size: 0.68rem; color: #64748b; font-weight: 600; text-transform: uppercase; }
+.ic-est-val { font-size: 0.95rem; font-weight: 800; }
+.ic-est-orig { color: #ef4444; }
+.ic-est-new  { color: #16a34a; }
+.ic-savings-bar-wrap { height: 6px; background: #dcfce7; border-radius: 999px; overflow: hidden; margin-bottom: 0.4rem; }
+.ic-savings-bar { height: 100%; background: linear-gradient(90deg,#16a34a,#22c55e); border-radius: 999px; transition: width 0.4s ease; }
+.ic-savings-text { font-size: 0.75rem; color: #16a34a; font-weight: 700; text-align: center; }
+
+.ic-controls-col { display: flex; flex-direction: column; gap: 1rem; }
+
+/* Quality block */
+.ic-quality-block { display: flex; flex-direction: column; gap: 0.7rem; }
+.ic-quality-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+.ic-quality-presets { display: flex; gap: 0.3rem; }
+.ic-preset-btn {
+  padding: 0.25rem 0.6rem; border-radius: 8px; font-size: 0.72rem; font-weight: 700;
+  border: 1.5px solid rgba(255,255,255,0.15); background: #2a3040; color: #94a3b8; cursor: pointer; transition: all 0.15s;
+}
+.ic-preset-active { color: white !important; }
+.ic-preset-btn:hover { border-color: #16a34a; color: #16a34a; }
+
+.ic-slider-row { display: flex; align-items: center; gap: 0.7rem; }
+.ic-slider-label { font-size: 0.75rem; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
+.ic-slider-hints { display: flex; justify-content: space-between; font-size: 0.66rem; color: #4b5675; margin-top: -4px; }
+
+.ic-fmt-hint { font-size: 0.74rem; color: #64748b; margin-top: 0.3rem; }
+
+/* Target size */
+.ic-target-desc { font-size: 0.78rem; color: #94a3b8; margin-bottom: 0.6rem; }
+.ic-target-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.ic-target-quick {
+  padding: 0.3rem 0.65rem; border-radius: 8px; font-size: 0.75rem; font-weight: 700;
+  border: 1.5px solid rgba(255,255,255,0.08); background: #2a3040; color: #94a3b8; cursor: pointer; transition: all 0.15s;
+}
+.ic-target-quick:hover { border-color: #16a34a; color: #16a34a; }
+.ic-target-quick-active { background: rgba(22,163,74,0.15); border-color: #16a34a; color: #16a34a; }
+
+/* Compress button */
+.ic-compress-btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  width: 100%; padding: 0.9rem 1.5rem; border-radius: 12px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: white; font-size: 1rem; font-weight: 700; border: none; cursor: pointer;
+  box-shadow: 0 6px 20px -4px rgba(22,163,74,0.45);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.ic-compress-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px -4px rgba(22,163,74,0.55); }

@@ -43,7 +43,33 @@ async function processImage(
       switch (slug) {
         case 'image-compressor': {
           ctx.drawImage(img, 0, 0)
-          canvas.toBlob(b => fromBlob(b, reject, resolve, 'compress failed'), 'image/jpeg', 0.75)
+          const compQuality = (extra.quality ?? 80) / 100
+          const targetBytes = (() => {
+            try { const v = sessionStorage.getItem('qt_target_bytes'); return v ? parseInt(v) : 0 } catch { return 0 }
+          })()
+          const mime = outputExt === 'png' ? 'image/png' : outputExt === 'webp' ? 'image/webp' : 'image/jpeg'
+
+          if (targetBytes > 0 && mime !== 'image/png') {
+            // Binary search quality to hit target size
+            let lo = 0.1, hi = 1.0, best: Blob | null = null
+            const tryQuality = (q: number): Promise<Blob | null> =>
+              new Promise(res => canvas.toBlob(b => res(b), mime, q))
+
+            ;(async () => {
+              for (let i = 0; i < 8; i++) {
+                const mid = (lo + hi) / 2
+                const blob = await tryQuality(mid)
+                if (!blob) break
+                best = blob
+                if (blob.size <= targetBytes) { lo = mid } else { hi = mid }
+                if (Math.abs(blob.size - targetBytes) / targetBytes < 0.05) break
+              }
+              if (best) fromBlob(best, reject, resolve, 'compress failed')
+              else canvas.toBlob(b => fromBlob(b, reject, resolve, 'compress failed'), mime, compQuality)
+            })()
+          } else {
+            canvas.toBlob(b => fromBlob(b, reject, resolve, 'compress failed'), mime, compQuality)
+          }
           break
         }
         case 'image-resizer': {
