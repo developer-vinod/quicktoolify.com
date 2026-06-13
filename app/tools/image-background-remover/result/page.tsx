@@ -51,23 +51,14 @@ export default function ResultPage() {
 
   return (
     <div className="result-page">
-      {/* Header */}
-      <header className="proc-header">
-        <div className="container proc-header-inner">
-          <Link href="/" className="proc-brand">
-            <div className="proc-brand-logo">Q</div>
-            <span><span className="proc-brand-q">Quick</span><span className="proc-brand-t">Toolify</span></span>
-          </Link>
-          <nav className="proc-breadcrumb">
-            <Link href="/">Home</Link><span>›</span>
-            <Link href="/category/image-tools">Image Tools</Link><span>›</span>
-            <Link href="/tools/image-background-remover">Image Background Remover</Link><span>›</span>
-            <span className="proc-bc-active">Result</span>
-          </nav>
-        </div>
-      </header>
-
       <main className="result-main container">
+        {/* Breadcrumb */}
+        <nav className="proc-breadcrumb proc-breadcrumb-top">
+          <Link href="/">Home</Link><span>›</span>
+          <Link href="/category/image-tools">Image Tools</Link><span>›</span>
+          <Link href="/tools/image-background-remover">Image Background Remover</Link><span>›</span>
+          <span className="proc-bc-active">Result</span>
+        </nav>
 
         {/* Hero */}
         <div className="result-hero">

@@ -3500,6 +3500,7 @@ button, input { font: inherit; }
 .proc-bc-active { color: var(--dark); font-weight: 600; }
 
 .proc-main { padding: 2rem 0 3rem; }
+.proc-breadcrumb-top { margin-bottom: 1rem; }
 
 .proc-hero { text-align: center; margin-bottom: 1.5rem; }
 .proc-hero-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; color: var(--dark); margin-bottom: 0.4rem; }

@@ -87,21 +87,12 @@ export default function GenericProcessingPage() {
 
   return (
     <div className="proc-page">
-      {/* Minimal header for processing pages */}
-      <header className="proc-header">
-        <div className="container proc-header-inner">
-          <Link href="/" className="proc-brand">
-            <div className="proc-brand-logo">Q</div>
-            <span><span className="proc-brand-q">Quick</span><span className="proc-brand-t">Toolify</span></span>
-          </Link>
-          <nav className="proc-breadcrumb">
-            <Link href="/">Home</Link><span>›</span>
-            <span className="proc-bc-active">Processing</span>
-          </nav>
-        </div>
-      </header>
-
       <main className="proc-main container">
+        {/* Breadcrumb */}
+        <nav className="proc-breadcrumb proc-breadcrumb-top">
+          <Link href="/">Home</Link><span>›</span>
+          <span className="proc-bc-active">Processing</span>
+        </nav>
         <div className="proc-hero">
           <h1 className="proc-hero-title">Your File is Being Processed <span className="proc-sparkle">✦</span></h1>
           <p className="proc-hero-sub">Hang tight! Our AI is working its magic on your file.</p>
