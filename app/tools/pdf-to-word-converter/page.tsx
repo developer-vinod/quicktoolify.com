@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
-import ToolUploader from '@/components/ToolUploader'
+import PdfToWordUploaderClient from './PdfToWordUploaderClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
@@ -32,14 +32,8 @@ export default function PDFToWordConverterPage() {
 
       <SimpleAdSlots position="top" />
 
-      <ToolUploader
-        title="Upload Your PDF File"
-        subtitle="Drag & drop your PDF file here or click to browse"
-        maxFileSize="50MB"
-        accept=".pdf"
-        acceptLabel="PDF"
-        buttonLabel="Choose PDF File"
-      />
+      {/* Client uploader — handles file selection + redirect to processing */}
+      <PdfToWordUploaderClient />
 
       {/* Ad above How It Works */}
       <SimpleAdSlots position="between" />

@@ -2816,6 +2816,84 @@ button, input { font: inherit; }
   transform: translateY(-1px);
   box-shadow: 0 8px 24px -4px rgba(99,102,241,0.55);
 }
+/* Red variant for PDF tools */
+.uploader-btn-red {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 6px 20px -4px rgba(239,68,68,0.45);
+}
+.uploader-btn-red:hover {
+  box-shadow: 0 8px 24px -4px rgba(239,68,68,0.55);
+}
+/* PDF icon inside uploader preview */
+.uploader-pdf-wrap {
+  background: #fff5f5;
+  border: 2px dashed #fca5a5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 140px;
+  border-radius: 16px;
+  position: relative;
+}
+.uploader-pdf-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.uploader-pdf-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #ef4444;
+  letter-spacing: 0.1em;
+}
+/* PTW result preview card */
+.ptw-preview-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: #f8faff;
+  border: 1.5px solid rgba(99,102,241,0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin: 1.2rem 0;
+}
+.ptw-preview-from, .ptw-preview-to {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ptw-file-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+}
+.ptw-pdf-icon  { background: #fee2e2; }
+.ptw-docx-icon { background: #dbeafe; }
+.ptw-file-icon span {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.ptw-pdf-icon  span { color: #ef4444; }
+.ptw-docx-icon span { color: #2563eb; }
+.ptw-file-name {
+  font-size: 0.75rem;
+  color: #64748b;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+.ptw-preview-arrow { flex-shrink: 0; }
+/* pdl-red for processing detail card */
+.pdl-red { background: #fee2e2; color: #ef4444; }
 
 .uploader-file-icon {
   width: 4rem;
