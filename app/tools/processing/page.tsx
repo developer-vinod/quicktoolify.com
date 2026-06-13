@@ -22,9 +22,15 @@ const MIN_DISPLAY_MS = 5000
 ───────────────────────────────────────── */
 async function processImage(
   slug: string,
-  fileData: string,      // base64 data URL
+  fileData: string,
   outputExt: string,
-): Promise<string> {
+): Promise<{ url: string; size: number }> {
+  // helper: resolve blob → { url, size }
+  const fromBlob = (b: Blob | null, reject: (e: Error) => void, resolve: (v: { url: string; size: number }) => void, msg: string) => {
+    if (!b) return reject(new Error(msg))
+    resolve({ url: URL.createObjectURL(b), size: b.size })
+  }
+
   return new Promise((resolve, reject) => {
     const img = new Image()
     img.onload = () => {
@@ -34,17 +40,11 @@ async function processImage(
       const ctx = canvas.getContext('2d')!
 
       switch (slug) {
-        /* ── Compress: re-encode at 0.75 quality ── */
         case 'image-compressor': {
           ctx.drawImage(img, 0, 0)
-          canvas.toBlob(b => {
-            if (!b) return reject(new Error('compress failed'))
-            resolve(URL.createObjectURL(b))
-          }, 'image/jpeg', 0.75)
+          canvas.toBlob(b => fromBlob(b, reject, resolve, 'compress failed'), 'image/jpeg', 0.75)
           break
         }
-
-        /* ── Resize: scale down to max 1280px while keeping aspect ratio ── */
         case 'image-resizer': {
           const MAX = 1280
           let w = img.naturalWidth, h = img.naturalHeight
@@ -54,36 +54,21 @@ async function processImage(
           }
           canvas.width = w; canvas.height = h
           ctx.drawImage(img, 0, 0, w, h)
-          canvas.toBlob(b => {
-            if (!b) return reject(new Error('resize failed'))
-            resolve(URL.createObjectURL(b))
-          }, 'image/jpeg', 0.92)
+          canvas.toBlob(b => fromBlob(b, reject, resolve, 'resize failed'), 'image/jpeg', 0.92)
           break
         }
-
-        /* ── JPG → PNG ── */
         case 'jpg-to-png': {
           ctx.drawImage(img, 0, 0)
-          canvas.toBlob(b => {
-            if (!b) return reject(new Error('convert failed'))
-            resolve(URL.createObjectURL(b))
-          }, 'image/png')
+          canvas.toBlob(b => fromBlob(b, reject, resolve, 'convert failed'), 'image/png')
           break
         }
-
-        /* ── PNG → JPG (white background) ── */
         case 'png-to-jpg': {
           ctx.fillStyle = '#ffffff'
           ctx.fillRect(0, 0, canvas.width, canvas.height)
           ctx.drawImage(img, 0, 0)
-          canvas.toBlob(b => {
-            if (!b) return reject(new Error('convert failed'))
-            resolve(URL.createObjectURL(b))
-          }, 'image/jpeg', 0.92)
+          canvas.toBlob(b => fromBlob(b, reject, resolve, 'convert failed'), 'image/jpeg', 0.92)
           break
         }
-
-        /* ── Image → PDF (using pdf-lib) ── */
         case 'image-to-pdf': {
           ;(async () => {
             try {
@@ -91,23 +76,18 @@ async function processImage(
               const pdfDoc = await PDFDocument.create()
               const imgBytes = await fetch(fileData).then(r => r.arrayBuffer())
               const mimeType = fileData.split(';')[0].split(':')[1]
-              let embedded
-              if (mimeType === 'image/png') {
-                embedded = await pdfDoc.embedPng(imgBytes)
-              } else {
-                embedded = await pdfDoc.embedJpg(imgBytes)
-              }
+              const embedded = mimeType === 'image/png'
+                ? await pdfDoc.embedPng(imgBytes)
+                : await pdfDoc.embedJpg(imgBytes)
               const page = pdfDoc.addPage([embedded.width, embedded.height])
               page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height })
               const pdfBytes = await pdfDoc.save()
               const blob = new Blob([pdfBytes], { type: 'application/pdf' })
-              resolve(URL.createObjectURL(blob))
+              resolve({ url: URL.createObjectURL(blob), size: blob.size })
             } catch (e) { reject(e) }
           })()
           break
         }
-
-        /* ── PDF → Image (render first page via pdfjs) ── */
         case 'pdf-to-image': {
           ;(async () => {
             try {
@@ -119,83 +99,41 @@ async function processImage(
               const bytes = new Uint8Array(binary.length)
               for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
               const pdf = await pdfjsLib.getDocument({ data: bytes }).promise
-              const page = await pdf.getPage(1)
-              const vp = page.getViewport({ scale: 2 })
-              const c = document.createElement('canvas')
-              c.width = vp.width; c.height = vp.height
-              const renderCtx = c.getContext('2d')!
-              // pdfjs v4+ requires 'canvas' key; fallback to 'canvasContext' for older builds
-              await page.render({ canvasContext: renderCtx, canvas: c, viewport: vp } as any).promise
-              c.toBlob(b => {
-                if (!b) return reject(new Error('render failed'))
-                resolve(URL.createObjectURL(b))
-              }, 'image/jpeg', 0.92)
+              const pg  = await pdf.getPage(1)
+              const vp  = pg.getViewport({ scale: 2 })
+              const c   = document.createElement('canvas')
+              c.width   = vp.width; c.height = vp.height
+              await pg.render({ canvasContext: c.getContext('2d')!, canvas: c, viewport: vp } as any).promise
+              c.toBlob(b => fromBlob(b, reject, resolve, 'render failed'), 'image/jpeg', 0.92)
             } catch (e) { reject(e) }
           })()
           break
         }
-
-        /* ── Image Cropper: centre-crop to square ── */
         case 'image-cropper': {
           const size = Math.min(img.naturalWidth, img.naturalHeight)
           canvas.width = size; canvas.height = size
-          const ox = (img.naturalWidth  - size) / 2
-          const oy = (img.naturalHeight - size) / 2
-          ctx.drawImage(img, ox, oy, size, size, 0, 0, size, size)
-          canvas.toBlob(b => {
-            if (!b) return reject(new Error('crop failed'))
-            resolve(URL.createObjectURL(b))
-          }, 'image/jpeg', 0.92)
+          ctx.drawImage(img, (img.naturalWidth - size) / 2, (img.naturalHeight - size) / 2, size, size, 0, 0, size, size)
+          canvas.toBlob(b => fromBlob(b, reject, resolve, 'crop failed'), 'image/jpeg', 0.92)
           break
         }
-
-        /* ── AI Image Upscaler: 2× via canvas interpolation ── */
         case 'ai-image-upscaler': {
-          const scale = 2
-          canvas.width  = img.naturalWidth  * scale
-          canvas.height = img.naturalHeight * scale
+          canvas.width  = img.naturalWidth  * 2
+          canvas.height = img.naturalHeight * 2
           ctx.imageSmoothingEnabled = true
           ctx.imageSmoothingQuality = 'high'
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-          canvas.toBlob(b => {
-            if (!b) return reject(new Error('upscale failed'))
-            resolve(URL.createObjectURL(b))
-          }, 'image/png')
+          canvas.toBlob(b => fromBlob(b, reject, resolve, 'upscale failed'), 'image/png')
           break
         }
-
-        /* ── HEIC → JPG: convert via canvas (browser reads HEIC on Safari/iOS) ── */
-        case 'heic-to-jpg': {
-          ctx.fillStyle = '#ffffff'
-          ctx.fillRect(0, 0, canvas.width, canvas.height)
-          ctx.drawImage(img, 0, 0)
-          canvas.toBlob(b => {
-            if (!b) return reject(new Error('convert failed'))
-            resolve(URL.createObjectURL(b))
-          }, 'image/jpeg', 0.92)
-          break
-        }
-
-        /* ── WebP Converter: to JPG ── */
-        case 'webp-converter': {
-          ctx.fillStyle = '#ffffff'
-          ctx.fillRect(0, 0, canvas.width, canvas.height)
-          ctx.drawImage(img, 0, 0)
-          canvas.toBlob(b => {
-            if (!b) return reject(new Error('convert failed'))
-            resolve(URL.createObjectURL(b))
-          }, 'image/jpeg', 0.92)
-          break
-        }
-
-        /* ── Default: just re-export the image ── */
+        case 'heic-to-jpg':
+        case 'webp-converter':
         default: {
+          ctx.fillStyle = '#ffffff'
+          ctx.fillRect(0, 0, canvas.width, canvas.height)
           ctx.drawImage(img, 0, 0)
           const outMime = outputExt === 'png' ? 'image/png' : 'image/jpeg'
-          canvas.toBlob(b => {
-            if (!b) return reject(new Error('export failed'))
-            resolve(URL.createObjectURL(b!))
-          }, outMime, 0.92)
+          canvas.toBlob(b => fromBlob(b, reject, resolve, 'convert failed'), outMime, 0.92)
+          break
         }
       }
     }
@@ -243,12 +181,13 @@ export default function GenericProcessingPage() {
       setStepIndex(i => Math.min(i + 1, STEPS.length - 1))
     }, MIN_DISPLAY_MS / STEPS.length)
 
-    const finish = (url: string) => {
+    const finish = (url: string, outputSize: number) => {
       if (doneRef.current) return
       doneRef.current = true
       clearInterval(prog)
       clearInterval(step)
       sessionStorage.setItem('qt_result_url', url)
+      sessionStorage.setItem('qt_result_size', String(outputSize))
       sessionStorage.setItem('qt_result_ready', '1')
 
       const elapsed  = Date.now() - startRef.current
@@ -261,7 +200,7 @@ export default function GenericProcessingPage() {
 
     // Run the actual processing
     processImage(slug, fileData, outputExt)
-      .then(url => finish(url))
+      .then(({ url, size }) => finish(url, size))
       .catch(err => {
         console.error(err)
         clearInterval(prog)

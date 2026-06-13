@@ -2,17 +2,21 @@
 import { useEffect, useRef } from 'react'
 
 export default function StickySkyscraper() {
-  const leftRef  = useRef<HTMLDivElement>(null)
-  const rightRef = useRef<HTMLDivElement>(null)
+  const leftRef   = useRef<HTMLDivElement>(null)
+  const rightRef  = useRef<HTMLDivElement>(null)
   const leftLoaded  = useRef(false)
   const rightLoaded = useRef(false)
 
   useEffect(() => {
-    const inject = (el: HTMLDivElement | null, loadedRef: React.MutableRefObject<boolean>) => {
+    const inject = (
+      el: HTMLDivElement | null,
+      loadedRef: React.MutableRefObject<boolean>,
+      side: 'left' | 'right'
+    ) => {
       if (!el || loadedRef.current) return
       loadedRef.current = true
 
-      // Inline script sets atOptions synchronously
+      // Each ad slot needs its own atOptions set immediately before invoke.js
       const inline = document.createElement('script')
       inline.textContent = `
         window.atOptions = {
@@ -31,20 +35,25 @@ export default function StickySkyscraper() {
       el.appendChild(invoke)
     }
 
-    // Sticky ads are always visible — load immediately
-    inject(leftRef.current, leftLoaded)
-    inject(rightRef.current, rightLoaded)
+    // Small delay so page layout is settled before injecting
+    const t = setTimeout(() => {
+      inject(leftRef.current,  leftLoaded,  'left')
+      // Right ad needs a small offset so both don't race for atOptions
+      setTimeout(() => inject(rightRef.current, rightLoaded, 'right'), 300)
+    }, 500)
+
+    return () => clearTimeout(t)
   }, [])
 
   return (
     <>
       <div className="sky-wrap sky-left" aria-hidden="true">
         <p className="sky-label">Ad</p>
-        <div ref={leftRef} className="sky-container" style={{ minHeight: 600, width: 160 }} />
+        <div ref={leftRef} className="sky-container" />
       </div>
       <div className="sky-wrap sky-right" aria-hidden="true">
         <p className="sky-label">Ad</p>
-        <div ref={rightRef} className="sky-container" style={{ minHeight: 600, width: 160 }} />
+        <div ref={rightRef} className="sky-container" />
       </div>
     </>
   )
