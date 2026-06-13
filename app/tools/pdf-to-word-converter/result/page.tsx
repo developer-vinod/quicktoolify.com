@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import ToolAdSlots from '@/components/ToolAdSlots'
 import { getBrandedFilename, triggerDownload } from '@/lib/downloadUtils'
+import StickySkyscraper from '@/components/StickySkyscraper'
+import MotivationalPopup from '@/components/MotivationalPopup'
 
 export default function PdfToWordResultPage() {
   const router = useRouter()
@@ -52,6 +54,9 @@ export default function PdfToWordResultPage() {
 
   return (
     <div className="result-page">
+      <StickySkyscraper />
+      <MotivationalPopup toolName="PDF to Word Converter" />
+
       <main className="result-main container">
         {/* Breadcrumb */}
         <nav className="proc-breadcrumb proc-breadcrumb-top">
@@ -99,10 +104,10 @@ export default function PdfToWordResultPage() {
               <h3 className="result-next-title">More PDF Tools</h3>
               <ul className="result-next-list">
                 {[
-                  { name: 'PDF Compressor',   desc: 'Reduce PDF file size',           slug: 'pdf-compressor',  bg: '#ede9fe', color: '#7c3aed' },
-                  { name: 'PDF Merger',        desc: 'Combine multiple PDFs into one', slug: 'pdf-merger',      bg: '#dbeafe', color: '#2563eb' },
-                  { name: 'PDF Splitter',      desc: 'Split PDF into separate pages',  slug: 'pdf-splitter',    bg: '#dcfce7', color: '#16a34a' },
-                  { name: 'JPG to PDF',        desc: 'Convert images to PDF',          slug: 'jpg-to-pdf',      bg: '#fef3c7', color: '#d97706' },
+                  { name: 'PDF Compressor',  desc: 'Reduce PDF file size',           slug: 'pdf-compressor', bg: '#ede9fe', color: '#7c3aed' },
+                  { name: 'PDF Merger',       desc: 'Combine multiple PDFs into one', slug: 'pdf-merger',     bg: '#dbeafe', color: '#2563eb' },
+                  { name: 'PDF Splitter',     desc: 'Split PDF into separate pages',  slug: 'pdf-splitter',   bg: '#dcfce7', color: '#16a34a' },
+                  { name: 'JPG to PDF',       desc: 'Convert images to PDF',          slug: 'jpg-to-pdf',     bg: '#fef3c7', color: '#d97706' },
                 ].map((t, i) => (
                   <li key={i}>
                     <Link href={`/tools/${t.slug}`} className="result-next-item">
@@ -134,7 +139,7 @@ export default function PdfToWordResultPage() {
               <p className="result-success-sub">Your Word document is ready to download and edit.</p>
             </div>
 
-            {/* PDF → DOCX preview card */}
+            {/* PDF → DOCX visual preview */}
             <div className="ptw-preview-card">
               <div className="ptw-preview-from">
                 <div className="ptw-file-icon ptw-pdf-icon">
@@ -239,14 +244,15 @@ export default function PdfToWordResultPage() {
 
         <ToolAdSlots type="native" className="result-ad-mid" />
 
+        {/* Why users love */}
         <div className="result-why-section">
           <h2 className="result-why-title">Why Users Love <span className="result-why-purple">QuickToolify</span></h2>
           <div className="result-why-grid">
             {[
-              { icon: '⚡', bg: '#dbeafe', title: 'Lightning Fast', desc: 'Most PDFs converted in under 10 seconds.' },
-              { icon: '🎯', bg: '#ede9fe', title: 'High Accuracy', desc: 'Text & layout preserved with precision.' },
-              { icon: '🔒', bg: '#dcfce7', title: '100% Secure', desc: 'Files stay in your browser. Never stored.' },
-              { icon: '💻', bg: '#ffedd5', title: 'Works Anywhere', desc: 'Any device, any browser, always free.' },
+              { icon: '⚡', bg: '#dbeafe', title: 'Lightning Fast',  desc: 'Most PDFs converted in under 10 seconds.' },
+              { icon: '🎯', bg: '#ede9fe', title: 'High Accuracy',   desc: 'Text & layout preserved with precision.' },
+              { icon: '🔒', bg: '#dcfce7', title: '100% Secure',     desc: 'Files stay in your browser. Never stored.' },
+              { icon: '💻', bg: '#ffedd5', title: 'Works Anywhere',  desc: 'Any device, any browser, always free.' },
             ].map((item, i) => (
               <div key={i} className="result-why-card">
                 <div className="result-why-icon" style={{ background: item.bg }}>{item.icon}</div>
@@ -262,12 +268,12 @@ export default function PdfToWordResultPage() {
           <h2 className="result-faq-title">Frequently Asked Questions</h2>
           <div className="result-faq-grid">
             {[
-              { q: 'Is my PDF data secure?', a: 'Yes. Conversion happens entirely in your browser. Your file is never uploaded to any server.' },
-              { q: 'Can I edit the Word document?', a: 'Yes! The .docx file is fully editable in Microsoft Word, Google Docs, LibreOffice, and more.' },
-              { q: 'Do you store my files?', a: 'No. We never store any files. Everything is cleared when you close the tab.' },
-              { q: 'What happens to scanned PDFs?', a: 'Scanned PDFs (image-based) may have limited text extraction. Text-based PDFs work best.' },
-              { q: 'What is the maximum file size?', a: 'You can upload PDF files up to 50MB.' },
-              { q: 'Do I need to create an account?', a: 'No account needed. Just upload, convert, and download. Completely free.' },
+              { q: 'Is my PDF data secure?',            a: 'Yes. Conversion happens entirely in your browser. Your file is never uploaded to any server.' },
+              { q: 'Can I edit the Word document?',     a: 'Yes! The .docx file is fully editable in Microsoft Word, Google Docs, LibreOffice, and more.' },
+              { q: 'Do you store my files?',            a: 'No. We never store any files. Everything is cleared when you close the tab.' },
+              { q: 'What about scanned PDFs?',          a: 'Scanned PDFs (image-based) may have limited text extraction. Text-based PDFs work best.' },
+              { q: 'What is the maximum file size?',    a: 'You can upload PDF files up to 50MB.' },
+              { q: 'Do I need to create an account?',  a: 'No account needed. Just upload, convert, and download. Completely free.' },
             ].map((faq, i) => (
               <div key={i} className="result-faq-item">
                 <p className="result-faq-q">{faq.q}</p>

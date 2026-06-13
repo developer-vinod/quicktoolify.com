@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import ToolAdSlots from '@/components/ToolAdSlots'
+import StickySkyscraper from '@/components/StickySkyscraper'
 
 const STEPS = [
   'Loading PDF file...',
@@ -191,6 +192,7 @@ export default function PdfToWordProcessingPage() {
 
   return (
     <div className="proc-page">
+      <StickySkyscraper />
       <main className="proc-main container">
         {/* Breadcrumb */}
         <nav className="proc-breadcrumb proc-breadcrumb-top">
