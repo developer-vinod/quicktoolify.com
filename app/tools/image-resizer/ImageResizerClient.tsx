@@ -1,121 +1,71 @@
 'use client'
-import { useState, useCallback, useRef } from 'react'
+import { useState, useCallback, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 
 /* ── Social Media presets ── */
 const SOCIAL_PLATFORMS: Record<string, { label: string; presets: { label: string; w: number; h: number }[] }> = {
-  facebook: {
-    label: 'Facebook',
-    presets: [
-      { label: 'Profile Photo (170×170)',    w: 170,  h: 170  },
-      { label: 'Cover Photo (851×315)',      w: 851,  h: 315  },
-      { label: 'Post (1200×630)',            w: 1200, h: 630  },
-      { label: 'Story (1080×1920)',          w: 1080, h: 1920 },
-      { label: 'Event Cover (1920×1080)',    w: 1920, h: 1080 },
-    ],
-  },
-  instagram: {
-    label: 'Instagram',
-    presets: [
-      { label: 'Square Post (1080×1080)',    w: 1080, h: 1080 },
-      { label: 'Portrait Post (1080×1350)',  w: 1080, h: 1350 },
-      { label: 'Landscape Post (1080×608)', w: 1080, h: 608  },
-      { label: 'Story (1080×1920)',          w: 1080, h: 1920 },
-      { label: 'Profile Photo (320×320)',    w: 320,  h: 320  },
-    ],
-  },
-  twitter: {
-    label: 'Twitter / X',
-    presets: [
-      { label: 'Profile Photo (400×400)',    w: 400,  h: 400  },
-      { label: 'Header (1500×500)',          w: 1500, h: 500  },
-      { label: 'In-Stream Photo (1600×900)', w: 1600, h: 900  },
-    ],
-  },
-  youtube: {
-    label: 'YouTube',
-    presets: [
-      { label: 'Thumbnail (1280×720)',       w: 1280, h: 720  },
-      { label: 'Channel Art (2560×1440)',    w: 2560, h: 1440 },
-      { label: 'Profile Photo (800×800)',    w: 800,  h: 800  },
-    ],
-  },
-  linkedin: {
-    label: 'LinkedIn',
-    presets: [
-      { label: 'Profile Photo (400×400)',    w: 400,  h: 400  },
-      { label: 'Cover Photo (1584×396)',     w: 1584, h: 396  },
-      { label: 'Post Image (1200×627)',      w: 1200, h: 627  },
-    ],
-  },
-  pinterest: {
-    label: 'Pinterest',
-    presets: [
-      { label: 'Pin (1000×1500)',            w: 1000, h: 1500 },
-      { label: 'Profile Photo (165×165)',    w: 165,  h: 165  },
-      { label: 'Board Cover (222×150)',      w: 222,  h: 150  },
-    ],
-  },
-  whatsapp: {
-    label: 'WhatsApp',
-    presets: [
-      { label: 'Profile Photo (500×500)',    w: 500,  h: 500  },
-      { label: 'Status (1080×1920)',         w: 1080, h: 1920 },
-    ],
-  },
+  facebook:  { label: 'Facebook',    presets: [{ label:'Profile (170×170)', w:170,h:170 },{ label:'Cover (851×315)', w:851,h:315 },{ label:'Post (1200×630)', w:1200,h:630 },{ label:'Story (1080×1920)', w:1080,h:1920 },{ label:'Event Cover (1920×1080)', w:1920,h:1080 }] },
+  instagram: { label: 'Instagram',   presets: [{ label:'Square Post (1080×1080)', w:1080,h:1080 },{ label:'Portrait (1080×1350)', w:1080,h:1350 },{ label:'Landscape (1080×608)', w:1080,h:608 },{ label:'Story (1080×1920)', w:1080,h:1920 },{ label:'Profile (320×320)', w:320,h:320 }] },
+  twitter:   { label: 'Twitter / X', presets: [{ label:'Profile (400×400)', w:400,h:400 },{ label:'Header (1500×500)', w:1500,h:500 },{ label:'In-Stream (1600×900)', w:1600,h:900 }] },
+  youtube:   { label: 'YouTube',     presets: [{ label:'Thumbnail (1280×720)', w:1280,h:720 },{ label:'Channel Art (2560×1440)', w:2560,h:1440 },{ label:'Profile (800×800)', w:800,h:800 }] },
+  linkedin:  { label: 'LinkedIn',    presets: [{ label:'Profile (400×400)', w:400,h:400 },{ label:'Cover (1584×396)', w:1584,h:396 },{ label:'Post (1200×627)', w:1200,h:627 }] },
+  pinterest: { label: 'Pinterest',   presets: [{ label:'Pin (1000×1500)', w:1000,h:1500 },{ label:'Profile (165×165)', w:165,h:165 },{ label:'Board (222×150)', w:222,h:150 }] },
+  whatsapp:  { label: 'WhatsApp',    presets: [{ label:'Profile (500×500)', w:500,h:500 },{ label:'Status (1080×1920)', w:1080,h:1920 }] },
 }
 
-type Tab = 'bysize' | 'percentage' | 'social'
-type Unit = 'px' | 'cm' | 'inch'
+type Tab      = 'bysize' | 'percentage' | 'social'
+type Unit     = 'px' | 'cm' | 'inch'
 type SizeUnit = 'KB' | 'MB'
 
-const PX_PER_CM   = 37.7953
-const PX_PER_INCH = 96
+const PX_CM   = 37.7953
+const PX_INCH = 96
 
-function toPx(val: number, unit: Unit) {
-  if (unit === 'cm')   return Math.round(val * PX_PER_CM)
-  if (unit === 'inch') return Math.round(val * PX_PER_INCH)
-  return Math.round(val)
+function toPx(v: number, u: Unit) {
+  if (u === 'cm')   return Math.round(v * PX_CM)
+  if (u === 'inch') return Math.round(v * PX_INCH)
+  return Math.round(v)
 }
-
-function fromPx(px: number, unit: Unit) {
-  if (unit === 'cm')   return +(px / PX_PER_CM).toFixed(2)
-  if (unit === 'inch') return +(px / PX_PER_INCH).toFixed(2)
+function fromPx(px: number, u: Unit) {
+  if (u === 'cm')   return +(px / PX_CM).toFixed(2)
+  if (u === 'inch') return +(px / PX_INCH).toFixed(2)
   return px
 }
+
+/* Max size of the preview box in px */
+const PREVIEW_BOX = 340
 
 export default function ImageResizerClient() {
   const router = useRouter()
 
-  /* file state */
-  const [isDragOver, setIsDragOver]     = useState(false)
-  const [file, setFile]                 = useState<File | null>(null)
-  const [preview, setPreview]           = useState<string | null>(null)
-  const [origW, setOrigW]               = useState(0)
-  const [origH, setOrigH]               = useState(0)
-  const [error, setError]               = useState<string | null>(null)
+  /* file */
+  const [isDragOver, setIsDragOver] = useState(false)
+  const [file, setFile]             = useState<File | null>(null)
+  const [preview, setPreview]       = useState<string | null>(null)
+  const [origW, setOrigW]           = useState(0)
+  const [origH, setOrigH]           = useState(0)
+  const [error, setError]           = useState<string | null>(null)
   const ratioRef = useRef(1)
 
-  /* resize settings */
-  const [tab, setTab]                   = useState<Tab>('bysize')
-  const [unit, setUnit]                 = useState<Unit>('px')
-  const [width, setWidth]               = useState('')
-  const [height, setHeight]             = useState('')
-  const [lockRatio, setLockRatio]       = useState(true)
-  const [pct, setPct]                   = useState(100)
+  /* resize */
+  const [tab, setTab]           = useState<Tab>('bysize')
+  const [unit, setUnit]         = useState<Unit>('px')
+  const [width, setWidth]       = useState('')
+  const [height, setHeight]     = useState('')
+  const [lockRatio, setLockRatio] = useState(true)
+  const [pct, setPct]           = useState(100)
 
-  /* social media */
-  const [platform, setPlatform]         = useState('facebook')
-  const [presetIdx, setPresetIdx]       = useState(0)
+  /* social */
+  const [platform, setPlatform] = useState('facebook')
+  const [presetIdx, setPresetIdx] = useState(0)
 
-  /* export settings */
-  const [exportOpen, setExportOpen]     = useState(true)
-  const [targetSize, setTargetSize]     = useState('')
-  const [sizeUnit, setSizeUnit]         = useState<SizeUnit>('KB')
-  const [outputFmt, setOutputFmt]       = useState<'jpg'|'png'|'webp'>('jpg')
-  const [quality, setQuality]           = useState(92)
+  /* export */
+  const [exportOpen, setExportOpen] = useState(true)
+  const [targetSize, setTargetSize] = useState('')
+  const [sizeUnit, setSizeUnit]     = useState<SizeUnit>('KB')
+  const [outputFmt, setOutputFmt]   = useState<'jpg'|'png'|'webp'>('jpg')
+  const [quality, setQuality]       = useState(92)
 
-  /* ── file handling ── */
+  /* ── load file ── */
   const handleFile = useCallback((f: File) => {
     setError(null)
     if (!['image/png','image/jpeg','image/jpg','image/webp'].includes(f.type)) {
@@ -130,16 +80,11 @@ export default function ImageResizerClient() {
       setOrigW(img.naturalWidth)
       setOrigH(img.naturalHeight)
       ratioRef.current = img.naturalWidth / img.naturalHeight
-      setWidth(String(fromPx(img.naturalWidth, unit)))
-      setHeight(String(fromPx(img.naturalHeight, unit)))
+      setWidth(String(fromPx(img.naturalWidth, 'px')))
+      setHeight(String(fromPx(img.naturalHeight, 'px')))
     }
     img.src = url
-  }, [unit])
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault(); setIsDragOver(false)
-    if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0])
-  }
+  }, [])
 
   /* ── dimension helpers ── */
   const onWidthChange = (v: string) => {
@@ -164,7 +109,6 @@ export default function ImageResizerClient() {
     setHeight(String(fromPx(hPx, u)))
   }
 
-  /* apply social preset */
   const applySocialPreset = (pIdx: number, plat: string) => {
     const p = SOCIAL_PLATFORMS[plat].presets[pIdx]
     setPresetIdx(pIdx)
@@ -172,28 +116,32 @@ export default function ImageResizerClient() {
     setHeight(String(fromPx(p.h, unit)))
   }
 
-  /* ── compute final W/H in px ── */
-  const getFinalDims = () => {
-    if (tab === 'percentage') {
-      return { w: Math.round(origW * pct / 100), h: Math.round(origH * pct / 100) }
-    }
-    if (tab === 'social') {
-      const p = SOCIAL_PLATFORMS[platform].presets[presetIdx]
-      return { w: p.w, h: p.h }
-    }
-    return {
-      w: toPx(Number(width) || origW, unit),
-      h: toPx(Number(height) || origH, unit),
-    }
+  /* ── compute final dims ── */
+  const getFinalDims = (): { w: number; h: number } => {
+    if (tab === 'percentage') return { w: Math.round(origW * pct / 100), h: Math.round(origH * pct / 100) }
+    if (tab === 'social') { const p = SOCIAL_PLATFORMS[platform].presets[presetIdx]; return { w: p.w, h: p.h } }
+    return { w: toPx(Number(width) || origW, unit), h: toPx(Number(height) || origH, unit) }
+  }
+
+  /* ── live preview dimensions ──
+     Scale finalW×finalH to fit inside PREVIEW_BOX, showing actual aspect ratio change */
+  const getPreviewSize = () => {
+    const { w, h } = getFinalDims()
+    if (!w || !h) return { pw: PREVIEW_BOX, ph: PREVIEW_BOX }
+    const ratio = w / h
+    let pw = PREVIEW_BOX, ph = PREVIEW_BOX
+    if (ratio > 1) { ph = Math.round(PREVIEW_BOX / ratio) }
+    else           { pw = Math.round(PREVIEW_BOX * ratio) }
+    // enforce minimum 40px
+    pw = Math.max(pw, 40); ph = Math.max(ph, 40)
+    return { pw, ph }
   }
 
   /* ── process ── */
   const handleProcess = () => {
     if (!file) return
     const { w, h } = getFinalDims()
-    if (w < 1 || h < 1 || w > 8000 || h > 8000) {
-      setError('Dimensions must be between 1 and 8000 px.'); return
-    }
+    if (w < 1 || h < 1 || w > 8000 || h > 8000) { setError('Dimensions must be between 1–8000 px.'); return }
     const reader = new FileReader()
     reader.onload = () => {
       sessionStorage.setItem('qt_file_data',   reader.result as string)
@@ -216,10 +164,10 @@ export default function ImageResizerClient() {
   }
 
   const { w: finalW, h: finalH } = file ? getFinalDims() : { w: 0, h: 0 }
+  const { pw, ph } = file ? getPreviewSize() : { pw: PREVIEW_BOX, ph: PREVIEW_BOX }
+  const scalePct = origW > 0 ? Math.round(finalW / origW * 100) : 100
 
-  /* ══════════════════════════════════════════════
-     RENDER
-  ══════════════════════════════════════════════ */
+  /* ══════════════ RENDER ══════════════ */
   if (!file) {
     return (
       <section className="uploader-section">
@@ -227,7 +175,7 @@ export default function ImageResizerClient() {
           className={`uploader-dropzone ${isDragOver ? 'uploader-dropzone-active' : ''}`}
           onDragOver={e => { e.preventDefault(); setIsDragOver(true) }}
           onDragLeave={() => setIsDragOver(false)}
-          onDrop={handleDrop}
+          onDrop={e => { e.preventDefault(); setIsDragOver(false); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]) }}
         >
           <div className="uploader-icon-wrap">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5">
@@ -238,7 +186,7 @@ export default function ImageResizerClient() {
           <h3 className="uploader-title">Upload Your Image</h3>
           <p className="uploader-subtitle">Drag &amp; drop your image here or click to browse</p>
           <input type="file" accept="image/png,image/jpeg,image/webp" onChange={e => e.target.files?.[0] && handleFile(e.target.files[0])} className="uploader-input" id="resizer-upload"/>
-          <label htmlFor="resizer-upload" className="uploader-btn" style={{ background: 'linear-gradient(135deg,#2563eb,#1d4ed8)' }}>
+          <label htmlFor="resizer-upload" className="uploader-btn" style={{ background:'linear-gradient(135deg,#2563eb,#1d4ed8)' }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
               <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
@@ -257,23 +205,46 @@ export default function ImageResizerClient() {
     <section className="uploader-section">
       <div className="rs-layout">
 
-        {/* ── LEFT: Image Preview ── */}
+        {/* ── LEFT: Live Preview ── */}
         <div className="rs-preview-col">
-          <div className="rs-preview-box">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={preview!} alt="Preview" className="rs-preview-img"/>
-            <div className="rs-preview-info">
-              <span className="rs-pi-badge">Original: {origW} × {origH} px</span>
-              {file && <span className="rs-pi-name">{file.name}</span>}
+          <p className="rs-preview-label">Live Preview</p>
+
+          {/* Outer box — fixed size, acts as canvas */}
+          <div className="rs-preview-outer" style={{ width: PREVIEW_BOX, height: PREVIEW_BOX }}>
+            {/* Inner box — scales to show aspect ratio */}
+            <div
+              className="rs-preview-inner"
+              style={{
+                width: pw,
+                height: ph,
+                transition: 'width 0.25s ease, height 0.25s ease',
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={preview!} alt="Preview" className="rs-live-img"/>
+              {/* Resize handle dots — visual only */}
+              <div className="rs-handle rs-handle-br"/>
+              <div className="rs-handle rs-handle-r"/>
+              <div className="rs-handle rs-handle-b"/>
             </div>
           </div>
-          {finalW > 0 && (
-            <div className="rs-output-preview">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              <span>Output: <strong>{finalW} × {finalH} px</strong> · {outputFmt.toUpperCase()}</span>
+
+          {/* Size badges */}
+          <div className="rs-size-badges">
+            <div className="rs-badge-orig">
+              <span className="rsb-dot rsb-dot-gray"/>
+              <span>Original: {origW}×{origH}px</span>
             </div>
-          )}
-          <button className="uploader-change-btn" style={{marginTop:'0.6rem'}} onClick={() => { setFile(null); setPreview(null) }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <div className={`rs-badge-new ${scalePct > 100 ? 'rsbn-up' : scalePct < 100 ? 'rsbn-down' : 'rsbn-same'}`}>
+              <span className="rsb-dot"/>
+              <span>New: {finalW}×{finalH}px</span>
+              <span className="rsb-pct">{scalePct > 100 ? '⬆' : scalePct < 100 ? '⬇' : '='} {scalePct}%</span>
+            </div>
+          </div>
+
+          <button className="uploader-change-btn" style={{marginTop:'0.6rem', alignSelf:'center'}}
+            onClick={() => { setFile(null); setPreview(null) }}>
             ← Choose different image
           </button>
         </div>
@@ -285,7 +256,7 @@ export default function ImageResizerClient() {
           <div className="rs-section">
             <h3 className="rs-section-title">Resize Settings</h3>
 
-            {/* Tab switcher */}
+            {/* Tabs */}
             <div className="rs-tabs">
               {(['bysize','percentage','social'] as Tab[]).map(t => (
                 <button key={t} className={`rs-tab ${tab === t ? 'rs-tab-active' : ''}`} onClick={() => setTab(t)}>
@@ -294,7 +265,7 @@ export default function ImageResizerClient() {
               ))}
             </div>
 
-            {/* Tab: By Size */}
+            {/* ── By Size ── */}
             {tab === 'bysize' && (
               <div className="rs-bysize">
                 <div className="rs-wh-row">
@@ -306,7 +277,6 @@ export default function ImageResizerClient() {
                   <div className="rs-field">
                     <div className="rs-label-row">
                       <label className="rs-label">Height</label>
-                      {/* Unit selector */}
                       <select className="rs-unit-select" value={unit} onChange={e => onUnitChange(e.target.value as Unit)}>
                         <option value="px">px</option>
                         <option value="cm">cm</option>
@@ -324,7 +294,7 @@ export default function ImageResizerClient() {
               </div>
             )}
 
-            {/* Tab: As Percentage */}
+            {/* ── As Percentage ── */}
             {tab === 'percentage' && (
               <div className="rs-pct-tab">
                 <label className="rs-label">Size</label>
@@ -332,32 +302,31 @@ export default function ImageResizerClient() {
                   <input type="range" min="1" max="200" value={pct}
                     onChange={e => setPct(Number(e.target.value))}
                     className="rs-pct-slider"
-                    style={{ '--pct': `${Math.min(pct/2, 100)}%` } as React.CSSProperties}
+                    style={{ '--pct': `${Math.min(pct / 2, 100)}%` } as React.CSSProperties}
                   />
                   <span className="rs-pct-val">{pct}%</span>
                 </div>
                 <p className="rs-pct-desc">
                   Make my image {pct}% of original size
-                  <select className="rs-unit-select" style={{marginLeft:'0.5rem'}} value={unit} onChange={e => setUnit(e.target.value as Unit)}>
+                  <select className="rs-unit-select" style={{marginLeft:'0.4rem'}} value={unit} onChange={e => setUnit(e.target.value as Unit)}>
                     <option value="px">px</option>
                     <option value="cm">cm</option>
                     <option value="inch">inch</option>
                   </select>
                 </p>
                 {origW > 0 && (
-                  <div className="rs-pct-result">
-                    {Math.round(origW * pct / 100)} × {Math.round(origH * pct / 100)} px
-                  </div>
+                  <div className="rs-pct-result">{Math.round(origW * pct / 100)} × {Math.round(origH * pct / 100)} px</div>
                 )}
               </div>
             )}
 
-            {/* Tab: Social Media */}
+            {/* ── Social Media ── */}
             {tab === 'social' && (
               <div className="rs-social-tab">
                 <div className="rs-field">
                   <label className="rs-label">Choose the Social Media Platform</label>
-                  <select className="rs-select" value={platform} onChange={e => { setPlatform(e.target.value); setPresetIdx(0); applySocialPreset(0, e.target.value) }}>
+                  <select className="rs-select" value={platform}
+                    onChange={e => { setPlatform(e.target.value); setPresetIdx(0); applySocialPreset(0, e.target.value) }}>
                     {Object.entries(SOCIAL_PLATFORMS).map(([k, v]) => (
                       <option key={k} value={k}>{v.label}</option>
                     ))}
@@ -365,13 +334,13 @@ export default function ImageResizerClient() {
                 </div>
                 <div className="rs-field">
                   <label className="rs-label">Preset Type</label>
-                  <select className="rs-select" value={presetIdx} onChange={e => applySocialPreset(Number(e.target.value), platform)}>
+                  <select className="rs-select" value={presetIdx}
+                    onChange={e => applySocialPreset(Number(e.target.value), platform)}>
                     {SOCIAL_PLATFORMS[platform].presets.map((p, i) => (
                       <option key={i} value={i}>{p.label}</option>
                     ))}
                   </select>
                 </div>
-                {/* Show W/H from selected preset */}
                 <div className="rs-wh-row">
                   <div className="rs-field">
                     <label className="rs-label">Width</label>
@@ -397,14 +366,13 @@ export default function ImageResizerClient() {
             <button className="rs-section-toggle" onClick={() => setExportOpen(o => !o)}>
               <h3 className="rs-section-title" style={{margin:0}}>Export Settings</h3>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
-                style={{ transform: exportOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>
+                style={{ transform: exportOpen ? 'rotate(180deg)' : 'none', transition:'transform 0.2s' }}>
                 <polyline points="18 15 12 9 6 15"/>
               </svg>
             </button>
 
             {exportOpen && (
               <div className="rs-export-body">
-                {/* Target File Size */}
                 <div className="rs-field">
                   <label className="rs-label">Target File Size <span className="rs-optional">(optional)</span></label>
                   <div className="rs-size-row">
@@ -416,8 +384,6 @@ export default function ImageResizerClient() {
                     </select>
                   </div>
                 </div>
-
-                {/* Format */}
                 <div className="rs-field">
                   <label className="rs-label">Output Format</label>
                   <div className="rs-fmt-btns">
@@ -428,8 +394,6 @@ export default function ImageResizerClient() {
                     ))}
                   </div>
                 </div>
-
-                {/* Quality */}
                 <div className="rs-field">
                   <label className="rs-label">Quality: <strong>{quality}%</strong></label>
                   <div className="rs-pct-slider-wrap">
@@ -446,7 +410,6 @@ export default function ImageResizerClient() {
             )}
           </div>
 
-          {/* ═══ PROCESS BUTTON ═══ */}
           {error && <p className="uploader-error">{error}</p>}
           <button className="rs-process-btn" onClick={handleProcess}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

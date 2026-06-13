@@ -4532,3 +4532,69 @@ button, input { font: inherit; }
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .rs-process-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px -4px rgba(37,99,235,0.6); }
+
+/* ═══════════════════════════════════════════════════════
+   IMAGE RESIZER — Live Preview
+═══════════════════════════════════════════════════════ */
+.rs-preview-label {
+  font-size: 0.78rem; font-weight: 700; color: #64748b;
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem;
+}
+
+/* Fixed outer box — represents the "canvas" */
+.rs-preview-outer {
+  background: repeating-conic-gradient(#e2e8f0 0% 25%, white 0% 50%) 0 0 / 14px 14px;
+  border: 2px solid rgba(99,102,241,0.15); border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative;
+}
+
+/* Inner box — animated to show new aspect ratio */
+.rs-preview-inner {
+  position: relative;
+  border: 2px dashed rgba(37,99,235,0.4);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px -4px rgba(15,23,42,0.2);
+  background: white;
+}
+
+.rs-live-img {
+  width: 100%; height: 100%;
+  object-fit: fill; /* fill exactly to show shape */
+  display: block;
+}
+
+/* Resize handle dots */
+.rs-handle {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  background: #2563eb; border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(37,99,235,0.5);
+}
+.rs-handle-br { bottom: -5px; right: -5px; cursor: se-resize; }
+.rs-handle-r  { top: 50%; right: -5px; transform: translateY(-50%); cursor: e-resize; }
+.rs-handle-b  { bottom: -5px; left: 50%; transform: translateX(-50%); cursor: s-resize; }
+
+/* Size badges below preview */
+.rs-size-badges {
+  display: flex; align-items: center; gap: 0.5rem;
+  margin-top: 0.6rem; flex-wrap: wrap; justify-content: center;
+}
+.rs-badge-orig {
+  display: flex; align-items: center; gap: 0.3rem;
+  font-size: 0.72rem; color: #64748b; font-weight: 500;
+  background: #f1f5f9; padding: 0.25rem 0.6rem; border-radius: 999px;
+}
+.rs-badge-new {
+  display: flex; align-items: center; gap: 0.3rem;
+  font-size: 0.72rem; font-weight: 600;
+  padding: 0.25rem 0.6rem; border-radius: 999px;
+}
+.rsbn-up   { background: #dcfce7; color: #16a34a; }
+.rsbn-down { background: #fee2e2; color: #ef4444; }
+.rsbn-same { background: #e0e7ff; color: #4f46e5; }
+.rsb-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0;
+}
+.rsb-dot-gray { background: #94a3b8; }
+.rsb-pct { opacity: 0.8; }
