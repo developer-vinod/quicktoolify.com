@@ -5,8 +5,14 @@ import Footer from '@/components/Footer';
 import GlobalAds from '@/components/GlobalAds';
 
 export const metadata: Metadata = {
-  title: 'QuickToolify — AI Tools',
-  description: 'Free online AI-powered tools for developers, marketers, and creators.',
+  title: 'QuickToolify — 211+ Free AI-Powered Online Tools | No Signup Required',
+  description: 'Free online AI tools for images, PDFs, SEO, text, developers & more. Compress images, remove backgrounds, convert files & 200+ more tools. 100% free, no signup, no watermark.',
+  keywords: 'free online tools, image compressor, image resizer, background remover, pdf to word, ai tools free, online tools no signup',
+  openGraph: {
+    siteName: 'QuickToolify',
+    type: 'website',
+    locale: 'en_US',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
