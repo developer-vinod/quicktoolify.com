@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import ToolAdSlots from '@/components/ToolAdSlots'
 import { getBrandedFilename, triggerDownload } from '@/lib/downloadUtils'
+import StickySkyscraper from '@/components/StickySkyscraper'
+import MotivationalPopup from '@/components/MotivationalPopup'
 
 export default function GenericResultPage() {
   const router = useRouter()
@@ -59,6 +61,8 @@ export default function GenericResultPage() {
 
   return (
     <div className="result-page">
+      <StickySkyscraper />
+      <MotivationalPopup toolName={toolName} />
       <main className="result-main container">
         {/* Breadcrumb */}
         <nav className="proc-breadcrumb proc-breadcrumb-top">

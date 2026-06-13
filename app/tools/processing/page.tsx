@@ -3,6 +3,7 @@ import { useEffect, useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import ToolAdSlots from '@/components/ToolAdSlots'
+import StickySkyscraper from '@/components/StickySkyscraper'
 
 const STEPS = [
   'Preparing your file...',
@@ -87,6 +88,7 @@ export default function GenericProcessingPage() {
 
   return (
     <div className="proc-page">
+      <StickySkyscraper />
       <main className="proc-main container">
         {/* Breadcrumb */}
         <nav className="proc-breadcrumb proc-breadcrumb-top">
