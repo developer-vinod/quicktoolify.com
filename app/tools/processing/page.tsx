@@ -24,6 +24,7 @@ async function processImage(
   slug: string,
   fileData: string,
   outputExt: string,
+  extra: { resizeW?: number; resizeH?: number; quality?: number } = {},
 ): Promise<{ url: string; size: number }> {
   // helper: resolve blob → { url, size }
   const fromBlob = (b: Blob | null, reject: (e: Error) => void, resolve: (v: { url: string; size: number }) => void, msg: string) => {
@@ -47,14 +48,22 @@ async function processImage(
         }
         case 'image-resizer': {
           const MAX = 1280
-          let w = img.naturalWidth, h = img.naturalHeight
-          if (w > MAX || h > MAX) {
-            if (w > h) { h = Math.round(h * MAX / w); w = MAX }
-            else        { w = Math.round(w * MAX / h); h = MAX }
+          let w = extra.resizeW || img.naturalWidth
+          let h = extra.resizeH || img.naturalHeight
+          // fallback: if no custom size, scale to max 1280
+          if (!extra.resizeW && !extra.resizeH) {
+            if (w > MAX || h > MAX) {
+              if (w > h) { h = Math.round(h * MAX / w); w = MAX }
+              else        { w = Math.round(w * MAX / h); h = MAX }
+            }
           }
           canvas.width = w; canvas.height = h
+          ctx.imageSmoothingEnabled = true
+          ctx.imageSmoothingQuality = 'high'
           ctx.drawImage(img, 0, 0, w, h)
-          canvas.toBlob(b => fromBlob(b, reject, resolve, 'resize failed'), 'image/jpeg', 0.92)
+          const q = (extra.quality ?? 92) / 100
+          const mime = outputExt === 'png' ? 'image/png' : outputExt === 'webp' ? 'image/webp' : 'image/jpeg'
+          canvas.toBlob(b => fromBlob(b, reject, resolve, 'resize failed'), mime, q)
           break
         }
         case 'jpg-to-png': {
@@ -163,6 +172,9 @@ export default function GenericProcessingPage() {
     const slug       = sessionStorage.getItem('qt_tool_slug') || ''
     const outputExt  = sessionStorage.getItem('qt_output_ext') || 'jpg'
     const result     = sessionStorage.getItem('qt_result_path') || '/tools/result'
+    const resizeW    = parseInt(sessionStorage.getItem('qt_resize_w') || '0') || undefined
+    const resizeH    = parseInt(sessionStorage.getItem('qt_resize_h') || '0') || undefined
+    const quality    = parseInt(sessionStorage.getItem('qt_quality')  || '0') || undefined
 
     if (!fileData) { router.replace('/'); return }
 
@@ -199,7 +211,7 @@ export default function GenericProcessingPage() {
     }
 
     // Run the actual processing
-    processImage(slug, fileData, outputExt)
+    processImage(slug, fileData, outputExt, { resizeW, resizeH, quality })
       .then(({ url, size }) => finish(url, size))
       .catch(err => {
         console.error(err)

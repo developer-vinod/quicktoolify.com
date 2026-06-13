@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
-import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
+import ImageResizerClient from './ImageResizerClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
@@ -31,13 +31,7 @@ export default function ImageResizerPage() {
         iconColor="#2563eb"
       />
       <SimpleAdSlots position="top" />
-      <ImageToolUploaderClient
-        toolSlug="image-resizer"
-        toolName="Image Resizer"
-        outputExt="jpg"
-        actionLabel="Resize Image"
-        accentColor="#2563eb"
-      />
+      <ImageResizerClient />
       <SimpleAdSlots position="between" />
       <HowItWorks
         title="How It Works"
