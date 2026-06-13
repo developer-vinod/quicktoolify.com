@@ -123,7 +123,9 @@ async function processImage(
               const vp = page.getViewport({ scale: 2 })
               const c = document.createElement('canvas')
               c.width = vp.width; c.height = vp.height
-              await page.render({ canvasContext: c.getContext('2d')!, viewport: vp }).promise
+              const renderCtx = c.getContext('2d')!
+              // pdfjs v4+ requires 'canvas' key; fallback to 'canvasContext' for older builds
+              await page.render({ canvasContext: renderCtx, canvas: c, viewport: vp } as any).promise
               c.toBlob(b => {
                 if (!b) return reject(new Error('render failed'))
                 resolve(URL.createObjectURL(b))
