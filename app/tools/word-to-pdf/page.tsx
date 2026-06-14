@@ -40,11 +40,26 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to convert Word to PDF for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your DOCX file on QuickToolify Word to PDF Converter. It instantly converts to PDF with formatting preserved. Download free — no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to convert Word to PDF for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your DOCX file on QuickToolify Word to PDF Converter. It instantly converts to PDF with formatting preserved. Download free — no signup, no watermark, unlimited conversions.' } },
     { '@type': 'Question', name: 'Will my Word formatting be preserved in PDF?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Our converter preserves text, fonts, tables, images and document structure in the output PDF.' } },
     { '@type': 'Question', name: 'Can I convert .doc files as well?', acceptedAnswer: { '@type': 'Answer', text: 'Our tool supports .docx (Word 2007+) format. For older .doc files, save them as .docx in Microsoft Word first, then convert.' } },
     { '@type': 'Question', name: 'Is my Word document uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion runs in your browser. Your document never leaves your device — 100% private, GDPR compliant.' } },
     { '@type': 'Question', name: 'What is the maximum file size?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload Word files up to 50MB. Unlimited conversions, completely free.' } },
+    { '@type': 'Question', name: 'Is QuickToolify Word to PDF better than Adobe Acrobat?', acceptedAnswer: { '@type': 'Answer', text: 'For free users, yes. QuickToolify is 100% free with no daily limits and no signup. Adobe Acrobat requires a paid subscription. QuickToolify also processes files in your browser — your document never uploads.' } },
+    { '@type': 'Question', name: 'Can I convert Word to PDF on mobile (Android/iPhone)?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Open quicktoolify.com/tools/word-to-pdf in Chrome or Safari on your phone. Upload your .docx file and download the PDF directly. No app installation needed.' } },
+    { '@type': 'Question', name: 'How many Word files can I convert per day?', acceptedAnswer: { '@type': 'Answer', text: 'Unlimited. Unlike Smallpdf (2 conversions/day free) and Adobe (paid only), QuickToolify has absolutely no daily limits. Convert as many files as you need, completely free.' } },
+  ],
+}
+
+const howToSchema = {
+  '@context': 'https://schema.org', '@type': 'HowTo',
+  name: 'How to Convert Word to PDF Online Free',
+  totalTime: 'PT20S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', name: 'Upload Word File', text: 'Upload your .docx or .doc Word file up to 50MB. Drag & drop or click to browse. No signup needed.', url: `${TOOL}`, position: 1 },
+    { '@type': 'HowToStep', name: 'Auto Convert to PDF', text: 'Word document is converted to PDF with formatting preserved — text, fonts, tables and images intact. Runs entirely in your browser.', url: `${TOOL}`, position: 2 },
+    { '@type': 'HowToStep', name: 'Download PDF Free', text: 'Download your PDF file instantly. No watermark, no signup required. Clean, professional output.', url: `${TOOL}`, position: 3 },
   ],
 }
 
@@ -62,6 +77,7 @@ export default function WordToPdfPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
@@ -112,8 +128,7 @@ export default function WordToPdfPage() {
               ))}
             </div>
             <h3>QuickToolify vs Adobe vs Smallpdf — Word to PDF</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table">
+            <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -137,7 +152,6 @@ export default function WordToPdfPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
           </div>
         </section>
@@ -172,12 +186,14 @@ export default function WordToPdfPage() {
         <SimpleAdSlots position="between" />
         <FAQ title="Frequently Asked Questions — Word to PDF" subtitle="Everything about converting Word to PDF online free"
           faqs={[
-            { question: 'How to convert Word to PDF for free?', answer: 'Upload your DOCX on QuickToolify Word to PDF. It converts instantly with formatting preserved. Download free — no signup, no watermark.' },
+            { question: 'How to convert Word to PDF for free?', answer: 'Upload your DOCX on QuickToolify Word to PDF. It converts instantly with formatting preserved. Download free — no signup, no watermark, unlimited.' },
             { question: 'Will formatting be preserved in the PDF?', answer: 'Yes. Text, fonts, tables, images and document structure are preserved in the output PDF.' },
             { question: 'Can I convert .doc files?', answer: 'Our tool supports .docx format. For older .doc files, open in Microsoft Word and save as .docx first.' },
-            { question: 'Is my Word document uploaded to a server?', answer: 'No. All conversion runs in your browser. Your file never leaves your device — 100% private.' },
+            { question: 'Is my Word document uploaded to a server?', answer: 'No. All conversion runs in your browser. Your file never leaves your device — 100% private, GDPR compliant.' },
             { question: 'Is there a file size limit?', answer: 'You can upload Word files up to 50MB. Unlimited conversions, completely free.' },
-            { question: 'How is QuickToolify different from Adobe?', answer: 'QuickToolify is 100% free, unlimited, no signup, and browser-based. Adobe requires a paid subscription.' },
+            { question: 'How is QuickToolify different from Adobe?', answer: 'QuickToolify is 100% free, unlimited, no signup, and browser-based. Adobe requires a paid subscription and uploads your file to their servers.' },
+            { question: 'Can I convert Word to PDF on mobile?', answer: 'Yes! Open quicktoolify.com/tools/word-to-pdf in Chrome or Safari on your phone. Upload your .docx and download the PDF directly. No app needed.' },
+            { question: 'How many files can I convert per day?', answer: 'Unlimited. Unlike Smallpdf (2/day) and Adobe (paid only), QuickToolify has no daily limits. Convert as many Word files to PDF as you need, completely free.' },
           ]}
         />
         <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
