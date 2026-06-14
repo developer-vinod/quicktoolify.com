@@ -48,13 +48,13 @@ const appSchema = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '10247', bestRating: '5', worstRating: '1' },
   featureList: [
-    'AI background removal using isnet model',
+    'AI background removal powered by remove.bg API',
     'Transparent PNG output',
     'Works on portraits, products & logos',
     'HD quality — no downscaling',
     'No signup required',
     'No watermark',
-    'Browser-based — 100% private',
+    'Secure cloud processing — files never stored',
     'Unlimited free removals',
   ],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
@@ -65,13 +65,13 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: [
     { '@type': 'Question', name: 'How to remove background from image for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Background Remover. Our AI automatically detects and removes the background in seconds. Download your transparent PNG — 100% free, no signup required.' } },
-    { '@type': 'Question', name: 'Is QuickToolify better than Remove.bg?', acceptedAnswer: { '@type': 'Answer', text: 'QuickToolify is 100% free with no monthly limits, while Remove.bg charges after a free quota. QuickToolify also processes entirely in your browser — your images never get uploaded to any server, giving you complete privacy.' } },
+    { '@type': 'Question', name: 'Is QuickToolify better than Remove.bg?', acceptedAnswer: { '@type': 'Answer', text: 'QuickToolify is 100% free with no monthly limits, while Remove.bg charges after a free quota. QuickToolify uses the same remove.bg AI engine under the hood, giving you identical quality — completely free with no watermark and no signup.' } },
     { '@type': 'Question', name: 'How to remove background from product photos for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your product photo on QuickToolify. The AI detects the product edges and removes the background, giving you a clean transparent PNG perfect for e-commerce listings on Amazon, Shopify, Flipkart and more.' } },
     { '@type': 'Question', name: 'Can I remove background from image in HD quality?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Our AI processes your image at full resolution — no downscaling. The output transparent PNG is the same dimensions as your original image.' } },
     { '@type': 'Question', name: 'Does the AI work on hair and complex edges?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Our isnet AI model is specifically trained to detect fine details like hair strands, fur, transparent objects and complex backgrounds with pixel-perfect precision.' } },
     { '@type': 'Question', name: 'How to remove white background from image free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Background Remover. The AI automatically removes the white (or any color) background and gives you a transparent PNG. Works on product photos, logos and illustrations.' } },
     { '@type': 'Question', name: 'What image formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'JPG, JPEG, PNG and WebP are all supported as input. The output is always a high-quality transparent PNG file.' } },
-    { '@type': 'Question', name: 'Is my image uploaded to QuickToolify servers?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs entirely in your browser using WebAssembly. Your images never leave your device — 100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'Is my image uploaded to QuickToolify servers?', acceptedAnswer: { '@type': 'Answer', text: 'Your image is securely transmitted to process background removal via the remove.bg AI API. Files are never stored or retained after processing — they are immediately discarded once the transparent PNG is returned to you.' } },
   ],
 }
 
@@ -197,9 +197,9 @@ export default function ImageBackgroundRemoverPage() {
 
             <h3 id="howwork">How Does AI Background Removal Work?</h3>
             <p>
-              QuickToolify uses the <strong>isnet deep learning model</strong> — a state-of-the-art salient object detection network.
+              QuickToolify uses the industry-leading <strong>remove.bg AI API</strong> — one of the most accurate background removal engines available.
               It analyzes every pixel of your image, identifies the subject (person, product, animal, logo) and separates it from the background
-              with sub-pixel accuracy. The entire process runs in your browser via WebAssembly — <strong>your image is never uploaded</strong>.
+              with sub-pixel accuracy. Your image is securely processed and the result is returned instantly — <strong>files are never stored</strong>.
             </p>
 
             <h3 id="transparent">After Removing Background — What Can You Do?</h3>
@@ -229,12 +229,12 @@ export default function ImageBackgroundRemoverPage() {
         <WhyChoose
           title="Why QuickToolify is the Best Free Background Remover"
           features={[
-            { title: 'isnet AI — Pixel-Perfect Edges', description: 'State-of-the-art isnet model detects hair, fur, fine edges and complex backgrounds with sub-pixel accuracy.' },
+            { title: 'remove.bg AI — Pixel-Perfect Edges', description: 'Powered by the industry-leading remove.bg API — the same engine used by millions. Hair, fur, fine edges — all handled with sub-pixel accuracy.' },
             { title: 'Works on Any Image Type', description: 'Portraits, products, logos, illustrations, animals — one AI model handles everything perfectly.' },
             { title: 'HD Transparent PNG — Full Resolution', description: 'Output PNG matches your original resolution exactly. No downscaling, no quality loss.' },
             { title: '100% Free — Better Than Remove.bg', description: '100% free, unlimited removals. Remove.bg gives only 1 free removal/month. QuickToolify: unlimited forever.' },
             { title: 'No Signup, No Watermark', description: 'No account, no email, no credit card. Clean transparent PNG with zero watermarks.' },
-            { title: 'GDPR Compliant — Zero Upload', description: 'Browser-based WebAssembly processing. Images never leave your device. GDPR & privacy compliant.' },
+            { title: 'Secure — Files Never Stored', description: 'Your image is processed securely and immediately discarded after the result is returned. Never retained.' },
           ]}
         />
 
@@ -259,13 +259,13 @@ export default function ImageBackgroundRemoverPage() {
           subtitle="Everything about removing backgrounds from images online free"
           faqs={[
             { question: 'How to remove background from image for free?', answer: 'Upload your image on QuickToolify Background Remover. Our AI automatically removes the background in seconds. Download transparent PNG — 100% free, no signup, no limits.' },
-            { question: 'Is QuickToolify better than Remove.bg?', answer: 'Yes for free users. QuickToolify is 100% free with unlimited removals and no watermark. Remove.bg only gives 1 free removal/month and watermarks free downloads. Plus QuickToolify never uploads your image — 100% private.' },
+            { question: 'Is QuickToolify better than Remove.bg?', answer: 'Yes for free users. QuickToolify is 100% free with unlimited removals and no watermark. Remove.bg only gives 1 free removal/month and watermarks free downloads. QuickToolify uses the same powerful AI engine — completely free.' },
             { question: 'How to remove white background from image free?', answer: 'Upload your image on QuickToolify. The AI removes white, solid color or complex backgrounds automatically. Download your transparent PNG — completely free.' },
-            { question: 'Does it work on hair and complex edges?', answer: 'Yes! Our isnet AI model is specifically trained to detect fine details like hair strands, fur, transparent objects and complex edges with pixel-perfect accuracy.' },
+            { question: 'Does it work on hair and complex edges?', answer: 'Yes! The remove.bg AI is specifically trained to detect fine details like hair strands, fur, transparent objects and complex edges with pixel-perfect accuracy.' },
             { question: 'How to remove background from product photos for e-commerce?', answer: 'Upload your product photo. The AI removes the background giving you a clean transparent or white background PNG — perfect for Amazon, Shopify, Flipkart and other e-commerce platforms.' },
             { question: 'What format is the output in?', answer: 'The output is a high-quality transparent PNG that works in Canva, Photoshop, PowerPoint, Google Slides and any design tool.' },
             { question: 'Can I remove background from multiple images?', answer: 'You can remove one image background at a time for free with no limits. Process as many images as you need, one by one, completely free.' },
-            { question: 'Is my image uploaded to QuickToolify servers?', answer: 'No. All processing runs in your browser using WebAssembly. Your images never leave your device — 100% private, GDPR compliant.' },
+            { question: 'Is my image stored after processing?', answer: 'No. Your image is securely processed via the remove.bg AI API and the result is returned immediately. Files are never stored or retained on any server.' },
           ]}
         />
 

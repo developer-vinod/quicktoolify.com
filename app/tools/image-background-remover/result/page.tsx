@@ -11,6 +11,7 @@ export default function ResultPage() {
   const router = useRouter()
   const [resultUrl, setResultUrl] = useState<string | null>(null)
   const [originalUrl, setOriginalUrl] = useState<string | null>(null)
+  const [originalFileName, setOriginalFileName] = useState('image')
   const [fileName, setFileName] = useState('result')
   const [fileSize, setFileSize] = useState('')
   const [rating, setRating] = useState(0)
@@ -26,6 +27,7 @@ export default function ResultPage() {
     if (!result) { router.replace('/tools/image-background-remover'); return }
 
     setResultUrl(result)
+    setOriginalFileName(name)
     if (original) setOriginalUrl(original)
     setFileName(name.replace(/\.[^.]+$/, '') + '_no_bg.png')
     if (size) setFileSize((parseInt(size) / 1024 / 1024).toFixed(2) + ' MB')
@@ -35,7 +37,7 @@ export default function ResultPage() {
     if (!resultUrl) return
     const branded = getBrandedFilename(
       'image-background-remover',
-      sessionStorage.getItem('bgr_file_name') || 'image',
+      originalFileName,
       'png'
     )
     triggerDownload(resultUrl, branded)
@@ -90,7 +92,7 @@ export default function ResultPage() {
               <h3 className="result-detail-title">Conversion Details</h3>
               <ul className="result-detail-list">
                 <li><span className="rdl-label">Tool Used</span><span className="rdl-val">Image Background Remover</span></li>
-                <li><span className="rdl-label">Original File</span><span className="rdl-val rdl-file">{sessionStorage.getItem('bgr_file_name') || 'image'}</span></li>
+                <li><span className="rdl-label">Original File</span><span className="rdl-val rdl-file">{originalFileName}</span></li>
                 <li><span className="rdl-label">Output File</span><span className="rdl-val rdl-file">{fileName}</span></li>
                 {fileSize && <li><span className="rdl-label">File Size</span><span className="rdl-val">{fileSize}</span></li>}
                 <li><span className="rdl-label">Format</span><span className="rdl-val">PNG (Transparent)</span></li>
@@ -241,9 +243,9 @@ export default function ResultPage() {
           <h2 className="result-faq-title">Frequently Asked Questions</h2>
           <div className="result-faq-grid">
             {[
-              { q: 'Is my file data secure?', a: 'Yes. Processing happens entirely in your browser. Your image is never uploaded to any server.' },
-              { q: 'Do you store my files?', a: 'No. We never store any files. Everything is cleared when you close the tab.' },
-              { q: 'Can I edit the result file?', a: 'Yes! Download the transparent PNG and open it in any image editor.' },
+              { q: 'Is my file data secure?', a: 'Yes. Your image is securely processed via the remove.bg AI API and the result returned to you instantly. Files are never stored or retained after processing.' },
+              { q: 'Do you store my files?', a: 'No. Files are immediately discarded after processing. Nothing is retained on any server.' },
+              { q: 'Can I edit the result file?', a: 'Yes! Download the transparent PNG and open it in any image editor like Canva, Photoshop, or GIMP.' },
               { q: 'Can I remove multiple files at once?', a: 'Currently one file at a time. Batch processing is coming soon.' },
               { q: 'What if my file is large?', a: 'Large files may take a bit longer but are fully supported up to 20MB.' },
               { q: 'What formats are supported?', a: 'PNG, JPG, JPEG, and WebP are all supported as input.' },

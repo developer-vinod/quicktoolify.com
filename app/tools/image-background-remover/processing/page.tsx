@@ -6,7 +6,7 @@ import ToolAdSlots from '@/components/ToolAdSlots'
 import StickySkyscraper from '@/components/StickySkyscraper'
 
 const STEPS = [
-  'Loading AI model...',
+  'Uploading image to AI...',
   'Analyzing image content...',
   'Detecting subject edges...',
   'Removing background pixels...',
@@ -14,8 +14,6 @@ const STEPS = [
   'Generating transparent PNG...',
   'Finalizing output...',
 ]
-
-const MIN_DISPLAY_MS = 12000 // minimum 12 seconds on this page
 
 export default function ProcessingPage() {
   const router = useRouter()
@@ -25,13 +23,19 @@ export default function ProcessingPage() {
   const [error, setError] = useState<string | null>(null)
   const [fileName, setFileName] = useState('your image')
   const [fileSize, setFileSize] = useState('')
-  const startTimeRef = useRef<number>(Date.now())
-  const doneRef = useRef(false)
+  const progressIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const stepIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const hasRun = useRef(false)
 
   useEffect(() => {
+    if (hasRun.current) return
+    hasRun.current = true
+
     const fileData = sessionStorage.getItem('bgr_file_data')
     const name = sessionStorage.getItem('bgr_file_name') || 'image'
     const size = sessionStorage.getItem('bgr_file_size')
+    const fileType = sessionStorage.getItem('bgr_file_type') || 'image/png'
+
     setFileName(name)
     if (size) setFileSize((parseInt(size) / 1024 / 1024).toFixed(2) + ' MB')
 
@@ -40,65 +44,103 @@ export default function ProcessingPage() {
       return
     }
 
-    // Animate progress bar independently of actual processing
-    const progressInterval = setInterval(() => {
+    // Animate progress bar (fake progress up to 85% while waiting for API)
+    progressIntervalRef.current = setInterval(() => {
       setProgress(prev => {
-        if (prev >= 90) { clearInterval(progressInterval); return 90 }
-        return prev + Math.random() * 3
+        if (prev >= 85) {
+          clearInterval(progressIntervalRef.current!)
+          return 85
+        }
+        return prev + Math.random() * 2.5
       })
-    }, 300)
+    }, 400)
 
-    // Cycle through step messages
-    const stepInterval = setInterval(() => {
+    // Cycle step messages every ~2 seconds
+    stepIntervalRef.current = setInterval(() => {
       setStepIndex(prev => {
         const next = Math.min(prev + 1, STEPS.length - 1)
         setStatusMsg(STEPS[next])
         return next
       })
-    }, MIN_DISPLAY_MS / STEPS.length)
+    }, 2000)
 
-    // Run actual background removal
+    // Run background removal via API
     const run = async () => {
       try {
-        const { removeBackground } = await import('@imgly/background-removal')
+        // Convert data URL or object URL → Blob
+        let blob: Blob
+        if (fileData.startsWith('data:')) {
+          // base64 data URL
+          const base64 = fileData.split(',')[1]
+          const binaryString = atob(base64)
+          const bytes = new Uint8Array(binaryString.length)
+          for (let i = 0; i < binaryString.length; i++) {
+            bytes[i] = binaryString.charCodeAt(i)
+          }
+          blob = new Blob([bytes], { type: fileType })
+        } else {
+          // object URL (blob:) — fetch it directly
+          const res = await fetch(fileData)
+          blob = await res.blob()
+        }
+        const file = new File([blob], name, { type: fileType })
 
-        // Convert base64 to blob
-        const res = await fetch(fileData)
-        const blob = await res.blob()
+        // Build FormData for API
+        const formData = new FormData()
+        formData.append('image', file)
 
-        const resultBlob = await removeBackground(blob, {
-          model: 'isnet',
-          output: { format: 'image/png', quality: 1 },
-          progress: (key: string, current: number, total: number) => {
-            if (total > 0) {
-              const pct = Math.round((current / total) * 85)
-              setProgress(Math.max(pct, 10))
-            }
-          },
+        // Call our Next.js API route
+        const response = await fetch('/api/remove-background', {
+          method: 'POST',
+          body: formData,
         })
 
-        // Store result
+        if (!response.ok) {
+          let errorMsg = 'Background removal failed. Please try again.'
+          try {
+            const errData = await response.json()
+            if (errData?.error) errorMsg = errData.error
+          } catch {
+            // ignore
+          }
+          throw new Error(errorMsg)
+        }
+
+        // Get result as blob
+        const resultBlob = await response.blob()
         const resultUrl = URL.createObjectURL(resultBlob)
-        sessionStorage.setItem('bgr_result_url', resultUrl)
+
+        // Store result in sessionStorage
         sessionStorage.setItem('bgr_result_ready', '1')
 
-        doneRef.current = true
+        // Store result as base64 so result page can access it
+        const reader = new FileReader()
+        reader.onload = () => {
+          sessionStorage.setItem('bgr_result_url', reader.result as string)
+          
+          // Clear intervals and show 100%
+          clearInterval(progressIntervalRef.current!)
+          clearInterval(stepIntervalRef.current!)
 
-        // Ensure minimum display time
-        const elapsed = Date.now() - startTimeRef.current
-        const remaining = Math.max(0, MIN_DISPLAY_MS - elapsed)
-
-        setTimeout(() => {
           setProgress(100)
+          setStepIndex(STEPS.length - 1)
           setStatusMsg('Done! Redirecting...')
+
+          // Revoke object URL after storing as base64
+          URL.revokeObjectURL(resultUrl)
+
           setTimeout(() => {
             router.push('/tools/image-background-remover/result')
           }, 800)
-        }, remaining)
+        }
+        reader.readAsDataURL(resultBlob)
 
       } catch (err) {
-        console.error(err)
-        setError('Something went wrong. Please try again.')
+        clearInterval(progressIntervalRef.current!)
+        clearInterval(stepIntervalRef.current!)
+        console.error('Background removal error:', err)
+        const msg = err instanceof Error ? err.message : 'Something went wrong. Please try again.'
+        setError(msg)
         setProgress(0)
       }
     }
@@ -106,8 +148,8 @@ export default function ProcessingPage() {
     run()
 
     return () => {
-      clearInterval(progressInterval)
-      clearInterval(stepInterval)
+      clearInterval(progressIntervalRef.current!)
+      clearInterval(stepIntervalRef.current!)
     }
   }, [router])
 
@@ -170,8 +212,8 @@ export default function ProcessingPage() {
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10" strokeLinecap="round"/></svg>
               </div>
               <div>
-                <p className="ptc-title">Your data is safe with us</p>
-                <p className="ptc-sub">We never store your files. Processing happens entirely in your browser.</p>
+                <p className="ptc-title">Powered by remove.bg AI</p>
+                <p className="ptc-sub">Industry-leading AI ensures crisp, clean edges every time. Your image is processed securely.</p>
               </div>
             </div>
           </aside>
@@ -180,7 +222,7 @@ export default function ProcessingPage() {
           <div className="proc-center">
             <div className="proc-progress-card">
               <h2 className="proc-progress-title">Processing Your File...</h2>
-              <p className="proc-progress-sub">Please don't close this page or refresh the browser.</p>
+              <p className="proc-progress-sub">Please don&apos;t close this page or refresh the browser.</p>
 
               {error ? (
                 <div className="proc-error">
@@ -236,7 +278,7 @@ export default function ProcessingPage() {
 
                   {/* What's happening */}
                   <div className="proc-happening">
-                    <h4>What's happening?</h4>
+                    <h4>What&apos;s happening?</h4>
                     <ul>
                       {STEPS.slice(0, stepIndex + 1).map((s, i) => (
                         <li key={i} className={i === stepIndex ? 'proc-hap-active' : 'proc-hap-done'}>
@@ -260,7 +302,7 @@ export default function ProcessingPage() {
               <ul className="proc-tips-list">
                 <li>
                   <div className="ptl-icon ptl-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-                  <div><p className="ptl-title">Stay on this page</p><p className="ptl-sub">Don't close or refresh the page while we're processing your file.</p></div>
+                  <div><p className="ptl-title">Stay on this page</p><p className="ptl-sub">Don&apos;t close or refresh the page while we&apos;re processing your file.</p></div>
                 </li>
                 <li>
                   <div className="ptl-icon ptl-orange"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
@@ -268,7 +310,7 @@ export default function ProcessingPage() {
                 </li>
                 <li>
                   <div className="ptl-icon ptl-green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                  <div><p className="ptl-title">100% Secure</p><p className="ptl-sub">Your file is processed in your browser and never uploaded to any server.</p></div>
+                  <div><p className="ptl-title">remove.bg Powered</p><p className="ptl-sub">Industry-leading AI for clean, precise background removal.</p></div>
                 </li>
               </ul>
             </div>
@@ -278,7 +320,7 @@ export default function ProcessingPage() {
 
         </div>
 
-        {/* Bottom ad — Native Banner (high CTR between content) */}
+        {/* Bottom ad */}
         <ToolAdSlots type="native" className="proc-ad-bottom" />
 
         {/* Why trust section */}
@@ -286,9 +328,9 @@ export default function ProcessingPage() {
           <h2 className="proc-why-title">Why Users Trust <span className="proc-why-purple">QuickToolify</span></h2>
           <div className="proc-why-grid">
             {[
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/><circle cx="9" cy="14" r="1" fill="#7c3aed" stroke="none"/><circle cx="15" cy="14" r="1" fill="#7c3aed" stroke="none"/></svg>, bg: '#ede9fe', title: 'AI-Powered Accuracy', desc: 'Smart AI ensures high accuracy and perfect edge detection.' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, bg: '#dbeafe', title: 'Lightning Fast', desc: 'Our AI processes files in seconds, not minutes.' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, bg: '#dcfce7', title: 'Secure & Private', desc: "We don't store your files. 100% encrypted and private." },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, bg: '#ede9fe', title: 'remove.bg API Quality', desc: 'Industry-leading AI for the sharpest, cleanest edge detection available.' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, bg: '#dbeafe', title: 'Lightning Fast', desc: 'Cloud AI processes your image in seconds, not minutes.' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, bg: '#dcfce7', title: 'Secure & Private', desc: 'Images are processed and immediately discarded. Never stored.' },
               { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>, bg: '#ffedd5', title: 'Works on Any Device', desc: 'Desktop, tablet, or mobile — we\'ve got you covered.' },
             ].map((item, i) => (
               <div key={i} className="proc-why-card">
