@@ -18,7 +18,76 @@ const STEPS = [
 const MIN_DISPLAY_MS = 5000
 
 /* ─────────────────────────────────────────
+   Tools that use Cloudinary (server-side)
+   for better quality output
+───────────────────────────────────────── */
+const CLOUDINARY_TOOLS = new Set([
+  'heic-to-jpg',
+  'ai-image-upscaler',
+  'image-compressor',
+  'image-resizer',
+  'webp-converter',
+  'jpg-to-png',
+  'png-to-jpg',
+  'image-cropper',
+])
+
+/* ─────────────────────────────────────────
+   Cloudinary server-side processing
+───────────────────────────────────────── */
+async function processWithCloudinary(
+  slug: string,
+  fileData: string,
+  outputExt: string,
+  extra: {
+    resizeW?: number
+    resizeH?: number
+    quality?: number
+    targetBytes?: number
+    cropX?: number
+    cropY?: number
+    cropW?: number
+    cropH?: number
+    upscaleFactor?: number
+  } = {},
+): Promise<{ url: string; size: number }> {
+  const res = await fetch('/api/cloudinary-process', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      fileData,
+      slug,
+      options: {
+        outputFormat: outputExt,
+        quality: extra.quality,
+        width: extra.resizeW,
+        height: extra.resizeH,
+        targetBytes: extra.targetBytes,
+        cropX: extra.cropX,
+        cropY: extra.cropY,
+        cropW: extra.cropW,
+        cropH: extra.cropH,
+        upscaleFactor: extra.upscaleFactor,
+      },
+    }),
+  })
+
+  if (!res.ok) {
+    let msg = 'Cloudinary processing failed'
+    try {
+      const d = await res.json()
+      if (d?.error) msg = d.error
+    } catch { /* ignore */ }
+    throw new Error(msg)
+  }
+
+  const blob = await res.blob()
+  return { url: URL.createObjectURL(blob), size: blob.size }
+}
+
+/* ─────────────────────────────────────────
    Browser-side image processing per tool
+   (fallback for non-Cloudinary tools)
 ───────────────────────────────────────── */
 async function processImage(
   slug: string,
@@ -209,16 +278,22 @@ export default function GenericProcessingPage() {
     const slug       = sessionStorage.getItem('qt_tool_slug') || ''
     const outputExt  = sessionStorage.getItem('qt_output_ext') || 'jpg'
     const result     = sessionStorage.getItem('qt_result_path') || '/tools/result'
-    const resizeW    = parseInt(sessionStorage.getItem('qt_resize_w') || '0') || undefined
-    const resizeH    = parseInt(sessionStorage.getItem('qt_resize_h') || '0') || undefined
-    const quality    = parseInt(sessionStorage.getItem('qt_quality')  || '0') || undefined
-
+    const resizeW      = parseInt(sessionStorage.getItem('qt_resize_w')      || '0') || undefined
+    const resizeH      = parseInt(sessionStorage.getItem('qt_resize_h')      || '0') || undefined
+    const quality      = parseInt(sessionStorage.getItem('qt_quality')       || '0') || undefined
+    const upscaleFactor = parseInt(sessionStorage.getItem('qt_upscale_factor') || '2') as 2 | 4
     if (!fileData) { router.replace('/'); return }
 
     setFileName(name)
     setToolName(tool)
     setResultPath(result)
     if (size) setFileSize((parseInt(size) / 1024 / 1024).toFixed(2) + ' MB')
+
+    const cropX      = parseInt(sessionStorage.getItem('qt_crop_x') || '0') || undefined
+    const cropY      = parseInt(sessionStorage.getItem('qt_crop_y') || '0') || undefined
+    const cropW      = parseInt(sessionStorage.getItem('qt_crop_w') || '0') || undefined
+    const cropH      = parseInt(sessionStorage.getItem('qt_crop_h') || '0') || undefined
+    const targetBytes = parseInt(sessionStorage.getItem('qt_target_bytes') || '0') || undefined
 
     // Progress animation
     const prog = setInterval(() => {
@@ -247,9 +322,27 @@ export default function GenericProcessingPage() {
       }, remaining)
     }
 
-    // Run the actual processing
-    processImage(slug, fileData, outputExt, { resizeW, resizeH, quality })
-      .then(({ url, size }) => finish(url, size))
+    // ── Route to Cloudinary for better quality, fallback to browser ──
+    const runProcessing = async () => {
+      if (CLOUDINARY_TOOLS.has(slug)) {
+        try {
+          const { url: cUrl, size: cSize } = await processWithCloudinary(
+            slug, fileData, outputExt,
+            { resizeW, resizeH, quality, targetBytes, cropX, cropY, cropW, cropH, upscaleFactor },
+          )
+          finish(cUrl, cSize)
+          return
+        } catch (cloudErr) {
+          console.warn('[Cloudinary] failed, falling back to browser:', cloudErr)
+          // Fall through to browser processing
+        }
+      }
+      // Browser-side fallback
+      const { url, size: outSize } = await processImage(slug, fileData, outputExt, { resizeW, resizeH, quality })
+      finish(url, outSize)
+    }
+
+    runProcessing()
       .catch(err => {
         console.error(err)
         clearInterval(prog)

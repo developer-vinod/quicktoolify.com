@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
-import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
+import AiUpscalerClient from './AiUpscalerClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
@@ -91,22 +91,19 @@ export default function AiImageUpscalerPage() {
         />
 
         <SimpleAdSlots position="top" />
-        <ImageToolUploaderClient
-          toolSlug="ai-image-upscaler" toolName="AI Image Upscaler"
-          outputExt="png" actionLabel="Upscale Image 2x" accentColor="#15803d"
-        />
+        <AiUpscalerClient />
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
           <div className="j2p-stat"><span className="j2p-stat-num">21K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">2x Upscale</span><span className="j2p-stat-lbl">Resolution Boost</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">2x / 4x</span><span className="j2p-stat-lbl">Upscale Options</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">No Pixelation</span><span className="j2p-stat-lbl">AI-Powered Smooth</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Cloudinary AI</span><span className="j2p-stat-lbl">Real AI Upscaling</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">PNG Output</span><span className="j2p-stat-lbl">Lossless Quality</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free — No Signup</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
@@ -115,18 +112,18 @@ export default function AiImageUpscalerPage() {
           <div className="j2p-seo-content">
             <h2 id="about">AI Image Upscaler — Increase Image Resolution Free Online</h2>
             <p>
-              QuickToolify&apos;s <strong>free AI image upscaler</strong> increases your image resolution 2x using
-              advanced bicubic interpolation with high-quality smoothing — no pixelation, no blurry edges.
-              Upload any JPG, PNG or WebP and download a <strong>high-resolution PNG</strong> instantly,
-              entirely in your browser. No signup, no watermark, no server upload.
+              QuickToolify&apos;s <strong>free AI image upscaler</strong> uses <strong>Cloudinary AI</strong> to upscale
+              your image 2x or 4x — real AI-powered super-resolution, not just canvas resize.
+              Upload any JPG, PNG or WebP and download a <strong>high-resolution lossless PNG</strong> instantly.
+              No signup, no watermark, completely free.
             </p>
 
-            <h3 id="how">How Does AI Image Upscaling Work?</h3>
+            <h3 id="how">How Does Cloudinary AI Upscaling Work?</h3>
             <p>
-              Our upscaler uses the browser&apos;s Canvas API with <strong>high-quality bicubic interpolation</strong>
-              — the same technique used by professional image editors like Photoshop. It analyzes surrounding pixels
-              to intelligently fill in new pixels, creating smooth edges and preserving detail.
-              A 500×500 image becomes <strong>1000×1000 pixels</strong> with sharp, clean results.
+              Unlike basic browser resizing, our tool uses <strong>Cloudinary&apos;s AI upscale effect</strong>
+              — a neural network trained on millions of images that reconstructs fine details, sharpens edges,
+              and reduces noise. A 500×500 image becomes <strong>1000×1000 pixels</strong> with clean, sharp results —
+              not just stretched pixels.
             </p>
 
             <h3 id="usecases">Best Use Cases for Image Upscaling</h3>
@@ -161,15 +158,16 @@ export default function AiImageUpscalerPage() {
                 ['Files Stay on Device', '✅ Browser-only', '❌ Uploaded',     '❌ Uploaded',   '❌ Uploaded'],
                 ['No Watermark',         '✅',              '❌ Free watermark','⚠️ Limited',  '✅'],
                 ['2x Upscaling',         '✅',              '✅',              '✅',            '✅'],
+                ['4x Upscaling',         '✅',              '❌ Paid',         '⚠️ Paid',      '❌ Paid'],
                 ['Unlimited Upscales',   '✅',              '❌ Credit limits', '⚠️ Limited',  '❌ Paid'],
                 ['100% Private',         '✅ No upload',    '❌',              '❌',            '❌'],
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
                   <div role="cell" className="j2p-ct-feature">{row[0]}</div>
-                  <div role="cell" className="j2p-us-col j2p-ct-us" dangerouslySetInnerHTML={{ __html: row[1] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[2] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[3] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[4] }} />
+                  <div role="cell" className="j2p-us-col j2p-ct-us">{row[1]}</div>
+                  <div role="cell">{row[2]}</div>
+                  <div role="cell">{row[3]}</div>
+                  <div role="cell">{row[4]}</div>
                 </div>
               ))}
             </div>
@@ -186,22 +184,22 @@ export default function AiImageUpscalerPage() {
 
         <HowItWorks
           title="How to Upscale Image Online in 3 Steps"
-          subtitle="Fastest free AI image upscaler — results in seconds"
+          subtitle="Real Cloudinary AI upscaling — results in seconds"
           steps={[
             { number: '1', title: 'Upload Image', description: 'Upload your JPG, PNG or WebP image. Up to 20MB. Drag & drop or click to browse.' },
-            { number: '2', title: 'AI Upscales 2x', description: 'AI processes your image with bicubic interpolation — doubles resolution, no pixelation.' },
-            { number: '3', title: 'Download PNG', description: 'Download your high-resolution PNG free. No watermark, no signup.' },
+            { number: '2', title: 'Choose 2x or 4x', description: 'Select your upscale factor. Cloudinary AI processes your image with real neural network super-resolution.' },
+            { number: '3', title: 'Download PNG', description: 'Download your high-resolution lossless PNG free. No watermark, no signup.' },
           ]}
         />
         <WhyChoose
           title="Why QuickToolify is the Best Free AI Image Upscaler"
           features={[
-            { title: '2x Resolution Boost', description: 'Doubles image dimensions — 500×500 becomes 1000×1000 — with smooth, natural-looking result.' },
-            { title: 'AI-Powered — No Pixelation', description: 'Bicubic interpolation with high-quality smoothing prevents the blocky pixelation of basic resize.' },
-            { title: 'Lossless PNG Output', description: 'Output is always PNG — lossless format that preserves every pixel of your upscaled image.' },
-            { title: '100% Free — No Credits', description: 'Unlike ImgUpscaler (credit limits), QuickToolify is completely free with no monthly limits.' },
-            { title: 'No Watermark', description: 'Clean output with no branding. Unlike many AI upscalers, we never add watermarks.' },
-            { title: 'Browser-Based — Zero Upload', description: 'Canvas API processing locally. Your image never leaves your device — GDPR compliant.' },
+            { title: 'Real Cloudinary AI — Not Just Resize', description: 'We use Cloudinary\'s neural network upscale effect — actual AI super-resolution, not canvas stretching.' },
+            { title: '2x or 4x Upscaling', description: '2x doubles resolution (500×500 → 1000×1000). 4x quadruples it (500×500 → 2000×2000) for maximum quality.' },
+            { title: 'Lossless PNG Output', description: 'Output is always PNG — lossless format that preserves every pixel of your upscaled image without compression.' },
+            { title: '100% Free — No Credits', description: 'Unlike ImgUpscaler (credit limits) and Clipdrop (subscription), QuickToolify is completely free with no monthly limits.' },
+            { title: 'No Watermark', description: 'Clean output with no branding — unlike most free AI upscalers that add visible watermarks.' },
+            { title: 'All Formats Supported', description: 'Upload JPG, PNG or WebP. Output PNG works everywhere — print, web, social media.' },
           ]}
         />
 

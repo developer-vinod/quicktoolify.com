@@ -164,7 +164,7 @@ export default function ImageCropperPage() {
             </div>
 
             <h3 id="competitor">Best Free Image Cropper — How We Compare</h3>
-            <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+                          <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -183,15 +183,16 @@ export default function ImageCropperPage() {
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
                   <div role="cell" className="j2p-ct-feature">{row[0]}</div>
-                  <div role="cell" className="j2p-us-col j2p-ct-us" dangerouslySetInnerHTML={{ __html: row[1] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[2] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[3] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[4] }} />
+                  <div role="cell" className="j2p-us-col j2p-ct-us">{row[1]}</div>
+                  <div role="cell">{row[2]}</div>
+                  <div role="cell">{row[3]}</div>
+                  <div role="cell">{row[4]}</div>
                 </div>
               ))}
-            </div>
+              </div>
 
-            <h3 id="after-crop">After Cropping — What Next?</h3>
+
+            <h3<h3 id="after-crop">After Cropping — What Next?</h3>
             <p>Once you&apos;ve cropped your image, further enhance it with our other free tools:</p>
             <ol className="j2p-steps-list">
               <li>Use <Link href="/tools/image-compressor" className="j2p-inline-link">Image Compressor</Link> to reduce file size for faster web loading</li>

@@ -94,7 +94,7 @@ export default function PdfToJpgPage() {
             <h2>PDF to JPG Converter — Convert PDF Pages to Images Free</h2>
             <p>QuickToolify&apos;s <strong>free PDF to JPG converter</strong> renders PDF pages as high-quality JPG images using <strong>pdfjs-dist</strong> at 2x scale — entirely in your browser. No server upload, no signup, no watermark.</p>
             <h3>QuickToolify vs Adobe vs Smallpdf — PDF to JPG</h3>
-            <div className="j2p-compare-table" role="table">
+                          <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -112,12 +112,13 @@ export default function PdfToJpgPage() {
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
                   <div role="cell" className="j2p-ct-feature">{row[0]}</div>
-                  <div role="cell" className="j2p-us-col j2p-ct-us" dangerouslySetInnerHTML={{ __html: row[1] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[2] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[3] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[4] }} />
+                  <div role="cell" className="j2p-us-col j2p-ct-us">{row[1]}</div>
+                  <div role="cell">{row[2]}</div>
+                  <div role="cell">{row[3]}</div>
+                  <div role="cell">{row[4]}</div>
                 </div>
               ))}
+              </div>
             </div>
           </div>
         </section>

@@ -163,18 +163,18 @@ export default function WebpConverterPage() {
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
                   <div role="cell" className="j2p-ct-feature">{row[0]}</div>
-                  <div role="cell" className="j2p-us-col j2p-ct-us" dangerouslySetInnerHTML={{ __html: row[1] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[2] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[3] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[4] }} />
+                  <div role="cell" className="j2p-us-col j2p-ct-us">{row[1]}</div>
+                  <div role="cell">{row[2]}</div>
+                  <div role="cell">{row[3]}</div>
+                  <div role="cell">{row[4]}</div>
                 </div>
               ))}
             </div>
 
-            <h3 id="open-webp">How to Open WebP Files on Windows & iPhone</h3>
+            <h3 id="open-webp">How to Open WebP Files on Windows &amp; iPhone</h3>
             <p>
               WebP is not supported by Windows Photo Viewer or older iPhones. The easiest solution: use QuickToolify to
-              <strong>convert WebP to JPG</strong> instantly — then open the JPG anywhere. No software installation needed.
+              <strong> convert WebP to JPG</strong> instantly — then open the JPG anywhere. No software installation needed.
               Also works on Android via Chrome browser — just upload and download JPG.
             </p>
           </div>

@@ -176,7 +176,8 @@ export default function ImageCompressorPage() {
             </div>
 
             <h3 id="competitor">QuickToolify vs TinyPNG vs Squoosh vs Compressor.io</h3>
-            <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-scroll">
+              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -195,12 +196,13 @@ export default function ImageCompressorPage() {
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
                   <div role="cell" className="j2p-ct-feature">{row[0]}</div>
-                  <div role="cell" className="j2p-us-col j2p-ct-us" dangerouslySetInnerHTML={{ __html: row[1] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[2] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[3] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[4] }} />
+                  <div role="cell" className="j2p-us-col j2p-ct-us">{row[1]}</div>
+                  <div role="cell">{row[2]}</div>
+                  <div role="cell">{row[3]}</div>
+                  <div role="cell">{row[4]}</div>
                 </div>
               ))}
+              </div>
             </div>
 
             <h3 id="formats">Compress JPG, PNG & WebP — All Formats Supported</h3>

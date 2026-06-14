@@ -198,15 +198,15 @@ export default function ImageResizerPage() {
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
                   <div role="cell" className="j2p-ct-feature">{row[0]}</div>
-                  <div role="cell" className="j2p-us-col j2p-ct-us" dangerouslySetInnerHTML={{ __html: row[1] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[2] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[3] }} />
-                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[4] }} />
+                  <div role="cell" className="j2p-us-col j2p-ct-us">{row[1]}</div>
+                  <div role="cell">{row[2]}</div>
+                  <div role="cell">{row[3]}</div>
+                  <div role="cell">{row[4]}</div>
                 </div>
               ))}
             </div>
 
-            <h3 id="units">Resize in Pixels, CM or Inches — For Print & Web</h3>
+            <h3 id="units">Resize in Pixels, CM or Inches — For Print &amp; Web</h3>
             <p>
               Toggle between <strong>pixels</strong> (for screens and web), <strong>centimetres</strong> (for print design at 300 DPI)
               and <strong>inches</strong> (for US-standard print sizes). Our tool converts units automatically — just switch and type.
