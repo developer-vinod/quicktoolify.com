@@ -312,39 +312,8 @@ export default function GenericResultPage() {
 
         <ToolAdSlots type="native" className="result-ad-mid" />
 
-        <div className="result-why-section">
-          <h2 className="result-why-title">Why Users Love <span className="result-why-purple">QuickToolify</span></h2>
-          <div className="result-why-grid">
-            {[
-              { icon: '⚡', bg: '#dbeafe', title: 'Lightning Fast', desc: 'AI processes your files in seconds.' },
-              { icon: '🎯', bg: '#ede9fe', title: 'High Accuracy',  desc: 'AI ensures perfect results every time.' },
-              { icon: '🔒', bg: '#dcfce7', title: '100% Secure',    desc: 'Files stay private. Never stored.' },
-              { icon: '💻', bg: '#ffedd5', title: 'Works Anywhere', desc: 'Any device, any browser, anytime.' },
-            ].map((item, i) => (
-              <div key={i} className="result-why-card">
-                <div className="result-why-icon" style={{ background: item.bg }}>{item.icon}</div>
-                <h4>{item.title}</h4>
-                <p>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="result-cta-banner">
-          <div className="result-cta-inner">
-            <div className="result-cta-icon" aria-hidden="true">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="20" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" strokeWidth="1"/>
-                <path d="M27 10L17 26h8l-4 12 14-18h-8l4-14z" fill="white" fillOpacity="0.9"/>
-              </svg>
-            </div>
-            <div className="result-cta-text">
-              <h2>Your Productivity, Supercharged! ⚡</h2>
-              <p>Explore 211+ AI-powered tools to simplify your work.</p>
-            </div>
-            <Link href="/" className="result-cta-btn">Explore All Tools →</Link>
-          </div>
-        </div>
+        {/* Bottom Banner Ad */}
+        <ToolAdSlots type="728x90" className="result-ad-bottom-banner" />
 
       </main>
     </div>

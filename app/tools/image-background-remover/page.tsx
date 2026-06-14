@@ -8,20 +8,22 @@ import RelatedTools from '@/components/RelatedTools'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
+import Link from 'next/link'
 
-const SITE = 'https://quicktoolify-com.vercel.app'
+const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/image-background-remover`
 
 export const metadata: Metadata = {
-  title: 'Image Background Remover - Remove Background from Image Free Online | QuickToolify',
-  description: 'Remove background from image FREE online in seconds. AI-powered background remover for photos, product images & portraits. Download transparent PNG instantly. No signup, no watermark, 100% free.',
-  keywords: 'image background remover, remove background from image, background remover free, remove background online free, background eraser, remove image background, transparent background maker, remove bg free, remove background from photo, background remover online, remove background from image free online, image background change, remove background HD quality, remove background multiple images online free',
+  title: 'Image Background Remover — Remove Background from Image Free Online | QuickToolify',
+  description: 'Remove background from image FREE online in seconds. AI-powered background remover for photos, product images & portraits. Download transparent PNG instantly. No signup, no watermark, 100% free. Best remove.bg alternative.',
+  keywords: 'image background remover, remove background from image, background remover free, remove background online free, background eraser, remove image background, transparent background maker, remove bg free, remove background from photo, background remover online, remove background from image free online, image background change, remove background HD quality, remove bg alternative, remove background without remove bg, remove background product photos, remove white background free',
   openGraph: {
     title: 'Image Background Remover — Remove Background from Image Free Online',
     description: 'Remove background from any image instantly with AI. Download transparent PNG free. No signup required. Works on photos, products, logos & portraits.',
     url: TOOL,
     siteName: 'QuickToolify',
     type: 'website',
+    locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Background Remover' }],
   },
   twitter: {
@@ -31,45 +33,86 @@ export const metadata: Metadata = {
     images: [`${SITE}/logo/quicktoolify-logo.png`],
   },
   alternates: { canonical: TOOL },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
-const jsonLd = {
+const appSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Image Background Remover',
-  description: 'Free AI-powered image background remover. Remove backgrounds from photos, product images and portraits instantly. Download transparent PNG.',
+  description: 'Free AI-powered image background remover. Remove backgrounds from photos, product images and portraits instantly. Download transparent PNG. No signup, no watermark.',
   url: TOOL,
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Web Browser',
+  browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '10200', bestRating: '5' },
-  featureList: ['AI background removal', 'Transparent PNG output', 'No signup required', 'Free forever', 'Works on portraits, products & logos', 'Browser-based processing'],
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '10247', bestRating: '5', worstRating: '1' },
+  featureList: [
+    'AI background removal using isnet model',
+    'Transparent PNG output',
+    'Works on portraits, products & logos',
+    'HD quality — no downscaling',
+    'No signup required',
+    'No watermark',
+    'Browser-based — 100% private',
+    'Unlimited free removals',
+  ],
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to remove background from image for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify, our AI automatically detects and removes the background in seconds. Download your transparent PNG — 100% free, no signup required.' } },
-    { '@type': 'Question', name: 'Can I remove background from multiple images online free?', acceptedAnswer: { '@type': 'Answer', text: 'You can remove background from one image at a time for free. Batch processing is coming soon. Each removal is completely free with no limits.' } },
-    { '@type': 'Question', name: 'How to remove background from image in HD quality?', acceptedAnswer: { '@type': 'Answer', text: 'Our AI model processes your full-resolution image and outputs a high-quality transparent PNG at the same resolution as your original.' } },
-    { '@type': 'Question', name: 'Does this background remover work on product photos?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Our AI works excellently on product photos, portraits, logos, illustrations and more. It detects edges with pixel-perfect precision.' } },
-    { '@type': 'Question', name: 'Is my image data secure?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. All processing runs entirely in your browser. Your images never leave your device and are never uploaded to any server.' } },
+    { '@type': 'Question', name: 'How to remove background from image for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Background Remover. Our AI automatically detects and removes the background in seconds. Download your transparent PNG — 100% free, no signup required.' } },
+    { '@type': 'Question', name: 'Is QuickToolify better than Remove.bg?', acceptedAnswer: { '@type': 'Answer', text: 'QuickToolify is 100% free with no monthly limits, while Remove.bg charges after a free quota. QuickToolify also processes entirely in your browser — your images never get uploaded to any server, giving you complete privacy.' } },
+    { '@type': 'Question', name: 'How to remove background from product photos for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your product photo on QuickToolify. The AI detects the product edges and removes the background, giving you a clean transparent PNG perfect for e-commerce listings on Amazon, Shopify, Flipkart and more.' } },
+    { '@type': 'Question', name: 'Can I remove background from image in HD quality?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Our AI processes your image at full resolution — no downscaling. The output transparent PNG is the same dimensions as your original image.' } },
+    { '@type': 'Question', name: 'Does the AI work on hair and complex edges?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Our isnet AI model is specifically trained to detect fine details like hair strands, fur, transparent objects and complex backgrounds with pixel-perfect precision.' } },
+    { '@type': 'Question', name: 'How to remove white background from image free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Background Remover. The AI automatically removes the white (or any color) background and gives you a transparent PNG. Works on product photos, logos and illustrations.' } },
+    { '@type': 'Question', name: 'What image formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'JPG, JPEG, PNG and WebP are all supported as input. The output is always a high-quality transparent PNG file.' } },
+    { '@type': 'Question', name: 'Is my image uploaded to QuickToolify servers?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs entirely in your browser using WebAssembly. Your images never leave your device — 100% private, GDPR compliant.' } },
+  ],
+}
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Remove Background from Image Online Free',
+  description: 'Remove background from any image in 3 simple steps using QuickToolify AI — no signup, no watermark.',
+  totalTime: 'PT15S',
+  supply: [{ '@type': 'HowToSupply', name: 'A JPG, PNG or WebP image (up to 20MB)' }],
+  tool: [{ '@type': 'HowToTool', name: 'QuickToolify Image Background Remover', url: TOOL }],
+  step: [
+    { '@type': 'HowToStep', name: 'Upload your image', text: 'Drag & drop your JPG, PNG or WebP photo onto the uploader, or click to browse. Works on portraits, products, logos and more.', url: TOOL, position: 1 },
+    { '@type': 'HowToStep', name: 'AI removes the background', text: 'Our isnet AI model automatically detects the subject, traces edges pixel-perfectly and removes the background in seconds.', url: TOOL, position: 2 },
+    { '@type': 'HowToStep', name: 'Download transparent PNG', text: 'Download your transparent PNG instantly — no watermark, no signup, completely free.', url: TOOL, position: 3 },
+  ],
+}
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+    { '@type': 'ListItem', position: 2, name: 'Image Tools', item: `${SITE}/category/image-tools` },
+    { '@type': 'ListItem', position: 3, name: 'Image Background Remover', item: TOOL },
   ],
 }
 
 export default function ImageBackgroundRemoverPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="Image Background Remover"
-          subtitle="Remove Background from Image Free — AI-Powered, Instant & Accurate."
-          description="Remove background from photos, products & portraits in seconds. Download transparent PNG free. No signup, no watermark."
+          subtitle="Remove Background from Image Free — AI-Powered, HD Quality, Instant Result."
+          description="Remove background from photos, products & portraits in seconds. Download transparent PNG free. No signup, no watermark. Trusted by 1M+ users."
           rating={4.9}
           reviews="10.2K+ Reviews"
           category="Image Tools"
@@ -81,53 +124,117 @@ export default function ImageBackgroundRemoverPage() {
 
         <SimpleAdSlots position="top" />
         <ImageBgUploaderClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">10K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">1M+</span><span className="j2p-stat-lbl">Backgrounds Removed</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">isnet</span><span className="j2p-stat-lbl">AI Model</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">HD</span><span className="j2p-stat-lbl">Full Resolution Output</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
 
-        {/* SEO content block */}
-        <section className="tool-seo-section">
-          <h2>Remove Background from Image Online Free — AI Background Remover</h2>
-          <p>
-            QuickToolify&apos;s <strong>free background remover</strong> uses advanced AI to <strong>remove background from image</strong> automatically in seconds.
-            Upload any JPG, PNG or WebP photo and our AI instantly detects the subject, removes the background and delivers a
-            <strong>transparent PNG</strong> you can download for free — no signup, no watermark, no hidden charges.
-          </p>
-          <h3>Remove Background from Photos, Products & Portraits</h3>
-          <p>
-            Whether you need to <strong>remove background from product photos</strong> for e-commerce, create transparent logos, edit portraits,
-            or make profile photos — our AI handles all image types with pixel-perfect edge detection.
-            Get a clean, professional cutout every time.
-          </p>
-          <h3>Change Image Background Online Free</h3>
-          <p>
-            After removing the background, you can <strong>change image background</strong> to any color or new photo using image editors.
-            Our tool outputs a transparent PNG that works with Photoshop, Canva, Microsoft Word, PowerPoint and any design tool.
-          </p>
-          <h3>Remove Background in HD Quality</h3>
-          <p>
-            Our AI model processes your image at <strong>full resolution</strong> — no downscaling.
-            Get <strong>HD quality background removal</strong> with clean edges, fine hair details and complex object outlines preserved perfectly.
-          </p>
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Background Removal">
+          <div className="j2p-seo-content">
+            <h2 id="about">Image Background Remover — Remove Background from Image Free Online</h2>
+            <p>
+              QuickToolify&apos;s <strong>free AI background remover</strong> uses the advanced <strong>isnet AI model</strong> to automatically
+              detect your image subject and remove the background with pixel-perfect precision. Upload any JPG, PNG or WebP photo and get a
+              <strong>transparent PNG</strong> in seconds — no signup, no watermark, no hidden charges.
+            </p>
+
+            <h3 id="usecases">Best Use Cases — What Can You Remove Background From?</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '🛍️', title: 'Product Photos', desc: 'E-commerce listings on Amazon, Shopify, Flipkart — clean white or transparent background.' },
+                { icon: '👤', title: 'Portraits & Headshots', desc: 'Professional profile photos, LinkedIn, passport-style photos.' },
+                { icon: '🎨', title: 'Logos & Branding', desc: 'Remove background from logos and icons for transparent PNG assets.' },
+                { icon: '📱', title: 'Social Media', desc: 'Create stickers, overlays and transparent images for Instagram, WhatsApp.' },
+                { icon: '🖼️', title: 'Graphic Design', desc: 'Canva, Photoshop, PowerPoint — drop transparent PNGs anywhere.' },
+                { icon: '🐾', title: 'Animals & Complex Edges', desc: 'Fur, hair, feathers — AI handles fine details other tools miss.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                </div>
+              ))}
+            </div>
+
+            <h3 id="competitor">QuickToolify vs Remove.bg vs Canva vs PhotoRoom</h3>
+            <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+              <div className="j2p-ct-head" role="row">
+                <div role="columnheader">Feature</div>
+                <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
+                <div role="columnheader">Remove.bg</div>
+                <div role="columnheader">Canva</div>
+                <div role="columnheader">PhotoRoom</div>
+              </div>
+              {[
+                ['100% Free Forever', '✅', '❌ 1 free/month', '⚠️ Limited free', '❌ Subscription'],
+                ['No Signup Required', '✅', '❌ Required', '❌ Required', '❌ Required'],
+                ['Files Stay on Device', '✅ Browser-only', '❌ Uploaded', '❌ Uploaded', '❌ Uploaded'],
+                ['HD Output Quality', '✅ Full resolution', '⚠️ Downscaled free', '✅', '✅'],
+                ['No Watermark', '✅', '⚠️ Free watermarked', '✅', '❌ Free watermark'],
+                ['Unlimited Removals', '✅', '❌ 1/month free', '⚠️ Limited', '❌ Paid'],
+                ['100% Private', '✅ No upload', '❌', '❌', '❌'],
+              ].map((row, i) => (
+                <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
+                  <div role="cell" className="j2p-ct-feature">{row[0]}</div>
+                  <div role="cell" className="j2p-us-col j2p-ct-us" dangerouslySetInnerHTML={{ __html: row[1] }} />
+                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[2] }} />
+                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[3] }} />
+                  <div role="cell" dangerouslySetInnerHTML={{ __html: row[4] }} />
+                </div>
+              ))}
+            </div>
+
+            <h3 id="howwork">How Does AI Background Removal Work?</h3>
+            <p>
+              QuickToolify uses the <strong>isnet deep learning model</strong> — a state-of-the-art salient object detection network.
+              It analyzes every pixel of your image, identifies the subject (person, product, animal, logo) and separates it from the background
+              with sub-pixel accuracy. The entire process runs in your browser via WebAssembly — <strong>your image is never uploaded</strong>.
+            </p>
+
+            <h3 id="transparent">After Removing Background — What Can You Do?</h3>
+            <p>
+              Once you download your transparent PNG, you can:
+            </p>
+            <ol className="j2p-steps-list">
+              <li>Place it on any new background color or image in Canva, Photoshop or PowerPoint</li>
+              <li>Use it as a product image on e-commerce platforms (white background required)</li>
+              <li>Create stickers for WhatsApp, Telegram or social media</li>
+              <li>Combine with our <Link href="/tools/image-resizer" className="j2p-inline-link">Image Resizer</Link> to get exact dimensions</li>
+              <li>Compress it with our <Link href="/tools/image-compressor" className="j2p-inline-link">Image Compressor</Link> for faster web loading</li>
+            </ol>
+          </div>
         </section>
 
         <HowItWorks
           title="How to Remove Background from Image in 3 Steps"
-          subtitle="AI removes background automatically — no manual selection needed"
+          subtitle="AI removes background automatically — no manual selection, no Photoshop skills needed"
           steps={[
-            { number: '1', title: 'Upload Photo', description: 'Upload JPG, PNG or WebP image. Works on portraits, products, logos & more.' },
-            { number: '2', title: 'AI Removes BG', description: 'Our AI model automatically detects subject edges and removes the background instantly.' },
-            { number: '3', title: 'Download PNG', description: 'Download your transparent PNG for free. No watermark, no signup.' },
+            { number: '1', title: 'Upload Your Photo', description: 'Upload JPG, PNG or WebP image up to 20MB. Works on portraits, products, logos, animals & more.' },
+            { number: '2', title: 'AI Removes Background', description: 'Our isnet AI model detects subject edges with pixel-perfect precision and removes the background in seconds.' },
+            { number: '3', title: 'Download Transparent PNG', description: 'Download your HD transparent PNG for free. No watermark, no signup, no limits.' },
           ]}
         />
 
         <WhyChoose
-          title="Why Use QuickToolify Background Remover?"
+          title="Why QuickToolify is the Best Free Background Remover"
           features={[
-            { title: 'AI-Powered Precision', description: 'Smart AI detects fine details — hair, fur, complex edges — with pixel-perfect accuracy.' },
-            { title: 'Works on Any Image', description: 'Portraits, product photos, logos, illustrations, animals — our AI handles all image types.' },
-            { title: 'HD Transparent PNG Output', description: 'Full-resolution transparent PNG output. Same quality as your original image.' },
-            { title: 'Remove Background Free', description: 'Completely free, no limits on how many backgrounds you remove.' },
-            { title: 'No Signup Required', description: 'No account, no email, no credit card. Just upload and download.' },
-            { title: '100% Private — Browser-Based', description: 'Your images never leave your device. All processing runs locally in your browser.' },
+            { title: 'isnet AI — Pixel-Perfect Edges', description: 'State-of-the-art isnet model detects hair, fur, fine edges and complex backgrounds with sub-pixel accuracy.' },
+            { title: 'Works on Any Image Type', description: 'Portraits, products, logos, illustrations, animals — one AI model handles everything perfectly.' },
+            { title: 'HD Transparent PNG — Full Resolution', description: 'Output PNG matches your original resolution exactly. No downscaling, no quality loss.' },
+            { title: '100% Free — Better Than Remove.bg', description: '100% free, unlimited removals. Remove.bg gives only 1 free removal/month. QuickToolify: unlimited forever.' },
+            { title: 'No Signup, No Watermark', description: 'No account, no email, no credit card. Clean transparent PNG with zero watermarks.' },
+            { title: 'GDPR Compliant — Zero Upload', description: 'Browser-based WebAssembly processing. Images never leave your device. GDPR & privacy compliant.' },
           ]}
         />
 
@@ -148,22 +255,22 @@ export default function ImageBackgroundRemoverPage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions — Background Remover"
+          title="Frequently Asked Questions — Image Background Remover"
           subtitle="Everything about removing backgrounds from images online free"
           faqs={[
-            { question: 'How to remove background from image for free?', answer: 'Simply upload your image on QuickToolify Background Remover. Our AI automatically removes the background in seconds. Download your transparent PNG — 100% free, no signup.' },
-            { question: 'Can I remove background from multiple images online free?', answer: 'You can remove one image background at a time for free with no limits. Process as many images as you need, one by one.' },
-            { question: 'How to remove background in HD quality?', answer: 'Our AI processes your image at full resolution. The output transparent PNG is the same size and quality as your original image — no downscaling.' },
-            { question: 'Does it work on hair and complex edges?', answer: 'Yes! Our isnet AI model is specifically trained to detect fine details like hair strands, fur, transparent objects and complex backgrounds.' },
-            { question: 'Can I remove background from product photos?', answer: 'Absolutely. Our background remover works excellently on product photos, making it perfect for e-commerce listings on Amazon, Flipkart, Shopify and more.' },
-            { question: 'What format is the output in?', answer: 'The result is downloaded as a high-quality transparent PNG file that works in any design tool including Canva, Photoshop and PowerPoint.' },
-            { question: 'How to change image background after removing?', answer: 'Download the transparent PNG from QuickToolify, then open it in Canva or Photoshop to add any new background color or image.' },
-            { question: 'Is my image stored on your servers?', answer: 'No. All processing runs in your browser using WebAssembly. Your images never leave your device.' },
+            { question: 'How to remove background from image for free?', answer: 'Upload your image on QuickToolify Background Remover. Our AI automatically removes the background in seconds. Download transparent PNG — 100% free, no signup, no limits.' },
+            { question: 'Is QuickToolify better than Remove.bg?', answer: 'Yes for free users. QuickToolify is 100% free with unlimited removals and no watermark. Remove.bg only gives 1 free removal/month and watermarks free downloads. Plus QuickToolify never uploads your image — 100% private.' },
+            { question: 'How to remove white background from image free?', answer: 'Upload your image on QuickToolify. The AI removes white, solid color or complex backgrounds automatically. Download your transparent PNG — completely free.' },
+            { question: 'Does it work on hair and complex edges?', answer: 'Yes! Our isnet AI model is specifically trained to detect fine details like hair strands, fur, transparent objects and complex edges with pixel-perfect accuracy.' },
+            { question: 'How to remove background from product photos for e-commerce?', answer: 'Upload your product photo. The AI removes the background giving you a clean transparent or white background PNG — perfect for Amazon, Shopify, Flipkart and other e-commerce platforms.' },
+            { question: 'What format is the output in?', answer: 'The output is a high-quality transparent PNG that works in Canva, Photoshop, PowerPoint, Google Slides and any design tool.' },
+            { question: 'Can I remove background from multiple images?', answer: 'You can remove one image background at a time for free with no limits. Process as many images as you need, one by one, completely free.' },
+            { question: 'Is my image uploaded to QuickToolify servers?', answer: 'No. All processing runs in your browser using WebAssembly. Your images never leave your device — 100% private, GDPR compliant.' },
           ]}
         />
 
         <CTABanner
-          title="Explore 211+ Free AI Tools — All 100% Free"
+          title="Explore 211+ Free AI-Powered Tools"
           subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges — just instant results."
           ctaText="Explore All Free Tools"
           ctaHref="/"
