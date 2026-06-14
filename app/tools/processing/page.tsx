@@ -145,10 +145,21 @@ async function processImage(
           break
         }
         case 'image-cropper': {
-          const size = Math.min(img.naturalWidth, img.naturalHeight)
-          canvas.width = size; canvas.height = size
-          ctx.drawImage(img, (img.naturalWidth - size) / 2, (img.naturalHeight - size) / 2, size, size, 0, 0, size, size)
-          canvas.toBlob(b => fromBlob(b, reject, resolve, 'crop failed'), 'image/jpeg', 0.92)
+          // Crop coordinates stored separately
+          const cropX = (() => { try { return parseInt(sessionStorage.getItem('qt_crop_x') || '0') } catch { return 0 } })()
+          const cropY = (() => { try { return parseInt(sessionStorage.getItem('qt_crop_y') || '0') } catch { return 0 } })()
+          const cropW = (() => { try { return parseInt(sessionStorage.getItem('qt_crop_w') || '0') } catch { return 0 } })()
+          const cropH = (() => { try { return parseInt(sessionStorage.getItem('qt_crop_h') || '0') } catch { return 0 } })()
+          const cw = cropW || img.naturalWidth
+          const ch = cropH || img.naturalHeight
+          canvas.width = cw; canvas.height = ch
+          ctx.imageSmoothingEnabled = true
+          ctx.imageSmoothingQuality = 'high'
+          if (outputExt === 'jpg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch) }
+          ctx.drawImage(img, cropX, cropY, cw, ch, 0, 0, cw, ch)
+          const mime = outputExt === 'png' ? 'image/png' : 'image/jpeg'
+          const q = (extra.quality ?? 95) / 100
+          canvas.toBlob(b => fromBlob(b, reject, resolve, 'crop failed'), mime, q)
           break
         }
         case 'ai-image-upscaler': {
