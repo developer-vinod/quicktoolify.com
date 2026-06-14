@@ -367,7 +367,7 @@ export default function JpgToPngPage() {
                 ['Files Stay on Device', '✅ Browser-only', '❌ Uploaded', '❌ Uploaded', '❌ Uploaded'],
                 ['No Watermark', '✅', '✅', '✅', '⚠️ Free has limits'],
                 ['Unlimited Conversions', '✅', '❌ 30/month', '❌ 10/day free', '⚠️ Limited'],
-                ['Conversion Speed', '⚡ &lt;2 sec', '~5 sec', '~10 sec', '~8 sec'],
+                ['Conversion Speed', '⚡ <2 sec', '~5 sec', '~10 sec', '~8 sec'],
                 ['Privacy (No Upload)', '✅ 100%', '❌', '❌', '❌'],
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">

@@ -94,7 +94,8 @@ export default function PdfToJpgPage() {
             <h2>PDF to JPG Converter — Convert PDF Pages to Images Free</h2>
             <p>QuickToolify&apos;s <strong>free PDF to JPG converter</strong> renders PDF pages as high-quality JPG images using <strong>pdfjs-dist</strong> at 2x scale — entirely in your browser. No server upload, no signup, no watermark.</p>
             <h3>QuickToolify vs Adobe vs Smallpdf — PDF to JPG</h3>
-                          <div className="j2p-compare-table" role="table">
+            <div className="j2p-compare-scroll">
+              <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
