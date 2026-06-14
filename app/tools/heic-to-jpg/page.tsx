@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import HeicToJpgClient from './HeicToJpgClient'
@@ -153,10 +153,12 @@ export default function HeicToJpgPage() {
                   <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
                 </div>
               ))}
+              </div>
             </div>
 
             <h3 id="competitor">Best Free HEIC to JPG Converter — Comparison</h3>
-                          <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-scroll">
+              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -182,9 +184,9 @@ export default function HeicToJpgPage() {
                 </div>
               ))}
               </div>
+            </div>
 
-
-            <h3<h3 id="iphone-setting">Tip: Set iPhone to Save as JPG Instead of HEIC</h3>
+            <h3 id="iphone-setting">Tip: Set iPhone to Save as JPG Instead of HEIC</h3>
             <p>
               To prevent future HEIC files, change your iPhone camera setting:
             </p>

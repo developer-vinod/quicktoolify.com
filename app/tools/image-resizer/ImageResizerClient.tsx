@@ -167,7 +167,7 @@ export default function ImageResizerClient() {
   const { pw, ph } = file ? getPreviewSize() : { pw: PREVIEW_BOX, ph: PREVIEW_BOX }
   const scalePct = origW > 0 ? Math.round(finalW / origW * 100) : 100
 
-  /* ══════════════ RENDER ══════════════ */
+  /* ============== RENDER ============== */
   if (!file) {
     return (
       <section className="uploader-section">
@@ -252,7 +252,7 @@ export default function ImageResizerClient() {
         {/* ── RIGHT: Settings ── */}
         <div className="rs-settings-col">
 
-          {/* ═══ RESIZE SETTINGS ═══ */}
+          {/* === RESIZE SETTINGS === */}
           <div className="rs-section">
             <h3 className="rs-section-title">Resize Settings</h3>
 
@@ -361,7 +361,7 @@ export default function ImageResizerClient() {
             )}
           </div>
 
-          {/* ═══ EXPORT SETTINGS ═══ */}
+          {/* === EXPORT SETTINGS === */}
           <div className="rs-section">
             <button className="rs-section-toggle" onClick={() => setExportOpen(o => !o)}>
               <h3 className="rs-section-title" style={{margin:0}}>Export Settings</h3>

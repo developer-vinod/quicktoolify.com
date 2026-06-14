@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import JpgToPngUploaderClient from './JpgToPngUploaderClient'
@@ -202,9 +202,9 @@ const breadcrumbSchema = {
   ],
 }
 
-/* ══════════════════════════════════════════════════════════
+/* ==========================================================
    PAGE COMPONENT
-══════════════════════════════════════════════════════════ */
+========================================================== */
 export default function JpgToPngPage() {
   return (
     <>
@@ -350,10 +350,12 @@ export default function JpgToPngPage() {
                   </div>
                 </div>
               ))}
+              </div>
             </div>
 
             <h3 id="competitor">Better Than ILoveIMG, CloudConvert & Canva — Here&apos;s Why</h3>
-                          <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-scroll">
+              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>

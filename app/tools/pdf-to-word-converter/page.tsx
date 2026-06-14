@@ -321,10 +321,9 @@ export default function PDFToWordConverterPage() {
                   2. Wait ~10 seconds for automatic conversion &nbsp;→&nbsp;
                   3. Download your editable .docx file. No signup, no watermark, unlimited.
                 </p>
-              </div>
 
 
-            <h3<h3 id="usecases">When Do You Need PDF to Word Conversion?</h3>
+            <h3 id="usecases">When Do You Need PDF to Word Conversion?</h3>
             <div className="j2p-usecases-grid">
               {[
                 { icon: '📝', title: 'Edit PDF Content', desc: 'Need to edit a PDF? Convert to Word first — edit freely in Microsoft Word, Google Docs or LibreOffice.' },

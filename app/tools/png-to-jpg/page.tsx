@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -144,10 +144,12 @@ export default function PngToJpgPage() {
                   <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
                 </div>
               ))}
+              </div>
             </div>
 
             <h3 id="competitor">QuickToolify vs Other PNG to JPG Converters</h3>
-                          <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-scroll">
+              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -173,9 +175,9 @@ export default function PngToJpgPage() {
                 </div>
               ))}
               </div>
+            </div>
 
-
-            <h3<h3 id="transparency">What Happens to PNG Transparency?</h3>
+            <h3 id="transparency">What Happens to PNG Transparency?</h3>
             <p>
               JPG format does not support transparency (alpha channel). When you convert a transparent PNG to JPG,
               our tool automatically fills transparent areas with a clean <strong>white background</strong>.

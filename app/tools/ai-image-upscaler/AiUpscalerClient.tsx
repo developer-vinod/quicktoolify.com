@@ -86,7 +86,7 @@ export default function AiUpscalerClient() {
       : `${(file.size / 1024).toFixed(0)} KB`
     : ''
 
-  /* ══════════ DROPZONE ══════════ */
+  /* ========== DROPZONE ========== */
   if (!file) {
     return (
       <section className="uploader-section" aria-label="AI Image Upscaler">
@@ -160,7 +160,7 @@ export default function AiUpscalerClient() {
     )
   }
 
-  /* ══════════ SETTINGS UI ══════════ */
+  /* ========== SETTINGS UI ========== */
   return (
     <section className="uploader-section" aria-label="AI Upscaler settings">
       <div className="wpc-convert-layout">

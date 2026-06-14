@@ -207,7 +207,7 @@ export default function ImageBgUploaderClient() {
     }
   }, [isDragging])
 
-  /* ══════════ DROPZONE ══════════ */
+  /* ========== DROPZONE ========== */
   if (stage === 'idle') return (
     <section className="uploader-section" aria-label="Background Remover">
       <div
@@ -249,7 +249,7 @@ export default function ImageBgUploaderClient() {
     </section>
   )
 
-  /* ══════════ PREVIEW ══════════ */
+  /* ========== PREVIEW ========== */
   if (stage === 'preview') return (
     <section className="uploader-section">
       <div className="bgr-preview-layout">
@@ -301,7 +301,7 @@ export default function ImageBgUploaderClient() {
     </section>
   )
 
-  /* ══════════ PROCESSING ══════════ */
+  /* ========== PROCESSING ========== */
   if (stage === 'processing') {
     const circ = 2 * Math.PI * 44
     const dash = circ - (progress / 100) * circ
@@ -336,7 +336,7 @@ export default function ImageBgUploaderClient() {
     )
   }
 
-  /* ══════════ DONE — BEFORE / AFTER SLIDER ══════════ */
+  /* ========== DONE — BEFORE / AFTER SLIDER ========== */
   if (stage === 'done' && originalUrl && resultUrl) return (
     <section className="uploader-section" aria-label="Result — background removed">
 

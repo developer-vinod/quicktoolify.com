@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -112,7 +112,8 @@ export default function WordToPdfPage() {
               ))}
             </div>
             <h3>QuickToolify vs Adobe vs Smallpdf — Word to PDF</h3>
-                          <div className="j2p-compare-table" role="table">
+            <div className="j2p-compare-scroll">
+              <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>

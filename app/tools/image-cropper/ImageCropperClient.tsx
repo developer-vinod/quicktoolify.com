@@ -49,9 +49,9 @@ function clampCrop(c: CropBox, ar: number|null, dW: number, dH: number): CropBox
   return { x, y, w, h }
 }
 
-/* ════════════════════════════════════════════════════
+/* ====================================================
    COMPONENT
-════════════════════════════════════════════════════ */
+==================================================== */
 export default function ImageCropperClient() {
   const router = useRouter()
 
@@ -247,7 +247,7 @@ export default function ImageCropperClient() {
     if (inputRef.current) inputRef.current.value = ''
   }
 
-  /* ═══════════════ DROPZONE ═══════════════ */
+  /* =============== DROPZONE =============== */
   if (!imgSrc) {
     return (
       <section className="uploader-section" aria-label="Image Cropper">
@@ -293,12 +293,12 @@ export default function ImageCropperClient() {
     )
   }
 
-  /* ═══════════════ CROP UI ═══════════════ */
+  /* =============== CROP UI =============== */
   return (
     <section className="uploader-section imc-tool-section" aria-label="Image Cropper Tool">
       <div className="imc-layout">
 
-        {/* ═══ LEFT — Canvas ═══ */}
+        {/* === LEFT — Canvas === */}
         <div className="imc-canvas-col">
           <div className="imc-canvas-header">
             <span className="imc-canvas-label">
@@ -412,7 +412,7 @@ export default function ImageCropperClient() {
           </div>
         </div>
 
-        {/* ═══ RIGHT — Controls ═══ */}
+        {/* === RIGHT — Controls === */}
         <div className="imc-controls-col">
 
           {/* Tabs */}

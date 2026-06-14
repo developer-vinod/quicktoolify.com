@@ -176,8 +176,7 @@ export default function ImageCompressorPage() {
             </div>
 
             <h3 id="competitor">QuickToolify vs TinyPNG vs Squoosh vs Compressor.io</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -202,10 +201,9 @@ export default function ImageCompressorPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
 
-            <h3 id="formats">Compress JPG, PNG & WebP — All Formats Supported</h3>
+            <h3 id="formats">Compress JPG, PNG &amp; WebP — All Formats Supported</h3>
             <p>
               <strong>Compress JPG online</strong> — our algorithm removes hidden EXIF metadata and re-encodes at optimal quality.
               A 5MB DSLR photo can become under 500KB with no visible difference.

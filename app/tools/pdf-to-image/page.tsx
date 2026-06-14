@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -143,10 +143,12 @@ export default function PdfToImagePage() {
                   <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
                 </div>
               ))}
+              </div>
             </div>
 
             <h3 id="competitor">Best Free PDF to Image Converter — Comparison</h3>
-                          <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-scroll">
+              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -172,9 +174,9 @@ export default function PdfToImagePage() {
                 </div>
               ))}
               </div>
+            </div>
 
-
-            <h3<h3 id="after">After Converting PDF to Image — What Next?</h3>
+            <h3 id="after">After Converting PDF to Image — What Next?</h3>
             <p>Once you have your image, you can:</p>
             <ol className="j2p-steps-list">
               <li>Use <Link href="/tools/image-compressor" className="j2p-inline-link">Image Compressor</Link> to reduce file size for faster sharing</li>

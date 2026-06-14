@@ -84,7 +84,7 @@ export default function HeicToJpgClient() {
       : `${(file.size / 1024).toFixed(0)} KB`
     : ''
 
-  /* ═══════════════ DROPZONE ═══════════════ */
+  /* =============== DROPZONE =============== */
   if (!file) {
     return (
       <section className="uploader-section" aria-label="HEIC to JPG Converter">
@@ -175,7 +175,7 @@ export default function HeicToJpgClient() {
     )
   }
 
-  /* ═══════════════ CONVERT UI ═══════════════ */
+  /* =============== CONVERT UI =============== */
   return (
     <section className="uploader-section" aria-label="HEIC converter — file ready">
       <div className="htj-convert-layout">
