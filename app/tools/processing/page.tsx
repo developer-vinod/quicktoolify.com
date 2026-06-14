@@ -278,7 +278,11 @@ export default function GenericProcessingPage() {
           <p className="proc-hero-sub">Hang tight! Our AI is working its magic on your file.</p>
         </div>
 
-        <ToolAdSlots type="728x90" className="proc-ad-top" />
+        {/* ── TOP BANNER AD — 728×90 ── */}
+        <div className="page-banner-ad-wrap">
+          <span className="page-banner-ad-label">ADVERTISEMENT</span>
+          <ToolAdSlots type="728x90" className="proc-ad-top" />
+        </div>
 
         <div className="proc-grid">
           {/* LEFT */}
@@ -416,8 +420,11 @@ export default function GenericProcessingPage() {
           Please wait while we process your file. You will be automatically redirected to the results page once done.
         </div>
 
-        {/* Bottom Banner Ad */}
-        <ToolAdSlots type="728x90" className="proc-ad-bottom-banner" />
+        {/* ── BOTTOM BANNER AD 728×90 ── */}
+        <div className="page-banner-ad-wrap">
+          <span className="page-banner-ad-label">ADVERTISEMENT</span>
+          <ToolAdSlots type="728x90" className="proc-ad-bottom-banner" />
+        </div>
 
       </main>
     </div>

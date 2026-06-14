@@ -169,11 +169,13 @@ export default function GenericResultPage() {
           </div>
         </div>
 
-        <ToolAdSlots type="728x90" className="result-ad-top" />
+        {/* ── TOP BANNER AD 728×90 ── */}
+        <div className="page-banner-ad-wrap">
+          <span className="page-banner-ad-label">ADVERTISEMENT</span>
+          <ToolAdSlots type="728x90" className="result-ad-top" />
+        </div>
 
         <div className="result-grid">
-
-          {/* LEFT */}
           <aside className="result-sidebar-left">
             <div className="result-detail-card">
               <h3 className="result-detail-title">Conversion Details</h3>
@@ -312,8 +314,11 @@ export default function GenericResultPage() {
 
         <ToolAdSlots type="native" className="result-ad-mid" />
 
-        {/* Bottom Banner Ad */}
-        <ToolAdSlots type="728x90" className="result-ad-bottom-banner" />
+        {/* ── BOTTOM BANNER AD 728×90 ── */}
+        <div className="page-banner-ad-wrap">
+          <span className="page-banner-ad-label">ADVERTISEMENT</span>
+          <ToolAdSlots type="728x90" className="result-ad-bottom-banner" />
+        </div>
 
       </main>
     </div>
