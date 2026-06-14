@@ -5961,8 +5961,9 @@ button, input { font: inherit; }
 /* ── Crop container ── */
 .imc-crop-container {
   position: relative;
-  display: inline-block;
+  display: block;
   width: 100%;
+  max-width: 100%;
   overflow: hidden;
   border-radius: 10px;
   border: 1.5px solid rgba(8,145,178,0.2);
@@ -5970,10 +5971,12 @@ button, input { font: inherit; }
   user-select: none;
   touch-action: none;
   line-height: 0;
+  min-height: 200px;
 }
 
 .imc-bg-img {
   display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
   user-select: none;

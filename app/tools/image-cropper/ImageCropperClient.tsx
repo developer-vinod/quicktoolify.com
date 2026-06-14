@@ -104,21 +104,23 @@ export default function ImageCropperClient() {
   const onImgLoad = () => {
     const img = imgRef.current
     const wrap = wrapRef.current
-    if (!img || !wrap) return
+    if (!img) return
 
     const nW = img.naturalWidth
     const nH = img.naturalHeight
     setNaturalW(nW); setNaturalH(nH)
 
-    // Measure actual rendered size
-    const dW = img.offsetWidth  || wrap.clientWidth  || 600
-    const dH = img.offsetHeight || (wrap.clientWidth * nH / nW) || 400
-    setDisplayW(dW); setDisplayH(dH)
+    // Wait one frame so browser has calculated layout
+    requestAnimationFrame(() => {
+      const dW = img.offsetWidth  || (wrap?.offsetWidth ?? 600)
+      const dH = img.offsetHeight || (wrap ? wrap.offsetWidth * nH / nW : 400)
+      setDisplayW(dW); setDisplayH(dH)
 
-    // Default crop: 80% centered
-    const cw = dW * 0.8, ch = dH * 0.8
-    setCrop({ x:(dW-cw)/2, y:(dH-ch)/2, w:cw, h:ch })
-    setAspectKey('free')
+      // Default crop: 80% centered
+      const cw = dW * 0.8, ch = dH * 0.8
+      setCrop({ x:(dW-cw)/2, y:(dH-ch)/2, w:cw, h:ch })
+      setAspectKey('free')
+    })
   }
 
   /* ── Pointer helpers ── */
