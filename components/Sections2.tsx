@@ -70,7 +70,7 @@ export default function Sections2() {
                 <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 100% Free Forever</li>
                 <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Instant Results, No Limits</li>
               </ul>
-              <a href="#tools" className="pd-cta">Get All Tools Free →</a>
+          <a href="/category/image-tools" className="pd-cta">Get All Tools Free →</a>
             </div>
 
             {/* SaaS Tools */}
@@ -111,7 +111,7 @@ export default function Sections2() {
                   </div>
                 </div>
                 <p className="cat-count" style={{ color: cat.color }}>{cat.count} Tools</p>
-                <a href="#" className="cat-btn" style={{ background: cat.color }}>
+                <a href={`/category/${cat.slug}`} className="cat-btn" style={{ background: cat.color }}>
                   Explore Tools →
                 </a>
               </div>
@@ -228,7 +228,7 @@ export default function Sections2() {
             <h2>Ready to Boost Your Productivity?</h2>
             <p>Join 1M+ professionals who trust QuickToolify for fast, accurate &amp; free AI tools.</p>
           </div>
-          <a href="#tools" className="cta-btn">Explore All Tools Now →</a>
+          <a href="/category/image-tools" className="pd-cta">Explore All Tools Now →</a>
         </div>
       </section>
     </>

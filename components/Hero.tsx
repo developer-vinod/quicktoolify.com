@@ -68,10 +68,10 @@ export default function Hero() {
 
             {/* CTA buttons */}
             <div className="hero-actions">
-              <a href="#tools" className="btn-explore">
+              <a href="/category/image-tools" className="btn-explore">
                 Explore All Tools →
               </a>
-              <a href="#categories" className="btn-browse">
+              <a href="/category/pdf-tools" className="btn-browse">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 Browse Categories
               </a>

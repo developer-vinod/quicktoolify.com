@@ -303,8 +303,8 @@ export default function Sections() {
               From AI writing to image editing, SEO to development tools — everything is here. No searching, just seamless productivity.
             </p>
             <div className="aio-actions">
-              <a href="#tools" className="btn-explore">Explore All Tools →</a>
-              <a href="#popular" className="btn-browse">
+              <a href="/category/image-tools" className="btn-explore">Explore All Tools →</a>
+              <a href="/category/pdf-tools" className="btn-browse">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
                 View Popular Tools
               </a>
