@@ -59,7 +59,7 @@ export default function PdfToImageClient() {
       const buf = await f.arrayBuffer()
       const doc = await pdfjsLib.getDocument({ data: buf }).promise
       setPageCount(doc.numPages)
-      doc.destroy()
+      ;(doc as unknown as { destroy: () => void }).destroy()
     } catch {
       setPageCount(0)
     }
@@ -123,7 +123,7 @@ export default function PdfToImageClient() {
         await new Promise(r => setTimeout(r, 10))
       }
 
-      doc.destroy()
+      ;(doc as unknown as { destroy: () => void }).destroy()
       setPages(results)
       setStep('result')
     } catch (err) {

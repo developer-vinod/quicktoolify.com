@@ -10,12 +10,29 @@ const nextConfig = {
   },
 
   webpack: (config, { isServer }) => {
-    // Prevent server-side bundling of browser-only libraries
     if (isServer) {
+      // Prevent server-side bundling of browser-only libraries
       config.externals = [
         ...(Array.isArray(config.externals) ? config.externals : []),
         '@imgly/background-removal',
+        'onnxruntime-web',
       ]
+    } else {
+      // Client-side: tell webpack to ignore onnxruntime-web imports inside @imgly
+      // The library loads ort dynamically at runtime via CDN — no need to bundle it
+      config.resolve = config.resolve || {}
+      config.resolve.fallback = {
+        ...(config.resolve.fallback || {}),
+        'onnxruntime-web': false,
+        'onnxruntime-web/webgpu': false,
+      }
+
+      // Also alias them to false so webpack doesn't error out
+      config.resolve.alias = {
+        ...(config.resolve.alias || {}),
+        'onnxruntime-web$': false,
+        'onnxruntime-web/webgpu': false,
+      }
     }
 
     // Fix: pdfjs-dist & ort bundles use import.meta which Terser can't minify in CJS context
