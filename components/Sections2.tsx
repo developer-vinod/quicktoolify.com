@@ -21,7 +21,7 @@ const categories = [
 ];
 
 const faqs = [
-  { q: 'Is QuickToolify really free?',      a: 'Yes! QuickToolify is 100% free forever. No hidden charges, no premium plans, no credit card required.' },
+  { q: 'Is QuickToolify really free?',      a: 'Yes! QuickToolify is 100% free forever. No hidden charges, no premium plans, no credit card required. Every single tool is free forever — always.' },
   { q: 'Do I need to create an account?',   a: 'No account needed. Just open any tool and start using it instantly. No sign-up, no login.' },
   { q: 'Do you store my data or files?',    a: 'Never. All files are processed in your browser or deleted immediately after use. We never store your data.' },
   { q: 'Are the tools safe to use?',        a: 'Absolutely. All tools are secure, private, and safe. Your data is never shared with third parties.' },
@@ -65,9 +65,9 @@ export default function Sections2() {
                 <span>QuickToolify</span>
               </div>
               <ul className="pd-list pd-list-check">
-                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 211+ Free AI Tools</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 211+ Free Forever AI Tools</li>
                 <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 14+ Powerful Categories</li>
-                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 100% Free Forever</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free Forever — No Signup Ever</li>
                 <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Instant Results, No Limits</li>
               </ul>
           <a href="/category/image-tools" className="pd-cta">Get All Tools Free →</a>
@@ -96,9 +96,9 @@ export default function Sections2() {
       <section className="cats-section">
         <div className="container">
           <h2 className="cats-heading">
-            211+ Free Online Tools Across <span className="sec-purple">14 Categories</span>
+            211+ Free Forever Tools Across <span className="sec-purple">14 Categories</span>
           </h2>
-          <p className="cats-sub">Powerful AI tools for every need. All 100% free to use.</p>
+          <p className="cats-sub">Powerful AI tools for every need. All 100% free forever — no signup, no watermark.</p>
 
           <div className="cats-grid">
             {categories.map((cat, i) => (
@@ -125,7 +125,7 @@ export default function Sections2() {
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>, val: '14+', lbl: 'Powerful Categories' },
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>, val: '1M+', lbl: 'Happy Users' },
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, val: '99%', lbl: 'Satisfaction Rate' },
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, val: '100%', lbl: 'Free Forever' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, val: '100%', lbl: 'Free Forever — No Signup' },
             ].map((s, i) => (
               <div key={i} className="cats-stat">
                 <span className="cats-stat-ico">{s.icon}</span>
@@ -226,9 +226,9 @@ export default function Sections2() {
           <div className="cta-rocket">🚀</div>
           <div className="cta-text">
             <h2>Ready to Boost Your Productivity?</h2>
-            <p>Join 1M+ professionals who trust QuickToolify for fast, accurate &amp; free AI tools.</p>
+            <p>Join 1M+ professionals who trust QuickToolify for fast, accurate &amp; <strong>free forever</strong> AI tools — no signup, no watermark, no limits.</p>
           </div>
-          <a href="/category/image-tools" className="pd-cta">Explore All Tools Now →</a>
+          <a href="/category/image-tools" className="pd-cta">Explore All Free Forever Tools →</a>
         </div>
       </section>
     </>

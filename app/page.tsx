@@ -12,14 +12,14 @@ import {
 const SITE = 'https://quicktoolify.com';
 
 export const metadata: Metadata = {
-  title: 'QuickToolify — 211+ Free AI-Powered Online Tools | No Signup Required',
+  title: 'QuickToolify — 211+ Free Forever AI-Powered Online Tools | No Signup Required',
   description:
-    'Free AI tools online: image compressor, background remover, PDF to Word, PDF compressor, image resizer & 200+ more. 100% free, no signup, no watermark, instant results on any device.',
+    'Free forever AI tools online: image compressor, background remover, PDF to Word, PDF compressor, image resizer & 200+ more. 100% free forever, no signup, no watermark, instant results on any device.',
   alternates: { canonical: SITE },
   openGraph: {
-    title: 'QuickToolify — 211+ Free AI-Powered Online Tools',
+    title: 'QuickToolify — 211+ Free Forever AI-Powered Online Tools',
     description:
-      'Free online tools: compress images, remove backgrounds, convert PDF to Word, merge PDFs & 200+ more. No signup, no watermark, 100% free forever.',
+      'Free forever online tools: compress images, remove backgrounds, convert PDF to Word, merge PDFs & 200+ more. No signup, no watermark, 100% free forever.',
     url: SITE,
     siteName: 'QuickToolify',
     type: 'website',

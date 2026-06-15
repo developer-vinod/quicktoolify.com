@@ -36,9 +36,9 @@ export default function Sections() {
                 usTick: true, tTick: true, sTick: false, iTick: false,
               },
               {
-                feat: '100% Free', sub: 'All tools, no hidden charges',
+                feat: '100% Free Forever', sub: 'All tools, no hidden charges, always free',
                 icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>,
-                us: 'Yes, Forever', t: 'Limited Access', s: 'Ads & Limits', i: 'Limited',
+                us: 'Free Forever', t: 'Limited Access', s: 'Ads & Limits', i: 'Limited',
                 usTick: true, tTick: false, sTick: false, iTick: false,
               },
               {
@@ -352,7 +352,7 @@ export default function Sections() {
                 </span>
                 <span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  100% Free
+                  Free Forever
                 </span>
               </div>
             </div>
