@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { NativeBanner } from './AdSlots';
 
 const categories = [
   { name: 'AI Writer Tools',    sub: 'Write, rewrite & generate content with AI.',          count: '15+', color: '#ef4444', bg: '#fee2e2', slug: 'ai-writer-tools',    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
@@ -93,6 +94,7 @@ export default function Sections2() {
       {/* ═══════════════════════════════════════
           CATEGORIES GRID
       ═══════════════════════════════════════ */}
+      <NativeBanner label="between-pricing-cats" />
       <section className="cats-section">
         <div className="container">
           <h2 className="cats-heading">
@@ -142,6 +144,7 @@ export default function Sections2() {
       {/* ═══════════════════════════════════════
           WHAT CAN YOU DO
       ═══════════════════════════════════════ */}
+      <NativeBanner label="between-cats-wcd" />
       <section className="wcd-section">
         <div className="container">
           <h2 className="sec-heading">What Can You Do with <span className="sec-purple">QuickToolify</span>?</h2>
@@ -191,6 +194,7 @@ export default function Sections2() {
       {/* ═══════════════════════════════════════
           FAQ
       ═══════════════════════════════════════ */}
+      <NativeBanner label="between-wcd-faq" />
       <section className="faq-section">
         <div className="container">
           <h2 className="sec-heading" style={{ textAlign: 'center' }}>Frequently Asked Questions</h2>

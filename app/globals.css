@@ -4121,10 +4121,24 @@ button, input { font: inherit; }
   align-items: center;
   gap: 4px;
 }
+
+/* Default: hide — only show when enough space exists */
 .sky-left  { left: 0; }
 .sky-right { right: 0; }
 
-/* Wide screens: position outside content */
+/* 1200px+ — enough room, show ads at edges */
+@media (min-width: 1200px) {
+  .sky-left  { left: 0; }
+  .sky-right { right: 0; }
+}
+
+/* 1400px+ — slight inset so they don't clip */
+@media (min-width: 1400px) {
+  .sky-left  { left: 2px; }
+  .sky-right { right: 2px; }
+}
+
+/* 1600px+ — position naturally outside the content column */
 @media (min-width: 1600px) {
   .sky-left  { left: calc(50% - 780px - 175px); }
   .sky-right { right: calc(50% - 780px - 175px); }
@@ -4143,8 +4157,8 @@ button, input { font: inherit; }
   background: transparent;
 }
 
-/* Hide only on mobile — always show on tablet/desktop */
-@media (max-width: 768px) {
+/* Hide on screens below 1200px — not enough space beside content */
+@media (max-width: 1199px) {
   .sky-wrap { display: none; }
 }
 

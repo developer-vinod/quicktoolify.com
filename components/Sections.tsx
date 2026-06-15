@@ -1,4 +1,5 @@
 'use client';
+import { NativeBanner } from './AdSlots';
 
 export default function Sections() {
   return (
@@ -129,6 +130,7 @@ export default function Sections() {
       {/* ═══════════════════════════════════════
           SECTION 2 — HOW IT WORKS
       ═══════════════════════════════════════ */}
+      <NativeBanner label="between-s1-s2" />
       <section className="hiw-section">
         <div className="container">
           <div className="sec-tag sec-tag-gold">HOW IT WORKS</div>
@@ -203,6 +205,7 @@ export default function Sections() {
       {/* ═══════════════════════════════════════
           SECTION 3 — WHY QUICKTOOLIFY
       ═══════════════════════════════════════ */}
+      <NativeBanner label="between-s2-s3" />
       <section className="why-section">
         <div className="container">
           <div className="sec-tag">WHY QUICKTOOLIFY?</div>
@@ -289,6 +292,7 @@ export default function Sections() {
       {/* ═══════════════════════════════════════
           SECTION 4 — ALL IN ONE PLATFORM
       ═══════════════════════════════════════ */}
+      <NativeBanner label="between-s3-s4" />
       <section className="aio-section">
         <div className="container aio-grid">
 

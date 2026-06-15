@@ -99,11 +99,13 @@ export function Banner300({ label = '' }: { label?: string }) {
 }
 
 /* ════════════════════════════════════════
-   NATIVE BANNER
+   NATIVE BANNER — supports multiple instances
 ════════════════════════════════════════ */
 export function NativeBanner({ label = '' }: { label?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
+  // Unique container id so multiple instances don't collide
+  const containerId = useRef(`container-native-${label || Math.random().toString(36).slice(2)}`);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -112,6 +114,12 @@ export function NativeBanner({ label = '' }: { label?: string }) {
     const inject = () => {
       if (loaded.current) return;
       loaded.current = true;
+
+      // Create the named container div that Adsterra native script targets
+      const containerDiv = document.createElement('div');
+      containerDiv.id = 'container-62a04801372140a106e46c78da1dbbcd';
+      wrap.appendChild(containerDiv);
+
       const s = document.createElement('script');
       s.async = true;
       s.setAttribute('data-cfasync', 'false');

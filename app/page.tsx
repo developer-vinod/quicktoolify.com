@@ -2,12 +2,8 @@ import type { Metadata } from 'next';
 import Hero from '../components/Hero';
 import Sections from '../components/Sections';
 import Sections2 from '../components/Sections2';
-import {
-  StickyLeftAd,
-  StickyRightAd,
-  Banner728,
-  NativeBanner,
-} from '../components/AdSlots';
+import StickySkyscraper from '../components/StickySkyscraper';
+import { NativeBanner } from '../components/AdSlots';
 
 const SITE = 'https://quicktoolify.com';
 
@@ -64,27 +60,26 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsListSchema) }}
       />
       <main>
-        {/* ── Sticky left + right skyscrapers ── */}
-        <StickyLeftAd />
-        <StickyRightAd />
+        {/* ── Single sticky skyscraper component — no duplicates ── */}
+        <StickySkyscraper />
 
         {/* 1. Hero */}
         <Hero />
 
-        {/* After Hero — Leaderboard */}
-        <Banner728 label="after-hero" />
+        {/* After Hero — Native Banner */}
+        <NativeBanner label="after-hero" />
 
         {/* 2. Sections (comparison, how it works, why, all-in-one) */}
         <Sections />
 
-        {/* Between sections — Native (blends with content, high CTR) */}
-        <NativeBanner label="mid" />
+        {/* Between Sections — Native Banner */}
+        <NativeBanner label="mid-1" />
 
         {/* 3. Sections2 (pricing, categories, what can you do, faq, cta) */}
         <Sections2 />
 
-        {/* Bottom leaderboard */}
-        <Banner728 label="bottom" />
+        {/* Bottom — Native Banner */}
+        <NativeBanner label="bottom" />
       </main>
     </>
   );

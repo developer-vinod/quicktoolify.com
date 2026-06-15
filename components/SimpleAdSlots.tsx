@@ -21,7 +21,11 @@ export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
       if (loaded.current) return
       loaded.current = true
 
-      // Native Banner — works for all positions
+      // Native Banner — create named container div + script
+      const containerDiv = document.createElement('div')
+      containerDiv.id = 'container-62a04801372140a106e46c78da1dbbcd'
+      wrap.appendChild(containerDiv)
+
       const s = document.createElement('script')
       s.async = true
       s.setAttribute('data-cfasync', 'false')
