@@ -112,7 +112,7 @@ export default function ImageBackgroundRemoverPage() {
         <ToolHeader
           title="Image Background Remover"
           subtitle="Remove Background from Image Free — AI-Powered, HD Quality, Instant Result."
-          description="Remove background from photos, products & portraits in seconds. Download transparent PNG free. No signup, no watermark. Trusted by 1M+ users."
+          description="Remove background from photos, products &amp; portraits in seconds. Download transparent PNG free. No signup, no watermark. Trusted by 1M+ users."
           rating={4.9}
           reviews="10.2K+ Reviews"
           category="Image Tools"
@@ -165,12 +165,10 @@ export default function ImageBackgroundRemoverPage() {
                   <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
                 </div>
               ))}
-              </div>
             </div>
 
             <h3 id="competitor">QuickToolify vs Remove.bg vs Canva vs PhotoRoom</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -195,7 +193,6 @@ export default function ImageBackgroundRemoverPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
 
             <h3 id="howwork">How Does AI Background Removal Work?</h3>

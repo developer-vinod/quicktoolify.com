@@ -79,7 +79,7 @@ export default function PdfCompressorPage() {
         <ToolHeader
           title="PDF Compressor"
           subtitle="Compress PDF File Size Free Online — No Quality Loss, No Signup."
-          description="Reduce PDF size instantly. Best free PDF compressor — no limits, no watermark. Better than Smallpdf & ILovePDF."
+          description="Reduce PDF size instantly. Best free PDF compressor — no limits, no watermark. Better than Smallpdf &amp; ILovePDF."
           rating={4.9} reviews="32.4K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-compressor"
           iconBg="#ede9fe" iconColor="#8b5cf6"
@@ -123,8 +123,7 @@ export default function PdfCompressorPage() {
               ))}
             </div>
             <h3>QuickToolify vs Smallpdf vs ILovePDF vs PDF24</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table">
+            <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -149,7 +148,6 @@ export default function PdfCompressorPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
           </div>
         </section>

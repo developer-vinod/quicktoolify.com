@@ -397,7 +397,7 @@ export default function PdfToWordProcessingPage() {
             {[
               { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, bg: '#ede9fe', title: 'AI-Powered Accuracy', desc: 'Smart extraction preserves text and layout.' },
               { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, bg: '#dbeafe', title: 'Lightning Fast', desc: 'Most PDFs converted in under 10 seconds.' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, bg: '#dcfce7', title: 'Secure & Private', desc: "Files never leave your device." },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, bg: '#dcfce7', title: 'Secure &amp; Private', desc: "Files never leave your device." },
               { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>, bg: '#ffedd5', title: 'Works on Any Device', desc: 'Desktop, tablet, or mobile — always free.' },
             ].map((item, i) => (
               <div key={i} className="proc-why-card">

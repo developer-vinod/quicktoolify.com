@@ -83,7 +83,7 @@ export default function ImageToPdfPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="Image to PDF Converter"
-          subtitle="Convert JPG, PNG & WebP to PDF Online Free — High Quality, Instant."
+          subtitle="Convert JPG, PNG &amp; WebP to PDF Online Free — High Quality, Instant."
           description="JPG to PDF, PNG to PDF in seconds. Full resolution output. No signup, no watermark. 100% free image to PDF converter."
           rating={4.9} reviews="24.6K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="image-to-pdf"
@@ -134,12 +134,10 @@ export default function ImageToPdfPage() {
                   <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
                 </div>
               ))}
-              </div>
             </div>
 
             <h3 id="competitor">Best Free Image to PDF Converter — Comparison</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -164,7 +162,6 @@ export default function ImageToPdfPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
 
             <h3 id="formats">JPG to PDF, PNG to PDF, WebP to PDF</h3>
@@ -201,7 +198,7 @@ export default function ImageToPdfPage() {
 
         <SimpleAdSlots position="middle" />
         <RelatedTools
-          title="More Free PDF & Image Tools"
+          title="More Free PDF &amp; Image Tools"
           tools={[
             { name: 'PDF to Image Converter', description: 'Convert PDF pages to JPG/PNG', slug: 'pdf-to-image' },
             { name: 'PDF to Word Converter', description: 'Convert PDF to editable Word', slug: 'pdf-to-word-converter' },

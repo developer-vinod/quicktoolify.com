@@ -87,7 +87,7 @@ export default function WebpConverterPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="WebP Converter"
-          subtitle="Convert WebP to JPG, PNG — or JPG/PNG to WebP. Free & Instant."
+          subtitle="Convert WebP to JPG, PNG — or JPG/PNG to WebP. Free &amp; Instant."
           description="Best free WebP image converter. 25-34% smaller files. No signup, no watermark, 100% free. Works on all devices."
           rating={4.8} reviews="17.8K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="webp-converter"

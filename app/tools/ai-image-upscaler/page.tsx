@@ -83,7 +83,7 @@ export default function AiImageUpscalerPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="AI Image Upscaler"
-          subtitle="Upscale & Enhance Images Free — 2x or 4x Resolution with AI."
+          subtitle="Upscale &amp; Enhance Images Free — 2x or 4x Resolution with AI."
           description="Increase image resolution without pixelation. AI-powered sharpening. No signup, no watermark. 100% free online image upscaler."
           rating={4.9} reviews="21.3K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="ai-image-upscaler"

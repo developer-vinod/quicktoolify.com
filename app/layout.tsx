@@ -4,28 +4,162 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import GlobalAds from '@/components/GlobalAds';
 
+const SITE = 'https://quicktoolify.com';
+
 export const metadata: Metadata = {
-  title: 'QuickToolify — 211+ Free AI-Powered Online Tools | No Signup Required',
-  description: 'Free online AI tools for images, PDFs, SEO, text, developers & more. Compress images, remove backgrounds, convert files & 200+ more tools. 100% free, no signup, no watermark.',
-  keywords: 'free online tools, image compressor, image resizer, background remover, pdf to word, ai tools free, online tools no signup',
+  metadataBase: new URL(SITE),
+  title: {
+    default: 'QuickToolify — 211+ Free AI-Powered Online Tools | No Signup',
+    template: '%s | QuickToolify',
+  },
+  description:
+    'Free AI-powered online tools for images, PDFs, SEO and more. Compress images, remove backgrounds, convert files — 211+ tools. 100% free, no signup, no watermark, instant results.',
+  keywords: [
+    'free online tools', 'ai powered tools free', 'image compressor online',
+    'pdf to word converter free', 'background remover free', 'image resizer online free',
+    'pdf compressor free', 'merge pdf online free', 'free tools no signup', 'quicktoolify',
+  ],
+  authors: [{ name: 'QuickToolify', url: SITE }],
+  creator: 'QuickToolify',
+  publisher: 'QuickToolify',
   openGraph: {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
+    url: SITE,
+    title: 'QuickToolify — 211+ Free AI-Powered Online Tools',
+    description:
+      'Free AI-powered tools: image compressor, background remover, PDF to Word, PDF compressor and 200+ more. No signup, no watermark, 100% free forever.',
+    images: [{ url: '/logo/quicktoolify-logo.png', width: 1200, height: 630, alt: 'QuickToolify — Free AI-Powered Online Tools' }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'QuickToolify — 211+ Free AI-Powered Online Tools',
+    description: '211+ free AI tools: image compressor, PDF converter, background remover and more. No signup required.',
+    images: ['/logo/quicktoolify-logo.png'],
+  },
+  alternates: { canonical: SITE },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
+  verification: {
+    google: 'YOUR_GOOGLE_VERIFICATION_CODE',
+  },
+  category: 'technology',
+};
+
+// ── Global JSON-LD Schemas ─────────────────────────────────────────────────
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'QuickToolify',
+  alternateName: 'Quick Toolify',
+  url: SITE,
+  description:
+    '211+ free AI-powered online tools for images, PDFs, SEO, developers and more. No signup, no watermark, 100% free forever.',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE}/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'QuickToolify',
+  alternateName: 'Quick Toolify',
+  url: SITE,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE}/logo/quicktoolify-logo.png`,
+    width: 512,
+    height: 512,
+  },
+  description:
+    'QuickToolify provides 211+ free AI-powered online tools for images, PDFs, SEO, developers and more. 100% free, no signup, no watermark.',
+  foundingDate: '2024',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    availableLanguage: ['English'],
+  },
+  sameAs: [
+    'https://twitter.com/quicktoolify',
+    'https://www.facebook.com/quicktoolify',
+    'https://www.instagram.com/quicktoolify',
+    'https://www.linkedin.com/company/quicktoolify',
+    'https://www.youtube.com/@quicktoolify',
+  ],
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    description: '211+ free AI-powered online tools — no signup, no watermark, unlimited use',
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        {/* Preconnect to ad servers — resolves DNS before ads load (~200-400ms faster) */}
+        {/* ── Canonical & hreflang ── */}
+        <link rel="canonical" href={SITE} />
+
+        {/* ── Favicon set ── */}
+        <link rel="icon" href="/logo/favicon.ico" sizes="any" />
+        <link rel="icon" href="/logo/favicon-32x32.png" type="image/png" sizes="32x32" />
+        <link rel="icon" href="/logo/favicon-16x16.png" type="image/png" sizes="16x16" />
+        <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png" />
+        <link rel="manifest" href="/logo/site.webmanifest" />
+
+        {/* ── Performance: preconnect to ad servers ── */}
         <link rel="preconnect" href="https://verticallysaturate.com" />
         <link rel="preconnect" href="https://n6wxm.com" />
         <link rel="preconnect" href="https://nap5k.com" />
         <link rel="dns-prefetch" href="https://verticallysaturate.com" />
         <link rel="dns-prefetch" href="https://n6wxm.com" />
         <link rel="dns-prefetch" href="https://nap5k.com" />
+
+        {/* ── Theme color for mobile browsers ── */}
+        <meta name="theme-color" content="#4f46e5" />
+        <meta name="msapplication-TileColor" content="#4f46e5" />
+
+        {/* ── Mobile: viewport already set by Next.js but explicit is safer ── */}
+        <meta name="format-detection" content="telephone=no" />
+
+        {/* ── Global JSON-LD schemas ── */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
       </head>
       <body>
         <Header />

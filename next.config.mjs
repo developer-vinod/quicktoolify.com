@@ -43,15 +43,54 @@ const nextConfig = {
     return config
   },
 
-  // COEP/COOP headers — only on processing pages (needed for pdfjs WebAssembly)
-  // Scoped to /processing routes only — prevents breaking ad iframes site-wide
+  // ── HTTP Headers ───────────────────────────────────────────────────────────
   async headers() {
     return [
+      // COEP/COOP — only on processing pages (needed for pdfjs WebAssembly SharedArrayBuffer)
       {
         source: '/tools/:tool*/processing',
         headers: [
           { key: 'Cross-Origin-Opener-Policy',  value: 'same-origin' },
           { key: 'Cross-Origin-Embedder-Policy', value: 'require-corp' },
+        ],
+      },
+
+      // Security + SEO headers — applied globally
+      {
+        source: '/(.*)',
+        headers: [
+          // Prevent clickjacking
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          // Prevent MIME sniffing
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          // XSS protection (legacy browsers)
+          { key: 'X-XSS-Protection', value: '1; mode=block' },
+          // Referrer policy — sends referrer to same origin, partial to cross-origin
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // Permissions policy — disable unnecessary browser features
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+        ],
+      },
+
+      // Cache static assets aggressively — CSS/JS/fonts (Next.js already does _next/static)
+      {
+        source: '/logo/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+
+      // Cache sitemap & robots for 1 hour (allows Googlebot to get fresh index)
+      {
+        source: '/sitemap.xml',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
+        ],
+      },
+      {
+        source: '/robots.txt',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
         ],
       },
     ]

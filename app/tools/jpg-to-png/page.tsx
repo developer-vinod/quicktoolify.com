@@ -350,12 +350,10 @@ export default function JpgToPngPage() {
                   </div>
                 </div>
               ))}
-              </div>
             </div>
 
-            <h3 id="competitor">Better Than ILoveIMG, CloudConvert & Canva — Here&apos;s Why</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <h3 id="competitor">Better Than ILoveIMG, CloudConvert &amp; Canva — Here&apos;s Why</h3>
+            <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -380,7 +378,6 @@ export default function JpgToPngPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
           </div>
         </section>

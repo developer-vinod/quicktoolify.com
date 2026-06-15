@@ -247,7 +247,7 @@ export default function PDFToWordConverterPage() {
         <ToolHeader
           title="PDF to Word Converter"
           subtitle="Convert PDF to Editable Word Free — No Signup, No Watermark, Unlimited."
-          description="Convert any PDF to editable Word DOCX in seconds. Text, headings & layout preserved. 100% free, no signup, no watermark. Better than Smallpdf & ILovePDF."
+          description="Convert any PDF to editable Word DOCX in seconds. Text, headings &amp; layout preserved. 100% free, no signup, no watermark. Better than Smallpdf &amp; ILovePDF."
           rating={4.9}
           reviews="47.8K+ Reviews"
           category="PDF Tools"
@@ -321,7 +321,8 @@ export default function PDFToWordConverterPage() {
                   2. Wait ~10 seconds for automatic conversion &nbsp;→&nbsp;
                   3. Download your editable .docx file. No signup, no watermark, unlimited.
                 </p>
-
+              </div>
+            </div>
 
             <h3 id="usecases">When Do You Need PDF to Word Conversion?</h3>
             <div className="j2p-usecases-grid">
@@ -344,7 +345,7 @@ export default function PDFToWordConverterPage() {
             <h3 id="compare">QuickToolify vs Smallpdf vs ILovePDF vs Adobe vs Foxit</h3>
             <p>See why QuickToolify ranks as the best <strong>free PDF to Word converter</strong> for unlimited use:</p>
 
-                          <div className="j2p-compare-table j2p-compare-wide" role="table" aria-label="PDF to Word converter comparison">
+            <div className="j2p-compare-table j2p-compare-wide" role="table" aria-label="PDF to Word converter comparison">
                 <div className="j2p-ct-head" role="row">
                   <div role="columnheader">Feature</div>
                   <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -373,7 +374,6 @@ export default function PDFToWordConverterPage() {
                     <div role="cell">{row[5]}</div>
                   </div>
                 ))}
-              </div>
             </div>
 
             {/* ── How It Works Technical ── */}

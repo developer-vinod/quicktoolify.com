@@ -112,7 +112,7 @@ export default function ImageCompressorPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="Image Compressor"
-          subtitle="Compress Images Online Free — Reduce JPG, PNG & WebP Size up to 90%."
+          subtitle="Compress Images Online Free — Reduce JPG, PNG &amp; WebP Size up to 90%."
           description="Compress image without losing quality. Target file size 50KB, 100KB, 200KB or 1MB. No signup, no watermark. Best TinyPNG alternative — 100% free."
           rating={4.9}
           reviews="18.3K+ Reviews"

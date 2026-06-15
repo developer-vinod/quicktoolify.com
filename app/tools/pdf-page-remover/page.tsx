@@ -66,7 +66,7 @@ export default function PdfPageRemoverPage() {
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="PDF Page Remover"
-          subtitle="Delete Pages from PDF Free Online — Select & Remove Instantly."
+          subtitle="Delete Pages from PDF Free Online — Select &amp; Remove Instantly."
           description="Remove specific, blank or unwanted pages from PDF. No signup, no watermark. 100% free PDF page remover."
           rating={4.8} reviews="7.6K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-page-remover"
@@ -111,8 +111,7 @@ export default function PdfPageRemoverPage() {
               ))}
             </div>
             <h3>QuickToolify vs Smallpdf vs ILovePDF — Page Remover</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table">
+            <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -136,7 +135,6 @@ export default function PdfPageRemoverPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
           </div>
         </section>

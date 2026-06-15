@@ -88,7 +88,7 @@ export default function PngToJpgPage() {
         <ToolHeader
           title="PNG to JPG Converter"
           subtitle="Convert PNG to JPG Online Free — Up to 5x Smaller File Size."
-          description="Convert PNG to JPEG instantly. Smaller file for web, email & social media. No signup, no watermark, 100% free."
+          description="Convert PNG to JPEG instantly. Smaller file for web, email &amp; social media. No signup, no watermark, 100% free."
           rating={4.8} reviews="19.4K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="png-to-jpg"
           iconBg="#fef3c7" iconColor="#d97706"
@@ -144,12 +144,10 @@ export default function PngToJpgPage() {
                   <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
                 </div>
               ))}
-              </div>
             </div>
 
             <h3 id="competitor">QuickToolify vs Other PNG to JPG Converters</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -174,7 +172,6 @@ export default function PngToJpgPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
 
             <h3 id="transparency">What Happens to PNG Transparency?</h3>

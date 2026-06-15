@@ -88,7 +88,7 @@ export default function HeicToJpgPage() {
         <ToolHeader
           title="HEIC to JPG Converter"
           subtitle="Convert iPhone HEIC to JPG Free — Fast, High Quality, No Software Needed."
-          description="Convert HEIC/HEIF to JPG, PNG or WebP instantly. Works on Windows 10/11, Android & Mac. No installation, no signup, 100% free."
+          description="Convert HEIC/HEIF to JPG, PNG or WebP instantly. Works on Windows 10/11, Android &amp; Mac. No installation, no signup, 100% free."
           rating={4.9} reviews="28.5K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="heic-to-jpg"
           iconBg="#fce7f3" iconColor="#db2777"
@@ -153,12 +153,10 @@ export default function HeicToJpgPage() {
                   <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
                 </div>
               ))}
-              </div>
             </div>
 
             <h3 id="competitor">Best Free HEIC to JPG Converter — Comparison</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
+            <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -183,7 +181,6 @@ export default function HeicToJpgPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
 
             <h3 id="iphone-setting">Tip: Set iPhone to Save as JPG Instead of HEIC</h3>

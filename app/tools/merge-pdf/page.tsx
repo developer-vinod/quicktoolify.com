@@ -123,8 +123,7 @@ export default function MergePdfPage() {
               ))}
             </div>
             <h3>QuickToolify vs Smallpdf vs ILovePDF — Merge PDF</h3>
-            <div className="j2p-compare-scroll">
-              <div className="j2p-compare-table" role="table">
+            <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
                 <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
@@ -148,7 +147,6 @@ export default function MergePdfPage() {
                   <div role="cell">{row[4]}</div>
                 </div>
               ))}
-              </div>
             </div>
           </div>
         </section>
