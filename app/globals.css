@@ -7558,9 +7558,12 @@ mark.regex-match { background: #fef08a; color: #713f12; border-radius: 2px; padd
   overflow: hidden;
   background: #f8f9fc;
   border-radius: 8px;
+  /* Allow shrinking within narrow sidebar */
+  max-width: 100%;
+  width: 300px;
 }
-/* Hide on mobile — sidebar not shown */
-@media (max-width: 900px) {
+/* Match exact layout collapse breakpoint (860px) */
+@media (max-width: 860px) {
   .sidebar-fixed-ad-wrap { display: none; }
 }
 
@@ -7571,9 +7574,23 @@ mark.regex-match { background: #fef08a; color: #713f12; border-radius: 2px; padd
 .cp-sidebar-ad-wrap {
   display: flex;
   justify-content: center;
-  padding: 1rem 0 0.5rem;
+  align-items: center;
+  padding: 1.5rem 0 0.75rem;
   width: 100%;
+  background: #f8f9fc;
+  border-bottom: 1px solid rgba(99,102,241,0.07);
+}
+.cp-sidebar-ad-wrap .sidebar-fixed-ad-wrap {
+  /* Override hide rule inside category page — show on all screens */
+  display: flex !important;
+  margin-bottom: 0;
 }
 @media (max-width: 600px) {
-  .cp-sidebar-ad-wrap { padding: 0.5rem 0; }
+  .cp-sidebar-ad-wrap {
+    padding: 0.75rem 0;
+  }
+  .cp-sidebar-ad-wrap .sidebar-fixed-ad-box {
+    width: 300px;
+    max-width: calc(100vw - 2rem);
+  }
 }
