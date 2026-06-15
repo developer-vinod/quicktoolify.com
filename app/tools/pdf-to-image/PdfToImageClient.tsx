@@ -54,14 +54,12 @@ export default function PdfToImageClient() {
 
   async function countPages(f: File) {
     try {
-      const { getDocument } = await import('pdfjs-dist')
-      // @ts-expect-error — worker path
       const pdfjsLib = await import('pdfjs-dist')
       pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`
       const buf = await f.arrayBuffer()
-      const doc = await getDocument({ data: buf }).promise
+      const doc = await pdfjsLib.getDocument({ data: buf }).promise
       setPageCount(doc.numPages)
-      await doc.destroy()
+      doc.destroy()
     } catch {
       setPageCount(0)
     }
@@ -102,7 +100,7 @@ export default function PdfToImageClient() {
           ctx.fillRect(0, 0, canvas.width, canvas.height)
         }
 
-        await page.render({ canvasContext: ctx, viewport }).promise
+        await page.render({ canvasContext: ctx, viewport, canvas }).promise
 
         const mimeType = format === 'jpg' ? 'image/jpeg' : 'image/png'
         const qual     = format === 'jpg' ? quality / 100 : undefined
@@ -125,7 +123,7 @@ export default function PdfToImageClient() {
         await new Promise(r => setTimeout(r, 10))
       }
 
-      await doc.destroy()
+      doc.destroy()
       setPages(results)
       setStep('result')
     } catch (err) {
