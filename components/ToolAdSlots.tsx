@@ -16,9 +16,9 @@ const AD_CONFIG: Record<AdType, {
   isNative?: boolean
 }> = {
   '728x90': {
-    key: '4f22110b23539aa8545bdc4af62dbe47',
-    src: 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js',
-    height: 90, width: 728,
+    // Replaced with Native Banner — higher CPM
+    src: 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js',
+    height: 100, width: 0, isNative: true,
   },
   '300x250': {
     key: 'e47928d3c730444390ade2bdbbd2ba07',

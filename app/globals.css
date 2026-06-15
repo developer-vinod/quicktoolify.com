@@ -7530,3 +7530,50 @@ mark.regex-match { background: #fef08a; color: #713f12; border-radius: 2px; padd
 .regex-match-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; font-size: 0.8rem; border-bottom: 1px solid #f1f5f9; }
 .regex-match-num { color: #94a3b8; width: 20px; text-align: right; flex-shrink: 0; font-size: 0.74rem; }
 .regex-match-val { font-family: 'Courier New', monospace; color: #16a34a; background: #f0fdf4; padding: 0.1rem 0.4rem; border-radius: 4px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ═══════════════════════════════════════
+   SIDEBAR FIXED AD — 300x250
+   Used in ToolLayout sidebar & category pages
+═══════════════════════════════════════ */
+.sidebar-fixed-ad-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.sidebar-fixed-ad-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+  align-self: flex-start;
+}
+.sidebar-fixed-ad-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f8f9fc;
+  border-radius: 8px;
+}
+/* Hide on mobile — sidebar not shown */
+@media (max-width: 900px) {
+  .sidebar-fixed-ad-wrap { display: none; }
+}
+
+/* ═══════════════════════════════════════
+   CATEGORY PAGE AD WRAPPER — cp-sidebar-ad-wrap
+   Centers the 300x250 ad below hero on category pages
+═══════════════════════════════════════ */
+.cp-sidebar-ad-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0 0.5rem;
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .cp-sidebar-ad-wrap { padding: 0.5rem 0; }
+}

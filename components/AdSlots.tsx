@@ -17,7 +17,7 @@ function injectScript(el: HTMLDivElement, src: string, options?: Record<string, 
 }
 
 /* ════════════════════════════════════════
-   BANNER 728x90
+   BANNER 728x90 → Replaced with Native Banner (higher CPM)
 ════════════════════════════════════════ */
 export function Banner728({ label = '' }: { label?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -30,10 +30,12 @@ export function Banner728({ label = '' }: { label?: string }) {
     const inject = () => {
       if (loaded.current) return;
       loaded.current = true;
-      injectScript(wrap, 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js', {
-        key: '4f22110b23539aa8545bdc4af62dbe47',
-        format: 'iframe', height: 90, width: 728, params: {},
-      });
+      // Native Banner replaces 728x90 for higher CPM
+      const s = document.createElement('script');
+      s.async = true;
+      s.setAttribute('data-cfasync', 'false');
+      s.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
+      wrap.appendChild(s);
     };
 
     if ('IntersectionObserver' in window) {
@@ -49,9 +51,9 @@ export function Banner728({ label = '' }: { label?: string }) {
   }, []);
 
   return (
-    <div className="ad-strip ad-728-strip">
+    <div className="ad-strip ad-native-strip">
       <div className="ad-label">Advertisement</div>
-      <div ref={wrapRef} style={{ minHeight: 90, width: 728, maxWidth: '100%' }} />
+      <div ref={wrapRef} style={{ minHeight: 100, maxWidth: '100%' }} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import { categories, getCategoryBySlug } from '../../../lib/categories'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import SidebarFixedAd from '@/components/SidebarFixedAd'
 
 const SITE = 'https://quicktoolify.com'
 
@@ -153,6 +154,11 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
             </div>
           </div>
         </section>
+
+        {/* ── FIXED 300x250 AD — below hero, above tools ── */}
+        <div className="cp-sidebar-ad-wrap">
+          <SidebarFixedAd />
+        </div>
 
         {/* ── LIVE TOOLS ── */}
         {liveTools.length > 0 && (

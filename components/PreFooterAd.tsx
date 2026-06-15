@@ -1,6 +1,10 @@
 'use client'
 import { useEffect, useRef } from 'react'
 
+/**
+ * PreFooterAd — Native Banner (replaced 728x90)
+ * Native Banner: https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js
+ */
 export default function PreFooterAd() {
   const wrapRef = useRef<HTMLDivElement>(null)
   const loaded  = useRef(false)
@@ -13,22 +17,11 @@ export default function PreFooterAd() {
       if (loaded.current) return
       loaded.current = true
 
-      const inline = document.createElement('script')
-      inline.textContent = `
-        window.atOptions = {
-          'key': '4f22110b23539aa8545bdc4af62dbe47',
-          'format': 'iframe',
-          'height': 90,
-          'width': 728,
-          'params': {}
-        };
-      `
-      wrap.appendChild(inline)
-
-      const invoke = document.createElement('script')
-      invoke.async = true
-      invoke.src = 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js'
-      wrap.appendChild(invoke)
+      const s = document.createElement('script')
+      s.async = true
+      s.setAttribute('data-cfasync', 'false')
+      s.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js'
+      wrap.appendChild(s)
     }
 
     if ('IntersectionObserver' in window) {
@@ -46,7 +39,7 @@ export default function PreFooterAd() {
   return (
     <div className="prefooter-ad-wrap">
       <p className="prefooter-ad-label">Advertisement</p>
-      <div ref={wrapRef} className="prefooter-ad-box" style={{ minHeight: 90 }} />
+      <div ref={wrapRef} className="prefooter-ad-box" style={{ minHeight: 100 }} />
     </div>
   )
 }
