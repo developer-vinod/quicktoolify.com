@@ -1,70 +1,237 @@
 'use client';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
+import { categories } from '../lib/categories';
+
+// Pick top categories for mega menu
+const megaCategories = [
+  { slug: 'image-tools',     name: 'Image Tools',      icon: '🖼️',  color: '#3b82f6', bg: '#dbeafe' },
+  { slug: 'pdf-tools',       name: 'PDF Tools',         icon: '📄',  color: '#8b5cf6', bg: '#ede9fe' },
+  { slug: 'developer-tools', name: 'Developer Tools',   icon: '⚙️',  color: '#4f46e5', bg: '#e0e7ff' },
+  { slug: 'seo-tools',       name: 'SEO Tools',         icon: '📈',  color: '#ec4899', bg: '#fce7f3' },
+  { slug: 'text-tools',      name: 'Text Tools',        icon: '✏️',  color: '#10b981', bg: '#d1fae5' },
+  { slug: 'converter-tools', name: 'Converter Tools',   icon: '🔄',  color: '#7c3aed', bg: '#f5f3ff' },
+  { slug: 'ai-writer-tools', name: 'AI Writer Tools',   icon: '🤖',  color: '#ef4444', bg: '#fee2e2' },
+  { slug: 'color-tools',     name: 'Color Tools',       icon: '🎨',  color: '#f59e0b', bg: '#fef3c7' },
+];
+
+const aiTools = [
+  { slug: 'ai-image-generator', name: 'AI Image Generator', icon: '✨', desc: 'Text to image with FLUX AI', badge: 'NEW' },
+  { slug: 'ai-art-generator',   name: 'AI Art Generator',   icon: '🎨', desc: '12 artistic styles',         badge: 'NEW' },
+  { slug: 'ai-photo-enhancer',  name: 'AI Photo Enhancer',  icon: '🔆', desc: 'Sharpen & upscale 2x',       badge: 'NEW' },
+  { slug: 'ai-image-upscaler',  name: 'AI Image Upscaler',  icon: '⬆️', desc: 'Upscale 4x with AI',         badge: '' },
+];
 
 export default function Header() {
   const [search, setSearch] = useState('');
+  const [catOpen, setCatOpen]       = useState(false);
+  const [aiOpen, setAiOpen]         = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const catRef = useRef<HTMLDivElement>(null);
+  const aiRef  = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns on outside click
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (catRef.current && !catRef.current.contains(e.target as Node)) setCatOpen(false);
+      if (aiRef.current  && !aiRef.current.contains(e.target as Node))  setAiOpen(false);
+    }
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, []);
+
+  // Get live tool count for a category
+  function getLiveCount(slug: string) {
+    const cat = categories.find(c => c.slug === slug);
+    return cat ? cat.tools.filter(t => t.isLive).length : 0;
+  }
 
   return (
-    <header className="site-header">
-      <div className="container header-inner">
+    <>
+      <header className="site-header">
+        <div className="container header-inner">
 
-        {/* Logo */}
-        <a href="/" className="brand">
-          <img src="/logo/logo-icon-with background.png" alt="QuickToolify" className="brand-logo-img" />
-          <span className="brand-name">
-            <span className="brand-quick">Quick</span><span className="brand-toolify">Toolify</span>
-          </span>
-        </a>
+          {/* ── Logo ── */}
+          <Link href="/" className="brand">
+            <img src="/logo/logo-icon-with background.png" alt="QuickToolify" className="brand-logo-img" />
+            <span className="brand-name">
+              <span className="brand-quick">Quick</span><span className="brand-toolify">Toolify</span>
+            </span>
+          </Link>
 
-        {/* Nav */}
-        <nav className="nav-links">
-          <a href="/" className="nav-item nav-active">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            Home
-          </a>
-          <a href="#categories" className="nav-item nav-dropdown">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            Categories
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M6 9l6 6 6-6"/></svg>
-          </a>
-          <a href="#ai-tools" className="nav-item nav-ai">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/></svg>
-            AI Tools
-            <span className="nav-new-badge">NEW</span>
-          </a>
-          <a href="#resources" className="nav-item nav-dropdown">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
-            Resources
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M6 9l6 6 6-6"/></svg>
-          </a>
-          <a href="#about" className="nav-item">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-            About
-          </a>
-        </nav>
+          {/* ── Nav ── */}
+          <nav className="nav-links" role="navigation" aria-label="Main navigation">
 
-        {/* Actions */}
-        <div className="header-actions">
-          <div className="search-wrap">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input
-              className="search-input"
-              type="text"
-              placeholder="Search tools..."
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-            />
+            {/* Home */}
+            <Link href="/" className="nav-item nav-active">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              Home
+            </Link>
+
+            {/* Categories Mega Dropdown */}
+            <div className="nav-dropdown-wrap" ref={catRef}>
+              <button
+                className={`nav-item nav-dropdown-btn${catOpen ? ' nav-item-open' : ''}`}
+                onClick={() => { setCatOpen(v => !v); setAiOpen(false); }}
+                aria-expanded={catOpen}
+                aria-haspopup="true"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                Categories
+                <svg className={`nav-chevron${catOpen ? ' nav-chevron-up' : ''}`} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+
+              {catOpen && (
+                <div className="nav-mega-dropdown" role="menu">
+                  <div className="mega-header">
+                    <span className="mega-title">Browse All Categories</span>
+                    <Link href="/#categories" className="mega-see-all" onClick={() => setCatOpen(false)}>
+                      View all 211+ tools →
+                    </Link>
+                  </div>
+                  <div className="mega-grid">
+                    {megaCategories.map(cat => (
+                      <Link
+                        key={cat.slug}
+                        href={`/category/${cat.slug}`}
+                        className="mega-cat-item"
+                        onClick={() => setCatOpen(false)}
+                        role="menuitem"
+                      >
+                        <span className="mega-cat-icon" style={{ background: cat.bg, color: cat.color }}>
+                          {cat.icon}
+                        </span>
+                        <span className="mega-cat-info">
+                          <span className="mega-cat-name">{cat.name}</span>
+                          <span className="mega-cat-count">{getLiveCount(cat.slug)} live tools</span>
+                        </span>
+                        <svg className="mega-cat-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="mega-footer">
+                    <Link href="/#categories" className="mega-footer-cta" onClick={() => setCatOpen(false)}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                      All Categories
+                    </Link>
+                    <span className="mega-footer-divider" />
+                    <span className="mega-footer-badge">211+ Free Tools · No Signup · Instant Results</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* AI Tools Dropdown */}
+            <div className="nav-dropdown-wrap" ref={aiRef}>
+              <button
+                className={`nav-item nav-ai nav-dropdown-btn${aiOpen ? ' nav-item-open' : ''}`}
+                onClick={() => { setAiOpen(v => !v); setCatOpen(false); }}
+                aria-expanded={aiOpen}
+                aria-haspopup="true"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/></svg>
+                AI Tools
+                <span className="nav-new-badge">NEW</span>
+                <svg className={`nav-chevron${aiOpen ? ' nav-chevron-up' : ''}`} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+
+              {aiOpen && (
+                <div className="nav-ai-dropdown" role="menu">
+                  <div className="ai-drop-header">
+                    <span className="ai-drop-sparkle">✨</span>
+                    <span className="ai-drop-title">AI-Powered Tools</span>
+                  </div>
+                  <div className="ai-drop-list">
+                    {aiTools.map(tool => (
+                      <Link
+                        key={tool.slug}
+                        href={`/tools/${tool.slug}`}
+                        className="ai-drop-item"
+                        onClick={() => setAiOpen(false)}
+                        role="menuitem"
+                      >
+                        <span className="ai-drop-icon">{tool.icon}</span>
+                        <span className="ai-drop-info">
+                          <span className="ai-drop-name">{tool.name}</span>
+                          <span className="ai-drop-desc">{tool.desc}</span>
+                        </span>
+                        {tool.badge && <span className="nav-new-badge">{tool.badge}</span>}
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="ai-drop-footer">
+                    <Link href="/category/image-tools" className="ai-drop-footer-link" onClick={() => setAiOpen(false)}>
+                      View all AI tools →
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* About */}
+            <Link href="/about" className="nav-item">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              About
+            </Link>
+          </nav>
+
+          {/* ── Actions ── */}
+          <div className="header-actions">
+            <div className="search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input
+                className="search-input"
+                type="text"
+                placeholder="Search tools..."
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                aria-label="Search tools"
+              />
+            </div>
+            <span className="btn-free-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              100% Free Forever
+            </span>
+            <Link href="/#categories" className="btn-explore-header">
+              Explore All Tools →
+            </Link>
+
+            {/* Mobile burger */}
+            <button
+              className="nav-mobile-burger"
+              onClick={() => setMobileOpen(v => !v)}
+              aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
+            >
+              <span /><span /><span />
+            </button>
           </div>
-          <a href="#free" className="btn-free-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            100% Free Forever
-          </a>
-          <a href="#explore" className="btn-explore-header">
-            Explore All Tools →
-          </a>
         </div>
 
-      </div>
-    </header>
+        {/* ── Mobile Menu ── */}
+        {mobileOpen && (
+          <div className="nav-mobile-menu" role="dialog" aria-label="Mobile navigation">
+            <Link href="/"                    className="nav-mobile-item" onClick={() => setMobileOpen(false)}>🏠 Home</Link>
+            <Link href="/#categories"         className="nav-mobile-item" onClick={() => setMobileOpen(false)}>📂 All Categories</Link>
+            <Link href="/tools/ai-image-generator" className="nav-mobile-item" onClick={() => setMobileOpen(false)}>✨ AI Image Generator <span className="nav-new-badge">NEW</span></Link>
+            <Link href="/tools/ai-art-generator"   className="nav-mobile-item" onClick={() => setMobileOpen(false)}>🎨 AI Art Generator <span className="nav-new-badge">NEW</span></Link>
+            <Link href="/tools/ai-photo-enhancer"  className="nav-mobile-item" onClick={() => setMobileOpen(false)}>🔆 AI Photo Enhancer <span className="nav-new-badge">NEW</span></Link>
+            <div className="nav-mobile-divider" />
+            {megaCategories.slice(0,4).map(cat => (
+              <Link key={cat.slug} href={`/category/${cat.slug}`} className="nav-mobile-item" onClick={() => setMobileOpen(false)}>
+                {cat.icon} {cat.name}
+              </Link>
+            ))}
+            <Link href="/about" className="nav-mobile-item" onClick={() => setMobileOpen(false)}>👤 About</Link>
+          </div>
+        )}
+      </header>
+
+      {/* Mobile menu overlay */}
+      {mobileOpen && (
+        <div className="nav-mobile-overlay" onClick={() => setMobileOpen(false)} aria-hidden="true" />
+      )}
+    </>
   );
 }
