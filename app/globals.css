@@ -1438,31 +1438,36 @@ button, input { font: inherit; }
 }
 
 /* ═══════════════════════════════════════
-   STICKY SIDE ADS — LEFT & RIGHT
+   STICKY SIDE ADS — LEFT & RIGHT 160×600
 ═══════════════════════════════════════ */
 .sticky-side-ad {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 999;
+  z-index: 40;
   width: 160px;
   height: 600px;
   overflow: visible;
   background: transparent;
   border-radius: 8px;
-}
-/* Position them outside the main content area */
-.sticky-left-ad  { left: calc((100vw - 1240px) / 2 - 170px); }
-.sticky-right-ad { right: calc((100vw - 1240px) / 2 - 170px); }
-
-/* Fallback for smaller viewports: pin to edge with safe margin */
-@media (max-width: 1620px) {
-  .sticky-left-ad  { left: 4px; }
-  .sticky-right-ad { right: 4px; }
+  /* Always visible — even on smaller screens */
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Hide when there's not enough space (content would be covered) */
-@media (max-width: 1400px) {
+/* Pin to screen edges — ads float beside content */
+.sticky-left-ad  { left: 0; }
+.sticky-right-ad { right: 0; }
+
+/* On wide screens (1600px+): position naturally outside content */
+@media (min-width: 1600px) {
+  .sticky-left-ad  { left: calc(50% - 780px - 170px); }
+  .sticky-right-ad { right: calc(50% - 780px - 170px); }
+}
+
+/* On very small screens only — hide to avoid covering content */
+@media (max-width: 768px) {
   .sticky-side-ad { display: none; }
 }
 /* ═══════════════════════════════════════
@@ -1509,9 +1514,6 @@ button, input { font: inherit; }
 /* ═══════════════════════════════════════
    RESPONSIVE
 ═══════════════════════════════════════ */
-@media (max-width: 1400px) {
-  .sticky-side-ad { display: none; }
-}
 @media (max-width: 768px) {
   .ad-728-strip iframe { max-width: 100% !important; transform: scale(0.9); transform-origin: center top; }
 }
@@ -4113,14 +4115,20 @@ button, input { font: inherit; }
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 30;
+  z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
 }
-.sky-left  { left: 6px; }
-.sky-right { right: 6px; }
+.sky-left  { left: 0; }
+.sky-right { right: 0; }
+
+/* Wide screens: position outside content */
+@media (min-width: 1600px) {
+  .sky-left  { left: calc(50% - 780px - 175px); }
+  .sky-right { right: calc(50% - 780px - 175px); }
+}
 
 .sky-label {
   font-size: 0.55rem;
@@ -4134,8 +4142,9 @@ button, input { font: inherit; }
   overflow: visible;
   background: transparent;
 }
-/* Only hide on screens where there's not enough space beside content */
-@media (max-width: 1400px) {
+
+/* Hide only on mobile — always show on tablet/desktop */
+@media (max-width: 768px) {
   .sky-wrap { display: none; }
 }
 
