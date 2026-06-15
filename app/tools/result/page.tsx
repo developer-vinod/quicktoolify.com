@@ -56,6 +56,12 @@ const RELATED: Record<string, { name: string; desc: string; slug: string; bg: st
     { name: 'Image Resizer',            desc: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
     { name: 'Image Cropper',            desc: 'Crop to any size',             slug: 'image-cropper',            bg: '#cffafe', color: '#0891b2' },
   ],
+  'ai-photo-enhancer': [
+    { name: 'AI Image Upscaler',        desc: 'Upscale to 4x with Cloudinary AI', slug: 'ai-image-upscaler',    bg: '#dcfce7', color: '#15803d' },
+    { name: 'Image Background Remover', desc: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'AI Image Generator',       desc: 'Generate images from text',    slug: 'ai-image-generator',       bg: '#f5f3ff', color: '#7c3aed' },
+    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+  ],
   'heic-to-jpg': [
     { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
     { name: 'PNG to JPG',               desc: 'Convert PNG to JPG',           slug: 'png-to-jpg',               bg: '#fef3c7', color: '#d97706' },

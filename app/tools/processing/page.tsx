@@ -33,6 +33,58 @@ const CLOUDINARY_TOOLS = new Set([
 ])
 
 /* ─────────────────────────────────────────
+   Tools that use Hugging Face API
+   (server-side AI processing)
+───────────────────────────────────────── */
+const HF_TOOLS = new Set([
+  'ai-photo-enhancer',
+])
+
+/* ─────────────────────────────────────────
+   Hugging Face server-side processing
+   (AI photo enhancement via swin2SR)
+───────────────────────────────────────── */
+async function processWithHuggingFace(
+  slug: string,
+  fileData: string,
+): Promise<{ url: string; size: number }> {
+  const res = await fetch('/api/hf-image-process', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fileData, slug }),
+  })
+
+  // Model loading — wait and retry once
+  if (res.status === 503) {
+    const data = await res.json().catch(() => ({}))
+    const wait = Math.min((data as { estimated_time?: number }).estimated_time ?? 30, 60)
+    await new Promise(r => setTimeout(r, wait * 1000))
+
+    const res2 = await fetch('/api/hf-image-process', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fileData, slug }),
+    })
+    if (!res2.ok) {
+      let msg = 'HF processing failed after retry'
+      try { const d = await res2.json(); if (d?.error) msg = d.error } catch { /* ignore */ }
+      throw new Error(msg)
+    }
+    const blob2 = await res2.blob()
+    return { url: URL.createObjectURL(blob2), size: blob2.size }
+  }
+
+  if (!res.ok) {
+    let msg = 'HF processing failed'
+    try { const d = await res.json(); if (d?.error) msg = d.error } catch { /* ignore */ }
+    throw new Error(msg)
+  }
+
+  const blob = await res.blob()
+  return { url: URL.createObjectURL(blob), size: blob.size }
+}
+
+/* ─────────────────────────────────────────
    Cloudinary server-side processing
 ───────────────────────────────────────── */
 async function processWithCloudinary(
@@ -322,8 +374,21 @@ export default function GenericProcessingPage() {
       }, remaining)
     }
 
-    // ── Route to Cloudinary for better quality, fallback to browser ──
+    // ── Route to correct backend ──
     const runProcessing = async () => {
+      // 1. Try Hugging Face for HF tools
+      if (HF_TOOLS.has(slug)) {
+        try {
+          const { url: hUrl, size: hSize } = await processWithHuggingFace(slug, fileData)
+          finish(hUrl, hSize)
+          return
+        } catch (hfErr) {
+          console.warn('[HuggingFace] failed, falling back to browser:', hfErr)
+          // Fall through to browser
+        }
+      }
+
+      // 2. Try Cloudinary for cloudinary tools
       if (CLOUDINARY_TOOLS.has(slug)) {
         try {
           const { url: cUrl, size: cSize } = await processWithCloudinary(
@@ -337,7 +402,8 @@ export default function GenericProcessingPage() {
           // Fall through to browser processing
         }
       }
-      // Browser-side fallback
+
+      // 3. Browser-side fallback
       const { url, size: outSize } = await processImage(slug, fileData, outputExt, { resizeW, resizeH, quality })
       finish(url, outSize)
     }
