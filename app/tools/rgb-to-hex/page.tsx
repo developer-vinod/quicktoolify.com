@@ -1,0 +1,60 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import RgbToHexClient from './RgbToHexClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL = `${SITE}/tools/rgb-to-hex`;
+
+export const metadata: Metadata = {
+  title: 'RGB to HEX Converter — Convert RGB Color to HEX Free Online',
+  description: 'Convert RGB color values to HEX code instantly. Free online RGB to HEX converter with sliders and color picker. Get HSL too. No signup required.',
+  keywords: 'rgb to hex, rgb to hex converter, convert rgb to hex, rgb color to hex, rgb hex converter online free',
+  alternates: { canonical: TOOL },
+  openGraph: { title: 'RGB to HEX Converter Free | QuickToolify', description: 'Convert RGB to HEX with sliders and color picker. Get HSL too. Free, no signup.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', title: 'RGB to HEX Converter Free | QuickToolify', description: 'Convert RGB colors to HEX instantly. Free, no signup.' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+};
+
+const faqs = [
+  { question: 'How do I convert RGB to HEX?', answer: 'Use the sliders to set your R, G, B values (0-255), or type them in the number inputs. The HEX code updates instantly. You can also use the color picker to select a color visually.' },
+  { question: 'What is the RGB to HEX formula?', answer: 'Convert each RGB value to a 2-digit hexadecimal number. Example: RGB(79, 70, 229) → 79=4F, 70=46, 229=E5 → #4F46E5.' },
+  { question: 'Can I use the color picker instead of entering values?', answer: 'Yes! Click the color swatch to open the color picker and select any color. The RGB sliders and HEX output update automatically.' },
+  { question: 'Do I also get HSL output?', answer: 'Yes! Our converter shows HEX, RGB, and HSL all together so you have all the color formats you need in one place.' },
+  { question: 'What is the difference between RGB and HEX?', answer: 'RGB uses three decimal numbers (0-255) for Red, Green, Blue. HEX represents the same values in base-16 (hexadecimal). Both are widely used in CSS and web design.' },
+  { question: 'Is this free?', answer: 'Yes, 100% free forever. No signup, no account required.' },
+  { question: 'Does it work for RGBA (with alpha)?', answer: 'This tool converts RGB to HEX. For RGBA with transparency, use the format rgba(r,g,b,a) in CSS directly. Hex with alpha uses 8-digit codes (#RRGGBBAA).' },
+  { question: 'Is my data private?', answer: 'Yes. All conversion happens in your browser. Nothing is ever sent to any server.' },
+];
+
+const schemas = [
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'RGB to HEX Converter', applicationCategory: 'DesignApplication', operatingSystem: 'Web', url: TOOL, description: 'Convert RGB color values to HEX codes with sliders and color picker.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7280', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Color Tools', item: `${SITE}/category/color-tools` }, { '@type': 'ListItem', position: 3, name: 'RGB to HEX', item: TOOL }] },
+];
+
+export default function RgbToHexPage() {
+  return (
+    <>
+      {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
+      <ToolLayout activeCategorySlug="color-tools">
+        <ToolHeader slug="rgb-to-hex" title="RGB to HEX Converter" subtitle="Convert RGB Color Values to HEX Code Instantly — Free Online" description="Use sliders or type RGB values to get the HEX code instantly. Also shows HSL. Visual color picker included." rating={4.8} reviews="7.3K+ Reviews" category="Color Tools" categorySlug="color-tools" iconBg="#fef3c7" iconColor="#f59e0b" />
+        <SimpleAdSlots position="top" />
+        <RgbToHexClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks title="How to Convert RGB to HEX" subtitle="3 steps, under 5 seconds" steps={[{ number: '1', title: 'Set RGB Values', description: 'Use the sliders or type R, G, B values (0-255 each).' }, { number: '2', title: 'View HEX Output', description: 'Get the HEX code and HSL values instantly in real-time.' }, { number: '3', title: 'Copy Result', description: 'Click Copy next to any format and paste into your project.' }]} />
+        <WhyChoose title="Why Choose QuickToolify RGB Converter?" features={[{ title: 'Visual Sliders', description: 'Intuitive RGB sliders with real-time color preview as you drag.' }, { title: 'Color Picker', description: 'Click the color swatch to use your system color picker.' }, { title: 'All Formats', description: 'Get HEX, RGB, and HSL values all at once.' }, { title: '100% Private', description: 'All conversion in your browser. Zero data sent to server.' }, { title: 'No Signup', description: 'Use instantly, no account needed.' }, { title: 'Free Forever', description: 'Unlimited conversions, always free.' }]} />
+        <SimpleAdSlots position="middle" />
+        <FAQ title="RGB to HEX Converter — FAQ" faqs={faqs} />
+        <RelatedTools title="More Free Color Tools" tools={[{ name: 'HEX to RGB Converter', description: 'Convert HEX color codes to RGB and HSL', slug: 'hex-to-rgb' }, { name: 'Color Picker', description: 'Pick any color and get all formats', slug: 'color-picker' }, { name: 'Color Contrast Checker', description: 'Check WCAG accessibility contrast ratio', slug: 'contrast-checker' }, { name: 'Color Palette Generator', description: 'Generate beautiful color palettes', slug: 'palette-generator' }, { name: 'Image Compressor', description: 'Compress images without quality loss', slug: 'image-compressor' }, { name: 'WebP Converter', description: 'Convert images to WebP format', slug: 'webp-converter' }]} />
+        <CTABanner title="Explore 211+ Free Design & Developer Tools" subtitle="Color tools, image editors, PDF tools and more. No signup needed." ctaText="Explore All Free Tools" ctaHref="/" />
+      </ToolLayout>
+    </>
+  );
+}

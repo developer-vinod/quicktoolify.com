@@ -140,8 +140,8 @@ export const categories: Category[] = [
     bg: '#fef3c7',
     count: '5',
     tools: [
-      { name: 'Hex to RGB Converter',      slug: 'hex-to-rgb',       desc: 'Convert Hex color codes to RGB values. Copy-paste ready.',                 isLive: false, keyword: 'hex to rgb converter free' },
-      { name: 'RGB to Hex Converter',      slug: 'rgb-to-hex',       desc: 'Convert RGB values to Hex color codes. Get exact color.',                  isLive: false, keyword: 'rgb to hex converter free' },
+      { name: 'Hex to RGB Converter',      slug: 'hex-to-rgb',       desc: 'Convert Hex color codes to RGB, HSL values. Color picker included.',      isLive: true,  badge: 'LIVE', keyword: 'hex to rgb converter free' },
+      { name: 'RGB to Hex Converter',      slug: 'rgb-to-hex',       desc: 'Convert RGB values to Hex color codes with sliders. Get HSL too.',         isLive: true,  badge: 'LIVE', keyword: 'rgb to hex converter free' },
       { name: 'Color Picker',              slug: 'color-picker',     desc: 'Pick any color from screen. Get hex, rgb, hsl values.',                    isLive: false, keyword: 'online color picker free' },
       { name: 'Color Contrast Checker',    slug: 'contrast-checker', desc: 'Check color contrast ratio. Meet WCAG accessibility standards.',           isLive: false, keyword: 'color contrast checker free' },
       { name: 'Color Palette Generator',   slug: 'palette-generator',desc: 'Generate beautiful color palettes. Get complementary colors.',             isLive: false, keyword: 'generate color palette free' },
@@ -182,7 +182,7 @@ export const categories: Category[] = [
     bg: '#dbeafe',
     count: '4',
     tools: [
-      { name: 'What is My IP',       slug: 'what-is-my-ip',       desc: 'Check your public IP address. View location details.',                       isLive: false, keyword: 'check my ip address free' },
+      { name: 'What is My IP',       slug: 'what-is-my-ip',       desc: 'Check your public IP address. View city, country, ISP & timezone.',         isLive: true,  badge: 'LIVE', keyword: 'check my ip address free' },
       { name: 'DNS Lookup',          slug: 'dns-lookup',          desc: 'Check DNS records. View A, MX, CNAME, TXT records.',                        isLive: false, keyword: 'dns lookup free online' },
       { name: 'HTTP Status Checker', slug: 'http-status-checker', desc: 'Check HTTP status codes. 200, 301, 404, 500 & more.',                       isLive: false, keyword: 'check http status code free' },
       { name: 'SSL Certificate Info',slug: 'ssl-certificate-info',desc: 'View SSL certificate details. Expiry, issuer, encryption.',                  isLive: false, keyword: 'ssl certificate checker free' },
@@ -210,9 +210,9 @@ export const categories: Category[] = [
     bg: '#fee2e2',
     count: '3',
     tools: [
-      { name: 'Unix Timestamp Converter', slug: 'unix-timestamp-converter', desc: 'Convert Unix timestamp to human date. Also reverse.',              isLive: false, keyword: 'unix timestamp converter free' },
-      { name: 'Time Zone Converter',      slug: 'timezone-converter',       desc: 'Convert time between different time zones. World clock.',          isLive: false, keyword: 'time zone converter free online' },
-      { name: 'Date Calculator',          slug: 'date-calculator',          desc: 'Calculate days between two dates. Add or subtract days.',          isLive: false, keyword: 'days between dates calculator' },
+      { name: 'Unix Timestamp Converter', slug: 'unix-timestamp-converter', desc: 'Convert Unix timestamp to human date. Also reverse. Live current time.',  isLive: true,  badge: 'LIVE', keyword: 'unix timestamp converter free' },
+      { name: 'Time Zone Converter',      slug: 'timezone-converter',       desc: 'Convert time between different time zones. World clock.',                  isLive: false, keyword: 'time zone converter free online' },
+      { name: 'Date Calculator',          slug: 'date-calculator',          desc: 'Calculate days between two dates. Add or subtract days.',                  isLive: false, keyword: 'days between dates calculator' },
     ],
   },
   {
