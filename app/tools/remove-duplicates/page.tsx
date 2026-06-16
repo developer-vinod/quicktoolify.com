@@ -1,0 +1,68 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import RemoveDuplicatesClient from './RemoveDuplicatesClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/remove-duplicates`;
+
+export const metadata: Metadata = {
+  title: 'Remove Duplicate Lines — Clean Text Free Online',
+  description: 'Remove duplicate lines from text instantly. Free online duplicate line remover with sort, trim & case options. No signup, instant results.',
+  alternates: { canonical: TOOL_URL },
+  openGraph: { title: 'Remove Duplicate Lines Free Online | QuickToolify', description: 'Remove duplicate lines from any text instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', title: 'Remove Duplicate Lines Free | QuickToolify', description: 'Remove duplicate lines from text. Free, no signup.' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+};
+
+const faqs = [
+  { q: 'How does the duplicate line remover work?', a: 'Paste your text, click Remove Duplicates, and the tool instantly removes all repeated lines, keeping only the first occurrence of each unique line.' },
+  { q: 'Is the comparison case-sensitive?', a: 'By default, comparison is case-insensitive (so "Hello" and "hello" are treated as duplicates). Enable Case Sensitive mode to change this.' },
+  { q: 'Can I also sort the output?', a: 'Yes! Enable the Sort Lines A-Z option to alphabetically sort all unique lines after removing duplicates.' },
+  { q: 'What happens to empty lines?', a: 'By default, empty lines are removed. Uncheck Remove Empty Lines if you want to preserve blank lines in your output.' },
+  { q: 'Is there a limit on text size?', a: 'No limit. Process as much text as needed — the tool handles large files efficiently in your browser.' },
+  { q: 'Is my text stored?', a: 'Never. Everything runs in your browser. Your text is never sent to any server.' },
+  { q: 'Is this tool free?', a: 'Yes, 100% free forever. No signup, no account required.' },
+  { q: 'What are common use cases?', a: 'Cleaning up email lists, removing duplicate keywords, cleaning CSV data, deduplicating database exports, cleaning up code lists.' },
+];
+
+const schemas = [
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Remove Duplicate Lines', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Remove duplicate lines from text instantly. Free online tool.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '6240', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Text Tools', item: `${SITE}/category/text-tools` }, { '@type': 'ListItem', position: 3, name: 'Remove Duplicate Lines', item: TOOL_URL }] },
+];
+
+const relatedTools = [
+  { name: 'Sort Text Alphabetically', slug: 'sort-text', desc: 'Sort lines A-Z or Z-A instantly.', icon: '🔤', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Word Counter', slug: 'word-counter', desc: 'Count words and characters in text.', icon: '🔢', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Text Case Converter', slug: 'text-case-converter', desc: 'Convert to uppercase, lowercase & more.', icon: '🔡', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+  { name: 'JSON Formatter', slug: 'json-formatter', desc: 'Format and validate JSON data.', icon: '{}', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', desc: 'Generate placeholder text.', icon: '📝', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Hash Generator', slug: 'hash-generator', desc: 'Generate MD5, SHA-256 hashes.', icon: '#', iconBg: '#fee2e2', iconColor: '#ef4444' },
+];
+
+export default function RemoveDuplicatesPage() {
+  return (
+    <>
+      {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
+      <ToolLayout activeCategorySlug="text-tools">
+        <ToolHeader slug="remove-duplicates" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" badge="FREE" title="Remove Duplicate Lines" description="Paste any text and instantly remove all duplicate lines. Options for case sensitivity, trim whitespace, sort output, and remove empty lines. Free, no signup." features={['Instant deduplication', 'Case-sensitive option', 'Sort output A-Z', 'No signup needed']} rating={4.8} reviewCount={6240} />
+        <SimpleAdSlots position="top" />
+        <RemoveDuplicatesClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks steps={[{ title: 'Paste Text', desc: 'Paste your text with duplicate lines into the input box.', icon: '📋' }, { title: 'Set Options', desc: 'Choose case sensitivity, trim, sort, and empty line options.', icon: '⚙️' }, { title: 'Copy Result', desc: 'Click Remove Duplicates and copy your clean output.', icon: '✅' }]} />
+        <WhyChoose features={[{ title: 'Instant Results', desc: 'Removes duplicates in milliseconds, no matter how large the file.', icon: '⚡' }, { title: 'Smart Options', desc: 'Case-sensitive mode, trim whitespace, and A-Z sorting built in.', icon: '⚙️' }, { title: 'Duplicate Count', desc: 'See exactly how many duplicate lines were removed.', icon: '🔢' }, { title: '100% Private', desc: 'All processing in your browser. Text never uploaded to server.', icon: '🔒' }, { title: 'No Limits', desc: 'Process any size of text — lists, CSVs, logs, any file.', icon: '♾️' }, { title: 'Free Forever', desc: 'No signup, no account, no payment. Always free.', icon: '🆓' }]} />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}

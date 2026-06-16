@@ -9,11 +9,11 @@ const SITE = 'https://quicktoolify.com';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: 'QuickToolify — 211+ Free AI-Powered Online Tools | No Signup',
-    template: '%s | QuickToolify',
+    default: 'QuickToolify — 211+ Free Online Tools | AI, PDF, Image | No Signup',
+    template: '%s — Free Online | QuickToolify',
   },
   description:
-    'Free AI-powered online tools for images, PDFs, SEO and more. Compress images, remove backgrounds, convert files — 211+ tools. 100% free, no signup, no watermark, instant results.',
+    '211+ free online tools: AI image generator, PDF to Word, background remover, image compressor & more. No signup, no watermark, 100% free forever. Instant results.',
   keywords: [
     'free online tools', 'ai powered tools free', 'image compressor online',
     'pdf to word converter free', 'background remover free', 'image resizer online free',

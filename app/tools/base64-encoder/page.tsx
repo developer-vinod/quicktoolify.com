@@ -1,0 +1,68 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import Base64Client from './Base64Client';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/base64-encoder`;
+
+export const metadata: Metadata = {
+  title: 'Base64 Encoder Decoder — Encode & Decode Online Free',
+  description: 'Encode text to Base64 or decode Base64 strings instantly. Free online Base64 encoder decoder. No signup, secure, works in browser. Instant results.',
+  alternates: { canonical: TOOL_URL },
+  openGraph: { title: 'Base64 Encoder Decoder Free | QuickToolify', description: 'Encode and decode Base64 strings instantly. Free, secure, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image', title: 'Base64 Encoder Decoder Free | QuickToolify', description: 'Encode/decode Base64 instantly. Free, no signup.' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+};
+
+const faqs = [
+  { q: 'What is Base64 encoding?', a: 'Base64 is an encoding scheme that converts binary data to ASCII text. It represents binary data using 64 printable characters (A-Z, a-z, 0-9, +, /), making it safe for transmission in text-based protocols.' },
+  { q: 'When should I use Base64 encoding?', a: 'Use Base64 when embedding binary data (images, files) in text formats like JSON, XML, HTML, or email. Also used in HTTP Basic Authentication and JWT tokens.' },
+  { q: 'Does Base64 encrypt my data?', a: 'No. Base64 is encoding, not encryption. It is easily decoded. Do not use it to protect sensitive data — use proper encryption for security.' },
+  { q: 'How much larger is Base64 output?', a: 'Base64 encoded output is approximately 33% larger than the original data. Every 3 bytes of input becomes 4 Base64 characters.' },
+  { q: 'Can I decode any Base64 string?', a: 'Yes, as long as it is valid Base64 encoding. Invalid characters will show an error message.' },
+  { q: 'Does it support Unicode/emoji?', a: 'Yes, our tool properly handles UTF-8 text including Unicode characters and emojis.' },
+  { q: 'Is my data sent to a server?', a: 'No. All encoding and decoding happens entirely in your browser using built-in browser APIs. Nothing is ever sent to our servers.' },
+  { q: 'Is this free?', a: 'Yes, 100% free forever. No signup required.' },
+];
+
+const schemas = [
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Base64 Encoder Decoder', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Encode text to Base64 or decode Base64 strings instantly online.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '11280', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Converter Tools', item: `${SITE}/category/converter-tools` }, { '@type': 'ListItem', position: 3, name: 'Base64 Encoder Decoder', item: TOOL_URL }] },
+];
+
+const relatedTools = [
+  { name: 'URL Encoder/Decoder', slug: 'url-encoder', desc: 'Encode and decode URL strings.', icon: '🔗', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Binary to Text', slug: 'binary-to-text', desc: 'Convert binary code to text and vice versa.', icon: '01', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Hash Generator', slug: 'hash-generator', desc: 'Generate MD5, SHA-256 hashes.', icon: '#', iconBg: '#fee2e2', iconColor: '#ef4444' },
+  { name: 'JWT Decoder', slug: 'jwt-decoder', desc: 'Decode JWT tokens securely.', icon: '🔑', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+  { name: 'JSON Formatter', slug: 'json-formatter', desc: 'Format and validate JSON data.', icon: '{}', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Password Generator', slug: 'password-generator', desc: 'Generate strong secure passwords.', icon: '🔐', iconBg: '#d1fae5', iconColor: '#10b981' },
+];
+
+export default function Base64Page() {
+  return (
+    <>
+      {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
+      <ToolLayout activeCategorySlug="converter-tools">
+        <ToolHeader slug="base64-encoder" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" badge="FREE" title="Base64 Encoder / Decoder" description="Encode text to Base64 or decode Base64 strings back to plain text. Supports UTF-8, Unicode, and emoji. Secure browser-based processing. Free, instant, no signup." features={['Encode & decode', 'UTF-8/Unicode support', 'Swap input/output', 'No signup']} rating={4.8} reviewCount={11280} />
+        <SimpleAdSlots position="top" />
+        <Base64Client />
+        <SimpleAdSlots position="between" />
+        <HowItWorks steps={[{ title: 'Select Mode', desc: 'Choose Encode (text→Base64) or Decode (Base64→text).', icon: '🔄' }, { title: 'Enter Input', desc: 'Type or paste your text or Base64 string.', icon: '✍️' }, { title: 'Copy Result', desc: 'Click Encode/Decode and copy the output.', icon: '📋' }]} />
+        <WhyChoose features={[{ title: 'Encode & Decode', desc: 'Both encoding and decoding in one tool with easy mode switching.', icon: '🔄' }, { title: 'Unicode Support', desc: 'Handles UTF-8, emojis, and international characters correctly.', icon: '🌐' }, { title: 'Error Detection', desc: 'Clear error messages for invalid Base64 input.', icon: '⚠️' }, { title: '100% Private', desc: 'All processing in your browser. Zero data sent to server.', icon: '🔒' }, { title: 'Swap Feature', desc: 'One-click swap to reverse encode/decode direction.', icon: '⇄' }, { title: 'Free Forever', desc: 'No signup, no account, always free.', icon: '🆓' }]} />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}

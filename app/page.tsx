@@ -8,14 +8,19 @@ import { NativeBanner } from '../components/AdSlots';
 const SITE = 'https://quicktoolify.com';
 
 export const metadata: Metadata = {
-  title: 'QuickToolify — 211+ Free Forever AI-Powered Online Tools | No Signup Required',
+  title: 'QuickToolify — 211+ Free Online Tools | AI, PDF, Image | No Signup',
   description:
-    'Free forever AI tools online: image compressor, background remover, PDF to Word, PDF compressor, image resizer & 200+ more. 100% free forever, no signup, no watermark, instant results on any device.',
+    '211+ free online tools: AI image generator, PDF to Word, background remover, image compressor, merge PDF & more. No signup, no watermark, 100% free forever. Instant results.',
   alternates: { canonical: SITE },
+  keywords: [
+    'free online tools', 'ai image generator free', 'pdf to word converter free',
+    'background remover free', 'image compressor online', 'merge pdf free',
+    'free tools no signup', 'online tools free', 'pdf compressor free', 'quicktoolify'
+  ],
   openGraph: {
-    title: 'QuickToolify — 211+ Free Forever AI-Powered Online Tools',
+    title: 'QuickToolify — 211+ Free Online Tools | AI, PDF, Image',
     description:
-      'Free forever online tools: compress images, remove backgrounds, convert PDF to Word, merge PDFs & 200+ more. No signup, no watermark, 100% free forever.',
+      '211+ free online tools: AI image generator, PDF to Word, background remover, image compressor & more. No signup, no watermark, 100% free.',
     url: SITE,
     siteName: 'QuickToolify',
     type: 'website',
@@ -24,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'QuickToolify — 211+ Free AI-Powered Online Tools',
+    title: 'QuickToolify — 211+ Free Online Tools | AI, PDF, Image',
     description: '211+ free online tools for images, PDFs, SEO, developers & more. No signup, no watermark.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
   },
