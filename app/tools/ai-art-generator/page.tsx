@@ -101,14 +101,6 @@ export default function AiArtGeneratorPage() {
         />
         <WhyChoose
           title="Why Use QuickToolify AI Art Generator?"
-          features={[
-            { title: '12 Art Styles', description: 'Oil painting, watercolor, impressionist, abstract, pop art, surrealist, fantasy, sketch, ink, pixel art, stained glass, minimalist.' },
-            { title: 'FLUX.1-schnell Powered', description: 'State-of-the-art 12 billion parameter model — produces gallery-quality artwork from simple text descriptions.' },
-            { title: '100% Free Forever', description: 'Unlike Leonardo AI (daily token limits) and NightCafe (credits), QuickToolify is completely free with no limits.' },
-            { title: 'No Signup Required', description: 'No account, no email, no payment. Start creating art immediately, completely anonymous.' },
-            { title: 'Commercial Use Allowed', description: 'Apache 2.0 license — use your generated art in products, prints, social media, and commercial projects.' },
-            { title: 'No Watermark', description: 'Download clean PNG files with no branding or watermarks — your art is yours.' },
-          ]}
         />
         <SimpleAdSlots position="middle" />
         <RelatedTools

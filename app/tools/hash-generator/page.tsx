@@ -115,14 +115,7 @@ export default function HashGeneratorPage() {
           { number: '2', title: 'View All Hashes', description: 'MD5, SHA-1, SHA-256 and SHA-512 hashes appear instantly as you type.' },
           { number: '3', title: 'Copy & Use', description: 'Click Copy next to any hash. Use it for checksums, security testing or verification.' },
         ]} />
-        <WhyChoose title="Why Use QuickToolify Hash Generator?" features={[
-          { title: 'All 4 Algorithms at Once', description: 'MD5, SHA-1, SHA-256 and SHA-512 are all computed simultaneously — no need to switch tools.' },
-          { title: 'Real-time Hashing', description: 'Hashes update instantly as you type. No need to click a compute button.' },
-          { title: 'Uses Web Crypto API', description: 'SHA-1, SHA-256 and SHA-512 use the browser\'s native crypto.subtle API for maximum accuracy.' },
-          { title: '100% Private', description: 'All hashing runs in your browser. Your text never leaves your device.' },
-          { title: 'Copy Any Hash', description: 'Click Copy next to MD5, SHA-1, SHA-256 or SHA-512 to copy that specific hash.' },
-          { title: 'No Signup Required', description: 'Open and use instantly — no account, no email, completely free with no limits.' },
-        ]} />
+        <WhyChoose title="Why Use QuickToolify Hash Generator?" />
         <SimpleAdSlots position="middle" />
         <RelatedTools title="More Free Developer Tools" tools={[
           { name: 'JSON Formatter', description: 'Format & validate JSON free', slug: 'json-formatter' },

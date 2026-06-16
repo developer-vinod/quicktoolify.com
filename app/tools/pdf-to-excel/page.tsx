@@ -119,14 +119,6 @@ export default function PdfToExcelPage() {
           ]}
         />
         <WhyChoose title="Why Use QuickToolify PDF to Excel?"
-          features={[
-            { title: 'Extract Tables from PDF', description: 'Text and structured table data extracted from PDF pages.' },
-            { title: 'Browser-Based — No Upload', description: 'Uses pdfjs-dist locally. Your PDF never reaches any server.' },
-            { title: 'Completely Free', description: 'No subscription needed. Unlimited conversions, forever free.' },
-            { title: 'No Signup', description: 'No account needed. Upload PDF, download Excel instantly.' },
-            { title: 'No Watermark', description: 'Clean Excel output with no added watermarks.' },
-            { title: 'Works Everywhere', description: 'Windows, Mac, Android, iPhone — any browser.' },
-          ]}
         />
         <SimpleAdSlots position="middle" />
         <RelatedTools title="More Free PDF Tools"

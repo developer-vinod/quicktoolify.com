@@ -193,14 +193,6 @@ export default function SqlFormatterPage() {
 
         <WhyChoose
           title="Why Use QuickToolify SQL Formatter?"
-          features={[
-            { title: 'All SQL Dialects', description: 'MySQL, PostgreSQL, SQLite, MSSQL, Oracle SQL — all standard SQL syntax is supported.' },
-            { title: 'Keyword Uppercasing', description: 'SELECT, FROM, WHERE, JOIN, GROUP BY, ORDER BY are automatically capitalized for convention.' },
-            { title: 'Real-time Formatting', description: 'See the formatted result as you type — no need to click a button every time.' },
-            { title: 'Minify SQL', description: 'Remove all whitespace to create compact SQL for production use in APIs and apps.' },
-            { title: '100% Private', description: 'All formatting runs in your browser. Your SQL queries never leave your device.' },
-            { title: 'No Installation', description: 'No npm install, no IDE plugin, no account — just open and use instantly, completely free.' },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

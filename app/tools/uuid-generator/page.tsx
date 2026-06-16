@@ -95,14 +95,7 @@ export default function UuidGeneratorPage() {
           { number: '2', title: 'Set Format Options', description: 'Toggle uppercase or no-dashes format as needed for your system.' },
           { number: '3', title: 'Copy & Use', description: 'Copy individual UUIDs or click Copy All to get all generated UUIDs at once.' },
         ]} />
-        <WhyChoose title="Why Use QuickToolify UUID Generator?" features={[
-          { title: 'UUID v4 & v1 Both', description: 'Generate random v4 or time-based v1 UUIDs depending on your requirements.' },
-          { title: 'Bulk Generate 100', description: 'Generate up to 100 UUIDs at once and copy all with a single click.' },
-          { title: 'Format Options', description: 'Uppercase and no-dashes format options for different system requirements.' },
-          { title: 'Cryptographically Secure', description: 'Uses the browser crypto API (crypto.getRandomValues) for true randomness.' },
-          { title: '100% Private', description: 'All generation runs in your browser. No UUIDs are ever sent to any server.' },
-          { title: 'No Signup Required', description: 'Open and generate instantly — no account, no email, completely free.' },
-        ]} />
+        <WhyChoose title="Why Use QuickToolify UUID Generator?" />
         <SimpleAdSlots position="middle" />
         <RelatedTools title="More Free Developer Tools" tools={[
           { name: 'JSON Formatter', description: 'Format & validate JSON free', slug: 'json-formatter' },

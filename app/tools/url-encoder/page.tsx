@@ -191,14 +191,6 @@ export default function UrlEncoderPage() {
 
         <WhyChoose
           title="Why Use QuickToolify URL Encoder?"
-          features={[
-            { title: 'Two Encoding Modes', description: 'encodeURI for full URLs (preserves /, :, ?, =) and encodeURIComponent for query values (encodes everything).' },
-            { title: 'Real-time Preview', description: 'See the encoded or decoded result instantly as you type — no button clicks needed.' },
-            { title: 'Decode Any URL', description: 'Paste any %XX encoded URL from browser address bar, logs or API responses and read it clearly.' },
-            { title: '100% Private', description: 'All encoding runs in your browser using JavaScript. Your URLs never leave your device.' },
-            { title: 'Copy in One Click', description: 'Copy the full encoded or decoded output to clipboard with a single button click.' },
-            { title: 'No Signup Required', description: 'Open and use instantly — no account, no email, completely free with no limits.' },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

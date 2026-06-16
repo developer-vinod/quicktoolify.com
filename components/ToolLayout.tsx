@@ -200,18 +200,37 @@ export default function ToolLayout({ children, activeCategorySlug }: ToolLayoutP
             <a href="/" className="sfc-btn">Explore All Free Tools →</a>
           </div>
 
-          {/* Scale business card */}
-          <div className="sidebar-scale-card">
-            <p className="ssc-label">Scale Your Business</p>
-            <h4 className="ssc-heading">3X Faster<br />with AI Powered Tools</h4>
-            <a href="#learn" className="ssc-btn">Learn More →</a>
-            <div className="ssc-rocket" aria-hidden="true">
-              <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
-                <circle cx="26" cy="26" r="22" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" strokeWidth="1"/>
-                <path d="M28 10L18 28h8l-4 14 14-18h-8l4-14z" fill="white" fillOpacity="0.9"/>
-                <circle cx="36" cy="14" r="2.5" fill="#fbbf24" opacity="0.85"/>
-                <circle cx="16" cy="38" r="1.5" fill="#a78bfa" opacity="0.7"/>
-              </svg>
+          {/* Donate Card — Support to keep tools free */}
+          <div className="sidebar-donate-card">
+            <div className="sdc-header">
+              <span className="sdc-heart">❤️</span>
+              <div>
+                <p className="sdc-eyebrow">Support QuickToolify</p>
+                <h4 className="sdc-title">Keep All Tools Free Forever</h4>
+              </div>
+            </div>
+            <p className="sdc-desc">
+              Donate any amount to help us build more premium AI tools — 100% free for everyone.
+            </p>
+            <div className="sdc-qr-wrap">
+              <img
+                src="/payment-scanner.jpeg"
+                alt="UPI QR Code — Scan to donate via GPay, PhonePe, Paytm, Navi"
+                className="sdc-qr-img"
+                width={160}
+                height={160}
+                loading="lazy"
+              />
+            </div>
+            <div className="sdc-upi-row">
+              <span className="sdc-upi-label">UPI ID</span>
+              <code className="sdc-upi-id">8291455297@nyes</code>
+            </div>
+            <div className="sdc-apps">
+              <span title="Google Pay">GPay</span>
+              <span title="PhonePe">PhonePe</span>
+              <span title="Paytm">Paytm</span>
+              <span title="Navi">Navi</span>
             </div>
           </div>
 

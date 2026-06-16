@@ -136,14 +136,6 @@ export default function RotatePdfPage() {
           ]}
         />
         <WhyChoose title="Why Use QuickToolify Rotate PDF?"
-          features={[
-            { title: 'Fix Any Orientation', description: 'Rotate 90°, 180° or 270° to correct any wrongly oriented PDF.' },
-            { title: 'Browser-Based — No Upload', description: 'Uses pdf-lib locally. Your PDF never reaches any server.' },
-            { title: 'Completely Free', description: 'No subscription, no daily limits. Unlimited rotations, forever free.' },
-            { title: 'No Signup', description: 'No account needed. Upload PDF, rotate, download instantly.' },
-            { title: 'No Watermark', description: 'Clean rotated PDF with no added watermarks.' },
-            { title: 'Works Everywhere', description: 'Windows, Mac, Android, iPhone — any browser.' },
-          ]}
         />
         <SimpleAdSlots position="middle" />
         <RelatedTools title="More Free PDF Tools"

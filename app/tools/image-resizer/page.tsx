@@ -228,14 +228,6 @@ export default function ImageResizerPage() {
 
         <WhyChoose
           title="Why QuickToolify is the Best Free Image Resizer"
-          features={[
-            { title: '30+ Social Media Presets', description: 'Instagram, Facebook, YouTube, Twitter, LinkedIn, Pinterest, WhatsApp — all sizes ready in one click.' },
-            { title: 'Pixels, CM & Inches', description: 'Switch between measurement units for web design (px), print (cm) or US print (inches).' },
-            { title: 'Target File Size Control', description: 'Enter 50KB, 100KB or 200KB — our algorithm hits your exact size. Unique feature no other free tool offers.' },
-            { title: 'Aspect Ratio Lock', description: 'Lock proportions to prevent distortion. Auto-adjusts height when you change width.' },
-            { title: 'Bicubic Interpolation', description: 'Professional-grade resizing algorithm maintains sharpness and edge quality at any scale.' },
-            { title: 'Browser-Based — Zero Upload', description: 'Your images never leave your device. No server upload, no privacy risk. GDPR compliant.' },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

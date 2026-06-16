@@ -82,11 +82,9 @@ export default function TextCaseConverterPage() {
           categorySlug="text-tools"
           iconBg="#d1fae5"
           iconColor="#10b981"
-          badge="FREE"
           title="Text Case Converter"
           description="Convert text to 12 different cases: UPPERCASE, lowercase, Title Case, camelCase, snake_case, kebab-case, PascalCase & more. Free, instant, no signup."
-          features={['12 case formats', 'Instant conversion', 'Developer-friendly', 'No signup needed']}
-          rating={4.8} reviewCount={8920}
+          rating={4.8} reviews="8.9K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <TextCaseClient />
@@ -96,14 +94,7 @@ export default function TextCaseConverterPage() {
           { title: 'Choose Case', desc: 'Click any of the 12 case format buttons.', icon: '🔤' },
           { title: 'Copy Result', desc: 'Click Copy to get your converted text.', icon: '📋' },
         ]} />
-        <WhyChoose features={[
-          { title: '12 Case Formats', desc: 'From basic uppercase to developer formats like snake_case and camelCase.', icon: '🔤' },
-          { title: 'Instant Conversion', desc: 'Results appear immediately — no loading, no waiting.', icon: '⚡' },
-          { title: 'Developer-Friendly', desc: 'snake_case, camelCase, PascalCase, kebab-case for coding projects.', icon: '💻' },
-          { title: '100% Private', desc: 'Text never leaves your browser. Zero data storage.', icon: '🔒' },
-          { title: 'No Signup', desc: 'Use instantly without creating any account.', icon: '✅' },
-          { title: 'Mobile Ready', desc: 'Works perfectly on all devices and screen sizes.', icon: '📱' },
-        ]} />
+        <WhyChoose title="Why Use QuickToolify Case Converter?" features={[{ title: '12 Case Formats', description: 'From basic uppercase to developer formats like snake_case and camelCase.' }, { title: 'Instant Conversion', description: 'Results appear immediately — no loading, no waiting.' }, { title: 'Developer-Friendly', description: 'snake_case, camelCase, PascalCase, kebab-case for coding projects.' }, { title: '100% Private', description: 'Text never leaves your browser. Zero data storage.' }, { title: 'No Signup', description: 'Use instantly without creating any account.' }, { title: 'Mobile Ready', description: 'Works perfectly on all devices and screen sizes.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools tools={relatedTools} />

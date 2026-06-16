@@ -225,14 +225,6 @@ export default function ImageCompressorPage() {
 
         <WhyChoose
           title="Why QuickToolify is the Best Free Image Compressor"
-          features={[
-            { title: 'Target File Size — Unique Feature', description: 'Enter exactly 50KB, 100KB or 200KB and our binary-search algorithm hits your target precisely. TinyPNG does not have this.' },
-            { title: 'Up to 90% Smaller — No Quality Loss', description: 'Smart compression removes invisible data. A 2MB image can become 200KB while looking identical.' },
-            { title: 'No Monthly Limits', description: 'TinyPNG limits free users to 20 files/month. QuickToolify is truly unlimited — compress as many as you want.' },
-            { title: 'JPG, PNG, WebP Support', description: 'All major image formats supported for compression with multiple output format options.' },
-            { title: 'Browser-Based — Zero Upload', description: 'Unlike TinyPNG and Compressor.io, your files never get uploaded. Processing is 100% local.' },
-            { title: 'Full Quality Control', description: 'Quality slider from 10% to 100%, compression level presets and target KB/MB — full control over your output.' },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

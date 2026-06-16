@@ -91,14 +91,7 @@ export default function RegexTesterPage() {
           { number: '2', title: 'Paste Test String', description: 'Enter the text to test. Matches are highlighted in yellow in real-time as you type.' },
           { number: '3', title: 'View Results', description: 'See match count and all matched values. Switch to Replace mode to test substitutions.' },
         ]} />
-        <WhyChoose title="Why Use QuickToolify Regex Tester?" features={[
-          { title: 'Real-time Highlighting', description: 'Matches are highlighted in your test string as you type — no button needed.' },
-          { title: 'Match & Replace Modes', description: 'Test both match and replace regex operations with captured group support ($1, $2).' },
-          { title: '6 Quick Patterns', description: 'One-click patterns for email, URL, phone, IPv4, date and hex color — common developer needs.' },
-          { title: 'All Regex Flags', description: 'g, i, m, s, u, y flags all supported. Combine multiple flags for complex patterns.' },
-          { title: '100% Private', description: 'All regex processing runs in your browser. Your test strings never leave your device.' },
-          { title: 'Error Detection', description: 'Invalid regex patterns show a clear error message instead of crashing silently.' },
-        ]} />
+        <WhyChoose title="Why Use QuickToolify Regex Tester?" />
         <SimpleAdSlots position="middle" />
         <RelatedTools title="More Free Developer Tools" tools={[
           { name: 'JSON Formatter', description: 'Format & validate JSON free', slug: 'json-formatter' },

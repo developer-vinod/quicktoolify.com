@@ -193,14 +193,6 @@ export default function AiImageUpscalerPage() {
         />
         <WhyChoose
           title="Why QuickToolify is the Best Free AI Image Upscaler"
-          features={[
-            { title: 'Real Cloudinary AI — Not Just Resize', description: 'We use Cloudinary\'s neural network upscale effect — actual AI super-resolution, not canvas stretching.' },
-            { title: '2x or 4x Upscaling', description: '2x doubles resolution (500×500 → 1000×1000). 4x quadruples it (500×500 → 2000×2000) for maximum quality.' },
-            { title: 'Lossless PNG Output', description: 'Output is always PNG — lossless format that preserves every pixel of your upscaled image without compression.' },
-            { title: '100% Free — No Credits', description: 'Unlike ImgUpscaler (credit limits) and Clipdrop (subscription), QuickToolify is completely free with no monthly limits.' },
-            { title: 'No Watermark', description: 'Clean output with no branding — unlike most free AI upscalers that add visible watermarks.' },
-            { title: 'All Formats Supported', description: 'Upload JPG, PNG or WebP. Output PNG works everywhere — print, web, social media.' },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

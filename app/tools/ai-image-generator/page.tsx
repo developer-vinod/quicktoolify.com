@@ -193,14 +193,6 @@ export default function AiImageGeneratorPage() {
         />
         <WhyChoose
           title="Why QuickToolify is the Best Free AI Image Generator"
-          features={[
-            { title: 'FLUX.1-schnell — State-of-the-Art', description: 'We use FLUX.1-schnell by Black Forest Labs — a 12B parameter model that rivals Midjourney in quality. Free, open-source, Apache 2.0.' },
-            { title: '100% Free — No Credits', description: 'Unlike Midjourney ($10/mo) and DALL-E 3 (requires ChatGPT Plus), QuickToolify is unlimited and completely free.' },
-            { title: '8 Art Styles Built-In', description: 'Photorealistic, digital art, oil painting, anime, watercolor, sketch, cinematic, and 3D render — all in one tool.' },
-            { title: 'No Signup Required', description: 'No account, no email, no credit card. Just type your prompt and generate. Privacy-first.' },
-            { title: 'Commercial Use Allowed', description: 'FLUX.1-schnell\'s Apache 2.0 license means you can use generated images in commercial projects, products, and marketing.' },
-            { title: 'Multiple Aspect Ratios', description: '1:1 for social, 16:9 for YouTube thumbnails, 9:16 for Instagram Stories, 4:3 for presentations.' },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

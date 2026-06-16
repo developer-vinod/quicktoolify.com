@@ -471,32 +471,6 @@ export default function PDFToWordConverterPage() {
 
         <WhyChoose
           title="Why QuickToolify is the #1 Free PDF to Word Converter"
-          features={[
-            {
-              title: 'Unlimited Free — No Daily Limits',
-              description: 'Smallpdf limits free users to 2 conversions/day. QuickToolify: unlimited, forever free. No subscription, no credits.',
-            },
-            {
-              title: 'Files Never Uploaded — Maximum Privacy',
-              description: 'Unlike Smallpdf, ILovePDF, Adobe — your PDF never leaves your browser. All conversion is local. GDPR & privacy compliant.',
-            },
-            {
-              title: 'No Signup, No Email — Instant Access',
-              description: 'No account, no email, no credit card. Open the page, upload PDF, download DOCX. Zero friction.',
-            },
-            {
-              title: 'All Pages Converted — Multi-Page Support',
-              description: 'Every page of your PDF is converted. Proper page breaks inserted between pages in the Word document.',
-            },
-            {
-              title: 'Works on All Devices & Browsers',
-              description: 'Chrome, Firefox, Safari, Edge. Windows, Mac, Android, iPhone. No installation — just open the browser.',
-            },
-            {
-              title: 'Editable in Any Word Processor',
-              description: 'Output .docx works in Microsoft Word, Google Docs, LibreOffice, Apple Pages, WPS Office and more.',
-            },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

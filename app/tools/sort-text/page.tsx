@@ -52,12 +52,12 @@ export default function SortTextPage() {
     <>
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">
-        <ToolHeader slug="sort-text" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" badge="FREE" title="Sort Text Alphabetically" description="Sort lines A→Z, Z→A, by length, reverse, or shuffle randomly. Options for case sensitivity and duplicate removal. Free, instant, no signup." features={['5 sort modes', 'Remove duplicates', 'Case-sensitive option', 'No signup']} rating={4.8} reviewCount={5180} />
+        <ToolHeader slug="sort-text" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Sort Text Alphabetically" subtitle="Sort Lines A to Z, Z to A, by Length or Shuffle — Free Online" description="Sort lines A→Z, Z→A, by length, reverse, or shuffle randomly. Options for case sensitivity and duplicate removal. Free, instant, no signup." rating={4.8} reviews="5.2K+ Reviews" />
         <SimpleAdSlots position="top" />
         <SortTextClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={[{ title: 'Paste Lines', desc: 'Enter or paste lines of text, one per line.', icon: '📋' }, { title: 'Choose Order', desc: 'Pick A→Z, Z→A, by length, reverse, or shuffle.', icon: '🔤' }, { title: 'Copy Output', desc: 'Click Sort and copy the sorted result.', icon: '✅' }]} />
-        <WhyChoose features={[{ title: '5 Sort Modes', desc: 'A-Z, Z-A, by length, reverse order, and random shuffle.', icon: '🔄' }, { title: 'Deduplicate', desc: 'Remove duplicate lines while sorting in one step.', icon: '🧹' }, { title: 'Instant', desc: 'Sorts thousands of lines in milliseconds.', icon: '⚡' }, { title: '100% Private', desc: 'Browser-based. No data ever leaves your device.', icon: '🔒' }, { title: 'No Limits', desc: 'Sort any size list — no character limits.', icon: '♾️' }, { title: 'Free Forever', desc: 'No signup, no account, always free.', icon: '🆓' }]} />
+        <WhyChoose title="Why Use QuickToolify Text Sorter?" features={[{ title: '5 Sort Modes', description: 'A-Z, Z-A, by length, reverse order, and random shuffle.' }, { title: 'Deduplicate', description: 'Remove duplicate lines while sorting in one step.' }, { title: 'Instant', description: 'Sorts thousands of lines in milliseconds.' }, { title: '100% Private', description: 'Browser-based. No data ever leaves your device.' }, { title: 'No Limits', description: 'Sort any size list — no character limits.' }, { title: 'Free Forever', description: 'No signup, no account, always free.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools tools={relatedTools} />

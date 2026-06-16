@@ -140,14 +140,6 @@ export default function AiPhotoEnhancerPage() {
         />
         <WhyChoose
           title="Why QuickToolify is the Best Free AI Photo Enhancer"
-          features={[
-            { title: 'Real AI — Not Just Filters', description: 'swin2SR is a neural network trained for image restoration — not basic sharpening or contrast filters.' },
-            { title: 'Hugging Face swin2SR Model', description: 'Microsoft\'s Swin Transformer V2 for image super-resolution — state-of-the-art quality.' },
-            { title: '2x Super-Resolution', description: 'AI reconstructs missing pixels to genuinely upscale your image with sharp, natural-looking details.' },
-            { title: '100% Free — No Credits', description: 'Unlike Remini (subscription), VanceAI (credits), and Topaz (one-time $99 license), QuickToolify is completely free.' },
-            { title: 'No Watermark', description: 'Download clean PNG files with no branding. Your enhanced photo is yours.' },
-            { title: 'Secure Processing', description: 'Images are processed server-side via secure HTTPS and never stored — deleted immediately after processing.' },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

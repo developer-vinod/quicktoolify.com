@@ -119,14 +119,6 @@ export default function PdfWatermarkPage() {
           ]}
         />
         <WhyChoose title="Why Use QuickToolify PDF Watermark Tool?"
-          features={[
-            { title: 'Custom Text Watermark', description: 'Add any text — company name, CONFIDENTIAL, DRAFT, SAMPLE — with custom opacity.' },
-            { title: 'All Pages Stamped', description: 'Watermark applied to every page of your PDF automatically.' },
-            { title: 'Browser-Based — No Upload', description: 'Uses pdf-lib locally. Your PDF never reaches any server — GDPR compliant.' },
-            { title: 'No Signup', description: 'No account needed. Upload PDF, add watermark, download instantly.' },
-            { title: 'No Extra Watermarks', description: 'We don\'t add our own watermarks. Your output is exactly what you specify.' },
-            { title: 'Completely Free', description: 'No subscription, no daily limits. Unlimited watermarks, forever free.' },
-          ]}
         />
         <SimpleAdSlots position="middle" />
         <RelatedTools title="More Free PDF Tools"

@@ -204,14 +204,6 @@ export default function JsonFormatterPage() {
 
         <WhyChoose
           title="Why Use QuickToolify JSON Formatter?"
-          features={[
-            { title: 'Instant Error Detection', description: 'Pinpoints the exact line and character of your JSON syntax error — no guessing.' },
-            { title: 'Format + Minify Both', description: 'Switch between pretty-printed readable JSON and minified compact JSON with one click.' },
-            { title: 'Syntax Highlighting', description: 'Color-coded JSON makes it easy to distinguish keys, values, strings, numbers and booleans.' },
-            { title: '100% Private', description: 'All processing runs in your browser. Your JSON data never leaves your device.' },
-            { title: 'No Signup Required', description: 'Open and use instantly — no account, no email, no watermark, completely free.' },
-            { title: 'Copy to Clipboard', description: 'One-click copy of formatted or minified JSON output — ready to paste anywhere.' },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

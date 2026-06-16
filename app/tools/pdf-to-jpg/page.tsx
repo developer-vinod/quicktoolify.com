@@ -162,14 +162,6 @@ export default function PdfToJpgPage() {
           ]}
         />
         <WhyChoose title="Why Use QuickToolify PDF to JPG?"
-          features={[
-            { title: 'High Resolution 2x Output', description: 'Pages rendered at 2x scale for crisp, sharp images.' },
-            { title: 'Browser-Based — No Upload', description: 'Uses pdfjs-dist locally. Your PDF never reaches any server.' },
-            { title: 'Completely Free', description: 'Unlike Adobe (subscription) and Smallpdf (2/day), QuickToolify is unlimited free.' },
-            { title: 'No Signup', description: 'No account needed. Upload PDF, get JPG, download instantly.' },
-            { title: 'No Watermark', description: 'Clean JPG output with no watermarks.' },
-            { title: 'Works on All Devices', description: 'Windows, Mac, Android, iPhone — any browser.' },
-          ]}
         />
         <SimpleAdSlots position="middle" />
         <RelatedTools title="More Free PDF Tools"

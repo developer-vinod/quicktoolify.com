@@ -191,14 +191,6 @@ export default function WebpConverterPage() {
         />
         <WhyChoose
           title="Why QuickToolify is the Best Free WebP Converter"
-          features={[
-            { title: 'All 4 Directions', description: 'WebP→JPG, WebP→PNG, JPG→WebP, PNG→WebP — convert in any direction freely.' },
-            { title: 'WebP = 30% Smaller', description: 'WebP files are 25-34% smaller than JPG at equal quality. Huge win for website performance.' },
-            { title: 'Universal JPG Output', description: 'Convert WebP to JPG for compatibility on Windows, iPhone, older apps, emails and all platforms.' },
-            { title: 'Instant — No Upload', description: 'All conversion runs in your browser locally — no server round trip, truly instant results.' },
-            { title: 'Truly Unlimited Free', description: 'Unlike CloudConvert (10/day) or Convertio (10/day), QuickToolify has zero conversion limits.' },
-            { title: 'GDPR Compliant', description: 'Your images never leave your device. Browser-based processing — 100% private and secure.' },
-          ]}
         />
         <SimpleAdSlots position="middle" />
         <RelatedTools

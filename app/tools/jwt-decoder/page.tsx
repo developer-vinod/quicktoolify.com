@@ -191,14 +191,6 @@ export default function JwtDecoderPage() {
 
         <WhyChoose
           title="Why Use QuickToolify JWT Decoder?"
-          features={[
-            { title: 'Human-readable Dates', description: 'exp and iat Unix timestamps are automatically converted to readable date/time format.' },
-            { title: 'Expiry Status Badge', description: 'See instantly whether the token is Valid, Expired or Not Yet Active with a color-coded badge.' },
-            { title: 'Syntax Highlighted JSON', description: 'Header and payload are shown as color-coded JSON for easy reading of all claims.' },
-            { title: '100% Private', description: 'All decoding runs in your browser. Your JWT tokens never leave your device.' },
-            { title: 'All JWT Algorithms', description: 'HS256, RS256, ES256 and all other algorithms — the alg is shown clearly in the decoded header.' },
-            { title: 'No Signup Required', description: 'Open, paste and decode instantly — no account, no email, completely free.' },
-          ]}
         />
 
         <SimpleAdSlots position="middle" />

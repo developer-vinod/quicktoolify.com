@@ -92,11 +92,9 @@ export default function WordCounterPage() {
           categorySlug="text-tools"
           iconBg="#d1fae5"
           iconColor="#10b981"
-          badge="FREE"
           title="Word Counter"
           description="Count words, characters, sentences & paragraphs instantly. Get reading time, speaking time, and keyword frequency analysis — free, no signup."
-          features={['Real-time counting', 'Reading & speaking time', 'Keyword frequency', 'No signup needed']}
-          rating={4.9} reviewCount={12480}
+          rating={4.9} reviews="12.5K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <WordCounterClient />
@@ -142,16 +140,7 @@ export default function WordCounterPage() {
             { title: 'Optimize Content', desc: 'Use keyword frequency data to optimize your content for SEO and hit your target word count.', icon: '🎯' },
           ]}
         />
-        <WhyChoose
-          features={[
-            { title: 'Real-Time Counting', desc: 'Stats update instantly as you type — no button clicks needed.', icon: '⚡' },
-            { title: 'Keyword Analysis', desc: 'See top keywords and frequency to optimize SEO content density.', icon: '🔍' },
-            { title: 'Reading Time', desc: 'Know exactly how long your content takes to read and speak.', icon: '⏱️' },
-            { title: '100% Private', desc: 'Your text never leaves your browser. Zero data storage, zero privacy concerns.', icon: '🔒' },
-            { title: 'No Signup', desc: 'Start counting immediately. No account, no email, no hassle.', icon: '✅' },
-            { title: 'Unlimited Use', desc: 'Count words in documents of any length, as many times as you want.', icon: '♾️' },
-          ]}
-        />
+        <WhyChoose title="Why Use QuickToolify Word Counter?" features={[{ title: 'Real-Time Counting', description: 'Stats update instantly as you type — no button clicks needed.' }, { title: 'Keyword Analysis', description: 'See top keywords and frequency to optimize SEO content density.' }, { title: 'Reading Time', description: 'Know exactly how long your content takes to read and speak.' }, { title: '100% Private', description: 'Your text never leaves your browser. Zero data storage, zero privacy concerns.' }, { title: 'No Signup', description: 'Start counting immediately. No account, no email, no hassle.' }, { title: 'Unlimited Use', description: 'Count words in documents of any length, as many times as you want.' }]} />
         <SimpleAdSlots position="between" />
         <FAQ faqs={faqs} />
         <RelatedTools tools={relatedTools} />

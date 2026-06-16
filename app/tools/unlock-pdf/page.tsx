@@ -138,14 +138,6 @@ export default function UnlockPdfPage() {
           ]}
         />
         <WhyChoose title="Why Use QuickToolify Unlock PDF?"
-          features={[
-            { title: 'Maximum Privacy', description: 'Your PDF never reaches any server. All processing is local in your browser — GDPR compliant.' },
-            { title: 'Instant Password Removal', description: 'Remove PDF password protection in seconds without any software installation.' },
-            { title: 'Completely Free', description: 'No subscription, no daily limits, no signup required. 100% free forever.' },
-            { title: 'No Watermark', description: 'Unlocked PDF has no added watermarks or branding.' },
-            { title: 'Works on All Devices', description: 'Windows, Mac, Android, iPhone — any browser. No installation needed.' },
-            { title: 'No Signup', description: 'No account needed. Upload, unlock, download instantly.' },
-          ]}
         />
         <SimpleAdSlots position="middle" />
         <RelatedTools title="More Free PDF Tools"
