@@ -13,16 +13,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/pdf-compressor`
 
 export const metadata: Metadata = {
-  title: 'PDF Compressor — Compress PDF File Size Free Online | QuickToolify',
-  description: 'Compress PDF file size online FREE without losing quality. Reduce PDF size instantly — no signup, no watermark, 100% free. Best free PDF compressor. Better than Smallpdf & ILovePDF.',
+  title: 'PDF Compressor ï¿½ Compress PDF File Size Free Online | QuickToolify',
+  description: 'Compress PDF file size online FREE without losing quality. Reduce PDF size instantly ï¿½ no signup, no watermark, 100% free. Best free PDF compressor. Better than Smallpdf & ILovePDF.',
   keywords: 'compress pdf, pdf compressor, reduce pdf size, compress pdf online free, pdf compressor free, reduce pdf file size, compress pdf without losing quality, shrink pdf free, pdf size reducer, compress pdf to 1mb, compress pdf to 200kb, compress pdf online no signup, best free pdf compressor, pdf compressor smallpdf alternative',
   openGraph: {
-    title: 'PDF Compressor — Compress PDF File Size Free Online | QuickToolify',
+    title: 'PDF Compressor ï¿½ Compress PDF File Size Free Online | QuickToolify',
     description: 'Compress PDF size online free. No signup, no watermark. Unlimited compressions. Better than Smallpdf.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF Compressor — Compress PDF Free | QuickToolify', description: 'Reduce PDF file size free. No signup, no watermark. Unlimited.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PDF Compressor ï¿½ Compress PDF Free | QuickToolify', description: 'Reduce PDF file size free. No signup, no watermark. Unlimited.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }
@@ -40,11 +40,11 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to compress PDF file size for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF Compressor. Our tool automatically reduces PDF size without losing quality. Download free — no signup, no watermark, unlimited compressions.' } },
+    { '@type': 'Question', name: 'How to compress PDF file size for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF Compressor. Our tool automatically reduces PDF size without losing quality. Download free ï¿½ no signup, no watermark, unlimited compressions.' } },
     { '@type': 'Question', name: 'How to compress PDF to 1MB or 200KB?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF and our compression algorithm reduces it significantly. Large PDFs can often be compressed to under 1MB depending on content type (images compress more than text-only PDFs).' } },
-    { '@type': 'Question', name: 'Is QuickToolify PDF Compressor better than Smallpdf?', acceptedAnswer: { '@type': 'Answer', text: 'Yes for free users. QuickToolify has unlimited compressions with no daily limits. Smallpdf limits free users to 2 tasks per day and requires signup. QuickToolify also processes in your browser — your PDF never gets uploaded.' } },
+    { '@type': 'Question', name: 'Is QuickToolify PDF Compressor better than Smallpdf?', acceptedAnswer: { '@type': 'Answer', text: 'Yes for free users. QuickToolify has unlimited compressions with no daily limits. Smallpdf limits free users to 2 tasks per day and requires signup. QuickToolify also processes in your browser ï¿½ your PDF never gets uploaded.' } },
     { '@type': 'Question', name: 'Will compressing reduce PDF quality?', acceptedAnswer: { '@type': 'Answer', text: 'Minimal quality reduction. Our compressor optimizes images within the PDF and removes redundant data while keeping text and layout perfectly readable.' } },
-    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All compression runs in your browser using pdfjs-dist. Your PDF never leaves your device — 100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All compression runs in your browser using pdfjs-dist. Your PDF never leaves your device ï¿½ 100% private, GDPR compliant.' } },
   ],
 }
 
@@ -54,7 +54,7 @@ const howToSchema = {
   totalTime: 'PT15S',
   step: [
     { '@type': 'HowToStep', name: 'Upload PDF', text: 'Upload your PDF file. Drag & drop or click to browse. Up to 50MB.', url: TOOL, position: 1 },
-    { '@type': 'HowToStep', name: 'Auto compress', text: 'PDF is automatically compressed — images optimized, redundant data removed.', url: TOOL, position: 2 },
+    { '@type': 'HowToStep', name: 'Auto compress', text: 'PDF is automatically compressed ï¿½ images optimized, redundant data removed.', url: TOOL, position: 2 },
     { '@type': 'HowToStep', name: 'Download', text: 'Download your compressed PDF free. No watermark, no signup.', url: TOOL, position: 3 },
   ],
 }
@@ -78,8 +78,8 @@ export default function PdfCompressorPage() {
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="PDF Compressor"
-          subtitle="Compress PDF File Size Free Online — No Quality Loss, No Signup."
-          description="Reduce PDF size instantly. Best free PDF compressor — no limits, no watermark. Better than Smallpdf &amp; ILovePDF."
+          subtitle="Compress PDF File Size Free Online ï¿½ No Quality Loss, No Signup."
+          description="Reduce PDF size instantly. Best free PDF compressor ï¿½ no limits, no watermark. Better than Smallpdf &amp; ILovePDF."
           rating={4.9} reviews="32.4K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-compressor"
           iconBg="#ede9fe" iconColor="#8b5cf6"
@@ -99,13 +99,13 @@ export default function PdfCompressorPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">50MB</span><span className="j2p-stat-lbl">Max File Size</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private ï¿½ No Upload</span></div>
         </div>
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>PDF Compressor — Compress PDF File Size Free Online</h2>
-            <p>QuickToolify&apos;s <strong>free PDF compressor</strong> reduces your PDF file size significantly without losing readability. Perfect for email attachments, web uploads and sharing. No signup, no watermark, completely free — and <strong>unlimited compressions</strong> unlike Smallpdf (2/day limit).</p>
+            <h2>PDF Compressor ï¿½ Compress PDF File Size Free Online</h2>
+            <p>QuickToolify&apos;s <strong>free PDF compressor</strong> reduces your PDF file size significantly without losing readability. Perfect for email attachments, web uploads and sharing. No signup, no watermark, completely free ï¿½ and <strong>unlimited compressions</strong> unlike Smallpdf (2/day limit).</p>
             <h3>Why Compress PDF?</h3>
             <div className="j2p-usecases-grid">
               {[
@@ -151,10 +151,10 @@ export default function PdfCompressorPage() {
             </div>
           </div>
         </section>
-        <HowItWorks title="How to Compress PDF in 3 Steps" subtitle="Fastest free PDF compressor — results in seconds"
+        <HowItWorks title="How to Compress PDF in 3 Steps" subtitle="Fastest free PDF compressor ï¿½ results in seconds"
           steps={[
             { number: '1', title: 'Upload PDF', description: 'Upload your PDF file up to 50MB. Drag & drop or click to browse.' },
-            { number: '2', title: 'Auto Compress', description: 'PDF compressed automatically — images optimized, redundant data removed.' },
+            { number: '2', title: 'Auto Compress', description: 'PDF compressed automatically ï¿½ images optimized, redundant data removed.' },
             { number: '3', title: 'Download Free', description: 'Download your smaller PDF. No watermark, no signup required.' },
           ]}
         />
@@ -172,15 +172,15 @@ export default function PdfCompressorPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions — PDF Compressor" subtitle="Everything about compressing PDF files online free"
+        <FAQ title="Frequently Asked Questions ï¿½ PDF Compressor" subtitle="Everything about compressing PDF files online free"
           faqs={[
-            { question: 'How to compress PDF file size for free?', answer: 'Upload your PDF on QuickToolify PDF Compressor. It automatically reduces size. Download free — no signup, no watermark, unlimited.' },
+            { question: 'How to compress PDF file size for free?', answer: 'Upload your PDF on QuickToolify PDF Compressor. It automatically reduces size. Download free ï¿½ no signup, no watermark, unlimited.' },
             { question: 'Is QuickToolify better than Smallpdf PDF Compressor?', answer: 'Yes. QuickToolify has unlimited compressions (Smallpdf: 2/day free), no signup, browser-based processing (your PDF never uploads), and no watermarks.' },
             { question: 'How much can I reduce PDF file size?', answer: 'Image-heavy PDFs can be reduced by 60-90%. Text-only PDFs typically see 10-30% reduction. Results vary by PDF content.' },
-            { question: 'How to compress PDF for email (25MB limit)?', answer: 'Upload your PDF and compress it. Most PDFs can be brought well under 25MB — the standard Gmail/Outlook attachment limit.' },
+            { question: 'How to compress PDF for email (25MB limit)?', answer: 'Upload your PDF and compress it. Most PDFs can be brought well under 25MB ï¿½ the standard Gmail/Outlook attachment limit.' },
             { question: 'Will compressing reduce PDF quality?', answer: 'Minimal impact. Text remains crisp. Images may have slight quality reduction but remain fully readable and professional.' },
             { question: 'What is the maximum PDF size I can compress?', answer: 'You can upload PDFs up to 50MB. Unlimited compressions, completely free.' },
-            { question: 'Is my PDF uploaded to your servers?', answer: 'No. All compression runs in your browser. Your PDF never leaves your device — 100% private, GDPR compliant.' },
+            { question: 'Is my PDF uploaded to your servers?', answer: 'No. All compression runs in your browser. Your PDF never leaves your device ï¿½ 100% private, GDPR compliant.' },
             { question: 'How many PDFs can I compress per day?', answer: 'Unlimited. Unlike Smallpdf (2/day) and ILovePDF (limited), QuickToolify has absolutely no daily limits.' },
           ]}
         />

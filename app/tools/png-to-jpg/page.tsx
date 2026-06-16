@@ -14,16 +14,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/png-to-jpg`
 
 export const metadata: Metadata = {
-  title: 'PNG to JPG Converter — Convert PNG to JPG Free Online | QuickToolify',
-  description: 'Convert PNG to JPG online FREE instantly. Reduce PNG file size by converting to JPEG. High quality PNG to JPG converter — no signup, no watermark, 100% free. Up to 5x smaller file size.',
+  title: 'PNG to JPG Converter ï¿½ Convert PNG to JPG Free Online | QuickToolify',
+  description: 'Convert PNG to JPG online FREE instantly. Reduce PNG file size by converting to JPEG. High quality PNG to JPG converter ï¿½ no signup, no watermark, 100% free. Up to 5x smaller file size.',
   keywords: 'png to jpg, convert png to jpg, png to jpeg, png to jpg converter, png to jpg free, png to jpg online, convert png to jpeg free, png converter online, change png to jpg, png jpg converter, png to jpg high quality, reduce png file size, png to jpg without losing quality, png to jpg 100kb, png to jpg 50kb, png to jpg for whatsapp',
   openGraph: {
-    title: 'PNG to JPG Converter — Convert PNG to JPG Free Online',
+    title: 'PNG to JPG Converter ï¿½ Convert PNG to JPG Free Online',
     description: 'Convert PNG to JPG instantly. Up to 5x smaller file size, universal compatibility. No signup, no watermark, 100% free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify PNG to JPG Converter' }],
   },
-  twitter: { card: 'summary_large_image', title: 'PNG to JPG Converter — Free Online | QuickToolify', description: 'Convert PNG to JPG free. Up to 5x smaller file. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PNG to JPG Converter ï¿½ Free Online | QuickToolify', description: 'Convert PNG to JPG free. Up to 5x smaller file. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -31,33 +31,33 @@ export const metadata: Metadata = {
 const appSchema = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication',
   name: 'PNG to JPG Converter',
-  description: 'Free online PNG to JPG converter. Convert PNG images to smaller JPEG format instantly. Browser-based — no upload, no signup, no watermark.',
+  description: 'Free online PNG to JPG converter. Convert PNG images to smaller JPEG format instantly. Browser-based ï¿½ no upload, no signup, no watermark.',
   url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '19412', bestRating: '5', worstRating: '1' },
-  featureList: ['PNG to JPG conversion', 'Up to 5x smaller file size', 'White background fill for transparent PNGs', 'High quality 92% JPEG encoding', 'Browser-based — 100% private', 'No signup required', 'No watermark', 'Unlimited free conversions'],
+  featureList: ['PNG to JPG conversion', 'Up to 5x smaller file size', 'White background fill for transparent PNGs', 'High quality 92% JPEG encoding', 'Browser-based ï¿½ 100% private', 'No signup required', 'No watermark', 'Unlimited free conversions'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to convert PNG to JPG for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PNG image on QuickToolify PNG to JPG Converter. The tool instantly converts it to JPG format. Download free — no signup, no watermark, no limits.' } },
+    { '@type': 'Question', name: 'How to convert PNG to JPG for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PNG image on QuickToolify PNG to JPG Converter. The tool instantly converts it to JPG format. Download free ï¿½ no signup, no watermark, no limits.' } },
     { '@type': 'Question', name: 'Will converting PNG to JPG reduce quality?', acceptedAnswer: { '@type': 'Answer', text: 'Minimal quality loss may occur since JPG uses lossy compression, but our converter uses high quality 92% JPEG settings to keep your image looking virtually identical to the original.' } },
     { '@type': 'Question', name: 'What happens to PNG transparency when converting to JPG?', acceptedAnswer: { '@type': 'Answer', text: 'JPG does not support transparency. Transparent areas in your PNG are automatically filled with a clean white background in the JPG output.' } },
     { '@type': 'Question', name: 'Why should I convert PNG to JPG?', acceptedAnswer: { '@type': 'Answer', text: 'JPG files are 3-5x smaller than PNG. This makes them load faster on websites, easier to send via email and WhatsApp, and compatible with all platforms.' } },
-    { '@type': 'Question', name: 'Is my image uploaded to QuickToolify servers?', acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion runs entirely in your browser. Your images never leave your device — 100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'Is my image uploaded to QuickToolify servers?', acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion runs entirely in your browser. Your images never leave your device ï¿½ 100% private, GDPR compliant.' } },
     { '@type': 'Question', name: 'How to convert PNG to JPG for WhatsApp?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PNG on QuickToolify, convert to JPG. JPG files are much smaller than PNG so they upload faster on WhatsApp and consume less data.' } },
     { '@type': 'Question', name: 'Can I convert PNG to JPEG?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! JPEG and JPG are identical formats. Our tool outputs a .jpg file which is exactly the same as .jpeg.' } },
-    { '@type': 'Question', name: 'What is the file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PNG files up to 20MB. There is no limit on the number of files you can convert — unlimited, completely free.' } },
+    { '@type': 'Question', name: 'What is the file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PNG files up to 20MB. There is no limit on the number of files you can convert ï¿½ unlimited, completely free.' } },
   ],
 }
 
 const howToSchema = {
   '@context': 'https://schema.org', '@type': 'HowTo',
   name: 'How to Convert PNG to JPG Online Free',
-  description: 'Convert your PNG image to smaller JPG format in 3 simple steps using QuickToolify — no signup, no watermark.',
+  description: 'Convert your PNG image to smaller JPG format in 3 simple steps using QuickToolify ï¿½ no signup, no watermark.',
   totalTime: 'PT10S',
   supply: [{ '@type': 'HowToSupply', name: 'A PNG image file (up to 20MB)' }],
   tool: [{ '@type': 'HowToTool', name: 'QuickToolify PNG to JPG Converter', url: TOOL }],
@@ -87,7 +87,7 @@ export default function PngToJpgPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="PNG to JPG Converter"
-          subtitle="Convert PNG to JPG Online Free — Up to 5x Smaller File Size."
+          subtitle="Convert PNG to JPG Online Free ï¿½ Up to 5x Smaller File Size."
           description="Convert PNG to JPEG instantly. Smaller file for web, email &amp; social media. No signup, no watermark, 100% free."
           rating={4.8} reviews="19.4K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="png-to-jpg"
@@ -110,23 +110,23 @@ export default function PngToJpgPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">&lt;2s</span><span className="j2p-stat-lbl">Conversion Time</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private ï¿½ No Upload</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
 
         <section className="j2p-seo-section" aria-label="About PNG to JPG Conversion">
           <div className="j2p-seo-content">
-            <h2 id="about">PNG to JPG Converter — Convert PNG to JPEG Free Online</h2>
+            <h2 id="about">PNG to JPG Converter ï¿½ Convert PNG to JPEG Free Online</h2>
             <p>
               QuickToolify&apos;s <strong>free PNG to JPG converter</strong> converts your PNG images to smaller JPEG format instantly in your browser.
-              Get a <strong>high quality JPG</strong> from any PNG file in under 2 seconds — no signup, no watermark, completely free.
+              Get a <strong>high quality JPG</strong> from any PNG file in under 2 seconds ï¿½ no signup, no watermark, completely free.
             </p>
 
             <h3 id="why">Why Convert PNG to JPG? The File Size Difference</h3>
             <p>
               PNG uses lossless compression which results in large file sizes. JPG uses smart lossy compression that reduces file size by <strong>60-80%</strong> with minimal visual difference.
-              A 2MB PNG typically becomes 400-600KB as JPG — <strong>3-5x smaller</strong> — making it perfect for web, email and social sharing.
+              A 2MB PNG typically becomes 400-600KB as JPG ï¿½ <strong>3-5x smaller</strong> ï¿½ making it perfect for web, email and social sharing.
             </p>
 
             <h3 id="usecases">When Should You Convert PNG to JPG?</h3>
@@ -187,7 +187,7 @@ export default function PngToJpgPage() {
 
         <HowItWorks
           title="How to Convert PNG to JPG in 3 Steps"
-          subtitle="Fastest free PNG to JPG converter online — under 2 seconds"
+          subtitle="Fastest free PNG to JPG converter online ï¿½ under 2 seconds"
           steps={[
             { number: '1', title: 'Upload PNG', description: 'Upload your PNG image. Drag & drop or click to browse. Up to 20MB.' },
             { number: '2', title: 'Auto Convert', description: 'PNG is instantly converted to high quality JPG format in your browser.' },
@@ -211,17 +211,17 @@ export default function PngToJpgPage() {
         />
         <SimpleAdSlots position="between" />
         <FAQ
-          title="Frequently Asked Questions — PNG to JPG Converter"
+          title="Frequently Asked Questions ï¿½ PNG to JPG Converter"
           subtitle="Everything about converting PNG to JPG online free"
           faqs={[
-            { question: 'How to convert PNG to JPG for free?', answer: 'Upload your PNG on QuickToolify PNG to JPG Converter. It instantly converts to JPG. Download free — no signup, no watermark, no limits.' },
+            { question: 'How to convert PNG to JPG for free?', answer: 'Upload your PNG on QuickToolify PNG to JPG Converter. It instantly converts to JPG. Download free ï¿½ no signup, no watermark, no limits.' },
             { question: 'Will converting PNG to JPG reduce quality?', answer: 'Minimal. Our converter uses 92% JPEG quality which looks virtually identical to the original PNG while being 3-5x smaller.' },
             { question: 'What happens to PNG transparency when converting to JPG?', answer: 'JPG does not support transparency. Transparent areas are automatically filled with a clean white background in the JPG output.' },
             { question: 'Why convert PNG to JPG?', answer: 'JPG files are 60-80% smaller than PNG. Ideal for websites (faster loading), email attachments, WhatsApp sharing and social media uploads.' },
             { question: 'How to convert PNG to JPG for WhatsApp?', answer: 'Upload your PNG and convert to JPG. The smaller JPG file uploads faster on WhatsApp and consumes less mobile data.' },
             { question: 'Can I convert PNG to JPEG?', answer: 'Yes! JPEG and JPG are identical formats. Our tool outputs a .jpg file which is exactly the same as .jpeg.' },
-            { question: 'Is there a file size limit?', answer: 'You can upload PNG files up to 20MB. No limit on how many files you convert — unlimited, completely free.' },
-            { question: 'Are my images uploaded to your servers?', answer: 'No. All processing runs in your browser. Your images never leave your device — 100% private, GDPR compliant.' },
+            { question: 'Is there a file size limit?', answer: 'You can upload PNG files up to 20MB. No limit on how many files you convert ï¿½ unlimited, completely free.' },
+            { question: 'Are my images uploaded to your servers?', answer: 'No. All processing runs in your browser. Your images never leave your device ï¿½ 100% private, GDPR compliant.' },
           ]}
         />
         <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />

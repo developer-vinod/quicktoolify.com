@@ -33,3 +33,6 @@ Thumbs.db
 
 # Letta
 .letta/
+
+# Sensitive docs — API keys, tokens, credentials (NEVER commit)
+docs-important/
