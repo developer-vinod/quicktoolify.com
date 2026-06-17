@@ -1,6 +1,7 @@
-'use client'
+"use client"
 import { useEffect, useRef } from 'react'
 import { isAdsEnabled } from './adHelpers'
+import { AD_PROVIDERS } from './adProviders'
 
 interface SimpleAdSlotsProps {
   position: 'top' | 'middle' | 'bottom' | 'between'
@@ -27,14 +28,15 @@ export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
       loaded.current = true
 
       // Native Banner — create named container div + script
+      const provider = AD_PROVIDERS['native']
       const containerDiv = document.createElement('div')
-      containerDiv.id = 'container-62a04801372140a106e46c78da1dbbcd'
+      containerDiv.id = `container-${provider.key}`
       wrap.appendChild(containerDiv)
 
       const s = document.createElement('script')
       s.async = true
       s.setAttribute('data-cfasync', 'false')
-      s.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js'
+      s.src = provider.src
       wrap.appendChild(s)
     }
 

@@ -1,6 +1,7 @@
-'use client'
+"use client"
 import { useEffect, useRef } from 'react'
 import { isAdsEnabled } from './adHelpers'
+import { AD_PROVIDERS, computeSkyscraperOffset } from './adProviders'
 
 export default function StickySkyscraper() {
   const leftRef   = useRef<HTMLDivElement>(null)
@@ -41,6 +42,18 @@ export default function StickySkyscraper() {
 
     if (!SHOULD_LOAD_ADS) return
 
+    // Position wrappers near centered content using computed offset
+    const updatePosition = () => {
+      const leftWrap = (leftRef.current && leftRef.current.parentElement)
+      const rightWrap = (rightRef.current && rightRef.current.parentElement)
+      const offset = computeSkyscraperOffset(window.innerWidth)
+      if (leftWrap) leftWrap.style.left = `${offset}px`
+      if (rightWrap) rightWrap.style.right = `${offset}px`
+    }
+
+    updatePosition()
+    window.addEventListener('resize', updatePosition)
+
     // Small delay so page layout is settled before injecting
     const t = setTimeout(() => {
       inject(leftRef.current,  leftLoaded,  'left')
@@ -48,7 +61,7 @@ export default function StickySkyscraper() {
       setTimeout(() => inject(rightRef.current, rightLoaded, 'right'), 300)
     }, 500)
 
-    return () => clearTimeout(t)
+    return () => { clearTimeout(t); window.removeEventListener('resize', updatePosition) }
   }, [])
 
   return (

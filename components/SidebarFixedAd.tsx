@@ -35,6 +35,25 @@ export default function SidebarFixedAd() {
     }
     loaded.current = true
 
+    const provider = AD_PROVIDERS['300x250']
+
+    const inline = document.createElement('script')
+    inline.textContent = `
+      window.atOptions = {
+        'key': '${provider.key}',
+        'format': 'iframe',
+        'height': ${provider.height},
+        'width': ${provider.width},
+        'params': {}
+      };
+    `
+    wrap.appendChild(inline)
+
+    const invoke = document.createElement('script')
+    invoke.async = true
+    invoke.src = provider.src
+    wrap.appendChild(invoke)
+
     const inline = document.createElement('script')
     inline.textContent = `
       window.atOptions = {
