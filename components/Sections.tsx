@@ -1,5 +1,12 @@
-'use client';
+"use client";
 import { NativeBanner } from './AdSlots';
+import { categories } from '@/lib/categories';
+
+// deduplicate categories by slug (categories.ts may contain duplicates)
+const uniqueCategories = categories.filter((cat, idx, arr) => arr.findIndex(c => c.slug === cat.slug) === idx)
+const totalTools = categories.reduce((s, c) => s + c.tools.length, 0)
+const totalLiveTools = categories.reduce((s, c) => s + c.tools.filter(t => t.isLive).length, 0)
+const totalCategories = uniqueCategories.length
 
 export default function Sections() {
   return (
@@ -33,7 +40,7 @@ export default function Sections() {
               {
                 feat: 'AI-Powered Tools', sub: 'Smarter, faster & accurate results',
                 icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,
-                us: '211+ AI Tools', t: '120+ Tools', s: 'Limited', i: 'Limited',
+                us: `${totalTools}+ AI Tools`, t: '120+ Tools', s: 'Limited', i: 'Limited',
                 usTick: true, tTick: true, sTick: false, iTick: false,
               },
               {
@@ -156,7 +163,7 @@ export default function Sections() {
                 </div>
               </div>
               <h3 className="hiw-title">Choose Your Tool</h3>
-              <p className="hiw-desc">Browse 211+ AI-powered tools across 14+ categories and pick the one you need.</p>
+                <p className="hiw-desc">Browse {totalTools}+ AI-powered tools across {totalCategories}+ categories and pick the one you need.</p>
             </div>
 
             <div className="hiw-arrow">
@@ -348,11 +355,11 @@ export default function Sections() {
               <div className="aio-app-stats">
                 <span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                  211+ Tools
+                  {totalTools}+ Tools ({totalLiveTools} live)
                 </span>
                 <span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                  14+ Categories
+                  {totalCategories}+ Categories
                 </span>
                 <span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
