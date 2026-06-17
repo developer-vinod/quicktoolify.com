@@ -76,8 +76,8 @@ async function optimizeWithGemini(content: string, focusArea: string, keywords: 
     const improvementsText = parts[1] || '';
     const improvements = improvementsText
       .split('\n')
-      .filter((line) => line.trim().startsWith('-') || line.trim().startsWith('•'))
-      .map((line) => '✅ ' + line.replace(/^[-•]\s*/, '').trim())
+      .filter((line: string) => line.trim().startsWith('-') || line.trim().startsWith('•'))
+      .map((line: string) => '✅ ' + line.replace(/^[-•]\s*/, '').trim())
       .slice(0, 5);
 
     return { optimized, improvements: improvements.length > 0 ? improvements : generateLocalOptimization(content, focusArea).improvements };
