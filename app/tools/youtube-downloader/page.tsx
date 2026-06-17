@@ -159,11 +159,28 @@ export default function YoutubeDownloaderPage() {
     }
   };
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer
+      }
+    }))
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <ToolLayout>
@@ -179,6 +196,29 @@ export default function YoutubeDownloaderPage() {
           rating={4.8}
           reviews="2.8K+ Reviews"
         />
+
+        <section className="keyword-highlight-section">
+          <div className="container">
+            <h2>Free YouTube Video Downloader Online</h2>
+            <p>
+              Save YouTube videos as MP4, WebM, 3GP or MP3 instantly. No app, no signup, no watermark. Works on desktop, mobile, tablets, Android and iPhone.
+            </p>
+            <div className="keyword-grid">
+              <div className="keyword-card">
+                <h3>Download YouTube Videos Free</h3>
+                <p>Get HD downloads from YouTube without signing in or installing software.</p>
+              </div>
+              <div className="keyword-card">
+                <h3>YouTube to MP4 Converter</h3>
+                <p>Convert any YouTube video to MP4 in seconds and save it offline.</p>
+              </div>
+              <div className="keyword-card">
+                <h3>Best YouTube Downloader 2026</h3>
+                <p>Fast, secure and reliable downloader for all YouTube videos.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <YouTubeDownloaderClient />
 
@@ -591,6 +631,56 @@ export default function YoutubeDownloaderPage() {
 
           .content-text li {
             margin-bottom: 10px;
+          }
+
+          .keyword-highlight-section {
+            padding: 40px 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+          }
+
+          .keyword-highlight-section h2 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #1a1a2e;
+          }
+
+          .keyword-highlight-section p {
+            max-width: 760px;
+            margin: 0 auto 30px auto;
+            color: #4b5563;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.8;
+          }
+
+          .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+          }
+
+          .keyword-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+          }
+
+          .keyword-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #111827;
+          }
+
+          .keyword-card p {
+            color: #4b5563;
+            line-height: 1.7;
+            font-size: 15px;
+            margin: 0;
           }
 
           @media (max-width: 768px) {
