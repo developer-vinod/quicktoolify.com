@@ -1,0 +1,87 @@
+import { Metadata } from 'next'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import VideoToMp3Client from './VideoToMp3Client'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import FAQ from '@/components/FAQ'
+import CTABanner from '@/components/CTABanner'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import Link from 'next/link'
+
+const SITE = 'https://quicktoolify.com'
+const TOOL = `${SITE}/tools/video-to-mp3`
+
+export const metadata: Metadata = {
+  title: 'Video to MP3 Converter � Extract Audio from Video Online Free | QuickToolify',
+  description:
+    'Extract MP3 audio from MP4, MOV or WEBM videos online free. High quality MP3 output, no signup, no upload required. Convert video to MP3 in your browser in seconds.',
+  openGraph: {
+    title: 'Video to MP3 Converter � Extract Audio from Video Online Free',
+    description: 'Convert MP4 to MP3, MOV to MP3 or WEBM to MP3 quickly in your browser. No uploads, private and fast.',
+    url: TOOL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    locale: 'en_US',
+    images: [
+      { url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Video to MP3' },
+    ],
+  },
+  alternates: { canonical: TOOL },
+  robots: { index: true, follow: true },
+}
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Video to MP3 Converter',
+  description: 'Extract MP3 audio from video files (MP4, MOV, WEBM) online for free. Browser-based conversion, no upload.',
+  url: TOOL,
+  applicationCategory: 'MultimediaApplication',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+}
+
+export default function VideoToMp3Page() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+
+      <ToolLayout activeCategorySlug="audio-tools">
+        <ToolHeader
+          title="Video to MP3 Converter"
+          subtitle="Extract MP3 audio from MP4, MOV or WEBM files — Free & Private"
+          description="Extract high-quality MP3 audio from your video files directly in the browser. No uploads, no signup, unlimited conversions."
+          rating={4.8}
+          reviews="5K+ Reviews"
+          category="Audio Tools"
+          categorySlug="audio-tools"
+          slug="video-to-mp3"
+          iconBg="#fff7ed"
+          iconColor="#d97706"
+        />
+
+        <SimpleAdSlots position="top" />
+
+        <VideoToMp3Client />
+
+        <SimpleAdSlots position="between" />
+
+        <HowItWorks
+          title="How to Extract MP3 from Video"
+          subtitle="3 simple steps — upload, extract, download"
+          steps={[
+            { number: '1', title: 'Upload Video', description: 'Choose an MP4, MOV or WEBM file from your device.' },
+            { number: '2', title: 'Extract Audio', description: 'Our browser-based converter extracts a high-quality MP3.' },
+            { number: '3', title: 'Download MP3', description: 'Save the MP3 file and use it anywhere — podcasts, music, lectures.' },
+          ]}
+        />
+
+        <WhyChoose />
+        <RelatedTools title="More Conversion Tools" tools={[{ name: 'MP4 to GIF', slug: 'mp4-to-gif' }, { name: 'YouTube Downloader', slug: 'youtube-downloader' }]} />
+        <FAQ />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  )
+}
