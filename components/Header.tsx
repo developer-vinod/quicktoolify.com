@@ -1,5 +1,6 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { categories } from '../lib/categories';
 
@@ -23,6 +24,7 @@ const aiTools = [
 ];
 
 export default function Header() {
+  const router = useRouter();
   const [search, setSearch] = useState('');
   const [catOpen, setCatOpen]       = useState(false);
   const [aiOpen, setAiOpen]         = useState(false);
@@ -40,6 +42,17 @@ export default function Header() {
     document.addEventListener('mousedown', handleClick);
     return () => document.removeEventListener('mousedown', handleClick);
   }, []);
+
+  function handleSearchSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const query = search.trim();
+    if (!query) return;
+    router.push(`/search?q=${encodeURIComponent(query)}`);
+    setSearch('');
+    setCatOpen(false);
+    setAiOpen(false);
+    setMobileOpen(false);
+  }
 
   // Get live tool count for a category
   function getLiveCount(slug: string) {
@@ -178,17 +191,22 @@ export default function Header() {
 
           {/* ── Actions ── */}
           <div className="header-actions">
-            <div className="search-wrap">
+            <form className="search-wrap" onSubmit={handleSearchSubmit} role="search">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
               <input
                 className="search-input"
-                type="text"
-                placeholder="Search tools..."
+                type="search"
+                placeholder="Search tools or topics..."
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                aria-label="Search tools"
+                aria-label="Search tools or topics"
               />
-            </div>
+              <button type="submit" className="search-submit" aria-label="Submit search">Search</button>
+            </form>
+            <Link href="/category/image-tools" className="btn-nav-link">Image Tools</Link>
+            <Link href="/tools/ai-image-generator" className="btn-nav-link btn-nav-pill">AI Tools</Link>
+            <Link href="/category/seo-tools" className="btn-nav-link">SEO Tools</Link>
+            <Link href="/category/pdf-tools" className="btn-nav-link">PDF Tools</Link>
             <span className="btn-free-badge">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               100% Free Forever

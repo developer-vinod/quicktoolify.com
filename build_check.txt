@@ -1,0 +1,44 @@
+﻿
+> build
+> next build
+
+  Γû▓ Next.js 14.2.5
+  - Environments: .env.local
+
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully
+   Linting and checking validity of types ...
+node.exe : Failed to compile.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Failed to compile.:String) [], Re 
+   moteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+./app/tools/article-generator/page.tsx:101:128
+Type error: Object literal may only specify known properties, and 'icon' does 
+not exist in type 'Tool'.
+
+[0m [90m  99 |[39m         title[33m=[39m[32m'Related Writing 
+Tools'[39m[0m
+[0m [90m 100 |[39m         tools[33m=[39m{[[0m
+[0m[31m[1m>[22m[39m[90m 101 |[39m           { name[33m:[39m 
+[32m'Content Optimizer'[39m[33m,[39m slug[33m:[39m 
+[32m'content-optimizer'[39m[33m,[39m description[33m:[39m [32m'Optimize 
+your content for better engagement.'[39m[33m,[39m icon[33m:[39m 
+[32m'≡ƒôä'[39m[33m,[39m iconBg[33m:[39m [32m'#fef3c7'[39m[33m,[39m 
+iconColor[33m:[39m [32m'#f59e0b'[39m }[33m,[39m[0m
+[0m [90m     |[39m                                                          
+                                                                      
+[31m[1m^[22m[39m[0m
+[0m [90m 102 |[39m           { name[33m:[39m [32m'Meta Description 
+Writer'[39m[33m,[39m slug[33m:[39m 
+[32m'meta-description-writer'[39m[33m,[39m description[33m:[39m 
+[32m'Generate SEO meta descriptions.'[39m[33m,[39m icon[33m:[39m 
+[32m'≡ƒÅ╖∩╕Å'[39m[33m,[39m iconBg[33m:[39m 
+[32m'#dbeafe'[39m[33m,[39m iconColor[33m:[39m [32m'#3b82f6'[39m 
+}[33m,[39m[0m
+[0m [90m 103 |[39m         ]}[0m
+[0m [90m 104 |[39m       [33m/[39m[33m>[39m[0m
