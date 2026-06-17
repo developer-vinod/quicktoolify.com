@@ -99,6 +99,9 @@ const schemas = [
 ];
 
 export default function MeetingTimeZoneFinderPage() {
+  // derive related tools from categories list (map 'desc' -> 'description')
+  const dateCategory = (require('@/lib/categories') as any).categories?.find((c: any) => c.slug === 'date-time-tools')
+  const relatedTools = (dateCategory?.tools || []).slice(0, 6).map((t: any) => ({ name: t.name, description: t.desc || '', slug: t.slug }))
   return (
     <>
       {schemas.map((s, i) => (
@@ -123,17 +126,17 @@ export default function MeetingTimeZoneFinderPage() {
         <HowItWorks
           title="How Meeting Time Zone Finder Works"
           steps={[
-            { title: 'Add Participants', desc: 'Enter names and time zones for all meeting participants' },
-            { title: 'AI Analysis', desc: 'AI instantly analyzes all time zones and working hours' },
-            { title: 'Get Suggestions', desc: 'Receive optimal meeting time suggestions that work for everyone' },
-            { title: 'Schedule Meeting', desc: 'Pick your preferred time and share with your team' },
+            { number: '01', title: 'Add Participants', description: 'Enter names and time zones for all meeting participants' },
+            { number: '02', title: 'AI Analysis', description: 'AI instantly analyzes all time zones and working hours' },
+            { number: '03', title: 'Get Suggestions', description: 'Receive optimal meeting time suggestions that work for everyone' },
+            { number: '04', title: 'Schedule Meeting', description: 'Pick your preferred time and share with your team' },
           ]}
         />
         <SimpleAdSlots position="between" />
         <FAQ faqs={faqs} />
         <SimpleAdSlots position="between" />
-        <RelatedTools category="date-time-tools" />
-        <SimpleAdSlots position="before-cta" />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+        <SimpleAdSlots position="bottom" />
         <CTABanner />
       </ToolLayout>
     </>
