@@ -97,16 +97,16 @@ export default function PdfPageRemoverPage() {
             <h3>When Do You Need to Remove PDF Pages?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '???', title: 'Remove Blank Pages', desc: 'Delete blank or empty pages from scanned PDFs that clutter the document.' },
-                { icon: '??', title: 'Remove Confidential Pages', desc: 'Delete sensitive pages before sharing a PDF with clients or colleagues.' },
-                { icon: '??', title: 'Extract Relevant Section', desc: 'Remove intro/outro pages to share only the relevant content of a document.' },
-                { icon: '???', title: 'Clean for Printing', desc: 'Remove unwanted pages before printing to save paper and costs.' },
-                { icon: '??', title: 'Remove Cover Page', desc: 'Delete title or cover pages from reports before re-sharing.' },
-                { icon: '??', title: 'Remove Duplicate Pages', desc: 'Delete accidentally duplicated pages in merged PDF documents.' },
+                { icon: '???', title: 'Remove Blank Pages', description: 'Delete blank or empty pages from scanned PDFs that clutter the document.' },
+                { icon: '??', title: 'Remove Confidential Pages', description: 'Delete sensitive pages before sharing a PDF with clients or colleagues.' },
+                { icon: '??', title: 'Extract Relevant Section', description: 'Remove intro/outro pages to share only the relevant content of a document.' },
+                { icon: '???', title: 'Clean for Printing', description: 'Remove unwanted pages before printing to save paper and costs.' },
+                { icon: '??', title: 'Remove Cover Page', description: 'Delete title or cover pages from reports before re-sharing.' },
+                { icon: '??', title: 'Remove Duplicate Pages', description: 'Delete accidentally duplicated pages in merged PDF documents.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

@@ -27,14 +27,14 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: 'What is a text case converter?', a: 'A text case converter transforms your text into different capitalization formats — like uppercase, lowercase, title case, camelCase, snake_case and more — instantly with a single click.' },
-  { q: 'What text cases does this support?', a: 'We support 12 formats: UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, aLtErNaTiNg, iNVERSE, and dot.case.' },
-  { q: 'What is camelCase used for?', a: 'camelCase is used in programming for variable names (e.g., myVariableName). It starts lowercase and capitalizes each subsequent word.' },
-  { q: 'What is snake_case?', a: 'snake_case uses underscores between words and all lowercase letters. Common in Python variable names, database columns, and file names.' },
-  { q: 'What is kebab-case?', a: 'kebab-case uses hyphens between words and all lowercase letters. Commonly used in URL slugs, CSS class names, and HTML attributes.' },
-  { q: 'Is this free to use?', a: 'Yes, 100% free forever. No signup, no limits, no watermark. Convert as many texts as you want.' },
-  { q: 'Does it work on mobile?', a: 'Yes, fully responsive. Works perfectly on mobile, tablet, and desktop browsers.' },
-  { q: 'Is my text stored anywhere?', a: 'No. All conversion happens in your browser. Your text is never sent to any server.' },
+  { question: 'What is a text case converter?', answer: 'A text case converter transforms your text into different capitalization formats — like uppercase, lowercase, title case, camelCase, snake_case and more — instantly with a single click.' },
+  { question: 'What text cases does this support?', answer: 'We support 12 formats: UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, aLtErNaTiNg, iNVERSE, and dot.case.' },
+  { question: 'What is camelCase used for?', answer: 'camelCase is used in programming for variable names (e.g., myVariableName). It starts lowercase and capitalizes each subsequent word.' },
+  { question: 'What is snake_case?', answer: 'snake_case uses underscores between words and all lowercase letters. Common in Python variable names, database columns, and file names.' },
+  { question: 'What is kebab-case?', answer: 'kebab-case uses hyphens between words and all lowercase letters. Commonly used in URL slugs, CSS class names, and HTML attributes.' },
+  { question: 'Is this free to use?', answer: 'Yes, 100% free forever. No signup, no limits, no watermark. Convert as many texts as you want.' },
+  { question: 'Does it work on mobile?', answer: 'Yes, fully responsive. Works perfectly on mobile, tablet, and desktop browsers.' },
+  { question: 'Is my text stored anywhere?', answer: 'No. All conversion happens in your browser. Your text is never sent to any server.' },
 ];
 
 const schemas = [
@@ -48,7 +48,7 @@ const schemas = [
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',
-    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
   },
   {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -61,12 +61,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Word Counter', slug: 'word-counter', desc: 'Count words, characters, sentences instantly.', icon: '🔢', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Remove Duplicate Lines', slug: 'remove-duplicates', desc: 'Remove duplicate lines from text.', icon: '🧹', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Sort Text Alphabetically', slug: 'sort-text', desc: 'Sort lines A-Z or Z-A instantly.', icon: '🔤', iconBg: '#ede9fe', iconColor: '#7c3aed' },
-  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', desc: 'Generate placeholder text for mockups.', icon: '📝', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'JSON Formatter', slug: 'json-formatter', desc: 'Format and validate JSON data.', icon: '{}', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'URL Encoder/Decoder', slug: 'url-encoder', desc: 'Encode and decode URL strings.', icon: '🔗', iconBg: '#fee2e2', iconColor: '#ef4444' },
+  { name: 'Word Counter', slug: 'word-counter', description: 'Count words, characters, sentences instantly.', icon: '🔢', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Remove Duplicate Lines', slug: 'remove-duplicates', description: 'Remove duplicate lines from text.', icon: '🧹', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Sort Text Alphabetically', slug: 'sort-text', description: 'Sort lines A-Z or Z-A instantly.', icon: '🔤', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', description: 'Generate placeholder text for mockups.', icon: '📝', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'JSON Formatter', slug: 'json-formatter', description: 'Format and validate JSON data.', icon: '{}', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'URL Encoder/Decoder', slug: 'url-encoder', description: 'Encode and decode URL strings.', icon: '🔗', iconBg: '#fee2e2', iconColor: '#ef4444' },
 ];
 
 export default function TextCaseConverterPage() {
@@ -83,6 +83,7 @@ export default function TextCaseConverterPage() {
           iconBg="#d1fae5"
           iconColor="#10b981"
           title="Text Case Converter"
+          subtitle="Convert Text to 12 Different Cases — Free Online"
           description="Convert text to 12 different cases: UPPERCASE, lowercase, Title Case, camelCase, snake_case, kebab-case, PascalCase & more. Free, instant, no signup."
           rating={4.8} reviews="8.9K+ Reviews"
         />
@@ -90,14 +91,14 @@ export default function TextCaseConverterPage() {
         <TextCaseClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={[
-          { title: 'Enter Text', desc: 'Type or paste any text into the input box.', icon: '✍️' },
-          { title: 'Choose Case', desc: 'Click any of the 12 case format buttons.', icon: '🔤' },
-          { title: 'Copy Result', desc: 'Click Copy to get your converted text.', icon: '📋' },
+          { number: '1', title: 'Enter Text', description: 'Type or paste any text into the input box.' },
+          { number: '2', title: 'Choose Case', description: 'Click any of the 12 case format buttons.' },
+          { number: '3', title: 'Copy Result', description: 'Click Copy to get your converted text.' },
         ]} />
         <WhyChoose title="Why Use QuickToolify Case Converter?" features={[{ title: '12 Case Formats', description: 'From basic uppercase to developer formats like snake_case and camelCase.' }, { title: 'Instant Conversion', description: 'Results appear immediately — no loading, no waiting.' }, { title: 'Developer-Friendly', description: 'snake_case, camelCase, PascalCase, kebab-case for coding projects.' }, { title: '100% Private', description: 'Text never leaves your browser. Zero data storage.' }, { title: 'No Signup', description: 'Use instantly without creating any account.' }, { title: 'Mobile Ready', description: 'Works perfectly on all devices and screen sizes.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
         <CTABanner />
       </ToolLayout>
     </>

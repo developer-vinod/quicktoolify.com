@@ -149,16 +149,16 @@ export default function ImageCropperPage() {
             <h3 id="usecases">Crop Images for Every Purpose</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Instagram Square', desc: '1:1 square crop (1080�1080) for Instagram posts � perfect fit every time.' },
-                { icon: '??', title: 'YouTube Thumbnail', desc: '16:9 widescreen crop for YouTube thumbnails (1280�720).' },
-                { icon: '??', title: 'Passport / ID Photo', desc: 'Crop to exact passport dimensions (35�45mm or custom px).' },
-                { icon: '??', title: 'LinkedIn Profile', desc: 'Square crop (400�400) for LinkedIn and other professional profiles.' },
-                { icon: '???', title: 'Remove Unwanted Areas', desc: 'Remove distracting backgrounds, borders or people from photos.' },
-                { icon: '???', title: 'Product Photos', desc: 'Crop product images to square for e-commerce listings (Amazon, Shopify).' },
+                { icon: '??', title: 'Instagram Square', description: '1:1 square crop (1080�1080) for Instagram posts � perfect fit every time.' },
+                { icon: '??', title: 'YouTube Thumbnail', description: '16:9 widescreen crop for YouTube thumbnails (1280�720).' },
+                { icon: '??', title: 'Passport / ID Photo', description: 'Crop to exact passport dimensions (35�45mm or custom px).' },
+                { icon: '??', title: 'LinkedIn Profile', description: 'Square crop (400�400) for LinkedIn and other professional profiles.' },
+                { icon: '???', title: 'Remove Unwanted Areas', description: 'Remove distracting backgrounds, borders or people from photos.' },
+                { icon: '???', title: 'Product Photos', description: 'Crop product images to square for e-commerce listings (Amazon, Shopify).' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

@@ -115,16 +115,16 @@ export default function UnlockPdfPage() {
             <h3>When Do You Need to Unlock a PDF?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🔑', title: 'Forgotten Password', desc: 'Unlock your own PDF when you forgot the password you set.' },
-                { icon: '📧', title: 'Received Locked PDF', desc: 'Unlock a PDF you received and have the password for, to remove the hassle.' },
-                { icon: '🖨️', title: 'Remove Print Restriction', desc: 'Remove print/copy restrictions from PDFs you own to enable editing.' },
-                { icon: '📋', title: 'Edit Protected PDF', desc: 'Remove edit protection from your own PDFs to make changes.' },
-                { icon: '🔄', title: 'Convert to Other Formats', desc: 'Unlock PDF before converting — many tools cannot process locked PDFs.' },
-                { icon: '📁', title: 'Merge Locked PDFs', desc: 'Unlock PDFs before merging them with other documents.' },
+                { icon: '🔑', title: 'Forgotten Password', description: 'Unlock your own PDF when you forgot the password you set.' },
+                { icon: '📧', title: 'Received Locked PDF', description: 'Unlock a PDF you received and have the password for, to remove the hassle.' },
+                { icon: '🖨️', title: 'Remove Print Restriction', description: 'Remove print/copy restrictions from PDFs you own to enable editing.' },
+                { icon: '📋', title: 'Edit Protected PDF', description: 'Remove edit protection from your own PDFs to make changes.' },
+                { icon: '🔄', title: 'Convert to Other Formats', description: 'Unlock PDF before converting — many tools cannot process locked PDFs.' },
+                { icon: '📁', title: 'Merge Locked PDFs', description: 'Unlock PDFs before merging them with other documents.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

@@ -132,16 +132,16 @@ export default function PngToJpgPage() {
             <h3 id="usecases">When Should You Convert PNG to JPG?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Website Images', desc: 'JPG loads faster on websites. Better PageSpeed scores and lower bandwidth costs.' },
-                { icon: '??', title: 'Email Attachments', desc: 'Smaller JPG files fit within email attachment limits (25MB for Gmail).' },
-                { icon: '??', title: 'WhatsApp & Social', desc: 'JPG uploads faster on WhatsApp, Instagram, Facebook and Twitter.' },
-                { icon: '??', title: 'Presentations', desc: 'Smaller images make PowerPoint/Google Slides files much lighter.' },
-                { icon: '???', title: 'E-commerce', desc: 'Product images load faster, improving conversion rate and SEO.' },
-                { icon: '??', title: 'Storage Saving', desc: 'Convert photo libraries from PNG to JPG to save disk space.' },
+                { icon: '??', title: 'Website Images', description: 'JPG loads faster on websites. Better PageSpeed scores and lower bandwidth costs.' },
+                { icon: '??', title: 'Email Attachments', description: 'Smaller JPG files fit within email attachment limits (25MB for Gmail).' },
+                { icon: '??', title: 'WhatsApp & Social', description: 'JPG uploads faster on WhatsApp, Instagram, Facebook and Twitter.' },
+                { icon: '??', title: 'Presentations', description: 'Smaller images make PowerPoint/Google Slides files much lighter.' },
+                { icon: '???', title: 'E-commerce', description: 'Product images load faster, improving conversion rate and SEO.' },
+                { icon: '??', title: 'Storage Saving', description: 'Convert photo libraries from PNG to JPG to save disk space.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

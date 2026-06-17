@@ -328,24 +328,24 @@ export default function PdfToImagePage() {
                 {
                   icon: '?',
                   title: '72 DPI � Fast Preview',
-                  desc: 'Best for quick thumbnails, webpage previews, or internal reference. Smallest file size.',
+                  description: 'Best for quick thumbnails, webpage previews, or internal reference. Smallest file size.',
                 },
                 {
                   icon: '??',
                   title: '150 DPI � Balanced',
-                  desc: 'Perfect for social media, email, and general sharing. Great quality with moderate file size. Recommended for most users.',
+                  description: 'Perfect for social media, email, and general sharing. Great quality with moderate file size. Recommended for most users.',
                 },
                 {
                   icon: '???',
                   title: '300 DPI � Print Quality',
-                  desc: 'Professional print-ready output. Use when you need to insert PDF pages into Word, PowerPoint or design tools.',
+                  description: 'Professional print-ready output. Use when you need to insert PDF pages into Word, PowerPoint or design tools.',
                 },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
                   <div>
                     <strong>{uc.title}</strong>
-                    <p>{uc.desc}</p>
+                    <p>{uc.description}</p>
                   </div>
                 </div>
               ))}
@@ -355,18 +355,18 @@ export default function PdfToImagePage() {
             <h3 id="usecases">When Do You Need to Convert PDF to Image?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Social Media Posts', desc: 'Share a PDF report, certificate or brochure as an image on Instagram, LinkedIn or WhatsApp.' },
-                { icon: '??', title: 'Presentations', desc: 'Extract PDF slides and insert them as images into PowerPoint, Google Slides or Keynote.' },
-                { icon: '??', title: 'Email Embedding', desc: 'Embed a PDF invoice or flyer directly inside an email body as an image.' },
-                { icon: '???', title: 'E-commerce Listings', desc: 'Convert product PDF catalogs into images for Amazon, Etsy or Shopify listings.' },
-                { icon: '??', title: 'Mobile Sharing', desc: 'JPG/PNG opens on any phone without a PDF reader app installed.' },
-                { icon: '???', title: 'Design & Editing', desc: 'Import PDF pages into Photoshop, Canva, or Figma for further editing.' },
+                { icon: '??', title: 'Social Media Posts', description: 'Share a PDF report, certificate or brochure as an image on Instagram, LinkedIn or WhatsApp.' },
+                { icon: '??', title: 'Presentations', description: 'Extract PDF slides and insert them as images into PowerPoint, Google Slides or Keynote.' },
+                { icon: '??', title: 'Email Embedding', description: 'Embed a PDF invoice or flyer directly inside an email body as an image.' },
+                { icon: '???', title: 'E-commerce Listings', description: 'Convert product PDF catalogs into images for Amazon, Etsy or Shopify listings.' },
+                { icon: '??', title: 'Mobile Sharing', description: 'JPG/PNG opens on any phone without a PDF reader app installed.' },
+                { icon: '???', title: 'Design & Editing', description: 'Import PDF pages into Photoshop, Canva, or Figma for further editing.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
                   <div>
                     <strong>{uc.title}</strong>
-                    <p>{uc.desc}</p>
+                    <p>{uc.description}</p>
                   </div>
                 </div>
               ))}

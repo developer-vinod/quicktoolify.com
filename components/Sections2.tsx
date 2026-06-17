@@ -22,12 +22,12 @@ const categories = [
 ];
 
 const faqs = [
-  { q: 'Is QuickToolify really free?',      a: 'Yes! QuickToolify is 100% free forever. No hidden charges, no premium plans, no credit card required. Every single tool is free forever — always.' },
-  { q: 'Do I need to create an account?',   a: 'No account needed. Just open any tool and start using it instantly. No sign-up, no login.' },
-  { q: 'Do you store my data or files?',    a: 'Never. All files are processed in your browser or deleted immediately after use. We never store your data.' },
-  { q: 'Are the tools safe to use?',        a: 'Absolutely. All tools are secure, private, and safe. Your data is never shared with third parties.' },
-  { q: 'Can I use QuickToolify on mobile?', a: 'Yes! QuickToolify is fully responsive and works perfectly on all devices — mobile, tablet, and desktop.' },
-  { q: 'How fast will I get my results?',   a: 'Results are instant. Most tools deliver output in under 5 seconds, powered by AI for accuracy and speed.' },
+  { question: 'Is QuickToolify really free?',      a: 'Yes! QuickToolify is 100% free forever. No hidden charges, no premium plans, no credit card required. Every single tool is free forever — always.' },
+  { question: 'Do I need to create an account?',   a: 'No account needed. Just open any tool and start using it instantly. No sign-up, no login.' },
+  { question: 'Do you store my data or files?',    a: 'Never. All files are processed in your browser or deleted immediately after use. We never store your data.' },
+  { question: 'Are the tools safe to use?',        a: 'Absolutely. All tools are secure, private, and safe. Your data is never shared with third parties.' },
+  { question: 'Can I use QuickToolify on mobile?', answer: 'Yes! QuickToolify is fully responsive and works perfectly on all devices — mobile, tablet, and desktop.' },
+  { question: 'How fast will I get my results?',   a: 'Results are instant. Most tools deliver output in under 5 seconds, powered by AI for accuracy and speed.' },
 ];
 
 export default function Sections2() {
@@ -205,10 +205,10 @@ export default function Sections2() {
               {faqs.map((faq, i) => (
                 <div key={i} className={`faq-item ${openFaq === i ? 'faq-open' : ''}`} onClick={() => setOpenFaq(openFaq === i ? null : i)}>
                   <div className="faq-q">
-                    <span>{faq.q}</span>
+                    <span>{faq.question}</span>
                     <span className="faq-icon">{openFaq === i ? '−' : '+'}</span>
                   </div>
-                  {openFaq === i && <p className="faq-a">{faq.a}</p>}
+                  {openFaq === i && <p className="faq-a">{faq.answer}</p>}
                 </div>
               ))}
             </div>

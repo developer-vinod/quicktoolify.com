@@ -141,16 +141,16 @@ export default function HeicToJpgPage() {
             <h3 id="usecases">Common HEIC to JPG Use Cases</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Open on Windows', desc: 'Windows Photo Viewer & Paint cannot open HEIC. Convert to JPG to open on any Windows PC.' },
-                { icon: '??', title: 'Share on Android', desc: 'Android apps may not support HEIC. Convert to JPG for sharing via WhatsApp, Gmail on Android.' },
-                { icon: '??', title: 'Email Photos', desc: 'Gmail, Outlook and most email clients prefer JPG attachments over HEIC.' },
-                { icon: '??', title: 'Upload to Websites', desc: 'Most CMS platforms (WordPress, Shopify) prefer JPG over HEIC for images.' },
-                { icon: '???', title: 'Print Photos', desc: 'Photo printing labs and apps universally support JPG but not always HEIC.' },
-                { icon: '??', title: 'Backup to PC', desc: 'Back up iPhone photos to Windows PC in JPG format for universal access.' },
+                { icon: '??', title: 'Open on Windows', description: 'Windows Photo Viewer & Paint cannot open HEIC. Convert to JPG to open on any Windows PC.' },
+                { icon: '??', title: 'Share on Android', description: 'Android apps may not support HEIC. Convert to JPG for sharing via WhatsApp, Gmail on Android.' },
+                { icon: '??', title: 'Email Photos', description: 'Gmail, Outlook and most email clients prefer JPG attachments over HEIC.' },
+                { icon: '??', title: 'Upload to Websites', description: 'Most CMS platforms (WordPress, Shopify) prefer JPG over HEIC for images.' },
+                { icon: '???', title: 'Print Photos', description: 'Photo printing labs and apps universally support JPG but not always HEIC.' },
+                { icon: '??', title: 'Backup to PC', description: 'Back up iPhone photos to Windows PC in JPG format for universal access.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

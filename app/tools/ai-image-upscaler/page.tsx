@@ -129,16 +129,16 @@ export default function AiImageUpscalerPage() {
             <h3 id="usecases">Best Use Cases for Image Upscaling</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🖨️', title: 'Print Quality',       desc: 'Upscale low-res images to print-ready resolution for posters, banners and photo prints.' },
-                { icon: '🛍️', title: 'Product Images',      desc: 'Enhance small product photos for e-commerce listings — Amazon, Shopify require minimum resolution.' },
-                { icon: '👤', title: 'Profile Photos',       desc: 'Upscale old or small portrait photos without losing quality for professional use.' },
-                { icon: '🎮', title: 'Game Assets',          desc: 'Upscale pixel art and game assets to higher resolution for modern displays.' },
-                { icon: '📱', title: 'Mobile Wallpapers',    desc: 'Convert small images to high-resolution wallpapers for phone and desktop.' },
-                { icon: '🗂️', title: 'Old Scanned Photos',  desc: 'Upscale scanned old photos to make them sharper and larger for printing.' },
+                { icon: '🖨️', title: 'Print Quality',       description: 'Upscale low-res images to print-ready resolution for posters, banners and photo prints.' },
+                { icon: '🛍️', title: 'Product Images',      description: 'Enhance small product photos for e-commerce listings — Amazon, Shopify require minimum resolution.' },
+                { icon: '👤', title: 'Profile Photos',       description: 'Upscale old or small portrait photos without losing quality for professional use.' },
+                { icon: '🎮', title: 'Game Assets',          description: 'Upscale pixel art and game assets to higher resolution for modern displays.' },
+                { icon: '📱', title: 'Mobile Wallpapers',    description: 'Convert small images to high-resolution wallpapers for phone and desktop.' },
+                { icon: '🗂️', title: 'Old Scanned Photos',  description: 'Upscale scanned old photos to make them sharper and larger for printing.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

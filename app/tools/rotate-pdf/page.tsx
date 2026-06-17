@@ -113,16 +113,16 @@ export default function RotatePdfPage() {
             <h3>When Do You Need to Rotate a PDF?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🔄', title: 'Fix Upside Down PDF', desc: 'Scanned documents sometimes save upside down. Rotate 180° to fix instantly.' },
-                { icon: '📄', title: 'Fix Sideways Pages', desc: 'Landscape pages in a portrait document — rotate to correct orientation.' },
-                { icon: '🖨️', title: 'Print Correctly', desc: 'Fix PDF page orientation before printing to avoid wasted paper.' },
-                { icon: '📱', title: 'Mobile Viewing', desc: 'Rotate pages for easier reading on mobile devices or tablets.' },
-                { icon: '📸', title: 'Scanned Photos', desc: 'Fix orientation of photos scanned into PDF format.' },
-                { icon: '📋', title: 'Document Correction', desc: 'Correct pages accidentally saved in wrong orientation.' },
+                { icon: '🔄', title: 'Fix Upside Down PDF', description: 'Scanned documents sometimes save upside down. Rotate 180° to fix instantly.' },
+                { icon: '📄', title: 'Fix Sideways Pages', description: 'Landscape pages in a portrait document — rotate to correct orientation.' },
+                { icon: '🖨️', title: 'Print Correctly', description: 'Fix PDF page orientation before printing to avoid wasted paper.' },
+                { icon: '📱', title: 'Mobile Viewing', description: 'Rotate pages for easier reading on mobile devices or tablets.' },
+                { icon: '📸', title: 'Scanned Photos', description: 'Fix orientation of photos scanned into PDF format.' },
+                { icon: '📋', title: 'Document Correction', description: 'Correct pages accidentally saved in wrong orientation.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

@@ -104,10 +104,10 @@ export default function PdfToWordResultPage() {
               <h3 className="result-next-title">More PDF Tools</h3>
               <ul className="result-next-list">
                 {[
-                  { name: 'PDF Compressor',  desc: 'Reduce PDF file size',           slug: 'pdf-compressor', bg: '#ede9fe', color: '#7c3aed' },
-                  { name: 'PDF Merger',       desc: 'Combine multiple PDFs into one', slug: 'pdf-merger',     bg: '#dbeafe', color: '#2563eb' },
-                  { name: 'PDF Splitter',     desc: 'Split PDF into separate pages',  slug: 'pdf-splitter',   bg: '#dcfce7', color: '#16a34a' },
-                  { name: 'JPG to PDF',       desc: 'Convert images to PDF',          slug: 'jpg-to-pdf',     bg: '#fef3c7', color: '#d97706' },
+                  { name: 'PDF Compressor',  description: 'Reduce PDF file size',           slug: 'pdf-compressor', bg: '#ede9fe', color: '#7c3aed' },
+                  { name: 'PDF Merger',       description: 'Combine multiple PDFs into one', slug: 'pdf-merger',     bg: '#dbeafe', color: '#2563eb' },
+                  { name: 'PDF Splitter',     description: 'Split PDF into separate pages',  slug: 'pdf-splitter',   bg: '#dcfce7', color: '#16a34a' },
+                  { name: 'JPG to PDF',       description: 'Convert images to PDF',          slug: 'jpg-to-pdf',     bg: '#fef3c7', color: '#d97706' },
                 ].map((t, i) => (
                   <li key={i}>
                     <Link href={`/tools/${t.slug}`} className="result-next-item">
@@ -117,7 +117,7 @@ export default function PdfToWordResultPage() {
                           <path d="M14 2v6h6"/>
                         </svg>
                       </div>
-                      <div><p className="rni-name">{t.name}</p><p className="rni-desc">{t.desc}</p></div>
+                      <div><p className="rni-name">{t.name}</p><p className="rni-desc">{t.description}</p></div>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </Link>
                   </li>
@@ -249,15 +249,15 @@ export default function PdfToWordResultPage() {
           <h2 className="result-why-title">Why Users Love <span className="result-why-purple">QuickToolify</span></h2>
           <div className="result-why-grid">
             {[
-              { icon: '⚡', bg: '#dbeafe', title: 'Lightning Fast',  desc: 'Most PDFs converted in under 10 seconds.' },
-              { icon: '🎯', bg: '#ede9fe', title: 'High Accuracy',   desc: 'Text & layout preserved with precision.' },
-              { icon: '🔒', bg: '#dcfce7', title: '100% Secure',     desc: 'Files stay in your browser. Never stored.' },
-              { icon: '💻', bg: '#ffedd5', title: 'Works Anywhere',  desc: 'Any device, any browser, always free.' },
+              { icon: '⚡', bg: '#dbeafe', title: 'Lightning Fast',  description: 'Most PDFs converted in under 10 seconds.' },
+              { icon: '🎯', bg: '#ede9fe', title: 'High Accuracy',   description: 'Text & layout preserved with precision.' },
+              { icon: '🔒', bg: '#dcfce7', title: '100% Secure',     description: 'Files stay in your browser. Never stored.' },
+              { icon: '💻', bg: '#ffedd5', title: 'Works Anywhere',  description: 'Any device, any browser, always free.' },
             ].map((item, i) => (
               <div key={i} className="result-why-card">
                 <div className="result-why-icon" style={{ background: item.bg }}>{item.icon}</div>
                 <h4>{item.title}</h4>
-                <p>{item.desc}</p>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
@@ -268,16 +268,16 @@ export default function PdfToWordResultPage() {
           <h2 className="result-faq-title">Frequently Asked Questions</h2>
           <div className="result-faq-grid">
             {[
-              { q: 'Is my PDF data secure?',            a: 'Yes. Conversion happens entirely in your browser. Your file is never uploaded to any server.' },
-              { q: 'Can I edit the Word document?',     a: 'Yes! The .docx file is fully editable in Microsoft Word, Google Docs, LibreOffice, and more.' },
-              { q: 'Do you store my files?',            a: 'No. We never store any files. Everything is cleared when you close the tab.' },
-              { q: 'What about scanned PDFs?',          a: 'Scanned PDFs (image-based) may have limited text extraction. Text-based PDFs work best.' },
-              { q: 'What is the maximum file size?',    a: 'You can upload PDF files up to 50MB.' },
-              { q: 'Do I need to create an account?',  a: 'No account needed. Just upload, convert, and download. Completely free.' },
+              { question: 'Is my PDF data secure?',            answer: 'Yes. Conversion happens entirely in your browser. Your file is never uploaded to any server.' },
+              { question: 'Can I edit the Word document?',     answer: 'Yes! The .docx file is fully editable in Microsoft Word, Google Docs, LibreOffice, and more.' },
+              { question: 'Do you store my files?',            answer: 'No. We never store any files. Everything is cleared when you close the tab.' },
+              { question: 'What about scanned PDFs?',          answer: 'Scanned PDFs (image-based) may have limited text extraction. Text-based PDFs work best.' },
+              { question: 'What is the maximum file size?',    answer: 'You can upload PDF files up to 50MB.' },
+              { question: 'Do I need to create an account?',  answer: 'No account needed. Just upload, convert, and download. Completely free.' },
             ].map((faq, i) => (
               <div key={i} className="result-faq-item">
-                <p className="result-faq-q">{faq.q}</p>
-                <p className="result-faq-a">{faq.a}</p>
+                <p className="result-faq-q">{faq.question}</p>
+                <p className="result-faq-a">{faq.answer}</p>
               </div>
             ))}
           </div>

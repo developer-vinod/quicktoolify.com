@@ -109,16 +109,16 @@ export default function PdfCompressorPage() {
             <h3>Why Compress PDF?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Email Attachments', desc: 'Gmail & Outlook limit attachments to 25MB. Compress large PDFs to send easily.' },
-                { icon: '??', title: 'Website Upload', desc: 'Smaller PDFs load faster on websites and reduce server bandwidth costs.' },
-                { icon: '??', title: 'WhatsApp / Telegram', desc: 'Messaging apps have file size limits. Compress to share PDFs on any app.' },
-                { icon: '??', title: 'Cloud Storage', desc: 'Save Google Drive, Dropbox or OneDrive storage by compressing PDFs.' },
-                { icon: '??', title: 'Form Submissions', desc: 'Many online portals require documents under 5MB or 2MB. Compress instantly.' },
-                { icon: '???', title: 'Print & Archive', desc: 'Smaller PDFs print faster and take less archive storage space.' },
+                { icon: '??', title: 'Email Attachments', description: 'Gmail & Outlook limit attachments to 25MB. Compress large PDFs to send easily.' },
+                { icon: '??', title: 'Website Upload', description: 'Smaller PDFs load faster on websites and reduce server bandwidth costs.' },
+                { icon: '??', title: 'WhatsApp / Telegram', description: 'Messaging apps have file size limits. Compress to share PDFs on any app.' },
+                { icon: '??', title: 'Cloud Storage', description: 'Save Google Drive, Dropbox or OneDrive storage by compressing PDFs.' },
+                { icon: '??', title: 'Form Submissions', description: 'Many online portals require documents under 5MB or 2MB. Compress instantly.' },
+                { icon: '???', title: 'Print & Archive', description: 'Smaller PDFs print faster and take less archive storage space.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

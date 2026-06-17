@@ -101,6 +101,12 @@ export default function AiArtGeneratorPage() {
         />
         <WhyChoose
           title="Why Use QuickToolify AI Art Generator?"
+          features={[
+            { title: 'Fast, free AI art', description: 'Create stunning artwork in seconds with no signup, no watermark, and no cost.' },
+            { title: 'Multiple art styles', description: 'Generate images in anime, watercolor, oil painting, sketch, and more.' },
+            { title: 'Browser-based editing', description: 'Use the tool instantly on any device, with safe client-side processing.' },
+            { title: 'Download instantly', description: 'Save high-quality PNGs immediately after generation.' },
+          ]}
         />
         <SimpleAdSlots position="middle" />
         <RelatedTools

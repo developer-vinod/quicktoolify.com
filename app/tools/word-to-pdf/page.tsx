@@ -114,16 +114,16 @@ export default function WordToPdfPage() {
             <h3>Why Convert Word to PDF?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Professional Sharing', desc: 'PDF looks the same on every device. Send resumes, proposals and reports as PDF.' },
-                { icon: '??', title: 'Prevent Editing', desc: 'PDF cannot be easily modified. Protect your documents from unauthorized changes.' },
-                { icon: '???', title: 'Print Ready', desc: 'PDF is the standard format for printing. Preserves exact layout and fonts.' },
-                { icon: '??', title: 'Universal Viewing', desc: 'PDF opens on any device without needing Microsoft Word installed.' },
-                { icon: '???', title: 'Official Submissions', desc: 'Government portals, job applications, and official forms require PDF format.' },
-                { icon: '??', title: 'Archive Documents', desc: 'PDF is an archival format � your document looks the same in 10 years.' },
+                { icon: '??', title: 'Professional Sharing', description: 'PDF looks the same on every device. Send resumes, proposals and reports as PDF.' },
+                { icon: '??', title: 'Prevent Editing', description: 'PDF cannot be easily modified. Protect your documents from unauthorized changes.' },
+                { icon: '???', title: 'Print Ready', description: 'PDF is the standard format for printing. Preserves exact layout and fonts.' },
+                { icon: '??', title: 'Universal Viewing', description: 'PDF opens on any device without needing Microsoft Word installed.' },
+                { icon: '???', title: 'Official Submissions', description: 'Government portals, job applications, and official forms require PDF format.' },
+                { icon: '??', title: 'Archive Documents', description: 'PDF is an archival format � your document looks the same in 10 years.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

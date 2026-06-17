@@ -22,29 +22,29 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: 'What is Lorem Ipsum?', a: 'Lorem Ipsum is placeholder text used in design and publishing. It has roots in classical Latin literature from 45 BC and is used to fill layouts before real content is ready.' },
-  { q: 'How do I generate Lorem Ipsum text?', a: 'Select whether you want paragraphs, sentences, words, or bytes. Set the quantity and click Generate. Copy the result with one click.' },
-  { q: 'Can I generate a specific number of words?', a: 'Yes! Switch to Words mode and enter exactly how many words you need.' },
-  { q: 'Does it always start with "Lorem ipsum"?', a: 'By default yes. You can uncheck the "Start with Lorem ipsum" option to get completely random generated text instead.' },
-  { q: 'What is the Bytes option?', a: 'The Bytes option generates exactly the number of characters/bytes you specify — useful when you need exactly 500 or 1000 bytes of placeholder text.' },
-  { q: 'Is this free?', a: 'Yes, 100% free forever. No signup, no limits, generate as much as you need.' },
-  { q: 'Is the text random every time?', a: 'Yes. Each generation creates unique randomized Lorem Ipsum text using our extensive word database.' },
-  { q: 'Can I use Lorem Ipsum for production content?', a: 'Lorem Ipsum is meant for placeholder/mockup purposes only. Replace it with real content before publishing.' },
+  { question: 'What is Lorem Ipsum?', answer: 'Lorem Ipsum is placeholder text used in design and publishing. It has roots in classical Latin literature from 45 BC and is used to fill layouts before real content is ready.' },
+  { question: 'How do I generate Lorem Ipsum text?', answer: 'Select whether you want paragraphs, sentences, words, or bytes. Set the quantity and click Generate. Copy the result with one click.' },
+  { question: 'Can I generate a specific number of words?', answer: 'Yes! Switch to Words mode and enter exactly how many words you need.' },
+  { question: 'Does it always start with "Lorem ipsum"?', answer: 'By default yes. You can uncheck the "Start with Lorem ipsum" option to get completely random generated text instead.' },
+  { question: 'What is the Bytes option?', answer: 'The Bytes option generates exactly the number of characters/bytes you specify — useful when you need exactly 500 or 1000 bytes of placeholder text.' },
+  { question: 'Is this free?', answer: 'Yes, 100% free forever. No signup, no limits, generate as much as you need.' },
+  { question: 'Is the text random every time?', answer: 'Yes. Each generation creates unique randomized Lorem Ipsum text using our extensive word database.' },
+  { question: 'Can I use Lorem Ipsum for production content?', answer: 'Lorem Ipsum is meant for placeholder/mockup purposes only. Replace it with real content before publishing.' },
 ];
 
 const schemas = [
   { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Lorem Ipsum Generator', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Generate lorem ipsum placeholder text in paragraphs, sentences, words or bytes.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '9640', bestRating: '5' } },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Text Tools', item: `${SITE}/category/text-tools` }, { '@type': 'ListItem', position: 3, name: 'Lorem Ipsum Generator', item: TOOL_URL }] },
 ];
 
 const relatedTools = [
-  { name: 'Word Counter', slug: 'word-counter', desc: 'Count words and characters.', icon: '🔢', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Text Case Converter', slug: 'text-case-converter', desc: 'Convert to uppercase, lowercase & more.', icon: '🔡', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Remove Duplicate Lines', slug: 'remove-duplicates', desc: 'Remove duplicate lines from text.', icon: '🧹', iconBg: '#ede9fe', iconColor: '#7c3aed' },
-  { name: 'Sort Text Alphabetically', slug: 'sort-text', desc: 'Sort lines A-Z or Z-A.', icon: '🔤', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'Password Generator', slug: 'password-generator', desc: 'Generate strong random passwords.', icon: '🔐', iconBg: '#fee2e2', iconColor: '#ef4444' },
-  { name: 'UUID Generator', slug: 'uuid-generator', desc: 'Generate unique UUIDs instantly.', icon: '🆔', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Word Counter', slug: 'word-counter', description: 'Count words and characters.', icon: '🔢', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Text Case Converter', slug: 'text-case-converter', description: 'Convert to uppercase, lowercase & more.', icon: '🔡', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Remove Duplicate Lines', slug: 'remove-duplicates', description: 'Remove duplicate lines from text.', icon: '🧹', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+  { name: 'Sort Text Alphabetically', slug: 'sort-text', description: 'Sort lines A-Z or Z-A.', icon: '🔤', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Password Generator', slug: 'password-generator', description: 'Generate strong random passwords.', icon: '🔐', iconBg: '#fee2e2', iconColor: '#ef4444' },
+  { name: 'UUID Generator', slug: 'uuid-generator', description: 'Generate unique UUIDs instantly.', icon: '🆔', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
 ];
 
 export default function LoremIpsumPage() {
@@ -56,11 +56,11 @@ export default function LoremIpsumPage() {
         <SimpleAdSlots position="top" />
         <LoremIpsumClient />
         <SimpleAdSlots position="between" />
-        <HowItWorks steps={[{ title: 'Choose Type', desc: 'Select paragraphs, sentences, words, or bytes.', icon: '📝' }, { title: 'Set Quantity', desc: 'Enter how many you need and click Generate.', icon: '🔢' }, { title: 'Copy & Use', desc: 'Copy the generated text for your design or project.', icon: '📋' }]} />
+        <HowItWorks steps={[{ number: '1', title: 'Choose Type', description: 'Select paragraphs, sentences, words, or bytes.' }, { number: '2', title: 'Set Quantity', description: 'Enter how many you need and click Generate.' }, { number: '3', title: 'Copy & Use', description: 'Copy the generated text for your design or project.' }]} />
         <WhyChoose title="Why Use QuickToolify Lorem Ipsum Generator?" features={[{ title: '4 Generation Modes', description: 'Paragraphs, sentences, words, or exact byte count.' }, { title: 'Classic Lorem Start', description: 'Option to start with the traditional "Lorem ipsum dolor sit amet".' }, { title: 'Instant Generation', description: 'Generate hundreds of paragraphs in milliseconds.' }, { title: '100% Private', description: 'Browser-based. No data ever leaves your device.' }, { title: 'No Limits', description: 'Generate as much placeholder text as you need.' }, { title: 'Free Forever', description: 'No signup, no account, always free.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
         <CTABanner />
       </ToolLayout>
     </>

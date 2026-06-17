@@ -129,16 +129,16 @@ export default function WebpConverterPage() {
             <h3 id="usecases">When to Use Each Format</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🌐', title: 'WebP for Websites', desc: 'Smallest file size for web. Supported by all modern browsers. Best for SEO & PageSpeed.' },
-                { icon: '📱', title: 'JPG for Sharing', desc: 'Universal compatibility. Best for WhatsApp, email, social media and older devices.' },
-                { icon: '🎨', title: 'PNG for Transparency', desc: 'When you need transparent backgrounds. Logos, icons and design assets.' },
-                { icon: '📸', title: 'WebP for Photos', desc: '30% smaller than JPG with same quality — ideal for photo galleries and blogs.' },
-                { icon: '💼', title: 'JPG for Business', desc: 'Product photos, LinkedIn banners, presentations — universal format everywhere.' },
-                { icon: '🛍️', title: 'WebP for E-commerce', desc: 'Faster product image loading improves conversion rates and Google Shopping rankings.' },
+                { icon: '🌐', title: 'WebP for Websites', description: 'Smallest file size for web. Supported by all modern browsers. Best for SEO & PageSpeed.' },
+                { icon: '📱', title: 'JPG for Sharing', description: 'Universal compatibility. Best for WhatsApp, email, social media and older devices.' },
+                { icon: '🎨', title: 'PNG for Transparency', description: 'When you need transparent backgrounds. Logos, icons and design assets.' },
+                { icon: '📸', title: 'WebP for Photos', description: '30% smaller than JPG with same quality — ideal for photo galleries and blogs.' },
+                { icon: '💼', title: 'JPG for Business', description: 'Product photos, LinkedIn banners, presentations — universal format everywhere.' },
+                { icon: '🛍️', title: 'WebP for E-commerce', description: 'Faster product image loading improves conversion rates and Google Shopping rankings.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

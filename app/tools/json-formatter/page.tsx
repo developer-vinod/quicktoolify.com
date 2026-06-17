@@ -148,16 +148,16 @@ export default function JsonFormatterPage() {
             <h3 id="usecases">When Do You Need a JSON Formatter?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🔍', title: 'Debug API Responses', desc: 'Format raw API JSON responses to quickly understand the data structure and find issues.' },
-                { icon: '✅', title: 'Validate JSON Syntax', desc: 'Catch missing commas, unquoted keys, trailing commas and bracket mismatches instantly.' },
-                { icon: '⚡', title: 'Minify for Production', desc: 'Remove whitespace to reduce payload size for faster API calls and page loads.' },
-                { icon: '📋', title: 'Copy Clean JSON', desc: 'Format messy JSON before copying it into config files, documentation or code.' },
-                { icon: '🛠️', title: 'Fix JSON Errors', desc: 'See exactly which line has a syntax error and fix it before it breaks your app.' },
-                { icon: '📂', title: 'Read Config Files', desc: 'Easily read and edit JSON config files like package.json, tsconfig.json, etc.' },
+                { icon: '🔍', title: 'Debug API Responses', description: 'Format raw API JSON responses to quickly understand the data structure and find issues.' },
+                { icon: '✅', title: 'Validate JSON Syntax', description: 'Catch missing commas, unquoted keys, trailing commas and bracket mismatches instantly.' },
+                { icon: '⚡', title: 'Minify for Production', description: 'Remove whitespace to reduce payload size for faster API calls and page loads.' },
+                { icon: '📋', title: 'Copy Clean JSON', description: 'Format messy JSON before copying it into config files, documentation or code.' },
+                { icon: '🛠️', title: 'Fix JSON Errors', description: 'See exactly which line has a syntax error and fix it before it breaks your app.' },
+                { icon: '📂', title: 'Read Config Files', description: 'Easily read and edit JSON config files like package.json, tsconfig.json, etc.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

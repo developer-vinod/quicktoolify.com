@@ -130,16 +130,16 @@ export default function AiImageGeneratorPage() {
             <h3 id="usecases">What Can You Create?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🎨', title: 'Digital Art',       desc: 'Create concept art, illustrations, and digital paintings for portfolios and projects.' },
-                { icon: '📸', title: 'Photorealistic',    desc: 'Generate lifelike photos of scenes, products, or people that don\'t exist.' },
-                { icon: '🛍️', title: 'Product Mockups',   desc: 'Generate product images for e-commerce listings and marketing materials.' },
-                { icon: '📱', title: 'Social Media',      desc: 'Create unique images for Instagram, Twitter, and Facebook posts.' },
-                { icon: '🎮', title: 'Game Assets',       desc: 'Generate characters, environments, and UI elements for games.' },
-                { icon: '✉️', title: 'Blog Thumbnails',   desc: 'Create custom featured images for blog posts and articles.' },
+                { icon: '🎨', title: 'Digital Art',       description: 'Create concept art, illustrations, and digital paintings for portfolios and projects.' },
+                { icon: '📸', title: 'Photorealistic',    description: 'Generate lifelike photos of scenes, products, or people that don\'t exist.' },
+                { icon: '🛍️', title: 'Product Mockups',   description: 'Generate product images for e-commerce listings and marketing materials.' },
+                { icon: '📱', title: 'Social Media',      description: 'Create unique images for Instagram, Twitter, and Facebook posts.' },
+                { icon: '🎮', title: 'Game Assets',       description: 'Generate characters, environments, and UI elements for games.' },
+                { icon: '✉️', title: 'Blog Thumbnails',   description: 'Create custom featured images for blog posts and articles.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

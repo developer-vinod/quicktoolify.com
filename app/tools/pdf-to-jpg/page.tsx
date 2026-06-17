@@ -113,16 +113,16 @@ export default function PdfToJpgPage() {
             <h3>When Do You Need PDF to JPG Conversion?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🖼️', title: 'Share PDF as Image', desc: 'Convert PDF pages to JPG for easy sharing on WhatsApp, email or social media without needing a PDF viewer.' },
-                { icon: '📱', title: 'Mobile Viewing', desc: 'JPG images open on any device. Convert PDF to JPG for easy viewing on phones and tablets.' },
-                { icon: '🌐', title: 'Website & Blog', desc: 'Embed PDF content as images on your website or blog without requiring PDF viewer plugins.' },
-                { icon: '📊', title: 'Presentations', desc: 'Extract PDF slides or charts as JPG to insert into PowerPoint or Google Slides presentations.' },
-                { icon: '🖨️', title: 'Preview Before Print', desc: 'Convert PDF pages to JPG images to preview layout and content before sending to print.' },
-                { icon: '📧', title: 'Email Inline Images', desc: 'Embed PDF content directly in email body as inline images instead of sending PDF attachments.' },
+                { icon: '🖼️', title: 'Share PDF as Image', description: 'Convert PDF pages to JPG for easy sharing on WhatsApp, email or social media without needing a PDF viewer.' },
+                { icon: '📱', title: 'Mobile Viewing', description: 'JPG images open on any device. Convert PDF to JPG for easy viewing on phones and tablets.' },
+                { icon: '🌐', title: 'Website & Blog', description: 'Embed PDF content as images on your website or blog without requiring PDF viewer plugins.' },
+                { icon: '📊', title: 'Presentations', description: 'Extract PDF slides or charts as JPG to insert into PowerPoint or Google Slides presentations.' },
+                { icon: '🖨️', title: 'Preview Before Print', description: 'Convert PDF pages to JPG images to preview layout and content before sending to print.' },
+                { icon: '📧', title: 'Email Inline Images', description: 'Embed PDF content directly in email body as inline images instead of sending PDF attachments.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

@@ -327,16 +327,16 @@ export default function PDFToWordConverterPage() {
             <h3 id="usecases">When Do You Need PDF to Word Conversion?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '📝', title: 'Edit PDF Content', desc: 'Need to edit a PDF? Convert to Word first — edit freely in Microsoft Word, Google Docs or LibreOffice.' },
-                { icon: '📄', title: 'Reuse PDF Text', desc: 'Extract and reuse text from reports, contracts, invoices and official documents without retyping.' },
-                { icon: '🏢', title: 'Business Documents', desc: 'Convert PDF proposals, quotes and forms into editable Word templates for easy modification.' },
-                { icon: '📚', title: 'Academic Papers', desc: 'Convert PDF research papers to Word for citing, annotating, referencing and formatting.' },
-                { icon: '📋', title: 'Legal Documents', desc: 'Convert PDF contracts to Word for clause editing, track changes and legal review.' },
-                { icon: '🌍', title: 'Translation Work', desc: 'Convert PDF to Word for easy pasting into Google Translate, DeepL or CAT tools.' },
+                { icon: '📝', title: 'Edit PDF Content', description: 'Need to edit a PDF? Convert to Word first — edit freely in Microsoft Word, Google Docs or LibreOffice.' },
+                { icon: '📄', title: 'Reuse PDF Text', description: 'Extract and reuse text from reports, contracts, invoices and official documents without retyping.' },
+                { icon: '🏢', title: 'Business Documents', description: 'Convert PDF proposals, quotes and forms into editable Word templates for easy modification.' },
+                { icon: '📚', title: 'Academic Papers', description: 'Convert PDF research papers to Word for citing, annotating, referencing and formatting.' },
+                { icon: '📋', title: 'Legal Documents', description: 'Convert PDF contracts to Word for clause editing, track changes and legal review.' },
+                { icon: '🌍', title: 'Translation Work', description: 'Convert PDF to Word for easy pasting into Google Translate, DeepL or CAT tools.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>
@@ -386,17 +386,17 @@ export default function PDFToWordConverterPage() {
             </p>
             <div className="ptw-tech-steps">
               {[
-                { step: '01', title: 'PDF Parsed', desc: 'pdfjs-dist reads every page of your PDF — text, structure, positions.' },
-                { step: '02', title: 'Text Extracted', desc: 'Text items grouped by Y-position into clean lines, sorted top-to-bottom.' },
-                { step: '03', title: 'Headings Detected', desc: 'Short uppercase lines automatically mapped to Word Heading styles.' },
-                { step: '04', title: 'DOCX Built', desc: 'docx library assembles paragraphs with page breaks between PDF pages.' },
-                { step: '05', title: 'Download Ready', desc: 'Your .docx file downloads instantly — never sent to any server.' },
+                { step: '01', title: 'PDF Parsed', description: 'pdfjs-dist reads every page of your PDF — text, structure, positions.' },
+                { step: '02', title: 'Text Extracted', description: 'Text items grouped by Y-position into clean lines, sorted top-to-bottom.' },
+                { step: '03', title: 'Headings Detected', description: 'Short uppercase lines automatically mapped to Word Heading styles.' },
+                { step: '04', title: 'DOCX Built', description: 'docx library assembles paragraphs with page breaks between PDF pages.' },
+                { step: '05', title: 'Download Ready', description: 'Your .docx file downloads instantly — never sent to any server.' },
               ].map((s, i) => (
                 <div key={i} className="ptw-tech-step">
                   <div className="ptw-tech-num">{s.step}</div>
                   <div>
                     <strong>{s.title}</strong>
-                    <p>{s.desc}</p>
+                    <p>{s.description}</p>
                   </div>
                 </div>
               ))}

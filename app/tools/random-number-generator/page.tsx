@@ -22,29 +22,29 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: 'How do I generate a random number?', a: 'Set your minimum and maximum values, choose the quantity (1 to 1000), and click Generate. Results appear instantly.' },
-  { q: 'Can I generate unique random numbers (no duplicates)?', a: 'Yes! Uncheck Allow Duplicates and the tool guarantees all generated numbers will be unique.' },
-  { q: 'What is the maximum quantity I can generate?', a: 'You can generate up to 1000 random numbers at once.' },
-  { q: 'Can I generate negative numbers?', a: 'Yes. Set a negative minimum value (e.g. -100 to 100) and it works perfectly.' },
-  { q: 'Can I sort the results?', a: 'Yes, enable Sort Results to get numbers in ascending order.' },
-  { q: 'What are common uses for random numbers?', a: 'Lottery draws, giveaways, picking winners, dice simulation, generating test data, statistical sampling, game development, and educational purposes.' },
-  { q: 'Are the numbers truly random?', a: 'They use JavaScript\'s Math.random() which is a pseudo-random number generator — suitable for most non-cryptographic uses.' },
-  { q: 'Is this free?', a: 'Yes, 100% free forever. No signup required.' },
+  { question: 'How do I generate a random number?', answer: 'Set your minimum and maximum values, choose the quantity (1 to 1000), and click Generate. Results appear instantly.' },
+  { question: 'Can I generate unique random numbers (no duplicates)?', answer: 'Yes! Uncheck Allow Duplicates and the tool guarantees all generated numbers will be unique.' },
+  { question: 'What is the maximum quantity I can generate?', answer: 'You can generate up to 1000 random numbers at once.' },
+  { question: 'Can I generate negative numbers?', answer: 'Yes. Set a negative minimum value (e.g. -100 to 100) and it works perfectly.' },
+  { question: 'Can I sort the results?', answer: 'Yes, enable Sort Results to get numbers in ascending order.' },
+  { question: 'What are common uses for random numbers?', answer: 'Lottery draws, giveaways, picking winners, dice simulation, generating test data, statistical sampling, game development, and educational purposes.' },
+  { question: 'Are the numbers truly random?', answer: 'They use JavaScript\'s Math.random() which is a pseudo-random number generator — suitable for most non-cryptographic uses.' },
+  { question: 'Is this free?', answer: 'Yes, 100% free forever. No signup required.' },
 ];
 
 const schemas = [
   { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Number Generator', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Generate random numbers between any min and max. Custom quantity, no duplicates option.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '14620', bestRating: '5' } },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Random Tools', item: `${SITE}/category/random-tools` }, { '@type': 'ListItem', position: 3, name: 'Random Number Generator', item: TOOL_URL }] },
 ];
 
 const relatedTools = [
-  { name: 'Password Generator', slug: 'password-generator', desc: 'Generate strong secure passwords.', icon: '🔐', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'UUID Generator', slug: 'uuid-generator', desc: 'Generate unique UUIDs instantly.', icon: '🆔', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Hash Generator', slug: 'hash-generator', desc: 'Generate MD5, SHA-256 hashes.', icon: '#', iconBg: '#fee2e2', iconColor: '#ef4444' },
-  { name: 'Sort Text Alphabetically', slug: 'sort-text', desc: 'Sort lines A-Z or Z-A.', icon: '🔤', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', desc: 'Generate placeholder text.', icon: '📝', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'Word Counter', slug: 'word-counter', desc: 'Count words and characters.', icon: '🔢', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+  { name: 'Password Generator', slug: 'password-generator', description: 'Generate strong secure passwords.', icon: '🔐', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'UUID Generator', slug: 'uuid-generator', description: 'Generate unique UUIDs instantly.', icon: '🆔', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Hash Generator', slug: 'hash-generator', description: 'Generate MD5, SHA-256 hashes.', icon: '#', iconBg: '#fee2e2', iconColor: '#ef4444' },
+  { name: 'Sort Text Alphabetically', slug: 'sort-text', description: 'Sort lines A-Z or Z-A.', icon: '🔤', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', description: 'Generate placeholder text.', icon: '📝', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Word Counter', slug: 'word-counter', description: 'Count words and characters.', icon: '🔢', iconBg: '#ede9fe', iconColor: '#7c3aed' },
 ];
 
 export default function RandomNumberPage() {
@@ -56,11 +56,11 @@ export default function RandomNumberPage() {
         <SimpleAdSlots position="top" />
         <RandomNumberClient />
         <SimpleAdSlots position="between" />
-        <HowItWorks steps={[{ title: 'Set Range', desc: 'Enter your minimum and maximum values.', icon: '🎯' }, { title: 'Choose Options', desc: 'Set quantity, enable no-duplicates, or sort results.', icon: '⚙️' }, { title: 'Generate & Copy', desc: 'Click Generate and copy your random numbers.', icon: '🎲' }]} />
+        <HowItWorks steps={[{ number: '1', title: 'Set Range', description: 'Enter your minimum and maximum values.' }, { number: '2', title: 'Choose Options', description: 'Set quantity, enable no-duplicates, or sort results.' }, { number: '3', title: 'Generate & Copy', description: 'Click Generate and copy your random numbers.' }]} />
         <WhyChoose title="Why Use QuickToolify Random Number Generator?" features={[{ title: 'Custom Range', description: 'Any range from negatives to millions. Full flexibility.' }, { title: 'Bulk Generate', description: 'Generate up to 1000 random numbers simultaneously.' }, { title: 'No Duplicates', description: 'Guarantee unique numbers — perfect for lotteries and draws.' }, { title: 'Sort Option', description: 'Get results in ascending order with one checkbox.' }, { title: '100% Private', description: 'All generation happens in your browser. Zero data stored.' }, { title: 'Free Forever', description: 'No signup, no account, unlimited generations.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
         <CTABanner />
       </ToolLayout>
     </>

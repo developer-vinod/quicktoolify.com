@@ -105,17 +105,17 @@ export default function ResultPage() {
               <h3 className="result-next-title">What's Next?</h3>
               <ul className="result-next-list">
                 {[
-                  { name: 'Image Compressor', desc: 'Reduce image file size', slug: 'image-compressor', bg: '#dcfce7', color: '#16a34a' },
-                  { name: 'Image Resizer', desc: 'Resize to any dimension', slug: 'image-resizer', bg: '#dbeafe', color: '#2563eb' },
-                  { name: 'Add Watermark', desc: 'Add text or logo watermark', slug: 'add-watermark', bg: '#ede9fe', color: '#7c3aed' },
-                  { name: 'JPG to PNG', desc: 'Convert image formats', slug: 'jpg-to-png', bg: '#fef3c7', color: '#d97706' },
+                  { name: 'Image Compressor', description: 'Reduce image file size', slug: 'image-compressor', bg: '#dcfce7', color: '#16a34a' },
+                  { name: 'Image Resizer', description: 'Resize to any dimension', slug: 'image-resizer', bg: '#dbeafe', color: '#2563eb' },
+                  { name: 'Add Watermark', description: 'Add text or logo watermark', slug: 'add-watermark', bg: '#ede9fe', color: '#7c3aed' },
+                  { name: 'JPG to PNG', description: 'Convert image formats', slug: 'jpg-to-png', bg: '#fef3c7', color: '#d97706' },
                 ].map((t, i) => (
                   <li key={i}>
                     <Link href={`/tools/${t.slug}`} className="result-next-item">
                       <div className="rni-icon" style={{ background: t.bg }}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={t.color} strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5" fill={t.color} stroke="none"/><path d="M21 15l-5-5L5 21"/></svg>
                       </div>
-                      <div><p className="rni-name">{t.name}</p><p className="rni-desc">{t.desc}</p></div>
+                      <div><p className="rni-name">{t.name}</p><p className="rni-desc">{t.description}</p></div>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </Link>
                   </li>
@@ -221,15 +221,15 @@ export default function ResultPage() {
           <h2 className="result-why-title">Why Users Love <span className="result-why-purple">QuickToolify</span></h2>
           <div className="result-why-grid">
             {[
-              { icon: '⚡', bg: '#dbeafe', title: 'Lightning Fast', desc: 'AI processes your files in seconds, not minutes.' },
-              { icon: '🎯', bg: '#ede9fe', title: 'High Accuracy', desc: 'AI ensures perfect edge detection every time.' },
-              { icon: '🔒', bg: '#dcfce7', title: '100% Secure', desc: 'Files stay in your browser. Never uploaded.' },
-              { icon: '💻', bg: '#ffedd5', title: 'Works Anywhere', desc: 'Access our tools on any device, anytime.' },
+              { icon: '⚡', bg: '#dbeafe', title: 'Lightning Fast', description: 'AI processes your files in seconds, not minutes.' },
+              { icon: '🎯', bg: '#ede9fe', title: 'High Accuracy', description: 'AI ensures perfect edge detection every time.' },
+              { icon: '🔒', bg: '#dcfce7', title: '100% Secure', description: 'Files stay in your browser. Never uploaded.' },
+              { icon: '💻', bg: '#ffedd5', title: 'Works Anywhere', description: 'Access our tools on any device, anytime.' },
             ].map((item, i) => (
               <div key={i} className="result-why-card">
                 <div className="result-why-icon" style={{ background: item.bg }}>{item.icon}</div>
                 <h4>{item.title}</h4>
-                <p>{item.desc}</p>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
@@ -243,16 +243,16 @@ export default function ResultPage() {
           <h2 className="result-faq-title">Frequently Asked Questions</h2>
           <div className="result-faq-grid">
             {[
-              { q: 'Is my file data secure?', a: 'Yes. Your image is securely processed via the remove.bg AI API and the result returned to you instantly. Files are never stored or retained after processing.' },
-              { q: 'Do you store my files?', a: 'No. Files are immediately discarded after processing. Nothing is retained on any server.' },
-              { q: 'Can I edit the result file?', a: 'Yes! Download the transparent PNG and open it in any image editor like Canva, Photoshop, or GIMP.' },
-              { q: 'Can I remove multiple files at once?', a: 'Currently one file at a time. Batch processing is coming soon.' },
-              { q: 'What if my file is large?', a: 'Large files may take a bit longer but are fully supported up to 20MB.' },
-              { q: 'What formats are supported?', a: 'PNG, JPG, JPEG, and WebP are all supported as input.' },
+              { question: 'Is my file data secure?', answer: 'Yes. Your image is securely processed via the remove.bg AI API and the result returned to you instantly. Files are never stored or retained after processing.' },
+              { question: 'Do you store my files?', answer: 'No. Files are immediately discarded after processing. Nothing is retained on any server.' },
+              { question: 'Can I edit the result file?', answer: 'Yes! Download the transparent PNG and open it in any image editor like Canva, Photoshop, or GIMP.' },
+              { question: 'Can I remove multiple files at once?', answer: 'Currently one file at a time. Batch processing is coming soon.' },
+              { question: 'What if my file is large?', answer: 'Large files may take a bit longer but are fully supported up to 20MB.' },
+              { question: 'What formats are supported?', answer: 'PNG, JPG, JPEG, and WebP are all supported as input.' },
             ].map((faq, i) => (
               <div key={i} className="result-faq-item">
-                <p className="result-faq-q">{faq.q}</p>
-                <p className="result-faq-a">{faq.a}</p>
+                <p className="result-faq-q">{faq.question}</p>
+                <p className="result-faq-a">{faq.answer}</p>
               </div>
             ))}
           </div>

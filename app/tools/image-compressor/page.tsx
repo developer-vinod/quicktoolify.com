@@ -161,16 +161,16 @@ export default function ImageCompressorPage() {
             <h3 id="usecases">When Should You Compress Images?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🌐', title: 'Website Speed', desc: 'Smaller images = faster page load = better Google rankings and lower bounce rate.' },
-                { icon: '📧', title: 'Email Attachments', desc: 'Most email clients limit attachments to 25MB. Compress images to send more.' },
-                { icon: '📱', title: 'WhatsApp / Social', desc: 'Compress to under 1MB for faster WhatsApp, Instagram and Twitter uploads.' },
-                { icon: '🛍️', title: 'E-commerce', desc: 'Faster product image loading means better conversion rates on your store.' },
-                { icon: '📋', title: 'Online Forms', desc: 'Many government and job portals require images under 50KB or 100KB.' },
-                { icon: '💾', title: 'Storage Savings', desc: 'Compress bulk photos to save disk space on phone or computer.' },
+                { icon: '🌐', title: 'Website Speed', description: 'Smaller images = faster page load = better Google rankings and lower bounce rate.' },
+                { icon: '📧', title: 'Email Attachments', description: 'Most email clients limit attachments to 25MB. Compress images to send more.' },
+                { icon: '📱', title: 'WhatsApp / Social', description: 'Compress to under 1MB for faster WhatsApp, Instagram and Twitter uploads.' },
+                { icon: '🛍️', title: 'E-commerce', description: 'Faster product image loading means better conversion rates on your store.' },
+                { icon: '📋', title: 'Online Forms', description: 'Many government and job portals require images under 50KB or 100KB.' },
+                { icon: '💾', title: 'Storage Savings', description: 'Compress bulk photos to save disk space on phone or computer.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

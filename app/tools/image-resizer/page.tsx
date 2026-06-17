@@ -157,16 +157,16 @@ export default function ImageResizerPage() {
             <h3 id="social">Social Media Image Size Guide — Resize for Every Platform</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '📸', title: 'Instagram', desc: 'Post: 1080×1080 · Story: 1080×1920 · Portrait: 1080×1350 · Landscape: 1080×608' },
-                { icon: '👥', title: 'Facebook', desc: 'Cover: 851×315 · Profile: 170×170 · Post: 1200×630 · Event: 1920×1080' },
-                { icon: '▶️', title: 'YouTube', desc: 'Thumbnail: 1280×720 · Channel Art: 2560×1440 · Profile: 800×800' },
-                { icon: '🐦', title: 'Twitter / X', desc: 'Profile: 400×400 · Header: 1500×500 · In-stream: 1600×900' },
-                { icon: '💼', title: 'LinkedIn', desc: 'Profile: 400×400 · Cover: 1584×396 · Post: 1200×627' },
-                { icon: '📌', title: 'Pinterest', desc: 'Pin: 1000×1500 · Profile: 165×165 · Board: 222×150' },
+                { icon: '📸', title: 'Instagram', description: 'Post: 1080×1080 · Story: 1080×1920 · Portrait: 1080×1350 · Landscape: 1080×608' },
+                { icon: '👥', title: 'Facebook', description: 'Cover: 851×315 · Profile: 170×170 · Post: 1200×630 · Event: 1920×1080' },
+                { icon: '▶️', title: 'YouTube', description: 'Thumbnail: 1280×720 · Channel Art: 2560×1440 · Profile: 800×800' },
+                { icon: '🐦', title: 'Twitter / X', description: 'Profile: 400×400 · Header: 1500×500 · In-stream: 1600×900' },
+                { icon: '💼', title: 'LinkedIn', description: 'Profile: 400×400 · Cover: 1584×396 · Post: 1200×627' },
+                { icon: '📌', title: 'Pinterest', description: 'Pin: 1000×1500 · Profile: 165×165 · Board: 222×150' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

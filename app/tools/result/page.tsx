@@ -7,86 +7,86 @@ import { getBrandedFilename, triggerDownload } from '@/lib/downloadUtils'
 import StickySkyscraper from '@/components/StickySkyscraper'
 import MotivationalPopup from '@/components/MotivationalPopup'
 
-const RELATED: Record<string, { name: string; desc: string; slug: string; bg: string; color: string }[]> = {
+const RELATED: Record<string, { name: string; description: string; slug: string; bg: string; color: string }[]> = {
   'image-compressor': [
-    { name: 'Image Resizer',            desc: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
-    { name: 'Image Background Remover', desc: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'JPG to PNG',               desc: 'Convert JPG to PNG format',    slug: 'jpg-to-png',               bg: '#dcfce7', color: '#16a34a' },
-    { name: 'Image Cropper',            desc: 'Crop to any size or ratio',    slug: 'image-cropper',            bg: '#fef3c7', color: '#d97706' },
+    { name: 'Image Resizer',            description: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
+    { name: 'Image Background Remover', description: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'JPG to PNG',               description: 'Convert JPG to PNG format',    slug: 'jpg-to-png',               bg: '#dcfce7', color: '#16a34a' },
+    { name: 'Image Cropper',            description: 'Crop to any size or ratio',    slug: 'image-cropper',            bg: '#fef3c7', color: '#d97706' },
   ],
   'image-resizer': [
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'Image Cropper',            desc: 'Crop to any size or ratio',    slug: 'image-cropper',            bg: '#cffafe', color: '#0891b2' },
-    { name: 'Image Background Remover', desc: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'WebP Converter',           desc: 'Convert to/from WebP',         slug: 'webp-converter',           bg: '#e0f2fe', color: '#0284c7' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'Image Cropper',            description: 'Crop to any size or ratio',    slug: 'image-cropper',            bg: '#cffafe', color: '#0891b2' },
+    { name: 'Image Background Remover', description: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'WebP Converter',           description: 'Convert to/from WebP',         slug: 'webp-converter',           bg: '#e0f2fe', color: '#0284c7' },
   ],
   'jpg-to-png': [
-    { name: 'PNG to JPG',               desc: 'Convert PNG to JPG format',    slug: 'png-to-jpg',               bg: '#fef3c7', color: '#d97706' },
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'Image Background Remover', desc: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'WebP Converter',           desc: 'Convert to/from WebP',         slug: 'webp-converter',           bg: '#e0f2fe', color: '#0284c7' },
+    { name: 'PNG to JPG',               description: 'Convert PNG to JPG format',    slug: 'png-to-jpg',               bg: '#fef3c7', color: '#d97706' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'Image Background Remover', description: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'WebP Converter',           description: 'Convert to/from WebP',         slug: 'webp-converter',           bg: '#e0f2fe', color: '#0284c7' },
   ],
   'png-to-jpg': [
-    { name: 'JPG to PNG',               desc: 'Convert JPG to PNG format',    slug: 'jpg-to-png',               bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'HEIC to JPG',              desc: 'Convert iPhone photos',        slug: 'heic-to-jpg',              bg: '#fce7f3', color: '#db2777' },
-    { name: 'WebP Converter',           desc: 'Convert to/from WebP',         slug: 'webp-converter',           bg: '#e0f2fe', color: '#0284c7' },
+    { name: 'JPG to PNG',               description: 'Convert JPG to PNG format',    slug: 'jpg-to-png',               bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'HEIC to JPG',              description: 'Convert iPhone photos',        slug: 'heic-to-jpg',              bg: '#fce7f3', color: '#db2777' },
+    { name: 'WebP Converter',           description: 'Convert to/from WebP',         slug: 'webp-converter',           bg: '#e0f2fe', color: '#0284c7' },
   ],
   'image-to-pdf': [
-    { name: 'PDF to Word',              desc: 'Convert PDF to editable Word', slug: 'pdf-to-word-converter',    bg: '#fee2e2', color: '#ef4444' },
-    { name: 'PDF to Image',             desc: 'Convert PDF pages to images',  slug: 'pdf-to-image',             bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'JPG to PNG',               desc: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#dbeafe', color: '#2563eb' },
+    { name: 'PDF to Word',              description: 'Convert PDF to editable Word', slug: 'pdf-to-word-converter',    bg: '#fee2e2', color: '#ef4444' },
+    { name: 'PDF to Image',             description: 'Convert PDF pages to images',  slug: 'pdf-to-image',             bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'JPG to PNG',               description: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#dbeafe', color: '#2563eb' },
   ],
   'pdf-to-image': [
-    { name: 'Image to PDF',             desc: 'Convert images to PDF',        slug: 'image-to-pdf',             bg: '#fee2e2', color: '#ef4444' },
-    { name: 'PDF to Word',              desc: 'Convert PDF to editable Word', slug: 'pdf-to-word-converter',    bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'Image Resizer',            desc: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
+    { name: 'Image to PDF',             description: 'Convert images to PDF',        slug: 'image-to-pdf',             bg: '#fee2e2', color: '#ef4444' },
+    { name: 'PDF to Word',              description: 'Convert PDF to editable Word', slug: 'pdf-to-word-converter',    bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'Image Resizer',            description: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
   ],
   'image-cropper': [
-    { name: 'Image Resizer',            desc: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'Image Background Remover', desc: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'JPG to PNG',               desc: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#fef3c7', color: '#d97706' },
+    { name: 'Image Resizer',            description: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'Image Background Remover', description: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'JPG to PNG',               description: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#fef3c7', color: '#d97706' },
   ],
   'ai-image-upscaler': [
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'Image Background Remover', desc: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'Image Resizer',            desc: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
-    { name: 'Image Cropper',            desc: 'Crop to any size',             slug: 'image-cropper',            bg: '#cffafe', color: '#0891b2' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'Image Background Remover', description: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'Image Resizer',            description: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
+    { name: 'Image Cropper',            description: 'Crop to any size',             slug: 'image-cropper',            bg: '#cffafe', color: '#0891b2' },
   ],
   'ai-photo-enhancer': [
-    { name: 'AI Image Upscaler',        desc: 'Upscale to 4x with Cloudinary AI', slug: 'ai-image-upscaler',    bg: '#dcfce7', color: '#15803d' },
-    { name: 'Image Background Remover', desc: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'AI Image Generator',       desc: 'Generate images from text',    slug: 'ai-image-generator',       bg: '#f5f3ff', color: '#7c3aed' },
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'AI Image Upscaler',        description: 'Upscale to 4x with Cloudinary AI', slug: 'ai-image-upscaler',    bg: '#dcfce7', color: '#15803d' },
+    { name: 'Image Background Remover', description: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'AI Image Generator',       description: 'Generate images from text',    slug: 'ai-image-generator',       bg: '#f5f3ff', color: '#7c3aed' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
   ],
   'heic-to-jpg': [
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'PNG to JPG',               desc: 'Convert PNG to JPG',           slug: 'png-to-jpg',               bg: '#fef3c7', color: '#d97706' },
-    { name: 'JPG to PNG',               desc: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'WebP Converter',           desc: 'Convert to/from WebP',         slug: 'webp-converter',           bg: '#e0f2fe', color: '#0284c7' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'PNG to JPG',               description: 'Convert PNG to JPG',           slug: 'png-to-jpg',               bg: '#fef3c7', color: '#d97706' },
+    { name: 'JPG to PNG',               description: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'WebP Converter',           description: 'Convert to/from WebP',         slug: 'webp-converter',           bg: '#e0f2fe', color: '#0284c7' },
   ],
   'webp-converter': [
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'JPG to PNG',               desc: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#ede9fe', color: '#7c3aed' },
-    { name: 'PNG to JPG',               desc: 'Convert PNG to JPG',           slug: 'png-to-jpg',               bg: '#fef3c7', color: '#d97706' },
-    { name: 'HEIC to JPG',              desc: 'Convert iPhone photos',        slug: 'heic-to-jpg',              bg: '#fce7f3', color: '#db2777' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'JPG to PNG',               description: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#ede9fe', color: '#7c3aed' },
+    { name: 'PNG to JPG',               description: 'Convert PNG to JPG',           slug: 'png-to-jpg',               bg: '#fef3c7', color: '#d97706' },
+    { name: 'HEIC to JPG',              description: 'Convert iPhone photos',        slug: 'heic-to-jpg',              bg: '#fce7f3', color: '#db2777' },
   ],
   'image-background-remover': [
-    { name: 'Image Compressor',         desc: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-    { name: 'Image Resizer',            desc: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
-    { name: 'Image Cropper',            desc: 'Crop to any size',             slug: 'image-cropper',            bg: '#cffafe', color: '#0891b2' },
-    { name: 'JPG to PNG',               desc: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#fef3c7', color: '#d97706' },
+    { name: 'Image Compressor',         description: 'Reduce image file size',       slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+    { name: 'Image Resizer',            description: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#dbeafe', color: '#2563eb' },
+    { name: 'Image Cropper',            description: 'Crop to any size',             slug: 'image-cropper',            bg: '#cffafe', color: '#0891b2' },
+    { name: 'JPG to PNG',               description: 'Convert JPG to PNG',           slug: 'jpg-to-png',               bg: '#fef3c7', color: '#d97706' },
   ],
 }
 
 const DEFAULT_RELATED = [
-  { name: 'Image Background Remover', desc: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#dbeafe', color: '#2563eb' },
-  { name: 'Image Compressor',         desc: 'Compress images without loss', slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
-  { name: 'PDF to Word',              desc: 'Convert PDF to editable Word', slug: 'pdf-to-word-converter',    bg: '#fee2e2', color: '#ef4444' },
-  { name: 'Image Resizer',            desc: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#ede9fe', color: '#7c3aed' },
+  { name: 'Image Background Remover', description: 'Remove backgrounds with AI',   slug: 'image-background-remover', bg: '#dbeafe', color: '#2563eb' },
+  { name: 'Image Compressor',         description: 'Compress images without loss', slug: 'image-compressor',         bg: '#dcfce7', color: '#16a34a' },
+  { name: 'PDF to Word',              description: 'Convert PDF to editable Word', slug: 'pdf-to-word-converter',    bg: '#fee2e2', color: '#ef4444' },
+  { name: 'Image Resizer',            description: 'Resize to any dimension',      slug: 'image-resizer',            bg: '#ede9fe', color: '#7c3aed' },
 ]
 
 export default function GenericResultPage() {
@@ -208,7 +208,7 @@ export default function GenericResultPage() {
                           <path d="M21 15l-5-5L5 21"/>
                         </svg>
                       </div>
-                      <div><p className="rni-name">{t.name}</p><p className="rni-desc">{t.desc}</p></div>
+                      <div><p className="rni-name">{t.name}</p><p className="rni-desc">{t.description}</p></div>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                     </Link>
                   </li>

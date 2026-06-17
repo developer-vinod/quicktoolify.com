@@ -137,16 +137,16 @@ export default function SqlFormatterPage() {
             <h3 id="usecases">Why Format SQL Queries?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '📖', title: 'Better Readability', desc: 'Properly indented SQL is much easier to read, review and maintain by your whole team.' },
-                { icon: '🐛', title: 'Debug SQL Faster', desc: 'Find JOIN issues, missing WHERE conditions and subquery errors much faster in formatted SQL.' },
-                { icon: '📋', title: 'Code Reviews', desc: 'Submit readable SQL in pull requests and documentation without messy one-liners.' },
-                { icon: '🛠️', title: 'Database Design', desc: 'Format CREATE TABLE, ALTER TABLE and stored procedures for clean database schemas.' },
-                { icon: '📚', title: 'Documentation', desc: 'Include clean, readable SQL examples in API docs, README files and wikis.' },
-                { icon: '⚡', title: 'Query Optimization', desc: 'Understand complex JOINs and subqueries better when they are properly indented.' },
+                { icon: '📖', title: 'Better Readability', description: 'Properly indented SQL is much easier to read, review and maintain by your whole team.' },
+                { icon: '🐛', title: 'Debug SQL Faster', description: 'Find JOIN issues, missing WHERE conditions and subquery errors much faster in formatted SQL.' },
+                { icon: '📋', title: 'Code Reviews', description: 'Submit readable SQL in pull requests and documentation without messy one-liners.' },
+                { icon: '🛠️', title: 'Database Design', description: 'Format CREATE TABLE, ALTER TABLE and stored procedures for clean database schemas.' },
+                { icon: '📚', title: 'Documentation', description: 'Include clean, readable SQL examples in API docs, README files and wikis.' },
+                { icon: '⚡', title: 'Query Optimization', description: 'Understand complex JOINs and subqueries better when they are properly indented.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

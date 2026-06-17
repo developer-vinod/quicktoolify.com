@@ -96,16 +96,16 @@ export default function PdfWatermarkPage() {
             <h3>Why Add Watermarks to PDFs?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🔒', title: 'Copyright Protection', desc: 'Mark PDFs with your name or company to prevent unauthorized distribution.' },
-                { icon: '📋', title: 'Draft Documents', desc: 'Add "DRAFT" or "CONFIDENTIAL" watermarks to work-in-progress documents.' },
-                { icon: '🏢', title: 'Branding', desc: 'Add company name or logo watermark to all business documents.' },
-                { icon: '🔐', title: 'Confidential Files', desc: 'Mark sensitive documents as "CONFIDENTIAL" before sharing.' },
-                { icon: '📄', title: 'Sample Documents', desc: 'Add "SAMPLE" watermark to preview documents sent to clients.' },
-                { icon: '📑', title: 'Version Control', desc: 'Mark PDFs with version numbers like "v1.0" or "FINAL" for clarity.' },
+                { icon: '🔒', title: 'Copyright Protection', description: 'Mark PDFs with your name or company to prevent unauthorized distribution.' },
+                { icon: '📋', title: 'Draft Documents', description: 'Add "DRAFT" or "CONFIDENTIAL" watermarks to work-in-progress documents.' },
+                { icon: '🏢', title: 'Branding', description: 'Add company name or logo watermark to all business documents.' },
+                { icon: '🔐', title: 'Confidential Files', description: 'Mark sensitive documents as "CONFIDENTIAL" before sharing.' },
+                { icon: '📄', title: 'Sample Documents', description: 'Add "SAMPLE" watermark to preview documents sent to clients.' },
+                { icon: '📑', title: 'Version Control', description: 'Mark PDFs with version numbers like "v1.0" or "FINAL" for clarity.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

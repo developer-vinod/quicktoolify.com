@@ -109,16 +109,16 @@ export default function SplitPdfPage() {
             <h3>When Do You Need to Split a PDF?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Extract One Page', desc: 'Extract a single page from a multi-page PDF to share separately.' },
-                { icon: '??', title: 'Remove Extra Pages', desc: 'Remove blank pages, cover pages or unwanted sections from a PDF.' },
-                { icon: '???', title: 'Legal Documents', desc: 'Extract specific exhibits or clauses from legal PDFs for reference.' },
-                { icon: '??', title: 'Study Materials', desc: 'Extract specific chapters from textbook PDFs for targeted study.' },
-                { icon: '???', title: 'Separate Invoices', desc: 'Split a batch PDF of invoices into individual invoice files.' },
-                { icon: '??', title: 'Email Specific Pages', desc: 'Extract and send only the relevant pages without the full document.' },
+                { icon: '??', title: 'Extract One Page', description: 'Extract a single page from a multi-page PDF to share separately.' },
+                { icon: '??', title: 'Remove Extra Pages', description: 'Remove blank pages, cover pages or unwanted sections from a PDF.' },
+                { icon: '???', title: 'Legal Documents', description: 'Extract specific exhibits or clauses from legal PDFs for reference.' },
+                { icon: '??', title: 'Study Materials', description: 'Extract specific chapters from textbook PDFs for targeted study.' },
+                { icon: '???', title: 'Separate Invoices', description: 'Split a batch PDF of invoices into individual invoice files.' },
+                { icon: '??', title: 'Email Specific Pages', description: 'Extract and send only the relevant pages without the full document.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

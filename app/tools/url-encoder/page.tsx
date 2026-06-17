@@ -136,16 +136,16 @@ export default function UrlEncoderPage() {
             <h3 id="usecases">When Do You Need URL Encoding?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🔗', title: 'Query Parameters', desc: 'Encode values in URL query strings so special characters like &, =, + are safely passed.' },
-                { icon: '🌐', title: 'API Requests', desc: 'Encode URLs before making fetch() or axios requests to avoid malformed URL errors.' },
-                { icon: '📧', title: 'Email Links', desc: 'Encode mailto: links with subjects and bodies that contain special characters.' },
-                { icon: '🛠️', title: 'Debug Encoded URLs', desc: 'Decode percent-encoded URLs from logs or browser address bars to read them clearly.' },
-                { icon: '📋', title: 'Form Data', desc: 'Encode form field values for application/x-www-form-urlencoded content type.' },
-                { icon: '🔍', title: 'Search Queries', desc: 'Encode search query strings before appending them to Google or internal search URLs.' },
+                { icon: '🔗', title: 'Query Parameters', description: 'Encode values in URL query strings so special characters like &, =, + are safely passed.' },
+                { icon: '🌐', title: 'API Requests', description: 'Encode URLs before making fetch() or axios requests to avoid malformed URL errors.' },
+                { icon: '📧', title: 'Email Links', description: 'Encode mailto: links with subjects and bodies that contain special characters.' },
+                { icon: '🛠️', title: 'Debug Encoded URLs', description: 'Decode percent-encoded URLs from logs or browser address bars to read them clearly.' },
+                { icon: '📋', title: 'Form Data', description: 'Encode form field values for application/x-www-form-urlencoded content type.' },
+                { icon: '🔍', title: 'Search Queries', description: 'Encode search query strings before appending them to Google or internal search URLs.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

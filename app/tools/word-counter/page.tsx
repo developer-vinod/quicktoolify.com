@@ -27,14 +27,14 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: 'How does the word counter work?', a: 'Simply type or paste your text in the box. The counter instantly calculates words, characters, sentences, paragraphs, reading time, and speaking time in real-time.' },
-  { q: 'Is this word counter free?', a: 'Yes, 100% free forever. No signup, no account, no limits. Count as many words as you want.' },
-  { q: 'Does it count characters with or without spaces?', a: 'Both! We show characters with spaces and without spaces separately so you have complete control.' },
-  { q: 'How is reading time calculated?', a: 'Based on the average adult reading speed of 200 words per minute. Speaking time uses 130 words per minute.' },
-  { q: 'Can I use this for SEO content?', a: 'Absolutely. The keyword frequency analysis helps you optimize keyword density. Ideal for blog posts, meta descriptions, and page content.' },
-  { q: 'Does it work for languages other than English?', a: 'The word and character count works for all languages. Keyword analysis is optimized for English content.' },
-  { q: 'Is there a word limit?', a: 'No limit at all. Paste entire documents, books, or any length of text.' },
-  { q: 'Does it save my text?', a: 'Never. All processing happens in your browser. Your text is never sent to any server or stored anywhere.' },
+  { question: 'How does the word counter work?', answer: 'Simply type or paste your text in the box. The counter instantly calculates words, characters, sentences, paragraphs, reading time, and speaking time in real-time.' },
+  { question: 'Is this word counter free?', answer: 'Yes, 100% free forever. No signup, no account, no limits. Count as many words as you want.' },
+  { question: 'Does it count characters with or without spaces?', answer: 'Both! We show characters with spaces and without spaces separately so you have complete control.' },
+  { question: 'How is reading time calculated?', answer: 'Based on the average adult reading speed of 200 words per minute. Speaking time uses 130 words per minute.' },
+  { question: 'Can I use this for SEO content?', answer: 'Absolutely. The keyword frequency analysis helps you optimize keyword density. Ideal for blog posts, meta descriptions, and page content.' },
+  { question: 'Does it work for languages other than English?', answer: 'The word and character count works for all languages. Keyword analysis is optimized for English content.' },
+  { question: 'Is there a word limit?', answer: 'No limit at all. Paste entire documents, books, or any length of text.' },
+  { question: 'Does it save my text?', answer: 'Never. All processing happens in your browser. Your text is never sent to any server or stored anywhere.' },
 ];
 
 const schemas = [
@@ -48,7 +48,7 @@ const schemas = [
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',
-    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
   },
   {
     '@context': 'https://schema.org', '@type': 'HowTo',
@@ -71,12 +71,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Text Case Converter', slug: 'text-case-converter', desc: 'Convert text to uppercase, lowercase, title case instantly.', icon: '🔤', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Remove Duplicate Lines', slug: 'remove-duplicates', desc: 'Remove duplicate lines from any text instantly.', icon: '🧹', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', desc: 'Generate placeholder text for design mockups.', icon: '📝', iconBg: '#ede9fe', iconColor: '#7c3aed' },
-  { name: 'JSON Formatter', slug: 'json-formatter', desc: 'Format and validate JSON data instantly.', icon: '{}', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'URL Encoder/Decoder', slug: 'url-encoder', desc: 'Encode and decode URLs with special characters.', icon: '🔗', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'Hash Generator', slug: 'hash-generator', desc: 'Generate MD5, SHA-1, SHA-256 hash values.', icon: '#', iconBg: '#fee2e2', iconColor: '#ef4444' },
+  { name: 'Text Case Converter', slug: 'text-case-converter', description: 'Convert text to uppercase, lowercase, title case instantly.', icon: '🔤', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Remove Duplicate Lines', slug: 'remove-duplicates', description: 'Remove duplicate lines from any text instantly.', icon: '🧹', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', description: 'Generate placeholder text for design mockups.', icon: '📝', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+  { name: 'JSON Formatter', slug: 'json-formatter', description: 'Format and validate JSON data instantly.', icon: '{}', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'URL Encoder/Decoder', slug: 'url-encoder', description: 'Encode and decode URLs with special characters.', icon: '🔗', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Hash Generator', slug: 'hash-generator', description: 'Generate MD5, SHA-1, SHA-256 hash values.', icon: '#', iconBg: '#fee2e2', iconColor: '#ef4444' },
 ];
 
 export default function WordCounterPage() {
@@ -93,6 +93,7 @@ export default function WordCounterPage() {
           iconBg="#d1fae5"
           iconColor="#10b981"
           title="Word Counter"
+          subtitle="Count Words, Characters, Sentences & Paragraphs Instantly — Free Online"
           description="Count words, characters, sentences & paragraphs instantly. Get reading time, speaking time, and keyword frequency analysis — free, no signup."
           rating={4.9} reviews="12.5K+ Reviews"
         />
@@ -135,15 +136,15 @@ export default function WordCounterPage() {
         <SimpleAdSlots position="middle" />
         <HowItWorks
           steps={[
-            { title: 'Paste Your Text', desc: 'Type or paste any text into the counter box. Supports any language and length.', icon: '📋' },
-            { title: 'Instant Analysis', desc: 'See words, characters, sentences, paragraphs, reading time and keyword frequency in real-time.', icon: '⚡' },
-            { title: 'Optimize Content', desc: 'Use keyword frequency data to optimize your content for SEO and hit your target word count.', icon: '🎯' },
+            { number: '1', title: 'Paste Your Text', description: 'Type or paste any text into the counter box. Supports any language and length.' },
+            { number: '2', title: 'Instant Analysis', description: 'See words, characters, sentences, paragraphs, reading time and keyword frequency in real-time.' },
+            { number: '3', title: 'Optimize Content', description: 'Use keyword frequency data to optimize your content for SEO and hit your target word count.' },
           ]}
         />
         <WhyChoose title="Why Use QuickToolify Word Counter?" features={[{ title: 'Real-Time Counting', description: 'Stats update instantly as you type — no button clicks needed.' }, { title: 'Keyword Analysis', description: 'See top keywords and frequency to optimize SEO content density.' }, { title: 'Reading Time', description: 'Know exactly how long your content takes to read and speak.' }, { title: '100% Private', description: 'Your text never leaves your browser. Zero data storage, zero privacy concerns.' }, { title: 'No Signup', description: 'Start counting immediately. No account, no email, no hassle.' }, { title: 'Unlimited Use', description: 'Count words in documents of any length, as many times as you want.' }]} />
         <SimpleAdSlots position="between" />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
         <CTABanner />
       </ToolLayout>
     </>

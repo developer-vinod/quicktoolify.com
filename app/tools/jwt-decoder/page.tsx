@@ -136,16 +136,16 @@ export default function JwtDecoderPage() {
             <h3 id="usecases">When Do You Need a JWT Decoder?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🔍', title: 'Debug Authentication', desc: 'Inspect JWT tokens from API responses to debug login, auth and session issues.' },
-                { icon: '⏱️', title: 'Check Token Expiry', desc: 'See exactly when a JWT expires and when it was issued — without writing code.' },
-                { icon: '👤', title: 'View User Claims', desc: 'Read sub, email, roles and custom claims embedded in the token payload.' },
-                { icon: '🛠️', title: 'API Development', desc: 'Verify your server is generating JWTs with the correct claims and algorithm.' },
-                { icon: '🔐', title: 'Security Audit', desc: 'Check JWT algorithm (alg), issuer (iss) and audience (aud) for security review.' },
-                { icon: '📋', title: 'Log Analysis', desc: 'Decode JWTs from server logs or network traffic for debugging production issues.' },
+                { icon: '🔍', title: 'Debug Authentication', description: 'Inspect JWT tokens from API responses to debug login, auth and session issues.' },
+                { icon: '⏱️', title: 'Check Token Expiry', description: 'See exactly when a JWT expires and when it was issued — without writing code.' },
+                { icon: '👤', title: 'View User Claims', description: 'Read sub, email, roles and custom claims embedded in the token payload.' },
+                { icon: '🛠️', title: 'API Development', description: 'Verify your server is generating JWTs with the correct claims and algorithm.' },
+                { icon: '🔐', title: 'Security Audit', description: 'Check JWT algorithm (alg), issuer (iss) and audience (aud) for security review.' },
+                { icon: '📋', title: 'Log Analysis', description: 'Decode JWTs from server logs or network traffic for debugging production issues.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

@@ -122,16 +122,16 @@ export default function ImageToPdfPage() {
             <h3 id="usecases">When Do You Need Image to PDF?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Official Documents', desc: 'Many government forms require documents as PDF. Convert your JPG scan to PDF instantly.' },
-                { icon: '???', title: 'Print Ready', desc: 'PDF is the standard format for printing. Convert photos to PDF for professional print quality.' },
-                { icon: '??', title: 'Email Sharing', desc: 'PDF attachments are universally accepted and look professional on any device.' },
-                { icon: '???', title: 'E-commerce', desc: 'Create product catalogs by converting product images to PDF documents.' },
-                { icon: '??', title: 'Portfolio', desc: 'Convert design screenshots or artwork to PDF for professional portfolio sharing.' },
-                { icon: '??', title: 'Business Reports', desc: 'Embed images into PDF reports for presentations and client deliverables.' },
+                { icon: '??', title: 'Official Documents', description: 'Many government forms require documents as PDF. Convert your JPG scan to PDF instantly.' },
+                { icon: '???', title: 'Print Ready', description: 'PDF is the standard format for printing. Convert photos to PDF for professional print quality.' },
+                { icon: '??', title: 'Email Sharing', description: 'PDF attachments are universally accepted and look professional on any device.' },
+                { icon: '???', title: 'E-commerce', description: 'Create product catalogs by converting product images to PDF documents.' },
+                { icon: '??', title: 'Portfolio', description: 'Convert design screenshots or artwork to PDF for professional portfolio sharing.' },
+                { icon: '??', title: 'Business Reports', description: 'Embed images into PDF reports for presentations and client deliverables.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

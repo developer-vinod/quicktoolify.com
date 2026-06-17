@@ -96,16 +96,16 @@ export default function PdfToExcelPage() {
             <h3>When Do You Need PDF to Excel?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '📊', title: 'Financial Reports', desc: 'Extract financial data from PDF reports into Excel for analysis.' },
-                { icon: '📋', title: 'Invoice Data', desc: 'Extract invoice line items from PDF invoices to Excel spreadsheets.' },
-                { icon: '📈', title: 'Data Analysis', desc: 'Convert PDF data tables to Excel for charts, formulas and analysis.' },
-                { icon: '🏢', title: 'Business Reports', desc: 'Extract business metrics and KPIs from PDF reports to Excel.' },
-                { icon: '🔬', title: 'Research Data', desc: 'Convert PDF research data tables to Excel for statistical analysis.' },
-                { icon: '📦', title: 'Inventory Lists', desc: 'Extract product or inventory lists from PDF catalogs to Excel.' },
+                { icon: '📊', title: 'Financial Reports', description: 'Extract financial data from PDF reports into Excel for analysis.' },
+                { icon: '📋', title: 'Invoice Data', description: 'Extract invoice line items from PDF invoices to Excel spreadsheets.' },
+                { icon: '📈', title: 'Data Analysis', description: 'Convert PDF data tables to Excel for charts, formulas and analysis.' },
+                { icon: '🏢', title: 'Business Reports', description: 'Extract business metrics and KPIs from PDF reports to Excel.' },
+                { icon: '🔬', title: 'Research Data', description: 'Convert PDF research data tables to Excel for statistical analysis.' },
+                { icon: '📦', title: 'Inventory Lists', description: 'Extract product or inventory lists from PDF catalogs to Excel.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

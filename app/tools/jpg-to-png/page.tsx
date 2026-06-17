@@ -335,18 +335,18 @@ export default function JpgToPngPage() {
             <h3 id="usecases">When Should You Convert JPG to PNG?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Logo & Branding', desc: 'Need a transparent logo? Convert JPG ? PNG ? remove background.' },
-                { icon: '??', title: 'Web Development', desc: 'PNG for UI screenshots, icons and images requiring transparency.' },
-                { icon: '??', title: 'App Design', desc: 'App icons and UI elements need PNG for alpha channel support.' },
-                { icon: '???', title: 'Print & Publishing', desc: 'PNG preserves full quality for high-resolution print design.' },
-                { icon: '??', title: 'Presentations', desc: 'PowerPoint & Google Slides work better with PNG transparency.' },
-                { icon: '???', title: 'E-commerce', desc: 'Product images on white/transparent background need PNG format.' },
+                { icon: '??', title: 'Logo & Branding', description: 'Need a transparent logo? Convert JPG ? PNG ? remove background.' },
+                { icon: '??', title: 'Web Development', description: 'PNG for UI screenshots, icons and images requiring transparency.' },
+                { icon: '??', title: 'App Design', description: 'App icons and UI elements need PNG for alpha channel support.' },
+                { icon: '???', title: 'Print & Publishing', description: 'PNG preserves full quality for high-resolution print design.' },
+                { icon: '??', title: 'Presentations', description: 'PowerPoint & Google Slides work better with PNG transparency.' },
+                { icon: '???', title: 'E-commerce', description: 'Product images on white/transparent background need PNG format.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
                   <div>
                     <strong>{uc.title}</strong>
-                    <p>{uc.desc}</p>
+                    <p>{uc.description}</p>
                   </div>
                 </div>
               ))}

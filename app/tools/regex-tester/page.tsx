@@ -76,13 +76,13 @@ export default function RegexTesterPage() {
             <h3>Common Regex Patterns You Can Test</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '📧', title: 'Email Validation', desc: 'Test email address regex patterns to validate user input in forms and APIs.' },
-                { icon: '🔗', title: 'URL Matching', desc: 'Match HTTP and HTTPS URLs from text content, log files or user input.' },
-                { icon: '📞', title: 'Phone Numbers', desc: 'Validate US/international phone number formats in contact forms.' },
-                { icon: '🌐', title: 'IP Addresses', desc: 'Match IPv4 addresses in server logs, config files or network data.' },
-                { icon: '📅', title: 'Date Formats', desc: 'Parse MM/DD/YYYY, YYYY-MM-DD and other date formats from text.' },
-                { icon: '🎨', title: 'Hex Colors', desc: 'Extract hex color codes like #FF5733 from CSS or design files.' },
-              ].map((uc, i) => <div key={i} className="j2p-usecase-card"><span className="j2p-uc-icon">{uc.icon}</span><div><strong>{uc.title}</strong><p>{uc.desc}</p></div></div>)}
+                { icon: '📧', title: 'Email Validation', description: 'Test email address regex patterns to validate user input in forms and APIs.' },
+                { icon: '🔗', title: 'URL Matching', description: 'Match HTTP and HTTPS URLs from text content, log files or user input.' },
+                { icon: '📞', title: 'Phone Numbers', description: 'Validate US/international phone number formats in contact forms.' },
+                { icon: '🌐', title: 'IP Addresses', description: 'Match IPv4 addresses in server logs, config files or network data.' },
+                { icon: '📅', title: 'Date Formats', description: 'Parse MM/DD/YYYY, YYYY-MM-DD and other date formats from text.' },
+                { icon: '🎨', title: 'Hex Colors', description: 'Extract hex color codes like #FF5733 from CSS or design files.' },
+              ].map((uc, i) => <div key={i} className="j2p-usecase-card"><span className="j2p-uc-icon">{uc.icon}</span><div><strong>{uc.title}</strong><p>{uc.description}</p></div></div>)}
             </div>
           </div>
         </section>

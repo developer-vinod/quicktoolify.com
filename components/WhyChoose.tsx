@@ -6,8 +6,15 @@ interface Feature {
 
 interface WhyChooseProps {
   title: string
-  features: Feature[]
+  features?: Feature[]
 }
+
+const defaultFeatures: Feature[] = [
+  { title: 'Fast results', description: 'See the benefits immediately with a clean, easy-to-use section.' },
+  { title: 'Trusted experience', description: 'Built for free tools with privacy-first browser-based processing.' },
+  { title: 'Optimized for all users', description: 'Designed for good performance, accessibility, and mobile screens.' },
+  { title: 'Instant downloads', description: 'Get your work in seconds with no signup or waiting.' },
+]
 
 const defaultIcons = [
   <svg key="ai" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2">
@@ -33,11 +40,12 @@ const defaultIcons = [
 const iconBgs = ['#ede9fe', '#dbeafe', '#dcfce7', '#ffedd5']
 
 export default function WhyChoose({ title, features }: WhyChooseProps) {
+  const items = features ?? defaultFeatures
   return (
     <section className="wc-section">
       <h2 className="wc-title">{title}</h2>
       <div className="wc-grid">
-        {features.map((feature, i) => (
+        {items.map((feature, i) => (
           <div key={i} className="wc-card">
             <div className="wc-icon" style={{ background: iconBgs[i % iconBgs.length] }}>
               {feature.icon ?? defaultIcons[i % defaultIcons.length]}

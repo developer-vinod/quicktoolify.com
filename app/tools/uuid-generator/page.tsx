@@ -80,13 +80,13 @@ export default function UuidGeneratorPage() {
             <h3>UUID v4 vs UUID v1 — Which to Use?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🎲', title: 'UUID v4 — Random', desc: 'Generated using cryptographic randomness. No timestamp, no machine info. Best for most use cases.' },
-                { icon: '⏱️', title: 'UUID v1 — Time-based', desc: 'Encodes current timestamp. Sequential UUIDs, better for time-ordered databases.' },
-                { icon: '🗄️', title: 'Database Primary Keys', desc: 'Use UUIDs as table primary keys for distributed systems without ID coordination.' },
-                { icon: '🔗', title: 'API Resource IDs', desc: 'UUIDs as REST API resource identifiers prevent enumeration attacks.' },
-                { icon: '🪪', title: 'Session Tokens', desc: 'Generate unique session IDs that cannot be guessed or predicted.' },
-                { icon: '📦', title: 'File Naming', desc: 'Use UUID as unique filenames to avoid collisions in file storage systems.' },
-              ].map((uc, i) => <div key={i} className="j2p-usecase-card"><span className="j2p-uc-icon">{uc.icon}</span><div><strong>{uc.title}</strong><p>{uc.desc}</p></div></div>)}
+                { icon: '🎲', title: 'UUID v4 — Random', description: 'Generated using cryptographic randomness. No timestamp, no machine info. Best for most use cases.' },
+                { icon: '⏱️', title: 'UUID v1 — Time-based', description: 'Encodes current timestamp. Sequential UUIDs, better for time-ordered databases.' },
+                { icon: '🗄️', title: 'Database Primary Keys', description: 'Use UUIDs as table primary keys for distributed systems without ID coordination.' },
+                { icon: '🔗', title: 'API Resource IDs', description: 'UUIDs as REST API resource identifiers prevent enumeration attacks.' },
+                { icon: '🪪', title: 'Session Tokens', description: 'Generate unique session IDs that cannot be guessed or predicted.' },
+                { icon: '📦', title: 'File Naming', description: 'Use UUID as unique filenames to avoid collisions in file storage systems.' },
+              ].map((uc, i) => <div key={i} className="j2p-usecase-card"><span className="j2p-uc-icon">{uc.icon}</span><div><strong>{uc.title}</strong><p>{uc.description}</p></div></div>)}
             </div>
           </div>
         </section>

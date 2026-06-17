@@ -76,13 +76,13 @@ export default function HashGeneratorPage() {
             <h3>When Do You Need a Hash Generator?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '✅', title: 'File Integrity Check', desc: 'Verify downloaded files are not corrupted or tampered by comparing MD5/SHA-256 checksums.' },
-                { icon: '🔐', title: 'Password Hashing', desc: 'Generate test hashes for development. Use SHA-256+ for understanding hash-based auth.' },
-                { icon: '🔍', title: 'Data Fingerprinting', desc: 'Create unique fingerprints for data deduplication and change detection.' },
-                { icon: '📜', title: 'Digital Signatures', desc: 'SHA-256 and SHA-512 are used in digital certificate signing and verification.' },
-                { icon: '₿', title: 'Blockchain / Crypto', desc: 'Bitcoin uses SHA-256 for proof-of-work. Learn how blockchain hashing works.' },
-                { icon: '🛡️', title: 'Security Testing', desc: 'Test your security implementations by comparing expected vs actual hash outputs.' },
-              ].map((uc, i) => <div key={i} className="j2p-usecase-card"><span className="j2p-uc-icon">{uc.icon}</span><div><strong>{uc.title}</strong><p>{uc.desc}</p></div></div>)}
+                { icon: '✅', title: 'File Integrity Check', description: 'Verify downloaded files are not corrupted or tampered by comparing MD5/SHA-256 checksums.' },
+                { icon: '🔐', title: 'Password Hashing', description: 'Generate test hashes for development. Use SHA-256+ for understanding hash-based auth.' },
+                { icon: '🔍', title: 'Data Fingerprinting', description: 'Create unique fingerprints for data deduplication and change detection.' },
+                { icon: '📜', title: 'Digital Signatures', description: 'SHA-256 and SHA-512 are used in digital certificate signing and verification.' },
+                { icon: '₿', title: 'Blockchain / Crypto', description: 'Bitcoin uses SHA-256 for proof-of-work. Learn how blockchain hashing works.' },
+                { icon: '🛡️', title: 'Security Testing', description: 'Test your security implementations by comparing expected vs actual hash outputs.' },
+              ].map((uc, i) => <div key={i} className="j2p-usecase-card"><span className="j2p-uc-icon">{uc.icon}</span><div><strong>{uc.title}</strong><p>{uc.description}</p></div></div>)}
             </div>
             <h3>MD5 vs SHA-1 vs SHA-256 vs SHA-512 — Which to Use?</h3>
             <div className="j2p-compare-table" role="table">

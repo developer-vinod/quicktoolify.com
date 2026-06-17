@@ -109,16 +109,16 @@ export default function MergePdfPage() {
             <h3>When Do You Need to Merge PDFs?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Combine Reports', desc: 'Merge multiple report pages or chapters into one complete PDF document.' },
-                { icon: '??', title: 'Business Documents', desc: 'Combine invoices, contracts, proposals and attachments into one file.' },
-                { icon: '??', title: 'Academic Papers', desc: 'Merge research chapters, bibliography and appendices into one PDF.' },
-                { icon: '???', title: 'Portfolio', desc: 'Combine multiple PDF portfolio pages into a single shareable document.' },
-                { icon: '???', title: 'Legal Documents', desc: 'Merge exhibits, agreements and supporting documents for legal filings.' },
-                { icon: '??', title: 'Email Attachment', desc: 'Combine multiple PDFs into one to send as a single email attachment.' },
+                { icon: '??', title: 'Combine Reports', description: 'Merge multiple report pages or chapters into one complete PDF document.' },
+                { icon: '??', title: 'Business Documents', description: 'Combine invoices, contracts, proposals and attachments into one file.' },
+                { icon: '??', title: 'Academic Papers', description: 'Merge research chapters, bibliography and appendices into one PDF.' },
+                { icon: '???', title: 'Portfolio', description: 'Combine multiple PDF portfolio pages into a single shareable document.' },
+                { icon: '???', title: 'Legal Documents', description: 'Merge exhibits, agreements and supporting documents for legal filings.' },
+                { icon: '??', title: 'Email Attachment', description: 'Combine multiple PDFs into one to send as a single email attachment.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

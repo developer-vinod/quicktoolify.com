@@ -106,16 +106,16 @@ export default function AiPhotoEnhancerPage() {
             <h3 id="usecases">When to Use AI Photo Enhancer</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '📷', title: 'Old Photos',         desc: 'Restore old, scanned, or low-resolution photos to sharper, cleaner versions.' },
-                { icon: '🤳', title: 'Blurry Selfies',     desc: 'Fix slightly blurry or out-of-focus smartphone photos.' },
-                { icon: '🛍️', title: 'Product Photos',    desc: 'Improve quality of low-res product images for e-commerce listings.' },
-                { icon: '👤', title: 'Profile Photos',     desc: 'Enhance portrait photos for professional profiles and resumes.' },
-                { icon: '🖨️', title: 'Print Quality',     desc: 'Boost resolution before printing to avoid pixelation.' },
-                { icon: '📰', title: 'Scanned Documents',  desc: 'Sharpen scanned documents and images for better readability.' },
+                { icon: '📷', title: 'Old Photos',         description: 'Restore old, scanned, or low-resolution photos to sharper, cleaner versions.' },
+                { icon: '🤳', title: 'Blurry Selfies',     description: 'Fix slightly blurry or out-of-focus smartphone photos.' },
+                { icon: '🛍️', title: 'Product Photos',    description: 'Improve quality of low-res product images for e-commerce listings.' },
+                { icon: '👤', title: 'Profile Photos',     description: 'Enhance portrait photos for professional profiles and resumes.' },
+                { icon: '🖨️', title: 'Print Quality',     description: 'Boost resolution before printing to avoid pixelation.' },
+                { icon: '📰', title: 'Scanned Documents',  description: 'Sharpen scanned documents and images for better readability.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
-                  <div><strong>{uc.title}</strong><p>{uc.desc}</p></div>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
                 </div>
               ))}
             </div>

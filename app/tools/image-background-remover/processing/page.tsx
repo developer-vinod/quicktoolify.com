@@ -328,15 +328,15 @@ export default function ProcessingPage() {
           <h2 className="proc-why-title">Why Users Trust <span className="proc-why-purple">QuickToolify</span></h2>
           <div className="proc-why-grid">
             {[
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, bg: '#ede9fe', title: 'remove.bg API Quality', desc: 'Industry-leading AI for the sharpest, cleanest edge detection available.' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, bg: '#dbeafe', title: 'Lightning Fast', desc: 'Cloud AI processes your image in seconds, not minutes.' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, bg: '#dcfce7', title: 'Secure & Private', desc: 'Images are processed and immediately discarded. Never stored.' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>, bg: '#ffedd5', title: 'Works on Any Device', desc: 'Desktop, tablet, or mobile — we\'ve got you covered.' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, bg: '#ede9fe', title: 'remove.bg API Quality', description: 'Industry-leading AI for the sharpest, cleanest edge detection available.' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, bg: '#dbeafe', title: 'Lightning Fast', description: 'Cloud AI processes your image in seconds, not minutes.' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, bg: '#dcfce7', title: 'Secure & Private', description: 'Images are processed and immediately discarded. Never stored.' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>, bg: '#ffedd5', title: 'Works on Any Device', description: 'Desktop, tablet, or mobile — we\'ve got you covered.' },
             ].map((item, i) => (
               <div key={i} className="proc-why-card">
                 <div className="proc-why-icon" style={{ background: item.bg }}>{item.icon}</div>
                 <h4>{item.title}</h4>
-                <p>{item.desc}</p>
+                <p>{item.description}</p>
               </div>
             ))}
           </div>
