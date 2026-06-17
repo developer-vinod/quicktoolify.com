@@ -1526,11 +1526,11 @@ button, input { font: inherit; }
 
 /* On wide screens (1600px+): position naturally outside content */
 @media (min-width: 1600px) {
-  /* Use container width (1240px) to compute side spacing more reliably
-     fallback to older calc for extreme layouts. This places ads ~170-180px
-     outside the centered content area so they don't overlap main content. */
-  .sticky-left-ad  { left: calc((100% - 1240px)/2 - 180px); }
-  .sticky-right-ad { right: calc((100% - 1240px)/2 - 180px); }
+  /* Clamp the computed offset so skyscrapers never go off-screen.
+     Preferred offset is computed from a centered container width (1240px),
+     but we force a reasonable min/max using clamp(). */
+  .sticky-left-ad  { left: clamp(12px, calc((100% - 1240px)/2 - 180px), 260px); }
+  .sticky-right-ad { right: clamp(12px, calc((100% - 1240px)/2 - 180px), 260px); }
 }
 
 /* On very small screens only — hide to avoid covering content */
