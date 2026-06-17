@@ -39,9 +39,9 @@ const AD_CONFIG: Record<AdType, {
 export default function ToolAdSlots({ type, className = '' }: ToolAdSlotsProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const loaded  = useRef(false)
+  const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
 
   useEffect(() => {
-    const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
     if (!SHOULD_LOAD_ADS) return
 
     const wrap = wrapRef.current
@@ -105,7 +105,16 @@ export default function ToolAdSlots({ type, className = '' }: ToolAdSlotsProps) 
         ref={wrapRef}
         className="tad-container"
         style={{ minHeight: AD_CONFIG[type].height }}
-      />
+      >
+        {!SHOULD_LOAD_ADS && (
+          <div className="tad-placeholder" style={{width: AD_CONFIG[type].width || '100%', height: AD_CONFIG[type].height, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b', background: '#f8f9fc', borderRadius: 8}}>
+            <div style={{textAlign: 'center'}}>
+              <div style={{fontWeight:600}}>Advertisement</div>
+              <div style={{fontSize:12, color:'#94a3b8'}}>Ads are disabled in this environment</div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

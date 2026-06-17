@@ -52,17 +52,31 @@ export default function StickySkyscraper() {
 
   return (
     <>
-      {/* If ads are disabled this component returns empty (no markup) because
-          ad creatives may inject intrusive popups/NSFW content. The injection
-          logic already guards on the runtime flag; returning empty keeps the
-          DOM clean in dev/staging. */}
       <div className="sky-wrap sky-left" aria-hidden="true">
         <p className="sky-label">Ad</p>
-        <div ref={leftRef} className="sky-container" />
+        <div ref={leftRef} className="sky-container">
+          {(! (typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
+            <div className="sky-placeholder" style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#64748b', borderRadius:8}}>
+              <div style={{textAlign:'center'}}>
+                <div style={{fontWeight:600}}>Ad space</div>
+                <div style={{fontSize:12, color:'#94a3b8'}}>Enable ads for live creatives</div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
       <div className="sky-wrap sky-right" aria-hidden="true">
         <p className="sky-label">Ad</p>
-        <div ref={rightRef} className="sky-container" />
+        <div ref={rightRef} className="sky-container">
+          {(! (typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
+            <div className="sky-placeholder" style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#64748b', borderRadius:8}}>
+              <div style={{textAlign:'center'}}>
+                <div style={{fontWeight:600}}>Ad space</div>
+                <div style={{fontSize:12, color:'#94a3b8'}}>Enable ads for live creatives</div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </>
   )

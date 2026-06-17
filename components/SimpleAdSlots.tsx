@@ -12,6 +12,7 @@ interface SimpleAdSlotsProps {
 export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const loaded  = useRef(false)
+  const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
 
   useEffect(() => {
     const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
@@ -36,6 +37,8 @@ export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
       wrap.appendChild(s)
     }
 
+    if (!SHOULD_LOAD_ADS) return
+
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver(
         ([entry]) => { if (entry.isIntersecting) { inject(); obs.disconnect() } },
@@ -55,7 +58,16 @@ export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
         ref={wrapRef}
         className="simple-ad-native-box"
         style={{ minHeight: 100 }}
-      />
+      >
+        {!SHOULD_LOAD_ADS && (
+          <div className="simple-ad-placeholder" style={{width:'100%', height:100, display:'flex', alignItems:'center', justifyContent:'center', color:'#64748b', background:'#f8f9fc', borderRadius:8}}>
+            <div style={{textAlign:'center'}}>
+              <div style={{fontWeight:600}}>Sponsored</div>
+              <div style={{fontSize:12, color:'#94a3b8'}}>Ads disabled in this environment</div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

@@ -17,8 +17,19 @@ export default function SidebarFixedAd() {
     const wrap = wrapRef.current
     if (!wrap || loaded.current) return
     if (!SHOULD_LOAD_ADS) {
-      // In dev or when ads are disabled, show the blocked/fallback message.
-      setBlocked(true)
+      // In dev/staging show a neutral placeholder box (keeps layout stable)
+      setBlocked(false)
+      const placeholder = document.createElement('div')
+      placeholder.style.width = '100%'
+      placeholder.style.height = '100%'
+      placeholder.style.display = 'flex'
+      placeholder.style.alignItems = 'center'
+      placeholder.style.justifyContent = 'center'
+      placeholder.style.background = '#f8f9fc'
+      placeholder.style.color = '#64748b'
+      placeholder.style.borderRadius = '8px'
+      placeholder.innerHTML = `<div style="text-align:center"><div style='font-weight:600'>Ad space</div><div style='font-size:12px;color:#94a3b8'>Enable ads in production to load live creatives</div></div>`
+      wrap.appendChild(placeholder)
       return
     }
     loaded.current = true
