@@ -1,0 +1,119 @@
+import { Metadata } from 'next'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import SvgPngClient from './SvgPngClient'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import FAQ from '@/components/FAQ'
+import CTABanner from '@/components/CTABanner'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import Link from 'next/link'
+
+const SITE = 'https://quicktoolify.com'
+const TOOL = `${SITE}/tools/svg-to-png`
+
+export const metadata: Metadata = {
+  title: 'SVG to PNG & PNG to SVG Converter — Free Vector to Raster | QuickToolify',
+  description:
+    'Convert SVG to PNG or PNG to SVG online free. High-quality vector ↔ raster conversion. No upload, browser-based, instant results. Perfect for web designers and developers.',
+  keywords: 'svg to png, png to svg, convert svg to png, vector to raster, svg to png converter, png to svg converter, free svg converter',
+  openGraph: {
+    title: 'SVG to PNG & PNG to SVG Converter — Free Online',
+    description: 'Bidirectional SVG ↔ PNG conversion. No uploads, instant browser-based conversion for web designers.',
+    url: TOOL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    locale: 'en_US',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'SVG PNG Converter' }],
+  },
+  alternates: { canonical: TOOL },
+  robots: { index: true, follow: true },
+}
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'SVG to PNG & PNG to SVG Converter',
+  description: 'Free bidirectional converter for SVG and PNG files. Convert vector graphics to raster or vice versa instantly in your browser.',
+  url: TOOL,
+  applicationCategory: 'GraphicsApplication',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  featureList: ['SVG to PNG conversion', 'PNG to SVG conversion', 'High-quality output', 'No upload required', 'Browser-based'],
+}
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How do I convert SVG to PNG?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Upload your SVG file using our free converter. Set your desired scale/resolution and click Convert. Your PNG downloads instantly — no signup needed.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I convert PNG to SVG?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes! Switch to PNG to SVG mode in the converter, upload your PNG, and click Convert. The tool traces the image and outputs a vector SVG file.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the difference between SVG and PNG?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'SVG is vector (scalable, perfect for logos). PNG is raster (fixed size, better for photos). Use SVG for design assets, PNG for web imagery.',
+      },
+    },
+  ],
+}
+
+export default function SvgToPngPage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+
+      <ToolLayout activeCategorySlug="design-tools">
+        <ToolHeader
+          title="SVG to PNG & PNG to SVG Converter"
+          subtitle="Bidirectional Vector ↔ Raster Conversion — Free & Instant"
+          description="Convert SVG to PNG or PNG to SVG directly in your browser. No uploads, no signup, 100% private and fast."
+          rating={4.9}
+          reviews="3.2K+ Reviews"
+          category="Design Tools"
+          categorySlug="design-tools"
+          slug="svg-to-png"
+          iconBg="#ede9fe"
+          iconColor="#8b5cf6"
+        />
+
+        <SimpleAdSlots position="top" />
+
+        <SvgPngClient />
+
+        <SimpleAdSlots position="between" />
+
+        <HowItWorks
+          title="Convert SVG ↔ PNG in 3 Steps"
+          subtitle="Instant vector and raster conversion"
+          steps={[
+            { number: '1', title: 'Upload File', description: 'Choose SVG or PNG file from your computer.' },
+            { number: '2', title: 'Set Options', description: 'For SVG→PNG, adjust scale resolution. For PNG→SVG, select tracing quality.' },
+            { number: '3', title: 'Download', description: 'Your converted file downloads instantly — no signup or watermark.' },
+          ]}
+        />
+
+        <WhyChoose />
+        <RelatedTools title="More Design Tools" tools={[{ name: 'Image Compressor', slug: 'image-compressor' }, { name: 'Image Background Remover', slug: 'image-background-remover' }]} />
+        <FAQ title="SVG PNG Converter FAQ" />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  )
+}
