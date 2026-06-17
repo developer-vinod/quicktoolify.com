@@ -1,0 +1,133 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import MetaTagAnalyzerClient from './MetaTagAnalyzerClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/meta-tag-analyzer`;
+
+export const metadata: Metadata = {
+  title: 'Meta Tag Analyzer — SEO Title & Description Checker Free',
+  description: 'Analyze your page title, meta description, keywords and tags. Get instant SEO suggestions with a free meta tag analyzer.',
+  keywords: 'meta tag analyzer, seo title checker, meta description checker, free seo audit, on-page seo tool',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'Meta Tag Analyzer — Free SEO Tag Checker | QuickToolify',
+    description: 'Analyze and improve your page title, description, and keywords for better search visibility.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Meta Tag Analyzer — Free SEO Tag Checker',
+    description: 'Instantly audit page titles, meta descriptions and keyword tags for SEO performance.',
+  },
+  robots: { index: true, follow: true },
+};
+
+const faqs = [
+  { question: 'What is a meta tag analyzer?', answer: 'A meta tag analyzer checks your page title, description, and keyword tags to make sure they are optimized for search engines and click-through rate.' },
+  { question: 'How long should my meta title and description be?', answer: 'Aim for 50-60 characters for titles and 150-160 characters for descriptions. This keeps your text from being truncated in search results.' },
+  { question: 'Why are meta tags important for SEO?', answer: 'Meta tags help search engines understand your page content and influence how your page appears in search results. Well-written tags also improve click-through rates.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Meta Tag Analyzer',
+    applicationCategory: 'SEOApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Analyze page titles, meta descriptions, and SEO tag quality with a free online tool.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
+  },
+];
+
+export default function MetaTagAnalyzerPage() {
+  return (
+    <>
+      {schemas.map((schema, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
+      <ToolLayout activeCategorySlug="seo-tools">
+        <ToolHeader
+          title="Meta Tag Analyzer"
+          subtitle="Audit Page Titles, Descriptions & SEO Tags Instantly"
+          description="Check meta title length, meta description length, keyword tags and SEO quality with a fast, free analyzer."
+          rating={4.8}
+          reviews="1.8K+ Reviews"
+          category="SEO Tools"
+          categorySlug="seo-tools"
+          slug="meta-tag-analyzer"
+          iconBg="#ede9fe"
+          iconColor="#7c3aed"
+        />
+
+        <SimpleAdSlots position="top" />
+        <MetaTagAnalyzerClient />
+        <SimpleAdSlots position="between" />
+
+        <section className="tool-seo-section">
+          <div className="tool-seo-inner">
+            <h2>Optimize Your Meta Tags for Higher CTR</h2>
+            <p>Meta tags are the first thing users and search engines see in search results. Our <strong>Meta Tag Analyzer</strong> helps you write attention-grabbing titles and descriptions while keeping them within optimal length limits. Use it to improve search result appearance, avoid truncation, and increase click-through rate.</p>
+
+            <h3>What the analyzer checks</h3>
+            <ul>
+              <li>Title length and character count</li>
+              <li>Meta description length and readability</li>
+              <li>Keyword tag completeness and relevance</li>
+              <li>Common SEO issues like missing values or duplicate tags</li>
+            </ul>
+
+            <h3>How meta tags impact search performance</h3>
+            <p>Search engines use meta titles and descriptions to understand page context. Accurate, compelling tags can improve organic rankings and drive more clicks compared to generic descriptions. This tool gives you immediate feedback to refine your SEO metadata.</p>
+          </div>
+        </section>
+
+        <SimpleAdSlots position="middle" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Enter Page Metadata', description: 'Paste your title, description, and keyword tags into the analyzer.' },
+            { number: '2', title: 'Review the quality score', description: 'See instant feedback on length, clarity, and SEO best practices.' },
+            { number: '3', title: 'Copy improved tags', description: 'Use the suggested tags on your website or CMS for better search performance.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use the Meta Tag Analyzer?"
+          features={[
+            { title: 'Faster SEO audits', description: 'Check all meta tag issues in seconds without manual counting.' },
+            { title: 'Better search snippets', description: 'Write titles and descriptions that show clearly in Google search.' },
+            { title: 'Improved CTR', description: 'Get higher click-through rates with compelling, optimized tags.' },
+          ]}
+        />
+
+        <SimpleAdSlots position="between" />
+        <FAQ faqs={faqs} />
+        <RelatedTools
+          title="Related SEO Tools"
+          tools={[
+            { name: 'Meta Description Writer', slug: 'meta-description-writer', description: 'Generate high-converting meta descriptions instantly.', icon: '✍️', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+            { name: 'SERP Preview', slug: 'serp-preview', description: 'Preview your search result snippet before publishing.', icon: '🔍', iconBg: '#dbeafe', iconColor: '#2563eb' },
+            { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword usage and density in your content.', icon: '📊', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+          ]}
+        />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}
