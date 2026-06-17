@@ -75,9 +75,13 @@ export default function EpubPdfConverterPage() {
           ]}
         />
 
-        <WhyChoose />
-        <RelatedTools title="More Conversion Tools" tools={[{ name: 'PDF to Image', slug: 'pdf-to-image' }, { name: 'Image to PDF', slug: 'image-to-pdf' }]} />
-        <FAQ />
+        <WhyChoose title="Why QuickToolify EPUB PDF Converter is #1" />
+        <RelatedTools title="More Conversion Tools" tools={[{ name: 'PDF to Image', description: 'Convert PDF pages to images', slug: 'pdf-to-image' }, { name: 'Image to PDF', description: 'Convert images to PDF', slug: 'image-to-pdf' }]} />
+        <FAQ title="EPUB PDF Converter FAQ" subtitle="Common questions about e-book conversion" faqs={[
+          { question: 'How do I convert EPUB to PDF?', answer: 'Upload your EPUB file and click Convert. The tool creates a PDF in your browser instantly.' },
+          { question: 'What e-readers support EPUB?', answer: 'EPUB is supported by most e-readers including Kindle, Kobo, Apple Books, and all major apps.' },
+          { question: 'Is there a file size limit?', answer: 'The maximum file size is 100MB, which covers most e-books.' },
+        ]} />
         <CTABanner />
       </ToolLayout>
     </>

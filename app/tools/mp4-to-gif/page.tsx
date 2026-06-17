@@ -75,9 +75,13 @@ export default function Mp4ToGifPage() {
           ]}
         />
 
-        <WhyChoose />
-        <RelatedTools title="More Video Tools" tools={[{ name: 'Video to MP3', slug: 'video-to-mp3' }, { name: 'YouTube Downloader', slug: 'youtube-downloader' }]} />
-        <FAQ />
+        <WhyChoose title="Why QuickToolify MP4 to GIF Converter is #1" />
+        <RelatedTools title="More Video Tools" tools={[{ name: 'Video to MP3', description: 'Extract MP3 audio from video', slug: 'video-to-mp3' }, { name: 'YouTube Downloader', description: 'Download videos from YouTube', slug: 'youtube-downloader' }]} />
+        <FAQ title="MP4 to GIF Converter FAQ" subtitle="Common questions about video to GIF conversion" faqs={[
+          { question: 'How do I convert an MP4 to GIF?', answer: 'Upload your MP4 file, adjust FPS and quality settings, then click Convert. Your GIF downloads instantly.' },
+          { question: 'What FPS should I use for smooth animation?', answer: 'Use 10-15 FPS for smooth playback. Higher FPS creates larger files but smoother animation.' },
+          { question: 'Why is my GIF file large?', answer: 'GIF quality and FPS affect file size. Lower quality or FPS settings create smaller files.' },
+        ]} />
         <CTABanner />
       </ToolLayout>
     </>

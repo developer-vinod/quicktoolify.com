@@ -75,9 +75,13 @@ export default function CsvExcelConverterPage() {
           ]}
         />
 
-        <WhyChoose />
-        <RelatedTools title="More Conversion Tools" tools={[{ name: 'PDF to Excel', slug: 'pdf-to-excel' }, { name: 'JSON Formatter', slug: 'json-formatter' }]} />
-        <FAQ />
+        <WhyChoose title="Why QuickToolify CSV Excel Converter is #1" />
+        <RelatedTools title="More Conversion Tools" tools={[{ name: 'PDF to Excel', description: 'Convert PDF to Excel spreadsheet', slug: 'pdf-to-excel' }, { name: 'JSON Formatter', description: 'Format and validate JSON', slug: 'json-formatter' }]} />
+        <FAQ title="CSV Excel Converter FAQ" subtitle="Common questions about CSV and Excel conversion" faqs={[
+          { question: 'How do I convert CSV to Excel?', answer: 'Upload your CSV file, select the correct delimiter, and click Convert. Your Excel file downloads instantly.' },
+          { question: 'What delimiters does the converter support?', answer: 'We support comma, semicolon, tab, and pipe delimiters. Choose the correct one for your CSV file.' },
+          { question: 'Is there a file size limit?', answer: 'File size limit is 50MB. Most spreadsheet files are well under this limit.' },
+        ]} />
         <CTABanner />
       </ToolLayout>
     </>
