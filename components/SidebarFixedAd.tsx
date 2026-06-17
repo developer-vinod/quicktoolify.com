@@ -1,5 +1,6 @@
 "use client"
 import { useEffect, useRef, useState } from 'react'
+import { isAdsEnabled } from './adHelpers'
 
 /**
  * SidebarFixedAd — 300x250 ad in fixed position
@@ -12,7 +13,7 @@ export default function SidebarFixedAd() {
   const [blocked, setBlocked] = useState(false)
 
   useEffect(() => {
-    const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
+    const SHOULD_LOAD_ADS = isAdsEnabled()
 
     const wrap = wrapRef.current
     if (!wrap || loaded.current) return

@@ -8,7 +8,7 @@ export default function StickySkyscraper() {
   const rightLoaded = useRef(false)
 
   useEffect(() => {
-    const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
+    const SHOULD_LOAD_ADS = isAdsEnabled()
 
     const inject = (
       el: HTMLDivElement | null,

@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import { isAdsEnabled } from './adHelpers'
 
 interface SimpleAdSlotsProps {
   position: 'top' | 'middle' | 'bottom' | 'between'
@@ -12,7 +13,7 @@ interface SimpleAdSlotsProps {
 export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const loaded  = useRef(false)
-  const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
+  const SHOULD_LOAD_ADS = isAdsEnabled()
 
   useEffect(() => {
     const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'

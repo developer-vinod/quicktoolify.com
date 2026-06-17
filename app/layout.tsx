@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import AdsPreviewToggle from '@/components/AdsPreviewToggle';
 import GlobalAds from '@/components/GlobalAds';
 
 const SITE = 'https://quicktoolify.com';
@@ -164,6 +165,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Header />
         {children}
+        <AdsPreviewToggle />
         <Footer />
         {/* Global overlay ads: Vignette (best CPM), In-Page Push, Social Bar */}
         <GlobalAds />

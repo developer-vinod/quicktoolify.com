@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import { isAdsEnabled } from './adHelpers'
 
 type AdType = '728x90' | '300x250' | 'native' | '160x600'
 
@@ -39,7 +40,7 @@ const AD_CONFIG: Record<AdType, {
 export default function ToolAdSlots({ type, className = '' }: ToolAdSlotsProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const loaded  = useRef(false)
-  const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
+  const SHOULD_LOAD_ADS = isAdsEnabled()
 
   useEffect(() => {
     if (!SHOULD_LOAD_ADS) return
