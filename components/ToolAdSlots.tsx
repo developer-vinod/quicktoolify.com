@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { isAdsEnabled } from './adHelpers'
-import { AD_PROVIDERS } from './adProviders'
+import { AD_PROVIDERS, getProvider } from './adProviders'
 
 type AdType = '728x90' | '300x250' | 'native' | '160x600'
 
@@ -25,7 +25,8 @@ export default function ToolAdSlots({ type, className = '' }: ToolAdSlotsProps) 
       if (loaded.current) return
       loaded.current = true
 
-      const cfg = AD_PROVIDERS[type]
+      const cfg = getProvider(type)
+      if (!cfg) return
 
       if (cfg.isNative) {
         const s = document.createElement('script')

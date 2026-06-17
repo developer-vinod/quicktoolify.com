@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useRef } from 'react'
 import { isAdsEnabled } from './adHelpers'
-import { AD_PROVIDERS, computeSkyscraperOffset } from './adProviders'
+import { AD_PROVIDERS, computeSkyscraperOffset, getProvider } from './adProviders'
 
 export default function StickySkyscraper() {
   const leftRef   = useRef<HTMLDivElement>(null)
@@ -22,13 +22,16 @@ export default function StickySkyscraper() {
       loadedRef.current = true
 
       // Each ad slot needs its own atOptions set immediately before invoke.js
+      const provider = getProvider('160x600')
+      if (!provider) return
+
       const inline = document.createElement('script')
       inline.textContent = `
         window.atOptions = {
-          'key': 'a3ca3f48e5849a4068fb64286f5619be',
+          'key': '${provider.key}',
           'format': 'iframe',
-          'height': 600,
-          'width': 160,
+          'height': ${provider.height},
+          'width': ${provider.width},
           'params': {}
         };
       `
@@ -36,7 +39,7 @@ export default function StickySkyscraper() {
 
       const invoke = document.createElement('script')
       invoke.async = true
-      invoke.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js'
+      invoke.src = provider.src
       el.appendChild(invoke)
     }
 

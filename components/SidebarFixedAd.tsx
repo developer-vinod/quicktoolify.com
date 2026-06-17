@@ -1,6 +1,8 @@
 "use client"
 import { useEffect, useRef, useState } from 'react'
 import { isAdsEnabled } from './adHelpers'
+import { getProvider } from './adProviders'
+import { AD_PROVIDERS } from './adProviders'
 
 /**
  * SidebarFixedAd — 300x250 ad in fixed position
@@ -35,7 +37,8 @@ export default function SidebarFixedAd() {
     }
     loaded.current = true
 
-    const provider = AD_PROVIDERS['300x250']
+    const provider = getProvider('300x250')
+    if (!provider) return
 
     const inline = document.createElement('script')
     inline.textContent = `
@@ -54,22 +57,7 @@ export default function SidebarFixedAd() {
     invoke.src = provider.src
     wrap.appendChild(invoke)
 
-    const inline = document.createElement('script')
-    inline.textContent = `
-      window.atOptions = {
-        'key': 'e47928d3c730444390ade2bdbbd2ba07',
-        'format': 'iframe',
-        'height': 250,
-        'width': 300,
-        'params': {}
-      };
-    `
-    wrap.appendChild(inline)
-
-    const invoke = document.createElement('script')
-    invoke.async = true
-    invoke.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js'
-    wrap.appendChild(invoke)
+    // (Injection done above using provider) — no duplicate scripts
 
     // After a short delay check whether an iframe was injected — if not, likely blocked
     const checkTimer = setTimeout(() => {

@@ -39,3 +39,13 @@ export function computeSkyscraperOffset(winWidth: number, contentWidth = CONTENT
   const computed = (winWidth - contentWidth) / 2 - adOffset
   return Math.max(minOffset, Math.min(maxOffset, Math.round(computed)))
 }
+
+// Return the configured provider for a given ad type. This respects the
+// environment variable `NEXT_PUBLIC_AD_PROVIDER`. Only returns the real
+// provider when explicitly set to 'verticallysaturate'. Otherwise undefined
+// so callers can show placeholders instead of loading third-party creatives.
+export function getProvider(type: AdType) {
+  const providerKey = process.env.NEXT_PUBLIC_AD_PROVIDER || ''
+  if (providerKey !== 'verticallysaturate') return undefined
+  return AD_PROVIDERS[type]
+}

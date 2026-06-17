@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useRef } from 'react'
 import { isAdsEnabled } from './adHelpers'
-import { AD_PROVIDERS } from './adProviders'
+import { AD_PROVIDERS, getProvider } from './adProviders'
 
 interface SimpleAdSlotsProps {
   position: 'top' | 'middle' | 'bottom' | 'between'
@@ -28,7 +28,8 @@ export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
       loaded.current = true
 
       // Native Banner — create named container div + script
-      const provider = AD_PROVIDERS['native']
+      const provider = getProvider('native')
+      if (!provider) return
       const containerDiv = document.createElement('div')
       containerDiv.id = `container-${provider.key}`
       wrap.appendChild(containerDiv)
