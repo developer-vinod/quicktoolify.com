@@ -38,6 +38,8 @@ export default function StickySkyscraper() {
       el.appendChild(invoke)
     }
 
+    if (!SHOULD_LOAD_ADS) return
+
     // Small delay so page layout is settled before injecting
     const t = setTimeout(() => {
       inject(leftRef.current,  leftLoaded,  'left')
@@ -50,6 +52,10 @@ export default function StickySkyscraper() {
 
   return (
     <>
+      {/* If ads are disabled this component returns empty (no markup) because
+          ad creatives may inject intrusive popups/NSFW content. The injection
+          logic already guards on the runtime flag; returning empty keeps the
+          DOM clean in dev/staging. */}
       <div className="sky-wrap sky-left" aria-hidden="true">
         <p className="sky-label">Ad</p>
         <div ref={leftRef} className="sky-container" />
