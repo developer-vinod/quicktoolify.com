@@ -14,6 +14,9 @@ export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
   const loaded  = useRef(false)
 
   useEffect(() => {
+    const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
+    if (!SHOULD_LOAD_ADS) return
+
     const wrap = wrapRef.current
     if (!wrap) return
 

@@ -12,8 +12,15 @@ export default function SidebarFixedAd() {
   const [blocked, setBlocked] = useState(false)
 
   useEffect(() => {
+    const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
+
     const wrap = wrapRef.current
     if (!wrap || loaded.current) return
+    if (!SHOULD_LOAD_ADS) {
+      // In dev or when ads are disabled, show the blocked/fallback message.
+      setBlocked(true)
+      return
+    }
     loaded.current = true
 
     const inline = document.createElement('script')

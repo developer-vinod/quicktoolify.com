@@ -8,11 +8,14 @@ export default function StickySkyscraper() {
   const rightLoaded = useRef(false)
 
   useEffect(() => {
+    const SHOULD_LOAD_ADS = typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
+
     const inject = (
       el: HTMLDivElement | null,
       loadedRef: React.MutableRefObject<boolean>,
       side: 'left' | 'right'
     ) => {
+      if (!SHOULD_LOAD_ADS) return
       if (!el || loadedRef.current) return
       loadedRef.current = true
 
