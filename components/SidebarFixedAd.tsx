@@ -1,5 +1,5 @@
-'use client'
-import { useEffect, useRef } from 'react'
+"use client"
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * SidebarFixedAd — 300x250 ad in fixed position
@@ -9,6 +9,7 @@ import { useEffect, useRef } from 'react'
 export default function SidebarFixedAd() {
   const wrapRef = useRef<HTMLDivElement>(null)
   const loaded  = useRef(false)
+  const [blocked, setBlocked] = useState(false)
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -31,6 +32,14 @@ export default function SidebarFixedAd() {
     invoke.async = true
     invoke.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js'
     wrap.appendChild(invoke)
+
+    // After a short delay check whether an iframe was injected — if not, likely blocked
+    const checkTimer = setTimeout(() => {
+      const hasIframe = !!wrap.querySelector('iframe')
+      if (!hasIframe) setBlocked(true)
+    }, 1800)
+
+    return () => clearTimeout(checkTimer)
   }, [])
 
   return (
@@ -41,6 +50,14 @@ export default function SidebarFixedAd() {
         className="sidebar-fixed-ad-box"
         style={{ width: 300, height: 250, maxWidth: '100%' }}
       />
+      {blocked && (
+        <div className="sidebar-ad-blocked">
+          <div style={{ padding: '10px', textAlign: 'center', color: '#475569' }}>
+            <strong>Ad blocked</strong>
+            <div style={{ fontSize: '13px', color: '#94a3b8' }}>Please disable ad-blocker or support us via donation.</div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

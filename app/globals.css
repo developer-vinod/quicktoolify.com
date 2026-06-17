@@ -1526,8 +1526,11 @@ button, input { font: inherit; }
 
 /* On wide screens (1600px+): position naturally outside content */
 @media (min-width: 1600px) {
-  .sticky-left-ad  { left: calc(50% - 780px - 170px); }
-  .sticky-right-ad { right: calc(50% - 780px - 170px); }
+  /* Use container width (1240px) to compute side spacing more reliably
+     fallback to older calc for extreme layouts. This places ads ~170-180px
+     outside the centered content area so they don't overlap main content. */
+  .sticky-left-ad  { left: calc((100% - 1240px)/2 - 180px); }
+  .sticky-right-ad { right: calc((100% - 1240px)/2 - 180px); }
 }
 
 /* On very small screens only — hide to avoid covering content */
