@@ -209,11 +209,12 @@ export const categories: Category[] = [
     desc: 'Free date & time calculators: timestamp, timezone, days between dates & more.',
     color: '#ef4444',
     bg: '#fee2e2',
-    count: '3',
+    count: '4',
     tools: [
       { name: 'Unix Timestamp Converter', slug: 'unix-timestamp-converter', desc: 'Convert Unix timestamp to human date. Also reverse. Live current time.',  isLive: true,  badge: 'LIVE', keyword: 'unix timestamp converter free' },
       { name: 'Time Zone Converter',      slug: 'timezone-converter',       desc: 'Convert time between different time zones. World clock.',                  isLive: false, keyword: 'time zone converter free online' },
       { name: 'Date Calculator',          slug: 'date-calculator',          desc: 'Calculate days between two dates. Add or subtract days.',                  isLive: false, keyword: 'days between dates calculator' },
+      { name: 'AI Meeting Time Zone Finder', slug: 'meeting-timezone-finder', desc: 'Find best meeting time across time zones with AI. Schedule global team meetings instantly.', isLive: true, badge: 'NEW', keyword: 'meeting time zone finder ai' },
     ],
   },
   {
