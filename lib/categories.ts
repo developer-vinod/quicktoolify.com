@@ -129,7 +129,7 @@ export const categories: Category[] = [
       { name: 'Timestamp Converter',     slug: 'timestamp-converter',desc: 'Convert Unix timestamp to date & time. Also vice versa.',               isLive: false, keyword: 'unix timestamp converter online' },
       { name: 'Binary to Text',          slug: 'binary-to-text',    desc: 'Convert binary code to text and vice versa. Decode binary strings.',     isLive: true,  badge: 'LIVE', keyword: 'binary to text converter free' },
       { name: 'Base64 Encoder/Decoder',  slug: 'base64-encoder',    desc: 'Encode & decode Base64 strings. Safe transmission for data.',            isLive: true,  badge: 'LIVE', keyword: 'base64 encode decode online' },
-      { name: 'HTML to Markdown',        slug: 'html-to-markdown',  desc: 'Convert HTML code to Markdown format. Perfect for developers.',          isLive: false, keyword: 'html to markdown converter free' },
+      { name: 'HTML to Markdown',        slug: 'html-to-markdown',  desc: 'Convert HTML code to Markdown format. Perfect for developers.',          isLive: true,  badge: 'LIVE', keyword: 'html to markdown converter free' },
     ],
   },
   {

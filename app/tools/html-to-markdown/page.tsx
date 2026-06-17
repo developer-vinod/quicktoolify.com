@@ -1,0 +1,131 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import HtmlToMarkdownClient from './HtmlToMarkdownClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/html-to-markdown`;
+
+export const metadata: Metadata = {
+  title: 'HTML to Markdown Converter — Free Online Tool',
+  description: 'Convert HTML code to Markdown instantly. Free online HTML to Markdown converter for developers, writers, and content editors.',
+  keywords: 'html to markdown converter, convert html to markdown, html markdown tool, markdown generator, free html converter',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'HTML to Markdown Converter — Free Online | QuickToolify',
+    description: 'Convert HTML code to Markdown format instantly with a free online converter.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'HTML to Markdown Converter — Free',
+    description: 'Instantly convert HTML to Markdown with a free online tool. No signup required.',
+  },
+  robots: { index: true, follow: true },
+};
+
+const faqs = [
+  { question: 'What does HTML to Markdown conversion do?', answer: 'HTML to Markdown conversion transforms HTML elements like headings, links, lists, and formatting into Markdown syntax that is easy to read and edit.' },
+  { question: 'Is this tool free?', answer: 'Yes, it is completely free and works entirely in your browser without signup or installation.' },
+  { question: 'Can I use this for documentation or blog posts?', answer: 'Absolutely. Converting HTML to Markdown is ideal for documentation, blog content, and static site generators like Jekyll or Hugo.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'HTML to Markdown Converter',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Convert HTML code to Markdown syntax instantly online for free.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
+  },
+];
+
+const relatedTools = [
+  { name: 'Base64 Encoder/Decoder', slug: 'base64-encoder', description: 'Encode and decode Base64 strings instantly.', icon: '64', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Binary to Text', slug: 'binary-to-text', description: 'Convert binary code to text and vice versa.', icon: '01', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'URL Encoder/Decoder', slug: 'url-encoder', description: 'Encode and decode URL strings.', icon: '🔗', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+];
+
+export default function HtmlToMarkdownPage() {
+  return (
+    <>
+      {schemas.map((schema, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
+      <ToolLayout activeCategorySlug="converter-tools">
+        <ToolHeader
+          title="HTML to Markdown Converter"
+          subtitle="Convert HTML Code to Markdown Instantly"
+          description="Turn HTML into Markdown quickly for documentation, blogs, and static site content. Free online conversion tool."
+          rating={4.8}
+          reviews="1.1K+ Reviews"
+          category="Converter Tools"
+          categorySlug="converter-tools"
+          slug="html-to-markdown"
+          iconBg="#f5f3ff"
+          iconColor="#7c3aed"
+        />
+
+        <SimpleAdSlots position="top" />
+        <HtmlToMarkdownClient />
+        <SimpleAdSlots position="between" />
+
+        <section className="tool-seo-section">
+          <div className="tool-seo-inner">
+            <h2>Convert HTML to Markdown Fast</h2>
+            <p>Use this free tool to convert HTML code to clean Markdown format. It supports headings, paragraphs, links, lists, bold, italic, and inline code so you can reuse content in Markdown editors and static site generators.</p>
+
+            <h3>Why use HTML to Markdown?</h3>
+            <p>Markdown is easier to read and edit than HTML, especially in documentation, README files, and blog posts. This tool helps you migrate HTML content into Markdown without manually rewriting tags.</p>
+
+            <h3>Perfect for developers and content writers</h3>
+            <ul>
+              <li>Convert HTML templates into Markdown snippets</li>
+              <li>Move web content to Markdown-based CMS systems</li>
+              <li>Create documentation from HTML source quickly</li>
+            </ul>
+          </div>
+        </section>
+
+        <SimpleAdSlots position="middle" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Paste your HTML', description: 'Add your HTML code into the editor.' },
+            { number: '2', title: 'Convert to Markdown', description: 'The tool automatically converts HTML to Markdown syntax.' },
+            { number: '3', title: 'Copy and use', description: 'Copy your Markdown output and paste it into your editor or CMS.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use HTML to Markdown Converter?"
+          features={[
+            { title: 'Quick conversion', description: 'Instantly turn HTML code into Markdown format.' },
+            { title: 'No signup needed', description: 'Use the tool for free immediately in your browser.' },
+            { title: 'Supports common HTML tags', description: 'Handles headings, links, lists, bold, italic, and code blocks.' },
+          ]}
+        />
+
+        <SimpleAdSlots position="between" />
+        <FAQ faqs={faqs} />
+        <RelatedTools title="Related Converter Tools" tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}
