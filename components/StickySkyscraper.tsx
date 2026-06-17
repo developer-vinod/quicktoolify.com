@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import { isAdsEnabled } from './adHelpers'
 
 export default function StickySkyscraper() {
   const leftRef   = useRef<HTMLDivElement>(null)
