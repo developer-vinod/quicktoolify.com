@@ -24,22 +24,12 @@ export default function SidebarFixedAd() {
       setBlocked(false)
       const placeholder = document.createElement('div')
       placeholder.style.width = '100%'
-      placeholder.style.height = '100%'
-      placeholder.style.display = 'flex'
-      placeholder.style.alignItems = 'center'
-      placeholder.style.justifyContent = 'center'
-      placeholder.style.background = '#f8f9fc'
-      placeholder.style.color = '#64748b'
-      placeholder.style.borderRadius = '8px'
-      placeholder.innerHTML = `<div style="text-align:center"><div style='font-weight:600'>Ad space</div><div style='font-size:12px;color:#94a3b8'>Enable ads in production to load live creatives</div></div>`
-      wrap.appendChild(placeholder)
-      return
-    }
     loaded.current = true
 
     const provider = getProvider('300x250')
     if (!provider) return
 
+    // inject provider scripts
     const inline = document.createElement('script')
     inline.textContent = `
       window.atOptions = {
@@ -52,6 +42,32 @@ export default function SidebarFixedAd() {
     `
     wrap.appendChild(inline)
 
+    const invoke = document.createElement('script')
+    invoke.async = true
+    invoke.src = provider.src
+    wrap.appendChild(invoke)
+
+    // remove any accidental text nodes containing script markup (prevents raw script text showing)
+    Array.from(wrap.childNodes).forEach((n) => {
+      if (n.nodeType === Node.TEXT_NODE) {
+        const txt = (n.textContent || '').trim()
+        if (txt.includes('<script') || txt.includes('atOptions')) n.remove()
+      }
+    })
+
+    // Watch for iframe insertion and update blocked state accordingly
+    const mo = new MutationObserver(() => {
+      if (wrap.querySelector('iframe')) setBlocked(false)
+    })
+    mo.observe(wrap, { childList: true, subtree: true })
+
+    // After a short delay check whether an iframe was injected — if not, mark blocked.
+    const checkTimer = setTimeout(() => {
+      const hasIframe = !!wrap.querySelector('iframe')
+      if (!hasIframe) setBlocked(true)
+    }, 3000)
+
+    return () => { clearTimeout(checkTimer); mo.disconnect() }
     const invoke = document.createElement('script')
     invoke.async = true
     invoke.src = provider.src
@@ -76,7 +92,7 @@ export default function SidebarFixedAd() {
         className="sidebar-fixed-ad-box"
         style={{ width: 300, height: 250, maxWidth: '100%' }}
       />
-      {blocked && (
+      { (isAdsEnabled() && blocked) && (
         <div className="sidebar-ad-blocked">
           <div style={{ padding: '10px', textAlign: 'center', color: '#475569' }}>
             <strong>Ad blocked</strong>
