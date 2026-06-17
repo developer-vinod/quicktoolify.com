@@ -36,6 +36,11 @@ export default function Sections2() {
   return (
     <>
       {/* ═══════════════════════════════════════
+          NATIVE BANNER BEFORE PRICING
+      ═══════════════════════════════════════ */}
+      <NativeBanner label="before-pricing" />
+
+      {/* ═══════════════════════════════════════
           PRICING DARK BANNER
       ═══════════════════════════════════════ */}
       <section className="pricing-dark">
@@ -221,6 +226,11 @@ export default function Sections2() {
           </div>
         </div>
       </section>
+
+      {/* ═══════════════════════════════════════
+          NATIVE FOOTER AFTER FAQ
+      ═══════════════════════════════════════ */}
+      <NativeBanner label="after-faq" />
 
       {/* ═══════════════════════════════════════
           CTA DARK BANNER

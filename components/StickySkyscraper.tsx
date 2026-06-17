@@ -6,8 +6,10 @@ import { AD_PROVIDERS, computeSkyscraperOffset, getProvider } from './adProvider
 export default function StickySkyscraper() {
   const leftRef   = useRef<HTMLDivElement>(null)
   const rightRef  = useRef<HTMLDivElement>(null)
+  const rightRef2  = useRef<HTMLDivElement>(null)
   const leftLoaded  = useRef(false)
   const rightLoaded = useRef(false)
+  const rightLoaded2 = useRef(false)
 
   useEffect(() => {
     const SHOULD_LOAD_ADS = isAdsEnabled()
@@ -49,9 +51,11 @@ export default function StickySkyscraper() {
     const updatePosition = () => {
       const leftWrap = (leftRef.current && leftRef.current.parentElement)
       const rightWrap = (rightRef.current && rightRef.current.parentElement)
+      const rightWrap2 = (rightRef2.current && rightRef2.current.parentElement)
       const offset = computeSkyscraperOffset(window.innerWidth)
       if (leftWrap) leftWrap.style.left = `${offset}px`
       if (rightWrap) rightWrap.style.right = `${offset}px`
+      if (rightWrap2) rightWrap2.style.right = `calc(${offset}px + 180px)`
     }
 
     updatePosition()
@@ -60,8 +64,9 @@ export default function StickySkyscraper() {
     // Small delay so page layout is settled before injecting
     const t = setTimeout(() => {
       inject(leftRef.current,  leftLoaded,  'left')
-      // Right ad needs a small offset so both don't race for atOptions
+      // Right ads need staggered offsets so they don't race for atOptions
       setTimeout(() => inject(rightRef.current, rightLoaded, 'right'), 300)
+      setTimeout(() => inject(rightRef2.current, rightLoaded2, 'right'), 600)
     }, 500)
 
     return () => { clearTimeout(t); window.removeEventListener('resize', updatePosition) }
@@ -85,6 +90,19 @@ export default function StickySkyscraper() {
       <div className="sky-wrap sky-right" aria-hidden="true">
         <p className="sky-label">Ad</p>
         <div ref={rightRef} className="sky-container">
+          {(! (typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
+            <div className="sky-placeholder" style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#64748b', borderRadius:8}}>
+              <div style={{textAlign:'center'}}>
+                <div style={{fontWeight:600}}>Ad space</div>
+                <div style={{fontSize:12, color:'#94a3b8'}}>Enable ads for live creatives</div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+      <div className="sky-wrap sky-right" style={{right:'calc(100% - 180px)'}} aria-hidden="true">
+        <p className="sky-label">Ad</p>
+        <div ref={rightRef2} className="sky-container">
           {(! (typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
             <div className="sky-placeholder" style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#64748b', borderRadius:8}}>
               <div style={{textAlign:'center'}}>

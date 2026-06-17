@@ -117,7 +117,8 @@ export function NativeBanner({ label = '' }: { label?: string }) {
 
       // Create the named container div that Adsterra native script targets
       const containerDiv = document.createElement('div');
-      containerDiv.id = 'container-62a04801372140a106e46c78da1dbbcd';
+      // Use a unique container id per instance so multiple native banners work
+      containerDiv.id = containerId.current;
       wrap.appendChild(containerDiv);
 
       const s = document.createElement('script');
