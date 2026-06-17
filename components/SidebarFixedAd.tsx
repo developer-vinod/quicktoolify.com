@@ -16,14 +16,26 @@ export default function SidebarFixedAd() {
 
   useEffect(() => {
     const SHOULD_LOAD_ADS = isAdsEnabled()
-
     const wrap = wrapRef.current
     if (!wrap || loaded.current) return
+
     if (!SHOULD_LOAD_ADS) {
       // In dev/staging show a neutral placeholder box (keeps layout stable)
       setBlocked(false)
       const placeholder = document.createElement('div')
       placeholder.style.width = '100%'
+      placeholder.style.height = '100%'
+      placeholder.style.display = 'flex'
+      placeholder.style.alignItems = 'center'
+      placeholder.style.justifyContent = 'center'
+      placeholder.style.background = '#f8f9fc'
+      placeholder.style.color = '#64748b'
+      placeholder.style.borderRadius = '8px'
+      placeholder.innerHTML = `<div style="text-align:center"><div style='font-weight:600'>Ad space</div><div style='font-size:12px;color:#94a3b8'>Enable ads in production to load live creatives</div></div>`
+      wrap.appendChild(placeholder)
+      return
+    }
+
     loaded.current = true
 
     const provider = getProvider('300x250')
@@ -68,20 +80,6 @@ export default function SidebarFixedAd() {
     }, 3000)
 
     return () => { clearTimeout(checkTimer); mo.disconnect() }
-    const invoke = document.createElement('script')
-    invoke.async = true
-    invoke.src = provider.src
-    wrap.appendChild(invoke)
-
-    // (Injection done above using provider) — no duplicate scripts
-
-    // After a short delay check whether an iframe was injected — if not, likely blocked
-    const checkTimer = setTimeout(() => {
-      const hasIframe = !!wrap.querySelector('iframe')
-      if (!hasIframe) setBlocked(true)
-    }, 1800)
-
-    return () => clearTimeout(checkTimer)
   }, [])
 
   return (
