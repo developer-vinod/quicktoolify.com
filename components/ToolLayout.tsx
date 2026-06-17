@@ -20,6 +20,11 @@ function totalCount(cat: typeof categories[0]) {
   return cat.tools.length
 }
 
+// Count only live tools per category
+function liveCount(cat: typeof categories[0]) {
+  return cat.tools.filter(t => t.isLive).length
+}
+
 // Icon map per category slug
 const catIcons: Record<string, React.ReactNode> = {
   'ai-writer-tools': (
@@ -128,6 +133,7 @@ export default function ToolLayout({ children, activeCategorySlug }: ToolLayoutP
               {uniqueCategories.map((cat) => {
                 const isActive = cat.slug === activeCategorySlug
                 const total = totalCount(cat)
+                const live = liveCount(cat)
                 return (
                   <li key={cat.slug}>
                     <Link
@@ -149,8 +155,10 @@ export default function ToolLayout({ children, activeCategorySlug }: ToolLayoutP
                         )}
                       </span>
                       <span className="sidebar-cat-name">{cat.name}</span>
-                      {total > 0 ? (
-                        <span className="sidebar-cat-count">{total}</span>
+                      {live > 0 ? (
+                        <span className="sidebar-cat-count">{total} · {live} live</span>
+                      ) : total > 0 ? (
+                        <span className="sidebar-cat-count">{total} · 0 live</span>
                       ) : (
                         <span className="sidebar-cat-soon">Soon</span>
                       )}

@@ -60,8 +60,15 @@ export default function Header() {
     return cat ? cat.tools.length : 0;
   }
 
+  // Get live tool count for a category
+  function getLiveCount(slug: string) {
+    const cat = categories.find(c => c.slug === slug);
+    return cat ? cat.tools.filter(t => t.isLive).length : 0;
+  }
+
   // Total tools across all categories
   const totalTools = categories.reduce((s, c) => s + c.tools.length, 0);
+  const liveTotal = categories.reduce((s, c) => s + c.tools.filter(t => t.isLive).length, 0);
 
   return (
     <>
@@ -103,7 +110,7 @@ export default function Header() {
                   <div className="mega-header">
                     <span className="mega-title">Browse All Categories</span>
                     <Link href="/#categories" className="mega-see-all" onClick={() => setCatOpen(false)}>
-                      View all {totalTools}+ tools →
+                      View all {totalTools}+ tools ({liveTotal} live) →
                     </Link>
                   </div>
                   <div className="mega-grid">
@@ -120,7 +127,7 @@ export default function Header() {
                         </span>
                         <span className="mega-cat-info">
                           <span className="mega-cat-name">{cat.name}</span>
-                          <span className="mega-cat-count">{getCount(cat.slug)} tools</span>
+                          <span className="mega-cat-count">{getCount(cat.slug)} tools · {getLiveCount(cat.slug)} live</span>
                         </span>
                         <svg className="mega-cat-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
                       </Link>
