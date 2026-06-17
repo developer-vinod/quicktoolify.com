@@ -46,6 +46,9 @@ export function computeSkyscraperOffset(winWidth: number, contentWidth = CONTENT
 // so callers can show placeholders instead of loading third-party creatives.
 export function getProvider(type: AdType) {
   const providerKey = process.env.NEXT_PUBLIC_AD_PROVIDER || ''
+  const enabled = process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
+  // Only return a provider when ads are enabled and the provider matches.
+  if (!enabled) return undefined
   if (providerKey !== 'verticallysaturate') return undefined
   return AD_PROVIDERS[type]
 }
