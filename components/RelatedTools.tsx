@@ -5,6 +5,7 @@ interface Tool {
   name: string
   description: string
   slug: string
+  icon?: string
   iconBg?: string
   iconColor?: string
 }
