@@ -91,7 +91,7 @@ export const categories: Category[] = [
     desc: 'Free developer tools: JSON formatter, SQL beautifier, JWT decoder & more.',
     color: '#4f46e5',
     bg: '#e0e7ff',
-    count: '7',
+    count: '11',
     tools: [
       { name: 'JSON Formatter',       slug: 'json-formatter',  desc: 'Format, validate & prettify JSON. Minify JSON also.',                    isLive: true, badge: 'LIVE', keyword: 'format json online free' },
       { name: 'SQL Formatter',        slug: 'sql-formatter',   desc: 'Beautify & format SQL queries. Improve readability.',                    isLive: true, badge: 'LIVE', keyword: 'sql formatter online free' },
@@ -100,6 +100,10 @@ export const categories: Category[] = [
       { name: 'Regex Tester',         slug: 'regex-tester',    desc: 'Test regular expressions. Match & replace patterns.',                    isLive: true, badge: 'LIVE', keyword: 'test regex online free' },
       { name: 'UUID Generator',       slug: 'uuid-generator',  desc: 'Generate unique UUIDs. Version 1, 4 & 7 supported.',                    isLive: true, badge: 'LIVE', keyword: 'generate uuid free online' },
       { name: 'Hash Generator',       slug: 'hash-generator',  desc: 'Generate MD5, SHA-1, SHA-256 hashes. Verify file integrity.',           isLive: true, badge: 'LIVE', keyword: 'generate hash free online' },
+      { name: 'CSS Formatter & Validator',  slug: 'css-formatter',      desc: 'Beautify & validate CSS code. Check syntax errors.',                           isLive: true, badge: 'LIVE', keyword: 'css formatter validator free' },
+      { name: 'JavaScript Minifier',        slug: 'javascript-minifier', desc: 'Compress JavaScript files. Reduce code size for faster loading.',              isLive: true, badge: 'LIVE', keyword: 'javascript minifier free online' },
+      { name: 'YAML Parser',                slug: 'yaml-parser',        desc: 'Validate & parse YAML files. Check syntax & structure.',                     isLive: true, badge: 'LIVE', keyword: 'yaml parser validator free' },
+      { name: 'GraphQL Query Tester',       slug: 'graphql-tester',     desc: 'Test GraphQL queries & mutations. Get instant results with AI help.',        isLive: true, badge: 'LIVE', keyword: 'graphql query tester free' },
     ],
   },
   {
