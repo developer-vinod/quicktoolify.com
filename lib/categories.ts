@@ -112,7 +112,7 @@ export const categories: Category[] = [
     desc: 'Free text tools: word counter, case converter, duplicate remover & more. Essential for writers.',
     color: '#10b981',
     bg: '#d1fae5',
-    count: '6',
+    count: '11',
     tools: [
       { name: 'Word Counter',              slug: 'word-counter',          desc: 'Count words, characters, sentences & paragraphs. Check reading time.', isLive: true, badge: 'LIVE', keyword: 'word counter online free' },
       { name: 'Text Case Converter',       slug: 'text-case-converter',   desc: 'Convert text to uppercase, lowercase, title case, camelCase & more.', isLive: true, badge: 'LIVE', keyword: 'text case converter online free' },
@@ -120,6 +120,11 @@ export const categories: Category[] = [
       { name: 'Sort Text Alphabetically',  slug: 'sort-text',             desc: 'Sort lines A-Z or Z-A. Ascending or descending order.',                isLive: true, badge: 'LIVE', keyword: 'sort text alphabetically free' },
       { name: 'Lorem Ipsum Generator',     slug: 'lorem-ipsum-generator', desc: 'Generate placeholder text. Perfect for design & development.',         isLive: true, badge: 'LIVE', keyword: 'lorem ipsum generator free' },
       { name: 'Text to Speech',            slug: 'text-to-speech',        desc: 'Convert text to natural speech. Multiple languages & voices.',          isLive: true, badge: 'LIVE', keyword: 'text to speech free online' },
+      { name: 'Plagiarism Checker',        slug: 'plagiarism-checker',    desc: 'Detect duplicate content and repetitive text patterns. Check originality.', isLive: true, badge: 'NEW', keyword: 'plagiarism checker free online' },
+      { name: 'Text Sentiment Analyzer',   slug: 'text-sentiment-analyzer', desc: 'Analyze emotional tone and sentiment. Detect positive, negative, neutral.', isLive: true, badge: 'NEW', keyword: 'sentiment analyzer text free' },
+      { name: 'Readability Score Checker', slug: 'readability-score-checker', desc: 'Check readability score and content difficulty. Grade level analysis.', isLive: true, badge: 'NEW', keyword: 'readability checker free online' },
+      { name: 'Text Encryption Tool',      slug: 'text-encryption-tool',  desc: 'Encrypt and decrypt text with Base64 and XOR cipher. Secure text.', isLive: true, badge: 'NEW', keyword: 'text encryption free online' },
+      { name: 'Character Limit Checker',   slug: 'character-limit-checker', desc: 'Check character count and validate against platform limits.', isLive: true, badge: 'NEW', keyword: 'character counter free online' },
     ],
   },
   {

@@ -1,0 +1,34 @@
+import { Metadata } from 'next';
+import JavaScriptMinifierClient from './javascriptminifierclient';
+
+export const metadata: Metadata = {
+  title: 'JavaScript Minifier | Compress JS Code Online Free',
+  description: 'Minify JavaScript code. Compress JS files to reduce file size for faster loading. Remove comments, whitespace, and optimize variable names.',
+  keywords: 'javascript minifier, minify js, compress javascript, js minifier free',
+  openGraph: {
+    title: 'JavaScript Minifier | Compress JS Code Online Free',
+    description: 'Minify and compress JavaScript code online free.',
+    type: 'website',
+  },
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'JavaScript Minifier',
+  description: 'Free online JavaScript minifier and code compressor tool',
+  url: 'https://quicktoolify.com/tools/javascript-minifier',
+  applicationCategory: 'DeveloperApplication',
+};
+
+export default function JavaScriptMinifierPage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <JavaScriptMinifierClient />
+    </>
+  );
+}
