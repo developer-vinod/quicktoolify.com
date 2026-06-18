@@ -20,9 +20,11 @@ export default function ScreenRecordingToolClient() {
   const startRecording = async () => {
     try {
       const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: { cursor: 'always' },
+        video: { 
+          cursor: 'always' 
+        },
         audio: audioEnabled,
-      });
+      } as any);
 
       streamRef.current = stream;
       chunksRef.current = [];

@@ -3,7 +3,6 @@ import LyricFinderClient from './LyricFinderClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Lyric Finder | Find Song Lyrics Online',
@@ -40,13 +39,18 @@ const faqs = [
   },
 ];
 
-export default function LyricFinderPage({ params }: { params: Params }) {
+export default function LyricFinderPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="Lyric Finder"
-        badge="NEW"
+        subtitle="Find lyrics for any song instantly"
         description="Find lyrics for any song instantly. Search by song title and artist name. Access millions of lyrics. Perfect for singers and fans."
+        category="Audio Tools"
+        categorySlug="audio-tools"
+        slug="lyric-finder"
+        iconBg="#fce7f3"
+        iconColor="#ec4899"
       />
       <LyricFinderClient />
       <section className="tool-features">

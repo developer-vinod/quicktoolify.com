@@ -3,7 +3,6 @@ import AudioToTextConverterClient from './AudioToTextConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Audio to Text Converter | Speech Recognition',
@@ -40,13 +39,18 @@ const faqs = [
   },
 ];
 
-export default function AudioToTextConverterPage({ params }: { params: Params }) {
+export default function AudioToTextConverterPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="Audio to Text Converter"
-        badge="NEW"
+        subtitle="Convert speech to text with AI recognition"
         description="Convert speech to text instantly using advanced AI recognition. Support 10+ languages. Perfect for transcribing podcasts, interviews, and meetings."
+        category="Audio Tools"
+        categorySlug="audio-tools"
+        slug="audio-to-text"
+        iconBg="#fce7f3"
+        iconColor="#ec4899"
       />
       <AudioToTextConverterClient />
       <section className="tool-features">

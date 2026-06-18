@@ -3,7 +3,6 @@ import PodcastEditorClient from './PodcastEditorClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Podcast Editor | Edit & Merge Podcast Audio',
@@ -40,13 +39,18 @@ const faqs = [
   },
 ];
 
-export default function PodcastEditorPage({ params }: { params: Params }) {
+export default function PodcastEditorPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="Podcast Editor"
-        badge="NEW"
+        subtitle="Edit and merge podcast audio tracks"
         description="Edit and merge podcast audio tracks. Add effects, adjust volume, combine segments. Perfect for podcast production and audio editing."
+        category="Audio Tools"
+        categorySlug="audio-tools"
+        slug="podcast-editor"
+        iconBg="#fce7f3"
+        iconColor="#ec4899"
       />
       <PodcastEditorClient />
       <section className="tool-features">

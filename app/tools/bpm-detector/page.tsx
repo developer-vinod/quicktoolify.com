@@ -3,7 +3,6 @@ import BPMDetectorClient from './BPMDetectorClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'BPM Detector | Detect Song Tempo Online',
@@ -40,13 +39,18 @@ const faqs = [
   },
 ];
 
-export default function BPMDetectorPage({ params }: { params: Params }) {
+export default function BPMDetectorPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="BPM Detector"
-        badge="NEW"
+        subtitle="Detect song tempo and BPM instantly"
         description="Detect song beats per minute (BPM) and tempo instantly. Analyze music for DJing, production, and fitness. Free online BPM analyzer."
+        category="Audio Tools"
+        categorySlug="audio-tools"
+        slug="bpm-detector"
+        iconBg="#fce7f3"
+        iconColor="#ec4899"
       />
       <BPMDetectorClient />
       <section className="tool-features">

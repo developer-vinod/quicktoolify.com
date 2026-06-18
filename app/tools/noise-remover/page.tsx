@@ -3,7 +3,6 @@ import NoiseRemoverClient from './NoiseRemoverClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Noise Remover | Remove Background Noise from Audio',
@@ -40,13 +39,18 @@ const faqs = [
   },
 ];
 
-export default function NoiseRemoverPage({ params }: { params: Params }) {
+export default function NoiseRemoverPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="Noise Remover"
-        badge="NEW"
+        subtitle="Remove background noise from audio"
         description="Remove background noise from audio recordings. Advanced AI-powered noise reduction. Perfect for podcasts, voiceovers, and music recording."
+        category="Audio Tools"
+        categorySlug="audio-tools"
+        slug="noise-remover"
+        iconBg="#fce7f3"
+        iconColor="#ec4899"
       />
       <NoiseRemoverClient />
       <section className="tool-features">

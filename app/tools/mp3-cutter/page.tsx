@@ -3,7 +3,6 @@ import MP3CutterClient from './MP3CutterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'MP3 Cutter | Trim Audio Segments Online',
@@ -40,13 +39,18 @@ const faqs = [
   },
 ];
 
-export default function MP3CutterPage({ params }: { params: Params }) {
+export default function MP3CutterPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="MP3 Cutter"
-        badge="NEW"
+        subtitle="Trim and cut audio segments instantly"
         description="Trim and cut audio segments from MP3 and other audio files. Extract specific parts instantly. Perfect for ringtones, podcasts, and music editing."
+        category="Audio Tools"
+        categorySlug="audio-tools"
+        slug="mp3-cutter"
+        iconBg="#fce7f3"
+        iconColor="#ec4899"
       />
       <MP3CutterClient />
       <section className="tool-features">

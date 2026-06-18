@@ -238,10 +238,11 @@ export default function YAMLParserClient() {
       />
 
       <RelatedTools
+        title="Related Tools"
         tools={[
-          { name: 'JSON Formatter', slug: 'json-formatter' },
-          { name: 'CSS Formatter & Validator', slug: 'css-formatter' },
-          { name: 'JavaScript Minifier', slug: 'javascript-minifier' },
+          { name: 'JSON Formatter', slug: 'json-formatter', description: 'Format and validate JSON' },
+          { name: 'CSS Formatter & Validator', slug: 'css-formatter', description: 'Format and validate CSS' },
+          { name: 'JavaScript Minifier', slug: 'javascript-minifier', description: 'Minify JavaScript code' },
         ]}
       />
 

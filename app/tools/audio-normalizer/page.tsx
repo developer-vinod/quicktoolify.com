@@ -3,7 +3,6 @@ import AudioNormalizerClient from './AudioNormalizerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Audio Normalizer | Adjust Audio Levels',
@@ -40,13 +39,18 @@ const faqs = [
   },
 ];
 
-export default function AudioNormalizerPage({ params }: { params: Params }) {
+export default function AudioNormalizerPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="Audio Normalizer"
-        badge="NEW"
+        subtitle="Adjust audio levels to standard loudness"
         description="Normalize audio levels to standard loudness for streaming platforms. Adjust volume for YouTube, podcasts, music. Perfect for content creators."
+        category="Audio Tools"
+        categorySlug="audio-tools"
+        slug="audio-normalizer"
+        iconBg="#fce7f3"
+        iconColor="#ec4899"
       />
       <AudioNormalizerClient />
       <section className="tool-features">

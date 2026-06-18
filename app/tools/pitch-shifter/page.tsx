@@ -3,7 +3,6 @@ import PitchShifterClient from './PitchShifterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Pitch Shifter | Change Audio Pitch Online',
@@ -40,13 +39,18 @@ const faqs = [
   },
 ];
 
-export default function PitchShifterPage({ params }: { params: Params }) {
+export default function PitchShifterPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="Pitch Shifter"
-        badge="NEW"
+        subtitle="Change audio pitch instantly"
         description="Change audio pitch instantly without affecting speed. Shift music pitch up or down by semitones. Perfect for singing practice and music editing."
+        category="Audio Tools"
+        categorySlug="audio-tools"
+        slug="pitch-shifter"
+        iconBg="#fce7f3"
+        iconColor="#ec4899"
       />
       <PitchShifterClient />
       <section className="tool-features">
