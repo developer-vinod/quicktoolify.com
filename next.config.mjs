@@ -2,6 +2,21 @@
 const nextConfig = {
   reactStrictMode: true,
 
+  // ── Image Optimization (Next.js native + Cloudinary CDN) ──
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'quicktoolify.com',
+      },
+    ],
+    formats: ['image/avif', 'image/webp'],
+  },
+
   // Increase body size limit for image upload API route (default 4MB → 22MB)
   experimental: {
     serverActions: {

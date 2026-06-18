@@ -254,10 +254,10 @@ export const categories: Category[] = [
     bg: '#dcfce7',
     count: '4',
     tools: [
-      { name: 'Excel to JSON Converter', slug: 'excel-to-json',         desc: 'Convert Excel files to JSON format. Download instantly.',            isLive: false, keyword: 'convert excel to json free' },
-      { name: 'CSV to Excel Converter',  slug: 'csv-to-excel',          desc: 'Convert CSV to XLSX. Batch processing supported.',                   isLive: false, keyword: 'convert csv to excel free' },
-      { name: 'Excel Formula Builder',   slug: 'excel-formula-builder', desc: 'Build Excel formulas easily. No coding needed.',                     isLive: false, keyword: 'excel formula builder free' },
-      { name: 'Remove Empty Rows',       slug: 'remove-empty-rows',     desc: 'Clean Excel data by removing empty rows & columns.',                 isLive: false, keyword: 'remove empty rows excel free' },
+      { name: 'Excel to JSON Converter', slug: 'excel-to-json',         desc: 'Convert Excel files to JSON format. Download instantly.',            isLive: true, badge: 'LIVE', keyword: 'convert excel to json free' },
+      { name: 'CSV to Excel Converter',  slug: 'csv-excel-converter',          desc: 'Convert CSV to XLSX. Batch processing supported.',                   isLive: true, badge: 'LIVE', keyword: 'convert csv to excel free' },
+      { name: 'Excel Formula Builder',   slug: 'excel-formula-builder', desc: 'Build Excel formulas easily. No coding needed.',                     isLive: true, badge: 'LIVE', keyword: 'excel formula builder free' },
+      { name: 'Remove Empty Rows',       slug: 'remove-empty-rows',     desc: 'Clean Excel data by removing empty rows & columns.',                 isLive: true, badge: 'LIVE', keyword: 'remove empty rows excel free' },
     ],
   },
 ];

@@ -1,0 +1,38 @@
+# robots.txt for quicktoolify.com
+# Allow search engines, block low-quality crawlers and ads bots
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /*.json$
+Disallow: /*?*sort=
+Disallow: /*?*filter=
+Disallow: /*?*utm_
+Crawl-delay: 2
+
+# High-priority crawlers
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Block low-quality crawlers and ad/spam bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+# Sitemaps
+Sitemap: https://quicktoolify.com/sitemap.xml
+Sitemap: https://quicktoolify.com/sitemap-0.xml

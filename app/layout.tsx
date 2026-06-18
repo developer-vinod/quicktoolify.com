@@ -1,9 +1,11 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AdsPreviewToggle from '@/components/AdsPreviewToggle';
 import GlobalAds from '@/components/GlobalAds';
+import Analytics from '@/components/Analytics';
 
 const SITE = 'https://quicktoolify.com';
 
@@ -52,7 +54,10 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: 'YOUR_GOOGLE_VERIFICATION_CODE',
+    google: process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE || 'YOUR_GOOGLE_VERIFICATION_CODE',
+    other: {
+      'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION || 'YOUR_BING_VERIFICATION_CODE',
+    },
   },
   category: 'technology',
 };
@@ -123,8 +128,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        {/* ── Canonical & hreflang ── */}
+        {/* ── Canonical & hreflang for geo-targeting (Tier-1 priority) ── */}
         <link rel="canonical" href={SITE} />
+        <link rel="alternate" hrefLang="en-US" href={SITE} />
+        <link rel="alternate" hrefLang="en-GB" href={SITE} />
+        <link rel="alternate" hrefLang="en-CA" href={SITE} />
+        <link rel="alternate" hrefLang="en-AU" href={SITE} />
+        <link rel="alternate" hrefLang="en" href={SITE} />
 
         {/* ── Favicon set ── */}
         <link rel="icon" href="/logo/favicon.ico" sizes="any" />
@@ -137,9 +147,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://verticallysaturate.com" />
         <link rel="preconnect" href="https://n6wxm.com" />
         <link rel="preconnect" href="https://nap5k.com" />
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+        <link rel="preconnect" href="https://api.cloudinary.com" />
         <link rel="dns-prefetch" href="https://verticallysaturate.com" />
         <link rel="dns-prefetch" href="https://n6wxm.com" />
         <link rel="dns-prefetch" href="https://nap5k.com" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
 
         {/* ── Theme color for mobile browsers ── */}
         <meta name="theme-color" content="#4f46e5" />
@@ -163,6 +176,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <Analytics />
         <Header />
         {children}
         <AdsPreviewToggle />
