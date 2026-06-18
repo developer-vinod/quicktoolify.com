@@ -3,8 +3,7 @@ import CDNCheckerClient from './CDNCheckerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'CDN Checker | Detect Content Delivery Network',
   description: 'Detect which CDN a website uses. Check if site uses Cloudflare, AWS CloudFront, Fastly, Akamai, or other CDN providers.',
@@ -40,7 +39,7 @@ const faqs = [
   },
 ];
 
-export default function CDNCheckerPage({ params }: { params: Params }) {
+export default function CDNCheckerPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -56,7 +55,7 @@ export default function CDNCheckerPage({ params }: { params: Params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ToolHeader
         title="CDN Checker"
-        badge="NEW"
+        subtitle="Detect CDN provider"
         description="Identify which content delivery network a website is using. Detect Cloudflare, AWS CloudFront, Fastly, Akamai, and more CDN providers."
       />
       <CDNCheckerClient />

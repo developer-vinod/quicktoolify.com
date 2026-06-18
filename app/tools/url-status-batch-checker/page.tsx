@@ -3,8 +3,7 @@ import URLStatusBatchCheckerClient from './URLStatusBatchCheckerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'URL Status Batch Checker | Check Multiple URLs',
   description: 'Check status of multiple URLs at once. Batch verify website uptime and HTTP status codes. Free online bulk URL checker.',
@@ -40,7 +39,7 @@ const faqs = [
   },
 ];
 
-export default function URLStatusBatchCheckerPage({ params }: { params: Params }) {
+export default function URLStatusBatchCheckerPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -54,11 +53,11 @@ export default function URLStatusBatchCheckerPage({ params }: { params: Params }
   return (
     <ToolLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <ToolHeader
-        title="URL Status Batch Checker"
-        badge="NEW"
-        description="Check HTTP status and uptime for multiple URLs simultaneously. Perfect for monitoring websites, validating links, and bulk verification."
-      />
+        <ToolHeader
+          title="URL Status Batch Checker"
+          subtitle="Bulk HTTP status checks"
+          description="Check HTTP status and uptime for multiple URLs simultaneously. Perfect for monitoring websites, validating links, and bulk verification."
+        />
       <URLStatusBatchCheckerClient />
       <section className="tool-features">
         <h2>Features</h2>

@@ -3,8 +3,7 @@ import EmailServerCheckerClient from './EmailServerCheckerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'Email Server Checker | Validate Email Hosting',
   description: 'Check if email address is valid and verify email server configuration. Validate MX records and SMTP connectivity. Free email validation tool.',
@@ -40,7 +39,7 @@ const faqs = [
   },
 ];
 
-export default function EmailServerCheckerPage({ params }: { params: Params }) {
+export default function EmailServerCheckerPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -56,7 +55,7 @@ export default function EmailServerCheckerPage({ params }: { params: Params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ToolHeader
         title="Email Server Checker"
-        badge="NEW"
+          subtitle="Check MX & SMTP settings"
         description="Validate email addresses and check email server configuration. Verify MX records, SMTP connectivity, and domain mail hosting."
       />
       <EmailServerCheckerClient />

@@ -3,8 +3,7 @@ import PortScannerClient from './PortScannerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'Port Scanner | Check Open Ports Online',
   description: 'Scan for open ports on any host or IP address. Check common ports like SSH (22), HTTP (80), HTTPS (443), and more. Free online port scanner.',
@@ -40,7 +39,7 @@ const faqs = [
   },
 ];
 
-export default function PortScannerPage({ params }: { params: Params }) {
+export default function PortScannerPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -56,7 +55,7 @@ export default function PortScannerPage({ params }: { params: Params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ToolHeader
         title="Port Scanner"
-        badge="NEW"
+          subtitle="Scan open TCP/UDP ports"
         description="Scan network ports to check which services are running. Identify open ports and running services on any host or IP address."
       />
       <PortScannerClient />

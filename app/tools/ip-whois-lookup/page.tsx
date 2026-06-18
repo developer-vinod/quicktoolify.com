@@ -3,8 +3,7 @@ import IPWHOISLookupClient from './IPWHOISLookupClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'IP WHOIS Lookup | Domain Ownership Checker',
   description: 'Look up WHOIS information for any domain or IP address. Find domain owner, registrar, creation date, and more. Free online WHOIS lookup tool.',
@@ -40,7 +39,7 @@ const faqs = [
   },
 ];
 
-export default function IPWHOISLookupPage({ params }: { params: Params }) {
+export default function IPWHOISLookupPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -56,7 +55,7 @@ export default function IPWHOISLookupPage({ params }: { params: Params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ToolHeader
         title="IP WHOIS Lookup"
-        badge="NEW"
+        subtitle="Domain & IP WHOIS information"
         description="Look up domain ownership, registrar information, and nameservers. Check WHOIS records for any domain or IP address instantly."
       />
       <IPWHOISLookupClient />

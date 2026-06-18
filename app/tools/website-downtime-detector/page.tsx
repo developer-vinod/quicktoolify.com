@@ -3,8 +3,7 @@ import WebsiteDowntimeDetectorClient from './WebsiteDowntimeDetectorClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'Website Downtime Detector | Check If Site is UP',
   description: 'Check if a website is up or down. Monitor website status and get instant HTTP response codes. Free website uptime checker online.',
@@ -40,7 +39,7 @@ const faqs = [
   },
 ];
 
-export default function WebsiteDowntimeDetectorPage({ params }: { params: Params }) {
+export default function WebsiteDowntimeDetectorPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -56,7 +55,7 @@ export default function WebsiteDowntimeDetectorPage({ params }: { params: Params
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ToolHeader
         title="Website Downtime Detector"
-        badge="NEW"
+          subtitle="Check website availability"
         description="Instantly check if any website is up or down. Get HTTP status codes and response information to diagnose connectivity issues."
       />
       <WebsiteDowntimeDetectorClient />

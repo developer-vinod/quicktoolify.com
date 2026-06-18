@@ -3,8 +3,7 @@ import TracerouteToolClient from './TracerouteToolClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'Traceroute Tool | Trace Network Path Online',
   description: 'Trace the network path taken by packets to a destination. Identify latency, hops, and routing information. Free online traceroute tool.',
@@ -40,7 +39,7 @@ const faqs = [
   },
 ];
 
-export default function TracerouteToolPage({ params }: { params: Params }) {
+export default function TracerouteToolPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -54,11 +53,11 @@ export default function TracerouteToolPage({ params }: { params: Params }) {
   return (
     <ToolLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <ToolHeader
-        title="Traceroute Tool"
-        badge="NEW"
-        description="Trace the network path packets take to reach a destination. Analyze hops, latency, and identify routing issues instantly."
-      />
+        <ToolHeader
+          title="Traceroute Tool"
+          subtitle="Trace network route to host"
+          description="Trace the network path packets take to reach a destination. Analyze hops, latency, and identify routing issues instantly."
+        />
       <TracerouteToolClient />
       <section className="tool-features">
         <h2>Features</h2>
