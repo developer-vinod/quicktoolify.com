@@ -195,10 +195,11 @@ export default function JavaScriptMinifierClient() {
       />
 
       <RelatedTools
+        title="Related Developer Tools"
         tools={[
-          { name: 'CSS Formatter & Validator', slug: 'css-formatter' },
-          { name: 'JSON Formatter', slug: 'json-formatter' },
-          { name: 'URL Encoder/Decoder', slug: 'url-encoder' },
+          { name: 'CSS Formatter & Validator', slug: 'css-formatter', description: 'Format and validate CSS code' },
+          { name: 'JSON Formatter', slug: 'json-formatter', description: 'Format and validate JSON' },
+          { name: 'URL Encoder/Decoder', slug: 'url-encoder', description: 'Encode and decode URLs' },
         ]}
       />
 

@@ -3,7 +3,6 @@ import GIFToVideoConverterClient from './GIFToVideoConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'GIF to Video Converter | Convert GIF to MP4',
@@ -40,12 +39,12 @@ const faqs = [
   },
 ];
 
-export default function GIFToVideoConverterPage({ params }: { params: Params }) {
+export default function GIFToVideoConverterPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="GIF to Video Converter"
-        badge="NEW"
+        subtitle="Convert GIFs to video"
         description="Convert animated GIFs to MP4, WebM, or MOV video format. Reduce file size up to 90% while preserving animation quality."
       />
       <GIFToVideoConverterClient />

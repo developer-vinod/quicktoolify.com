@@ -3,7 +3,6 @@ import VideoDurationReducerClient from './VideoDurationReducerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Video Duration Reducer | Compress Video Length',
@@ -40,12 +39,12 @@ const faqs = [
   },
 ];
 
-export default function VideoDurationReducerPage({ params }: { params: Params }) {
+export default function VideoDurationReducerPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="Video Duration Reducer"
-        badge="NEW"
+        subtitle="Reduce video length quickly"
         description="Reduce video length and compress video duration. Trim, speed up, or skip frames. Perfect for creating highlights and shorts."
       />
       <VideoDurationReducerClient />

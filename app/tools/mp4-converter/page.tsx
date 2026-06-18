@@ -3,7 +3,6 @@ import MP4ConverterClient from './MP4ConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'MP4 Converter | Convert Video Formats Online',
@@ -40,12 +39,12 @@ const faqs = [
   },
 ];
 
-export default function MP4ConverterPage({ params }: { params: Params }) {
+export default function MP4ConverterPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="MP4 Converter"
-        badge="NEW"
+        subtitle="Video format conversion"
         description="Convert video between multiple formats including MP4, WebM, MOV, AVI, MKV, and FLV. Instant format conversion online."
       />
       <MP4ConverterClient />

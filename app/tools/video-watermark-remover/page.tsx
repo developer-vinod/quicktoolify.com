@@ -3,7 +3,6 @@ import VideoWatermarkRemoverClient from './VideoWatermarkRemoverClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Video Watermark Remover | Remove Logos & Text',
@@ -40,12 +39,12 @@ const faqs = [
   },
 ];
 
-export default function VideoWatermarkRemoverPage({ params }: { params: Params }) {
+export default function VideoWatermarkRemoverPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="Video Watermark Remover"
-        badge="NEW"
+        subtitle="Remove watermarks from videos"
         description="Remove watermarks, logos, and text overlays from videos. AI-powered removal with inpainting technology. Create watermark-free videos."
       />
       <VideoWatermarkRemoverClient />

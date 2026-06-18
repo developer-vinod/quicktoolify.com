@@ -3,7 +3,6 @@ import ScreenRecordingToolClient from './ScreenRecordingToolClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Screen Recording Tool | Capture Screen Online',
@@ -40,12 +39,12 @@ const faqs = [
   },
 ];
 
-export default function ScreenRecordingToolPage({ params }: { params: Params }) {
+export default function ScreenRecordingToolPage() {
   return (
     <ToolLayout>
       <ToolHeader
         title="Screen Recording Tool"
-        badge="NEW"
+        subtitle="Record screen and audio"
         description="Record your screen with optional audio. Create tutorials, demos, presentations, and gameplay videos. Browser-based recording tool."
       />
       <ScreenRecordingToolClient />
