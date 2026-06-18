@@ -207,10 +207,11 @@ export default function CSSFormatterClient() {
       />
 
       <RelatedTools
+        title="Related Developer Tools"
         tools={[
-          { name: 'JavaScript Minifier', slug: 'javascript-minifier' },
-          { name: 'JSON Formatter', slug: 'json-formatter' },
-          { name: 'HTML to Markdown', slug: 'html-to-markdown' },
+          { name: 'JavaScript Minifier', slug: 'javascript-minifier', description: 'Compress JavaScript code' },
+          { name: 'JSON Formatter', slug: 'json-formatter', description: 'Format and validate JSON' },
+          { name: 'HTML to Markdown', slug: 'html-to-markdown', description: 'Convert HTML to Markdown' },
         ]}
       />
 

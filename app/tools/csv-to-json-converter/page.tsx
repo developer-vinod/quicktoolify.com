@@ -3,7 +3,7 @@ import CSVToJSONConverterClient from './CSVToJSONConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
+ 
 
 export const metadata: Metadata = {
   title: 'CSV to JSON Converter | Convert CSV Data Online',
@@ -50,7 +50,7 @@ const faqs = [
   },
 ];
 
-export default function CSVToJSONConverterPage({ params }: { params: Params }) {
+export default function CSVToJSONConverterPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -85,7 +85,7 @@ export default function CSVToJSONConverterPage({ params }: { params: Params }) {
 
       <ToolHeader
         title="CSV to JSON Converter"
-        badge="NEW"
+        subtitle="Convert CSV data to JSON format"
         description="Instantly convert CSV (Comma-Separated Values) data into JSON format. Perfect for data transformation, API workflows, and more."
       />
 

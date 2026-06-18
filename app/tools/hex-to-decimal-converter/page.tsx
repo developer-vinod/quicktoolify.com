@@ -3,7 +3,7 @@ import HexToDecimalConverterClient from './HexToDecimalConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
+ 
 
 export const metadata: Metadata = {
   title: 'Hex to Decimal Converter | Hexadecimal Conversion Tool',
@@ -50,7 +50,7 @@ const faqs = [
   },
 ];
 
-export default function HexToDecimalConverterPage({ params }: { params: Params }) {
+export default function HexToDecimalConverterPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -85,7 +85,7 @@ export default function HexToDecimalConverterPage({ params }: { params: Params }
 
       <ToolHeader
         title="Hex to Decimal Converter"
-        badge="NEW"
+        subtitle="Hexadecimal ↔ Decimal conversion"
         description="Convert hexadecimal (base-16) numbers to decimal (base-10) format. Essential for programmers, web developers, and tech professionals."
       />
 

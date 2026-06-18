@@ -294,10 +294,11 @@ export default function GraphQLTesterClient() {
       />
 
       <RelatedTools
+        title="Related Developer Tools"
         tools={[
-          { name: 'JSON Formatter', slug: 'json-formatter' },
-          { name: 'JWT Decoder', slug: 'jwt-decoder' },
-          { name: 'URL Encoder/Decoder', slug: 'url-encoder' },
+          { name: 'JSON Formatter', slug: 'json-formatter', description: 'Format and validate JSON' },
+          { name: 'JWT Decoder', slug: 'jwt-decoder', description: 'Decode JWT tokens' },
+          { name: 'URL Encoder/Decoder', slug: 'url-encoder', description: 'Encode and decode URLs' },
         ]}
       />
 

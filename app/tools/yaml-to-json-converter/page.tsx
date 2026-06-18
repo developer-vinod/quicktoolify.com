@@ -3,8 +3,7 @@ import YAMLToJSONConverterClient from './YAMLToJSONConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'YAML to JSON Converter | Convert YAML Online',
   description: 'Convert YAML configuration files to JSON format instantly. Simple, accurate YAML to JSON conversion for developers.',
@@ -50,7 +49,7 @@ const faqs = [
   },
 ];
 
-export default function YAMLToJSONConverterPage({ params }: { params: Params }) {
+export default function YAMLToJSONConverterPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -85,7 +84,7 @@ export default function YAMLToJSONConverterPage({ params }: { params: Params }) 
 
       <ToolHeader
         title="YAML to JSON Converter"
-        badge="NEW"
+        subtitle="Convert YAML configs to JSON"
         description="Convert YAML configuration syntax into JSON format. Ideal for developers working with APIs, cloud configs, and data transformation."
       />
 

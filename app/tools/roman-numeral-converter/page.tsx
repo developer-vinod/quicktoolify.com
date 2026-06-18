@@ -3,8 +3,7 @@ import RomanNumeralConverterClient from './RomanNumeralConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'Roman Numeral Converter | Convert to Arabic Numbers',
   description: 'Convert between Roman numerals and Arabic numbers instantly. Perfect for historical dates, outlines, and more.',
@@ -50,7 +49,7 @@ const faqs = [
   },
 ];
 
-export default function RomanNumeralConverterPage({ params }: { params: Params }) {
+export default function RomanNumeralConverterPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -85,7 +84,7 @@ export default function RomanNumeralConverterPage({ params }: { params: Params }
 
       <ToolHeader
         title="Roman Numeral Converter"
-        badge="NEW"
+        subtitle="Roman ↔ Arabic numbers"
         description="Easily convert between Roman numerals and Arabic numbers (1-3999). Perfect for historical dates, book chapters, and academic writing."
       />
 

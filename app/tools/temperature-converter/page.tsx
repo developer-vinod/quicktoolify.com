@@ -3,8 +3,7 @@ import TemperatureConverterClient from './TemperatureConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
-import { Params } from 'next/dist/shared/lib/utils';
-
+ 
 export const metadata: Metadata = {
   title: 'Temperature Converter | Celsius Fahrenheit Kelvin',
   description: 'Convert between Celsius, Fahrenheit, and Kelvin instantly. Simple temperature conversion tool for scientists, students, and everyone.',
@@ -50,7 +49,7 @@ const faqs = [
   },
 ];
 
-export default function TemperatureConverterPage({ params }: { params: Params }) {
+export default function TemperatureConverterPage() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -85,7 +84,7 @@ export default function TemperatureConverterPage({ params }: { params: Params })
 
       <ToolHeader
         title="Temperature Converter"
-        badge="NEW"
+        subtitle="Celsius, Fahrenheit & Kelvin"
         description="Convert between Celsius (°C), Fahrenheit (°F), and Kelvin (K) instantly. Essential for scientists, students, travelers, and weather enthusiasts."
       />
 
