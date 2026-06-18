@@ -175,7 +175,7 @@ export const categories: Category[] = [
     desc: 'Compress, convert, trim, download & edit videos online free. No software needed.',
     color: '#06b6d4',
     bg: '#cffafe',
-    count: '11',
+    count: '13',
     tools: [
       { name: 'YouTube Video Downloader', slug: 'youtube-downloader',     desc: 'Download YouTube videos in HD (1080p, 720p) as MP4. Free, fast, no signup.',      isLive: true, badge: 'LIVE', keyword: 'download youtube videos free online' },
       { name: 'Video Compressor',       slug: 'video-compressor',   desc: 'Compress video file size. Reduce quality for smaller size.',               isLive: false, keyword: 'compress video online free' },
@@ -188,6 +188,8 @@ export const categories: Category[] = [
       { name: 'Video Watermark Remover', slug: 'video-watermark-remover', desc: 'Remove watermarks and logos from videos. AI-powered removal tool instantly.', isLive: true, badge: 'NEW', keyword: 'remove watermark from video free' },
       { name: 'Screen Recording Tool', slug: 'screen-recording-tool', desc: 'Record your screen with audio. Create tutorials, demos, and presentations online.', isLive: true, badge: 'NEW', keyword: 'screen recorder online free' },
       { name: 'GIF to Video Converter', slug: 'gif-to-video-converter', desc: 'Convert GIF to MP4, WebM or MOV video. Reduce file size 80-90% with AI.', isLive: true, badge: 'NEW', keyword: 'convert gif to video free online' },
+      { name: 'Video Reverser', slug: 'video-reverser', desc: 'Reverse videos online for free. Play videos backwards with optional audio reversal.', isLive: true, badge: 'NEW', keyword: 'reverse video online free' },
+      { name: 'Video Trim Tool', slug: 'video-trim', desc: 'Trim and cut videos with precise start and end time controls. Easy video trimmer tool.', isLive: true, badge: 'NEW', keyword: 'trim video online free precise' },
     ],
   },
   {
@@ -196,7 +198,7 @@ export const categories: Category[] = [
     desc: 'Convert, trim & enhance audio files online free. MP3, WAV, AAC & more.',
     color: '#ec4899',
     bg: '#fce7f3',
-    count: '11',
+    count: '13',
     tools: [
       { name: 'Audio Trimmer',   slug: 'audio-trimmer',   desc: 'Trim audio files. Cut unwanted parts from start or end.',                            isLive: false, keyword: 'trim audio online free' },
       { name: 'Audio Converter', slug: 'audio-converter', desc: 'Convert audio between MP3, WAV, AAC, OGG, FLAC formats.',                           isLive: false, keyword: 'convert audio format free online' },
@@ -209,6 +211,8 @@ export const categories: Category[] = [
       { name: 'Lyric Finder', slug: 'lyric-finder', desc: 'Find lyrics for any song instantly. Search by title and artist. Millions of songs.', isLive: true, badge: 'NEW', keyword: 'find song lyrics online free' },
       { name: 'BPM Detector', slug: 'bpm-detector', desc: 'Detect song tempo and BPM (beats per minute) instantly. For DJing and production.', isLive: true, badge: 'NEW', keyword: 'bpm detector song tempo analyzer' },
       { name: 'Podcast Editor', slug: 'podcast-editor', desc: 'Edit and merge podcast audio tracks. Add effects and adjust volume. Export to MP3.', isLive: true, badge: 'NEW', keyword: 'podcast editor merge audio tracks' },
+      { name: 'Audio Effects Tool', slug: 'audio-effects', desc: 'Apply professional audio effects like reverb, echo, distortion, and flanger.', isLive: true, badge: 'NEW', keyword: 'audio effects reverb echo distortion' },
+      { name: 'Voice Modulator', slug: 'voice-modulator', desc: 'Modulate and transform your voice with pitch and speed controls. Change voice type.', isLive: true, badge: 'NEW', keyword: 'voice modulator pitch shifter' },
     ],
   },
   {
