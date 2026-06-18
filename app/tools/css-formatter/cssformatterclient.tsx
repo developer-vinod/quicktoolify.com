@@ -159,18 +159,22 @@ export default function CSSFormatterClient() {
       <HowItWorks
         steps={[
           {
+            number: '1',
             title: 'Paste CSS Code',
             description: 'Copy and paste your CSS code into the input field.',
           },
           {
+            number: '2',
             title: 'Choose Format Option',
             description: 'Select whether to format with indentation or minify for production.',
           },
           {
+            number: '3',
             title: 'Click Format Button',
             description: 'Click the Format CSS button to process your code.',
           },
           {
+            number: '4',
             title: 'Copy Result',
             description: 'Copy the formatted CSS and use it in your project.',
           },
@@ -178,7 +182,7 @@ export default function CSSFormatterClient() {
       />
 
       <FAQ
-        questions={[
+        faqs={[
           {
             question: 'What is CSS formatting?',
             answer:
@@ -210,7 +214,7 @@ export default function CSSFormatterClient() {
         ]}
       />
 
-      <SimpleAdSlots slot="bottom" />
+      <SimpleAdSlots position="bottom" />
 
       <CTABanner />
     </ToolLayout>

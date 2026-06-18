@@ -142,7 +142,7 @@ export default function GraphQLTesterClient() {
         categorySlug="developer-tools"
       />
 
-      <SimpleAdSlots slot="top" />
+      <SimpleAdSlots position="top" />
 
       <div className="space-y-6 mb-8">
         <div className="space-y-4">
@@ -241,23 +241,27 @@ export default function GraphQLTesterClient() {
         )}
       </div>
 
-      <SimpleAdSlots slot="middle" />
+      <SimpleAdSlots position="middle" />
 
       <HowItWorks
         steps={[
           {
+            number: '1',
             title: 'Enter GraphQL Endpoint',
             description: 'Provide the GraphQL API endpoint URL you want to test against.',
           },
           {
+            number: '2',
             title: 'Write a Query',
             description: 'Enter your GraphQL query or mutation. Use the sample to see a working example.',
           },
           {
+            number: '3',
             title: 'Add Variables (Optional)',
             description: 'If needed, provide any variables as JSON to pass to your query.',
           },
           {
+            number: '4',
             title: 'Execute & Debug',
             description: 'Click Execute Query to test it. Get AI-powered suggestions for errors.',
           },
@@ -265,7 +269,7 @@ export default function GraphQLTesterClient() {
       />
 
       <FAQ
-        questions={[
+        faqs={[
           {
             question: 'What is GraphQL?',
             answer:
@@ -297,7 +301,7 @@ export default function GraphQLTesterClient() {
         ]}
       />
 
-      <SimpleAdSlots slot="bottom" />
+      <SimpleAdSlots position="bottom" />
 
       <CTABanner />
     </ToolLayout>

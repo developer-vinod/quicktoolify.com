@@ -77,7 +77,7 @@ export default function JavaScriptMinifierClient() {
         categorySlug="developer-tools"
       />
 
-      <SimpleAdSlots slot="top" />
+      <SimpleAdSlots position="top" />
 
       <div className="grid grid-cols-1 gap-8 mb-8">
         <div className="space-y-4">
@@ -142,23 +142,27 @@ export default function JavaScriptMinifierClient() {
         </div>
       </div>
 
-      <SimpleAdSlots slot="middle" />
+      <SimpleAdSlots position="middle" />
 
       <HowItWorks
         steps={[
           {
+            number: '1',
             title: 'Paste JavaScript Code',
             description: 'Copy your JavaScript code and paste it into the input field.',
           },
           {
+            number: '2',
             title: 'Click Minify',
             description: 'Click the Minify JavaScript button to compress your code.',
           },
           {
+            number: '3',
             title: 'View Statistics',
             description: 'See the size reduction and savings percentage.',
           },
           {
+            number: '4',
             title: 'Copy & Use',
             description: 'Copy the minified code and use it in your production website.',
           },
@@ -166,7 +170,7 @@ export default function JavaScriptMinifierClient() {
       />
 
       <FAQ
-        questions={[
+        faqs={[
           {
             question: 'What does minification do?',
             answer:
@@ -198,7 +202,7 @@ export default function JavaScriptMinifierClient() {
         ]}
       />
 
-      <SimpleAdSlots slot="bottom" />
+      <SimpleAdSlots position="bottom" />
 
       <CTABanner />
     </ToolLayout>

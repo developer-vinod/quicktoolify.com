@@ -112,7 +112,7 @@ export default function YAMLParserClient() {
         categorySlug="developer-tools"
       />
 
-      <SimpleAdSlots slot="top" />
+      <SimpleAdSlots position="top" />
 
       <div className="grid grid-cols-1 gap-8 mb-8">
         <div className="space-y-4">
@@ -185,23 +185,27 @@ export default function YAMLParserClient() {
         )}
       </div>
 
-      <SimpleAdSlots slot="middle" />
+      <SimpleAdSlots position="middle" />
 
       <HowItWorks
         steps={[
           {
+            number: '1',
             title: 'Paste YAML Content',
             description: 'Copy your YAML configuration file and paste it into the input field.',
           },
           {
+            number: '2',
             title: 'Validate Syntax',
             description: 'Click the Validate YAML button to check for any syntax errors.',
           },
           {
+            number: '3',
             title: 'View Results',
             description: 'See validation results and any errors that need to be fixed.',
           },
           {
+            number: '4',
             title: 'Convert to JSON',
             description: 'Optionally convert your YAML to JSON format for use in other applications.',
           },
@@ -209,7 +213,7 @@ export default function YAMLParserClient() {
       />
 
       <FAQ
-        questions={[
+        faqs={[
           {
             question: 'What is YAML?',
             answer:
@@ -241,7 +245,7 @@ export default function YAMLParserClient() {
         ]}
       />
 
-      <SimpleAdSlots slot="bottom" />
+      <SimpleAdSlots position="bottom" />
 
       <CTABanner />
     </ToolLayout>
