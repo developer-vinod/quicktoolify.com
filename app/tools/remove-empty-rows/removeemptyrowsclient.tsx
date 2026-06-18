@@ -29,8 +29,8 @@ export default function RemoveEmptyRowsClient() {
       const newWb = XLSX.utils.book_new()
       workbook.SheetNames.forEach((name: string) => {
         const sheet = workbook.Sheets[name]
-        const json = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' })
-        const filtered = json.filter((row: any[]) => row.some(cell => String(cell).trim() !== ''))
+        const json = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' }) as any[][]
+        const filtered = (json as any[]).filter((row: any[]) => Array.isArray(row) && row.some(cell => String(cell).trim() !== ''))
         const newSheet = XLSX.utils.aoa_to_sheet(filtered)
         XLSX.utils.book_append_sheet(newWb, newSheet, name)
       })

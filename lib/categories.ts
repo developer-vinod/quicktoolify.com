@@ -124,8 +124,8 @@ export const categories: Category[] = [
     bg: '#f5f3ff',
     count: '6',
     tools: [
-      { name: 'Unit Converter',          slug: 'unit-converter',    desc: 'Convert length, weight, temperature, volume & 1000+ units.',             isLive: false, keyword: 'unit converter online free' },
-      { name: 'Currency Converter',      slug: 'currency-converter',desc: 'Convert currency with live exchange rates. 150+ currencies supported.',  isLive: false, keyword: 'currency converter free online' },
+      { name: 'Unit Converter',          slug: 'unit-converter',    desc: 'Convert length, weight, temperature, volume & 1000+ units.',             isLive: true, badge: 'LIVE', keyword: 'unit converter online free' },
+      { name: 'Currency Converter',      slug: 'currency-converter',desc: 'Convert currency with live exchange rates. 150+ currencies supported.',  isLive: true, badge: 'LIVE', keyword: 'currency converter free online' },
       { name: 'Timestamp Converter',     slug: 'timestamp-converter',desc: 'Convert Unix timestamp to date & time. Also vice versa.',               isLive: false, keyword: 'unix timestamp converter online' },
       { name: 'Binary to Text',          slug: 'binary-to-text',    desc: 'Convert binary code to text and vice versa. Decode binary strings.',     isLive: true,  badge: 'LIVE', keyword: 'binary to text converter free' },
       { name: 'Base64 Encoder/Decoder',  slug: 'base64-encoder',    desc: 'Encode & decode Base64 strings. Safe transmission for data.',            isLive: true,  badge: 'LIVE', keyword: 'base64 encode decode online' },
@@ -142,7 +142,7 @@ export const categories: Category[] = [
     tools: [
       { name: 'Hex to RGB Converter',      slug: 'hex-to-rgb',       desc: 'Convert Hex color codes to RGB, HSL values. Color picker included.',      isLive: true,  badge: 'LIVE', keyword: 'hex to rgb converter free' },
       { name: 'RGB to Hex Converter',      slug: 'rgb-to-hex',       desc: 'Convert RGB values to Hex color codes with sliders. Get HSL too.',         isLive: true,  badge: 'LIVE', keyword: 'rgb to hex converter free' },
-      { name: 'Color Picker',              slug: 'color-picker',     desc: 'Pick any color from screen. Get hex, rgb, hsl values.',                    isLive: false, keyword: 'online color picker free' },
+      { name: 'Color Picker',              slug: 'color-picker',     desc: 'Pick any color from screen. Get hex, rgb, hsl values.',                    isLive: true, badge: 'LIVE', keyword: 'online color picker free' },
       { name: 'Color Contrast Checker',    slug: 'contrast-checker', desc: 'Check color contrast ratio. Meet WCAG accessibility standards.',           isLive: false, keyword: 'color contrast checker free' },
       { name: 'Color Palette Generator',   slug: 'palette-generator',desc: 'Generate beautiful color palettes. Get complementary colors.',             isLive: false, keyword: 'generate color palette free' },
     ],
