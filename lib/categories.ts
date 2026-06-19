@@ -307,9 +307,9 @@ export const categories: Category[] = [
     bg: '#fee2e2',
     count: '11',
     tools: [
-      { name: 'AI Content Generator', slug: 'ai-content-generator', desc: 'Generate articles, blogs, product descriptions with AI.',                isLive: false, keyword: 'ai content generator free' },
-      { name: 'AI Article Rewriter',  slug: 'ai-rewriter',          desc: 'Rewrite content to avoid plagiarism. Improve quality.',                  isLive: false, keyword: 'ai article rewriter free' },
-      { name: 'AI Summarizer',        slug: 'ai-summarizer',        desc: 'Summarize long articles into brief key points.',                         isLive: false, keyword: 'ai summarizer free online' },
+      { name: 'AI Content Generator', slug: 'ai-content-generator', desc: 'Generate articles, blogs, product descriptions with AI.',                isLive: true, badge: 'LIVE', keyword: 'ai content generator free' },
+      { name: 'AI Article Rewriter',  slug: 'ai-article-rewriter', desc: 'Rewrite content to avoid plagiarism. Improve quality.',                  isLive: true, badge: 'LIVE', keyword: 'ai article rewriter free' },
+      { name: 'AI Summarizer',        slug: 'ai-summarizer',        desc: 'Summarize long articles into brief key points.',                         isLive: true, badge: 'LIVE', keyword: 'ai summarizer free online' },
       { name: 'AI FAQ Generator',     slug: 'ai-faq-generator',     desc: 'Generate FAQ sections for pages and products.',                          isLive: true, badge: 'LIVE', keyword: 'ai faq generator free' },
       { name: 'AI Meta Description Generator', slug: 'ai-meta-description-generator', desc: 'Create SEO-optimized page descriptions with AI.',                  isLive: true, badge: 'LIVE', keyword: 'meta description generator ai' },
       { name: 'AI Email Template Generator', slug: 'ai-email-template-generator', desc: 'Build professional email templates automatically.',                isLive: true, badge: 'LIVE', keyword: 'email template generator ai' },
@@ -317,7 +317,7 @@ export const categories: Category[] = [
       { name: 'AI Product Description Writer', slug: 'ai-product-description-writer', desc: 'Write optimized product descriptions in seconds.',           isLive: true, badge: 'LIVE', keyword: 'product description writer ai' },
       { name: 'AI Blog Outline Generator', slug: 'ai-blog-outline-generator', desc: 'Generate SEO blog outlines with topic flow and headings.',           isLive: true, badge: 'NEW', keyword: 'blog outline generator ai' },
       { name: 'AI Landing Page Copy Generator', slug: 'ai-landing-copy-generator', desc: 'Generate high-converting landing page copy with AI.',           isLive: true, badge: 'NEW', keyword: 'landing page copy generator ai' },
-      { name: 'Grammar Checker',      slug: 'grammar-checker',      desc: 'Check grammar & spelling mistakes. Improve writing.',                    isLive: false, keyword: 'grammar checker free online' },
+      { name: 'Grammar Checker',      slug: 'grammar-checker',      desc: 'Check grammar & spelling mistakes. Improve writing.',                    isLive: true, badge: 'LIVE', keyword: 'grammar checker free online' },
     ],
   },
   {

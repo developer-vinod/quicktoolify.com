@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       text: generatedText,
+      content: generatedText,
       model: model,
       usage: {
         input_tokens: message.usage?.prompt_tokens,

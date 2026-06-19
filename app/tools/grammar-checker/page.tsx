@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 export default function GrammarPage() {
   return (
-    <ToolLayout activeCategorySlug='text-tools'>
-      <ToolHeader title='AI Grammar Checker' subtitle='Fix Grammar & Spelling Instantly' description='Check and fix grammar, spelling, punctuation. 100% free.' rating={4.8} reviews='2.6K+ Reviews' category='Text Tools' categorySlug='text-tools' slug='grammar-checker' iconBg='#f0fdf4' iconColor='#16a34a' />
+    <ToolLayout activeCategorySlug='ai-writer-tools'>
+      <ToolHeader title='AI Grammar Checker' subtitle='Fix Grammar & Spelling Instantly' description='Check and fix grammar, spelling, punctuation. 100% free.' rating={4.8} reviews='2.6K+ Reviews' category='AI Writer Tools' categorySlug='ai-writer-tools' slug='grammar-checker' iconBg='#f0fdf4' iconColor='#16a34a' />
       <SimpleAdSlots position='top' />
       <GrammarClient />
       <div className='j2p-stats-bar'>

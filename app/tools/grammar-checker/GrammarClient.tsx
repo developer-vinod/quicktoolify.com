@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 export default function GrammarClient() {
   const [text, setText] = useState('');
-  const [response, setResponse] = useState<{ correctedText?: string; errors?: string[]; source: string } | null>(null);
+  const [response, setResponse] = useState<{ correctedText?: string; source: string } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
@@ -18,15 +18,23 @@ export default function GrammarClient() {
     setError('');
 
     try {
-      const res = await fetch('/api/grammar-check', {
+      const res = await fetch('/api/groq-generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({
+          prompt: `Check and correct the following text for grammar, spelling, punctuation, and clarity. Return the corrected version only as plain text.\n\nText:\n${text.trim()}`,
+          maxTokens: 1200,
+        }),
       });
 
-      if (!res.ok) throw new Error('Failed');
       const data = await res.json();
-      setResponse(data);
+      if (data.text) {
+        setResponse({ correctedText: data.text, source: 'AI Grammar Checker' });
+      } else if (data.error) {
+        throw new Error(data.error)
+      } else {
+        throw new Error('Failed to get corrected text')
+      }
     } catch (err) {
       setError(`Error: ${err instanceof Error ? err.message : 'Unknown'}`);
     } finally {
