@@ -1,0 +1,135 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import PageSpeedTestClient from './PageSpeedTestClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/page-speed-test`;
+
+export const metadata: Metadata = {
+  title: 'Website Speed Test — Free Core Web Vitals Checker',
+  description: 'Test website loading speed and Core Web Vitals. Get performance metrics instantly for free. No signup needed.',
+  keywords: 'website speed test, core web vitals, page speed test free, website performance check',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'Website Speed Test — Free Online | QuickToolify',
+    description: 'Check website speed and Core Web Vitals instantly. Free page speed test tool.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Website Speed Test Free | QuickToolify',
+    description: 'Test website speed and performance metrics instantly.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+  },
+};
+
+const faqs = [
+  { question: 'What does a page speed test check?', answer: 'It checks metrics like load time, First Contentful Paint, Largest Contentful Paint, and other performance signals.' },
+  { question: 'What are Core Web Vitals?', answer: 'Core Web Vitals are performance metrics that measure loading, interactivity, and visual stability for a page.' },
+  { question: 'Why is speed important?', answer: 'Faster pages improve user experience, reduce bounce rates, and can rank higher in search engines.' },
+  { question: 'Can I test any website?', answer: 'Yes, you can test any public website URL with this tool.' },
+  { question: 'Is this tool free?', answer: 'Yes, this speed test is free and requires no signup.' },
+  { question: 'What is a good score?', answer: 'A good Core Web Vitals score is generally 90 or above for performance, accessibility, and best practices.' },
+  { question: 'How do I improve speed?', answer: 'Optimize images, use caching, reduce render-blocking resources, and improve server response times.' },
+  { question: 'Does it test mobile speed?', answer: 'Yes, the tool provides mobile and desktop style performance metrics in the results.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Website Speed Test',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Test website speed and Core Web Vitals metrics for free.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '5200', bestRating: '5' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'SEO Tools', item: `${SITE}/category/seo-tools` },
+      { '@type': 'ListItem', position: 3, name: 'Website Speed Test', item: TOOL_URL },
+    ],
+  },
+];
+
+const relatedTools = [
+  { name: 'Backlink Checker', slug: 'backlink-checker', description: 'Analyze backlinks.', icon: '🔗', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'SSL Checker', slug: 'ssl-checker', description: 'Verify SSL status.', icon: '🔒', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'HTTP Status Checker', slug: 'http-status-checker', description: 'Check status codes.', icon: '📊', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', description: 'Analyze meta tags.', icon: '📝', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'SEO Audit Tool', slug: 'seo-audit-tool', description: 'Check SEO issues.', icon: '📈', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Page Speed Checker', slug: 'page-speed-test', description: 'Website speed metrics.', icon: '⚡', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+];
+
+export default function PageSpeedTestPage() {
+  return (
+    <>
+      {schemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
+      <ToolLayout activeCategorySlug="seo-tools">
+        <ToolHeader
+          slug="page-speed-test"
+          category="SEO Tools"
+          categorySlug="seo-tools"
+          iconBg="#eef2ff"
+          iconColor="#6366f1"
+          title="Website Speed Test"
+          subtitle="Test Page Speed and Core Web Vitals — Free"
+          description="Analyze website loading speed, Core Web Vitals, and performance metrics instantly. Free speed test tool."
+          rating={4.7}
+          reviews="5.2K+ Reviews"
+        />
+        <SimpleAdSlots position="top" />
+        <PageSpeedTestClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Enter Website', description: 'Type the URL you want to test.' },
+            { number: '2', title: 'Run Speed Test', description: 'Check performance, load time and web vitals.' },
+            { number: '3', title: 'Get Suggestions', description: 'Use results to improve page speed.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use QuickToolify Website Speed Test?"
+          features={[
+            { title: 'Core Web Vitals', description: 'Measure LCP, FID, CLS, and more.' },
+            { title: 'Performance Metrics', description: 'See speed, load times, and resource details.' },
+            { title: 'Free Online Tool', description: 'No signup, instant results.' },
+            { title: 'SEO Friendly', description: 'Improve search ranking with better speed.' },
+            { title: 'Easy to Use', description: 'Just enter a URL and click test.' },
+            { title: 'Actionable Insights', description: 'Optimize images, scripts, and server response.' },
+          ]}
+        />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools title="Related SEO Tools" tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}

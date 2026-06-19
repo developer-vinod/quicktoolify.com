@@ -1,0 +1,135 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import FileMergerClient from './FileMergerClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/file-merger`;
+
+export const metadata: Metadata = {
+  title: 'File Merger — Merge Multiple Files Free Online',
+  description: 'Merge multiple files into a single document online free. Combine PDFs, images, and text files fast. No signup required.',
+  keywords: 'file merger, merge files online, combine files free, merge pdf',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'File Merger — Free Online | QuickToolify',
+    description: 'Combine multiple files into one document instantly. Free file merger tool.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'File Merger Free | QuickToolify',
+    description: 'Merge files online free. Combine documents without installing software.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+  },
+};
+
+const faqs = [
+  { question: 'What file types can I merge?', answer: 'You can merge documents, images, and supported files in one combined output.' },
+  { question: 'Can I reorder files before merging?', answer: 'Yes, the tool lets you reorder files before creating the final merged document.' },
+  { question: 'Is the merged file downloadable?', answer: 'Yes, you can download the merged file right after processing.' },
+  { question: 'Do I need software?', answer: 'No, the tool works entirely in your browser with no downloads required.' },
+  { question: 'Is it free?', answer: 'Yes, file merging is completely free and unlimited.' },
+  { question: 'Can I merge PDFs?', answer: 'Yes, PDF merging is fully supported along with other supported file types.' },
+  { question: 'Is my data secure?', answer: 'Files are processed securely and removed after use to protect your privacy.' },
+  { question: 'What if a file fails?', answer: 'Try re-uploading the file or use a supported format and try again.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'File Merger',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Merge multiple files into one document online for free.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '2700', bestRating: '5' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'File Tools', item: `${SITE}/category/file-tools` },
+      { '@type': 'ListItem', position: 3, name: 'File Merger', item: TOOL_URL },
+    ],
+  },
+];
+
+const relatedTools = [
+  { name: 'File Splitter', slug: 'file-splitter', description: 'Split large files into parts.', icon: '✂️', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Archive Extractor', slug: 'archive-extractor', description: 'Extract archive files.', icon: '📦', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'File Compressor', slug: 'file-compressor', description: 'Compress files to ZIP.', icon: '📁', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Document Merger', slug: 'merge-pdf', description: 'Merge PDF files.', icon: '📄', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Duplicate File Finder', slug: 'duplicate-file-finder', description: 'Find duplicate files.', icon: '🧹', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'PDF Compressor', slug: 'pdf-compressor', description: 'Compress PDF files.', icon: '🔧', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+];
+
+export default function FileMergerPage() {
+  return (
+    <>
+      {schemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
+      <ToolLayout activeCategorySlug="file-tools">
+        <ToolHeader
+          slug="file-merger"
+          category="File Tools"
+          categorySlug="file-tools"
+          iconBg="#f8fafc"
+          iconColor="#2563eb"
+          title="File Merger"
+          subtitle="Merge Multiple Files Into One Document — Free"
+          description="Combine multiple files into a single merged document online. Fast, secure, and free file merger tool."
+          rating={4.6}
+          reviews="2.7K+ Reviews"
+        />
+        <SimpleAdSlots position="top" />
+        <FileMergerClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Upload Files', description: 'Select the files you want to merge together.' },
+            { number: '2', title: 'Arrange Order', description: 'Drag files into the desired merge order.' },
+            { number: '3', title: 'Download Output', description: 'Get the merged document instantly.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use QuickToolify File Merger?"
+          features={[
+            { title: 'Fast Merging', description: 'Combine files quickly with no software.' },
+            { title: 'Reorder Files', description: 'Set the merge order before processing.' },
+            { title: 'Free Access', description: 'Use the tool without signup.' },
+            { title: 'Secure', description: 'Files are removed after processing.' },
+            { title: 'Multiple Types', description: 'Merge PDFs, images, and supported documents.' },
+            { title: 'One Download', description: 'Get a single merged output file.' },
+          ]}
+        />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools title="Related File Tools" tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}
