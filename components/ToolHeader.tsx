@@ -33,6 +33,26 @@ export default function ToolHeader({
   // Use slug-based icon (preferred) or fall back to iconType string as slug
   const resolvedSlug = slug || iconType || categorySlug
   const icon = getToolIcon(resolvedSlug, iconColor, 28)
+  const pageUrl = slug ? `https://quicktoolify.com/tools/${slug}` : 'https://quicktoolify.com'
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url: pageUrl,
+    description,
+    mainEntity: {
+      '@type': 'SoftwareApplication',
+      name: title,
+      applicationCategory: category,
+      operatingSystem: 'Web',
+      url: pageUrl,
+      publisher: {
+        '@type': 'Organization',
+        name: 'QuickToolify',
+        url: 'https://quicktoolify.com',
+      },
+    },
+  }
 
   return (
     <section className="th-section">
@@ -96,6 +116,7 @@ export default function ToolHeader({
           </button>
         </div>
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </section>
   )
 }
