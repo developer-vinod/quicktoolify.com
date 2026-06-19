@@ -200,7 +200,7 @@ export const categories: Category[] = [
     bg: '#fce7f3',
     count: '13',
     tools: [
-      { name: 'Audio Trimmer',   slug: 'audio-trimmer',   desc: 'Trim audio files. Cut unwanted parts from start or end.',                            isLive: false, keyword: 'trim audio online free' },
+      { name: 'Audio Trimmer',   slug: 'audio-trimmer',   desc: 'Trim audio files. Cut unwanted parts from start or end.',                            isLive: true, keyword: 'trim audio online free' },
       { name: 'Audio Converter', slug: 'audio-converter', desc: 'Convert audio between MP3, WAV, AAC, OGG, FLAC formats.',                           isLive: true, keyword: 'convert audio format free online' },
       { name: 'Volume Booster',  slug: 'volume-booster',  desc: 'Increase audio volume. Boost quiet audio files.',                                   isLive: true, keyword: 'increase audio volume free' },
       { name: 'MP3 Cutter', slug: 'mp3-cutter', desc: 'Trim and cut audio segments from MP3 files. Extract specific parts with precision.', isLive: true, badge: 'NEW', keyword: 'mp3 cutter trim audio free' },
@@ -286,7 +286,7 @@ export const categories: Category[] = [
     bg: '#fef3c7',
     count: '11',
     tools: [
-      { name: 'File Compressor',    slug: 'file-compressor',   desc: 'Compress files to ZIP format. Reduce upload size.',                            isLive: false, keyword: 'compress files to zip free' },
+      { name: 'File Compressor',    slug: 'file-compressor',   desc: 'Compress files to ZIP format. Reduce upload size.',                            isLive: true, keyword: 'compress files to zip free' },
       { name: 'File Splitter',      slug: 'file-splitter',     desc: 'Split large files into smaller parts. Merge later.',                          isLive: true, keyword: 'split large file free online' },
       { name: 'File Merger',        slug: 'file-merger',       desc: 'Merge multiple files. Combine documents easily.',                             isLive: true, keyword: 'merge files free online' },
       { name: 'Archive Extractor',  slug: 'archive-extractor', desc: 'Extract ZIP, RAR, 7Z files online. No installation.',                        isLive: true, keyword: 'extract zip file free online' },
