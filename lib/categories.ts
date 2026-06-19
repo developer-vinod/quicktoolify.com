@@ -40,6 +40,8 @@ export const categories: Category[] = [
       { name: 'SVG to PNG Converter', slug: 'svg-to-png', desc: 'Convert SVG to PNG or PNG to SVG directly in your browser. No uploads, no signup, 100% private and fast.', isLive: true, badge: 'NEW', keyword: 'svg to png converter free' },
         { name: 'Favicon Generator', slug: 'favicon-generator', desc: 'Create favicons from images in multiple sizes and formats.', isLive: true, badge: 'NEW', keyword: 'favicon generator free' },
         { name: 'Image Color Extractor', slug: 'image-color-extractor', desc: 'Extract dominant colors from any image.', isLive: true, badge: 'NEW', keyword: 'image color extractor' },
+      { name: 'Blur Image', slug: 'blur-image', desc: 'Blur or pixelate images for privacy. Adjust blur intensity.', isLive: true, badge: 'NEW', keyword: 'blur image online free' },
+      { name: 'Image Straightener', slug: 'image-straightener', desc: 'Straighten tilted or skewed photos automatically.', isLive: true, badge: 'NEW', keyword: 'straighten image online' },
       { name: 'AI Image Generator', slug: 'ai-image-generator', desc: 'Generate stunning images from text prompts free. Powered by FLUX.1-schnell AI. No signup, no watermark.', isLive: true, badge: 'NEW', keyword: 'ai image generator free online' },
       { name: 'AI Art Generator', slug: 'ai-art-generator', desc: 'Create AI art in 12 styles — oil painting, watercolor, anime & more. Free, no signup.', isLive: true, badge: 'NEW', keyword: 'ai art generator free online' },
       { name: 'AI Photo Enhancer', slug: 'ai-photo-enhancer', desc: 'Enhance photo quality with AI. Sharpen, denoise & upscale 2x free. No signup, no watermark.', isLive: true, badge: 'NEW', keyword: 'ai photo enhancer free online' },
@@ -65,6 +67,8 @@ export const categories: Category[] = [
       { name: 'SSL Certificate Checker', slug: 'ssl-checker', desc: 'Check SSL certificate status. Verify HTTPS is working properly.', isLive: true, keyword: 'ssl certificate checker free' },
       { name: 'Canonical URL Checker', slug: 'canonical-url-checker', desc: 'Find canonical URL issues. Fix duplicate content problems.', isLive: true, badge: 'LIVE', keyword: 'canonical url checker free' },
       { name: 'Schema Markup Generator', slug: 'schema-generator', desc: 'Generate JSON-LD schema markup. Get rich snippets in Google.', isLive: true, badge: 'LIVE', keyword: 'generate schema markup free' },
+      { name: 'Schema Validator', slug: 'schema-validator', desc: 'Validate JSON-LD schema markup for SEO compliance.', isLive: true, badge: 'NEW', keyword: 'schema validator' },
+      { name: 'Meta Tags Extractor', slug: 'meta-tags-extractor', desc: 'Extract all meta tags and meta data from any webpage.', isLive: true, badge: 'NEW', keyword: 'meta tags extractor' },
     ],
   },
   {
@@ -108,6 +112,8 @@ export const categories: Category[] = [
       { name: 'JavaScript Minifier',        slug: 'javascript-minifier', desc: 'Compress JavaScript files. Reduce code size for faster loading.',              isLive: true, badge: 'LIVE', keyword: 'javascript minifier free online' },
       { name: 'YAML Parser',                slug: 'yaml-parser',        desc: 'Validate & parse YAML files. Check syntax & structure.',                     isLive: true, badge: 'LIVE', keyword: 'yaml parser validator free' },
       { name: 'GraphQL Query Tester',       slug: 'graphql-tester',     desc: 'Test GraphQL queries & mutations. Get instant results with AI help.',        isLive: true, badge: 'LIVE', keyword: 'graphql query tester free' },
+      { name: 'Markdown to HTML', slug: 'markdown-to-html', desc: 'Convert markdown to HTML code instantly. Perfect for documentation.', isLive: true, badge: 'NEW', keyword: 'markdown to html converter' },
+      { name: 'HTML Minifier', slug: 'html-minifier', desc: 'Minify HTML code to reduce file size and improve performance.', isLive: true, badge: 'NEW', keyword: 'html minifier' },
     ],
   },
   {
@@ -128,6 +134,8 @@ export const categories: Category[] = [
       { name: 'AI Style Converter', slug: 'style-converter', desc: 'Convert text into different writing styles like formal, casual and creative.', isLive: true, badge: 'NEW', keyword: 'style converter text online free' },
       { name: 'AI Summary Generator', slug: 'summary-generator', desc: 'Summarize long text instantly with AI.', isLive: true, badge: 'NEW', keyword: 'text summarizer free online' },
       { name: 'Text Sentiment Analyzer', slug: 'text-sentiment-analyzer-advanced', desc: 'Analyze emotions and tone in text instantly.', isLive: true, badge: 'NEW', keyword: 'sentiment analyzer free online' },
+      { name: 'Text Summarizer Pro', slug: 'text-summarizer-pro', desc: 'Summarize text with adjustable compression ratio. Create concise summaries.', isLive: true, badge: 'NEW', keyword: 'text summarizer pro' },
+      { name: 'Grammar Checker Pro', slug: 'grammar-checker-pro', desc: 'Advanced grammar and style checking with detailed suggestions.', isLive: true, badge: 'NEW', keyword: 'grammar checker pro' },
       { name: 'Sort Text Alphabetically',  slug: 'sort-text',             desc: 'Sort lines A-Z or Z-A. Ascending or descending order.',                isLive: true, badge: 'LIVE', keyword: 'sort text alphabetically free' },
       { name: 'Plagiarism Checker (Advanced)',   slug: 'plagiarism-checker-advanced',    desc: 'Check your content for plagiarism across the web. Detect duplicate content and verify originality for SEO and quality.', isLive: true, badge: 'NEW', keyword: 'plagiarism checker free online' },
       { name: 'Lorem Ipsum Generator',     slug: 'lorem-ipsum-generator', desc: 'Generate placeholder text. Perfect for design & development.',         isLive: true, badge: 'LIVE', keyword: 'lorem ipsum generator free' },
@@ -159,6 +167,7 @@ export const categories: Category[] = [
       { name: 'Hex to Decimal Converter', slug: 'hex-to-decimal-converter', desc: 'Convert hexadecimal to decimal number system. Bidirectional conversion.', isLive: true, badge: 'NEW', keyword: 'hex to decimal converter free' },
       { name: 'Roman Numeral Converter', slug: 'roman-numeral-converter', desc: 'Convert between Roman numerals and Arabic numbers (1-3999).', isLive: true, badge: 'NEW', keyword: 'roman numeral converter free online' },
       { name: 'Temperature Converter',   slug: 'temperature-converter',  desc: 'Convert between Celsius, Fahrenheit and Kelvin temperatures.', isLive: true, badge: 'NEW', keyword: 'temperature converter online free' },
+      { name: 'Number Base Converter', slug: 'number-base-converter', desc: 'Convert between decimal, binary, octal, and hexadecimal.', isLive: true, badge: 'NEW', keyword: 'number base converter' },
     ],
   },
   {
@@ -180,6 +189,7 @@ export const categories: Category[] = [
       { name: 'Color Name Finder',         slug: 'color-name-finder', desc: 'Find the name of any color by HEX code. Search from 1000+ colors.', isLive: true, badge: 'NEW', keyword: 'color name finder hex' },
       { name: 'Color Accessibility Checker', slug: 'color-accessibility-checker', desc: 'Check WCAG contrast ratios for accessibility compliance.', isLive: true, badge: 'NEW', keyword: 'wcag contrast checker' },
       { name: 'Color Thesaurus',           slug: 'color-thesaurus', desc: 'Find similar colors, shades, tints & explore color families.', isLive: true, badge: 'NEW', keyword: 'similar colors color thesaurus' },
+      { name: 'Color Shades Generator', slug: 'color-shades-generator', desc: 'Generate color shades, tints, and variations from a base color.', isLive: true, badge: 'NEW', keyword: 'color shades generator' },
     ],
   },
   {
