@@ -51,7 +51,7 @@ export default function Base64FileEncoderClient() {
         </button>
       </div>
 
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }

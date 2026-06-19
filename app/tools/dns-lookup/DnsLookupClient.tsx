@@ -23,9 +23,9 @@ export default function DnsLookupClient() {
 
     try {
       const response = await fetch(`https://dns.google/resolve?name=${domain.trim()}&type=${recordType}`)
-        .catch(() => ({ ok: false }));
+        .catch(() => null);
 
-      if (!response.ok) throw new Error('DNS lookup failed');
+      if (!response || !response.ok) throw new Error('DNS lookup failed');
 
       const data = await response.json();
       const records = data.Answer?.map((r: any) => r.data) || ['No records found'];

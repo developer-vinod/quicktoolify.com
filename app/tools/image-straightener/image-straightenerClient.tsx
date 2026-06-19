@@ -105,7 +105,7 @@ export default function ImageStraightenerClient() {
       </div>
 
       <canvas ref={canvasRef} style={{ display: 'none' }} />
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }

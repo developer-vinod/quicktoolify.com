@@ -70,7 +70,7 @@ export default function TextSummarizerProClient() {
         </button>
       </div>
 
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }

@@ -52,7 +52,7 @@ export default function HtmlMinifierClient() {
         </button>
       </div>
 
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }

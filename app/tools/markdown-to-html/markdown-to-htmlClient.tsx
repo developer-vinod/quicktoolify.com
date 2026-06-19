@@ -52,7 +52,7 @@ export default function MarkdownToHtmlClient() {
         </button>
       </div>
 
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }

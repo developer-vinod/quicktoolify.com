@@ -51,7 +51,7 @@ export default function ReadingTimeEstimatorClient() {
         </button>
       </div>
 
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }

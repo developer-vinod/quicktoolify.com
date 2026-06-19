@@ -51,7 +51,7 @@ export default function RandomDateGeneratorClient() {
         </button>
       </div>
 
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }

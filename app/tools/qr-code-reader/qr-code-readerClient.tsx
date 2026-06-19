@@ -51,7 +51,7 @@ export default function QrCodeReaderClient() {
         </button>
       </div>
 
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }

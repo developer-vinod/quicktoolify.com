@@ -52,7 +52,7 @@ export default function SchemaValidatorClient() {
         </button>
       </div>
 
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }

@@ -96,7 +96,7 @@ export default function BlurImageClient() {
       </div>
 
       <canvas ref={canvasRef} style={{ display: 'none' }} />
-      <ToolAdSlots />
+      <ToolAdSlots type="300x250" />
     </>
   );
 }
