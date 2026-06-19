@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/backlink-checker`;
 
 export const metadata: Metadata = {
-  title: 'Backlink Checker — Free Backlink Analysis Tool',
+  title: 'Backlink Checker   -   Free Backlink Analysis Tool',
   description: 'Check backlinks to any website and analyze domain authority, link quality, and referring domains for free.',
   keywords: 'backlink checker, backlink analysis, check backlinks free, domain authority checker',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Backlink Checker — Free Online | QuickToolify',
+    title: 'Backlink Checker   -   Free Online | QuickToolify',
     description: 'Analyze backlinks, referring domains, and authority metrics instantly.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function BacklinkCheckerPage() {
           iconBg="#ede9fe"
           iconColor="#7c3aed"
           title="Backlink Checker"
-          subtitle="Check Backlinks and Domain Authority — Free"
+          subtitle="Check Backlinks and Domain Authority  –  Free"
           description="Analyze backlinks to any website for free. Discover referring domains, link quality, and authority metrics instantly."
           rating={4.6}
           reviews="4.3K+ Reviews"

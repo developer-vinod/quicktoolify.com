@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/palette-generator`;
 
 export const metadata: Metadata = {
-  title: 'Color Palette Generator — Generate Beautiful Color Schemes Free',
+  title: 'Color Palette Generator   -   Generate Beautiful Color Schemes Free',
   description: 'Generate beautiful color palettes online free. Create color schemes for design. Get complementary colors. No signup needed.',
   keywords: 'palette generator, color palette generator, color scheme generator, generate colors free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Color Palette Generator — Free Online | QuickToolify',
+    title: 'Color Palette Generator   -   Free Online | QuickToolify',
     description: 'Generate color palettes instantly. Beautiful schemes for design. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function PaletteGeneratorPage() {
           iconBg="#fef3c7"
           iconColor="#f59e0b"
           title="Color Palette Generator"
-          subtitle="Generate Beautiful Color Schemes — Free"
+          subtitle="Generate Beautiful Color Schemes  –  Free"
           description="Generate stunning color palettes for your designs. Create color schemes that work harmoniously. Free palette generator, no signup needed."
           rating={4.8}
           reviews="6.7K+ Reviews"

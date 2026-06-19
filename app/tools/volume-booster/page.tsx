@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/volume-booster`;
 
 export const metadata: Metadata = {
-  title: 'Volume Booster — Increase Audio Volume Free Online',
+  title: 'Volume Booster   -   Increase Audio Volume Free Online',
   description: 'Boost audio volume online free. Increase quiet audio files up to 200%. No quality loss. Works with MP3, WAV, AAC.',
   keywords: 'volume booster, increase audio volume, amplify audio, audio booster free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Volume Booster — Free Online | QuickToolify',
+    title: 'Volume Booster   -   Free Online | QuickToolify',
     description: 'Increase audio volume instantly. 50-200% boost. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function VolumeBoosterPage() {
           iconBg="#fce7f3"
           iconColor="#ec4899"
           title="Volume Booster"
-          subtitle="Increase Audio Volume Up to 200% — Free"
+          subtitle="Increase Audio Volume Up to 200%  –  Free"
           description="Boost audio volume instantly. Make quiet audio louder. 50-200% amplification. No quality loss, works with all formats."
           rating={4.5}
           reviews="1.8K+ Reviews"

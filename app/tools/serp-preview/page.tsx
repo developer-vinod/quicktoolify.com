@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/serp-preview`;
 
 export const metadata: Metadata = {
-  title: 'Google SERP Preview Tool — Search Result Snippet Simulator',
+  title: 'Google SERP Preview Tool   -   Search Result Snippet Simulator',
   description: 'Preview how your page title, URL, and description will appear in Google search results. Optimize your SERP snippet for higher CTR.',
   keywords: 'serp preview tool, google snippet preview, search result simulator, seo snippet checker',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Google SERP Preview Tool — Free Online | QuickToolify',
+    title: 'Google SERP Preview Tool   -   Free Online | QuickToolify',
     description: 'Simulate your search snippet and optimize titles and descriptions for higher clicks.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Google SERP Preview Tool — Free',
+    title: 'Google SERP Preview Tool   -   Free',
     description: 'Preview and optimize your search result snippet before publishing.',
   },
   robots: { index: true, follow: true },

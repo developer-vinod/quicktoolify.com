@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/robots-txt-generator`;
 
 export const metadata: Metadata = {
-  title: 'Robots.txt Generator — Create Robots File Online Free',
+  title: 'Robots.txt Generator   -   Create Robots File Online Free',
   description: 'Generate a custom robots.txt file for your website. Control crawling and indexation with this free online robots.txt generator.',
   keywords: 'robots txt generator, create robots.txt, seo crawler control, sitemap robots txt, website crawling rules',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Robots.txt Generator — Free Online | QuickToolify',
+    title: 'Robots.txt Generator   -   Free Online | QuickToolify',
     description: 'Create robots.txt rules to manage search engine crawling and protect private pages.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Robots.txt Generator — Free',
+    title: 'Robots.txt Generator   -   Free',
     description: 'Generate a custom robots.txt file to control search bots and sitemap access.',
   },
   robots: { index: true, follow: true },

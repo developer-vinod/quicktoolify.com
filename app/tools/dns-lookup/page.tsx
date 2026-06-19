@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/dns-lookup`;
 
 export const metadata: Metadata = {
-  title: 'DNS Lookup Tool — Check DNS Records Free Online',
+  title: 'DNS Lookup Tool   -   Check DNS Records Free Online',
   description: 'DNS lookup tool to check A, MX, CNAME, TXT, NS records for any domain. Free DNS record checker online.',
   keywords: 'dns lookup, dns checker, check dns records, mx records lookup, dns record checker',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'DNS Lookup Tool — Free Online | QuickToolify',
+    title: 'DNS Lookup Tool   -   Free Online | QuickToolify',
     description: 'Check DNS records instantly. A, MX, CNAME, TXT, NS records. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function DnsLookupPage() {
           iconBg="#dbeafe"
           iconColor="#3b82f6"
           title="DNS Lookup Tool"
-          subtitle="Check DNS Records (A, MX, CNAME, TXT, NS) — Free"
+          subtitle="Check DNS Records (A, MX, CNAME, TXT, NS)  –  Free"
           description="Instantly look up DNS records for any domain. Check A, MX, CNAME, TXT, NS records. Free DNS record checker, no signup needed."
           rating={4.8}
           reviews="8.2K+ Reviews"

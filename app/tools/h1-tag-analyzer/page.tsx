@@ -10,12 +10,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/h1-tag-analyzer`;
 
 export const metadata: Metadata = {
-  title: 'H1 Tag Analyzer — Identify & Fix Missing H1 Tags Free',
+  title: 'H1 Tag Analyzer   -   Identify & Fix Missing H1 Tags Free',
   description: 'Analyze H1 tags on your website. Check for missing, duplicate, or improperly formatted H1 tags. Free H1 tag analyzer for SEO optimization.',
   keywords: 'h1 tag analyzer, h1 tag checker, missing h1 tags, seo h1 optimization, heading tags free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'H1 Tag Analyzer — Fix Missing H1 Tags | QuickToolify',
+    title: 'H1 Tag Analyzer   -   Fix Missing H1 Tags | QuickToolify',
     description: 'Instantly identify and fix H1 tag issues on your website. Improve SEO with proper heading structure.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'H1 Tag Analyzer — Fix Missing H1 Tags',
+    title: 'H1 Tag Analyzer   -   Fix Missing H1 Tags',
     description: 'Check and fix H1 tag errors on any website. Free, fast, and easy to use.',
   },
   robots: { index: true, follow: true },

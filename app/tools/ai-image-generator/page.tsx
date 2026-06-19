@@ -14,16 +14,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/ai-image-generator`
 
 export const metadata: Metadata = {
-  title: 'AI Image Generator — Free Text to Image Online | QuickToolify',
-  description: 'Generate stunning AI images free from text prompts. No signup, no watermark. Powered by FLUX.1-schnell — the best free AI image generator online. Create art, photos & illustrations instantly.',
+  title: 'AI Image Generator   -   Free Text to Image Online | QuickToolify',
+  description: 'Generate stunning AI images free from text prompts. No signup, no watermark. Powered by FLUX.1-schnell  –  the best free AI image generator online. Create art, photos & illustrations instantly.',
   keywords: 'ai image generator free, text to image ai, ai image generator, free ai image generator, ai art generator free, generate image from text, flux ai image, ai image creator free online, ai generated images free, create ai art free, dalle free alternative, midjourney free alternative, stable diffusion online free, ai photo generator',
   openGraph: {
-    title: 'AI Image Generator — Free Text to Image Online | QuickToolify',
+    title: 'AI Image Generator   -   Free Text to Image Online | QuickToolify',
     description: 'Generate AI images from text free. FLUX.1-schnell powered. No signup, no watermark, unlimited generations.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Free AI Image Generator' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Free AI Image Generator — Text to Image | QuickToolify', description: 'Generate AI images from text free. No signup, no watermark. FLUX AI powered.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Free AI Image Generator   -   Text to Image | QuickToolify', description: 'Generate AI images from text free. No signup, no watermark. FLUX AI powered.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -42,14 +42,14 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'Which is the best free AI image generator?', acceptedAnswer: { '@type': 'Answer', text: 'QuickToolify\'s AI Image Generator uses FLUX.1-schnell — one of the best open-source AI models for image generation. It\'s completely free, no signup required, and produces high-quality results comparable to Midjourney and DALL-E.' } },
+    { '@type': 'Question', name: 'Which is the best free AI image generator?', acceptedAnswer: { '@type': 'Answer', text: 'QuickToolify\'s AI Image Generator uses FLUX.1-schnell  –  one of the best open-source AI models for image generation. It\'s completely free, no signup required, and produces high-quality results comparable to Midjourney and DALL-E.' } },
     { '@type': 'Question', name: 'Is this AI image generator really free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! 100% free, no signup, no watermark, no credit card. Unlike Midjourney ($10/month) or DALL-E 3 (requires ChatGPT Plus), QuickToolify generates AI images completely free.' } },
-    { '@type': 'Question', name: 'What AI model does this use?', acceptedAnswer: { '@type': 'Answer', text: 'We use FLUX.1-schnell by Black Forest Labs — a 12 billion parameter model with Apache 2.0 license. It generates high-quality images in 1–4 steps, making it fast and free to use.' } },
+    { '@type': 'Question', name: 'What AI model does this use?', acceptedAnswer: { '@type': 'Answer', text: 'We use FLUX.1-schnell by Black Forest Labs  –  a 12 billion parameter model with Apache 2.0 license. It generates high-quality images in 1 – 4 steps, making it fast and free to use.' } },
     { '@type': 'Question', name: 'Can I use generated images commercially?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. FLUX.1-schnell is licensed under Apache 2.0 which allows personal and commercial use. You own the images you generate.' } },
-    { '@type': 'Question', name: 'How long does image generation take?', acceptedAnswer: { '@type': 'Answer', text: 'Usually 10–40 seconds depending on server load. FLUX.1-schnell is optimized for speed with just 4 inference steps. If the model is cold (first use after idle), it may take up to 60 seconds to warm up.' } },
+    { '@type': 'Question', name: 'How long does image generation take?', acceptedAnswer: { '@type': 'Answer', text: 'Usually 10 – 40 seconds depending on server load. FLUX.1-schnell is optimized for speed with just 4 inference steps. If the model is cold (first use after idle), it may take up to 60 seconds to warm up.' } },
     { '@type': 'Question', name: 'What image styles are supported?', acceptedAnswer: { '@type': 'Answer', text: 'You can generate photorealistic images, digital art, oil paintings, anime style, watercolor, pencil sketch, cinematic shots, and 3D renders. Just select your style and write your prompt.' } },
     { '@type': 'Question', name: 'What aspect ratios are available?', acceptedAnswer: { '@type': 'Answer', text: 'We support 1:1 (square), 16:9 (landscape), 9:16 (portrait/mobile), and 4:3. Great for social media, wallpapers, and different use cases.' } },
-    { '@type': 'Question', name: 'Is this better than DALL-E or Midjourney?', acceptedAnswer: { '@type': 'Answer', text: 'FLUX.1-schnell produces comparable quality to DALL-E 3 and Midjourney for most use cases — and it\'s completely free. Paid tools may have slight quality advantages but for everyday use, our free generator is excellent.' } },
+    { '@type': 'Question', name: 'Is this better than DALL-E or Midjourney?', acceptedAnswer: { '@type': 'Answer', text: 'FLUX.1-schnell produces comparable quality to DALL-E 3 and Midjourney for most use cases  –  and it\'s completely free. Paid tools may have slight quality advantages but for everyday use, our free generator is excellent.' } },
   ],
 }
 
@@ -85,7 +85,7 @@ export default function AiImageGeneratorPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="AI Image Generator"
-          subtitle="Generate Stunning Images from Text — Free, No Signup"
+          subtitle="Generate Stunning Images from Text  –  Free, No Signup"
           description="Create beautiful AI-generated images from any text prompt. Powered by FLUX.1-schnell. No watermark, no signup, 100% free online AI image generator."
           rating={4.9} reviews="38.4K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="ai-image-generator"
@@ -105,25 +105,25 @@ export default function AiImageGeneratorPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">4 Sizes</span><span className="j2p-stat-lbl">Aspect Ratios</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free — No Signup</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free  –  No Signup</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
 
         <section className="j2p-seo-section" aria-label="About AI Image Generator">
           <div className="j2p-seo-content">
-            <h2 id="about">Free AI Image Generator — Create Images from Text Online</h2>
+            <h2 id="about">Free AI Image Generator  –  Create Images from Text Online</h2>
             <p>
-              QuickToolify&apos;s <strong>free AI image generator</strong> uses <strong>FLUX.1-schnell</strong> by Black Forest Labs —
+              QuickToolify&apos;s <strong>free AI image generator</strong> uses <strong>FLUX.1-schnell</strong> by Black Forest Labs  – 
               a 12-billion parameter AI model that turns your text prompts into stunning images in seconds.
-              No Midjourney subscription, no DALL-E credits — just type, click, and download. 100% free, no watermark.
+              No Midjourney subscription, no DALL-E credits  –  just type, click, and download. 100% free, no watermark.
             </p>
 
             <h3 id="how">How Does FLUX.1-schnell Work?</h3>
             <p>
               FLUX.1-schnell is a <strong>rectified flow transformer</strong> trained on billions of images.
-              Unlike older diffusion models that need 20–50 steps, FLUX.1-schnell generates high-quality images
-              in just <strong>1–4 steps</strong> — making it 5x faster than Stable Diffusion.
+              Unlike older diffusion models that need 20 – 50 steps, FLUX.1-schnell generates high-quality images
+              in just <strong>1 – 4 steps</strong>  –  making it 5x faster than Stable Diffusion.
               Licensed under Apache 2.0, you can use generated images for personal and commercial projects.
             </p>
 
@@ -184,11 +184,11 @@ export default function AiImageGeneratorPage() {
 
         <HowItWorks
           title="How to Generate AI Images in 3 Steps"
-          subtitle="FLUX.1-schnell powered — stunning results in seconds"
+          subtitle="FLUX.1-schnell powered  –  stunning results in seconds"
           steps={[
-            { number: '1', title: 'Write Your Prompt', description: 'Describe your image in detail. Subject, style, lighting, mood — the more specific, the better the result.' },
+            { number: '1', title: 'Write Your Prompt', description: 'Describe your image in detail. Subject, style, lighting, mood  –  the more specific, the better the result.' },
             { number: '2', title: 'Choose Style & Size', description: 'Pick from 8 art styles (photorealistic, anime, oil painting, etc.) and 4 aspect ratios for your use case.' },
-            { number: '3', title: 'Generate & Download', description: 'Click Generate — FLUX AI creates your image in 10–40 seconds. Download free PNG, no watermark.' },
+            { number: '3', title: 'Generate & Download', description: 'Click Generate  –  FLUX AI creates your image in 10 – 40 seconds. Download free PNG, no watermark.' },
           ]}
         />
         <WhyChoose
@@ -209,14 +209,14 @@ export default function AiImageGeneratorPage() {
         />
         <SimpleAdSlots position="between" />
         <FAQ
-          title="Frequently Asked Questions — AI Image Generator"
+          title="Frequently Asked Questions  –  AI Image Generator"
           subtitle="Everything about free AI image generation"
           faqs={[
-            { question: 'Which is the best free AI image generator?', answer: 'QuickToolify uses FLUX.1-schnell — a top-tier open source model producing results comparable to Midjourney and DALL-E 3. It\'s completely free with no signup.' },
+            { question: 'Which is the best free AI image generator?', answer: 'QuickToolify uses FLUX.1-schnell  –  a top-tier open source model producing results comparable to Midjourney and DALL-E 3. It\'s completely free with no signup.' },
             { question: 'Is this AI image generator really free?', answer: 'Yes! 100% free, no signup, no watermark, no credit card. Unlike Midjourney ($10/month) or DALL-E 3 (requires ChatGPT Plus).' },
-            { question: 'What AI model does this use?', answer: 'FLUX.1-schnell by Black Forest Labs — a 12 billion parameter rectified flow transformer with Apache 2.0 license.' },
+            { question: 'What AI model does this use?', answer: 'FLUX.1-schnell by Black Forest Labs  –  a 12 billion parameter rectified flow transformer with Apache 2.0 license.' },
             { question: 'Can I use generated images commercially?', answer: 'Yes! FLUX.1-schnell is Apache 2.0 licensed, allowing personal and commercial use of generated images.' },
-            { question: 'How long does generation take?', answer: 'Usually 10–40 seconds. FLUX.1-schnell is optimized for speed. Cold start (model warming up) may take up to 60 seconds.' },
+            { question: 'How long does generation take?', answer: 'Usually 10 – 40 seconds. FLUX.1-schnell is optimized for speed. Cold start (model warming up) may take up to 60 seconds.' },
             { question: 'What art styles can I generate?', answer: 'Photorealistic, digital art, oil painting, anime, watercolor, pencil sketch, cinematic, and 3D render.' },
             { question: 'What aspect ratios are available?', answer: '1:1 (square, 1024×1024), 16:9 (landscape), 9:16 (portrait/mobile), 4:3. Perfect for all social platforms.' },
             { question: 'Is this better than Stable Diffusion?', answer: 'FLUX.1-schnell is generally considered better than SD 1.5 and comparable to SDXL, with much faster generation (4 steps vs 20-50 steps).' },

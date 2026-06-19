@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/audio-trimmer`;
 
 export const metadata: Metadata = {
-  title: 'Audio Trimmer — Trim and Cut Audio Files Free',
+  title: 'Audio Trimmer   -   Trim and Cut Audio Files Free',
   description: 'Trim and cut audio files online free. Remove unwanted parts from MP3, WAV, AAC. No signup, instant results.',
   keywords: 'audio trimmer, trim audio, cut audio, audio cutter free online',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Audio Trimmer — Free Online | QuickToolify',
+    title: 'Audio Trimmer   -   Free Online | QuickToolify',
     description: 'Trim audio files instantly. MP3, WAV, AAC. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function AudioTrimmerPage() {
           iconBg="#fce7f3"
           iconColor="#ec4899"
           title="Audio Trimmer"
-          subtitle="Trim and Cut Audio Files — Free Online"
+          subtitle="Trim and Cut Audio Files  –  Free Online"
           description="Trim audio files and remove unwanted start and end sections. Fast, free, no signup. MP3, WAV, AAC supported."
           rating={4.6}
           reviews="1.9K+ Reviews"

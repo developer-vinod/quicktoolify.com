@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/ssl-checker`;
 
 export const metadata: Metadata = {
-  title: 'SSL Checker — Free SSL Certificate Status Checker',
+  title: 'SSL Checker   -   Free SSL Certificate Status Checker',
   description: 'Check SSL certificate status and HTTPS configuration for any website. Free SSL checker online. Validate expiry, issuer, and TLS settings.',
   keywords: 'ssl checker, ssl certificate check, https checker, ssl status online free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'SSL Checker — Free Online | QuickToolify',
+    title: 'SSL Checker   -   Free Online | QuickToolify',
     description: 'Check SSL certificate status, expiry, issuer, and HTTPS security instantly.',
     url: TOOL_URL,
     siteName: 'QuickToolify',

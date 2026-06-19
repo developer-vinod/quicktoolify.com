@@ -27,11 +27,11 @@ export async function generateMetadata(
   const url        = `${SITE}/category/${cat.slug}`
 
   return {
-    title: `${cat.name} — ${liveCount > 0 ? `${liveCount} Free Tools` : 'Free Online Tools'} | QuickToolify`,
+    title: `${cat.name}  –  ${liveCount > 0 ? `${liveCount} Free Tools` : 'Free Online Tools'} | QuickToolify`,
     description: `${cat.desc} ${liveCount > 0 ? `${liveCount} live tools available.` : ''} 100% free, no signup, instant results.`,
     keywords: `${cat.name.toLowerCase()}, free ${cat.name.toLowerCase()} online, ${cat.tools.slice(0, 5).map(t => t.name.toLowerCase()).join(', ')}`,
     openGraph: {
-      title: `${cat.name} — Free Online Tools | QuickToolify`,
+      title: `${cat.name}  –  Free Online Tools | QuickToolify`,
       description: `${cat.desc} All ${totalCount > 0 ? totalCount : ''} tools free, no signup, instant results.`,
       url,
       siteName: 'QuickToolify',
@@ -41,7 +41,7 @@ export async function generateMetadata(
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${cat.name} — Free Online Tools | QuickToolify`,
+      title: `${cat.name}  –  Free Online Tools | QuickToolify`,
       description: `${cat.desc} Free, no signup.`,
       images: [`${SITE}/logo/quicktoolify-logo.png`],
     },
@@ -72,7 +72,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
   const collectionSchema = liveTools.length > 0 ? {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: `${cat.name} — Free Online Tools`,
+    name: `${cat.name}  –  Free Online Tools`,
     description: cat.desc,
     url,
     numberOfItems: liveTools.length,
@@ -155,7 +155,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           </div>
         </section>
 
-        {/* ── FIXED 300x250 AD — below hero, above tools ── */}
+        {/* ── FIXED 300x250 AD  –  below hero, above tools ── */}
         <div className="cp-sidebar-ad-wrap">
           <SidebarFixedAd />
         </div>
@@ -167,7 +167,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
               <div className="cp-section-header">
                 <div className="cp-section-label" style={{ color: cat.color }}>
                   <span className="cp-live-dot" aria-hidden="true" />
-                  Live Tools — Ready to Use
+                  Live Tools  –  Ready to Use
                 </div>
                 <span className="cp-tools-count">{liveTools.length} tools available</span>
               </div>
@@ -179,7 +179,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                     href={`/tools/${tool.slug}`}
                     className="cp-tool-card cp-tool-live"
                     style={{ '--tc': cat.color, '--tb': cat.bg } as React.CSSProperties}
-                    aria-label={`${tool.name} — ${tool.desc}`}
+                    aria-label={`${tool.name}  –  ${tool.desc}`}
                   >
                     <div className="cp-tool-top">
                       <span className="cp-live-badge" aria-label="Live">● LIVE</span>
@@ -215,7 +215,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                   <div
                     key={tool.slug}
                     className="cp-tool-card cp-tool-coming"
-                    aria-label={`${tool.name} — Coming Soon`}
+                    aria-label={`${tool.name}  –  Coming Soon`}
                   >
                     <div className="cp-tool-top">
                       <span className="cp-coming-badge">Coming Soon</span>
@@ -239,9 +239,9 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
             <div className="cp-why-grid">
               {[
                 { icon: '🔒', bg: '#dcfce7', title: '100% Private & Secure', desc: 'All tools run in your browser. Your files never get uploaded to any server.' },
-                { icon: '⚡', bg: '#dbeafe', title: 'Lightning Fast Results', desc: 'Get instant results in seconds — no waiting, no queues, no delays.' },
-                { icon: '🆓', bg: '#fef3c7', title: 'Truly Free — No Limits', desc: 'No monthly limits, no subscription, no watermarks. Free forever.' },
-                { icon: '📱', bg: '#ede9fe', title: 'Works on Any Device', desc: 'Desktop, tablet or mobile — all tools work in any modern browser.' },
+                { icon: '⚡', bg: '#dbeafe', title: 'Lightning Fast Results', desc: 'Get instant results in seconds  –  no waiting, no queues, no delays.' },
+                { icon: '🆓', bg: '#fef3c7', title: 'Truly Free   -   No Limits', desc: 'No monthly limits, no subscription, no watermarks. Free forever.' },
+                { icon: '📱', bg: '#ede9fe', title: 'Works on Any Device', desc: 'Desktop, tablet or mobile  –  all tools work in any modern browser.' },
               ].map((item, i) => (
                 <div key={i} className="cp-why-card">
                   <div className="cp-why-icon" style={{ background: item.bg }}>{item.icon}</div>
@@ -264,7 +264,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                   href={`/category/${c.slug}`}
                   className="cp-other-card"
                   style={{ '--oc': c.color, '--ob': c.bg } as React.CSSProperties}
-                  aria-label={`${c.name} — ${c.count} tools`}
+                  aria-label={`${c.name}  –  ${c.count} tools`}
                 >
                   <span className="cp-other-count" style={{ color: c.color }}>{c.count}</span>
                   <span className="cp-other-name">{c.name}</span>

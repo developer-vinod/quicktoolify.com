@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/schema-generator`;
 
 export const metadata: Metadata = {
-  title: 'Schema Markup Generator — JSON-LD Schema Creator Free',
+  title: 'Schema Markup Generator   -   JSON-LD Schema Creator Free',
   description: 'Generate structured data markup for products, articles, FAQs and more. Free schema markup generator for rich snippets.',
   keywords: 'schema markup generator, json-ld schema creator, structured data generator, rich snippet tool, seo schema tool',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Schema Markup Generator — Free Online | QuickToolify',
+    title: 'Schema Markup Generator   -   Free Online | QuickToolify',
     description: 'Create JSON-LD schema markup for search engines and rich result eligibility.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Schema Markup Generator — Free',
+    title: 'Schema Markup Generator   -   Free',
     description: 'Generate structured data for rich snippets and SEO with a free schema markup tool.',
   },
   robots: { index: true, follow: true },

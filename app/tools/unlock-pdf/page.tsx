@@ -13,16 +13,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/unlock-pdf`
 
 export const metadata: Metadata = {
-  title: 'Unlock PDF — Remove PDF Password Free Online | QuickToolify',
-  description: 'Remove password from PDF online FREE. Unlock protected PDF files instantly — no signup, no watermark, 100% free. Best free PDF unlocker. Browser-based, your files stay private.',
+  title: 'Unlock PDF   -   Remove PDF Password Free Online | QuickToolify',
+  description: 'Remove password from PDF online FREE. Unlock protected PDF files instantly  –  no signup, no watermark, 100% free. Best free PDF unlocker. Browser-based, your files stay private.',
   keywords: 'unlock pdf, remove pdf password, pdf unlocker free, unlock pdf online free, remove password from pdf, pdf password remover, unlock protected pdf free, decrypt pdf free online, pdf password unlock, remove pdf restriction free, unlock pdf without password, open password protected pdf',
   openGraph: {
-    title: 'Unlock PDF — Remove PDF Password Free Online | QuickToolify',
+    title: 'Unlock PDF   -   Remove PDF Password Free Online | QuickToolify',
     description: 'Remove password from PDF free. No signup, no watermark. Your files stay private.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Unlock PDF — Remove Password Free | QuickToolify', description: 'Remove PDF password free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Unlock PDF   -   Remove Password Free | QuickToolify', description: 'Remove PDF password free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }
@@ -40,11 +40,11 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to remove password from PDF for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your password-protected PDF on QuickToolify Unlock PDF. Enter the password if required and our tool removes the protection. Download the unlocked PDF free — no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to remove password from PDF for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your password-protected PDF on QuickToolify Unlock PDF. Enter the password if required and our tool removes the protection. Download the unlocked PDF free  –  no signup, no watermark.' } },
     { '@type': 'Question', name: 'Is it legal to unlock a PDF?', acceptedAnswer: { '@type': 'Answer', text: 'It is legal to remove password from PDFs that you own or have permission to unlock. Only unlock PDFs you are authorized to access.' } },
-    { '@type': 'Question', name: 'Is my PDF uploaded to a server when unlocking?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs in your browser using pdfjs-dist and pdf-lib. Your PDF never leaves your device — 100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'Is my PDF uploaded to a server when unlocking?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs in your browser using pdfjs-dist and pdf-lib. Your PDF never leaves your device  –  100% private, GDPR compliant.' } },
     { '@type': 'Question', name: 'What type of PDF protection can be removed?', acceptedAnswer: { '@type': 'Answer', text: 'Our tool removes user password (open password) protection from PDFs when you know the password. It also removes print/edit restrictions on owner-protected PDFs.' } },
-    { '@type': 'Question', name: 'What is the maximum PDF size I can unlock?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PDFs up to 50MB. Unlimited unlocks, completely free — no daily limits.' } },
+    { '@type': 'Question', name: 'What is the maximum PDF size I can unlock?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PDFs up to 50MB. Unlimited unlocks, completely free  –  no daily limits.' } },
     { '@type': 'Question', name: 'Is QuickToolify Unlock PDF better than Smallpdf?', acceptedAnswer: { '@type': 'Answer', text: 'Yes for free users. QuickToolify has unlimited unlocks with no daily limits, no signup required, and your PDF never leaves your browser. Smallpdf limits free users to 2 tasks per day and requires signup.' } },
     { '@type': 'Question', name: 'Can I unlock a PDF on mobile (Android/iPhone)?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Open quicktoolify.com/tools/unlock-pdf in Chrome or Safari on your phone. Upload your locked PDF and download the unlocked version directly. No app installation needed.' } },
     { '@type': 'Question', name: 'What happens if I forget the PDF password?', acceptedAnswer: { '@type': 'Answer', text: 'Our tool requires you to know the password to unlock. If the PDF has owner restrictions only (no open password), it can often be unlocked without any password. For forgotten passwords, password recovery tools are available separately.' } },
@@ -58,7 +58,7 @@ const howToSchema = {
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
   step: [
     { '@type': 'HowToStep', name: 'Upload Password-Protected PDF', text: 'Upload your locked PDF file up to 50MB. Drag & drop or click to browse. No signup needed.', url: `${TOOL}`, position: 1 },
-    { '@type': 'HowToStep', name: 'Remove Password Protection', text: 'Password protection is removed instantly in your browser using pdf-lib. Your PDF never leaves your device — 100% private.', url: `${TOOL}`, position: 2 },
+    { '@type': 'HowToStep', name: 'Remove Password Protection', text: 'Password protection is removed instantly in your browser using pdf-lib. Your PDF never leaves your device  –  100% private.', url: `${TOOL}`, position: 2 },
     { '@type': 'HowToStep', name: 'Download Unlocked PDF Free', text: 'Download your unlocked PDF free. No watermark, no signup required. Share or edit freely.', url: `${TOOL}`, position: 3 },
   ],
 }
@@ -82,8 +82,8 @@ export default function UnlockPdfPage() {
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="Unlock PDF"
-          subtitle="Remove PDF Password Free Online — Instant, Private &amp; Secure."
-          description="Remove password protection from PDF files instantly. Browser-based — your files never leave your device. No signup, no watermark. 100% free."
+          subtitle="Remove PDF Password Free Online  –  Instant, Private &amp; Secure."
+          description="Remove password protection from PDF files instantly. Browser-based  –  your files never leave your device. No signup, no watermark. 100% free."
           rating={4.8} reviews="16.3K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="unlock-pdf"
           iconBg="#ede9fe" iconColor="#8b5cf6"
@@ -103,13 +103,13 @@ export default function UnlockPdfPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">50MB</span><span className="j2p-stat-lbl">Max File Size</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free — No Signup</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free  –  No Signup</span></div>
         </div>
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>Unlock PDF — Remove Password from PDF Free Online</h2>
-            <p>QuickToolify&apos;s <strong>free PDF unlocker</strong> removes password protection from PDF files instantly — entirely in your browser. Your PDF never leaves your device. No signup, no watermark, completely free.</p>
+            <h2>Unlock PDF  –  Remove Password from PDF Free Online</h2>
+            <p>QuickToolify&apos;s <strong>free PDF unlocker</strong> removes password protection from PDF files instantly  –  entirely in your browser. Your PDF never leaves your device. No signup, no watermark, completely free.</p>
             <h3>⚠️ Important Legal Notice</h3>
             <p>Only unlock PDFs that <strong>you own or have explicit permission</strong> to unlock. Bypassing PDF protection without authorization may be illegal. QuickToolify is intended for users unlocking their own documents.</p>
             <h3>When Do You Need to Unlock a PDF?</h3>
@@ -119,7 +119,7 @@ export default function UnlockPdfPage() {
                 { icon: '📧', title: 'Received Locked PDF', description: 'Unlock a PDF you received and have the password for, to remove the hassle.' },
                 { icon: '🖨️', title: 'Remove Print Restriction', description: 'Remove print/copy restrictions from PDFs you own to enable editing.' },
                 { icon: '📋', title: 'Edit Protected PDF', description: 'Remove edit protection from your own PDFs to make changes.' },
-                { icon: '🔄', title: 'Convert to Other Formats', description: 'Unlock PDF before converting — many tools cannot process locked PDFs.' },
+                { icon: '🔄', title: 'Convert to Other Formats', description: 'Unlock PDF before converting  –  many tools cannot process locked PDFs.' },
                 { icon: '📁', title: 'Merge Locked PDFs', description: 'Unlock PDFs before merging them with other documents.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
@@ -133,7 +133,7 @@ export default function UnlockPdfPage() {
         <HowItWorks title="How to Unlock PDF in 3 Steps" subtitle="Remove PDF password instantly"
           steps={[
             { number: '1', title: 'Upload PDF', description: 'Upload your password-protected PDF file up to 50MB.' },
-            { number: '2', title: 'Remove Protection', description: 'Password protection removed in your browser — no server upload needed.' },
+            { number: '2', title: 'Remove Protection', description: 'Password protection removed in your browser  –  no server upload needed.' },
             { number: '3', title: 'Download Unlocked', description: 'Download your unlocked PDF free. No watermark, no signup.' },
           ]}
         />
@@ -151,14 +151,14 @@ export default function UnlockPdfPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions — Unlock PDF" subtitle="Everything about removing PDF password online free"
+        <FAQ title="Frequently Asked Questions  –  Unlock PDF" subtitle="Everything about removing PDF password online free"
           faqs={[
-            { question: 'How to remove password from PDF for free?', answer: 'Upload your PDF on QuickToolify Unlock PDF. Password protection removed instantly in your browser. Download free — no signup, no watermark.' },
+            { question: 'How to remove password from PDF for free?', answer: 'Upload your PDF on QuickToolify Unlock PDF. Password protection removed instantly in your browser. Download free  –  no signup, no watermark.' },
             { question: 'Is it legal to unlock a PDF?', answer: 'Legal if you own the PDF or have permission. Only unlock PDFs you are authorized to access.' },
-            { question: 'Is my PDF uploaded to a server?', answer: 'No. All processing runs in your browser. Your PDF never leaves your device — 100% private, GDPR compliant.' },
+            { question: 'Is my PDF uploaded to a server?', answer: 'No. All processing runs in your browser. Your PDF never leaves your device  –  100% private, GDPR compliant.' },
             { question: 'What password protection can be removed?', answer: 'Removes user password (open password) and owner restrictions (print/edit/copy restrictions) from PDFs you have access to.' },
             { question: 'What is the maximum file size?', answer: 'You can upload PDFs up to 50MB. Unlimited unlocks, completely free.' },
-            { question: 'Is QuickToolify better than Smallpdf for unlocking PDF?', answer: 'Yes. QuickToolify has unlimited unlocks (Smallpdf: 2/day free), no signup required, and your PDF never leaves your browser — 100% private. Smallpdf uploads your file to their servers.' },
+            { question: 'Is QuickToolify better than Smallpdf for unlocking PDF?', answer: 'Yes. QuickToolify has unlimited unlocks (Smallpdf: 2/day free), no signup required, and your PDF never leaves your browser  –  100% private. Smallpdf uploads your file to their servers.' },
             { question: 'Can I unlock a PDF on my phone?', answer: 'Yes! Open quicktoolify.com/tools/unlock-pdf in Chrome or Safari on Android or iPhone. Upload your locked PDF and download the unlocked version. No app needed.' },
             { question: 'What if I forgot the PDF password?', answer: 'Our tool requires the password to unlock open-password PDFs. For owner-restricted PDFs (print/edit locks), it can often unlock without any password. For forgotten passwords, separate password recovery tools are needed.' },
           ]}

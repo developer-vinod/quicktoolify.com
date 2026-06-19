@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/http-status-checker`;
 
 export const metadata: Metadata = {
-  title: 'HTTP Status Checker — Check Website Status Codes Free',
+  title: 'HTTP Status Checker   -   Check Website Status Codes Free',
   description: 'Check HTTP status codes for any website. See 200, 301, 404, 500 errors. Free website status checker online.',
   keywords: 'http status checker, check http status, website status code, 404 checker',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'HTTP Status Checker — Free Online | QuickToolify',
+    title: 'HTTP Status Checker   -   Free Online | QuickToolify',
     description: 'Check HTTP status codes and headers. Free, instant, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function HttpStatusCheckerPage() {
           iconBg="#dbeafe"
           iconColor="#3b82f6"
           title="HTTP Status Checker"
-          subtitle="Check HTTP Status Codes and Headers — Free"
+          subtitle="Check HTTP Status Codes and Headers  –  Free"
           description="Check HTTP status codes and response headers instantly. See 200, 301, 404, 500 and all HTTP codes. Free, no signup needed."
           rating={4.7}
           reviews="4.9K+ Reviews"

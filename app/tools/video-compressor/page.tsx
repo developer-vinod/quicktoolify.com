@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/video-compressor`;
 
 export const metadata: Metadata = {
-  title: 'Video Compressor — Reduce Video Size Free Online',
+  title: 'Video Compressor   -   Reduce Video Size Free Online',
   description: 'Compress video files online free. Reduce video size up to 90% without losing quality. No signup, instant results. MP4, WebM, MOV supported.',
   keywords: 'compress video, video compressor, reduce video size, video compression free online',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Video Compressor — Free Online | QuickToolify',
+    title: 'Video Compressor   -   Free Online | QuickToolify',
     description: 'Compress video files and reduce size instantly. Fast, free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function VideoCompressorPage() {
           iconBg="#cffafe"
           iconColor="#06b6d4"
           title="Video Compressor"
-          subtitle="Reduce Video Size Up to 90% — Free Online"
+          subtitle="Reduce Video Size Up to 90%  –  Free Online"
           description="Compress video files online free. Reduce video size without losing quality. Support MP4, WebM, MOV. Fast, easy, no signup needed."
           rating={4.7}
           reviews="3.2K+ Reviews"

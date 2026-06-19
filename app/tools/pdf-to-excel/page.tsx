@@ -13,16 +13,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/pdf-to-excel`
 
 export const metadata: Metadata = {
-  title: 'PDF to Excel Converter — Convert PDF to Excel Free Online | QuickToolify',
-  description: 'Convert PDF to Excel spreadsheet online FREE. Extract tables from PDF to XLS/XLSX — no signup, no watermark, 100% free. Best free PDF to Excel converter.',
+  title: 'PDF to Excel Converter   -   Convert PDF to Excel Free Online | QuickToolify',
+  description: 'Convert PDF to Excel spreadsheet online FREE. Extract tables from PDF to XLS/XLSX  –  no signup, no watermark, 100% free. Best free PDF to Excel converter.',
   keywords: 'pdf to excel, convert pdf to excel free, pdf to xlsx, pdf to excel converter free, extract table from pdf, pdf to excel online free, pdf to spreadsheet free, convert pdf to xls free, pdf to excel no signup, pdf table extractor free',
   openGraph: {
-    title: 'PDF to Excel Converter — Convert PDF to Excel Free | QuickToolify',
+    title: 'PDF to Excel Converter   -   Convert PDF to Excel Free | QuickToolify',
     description: 'Convert PDF tables to Excel spreadsheet free. No signup, no watermark.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF to Excel — Free Online | QuickToolify', description: 'Convert PDF to Excel free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PDF to Excel   -   Free Online | QuickToolify', description: 'Convert PDF to Excel free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }
@@ -40,10 +40,10 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to convert PDF to Excel for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF to Excel Converter. Our tool extracts text content and creates an Excel-compatible CSV/XLSX file. Download free — no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to convert PDF to Excel for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF to Excel Converter. Our tool extracts text content and creates an Excel-compatible CSV/XLSX file. Download free  –  no signup, no watermark.' } },
     { '@type': 'Question', name: 'Can it extract tables from PDF?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Our tool extracts text content from PDF pages including table data. Text-based PDFs with structured data work best.' } },
     { '@type': 'Question', name: 'Will the Excel file have the same formatting as the PDF?', acceptedAnswer: { '@type': 'Answer', text: 'Basic text and table content is extracted. Complex multi-column layouts may need manual adjustment in Excel after conversion.' } },
-    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion runs in your browser using pdfjs-dist. Your PDF never leaves your device — 100% private.' } },
+    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion runs in your browser using pdfjs-dist. Your PDF never leaves your device  –  100% private.' } },
   ],
 }
 
@@ -65,7 +65,7 @@ export default function PdfToExcelPage() {
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="PDF to Excel Converter"
-          subtitle="Convert PDF to Excel Spreadsheet Free Online — Extract Tables Instantly."
+          subtitle="Convert PDF to Excel Spreadsheet Free Online  –  Extract Tables Instantly."
           description="Extract text and tables from PDF to Excel XLSX. No signup, no watermark. 100% free PDF to Excel converter."
           rating={4.7} reviews="9.8K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-to-excel"
@@ -86,13 +86,13 @@ export default function PdfToExcelPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">50MB</span><span className="j2p-stat-lbl">Max File Size</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private  –  No Upload</span></div>
         </div>
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>PDF to Excel Converter — Extract PDF Tables to Spreadsheet Free</h2>
-            <p>QuickToolify&apos;s <strong>free PDF to Excel converter</strong> extracts text and table data from PDF files and creates an Excel-compatible spreadsheet — entirely in your browser. No signup, no watermark, completely free.</p>
+            <h2>PDF to Excel Converter  –  Extract PDF Tables to Spreadsheet Free</h2>
+            <p>QuickToolify&apos;s <strong>free PDF to Excel converter</strong> extracts text and table data from PDF files and creates an Excel-compatible spreadsheet  –  entirely in your browser. No signup, no watermark, completely free.</p>
             <h3>When Do You Need PDF to Excel?</h3>
             <div className="j2p-usecases-grid">
               {[
@@ -132,12 +132,12 @@ export default function PdfToExcelPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions — PDF to Excel" subtitle="Everything about converting PDF to Excel online free"
+        <FAQ title="Frequently Asked Questions  –  PDF to Excel" subtitle="Everything about converting PDF to Excel online free"
           faqs={[
-            { question: 'How to convert PDF to Excel for free?', answer: 'Upload your PDF on QuickToolify PDF to Excel. Text and table data extracted to Excel format. Download free — no signup, no watermark.' },
+            { question: 'How to convert PDF to Excel for free?', answer: 'Upload your PDF on QuickToolify PDF to Excel. Text and table data extracted to Excel format. Download free  –  no signup, no watermark.' },
             { question: 'Can it extract tables from PDF?', answer: 'Yes. Text content including table data is extracted from PDF pages. Text-based PDFs with structured tables work best.' },
             { question: 'Does it work for scanned PDFs?', answer: 'Scanned PDFs (image-based) have limited extraction since they contain images of text. Text-based PDFs work best.' },
-            { question: 'Is my PDF uploaded to a server?', answer: 'No. All conversion runs in your browser using pdfjs-dist. Your PDF never leaves your device — 100% private.' },
+            { question: 'Is my PDF uploaded to a server?', answer: 'No. All conversion runs in your browser using pdfjs-dist. Your PDF never leaves your device  –  100% private.' },
             { question: 'What is the maximum file size?', answer: 'You can upload PDFs up to 50MB. Unlimited conversions, completely free.' },
           ]}
         />

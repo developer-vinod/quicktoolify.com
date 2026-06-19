@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/file-splitter`;
 
 export const metadata: Metadata = {
-  title: 'File Splitter — Split Large Files into Smaller Parts Free',
+  title: 'File Splitter   -   Split Large Files into Smaller Parts Free',
   description: 'Split large files into smaller parts online free. Create file chunks for easier sharing or storage. No installation required.',
   keywords: 'file splitter, split large file, file chunker online, split file free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'File Splitter — Free Online | QuickToolify',
+    title: 'File Splitter   -   Free Online | QuickToolify',
     description: 'Split large files into smaller pieces instantly. Free online file splitter tool.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { question: 'What is a file splitter?', answer: 'A file splitter divides large files into smaller pieces for easier sharing, storage, or upload.' },
-  { question: 'What size should each part be?', answer: 'Choose a size that matches your storage or sharing requirements. 10MB–100MB is common for email and upload limits.' },
+  { question: 'What size should each part be?', answer: 'Choose a size that matches your storage or sharing requirements. 10MB – 100MB is common for email and upload limits.' },
   { question: 'Can I merge the parts later?', answer: 'Yes, use a file merger tool to recombine parts back into the original file.' },
   { question: 'Is this tool free?', answer: 'Yes, the file splitter is free and requires no signup.' },
   { question: 'Can I split any file type?', answer: 'Yes, it works with all file formats including documents, videos, and archives.' },
@@ -99,7 +99,7 @@ export default function FileSplitterPage() {
           iconBg="#eef2ff"
           iconColor="#1d4ed8"
           title="File Splitter"
-          subtitle="Split Large Files Into Smaller Parts — Free"
+          subtitle="Split Large Files Into Smaller Parts  –  Free"
           description="Split large files into smaller chunks for easier sharing and storage. Free online file splitter tool."
           rating={4.6}
           reviews="2.1K+ Reviews"

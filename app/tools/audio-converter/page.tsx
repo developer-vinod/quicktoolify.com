@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/audio-converter`;
 
 export const metadata: Metadata = {
-  title: 'Audio Converter — Convert Audio Formats Free Online',
+  title: 'Audio Converter   -   Convert Audio Formats Free Online',
   description: 'Convert audio between MP3, WAV, AAC, OGG, FLAC formats online free. No signup, instant results. High quality conversion.',
   keywords: 'audio converter, convert audio format, mp3 converter, wav converter free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Audio Converter — Free Online | QuickToolify',
+    title: 'Audio Converter   -   Free Online | QuickToolify',
     description: 'Convert audio to MP3, WAV, AAC, OGG, FLAC instantly. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function AudioConverterPage() {
           iconBg="#fce7f3"
           iconColor="#ec4899"
           title="Audio Converter"
-          subtitle="Convert Audio Between MP3, WAV, AAC, OGG, FLAC — Free"
+          subtitle="Convert Audio Between MP3, WAV, AAC, OGG, FLAC  –  Free"
           description="Convert audio files between multiple formats. MP3, WAV, AAC, OGG, FLAC, M4A, OPUS. Fast, free, no signup needed."
           rating={4.7}
           reviews="2.1K+ Reviews"

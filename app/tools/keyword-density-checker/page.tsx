@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/keyword-density-checker`;
 
 export const metadata: Metadata = {
-  title: 'Keyword Density Checker — SEO Keyword Usage Tool',
+  title: 'Keyword Density Checker   -   SEO Keyword Usage Tool',
   description: 'Check keyword frequency and density in your content. Improve SEO balance with a free keyword density checker.',
   keywords: 'keyword density checker, keyword frequency tool, seo keyword analyzer, content optimization',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Keyword Density Checker — Free SEO Tool | QuickToolify',
+    title: 'Keyword Density Checker   -   Free SEO Tool | QuickToolify',
     description: 'Analyze keyword usage in your content and get recommendations for optimal density.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Keyword Density Checker — Free',
+    title: 'Keyword Density Checker   -   Free',
     description: 'Analyze keyword frequency and optimize your content for SEO and readability.',
   },
   robots: { index: true, follow: true },

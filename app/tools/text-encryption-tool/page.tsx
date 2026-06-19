@@ -10,12 +10,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/text-encryption-tool`;
 
 export const metadata: Metadata = {
-  title: 'Text Encryption Tool — Encrypt & Decrypt Text Free',
+  title: 'Text Encryption Tool   -   Encrypt & Decrypt Text Free',
   description: 'Encrypt and decrypt text with Base64 and XOR cipher. Secure text encryption online with no signup needed. Free encryption tool.',
   keywords: 'text encryption, encrypt decrypt text, base64 encoder, xor encryption, text cipher free online',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Text Encryption Tool — Encrypt & Decrypt Text | QuickToolify',
+    title: 'Text Encryption Tool   -   Encrypt & Decrypt Text | QuickToolify',
     description: 'Instantly encrypt and decrypt text with multiple encryption methods. Secure, fast, easy to use.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Text Encryption Tool — Encrypt & Decrypt Text',
+    title: 'Text Encryption Tool   -   Encrypt & Decrypt Text',
     description: 'Encrypt and decrypt text online with Base64 and XOR cipher. Free, no signup.',
   },
   robots: { index: true, follow: true },
@@ -44,7 +44,7 @@ const faqs = [
   {
     question: 'Is this encryption secure?',
     answer:
-      'Base64 is not secure — just encoding. XOR cipher provides basic encryption suitable for simple obfuscation. For sensitive data, use professional encryption like AES-256.',
+      'Base64 is not secure  –  just encoding. XOR cipher provides basic encryption suitable for simple obfuscation. For sensitive data, use professional encryption like AES-256.',
   },
   {
     question: 'Can I encrypt any text?',

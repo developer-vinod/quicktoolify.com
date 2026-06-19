@@ -13,16 +13,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/hash-generator`
 
 export const metadata: Metadata = {
-  title: 'Hash Generator — MD5, SHA-1, SHA-256, SHA-512 Free Online | QuickToolify',
+  title: 'Hash Generator   -   MD5, SHA-1, SHA-256, SHA-512 Free Online | QuickToolify',
   description: 'Generate MD5, SHA-1, SHA-256 and SHA-512 hashes online free. Hash any text string instantly. Real-time results, 100% browser-based. No signup, no watermark.',
   keywords: 'hash generator, md5 generator, sha256 generator, sha1 hash online, sha512 generator, generate md5 hash free, hash text online, checksum generator, crypto hash online free',
   openGraph: {
-    title: 'Hash Generator — MD5, SHA-1, SHA-256, SHA-512 Free Online',
+    title: 'Hash Generator   -   MD5, SHA-1, SHA-256, SHA-512 Free Online',
     description: 'Generate MD5, SHA-1, SHA-256 and SHA-512 hashes instantly. 100% browser-based, no signup, completely free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Hash Generator' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Hash Generator — MD5, SHA-256 Free | QuickToolify', description: 'Generate MD5, SHA-1, SHA-256, SHA-512 hashes free. Real-time results.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Hash Generator   -   MD5, SHA-256 Free | QuickToolify', description: 'Generate MD5, SHA-1, SHA-256, SHA-512 hashes free. Real-time results.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -33,9 +33,9 @@ const schemas = [
     { '@type': 'Question', name: 'What is a hash?', acceptedAnswer: { '@type': 'Answer', text: 'A hash is a fixed-length string generated from input data using a mathematical algorithm. The same input always produces the same hash, but even a tiny change produces a completely different hash.' } },
     { '@type': 'Question', name: 'What is MD5 used for?', acceptedAnswer: { '@type': 'Answer', text: 'MD5 is used for checksums, file integrity verification and non-security data fingerprinting. It is not recommended for password hashing or security due to known vulnerabilities.' } },
     { '@type': 'Question', name: 'What is SHA-256?', acceptedAnswer: { '@type': 'Answer', text: 'SHA-256 is part of the SHA-2 family, producing a 256-bit hash. It is widely used in TLS, Bitcoin, digital signatures and secure password hashing. Much stronger than MD5 and SHA-1.' } },
-    { '@type': 'Question', name: 'Can I reverse a hash?', acceptedAnswer: { '@type': 'Answer', text: 'No. Hash functions are one-way — you cannot reverse a hash to get the original input. This is by design for security. However, weak passwords can be cracked using rainbow tables.' } },
+    { '@type': 'Question', name: 'Can I reverse a hash?', acceptedAnswer: { '@type': 'Answer', text: 'No. Hash functions are one-way  –  you cannot reverse a hash to get the original input. This is by design for security. However, weak passwords can be cracked using rainbow tables.' } },
     { '@type': 'Question', name: 'Is my text data secure?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. All hashing runs in your browser using the Web Crypto API. Your text never leaves your device.' } },
-    { '@type': 'Question', name: 'Which hash algorithm should I use?', acceptedAnswer: { '@type': 'Answer', text: 'For security: use SHA-256 or SHA-512. For checksums/fingerprints: MD5 is fine. Avoid SHA-1 and MD5 for password storage — use bcrypt or Argon2 instead.' } },
+    { '@type': 'Question', name: 'Which hash algorithm should I use?', acceptedAnswer: { '@type': 'Answer', text: 'For security: use SHA-256 or SHA-512. For checksums/fingerprints: MD5 is fine. Avoid SHA-1 and MD5 for password storage  –  use bcrypt or Argon2 instead.' } },
     { '@type': 'Question', name: 'What is SHA-512?', acceptedAnswer: { '@type': 'Answer', text: 'SHA-512 produces a 512-bit hash, stronger than SHA-256. Used when maximum security is needed. Common in digital signatures, certificate validation and high-security applications.' } },
     { '@type': 'Question', name: 'How to verify file integrity with MD5?', acceptedAnswer: { '@type': 'Answer', text: 'Hash the file content, then compare with the published MD5 checksum. If they match, the file is unmodified. If different, the file may be corrupted or tampered.' } },
   ] },
@@ -71,8 +71,8 @@ export default function HashGeneratorPage() {
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>Hash Generator — MD5, SHA-1, SHA-256, SHA-512 Online Free</h2>
-            <p>QuickToolify&apos;s <strong>free hash generator</strong> computes MD5, SHA-1, SHA-256 and SHA-512 hashes from any text string in real-time. All 4 algorithms at once, completely in your browser — no server upload, no signup, completely free.</p>
+            <h2>Hash Generator  –  MD5, SHA-1, SHA-256, SHA-512 Online Free</h2>
+            <p>QuickToolify&apos;s <strong>free hash generator</strong> computes MD5, SHA-1, SHA-256 and SHA-512 hashes from any text string in real-time. All 4 algorithms at once, completely in your browser  –  no server upload, no signup, completely free.</p>
             <h3>When Do You Need a Hash Generator?</h3>
             <div className="j2p-usecases-grid">
               {[
@@ -84,7 +84,7 @@ export default function HashGeneratorPage() {
                 { icon: '🛡️', title: 'Security Testing', description: 'Test your security implementations by comparing expected vs actual hash outputs.' },
               ].map((uc, i) => <div key={i} className="j2p-usecase-card"><span className="j2p-uc-icon">{uc.icon}</span><div><strong>{uc.title}</strong><p>{uc.description}</p></div></div>)}
             </div>
-            <h3>MD5 vs SHA-1 vs SHA-256 vs SHA-512 — Which to Use?</h3>
+            <h3>MD5 vs SHA-1 vs SHA-256 vs SHA-512  –  Which to Use?</h3>
             <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Algorithm</div>
@@ -110,7 +110,7 @@ export default function HashGeneratorPage() {
             </div>
           </div>
         </section>
-        <HowItWorks title="How to Generate a Hash in 3 Steps" subtitle="Free hash generator — all 4 algorithms in real-time" steps={[
+        <HowItWorks title="How to Generate a Hash in 3 Steps" subtitle="Free hash generator  –  all 4 algorithms in real-time" steps={[
           { number: '1', title: 'Enter Your Text', description: 'Type or paste the text string you want to hash into the input.' },
           { number: '2', title: 'View All Hashes', description: 'MD5, SHA-1, SHA-256 and SHA-512 hashes appear instantly as you type.' },
           { number: '3', title: 'Copy & Use', description: 'Click Copy next to any hash. Use it for checksums, security testing or verification.' },
@@ -126,13 +126,13 @@ export default function HashGeneratorPage() {
           { name: 'Regex Tester', description: 'Test regular expressions', slug: 'regex-tester' },
         ]} />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions — Hash Generator" subtitle="Everything about hashing algorithms" faqs={[
+        <FAQ title="Frequently Asked Questions  –  Hash Generator" subtitle="Everything about hashing algorithms" faqs={[
           { question: 'What is a hash?', answer: 'A hash is a fixed-length string generated from input data. Same input always gives same hash. Even a single character change produces a completely different hash.' },
           { question: 'What is MD5 used for?', answer: 'MD5 is used for file checksums and data fingerprinting. Not recommended for passwords due to vulnerabilities. For security use SHA-256 or SHA-512.' },
           { question: 'What is SHA-256?', answer: 'SHA-256 produces a 256-bit hash. Used in TLS, Bitcoin, digital signatures and secure applications. Much stronger than MD5 and SHA-1.' },
-          { question: 'Can I reverse a hash?', answer: 'No. Hash functions are one-way — mathematically impossible to reverse. Weak/common passwords can be cracked with rainbow tables, but strong random inputs cannot be reversed.' },
+          { question: 'Can I reverse a hash?', answer: 'No. Hash functions are one-way  –  mathematically impossible to reverse. Weak/common passwords can be cracked with rainbow tables, but strong random inputs cannot be reversed.' },
           { question: 'Is my data secure?', answer: 'Yes. All hashing runs in your browser using the Web Crypto API. Your text never leaves your device.' },
-          { question: 'Which hash algorithm should I use?', answer: 'For security: SHA-256 or SHA-512. For checksums: MD5 is fine. Never use MD5 or SHA-1 for password storage — use bcrypt or Argon2 for that.' },
+          { question: 'Which hash algorithm should I use?', answer: 'For security: SHA-256 or SHA-512. For checksums: MD5 is fine. Never use MD5 or SHA-1 for password storage  –  use bcrypt or Argon2 for that.' },
           { question: 'Why does SHA-512 have 128 characters?', answer: 'SHA-512 produces a 512-bit (64-byte) hash. When encoded as hexadecimal (2 chars per byte), it is 128 characters long.' },
           { question: 'How to verify file integrity?', answer: 'Hash the file content and compare with the publisher\'s checksum. If MD5/SHA-256 matches, the file is intact. If different, it may be corrupted or tampered.' },
         ]} />

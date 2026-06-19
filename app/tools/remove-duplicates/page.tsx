@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/remove-duplicates`;
 
 export const metadata: Metadata = {
-  title: 'Remove Duplicate Lines — Clean Text Free Online',
+  title: 'Remove Duplicate Lines   -   Clean Text Free Online',
   description: 'Remove duplicate lines from text instantly. Free online duplicate line remover with sort, trim & case options. No signup, instant results.',
   alternates: { canonical: TOOL_URL },
   openGraph: { title: 'Remove Duplicate Lines Free Online | QuickToolify', description: 'Remove duplicate lines from any text instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
@@ -26,7 +26,7 @@ const faqs = [
   { question: 'Is the comparison case-sensitive?', answer: 'By default, comparison is case-insensitive (so "Hello" and "hello" are treated as duplicates). Enable Case Sensitive mode to change this.' },
   { question: 'Can I also sort the output?', answer: 'Yes! Enable the Sort Lines A-Z option to alphabetically sort all unique lines after removing duplicates.' },
   { question: 'What happens to empty lines?', answer: 'By default, empty lines are removed. Uncheck Remove Empty Lines if you want to preserve blank lines in your output.' },
-  { question: 'Is there a limit on text size?', answer: 'No limit. Process as much text as needed — the tool handles large files efficiently in your browser.' },
+  { question: 'Is there a limit on text size?', answer: 'No limit. Process as much text as needed  –  the tool handles large files efficiently in your browser.' },
   { question: 'Is my text stored?', answer: 'Never. Everything runs in your browser. Your text is never sent to any server.' },
   { question: 'Is this tool free?', answer: 'Yes, 100% free forever. No signup, no account required.' },
   { question: 'What are common use cases?', answer: 'Cleaning up email lists, removing duplicate keywords, cleaning CSV data, deduplicating database exports, cleaning up code lists.' },
@@ -52,12 +52,12 @@ export default function RemoveDuplicatesPage() {
     <>
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">
-        <ToolHeader slug="remove-duplicates" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Remove Duplicate Lines" subtitle="Remove Duplicate Lines from Text Instantly — Free Online" description="Paste any text and instantly remove all duplicate lines. Options for case sensitivity, trim whitespace, sort output, and remove empty lines. Free, no signup." rating={4.8} reviews="6.2K+ Reviews" />
+        <ToolHeader slug="remove-duplicates" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Remove Duplicate Lines" subtitle="Remove Duplicate Lines from Text Instantly  –  Free Online" description="Paste any text and instantly remove all duplicate lines. Options for case sensitivity, trim whitespace, sort output, and remove empty lines. Free, no signup." rating={4.8} reviews="6.2K+ Reviews" />
         <SimpleAdSlots position="top" />
         <RemoveDuplicatesClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={[{ number: '1', title: 'Paste Text', description: 'Paste your text with duplicate lines into the input box.' }, { number: '2', title: 'Set Options', description: 'Choose case sensitivity, trim, sort, and empty line options.' }, { number: '3', title: 'Copy Result', description: 'Click Remove Duplicates and copy your clean output.' }]} />
-        <WhyChoose title="Why Use QuickToolify Duplicate Remover?" features={[{ title: 'Instant Results', description: 'Removes duplicates in milliseconds, no matter how large the file.' }, { title: 'Smart Options', description: 'Case-sensitive mode, trim whitespace, and A-Z sorting built in.' }, { title: 'Duplicate Count', description: 'See exactly how many duplicate lines were removed.' }, { title: '100% Private', description: 'All processing in your browser. Text never uploaded to server.' }, { title: 'No Limits', description: 'Process any size of text — lists, CSVs, logs, any file.' }, { title: 'Free Forever', description: 'No signup, no account, no payment. Always free.' }]} />
+        <WhyChoose title="Why Use QuickToolify Duplicate Remover?" features={[{ title: 'Instant Results', description: 'Removes duplicates in milliseconds, no matter how large the file.' }, { title: 'Smart Options', description: 'Case-sensitive mode, trim whitespace, and A-Z sorting built in.' }, { title: 'Duplicate Count', description: 'See exactly how many duplicate lines were removed.' }, { title: '100% Private', description: 'All processing in your browser. Text never uploaded to server.' }, { title: 'No Limits', description: 'Process any size of text  –  lists, CSVs, logs, any file.' }, { title: 'Free Forever', description: 'No signup, no account, no payment. Always free.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

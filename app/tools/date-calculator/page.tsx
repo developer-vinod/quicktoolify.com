@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/date-calculator`;
 
 export const metadata: Metadata = {
-  title: 'Date Calculator — Calculate Days Between Dates Free',
+  title: 'Date Calculator   -   Calculate Days Between Dates Free',
   description: 'Calculate days between two dates. Add or subtract days from dates. Free date calculator online. No signup needed.',
   keywords: 'date calculator, calculate days between dates, days between calculator, date difference',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Date Calculator — Free Online | QuickToolify',
+    title: 'Date Calculator   -   Free Online | QuickToolify',
     description: 'Calculate days between dates instantly. Add/subtract days. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function DateCalculatorPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="Date Calculator"
-          subtitle="Calculate Days Between Dates — Free"
+          subtitle="Calculate Days Between Dates  –  Free"
           description="Calculate days between two dates, add/subtract days, find past/future dates. Free date math calculator, no signup needed."
           rating={4.6}
           reviews="3.1K+ Reviews"

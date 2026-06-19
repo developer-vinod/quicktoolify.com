@@ -10,12 +10,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/internal-link-analyzer`;
 
 export const metadata: Metadata = {
-  title: 'Internal Link Analyzer — Check Internal Links & Structure Free',
+  title: 'Internal Link Analyzer   -   Check Internal Links & Structure Free',
   description: 'Analyze internal links on any website. Check link structure, find broken links, and improve SEO. Free internal link analyzer.',
   keywords: 'internal link analyzer, link checker, internal linking seo, link structure tool, broken link finder free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Internal Link Analyzer — Find & Fix Link Issues | QuickToolify',
+    title: 'Internal Link Analyzer   -   Find & Fix Link Issues | QuickToolify',
     description: 'Instantly analyze your website internal links. Check structure, find broken links, and improve SEO.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Internal Link Analyzer — Check Link Structure',
+    title: 'Internal Link Analyzer   -   Check Link Structure',
     description: 'Analyze internal links on your website. Find broken links and improve site navigation and SEO.',
   },
   robots: { index: true, follow: true },

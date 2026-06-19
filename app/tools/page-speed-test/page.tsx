@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/page-speed-test`;
 
 export const metadata: Metadata = {
-  title: 'Website Speed Test — Free Core Web Vitals Checker',
+  title: 'Website Speed Test   -   Free Core Web Vitals Checker',
   description: 'Test website loading speed and Core Web Vitals. Get performance metrics instantly for free. No signup needed.',
   keywords: 'website speed test, core web vitals, page speed test free, website performance check',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Website Speed Test — Free Online | QuickToolify',
+    title: 'Website Speed Test   -   Free Online | QuickToolify',
     description: 'Check website speed and Core Web Vitals instantly. Free page speed test tool.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function PageSpeedTestPage() {
           iconBg="#eef2ff"
           iconColor="#6366f1"
           title="Website Speed Test"
-          subtitle="Test Page Speed and Core Web Vitals — Free"
+          subtitle="Test Page Speed and Core Web Vitals  –  Free"
           description="Analyze website loading speed, Core Web Vitals, and performance metrics instantly. Free speed test tool."
           rating={4.7}
           reviews="5.2K+ Reviews"

@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/file-merger`;
 
 export const metadata: Metadata = {
-  title: 'File Merger — Merge Multiple Files Free Online',
+  title: 'File Merger   -   Merge Multiple Files Free Online',
   description: 'Merge multiple files into a single document online free. Combine PDFs, images, and text files fast. No signup required.',
   keywords: 'file merger, merge files online, combine files free, merge pdf',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'File Merger — Free Online | QuickToolify',
+    title: 'File Merger   -   Free Online | QuickToolify',
     description: 'Combine multiple files into one document instantly. Free file merger tool.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function FileMergerPage() {
           iconBg="#f8fafc"
           iconColor="#2563eb"
           title="File Merger"
-          subtitle="Merge Multiple Files Into One Document — Free"
+          subtitle="Merge Multiple Files Into One Document  –  Free"
           description="Combine multiple files into a single merged document online. Fast, secure, and free file merger tool."
           rating={4.6}
           reviews="2.7K+ Reviews"

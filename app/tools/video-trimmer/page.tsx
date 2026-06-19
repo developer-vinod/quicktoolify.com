@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/video-trimmer`;
 
 export const metadata: Metadata = {
-  title: 'Video Trimmer — Cut and Trim Videos Free Online',
+  title: 'Video Trimmer   -   Cut and Trim Videos Free Online',
   description: 'Trim and cut videos online free. Remove unwanted start and end sections. No signup, instant results. MP4, WebM, MOV supported.',
   keywords: 'video trimmer, trim video, cut video, video cutter free online',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Video Trimmer — Free Online | QuickToolify',
+    title: 'Video Trimmer   -   Free Online | QuickToolify',
     description: 'Trim videos and cut parts instantly. Free, no signup, no watermark.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function VideoTrimmerPage() {
           iconBg="#cffafe"
           iconColor="#06b6d4"
           title="Video Trimmer"
-          subtitle="Trim and Cut Videos — Free Online"
+          subtitle="Trim and Cut Videos  –  Free Online"
           description="Trim videos and remove unwanted start and end sections. Fast, free, no signup needed. Perfect for editing clips and creating shorts."
           rating={4.6}
           reviews="2.8K+ Reviews"

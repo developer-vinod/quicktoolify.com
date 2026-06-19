@@ -54,7 +54,7 @@ async function processWithHuggingFace(
     body: JSON.stringify({ fileData, slug }),
   })
 
-  // Model loading — wait and retry once
+  // Model loading  –  wait and retry once
   if (res.status === 503) {
     const data = await res.json().catch(() => ({}))
     const wait = Math.min((data as { estimated_time?: number }).estimated_time ?? 30, 60)
@@ -437,7 +437,7 @@ export default function GenericProcessingPage() {
           <p className="proc-hero-sub">Hang tight! Our AI is working its magic on your file.</p>
         </div>
 
-        {/* ── TOP BANNER AD — 728×90 ── */}
+        {/* ── TOP BANNER AD  –  728×90 ── */}
         <div className="page-banner-ad-wrap">
           <span className="page-banner-ad-label">ADVERTISEMENT</span>
           <ToolAdSlots type="728x90" className="proc-ad-top" />

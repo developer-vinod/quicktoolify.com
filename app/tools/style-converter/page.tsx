@@ -12,10 +12,10 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/style-converter`;
 
 export const metadata: Metadata = {
-  title: 'AI Style Converter — Change Writing Style Online Free',
+  title: 'AI Style Converter   -   Change Writing Style Online Free',
   description: 'Convert text to different writing styles. Professional, casual, formal, creative. AI-powered. 100% free.',
   keywords: 'style converter, writing style changer, tone converter, text transformer',
-  openGraph: { title: 'AI Style Converter — Free | QuickToolify', description: 'Change writing style instantly. 100% free.', url: TOOL },
+  openGraph: { title: 'AI Style Converter   -   Free | QuickToolify', description: 'Change writing style instantly. 100% free.', url: TOOL },
 };
 
 export default function StylePage() {

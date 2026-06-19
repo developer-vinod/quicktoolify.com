@@ -10,12 +10,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/readability-score-checker`;
 
 export const metadata: Metadata = {
-  title: 'Readability Score Checker — Check Content Difficulty Free',
+  title: 'Readability Score Checker   -   Check Content Difficulty Free',
   description: 'Check readability score and content difficulty. Analyze grade level, reading ease, and get suggestions to improve. Free readability analysis tool.',
   keywords: 'readability score, readability checker, flesch kincaid, content difficulty checker, reading level analyzer free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Readability Score Checker — Analyze Content Difficulty | QuickToolify',
+    title: 'Readability Score Checker   -   Analyze Content Difficulty | QuickToolify',
     description: 'Check readability score, grade level, and reading ease of your content. Get instant suggestions to improve.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Readability Score Checker — Analyze Content Difficulty',
+    title: 'Readability Score Checker   -   Analyze Content Difficulty',
     description: 'Check readability score and content difficulty with Flesch-Kincaid analysis.',
   },
   robots: { index: true, follow: true },

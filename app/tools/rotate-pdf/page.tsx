@@ -13,16 +13,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/rotate-pdf`
 
 export const metadata: Metadata = {
-  title: 'Rotate PDF — Rotate PDF Pages Free Online | QuickToolify',
-  description: 'Rotate PDF pages online FREE. Rotate single or all pages 90°, 180° or 270° instantly — no signup, no watermark, 100% free. Best free PDF rotator. Browser-based.',
+  title: 'Rotate PDF   -   Rotate PDF Pages Free Online | QuickToolify',
+  description: 'Rotate PDF pages online FREE. Rotate single or all pages 90°, 180° or 270° instantly  –  no signup, no watermark, 100% free. Best free PDF rotator. Browser-based.',
   keywords: 'rotate pdf, rotate pdf pages free, rotate pdf online, pdf rotator free, rotate pdf 90 degrees, rotate pdf 180 degrees, rotate single pdf page, rotate all pdf pages free, fix upside down pdf, rotate pdf without adobe, rotate pdf online no signup',
   openGraph: {
-    title: 'Rotate PDF — Rotate PDF Pages Free Online | QuickToolify',
+    title: 'Rotate PDF   -   Rotate PDF Pages Free Online | QuickToolify',
     description: 'Rotate PDF pages 90°, 180° or 270° free. No signup, no watermark. Instant results.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Rotate PDF Pages — Free Online | QuickToolify', description: 'Rotate PDF pages free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Rotate PDF Pages   -   Free Online | QuickToolify', description: 'Rotate PDF pages free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }
@@ -40,11 +40,11 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to rotate PDF pages for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify Rotate PDF. All pages are rotated 90° clockwise. Download the rotated PDF free — no signup, no watermark, unlimited rotations.' } },
+    { '@type': 'Question', name: 'How to rotate PDF pages for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify Rotate PDF. All pages are rotated 90° clockwise. Download the rotated PDF free  –  no signup, no watermark, unlimited rotations.' } },
     { '@type': 'Question', name: 'Can I rotate just one page in a PDF?', acceptedAnswer: { '@type': 'Answer', text: 'Our tool currently rotates all pages. Per-page rotation selection is coming soon.' } },
     { '@type': 'Question', name: 'How to fix an upside down PDF?', acceptedAnswer: { '@type': 'Answer', text: 'Upload the upside down PDF and rotate it 180°. This fixes PDFs that were scanned or saved in the wrong orientation.' } },
-    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All rotation runs in your browser using pdfjs-dist and pdf-lib. Your PDF never leaves your device — 100% private, GDPR compliant.' } },
-    { '@type': 'Question', name: 'What is the maximum PDF size I can rotate?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PDFs up to 50MB. Unlimited rotations, completely free — no daily limits.' } },
+    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All rotation runs in your browser using pdfjs-dist and pdf-lib. Your PDF never leaves your device  –  100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'What is the maximum PDF size I can rotate?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PDFs up to 50MB. Unlimited rotations, completely free  –  no daily limits.' } },
     { '@type': 'Question', name: 'Is QuickToolify Rotate PDF better than Smallpdf?', acceptedAnswer: { '@type': 'Answer', text: 'Yes for free users. QuickToolify has unlimited rotations with no daily limits, no signup, and processes entirely in your browser. Smallpdf limits free users to 2 tasks per day and requires signup.' } },
     { '@type': 'Question', name: 'Can I rotate a PDF on mobile (Android/iPhone)?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Open quicktoolify.com/tools/rotate-pdf in Chrome or Safari on your phone. Upload your PDF and download the rotated version directly. No app installation needed.' } },
     { '@type': 'Question', name: 'How do I rotate a scanned PDF that is sideways?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your sideways scanned PDF on QuickToolify Rotate PDF. Use 90° rotation (clockwise or counter-clockwise) to fix the orientation. Rotate multiple times if needed to get the correct orientation.' } },
@@ -58,7 +58,7 @@ const howToSchema = {
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
   step: [
     { '@type': 'HowToStep', name: 'Upload PDF File', text: 'Upload your PDF file up to 50MB. Drag & drop or click to browse. No signup needed.', url: `${TOOL}`, position: 1 },
-    { '@type': 'HowToStep', name: 'Rotate Pages Automatically', text: 'All PDF pages are rotated 90° clockwise in your browser instantly using pdf-lib. No server upload — your file stays private.', url: `${TOOL}`, position: 2 },
+    { '@type': 'HowToStep', name: 'Rotate Pages Automatically', text: 'All PDF pages are rotated 90° clockwise in your browser instantly using pdf-lib. No server upload  –  your file stays private.', url: `${TOOL}`, position: 2 },
     { '@type': 'HowToStep', name: 'Download Rotated PDF Free', text: 'Download your rotated PDF free. No watermark, no signup required. Fixed orientation, ready to print or share.', url: `${TOOL}`, position: 3 },
   ],
 }
@@ -82,7 +82,7 @@ export default function RotatePdfPage() {
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="Rotate PDF"
-          subtitle="Rotate PDF Pages Free Online — 90°, 180° or 270°, Instant."
+          subtitle="Rotate PDF Pages Free Online  –  90°, 180° or 270°, Instant."
           description="Rotate all PDF pages in seconds. Fix upside down or sideways PDFs. No signup, no watermark. 100% free PDF rotator."
           rating={4.8} reviews="11.4K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="rotate-pdf"
@@ -103,18 +103,18 @@ export default function RotatePdfPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">50MB</span><span className="j2p-stat-lbl">Max File Size</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private  –  No Upload</span></div>
         </div>
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>Rotate PDF — Rotate PDF Pages Free Online</h2>
-            <p>QuickToolify&apos;s <strong>free PDF rotator</strong> rotates all pages of your PDF instantly — in your browser using pdf-lib. Fix upside down PDFs, rotate scanned documents, or correct page orientation. No signup, no watermark, completely free.</p>
+            <h2>Rotate PDF  –  Rotate PDF Pages Free Online</h2>
+            <p>QuickToolify&apos;s <strong>free PDF rotator</strong> rotates all pages of your PDF instantly  –  in your browser using pdf-lib. Fix upside down PDFs, rotate scanned documents, or correct page orientation. No signup, no watermark, completely free.</p>
             <h3>When Do You Need to Rotate a PDF?</h3>
             <div className="j2p-usecases-grid">
               {[
                 { icon: '🔄', title: 'Fix Upside Down PDF', description: 'Scanned documents sometimes save upside down. Rotate 180° to fix instantly.' },
-                { icon: '📄', title: 'Fix Sideways Pages', description: 'Landscape pages in a portrait document — rotate to correct orientation.' },
+                { icon: '📄', title: 'Fix Sideways Pages', description: 'Landscape pages in a portrait document  –  rotate to correct orientation.' },
                 { icon: '🖨️', title: 'Print Correctly', description: 'Fix PDF page orientation before printing to avoid wasted paper.' },
                 { icon: '📱', title: 'Mobile Viewing', description: 'Rotate pages for easier reading on mobile devices or tablets.' },
                 { icon: '📸', title: 'Scanned Photos', description: 'Fix orientation of photos scanned into PDF format.' },
@@ -149,12 +149,12 @@ export default function RotatePdfPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions — Rotate PDF" subtitle="Everything about rotating PDF pages online free"
+        <FAQ title="Frequently Asked Questions  –  Rotate PDF" subtitle="Everything about rotating PDF pages online free"
           faqs={[
-            { question: 'How to rotate PDF pages for free?', answer: 'Upload your PDF on QuickToolify Rotate PDF. Pages rotated 90° clockwise. Download free — no signup, no watermark, unlimited.' },
+            { question: 'How to rotate PDF pages for free?', answer: 'Upload your PDF on QuickToolify Rotate PDF. Pages rotated 90° clockwise. Download free  –  no signup, no watermark, unlimited.' },
             { question: 'How to fix an upside down PDF?', answer: 'Upload the PDF and rotate 180°. This flips all pages to the correct orientation instantly.' },
             { question: 'Can I rotate just one page?', answer: 'Currently all pages are rotated together. Per-page rotation selection is coming soon.' },
-            { question: 'Is my PDF uploaded to a server?', answer: 'No. All rotation runs in your browser using pdf-lib. Your PDF never leaves your device — 100% private, GDPR compliant.' },
+            { question: 'Is my PDF uploaded to a server?', answer: 'No. All rotation runs in your browser using pdf-lib. Your PDF never leaves your device  –  100% private, GDPR compliant.' },
             { question: 'What is the maximum file size?', answer: 'You can upload PDFs up to 50MB. Unlimited rotations, completely free.' },
             { question: 'Is QuickToolify better than Smallpdf for rotating PDF?', answer: 'Yes. QuickToolify is unlimited free with no daily limits, no signup required, and fully browser-based. Smallpdf limits free users to 2 tasks/day and uploads your file to their servers.' },
             { question: 'Can I rotate a PDF on my phone?', answer: 'Yes! Open quicktoolify.com/tools/rotate-pdf in Chrome or Safari on Android or iPhone. Upload your PDF and download the rotated version. No app installation needed.' },

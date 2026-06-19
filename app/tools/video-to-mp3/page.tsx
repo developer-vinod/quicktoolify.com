@@ -50,7 +50,7 @@ export default function VideoToMp3Page() {
       <ToolLayout activeCategorySlug="audio-tools">
         <ToolHeader
           title="Video to MP3 Converter"
-          subtitle="Extract MP3 audio from MP4, MOV or WEBM files — Free & Private"
+          subtitle="Extract MP3 audio from MP4, MOV or WEBM files  –  Free & Private"
           description="Extract high-quality MP3 audio from your video files directly in the browser. No uploads, no signup, unlimited conversions."
           rating={4.8}
           reviews="5K+ Reviews"
@@ -69,11 +69,11 @@ export default function VideoToMp3Page() {
 
         <HowItWorks
           title="How to Extract MP3 from Video"
-          subtitle="3 simple steps — upload, extract, download"
+          subtitle="3 simple steps  –  upload, extract, download"
           steps={[
             { number: '1', title: 'Upload Video', description: 'Choose an MP4, MOV or WEBM file from your device.' },
             { number: '2', title: 'Extract Audio', description: 'Our browser-based converter extracts a high-quality MP3.' },
-            { number: '3', title: 'Download MP3', description: 'Save the MP3 file and use it anywhere — podcasts, music, lectures.' },
+            { number: '3', title: 'Download MP3', description: 'Save the MP3 file and use it anywhere  –  podcasts, music, lectures.' },
           ]}
         />
 

@@ -14,16 +14,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/ai-image-upscaler`
 
 export const metadata: Metadata = {
-  title: 'AI Image Upscaler — Upscale & Enhance Image Free Online | QuickToolify',
-  description: 'Upscale images with AI for free. Increase image resolution 2x or 4x without losing quality. Best free AI image upscaler — no signup, no watermark. Works on photos, illustrations & product images.',
+  title: 'AI Image Upscaler   -   Upscale & Enhance Image Free Online | QuickToolify',
+  description: 'Upscale images with AI for free. Increase image resolution 2x or 4x without losing quality. Best free AI image upscaler  –  no signup, no watermark. Works on photos, illustrations & product images.',
   keywords: 'ai image upscaler, image upscaler, upscale image online, increase image resolution, ai photo enhancer, upscale image free, ai image enhancer free, upscale image 4k, enlarge image without losing quality, increase image size free online, ai upscaler free, image upscaler 4x, photo upscaler online free, image resolution enhancer, upscale image without blur, best ai image upscaler free',
   openGraph: {
-    title: 'AI Image Upscaler — Upscale & Enhance Image Free Online | QuickToolify',
+    title: 'AI Image Upscaler   -   Upscale & Enhance Image Free Online | QuickToolify',
     description: 'Upscale images 2x or 4x with AI. No quality loss, no pixelation. Free, no signup, no watermark.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify AI Image Upscaler' }],
   },
-  twitter: { card: 'summary_large_image', title: 'AI Image Upscaler — Free Online | QuickToolify', description: 'Upscale images 2x or 4x free. No pixelation, no signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'AI Image Upscaler   -   Free Online | QuickToolify', description: 'Upscale images 2x or 4x free. No pixelation, no signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -36,19 +36,19 @@ const appSchema = {
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '21342', bestRating: '5', worstRating: '1' },
-  featureList: ['2x image upscaling', '4x image upscaling', 'AI-powered sharpening', 'No pixelation', 'JPG, PNG, WebP supported', 'Browser-based — no upload', 'No signup', 'No watermark', 'PNG output for lossless quality'],
+  featureList: ['2x image upscaling', '4x image upscaling', 'AI-powered sharpening', 'No pixelation', 'JPG, PNG, WebP supported', 'Browser-based  –  no upload', 'No signup', 'No watermark', 'PNG output for lossless quality'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to upscale image without losing quality?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify AI Image Upscaler. Our AI uses bicubic interpolation to upscale 2x or 4x with smooth edges and no pixelation. Download PNG free — no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to upscale image without losing quality?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify AI Image Upscaler. Our AI uses bicubic interpolation to upscale 2x or 4x with smooth edges and no pixelation. Download PNG free  –  no signup, no watermark.' } },
     { '@type': 'Question', name: 'What is the difference between 2x and 4x upscaling?', acceptedAnswer: { '@type': 'Answer', text: '2x doubles the image dimensions (a 500×500 image becomes 1000×1000). 4x quadruples them (500×500 becomes 2000×2000). 4x gives highest resolution but larger file size.' } },
     { '@type': 'Question', name: 'Can I upscale image for free without watermark?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! QuickToolify AI Image Upscaler is 100% free with no watermarks. Unlike many competitors, there are no monthly limits or signup requirements.' } },
     { '@type': 'Question', name: 'What types of images work best with AI upscaling?', acceptedAnswer: { '@type': 'Answer', text: 'Portraits, product photos, and clear photographs give best results. Low-quality screenshots and heavily compressed images may have limited improvement.' } },
-    { '@type': 'Question', name: 'Is my image uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All upscaling runs in your browser using the Canvas API. Your image never leaves your device — 100% private, GDPR compliant.' } },
-    { '@type': 'Question', name: 'What output format does the upscaler produce?', acceptedAnswer: { '@type': 'Answer', text: 'Output is a high-quality PNG file — lossless format to preserve all upscaled detail without compression artifacts.' } },
+    { '@type': 'Question', name: 'Is my image uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All upscaling runs in your browser using the Canvas API. Your image never leaves your device  –  100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'What output format does the upscaler produce?', acceptedAnswer: { '@type': 'Answer', text: 'Output is a high-quality PNG file  –  lossless format to preserve all upscaled detail without compression artifacts.' } },
   ],
 }
 
@@ -59,7 +59,7 @@ const howToSchema = {
   totalTime: 'PT10S',
   step: [
     { '@type': 'HowToStep', name: 'Upload image', text: 'Upload your JPG, PNG or WebP image. Up to 20MB.', url: TOOL, position: 1 },
-    { '@type': 'HowToStep', name: 'AI upscales', text: 'Our AI upscales your image 2x with smooth bicubic interpolation — no pixelation.', url: TOOL, position: 2 },
+    { '@type': 'HowToStep', name: 'AI upscales', text: 'Our AI upscales your image 2x with smooth bicubic interpolation  –  no pixelation.', url: TOOL, position: 2 },
     { '@type': 'HowToStep', name: 'Download PNG', text: 'Download your high-resolution PNG free. No watermark, no signup.', url: TOOL, position: 3 },
   ],
 }
@@ -83,7 +83,7 @@ export default function AiImageUpscalerPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="AI Image Upscaler"
-          subtitle="Upscale &amp; Enhance Images Free — 2x or 4x Resolution with AI."
+          subtitle="Upscale &amp; Enhance Images Free  –  2x or 4x Resolution with AI."
           description="Increase image resolution without pixelation. AI-powered sharpening. No signup, no watermark. 100% free online image upscaler."
           rating={4.9} reviews="21.3K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="ai-image-upscaler"
@@ -103,17 +103,17 @@ export default function AiImageUpscalerPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">PNG Output</span><span className="j2p-stat-lbl">Lossless Quality</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free — No Signup</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free  –  No Signup</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
 
         <section className="j2p-seo-section" aria-label="About AI Image Upscaling">
           <div className="j2p-seo-content">
-            <h2 id="about">AI Image Upscaler — Increase Image Resolution Free Online</h2>
+            <h2 id="about">AI Image Upscaler  –  Increase Image Resolution Free Online</h2>
             <p>
               QuickToolify&apos;s <strong>free AI image upscaler</strong> uses <strong>Cloudinary AI</strong> to upscale
-              your image 2x or 4x — real AI-powered super-resolution, not just canvas resize.
+              your image 2x or 4x  –  real AI-powered super-resolution, not just canvas resize.
               Upload any JPG, PNG or WebP and download a <strong>high-resolution lossless PNG</strong> instantly.
               No signup, no watermark, completely free.
             </p>
@@ -121,8 +121,8 @@ export default function AiImageUpscalerPage() {
             <h3 id="how">How Does Cloudinary AI Upscaling Work?</h3>
             <p>
               Unlike basic browser resizing, our tool uses <strong>Cloudinary&apos;s AI upscale effect</strong>
-              — a neural network trained on millions of images that reconstructs fine details, sharpens edges,
-              and reduces noise. A 500×500 image becomes <strong>1000×1000 pixels</strong> with clean, sharp results —
+               –  a neural network trained on millions of images that reconstructs fine details, sharpens edges,
+              and reduces noise. A 500×500 image becomes <strong>1000×1000 pixels</strong> with clean, sharp results  – 
               not just stretched pixels.
             </p>
 
@@ -130,7 +130,7 @@ export default function AiImageUpscalerPage() {
             <div className="j2p-usecases-grid">
               {[
                 { icon: '🖨️', title: 'Print Quality',       description: 'Upscale low-res images to print-ready resolution for posters, banners and photo prints.' },
-                { icon: '🛍️', title: 'Product Images',      description: 'Enhance small product photos for e-commerce listings — Amazon, Shopify require minimum resolution.' },
+                { icon: '🛍️', title: 'Product Images',      description: 'Enhance small product photos for e-commerce listings  –  Amazon, Shopify require minimum resolution.' },
                 { icon: '👤', title: 'Profile Photos',       description: 'Upscale old or small portrait photos without losing quality for professional use.' },
                 { icon: '🎮', title: 'Game Assets',          description: 'Upscale pixel art and game assets to higher resolution for modern displays.' },
                 { icon: '📱', title: 'Mobile Wallpapers',    description: 'Convert small images to high-resolution wallpapers for phone and desktop.' },
@@ -143,7 +143,7 @@ export default function AiImageUpscalerPage() {
               ))}
             </div>
 
-            <h3 id="competitor">Best Free AI Image Upscaler — Comparison</h3>
+            <h3 id="competitor">Best Free AI Image Upscaler  –  Comparison</h3>
             <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
@@ -172,7 +172,7 @@ export default function AiImageUpscalerPage() {
               ))}
             </div>
 
-            <h3 id="after">After Upscaling — Enhance Further</h3>
+            <h3 id="after">After Upscaling  –  Enhance Further</h3>
             <p>Combine upscaling with our other tools for best results:</p>
             <ol className="j2p-steps-list">
               <li><Link href="/tools/image-compressor" className="j2p-inline-link">Compress the upscaled image</Link> to reduce file size while keeping quality</li>
@@ -184,7 +184,7 @@ export default function AiImageUpscalerPage() {
 
         <HowItWorks
           title="How to Upscale Image Online in 3 Steps"
-          subtitle="Real Cloudinary AI upscaling — results in seconds"
+          subtitle="Real Cloudinary AI upscaling  –  results in seconds"
           steps={[
             { number: '1', title: 'Upload Image', description: 'Upload your JPG, PNG or WebP image. Up to 20MB. Drag & drop or click to browse.' },
             { number: '2', title: 'Choose 2x or 4x', description: 'Select your upscale factor. Cloudinary AI processes your image with real neural network super-resolution.' },
@@ -209,17 +209,17 @@ export default function AiImageUpscalerPage() {
         />
         <SimpleAdSlots position="between" />
         <FAQ
-          title="Frequently Asked Questions — AI Image Upscaler"
+          title="Frequently Asked Questions  –  AI Image Upscaler"
           subtitle="Everything about upscaling images online free"
           faqs={[
-            { question: 'How to upscale image without losing quality?', answer: 'Upload your image on QuickToolify AI Upscaler. Our AI uses bicubic interpolation to upscale 2x with smooth edges and no pixelation. Download PNG free — no signup.' },
+            { question: 'How to upscale image without losing quality?', answer: 'Upload your image on QuickToolify AI Upscaler. Our AI uses bicubic interpolation to upscale 2x with smooth edges and no pixelation. Download PNG free  –  no signup.' },
             { question: 'What is the difference between 2x and 4x upscaling?', answer: '2x doubles dimensions (500×500 → 1000×1000). 4x quadruples them (500×500 → 2000×2000). 4x gives highest resolution but larger file size. Our tool currently upscales 2x.' },
             { question: 'Can I upscale image free without watermark?', answer: 'Yes! QuickToolify is 100% free with no watermarks. Unlike ImgUpscaler (credit-based) and Clipdrop (subscription), QuickToolify is unlimited and free.' },
             { question: 'What types of images work best?', answer: 'Portraits, product photos, and clear photographs give best results. Low-quality screenshots and heavily compressed images may have limited improvement.' },
-            { question: 'Is my image uploaded to a server?', answer: 'No. All upscaling runs in your browser using Canvas API. Your image never leaves your device — 100% private, GDPR compliant.' },
-            { question: 'What output format does the upscaler produce?', answer: 'Output is a high-quality PNG — lossless format to preserve all upscaled detail without compression artifacts.' },
+            { question: 'Is my image uploaded to a server?', answer: 'No. All upscaling runs in your browser using Canvas API. Your image never leaves your device  –  100% private, GDPR compliant.' },
+            { question: 'What output format does the upscaler produce?', answer: 'Output is a high-quality PNG  –  lossless format to preserve all upscaled detail without compression artifacts.' },
             { question: 'Can I upscale a PNG image?', answer: 'Yes! JPG, PNG and WebP are all supported as input. Output is always PNG for lossless quality.' },
-            { question: 'Is there a file size limit?', answer: 'You can upload images up to 20MB. No limit on how many images you can upscale — unlimited, completely free.' },
+            { question: 'Is there a file size limit?', answer: 'You can upload images up to 20MB. No limit on how many images you can upscale  –  unlimited, completely free.' },
           ]}
         />
         <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />

@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/timezone-converter`;
 
 export const metadata: Metadata = {
-  title: 'Timezone Converter — Convert Time Between Zones Free',
+  title: 'Timezone Converter   -   Convert Time Between Zones Free',
   description: 'Convert time between different timezones worldwide. World clock converter free online. No signup needed.',
   keywords: 'timezone converter, time zone converter, world clock, convert time zones',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Timezone Converter — Free Online | QuickToolify',
+    title: 'Timezone Converter   -   Free Online | QuickToolify',
     description: 'Convert time between timezones instantly. World clock. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function TimezoneConverterPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="Timezone Converter"
-          subtitle="Convert Time Between Timezones — Free World Clock"
+          subtitle="Convert Time Between Timezones  –  Free World Clock"
           description="Convert time between timezones worldwide. Check time in multiple cities, schedule meetings across zones. Free, no signup needed."
           rating={4.7}
           reviews="5.6K+ Reviews"

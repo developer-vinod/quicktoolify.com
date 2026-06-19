@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/canonical-url-checker`;
 
 export const metadata: Metadata = {
-  title: 'Canonical URL Checker — Detect Duplicate Content Issues',
+  title: 'Canonical URL Checker   -   Detect Duplicate Content Issues',
   description: 'Check canonical URLs and duplicate content issues on your pages. Free canonical URL checker for SEO optimization.',
   keywords: 'canonical url checker, duplicate content checker, seo canonical tag, canonicalization tool, seo audit',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Canonical URL Checker — Free SEO Tool | QuickToolify',
+    title: 'Canonical URL Checker   -   Free SEO Tool | QuickToolify',
     description: 'Inspect canonical URL tags and duplicate content risks before publishing your page.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Canonical URL Checker — Free',
+    title: 'Canonical URL Checker   -   Free',
     description: 'Find canonical URL issues and prevent duplicate content problems on your site.',
   },
   robots: { index: true, follow: true },

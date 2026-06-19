@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/file-compressor`;
 
 export const metadata: Metadata = {
-  title: 'File Compressor — Compress Files to ZIP Free Online',
+  title: 'File Compressor   -   Compress Files to ZIP Free Online',
   description: 'Compress files to ZIP format online free. Reduce file size instantly. No signup, fast compression, works on all devices.',
   keywords: 'file compressor, zip files, compress files free, file compression online',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'File Compressor — Free Online | QuickToolify',
+    title: 'File Compressor   -   Free Online | QuickToolify',
     description: 'Compress files to ZIP format instantly. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function FileCompressorPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="File Compressor"
-          subtitle="Compress Files to ZIP Format — Free Online"
+          subtitle="Compress Files to ZIP Format  –  Free Online"
           description="Compress files to ZIP format instantly. Reduce file size and upload easier. No signup, works with all file types."
           rating={4.6}
           reviews="2.2K+ Reviews"

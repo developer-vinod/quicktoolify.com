@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/video-to-gif`;
 
 export const metadata: Metadata = {
-  title: 'Video to GIF Converter — Convert Videos to GIF Free',
+  title: 'Video to GIF Converter   -   Convert Videos to GIF Free',
   description: 'Convert videos to animated GIFs online free. Trim, set frame rate, and create GIFs from any video. No signup, instant results.',
   keywords: 'video to gif, convert video to gif, make gif from video, gif converter free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Video to GIF Converter — Free Online | QuickToolify',
+    title: 'Video to GIF Converter   -   Free Online | QuickToolify',
     description: 'Convert videos to GIFs instantly. Trim and customize frame rate. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function VideoToGifPage() {
           iconBg="#cffafe"
           iconColor="#06b6d4"
           title="Video to GIF Converter"
-          subtitle="Convert Videos to Animated GIFs — Free Online"
+          subtitle="Convert Videos to Animated GIFs  –  Free Online"
           description="Convert any video to an animated GIF. Trim the video, adjust frame rate, and create perfect GIFs for sharing. No signup, instant results."
           rating={4.8}
           reviews="4.1K+ Reviews"

@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/archive-extractor`;
 
 export const metadata: Metadata = {
-  title: 'Archive Extractor — Extract ZIP, RAR, 7Z Files Free Online',
+  title: 'Archive Extractor   -   Extract ZIP, RAR, 7Z Files Free Online',
   description: 'Extract ZIP, RAR, 7Z, TAR, GZIP files online free. No software needed. Fast, secure extraction. Supports all archive formats.',
   keywords: 'extract zip, extract rar, archive extractor, zip file opener, rar extractor',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Archive Extractor — Free Online | QuickToolify',
+    title: 'Archive Extractor   -   Free Online | QuickToolify',
     description: 'Extract ZIP, RAR, 7Z files instantly. No software, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function ArchiveExtractorPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="Archive Extractor"
-          subtitle="Extract ZIP, RAR, 7Z Files — Free Online"
+          subtitle="Extract ZIP, RAR, 7Z Files  –  Free Online"
           description="Extract any archive file online free. ZIP, RAR, 7Z, TAR, GZIP. No software, instant extraction, no signup needed."
           rating={4.8}
           reviews="5.2K+ Reviews"

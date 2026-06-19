@@ -12,10 +12,10 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/summary-generator`;
 
 export const metadata: Metadata = {
-  title: 'AI Summary Generator — Summarize Text Online Free',
+  title: 'AI Summary Generator   -   Summarize Text Online Free',
   description: 'Generate text summaries instantly. AI-powered summarization tool. 100% free, no signup.',
   keywords: 'summary generator, text summarizer, summarize tool, text summary',
-  openGraph: { title: 'AI Summary Generator — Free | QuickToolify', description: 'Summarize text with AI. 100% free.', url: TOOL },
+  openGraph: { title: 'AI Summary Generator   -   Free | QuickToolify', description: 'Summarize text with AI. 100% free.', url: TOOL },
 };
 
 export default function SummaryPage() {

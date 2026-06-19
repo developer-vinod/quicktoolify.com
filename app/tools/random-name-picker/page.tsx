@@ -124,7 +124,7 @@ export default function Page() {
 
       <SimpleAdSlots position="middle" />
       <HowItWorks steps={howItWorksSteps} />
-      <FAQ title="Random Name Picker — FAQ" subtitle="Common questions" faqs={faqItems} />
+      <FAQ title="Random Name Picker  –  FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Coin Flip', description: 'Flip a coin for decisions', slug: 'coin-flip' }, { name: 'Random Number Generator', description: 'Generate random numbers', slug: 'random-number-generator' }]} />
       <CTABanner title="Pick Names Fairly and Randomly" subtitle="Perfect for games, contests, and classroom use!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>

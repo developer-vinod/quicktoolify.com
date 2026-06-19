@@ -125,7 +125,7 @@ export default function Page() {
 
       <SimpleAdSlots position="middle" />
       <HowItWorks steps={howItWorksSteps} />
-      <FAQ title="Color Contrast — FAQ" subtitle="Common questions" faqs={faqItems} />
+      <FAQ title="Color Contrast  –  FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Color Picker', description: 'Pick and analyze colors', slug: 'color-picker' }, { name: 'RGB to Hex', description: 'Convert RGB to HEX', slug: 'rgb-to-hex' }]} />
       <CTABanner title="Make Your Website Accessible" subtitle="Check color contrast and ensure WCAG compliance instantly!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>

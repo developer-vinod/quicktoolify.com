@@ -12,10 +12,10 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/grammar-checker`;
 
 export const metadata: Metadata = {
-  title: 'AI Grammar Checker — Fix Grammar & Spelling Free',
+  title: 'AI Grammar Checker   -   Fix Grammar & Spelling Free',
   description: 'Check and fix grammar, spelling, and punctuation instantly. AI-powered grammar tool. 100% free.',
   keywords: 'grammar checker, spell checker, grammar fixer, spelling corrector',
-  openGraph: { title: 'AI Grammar Checker — Free | QuickToolify', description: 'Fix grammar instantly. 100% free.', url: TOOL },
+  openGraph: { title: 'AI Grammar Checker   -   Free | QuickToolify', description: 'Fix grammar instantly. 100% free.', url: TOOL },
 };
 
 export default function GrammarPage() {

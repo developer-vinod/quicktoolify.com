@@ -120,7 +120,7 @@ export default function Page() {
 
       <SimpleAdSlots position="middle" />
       <HowItWorks steps={howItWorksSteps} />
-      <FAQ title="Unix Timestamp — FAQ" subtitle="Common questions" faqs={faqItems} />
+      <FAQ title="Unix Timestamp  –  FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Unit Converter', description: 'Convert units', slug: 'unit-converter' }, { name: 'Currency Converter', description: 'Convert currencies', slug: 'currency-converter' }]} />
       <CTABanner title="Convert Timestamps Instantly" subtitle="Perfect for developers working with APIs and databases!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>

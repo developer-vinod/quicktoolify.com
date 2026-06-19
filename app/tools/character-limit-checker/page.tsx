@@ -10,12 +10,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/character-limit-checker`;
 
 export const metadata: Metadata = {
-  title: 'Character Limit Checker — Validate Text Length Limits Free',
+  title: 'Character Limit Checker   -   Validate Text Length Limits Free',
   description: 'Check character count for Twitter, LinkedIn, email, and more. Validate text against character limits with instant feedback. Free character counter.',
   keywords: 'character counter, character limit checker, text length validator, word counter, character count free online',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Character Limit Checker — Validate Text Length | QuickToolify',
+    title: 'Character Limit Checker   -   Validate Text Length | QuickToolify',
     description: 'Instantly check character count and validate against popular platform limits. Free, no signup needed.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Character Limit Checker — Validate Text Length',
+    title: 'Character Limit Checker   -   Validate Text Length',
     description: 'Check character count and validate against platform limits like Twitter, LinkedIn, Instagram.',
   },
   robots: { index: true, follow: true },

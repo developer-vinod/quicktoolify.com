@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/ssl-certificate-info`;
 
 export const metadata: Metadata = {
-  title: 'SSL Certificate Info — Check SSL Certificate Details Free',
+  title: 'SSL Certificate Info   -   Check SSL Certificate Details Free',
   description: 'Check SSL certificate information for any domain. View expiry date, issuer, encryption details. Free SSL checker online.',
   keywords: 'ssl certificate checker, check ssl certificate, ssl info, ssl certificate expiry',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'SSL Certificate Info — Free Online | QuickToolify',
+    title: 'SSL Certificate Info   -   Free Online | QuickToolify',
     description: 'Check SSL certificate details, expiry, issuer. Free, instant, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -99,7 +99,7 @@ export default function SSLCertificateInfoPage() {
           iconBg="#dbeafe"
           iconColor="#3b82f6"
           title="SSL Certificate Info"
-          subtitle="Check SSL Certificate Details — Free"
+          subtitle="Check SSL Certificate Details  –  Free"
           description="View SSL certificate details, expiry date, issuer, encryption for any domain. Free certificate checker, no signup needed."
           rating={4.7}
           reviews="3.4K+ Reviews"
