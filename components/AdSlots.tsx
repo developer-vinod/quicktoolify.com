@@ -99,13 +99,13 @@ export function Banner300({ label = '' }: { label?: string }) {
 }
 
 /* ════════════════════════════════════════
-   NATIVE BANNER — supports multiple instances
+   NATIVE BANNER — Adsterra format with correct container ID
 ════════════════════════════════════════ */
 export function NativeBanner({ label = '' }: { label?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
-  // Unique container id so multiple instances don't collide
-  const containerId = useRef(`container-native-${label || Math.random().toString(36).slice(2)}`);
+  // CRITICAL: Use EXACT container ID that Adsterra script expects
+  const containerId = useRef('container-62a04801372140a106e46c78da1dbbcd');
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -115,12 +115,12 @@ export function NativeBanner({ label = '' }: { label?: string }) {
       if (loaded.current) return;
       loaded.current = true;
 
-      // Create the named container div that Adsterra native script targets
+      // Create the container div with EXACT ID Adsterra expects
       const containerDiv = document.createElement('div');
-      // Use a unique container id per instance so multiple native banners work
       containerDiv.id = containerId.current;
       wrap.appendChild(containerDiv);
 
+      // Inject the Adsterra script with correct format
       const s = document.createElement('script');
       s.async = true;
       s.setAttribute('data-cfasync', 'false');
@@ -189,7 +189,76 @@ export function StickyRightAd() {
   );
 }
 
+/* ════════════════════════════════════════
+   VIGNETTE BANNER — Best CPM format ($2-8)
+════════════════════════════════════════ */
+export function VignetteBanner({ label = '' }: { label?: string }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const loaded = useRef(false);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap || loaded.current) return;
+    loaded.current = true;
+
+    const script = document.createElement('script');
+    script.textContent = `
+      (function(s){
+        s.dataset.zone='9221950';
+        s.src='https://n6wxm.com/vignette.min.js';
+      })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))
+    `;
+    wrap.appendChild(script);
+  }, []);
+
+  return <div ref={wrapRef} style={{ minHeight: 50 }} />;
+}
+
+/* ════════════════════════════════════════
+   IN-PAGE PUSH — Sticky format ($0.5-3)
+════════════════════════════════════════ */
+export function InPagePushAd({ label = '' }: { label?: string }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const loaded = useRef(false);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap || loaded.current) return;
+    loaded.current = true;
+
+    const script = document.createElement('script');
+    script.textContent = `
+      (function(s){
+        s.dataset.zone='9221959';
+        s.src='https://nap5k.com/tag.min.js';
+      })([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))
+    `;
+    wrap.appendChild(script);
+  }, []);
+
+  return <div ref={wrapRef} style={{ minHeight: 50 }} />;
+}
+
+/* ════════════════════════════════════════
+   SOCIAL BAR — Sidebar format
+════════════════════════════════════════ */
+export function SocialBarAd({ label = '' }: { label?: string }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const loaded = useRef(false);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap || loaded.current) return;
+    loaded.current = true;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js';
+    wrap.appendChild(script);
+  }, []);
+
+  return <div ref={wrapRef} style={{ minHeight: 50 }} />;
+}
+
 /* Legacy named exports kept for compatibility */
 export function VignetteAd() { return null; }
-export function InPagePushAd() { return null; }
-export function SocialBarAd() { return null; }

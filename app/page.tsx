@@ -3,7 +3,7 @@ import Hero from '../components/Hero';
 import Sections from '../components/Sections';
 import Sections2 from '../components/Sections2';
 import StickySkyscraper from '../components/StickySkyscraper';
-import { NativeBanner } from '../components/AdSlots';
+import { NativeBanner, VignetteBanner } from '../components/AdSlots';
 
 const SITE = 'https://quicktoolify.com';
 
@@ -71,8 +71,8 @@ export default function HomePage() {
         {/* 1. Hero */}
         <Hero />
 
-        {/* After Hero  –  Native Banner */}
-        <NativeBanner label="after-hero" />
+        {/* After Hero  –  Vignette Banner (Best CPM) */}
+        <VignetteBanner label="after-hero" />
 
         {/* 2. Sections (comparison, how it works, why, all-in-one) */}
         <Sections />
@@ -83,8 +83,8 @@ export default function HomePage() {
         {/* 3. Sections2 (pricing, categories, what can you do, faq, cta) */}
         <Sections2 />
 
-        {/* Bottom  –  Native Banner */}
-        <NativeBanner label="bottom" />
+        {/* Bottom  –  Vignette Banner (Best CPM) */}
+        <VignetteBanner label="bottom" />
       </main>
     </>
   );
