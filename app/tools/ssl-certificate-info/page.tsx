@@ -1,0 +1,135 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import SSLCertificateInfoClient from './SSLCertificateInfoClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/ssl-certificate-info`;
+
+export const metadata: Metadata = {
+  title: 'SSL Certificate Info — Check SSL Certificate Details Free',
+  description: 'Check SSL certificate information for any domain. View expiry date, issuer, encryption details. Free SSL checker online.',
+  keywords: 'ssl certificate checker, check ssl certificate, ssl info, ssl certificate expiry',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'SSL Certificate Info — Free Online | QuickToolify',
+    description: 'Check SSL certificate details, expiry, issuer. Free, instant, no signup.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SSL Certificate Checker Free | QuickToolify',
+    description: 'Check SSL certificate details for any domain instantly.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+  },
+};
+
+const faqs = [
+  { question: 'What is an SSL certificate?', answer: 'SSL (Secure Sockets Layer) certificate encrypts data between browser and server. It enables HTTPS and displays the padlock icon.' },
+  { question: 'Why do I need an SSL certificate?', answer: 'SSL certificates protect sensitive data (passwords, credit cards), boost SEO ranking (Google favors HTTPS), and build user trust.' },
+  { question: 'What is certificate expiry?', answer: 'SSL certificates expire after 1-3 years and must be renewed. Expired certs cause browser warnings and security alerts.' },
+  { question: 'What is certificate chain?', answer: 'A chain of trust from root CA (Certificate Authority) to your certificate. Validates certificate authenticity.' },
+  { question: 'What is a self-signed certificate?', answer: 'Created by yourself instead of a trusted CA. Browsers show warnings. Use trusted CAs for production.' },
+  { question: 'How long are certificates valid?', answer: 'Typically 1 year or 3 years. Current best practice is 1 year for security.' },
+  { question: 'Is this tool free?', answer: 'Yes, 100% free. No signup, unlimited checks, instant results.' },
+  { question: 'Can I export certificate info?', answer: 'Yes, copy or download SSL certificate details for your records.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SSL Certificate Info',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Check SSL certificate details, expiry, issuer, and encryption for any domain.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '3400', bestRating: '5' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Web Tools', item: `${SITE}/category/web-tools` },
+      { '@type': 'ListItem', position: 3, name: 'SSL Certificate Info', item: TOOL_URL },
+    ],
+  },
+];
+
+const relatedTools = [
+  { name: 'DNS Lookup', slug: 'dns-lookup', description: 'Check DNS records.', icon: '🌐', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'HTTP Status Checker', slug: 'http-status-checker', description: 'Check HTTP status.', icon: '📊', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check your IP.', icon: '📍', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Website Downtime Detector', slug: 'website-downtime-detector', description: 'Monitor uptime.', icon: '⏰', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Whois Lookup', slug: 'ip-whois-lookup', description: 'Find domain owner.', icon: '📋', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Port Scanner', slug: 'port-scanner', description: 'Scan open ports.', icon: '🔍', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+];
+
+export default function SSLCertificateInfoPage() {
+  return (
+    <>
+      {schemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
+      <ToolLayout activeCategorySlug="web-tools">
+        <ToolHeader
+          slug="ssl-certificate-info"
+          category="Web Tools"
+          categorySlug="web-tools"
+          iconBg="#dbeafe"
+          iconColor="#3b82f6"
+          title="SSL Certificate Info"
+          subtitle="Check SSL Certificate Details — Free"
+          description="View SSL certificate details, expiry date, issuer, encryption for any domain. Free certificate checker, no signup needed."
+          rating={4.7}
+          reviews="3.4K+ Reviews"
+        />
+        <SimpleAdSlots position="top" />
+        <SSLCertificateInfoClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Enter Domain', description: 'Type the website domain.' },
+            { number: '2', title: 'Check Certificate', description: 'Submit to fetch SSL info.' },
+            { number: '3', title: 'View Details', description: 'See certificate expiry, issuer, etc.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use QuickToolify SSL Certificate Checker?"
+          features={[
+            { title: 'Full Details', description: 'View all certificate information.' },
+            { title: 'Expiry Alert', description: 'Know when certificate expires.' },
+            { title: 'Issuer Info', description: 'See who issued the certificate.' },
+            { title: '100% Free', description: 'No signup, unlimited checks.' },
+            { title: 'Copy Results', description: 'Export certificate details.' },
+            { title: 'Instant Check', description: 'Results in milliseconds.' },
+          ]}
+        />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools title="Related Web Tools" tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}

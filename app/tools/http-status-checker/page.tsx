@@ -1,0 +1,135 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import HttpStatusCheckerClient from './HttpStatusCheckerClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/http-status-checker`;
+
+export const metadata: Metadata = {
+  title: 'HTTP Status Checker — Check Website Status Codes Free',
+  description: 'Check HTTP status codes for any website. See 200, 301, 404, 500 errors. Free website status checker online.',
+  keywords: 'http status checker, check http status, website status code, 404 checker',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'HTTP Status Checker — Free Online | QuickToolify',
+    description: 'Check HTTP status codes and headers. Free, instant, no signup.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'HTTP Status Checker Free | QuickToolify',
+    description: 'Check HTTP status codes and response headers instantly.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+  },
+};
+
+const faqs = [
+  { question: 'What are HTTP status codes?', answer: 'HTTP status codes are 3-digit numbers returned by servers. 200 = OK, 404 = Not Found, 500 = Server Error, 301 = Redirect.' },
+  { question: 'What do 2xx codes mean?', answer: '2xx codes mean success. 200 OK (success), 201 Created, 204 No Content. Your request worked!' },
+  { question: 'What do 3xx codes mean?', answer: '3xx codes mean redirect. 301 Permanent Move, 302 Temporary Redirect. You\'re being redirected to another URL.' },
+  { question: 'What do 4xx codes mean?', answer: '4xx codes mean client errors. 400 Bad Request, 404 Not Found, 403 Forbidden. Your request was malformed.' },
+  { question: 'What do 5xx codes mean?', answer: '5xx codes mean server errors. 500 Internal Error, 503 Service Unavailable. The server has a problem.' },
+  { question: 'Why is my site showing 404?', answer: 'Usually means the page doesn\'t exist. Check URL spelling, ensure server is running, or check DNS.' },
+  { question: 'Is this tool free?', answer: 'Yes, 100% free. No signup, unlimited checks, instant results.' },
+  { question: 'Why does response time matter?', answer: 'Slow response times indicate server lag or network issues. Under 1 second is good, over 3 seconds is slow.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'HTTP Status Checker',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Check HTTP status codes and response headers for any website instantly.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '4900', bestRating: '5' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Web Tools', item: `${SITE}/category/web-tools` },
+      { '@type': 'ListItem', position: 3, name: 'HTTP Status Checker', item: TOOL_URL },
+    ],
+  },
+];
+
+const relatedTools = [
+  { name: 'DNS Lookup', slug: 'dns-lookup', description: 'Check DNS records.', icon: '🌐', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check your public IP.', icon: '📍', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'SSL Certificate Info', slug: 'ssl-certificate-info', description: 'View SSL details.', icon: '🔒', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Website Downtime Detector', slug: 'website-downtime-detector', description: 'Monitor uptime.', icon: '⏰', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Port Scanner', slug: 'port-scanner', description: 'Scan open ports.', icon: '🔍', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Traceroute Tool', slug: 'traceroute-tool', description: 'Trace network path.', icon: '🛣️', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+];
+
+export default function HttpStatusCheckerPage() {
+  return (
+    <>
+      {schemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
+      <ToolLayout activeCategorySlug="web-tools">
+        <ToolHeader
+          slug="http-status-checker"
+          category="Web Tools"
+          categorySlug="web-tools"
+          iconBg="#dbeafe"
+          iconColor="#3b82f6"
+          title="HTTP Status Checker"
+          subtitle="Check HTTP Status Codes and Headers — Free"
+          description="Check HTTP status codes and response headers instantly. See 200, 301, 404, 500 and all HTTP codes. Free, no signup needed."
+          rating={4.7}
+          reviews="4.9K+ Reviews"
+        />
+        <SimpleAdSlots position="top" />
+        <HttpStatusCheckerClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Enter URL', description: 'Type the website URL to check.' },
+            { number: '2', title: 'Click Check', description: 'Submit and wait for server response.' },
+            { number: '3', title: 'View Status', description: 'See status code and response headers.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use QuickToolify HTTP Status Checker?"
+          features={[
+            { title: 'Instant Results', description: 'Get HTTP status codes immediately.' },
+            { title: 'See Headers', description: 'View response headers and metadata.' },
+            { title: 'Response Time', description: 'Measure server response speed.' },
+            { title: '100% Free', description: 'No signup, unlimited checks.' },
+            { title: 'Debug Errors', description: 'Troubleshoot 404, 500, and other errors.' },
+            { title: 'No Limitations', description: 'Check any website, anytime.' },
+          ]}
+        />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools title="Related Web Tools" tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}
