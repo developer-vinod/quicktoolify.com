@@ -1,9 +1,11 @@
 import Groq from 'groq-sdk'
 import { NextRequest, NextResponse } from 'next/server'
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-})
+function createGroqClient() {
+  const apiKey = process.env.GROQ_API_KEY
+  if (!apiKey) return null
+  return new Groq({ apiKey })
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -13,7 +15,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Prompt is required' }, { status: 400 })
     }
 
-    if (!process.env.GROQ_API_KEY) {
+    const groq = createGroqClient()
+    if (!groq) {
       return NextResponse.json(
         { error: 'Groq API key is not configured' },
         { status: 500 }
