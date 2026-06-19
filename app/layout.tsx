@@ -141,7 +141,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/logo/favicon-32x32.png" type="image/png" sizes="32x32" />
         <link rel="icon" href="/logo/favicon-16x16.png" type="image/png" sizes="16x16" />
         <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png" />
-        <link rel="manifest" href="/logo/site.webmanifest" />
+        <link rel="manifest" href="/manifest.json" />
 
         {/* ── Performance: preconnect to ad servers ── */}
         <link rel="preconnect" href="https://verticallysaturate.com" />

@@ -101,8 +101,8 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           // Permissions policy — disable unnecessary browser features
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
-          // Content Security Policy — allow ad networks and analytics
-          { key: 'Content-Security-Policy', value: "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://res.cloudinary.com https://verticallysaturate.com https://n6wxm.com https://nap5k.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://verticallysaturate.com https://n6wxm.com https://nap5k.com; frame-src 'self' https://verticallysaturate.com https://n6wxm.com https://nap5k.com;" },
+          // Content Security Policy — allow ad networks, analytics, and fonts
+          { key: 'Content-Security-Policy', value: "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://res.cloudinary.com https://verticallysaturate.com https://n6wxm.com https://nap5k.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://verticallysaturate.com https://n6wxm.com https://nap5k.com https://fonts.googleapis.com https://fonts.gstatic.com; frame-src 'self' https://verticallysaturate.com https://n6wxm.com https://nap5k.com;" },
         ],
       },
 

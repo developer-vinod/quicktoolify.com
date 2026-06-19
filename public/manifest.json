@@ -1,0 +1,39 @@
+{
+  "name": "QuickToolify — 211+ Free AI-Powered Online Tools",
+  "short_name": "QuickToolify",
+  "description": "211+ free AI-powered online tools for images, PDFs, SEO, developers and more. No signup, no watermark, 100% free forever.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#4f46e5",
+  "background_color": "#ffffff",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/logo/quicktoolify-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo/quicktoolify-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo/quicktoolify-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/logo/quicktoolify-logo.png",
+      "sizes": "540x720",
+      "type": "image/png"
+    }
+  ]
+}
