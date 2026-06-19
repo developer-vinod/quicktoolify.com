@@ -9,21 +9,24 @@ interface FAQItem {
 interface FAQProps {
   title?: string
   subtitle?: string
-  faqs: FAQItem[]
+  faqs?: FAQItem[]
+  faqList?: FAQItem[]
 }
 
 export default function FAQ({
   title = 'Frequently Asked Questions',
   subtitle,
   faqs,
+  faqList,
 }: FAQProps) {
+  const faqItems = faqs ?? faqList ?? []
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const toggle = (i: number) => setOpenIndex(openIndex === i ? null : i)
 
   // Split into two equal columns
-  const half = Math.ceil(faqs.length / 2)
-  const col1 = faqs.slice(0, half)
-  const col2 = faqs.slice(half)
+  const half = Math.ceil(faqItems.length / 2)
+  const col1 = faqItems.slice(0, half)
+  const col2 = faqItems.slice(half)
 
   return (
     <section className="faq-tool-section">
