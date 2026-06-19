@@ -42,6 +42,7 @@ export const categories: Category[] = [
         { name: 'Image Color Extractor', slug: 'image-color-extractor', desc: 'Extract dominant colors from any image.', isLive: true, badge: 'NEW', keyword: 'image color extractor' },
       { name: 'Blur Image', slug: 'blur-image', desc: 'Blur or pixelate images for privacy. Adjust blur intensity.', isLive: true, badge: 'NEW', keyword: 'blur image online free' },
       { name: 'Image Straightener', slug: 'image-straightener', desc: 'Straighten tilted or skewed photos automatically.', isLive: true, badge: 'NEW', keyword: 'straighten image online' },
+      { name: 'Image Info Extractor', slug: 'image-info-extractor', desc: 'Extract EXIF and image metadata.', isLive: true, badge: 'NEW', keyword: 'image info extractor' },
       { name: 'AI Image Generator', slug: 'ai-image-generator', desc: 'Generate stunning images from text prompts free. Powered by FLUX.1-schnell AI. No signup, no watermark.', isLive: true, badge: 'NEW', keyword: 'ai image generator free online' },
       { name: 'AI Art Generator', slug: 'ai-art-generator', desc: 'Create AI art in 12 styles — oil painting, watercolor, anime & more. Free, no signup.', isLive: true, badge: 'NEW', keyword: 'ai art generator free online' },
       { name: 'AI Photo Enhancer', slug: 'ai-photo-enhancer', desc: 'Enhance photo quality with AI. Sharpen, denoise & upscale 2x free. No signup, no watermark.', isLive: true, badge: 'NEW', keyword: 'ai photo enhancer free online' },
@@ -69,6 +70,8 @@ export const categories: Category[] = [
       { name: 'Schema Markup Generator', slug: 'schema-generator', desc: 'Generate JSON-LD schema markup. Get rich snippets in Google.', isLive: true, badge: 'LIVE', keyword: 'generate schema markup free' },
       { name: 'Schema Validator', slug: 'schema-validator', desc: 'Validate JSON-LD schema markup for SEO compliance.', isLive: true, badge: 'NEW', keyword: 'schema validator' },
       { name: 'Meta Tags Extractor', slug: 'meta-tags-extractor', desc: 'Extract all meta tags and meta data from any webpage.', isLive: true, badge: 'NEW', keyword: 'meta tags extractor' },
+      { name: 'URL Metadata Extractor', slug: 'url-metadata-extractor', desc: 'Extract metadata from any URL.', isLive: true, badge: 'NEW', keyword: 'url metadata extractor' },
+      { name: 'Page Title Extractor', slug: 'page-title-extractor', desc: 'Extract page titles from URLs.', isLive: true, badge: 'NEW', keyword: 'page title extractor' },
     ],
   },
   {
@@ -91,6 +94,7 @@ export const categories: Category[] = [
       { name: 'PDF to Excel Converter', slug: 'pdf-to-excel',           desc: 'Convert PDF to Excel spreadsheet free online. Extract tables from PDF. No signup needed.',    isLive: true, badge: 'LIVE', keyword: 'convert pdf to excel free online' },
       { name: 'Add Watermark to PDF',   slug: 'pdf-watermark',          desc: 'Add text or image watermark to PDF online free. Protect your PDF documents. No signup.',      isLive: true, badge: 'LIVE', keyword: 'add watermark to pdf free online' },
       { name: 'PDF Page Remover',       slug: 'pdf-page-remover',       desc: 'Delete specific pages from PDF online free. Remove unwanted pages instantly. No signup.',      isLive: true, badge: 'LIVE', keyword: 'delete pages from pdf free online' },
+      { name: 'PDF Metadata Editor', slug: 'pdf-metadata-editor', desc: 'View and edit PDF document properties.', isLive: true, badge: 'NEW', keyword: 'pdf metadata editor' },
     ],
   },
   {
@@ -237,6 +241,7 @@ export const categories: Category[] = [
       { name: 'Audio to Text Converter', slug: 'audio-to-text-converter-pro', desc: 'Convert speech to text with AI for MP3, WAV and M4A files.', isLive: true, badge: 'NEW', keyword: 'audio to text converter free' },
       { name: 'Audio Splitter', slug: 'audio-splitter', desc: 'Split audio files into multiple parts by time.', isLive: true, badge: 'NEW', keyword: 'audio splitter online' },
       { name: 'Audio Fade In/Out', slug: 'audio-fade-effects', desc: 'Add fade in and fade out effects to audio.', isLive: true, badge: 'NEW', keyword: 'audio fade effects' },
+      { name: 'Audio Info Extractor', slug: 'audio-info-extractor', desc: 'Extract audio file properties and metadata.', isLive: true, badge: 'NEW', keyword: 'audio info extractor' },
       { name: 'MP3 Cutter', slug: 'mp3-cutter-trimmer-online', desc: 'Trim and cut MP3 files online. Create ringtones quickly.', isLive: true, badge: 'NEW', keyword: 'mp3 cutter online free' },
       { name: 'Video to MP3 Converter', slug: 'video-to-mp3', desc: 'Extract MP3 audio from video files instantly.', isLive: true, badge: 'NEW', keyword: 'video to mp3 converter free' },
       { name: 'MP3 Cutter', slug: 'mp3-cutter', desc: 'Trim and cut audio segments from MP3 files. Extract specific parts with precision.', isLive: true, badge: 'NEW', keyword: 'mp3 cutter trim audio free' },
@@ -275,6 +280,9 @@ export const categories: Category[] = [
       { name: 'IP WHOIS Lookup (Advanced)', slug: 'ip-whois-lookup-advanced', desc: 'Look up IP address details including location, ISP, organization, and registration info. Free and fast.', isLive: true, badge: 'NEW', keyword: 'ip whois lookup free' },
       { name: 'Website Downtime Checker', slug: 'website-downtime-checker', desc: 'Free uptime monitor. Check website status, response time, and get alerts for downtime. Real-time monitoring.', isLive: true, badge: 'NEW', keyword: 'website downtime detector free' },
       { name: 'Port Scanner (Security Check)', slug: 'port-scanner-security-check', desc: 'Free online port scanner. Identify open ports, running services, and network security vulnerabilities. Fast and accurate.', isLive: true, badge: 'NEW', keyword: 'port scanner free online' },
+      { name: 'QR Code Reader', slug: 'qr-code-reader', desc: 'Scan and decode QR codes from images.', isLive: true, badge: 'NEW', keyword: 'qr code reader scanner' },
+      { name: 'Barcode Reader', slug: 'barcode-reader', desc: 'Scan and decode various barcode formats.', isLive: true, badge: 'NEW', keyword: 'barcode reader decoder' },
+      { name: 'Link Extractor', slug: 'link-extractor', desc: 'Extract all links from text or HTML.', isLive: true, badge: 'NEW', keyword: 'link extractor' },
     ],
   },
   {
@@ -298,6 +306,7 @@ export const categories: Category[] = [
       { name: 'Random Team Generator',   slug: 'random-team-generator', desc: 'Randomly divide people into teams for projects and games.', isLive: true, badge: 'NEW', keyword: 'random team generator' },
       { name: 'Random Address Generator', slug: 'random-address-generator', desc: 'Generate realistic random fake addresses for testing.', isLive: true, badge: 'NEW', keyword: 'random address generator' },
       { name: 'Random Email Generator',  slug: 'random-email-generator', desc: 'Generate temporary random email addresses for testing.', isLive: true, badge: 'NEW', keyword: 'random email generator' },
+      { name: 'Random Date Generator', slug: 'random-date-generator', desc: 'Generate random dates within a range.', isLive: true, badge: 'NEW', keyword: 'random date generator' },
     ],
   },
   {
@@ -333,6 +342,7 @@ export const categories: Category[] = [
     tools: [
       { name: 'File Compressor',    slug: 'file-compressor',   desc: 'Compress files to ZIP format. Reduce upload size.',                            isLive: true, keyword: 'compress files to zip free' },
       { name: 'File Splitter',      slug: 'file-splitter',     desc: 'Split large files into smaller parts. Merge later.',                          isLive: true, keyword: 'split large file free online' },
+      { name: 'Base64 File Encoder', slug: 'base64-file-encoder', desc: 'Encode files to base64 or decode base64 data.', isLive: true, badge: 'NEW', keyword: 'base64 file encoder' },
       { name: 'File Merger',        slug: 'file-merger',       desc: 'Merge multiple files. Combine documents easily.',                             isLive: true, keyword: 'merge files free online' },
       { name: 'Archive Extractor',  slug: 'archive-extractor', desc: 'Extract ZIP, RAR, 7Z files online. No installation.',                        isLive: true, keyword: 'extract zip file free online' },
       { name: 'File Metadata Extractor', slug: 'file-metadata-extractor', desc: 'Extract metadata from uploaded files.', isLive: true, badge: 'NEW', keyword: 'file metadata extractor' },
