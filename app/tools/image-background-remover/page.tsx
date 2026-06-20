@@ -14,11 +14,11 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/image-background-remover`
 
 export const metadata: Metadata = {
-  title: 'Image Background Remover � Remove Background from Image Free Online | QuickToolify',
+  title: 'Image Background Remover – Remove Background from Image Free Online | QuickToolify',
   description: 'Remove background from image FREE online in seconds. AI-powered background remover for photos, product images & portraits. Download transparent PNG instantly. No signup, no watermark, 100% free. Best remove.bg alternative.',
   keywords: 'image background remover, remove background from image, background remover free, remove background online free, background eraser, remove image background, transparent background maker, remove bg free, remove background from photo, background remover online, remove background from image free online, image background change, remove background HD quality, remove bg alternative, remove background without remove bg, remove background product photos, remove white background free',
   openGraph: {
-    title: 'Image Background Remover � Remove Background from Image Free Online',
+    title: 'Image Background Remover – Remove Background from Image Free Online',
     description: 'Remove background from any image instantly with AI. Download transparent PNG free. No signup required. Works on photos, products, logos & portraits.',
     url: TOOL,
     siteName: 'QuickToolify',
