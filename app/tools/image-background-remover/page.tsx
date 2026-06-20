@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
+import AdInjector from '@/components/AdInjector'
 import Link from 'next/link'
 
 const SITE = 'https://quicktoolify.com'
@@ -123,6 +124,10 @@ export default function ImageBackgroundRemoverPage() {
         />
 
         <SimpleAdSlots position="top" />
+        {/* Native / iframe ads injected via AdInjector */}
+        <AdInjector
+          html={`<script async="async" data-cfasync="false" src="https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js"></script><div id="container-62a04801372140a106e46c78da1dbbcd"></div>`}
+        />
         <ImageBgUploaderClient />
 
         {/* Stats Bar */}
@@ -139,6 +144,9 @@ export default function ImageBackgroundRemoverPage() {
         </div>
 
         <SimpleAdSlots position="between" />
+        <AdInjector
+          html={`<script src="https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js"></script>`}
+        />
 
         {/* Rich SEO Content */}
         <section className="j2p-seo-section" aria-label="About Background Removal">
@@ -231,6 +239,22 @@ export default function ImageBackgroundRemoverPage() {
         />
 
         <SimpleAdSlots position="middle" />
+        <AdInjector
+          html={`<script>var atOptions = { key : 'e47928d3c730444390ade2bdbbd2ba07', format : 'iframe', height : 250, width : 300, params : {} };</script><script src="https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js"></script>`}
+        />
+
+        {/* Additional banners */}
+        <AdInjector
+          html={`<script>var atOptions = { key : 'a3ca3f48e5849a4068fb64286f5619be', format : 'iframe', height : 600, width : 160, params : {} };</script><script src="https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js"></script>`}
+        />
+
+        <AdInjector
+          html={`<script>(function(s){s.dataset.zone='9221950',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>`}
+        />
+
+        <AdInjector
+          html={`<script>(function(s){s.dataset.zone='9221959',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>`}
+        />
 
         <RelatedTools
           title="More Free Image Editing Tools"
