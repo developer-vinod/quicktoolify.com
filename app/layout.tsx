@@ -6,6 +6,8 @@ import Footer from '@/components/Footer';
 import AdsPreviewToggle from '@/components/AdsPreviewToggle';
 import GlobalAds from '@/components/GlobalAds';
 import Analytics from '@/components/Analytics';
+import StickyLeftAd from '@/components/StickyLeftAd';
+import StickyRightAd from '@/components/StickyRightAd';
 
 const SITE = 'https://quicktoolify.com';
 
@@ -184,6 +186,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         {/* Global overlay ads: Vignette (best CPM), In-Page Push, Social Bar */}
         <GlobalAds />
+        {/* Sticky sidebar ads */}
+        <StickyLeftAd />
+        <StickyRightAd />
       </body>
     </html>
   );
