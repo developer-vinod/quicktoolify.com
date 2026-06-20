@@ -248,8 +248,6 @@ async function processImage(
           ;(async () => {
             try {
               const pdfjsLib = await import('pdfjs-dist')
-import SimpleAdSlots from '@/components/SimpleAdSlots'
-import GlobalAds from '@/components/GlobalAds'
               pdfjsLib.GlobalWorkerOptions.workerSrc =
                 `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`
               const base64 = fileData.split(',')[1]

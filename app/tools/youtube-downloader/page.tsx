@@ -5,6 +5,7 @@ import ToolLayout from '../../../components/ToolLayout';
 import RelatedTools from '../../../components/RelatedTools';
 import FAQ from '../../../components/FAQ';
 import GlobalAds from '@/components/GlobalAds'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
   title: 'YouTube Video Downloader | Free HD Download MP4, 1080p, 720p',

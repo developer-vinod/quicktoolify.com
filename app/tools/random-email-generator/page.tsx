@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import RandomEmailGeneratorClient from "@/components/RandomEmailGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Random Email Generator - Generate Temporary Emails",
@@ -67,8 +69,6 @@ export default function RandomEmailGenerator() {
         <div className="jf-faq-item">
           <h3>Can I copy all emails at once?</h3>
           <p>Yes! The "Copy All Emails" button copies all generated emails to your clipboard, separated by newlines for easy import into testing tools.</p>
-import SimpleAdSlots from '@/components/SimpleAdSlots'
-import GlobalAds from '@/components/GlobalAds'
         </div>
       </div>
     </div>

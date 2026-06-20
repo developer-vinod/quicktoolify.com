@@ -1,12 +1,12 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import JSONToCSVConverterClient from "@/components/JSONToCSVConverterClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "JSON to CSV Converter - Convert JSON Data",
   description: "Convert JSON data to CSV format instantly. Perfect for data analysis, spreadsheet imports, and data migration.",
-import SimpleAdSlots from '@/components/SimpleAdSlots'
-import GlobalAds from '@/components/GlobalAds'
   keywords: "JSON to CSV, convert JSON, JSON converter, data conversion",
   openGraph: {
     title: "JSON to CSV Converter - Convert JSON Data",

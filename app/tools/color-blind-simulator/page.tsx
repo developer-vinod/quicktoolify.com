@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import ColorBlindSimulatorClient from "@/components/ColorBlindSimulatorClient";
+import SimpleAdSlots from "@/components/SimpleAdSlots";
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Color Blind Simulator - Simulate Color Blindness",
@@ -51,8 +53,8 @@ export default function ColorBlindSimulator() {
 
         <div className="jf-faq-item">
           <h3>Why is color blindness accessibility important?</h3>
-import SimpleAdSlots from '@/components/SimpleAdSlots'
-import GlobalAds from '@/components/GlobalAds'
+
+
           <p>Approximately 1 in 12 men and 1 in 200 women have color blindness. Testing your designs helps ensure they're accessible to everyone.</p>
         </div>
 

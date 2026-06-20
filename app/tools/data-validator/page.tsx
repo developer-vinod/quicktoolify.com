@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import DataValidatorClient from "@/components/DataValidatorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
   title: "Data Validator - Check Data Quality",
@@ -43,7 +44,7 @@ export default function DataValidator() {
 
       <div className="jf-faq">
         <h2>Frequently Asked Questions</h2>
-        
+
         <div className="jf-faq-item">
           <h3>What validation rules are available?</h3>
           <p>The tool validates email formats, numeric ranges (age 0-150), string formats, and required fields. Additional rules can be customized.</p>
@@ -62,8 +63,6 @@ export default function DataValidator() {
         <div className="jf-faq-item">
           <h3>What happens with invalid data?</h3>
           <p>Invalid records are flagged in the report but not deleted. You can review and fix them before importing into your system.</p>
-import SimpleAdSlots from '@/components/SimpleAdSlots'
-import GlobalAds from '@/components/GlobalAds'
         </div>
 
         <div className="jf-faq-item">
