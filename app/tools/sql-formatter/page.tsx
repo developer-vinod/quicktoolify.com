@@ -13,8 +13,8 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/sql-formatter`
 
 export const metadata: Metadata = {
-  title: 'SQL Formatter & Beautifier   -   Format SQL Queries Online Free | QuickToolify',
-  description: 'Format, beautify and prettify SQL queries online free. Supports MySQL, PostgreSQL, SQLite, MSSQL. Clean indentation, keyword highlighting. No signup needed.',
+  title: 'SQL Formatter & Beautifier   -   Format SQL Queries Onlin... | QuickToolify',
+  description: 'Format, beautify and prettify SQL queries online free. Supports MySQL, PostgreSQL, SQLite, MSSQL. Clean indentation, keyword highlighting. No signup nee...',
   keywords: 'sql formatter, sql beautifier, format sql online, sql query formatter, sql prettifier, sql formatter online free, mysql formatter, postgresql formatter, sql indentation, sql syntax highlighter',
   openGraph: {
     title: 'SQL Formatter & Beautifier   -   Format SQL Queries Free Online',

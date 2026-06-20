@@ -15,7 +15,7 @@ const TOOL = `${SITE}/tools/image-cropper`
 
 export const metadata: Metadata = {
   title: 'Image Cropper — Crop Image Online Free with Live Preview | QuickToolify',
-  description: 'Crop images online FREE with live preview. Drag to crop any area, use aspect ratio presets (1:1, 16:9), social media sizes (Instagram, YouTube, passport). No signup, no watermark, 100% free. JPG, PNG, WebP supported.',
+  description: 'Crop images online FREE with live preview. Drag to crop any area, use aspect ratio presets (1:1, 16:9), social media sizes (Instagram, YouTube, passport...',
   keywords: 'crop image online, image cropper, photo cropper, crop photo free, online image crop tool, crop image to specific size, crop image for instagram, crop image free, image crop tool online, crop photo online free, crop image without watermark, crop jpg online free, crop png online, crop image for passport, free image cropper with preview, crop image to exact pixels, image cropper no upload, crop image in browser',
   openGraph: {
     title: 'Image Cropper — Crop Image Online Free | QuickToolify',

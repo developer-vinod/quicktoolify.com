@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/pdf-compressor`
 
 export const metadata: Metadata = {
   title: 'PDF Compressor — Compress PDF File Size Free Online | QuickToolify',
-  description: 'Compress PDF file size online FREE without losing quality. Reduce PDF size instantly — no signup, no watermark, 100% free. Best free PDF compressor. Better than Smallpdf & ILovePDF.',
+  description: 'Compress PDF file size online FREE without losing quality. Reduce PDF size instantly — no signup, no watermark, 100% free. Best free PDF compressor. Bet...',
   keywords: 'compress pdf, pdf compressor, reduce pdf size, compress pdf online free, pdf compressor free, reduce pdf file size, compress pdf without losing quality, shrink pdf free, pdf size reducer, compress pdf to 1mb, compress pdf to 200kb, compress pdf online no signup, best free pdf compressor, pdf compressor smallpdf alternative',
   openGraph: {
     title: 'PDF Compressor — Compress PDF File Size Free Online | QuickToolify',

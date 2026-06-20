@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/hex-to-rgb`;
 
 export const metadata: Metadata = {
-  title: 'HEX to RGB Converter   -   Convert Hex Color Code Free Online',
+  title: 'HEX to RGB Converter   -   Convert Hex Color Code Free On... | QuickToolify',
   description: 'Convert HEX color codes to RGB, HSL instantly. Free online hex to RGB converter with color picker and 15 presets. No signup, instant results.',
   keywords: 'hex to rgb, hex color to rgb, convert hex to rgb, hex to rgb converter online, hex color converter, rgb color converter',
   alternates: { canonical: TOOL },

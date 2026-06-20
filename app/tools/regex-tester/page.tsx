@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/regex-tester`
 
 export const metadata: Metadata = {
   title: 'Regex Tester   -   Test Regular Expressions Online Free | QuickToolify',
-  description: 'Test regular expressions online free. Real-time match highlighting, replace mode, quick patterns. JavaScript regex tester with flags support. No signup, 100% free.',
+  description: 'Test regular expressions online free. Real-time match highlighting, replace mode, quick patterns. JavaScript regex tester with flags support. No signup,...',
   keywords: 'regex tester, regular expression tester, test regex online, regex validator, regex checker free, javascript regex tester, regex match online, regex replace online, regex playground',
   openGraph: {
     title: 'Regex Tester   -   Test Regular Expressions Free Online',

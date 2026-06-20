@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/binary-to-text`;
 
 export const metadata: Metadata = {
-  title: 'Binary to Text Converter   -   Decode Binary Code Free Online',
+  title: 'Binary to Text Converter   -   Decode Binary Code Free On... | QuickToolify',
   description: 'Convert binary code to text or text to binary instantly. Free online binary translator. Enter 0s and 1s to decode. No signup, instant results.',
   alternates: { canonical: TOOL_URL },
   openGraph: { title: 'Binary to Text Converter Free | QuickToolify', description: 'Convert binary to text or text to binary instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },

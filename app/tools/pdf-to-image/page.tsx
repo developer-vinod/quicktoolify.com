@@ -19,9 +19,9 @@ const TOOL = `${SITE}/tools/pdf-to-image`
    "convert pdf to jpg online", "pdf to image online"
 ----------------------------------------------- */
 export const metadata: Metadata = {
-  title: 'PDF to Image Converter — Convert PDF to JPG & PNG Free Online | QuickToolify',
+  title: 'PDF to Image Converter — Convert PDF to JPG & PNG Free On... | QuickToolify',
   description:
-    'Convert PDF to JPG or PNG images free online. All pages converted at once — no signup, no watermark, no software. High-quality output up to 300 DPI. Works on Windows, Mac, iPhone & Android. 100% browser-based, your file never leaves your device.',
+    'Convert PDF to JPG or PNG images free online. All pages converted at once — no signup, no watermark, no software. High-quality output up to 300 DPI. Wor...',
   keywords:
     'pdf to image, pdf to jpg, pdf to jpg free, convert pdf to jpg online, pdf to jpg converter, pdf to png, convert pdf to image, pdf to jpg online free, pdf pages to images, pdf to jpg high quality, pdf to jpg no signup, pdf to jpg windows, pdf to jpg android, pdf to image app, pdf to image 300 dpi, free pdf to jpg converter, extract pages from pdf as images, pdf page to jpg',
   openGraph: {

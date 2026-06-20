@@ -10,7 +10,7 @@ import CTABanner from '@/components/CTABanner'
 
 export const metadata: Metadata = {
   title: 'Free Online Color Picker - HEX, RGB, HSL Color Tool',
-  description: 'Pick and convert colors with our free online color picker. Get HEX, RGB, and HSL color codes. Use eyedropper tool or color wheel for instant color selection.',
+  description: 'Pick and convert colors with our free online color picker. Get HEX, RGB, and HSL color codes. Use eyedropper tool or color wheel for instant color selec...',
   keywords: 'color picker, hex color, rgb color, hsl color, eyedropper tool, color converter, color codes',
   openGraph: {
     title: 'Free Online Color Picker Tool',

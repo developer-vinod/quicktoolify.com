@@ -10,7 +10,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/internal-link-analyzer`;
 
 export const metadata: Metadata = {
-  title: 'Internal Link Analyzer   -   Check Internal Links & Structure Free',
+  title: 'Internal Link Analyzer   -   Check Internal Links & Struc... | QuickToolify',
   description: 'Analyze internal links on any website. Check link structure, find broken links, and improve SEO. Free internal link analyzer.',
   keywords: 'internal link analyzer, link checker, internal linking seo, link structure tool, broken link finder free',
   alternates: { canonical: TOOL_URL },

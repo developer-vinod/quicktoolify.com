@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/split-pdf`
 
 export const metadata: Metadata = {
   title: 'Split PDF — Split PDF Pages Online Free | QuickToolify',
-  description: 'Split PDF into separate pages online FREE. Extract specific pages from PDF instantly — no signup, no watermark, 100% free. Best free PDF splitter. Unlimited splits.',
+  description: 'Split PDF into separate pages online FREE. Extract specific pages from PDF instantly — no signup, no watermark, 100% free. Best free PDF splitter. Unlim...',
   keywords: 'split pdf, split pdf online free, pdf splitter free, split pdf pages, extract pages from pdf free, split pdf into individual pages, divide pdf online free, separate pdf pages free, pdf page extractor, split pdf no signup, split pdf without watermark',
   openGraph: {
     title: 'Split PDF — Split PDF Pages Online Free | QuickToolify',

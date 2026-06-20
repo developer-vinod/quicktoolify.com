@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/ssl-certificate-info`;
 
 export const metadata: Metadata = {
-  title: 'SSL Certificate Info   -   Check SSL Certificate Details Free',
+  title: 'SSL Certificate Info   -   Check SSL Certificate Details... | QuickToolify',
   description: 'Check SSL certificate information for any domain. View expiry date, issuer, encryption details. Free SSL checker online.',
   keywords: 'ssl certificate checker, check ssl certificate, ssl info, ssl certificate expiry',
   alternates: { canonical: TOOL_URL },

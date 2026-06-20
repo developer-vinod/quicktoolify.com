@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/ai-art-generator`
 
 export const metadata: Metadata = {
   title: 'AI Art Generator   -   Create Free AI Art Online | QuickToolify',
-  description: 'Create stunning AI art free online. Generate oil paintings, watercolor, anime, abstract art and more from text. No signup, no watermark. Best free AI art generator powered by FLUX AI.',
+  description: 'Create stunning AI art free online. Generate oil paintings, watercolor, anime, abstract art and more from text. No signup, no watermark. Best free AI ar...',
   keywords: 'ai art generator free, free ai art, ai art generator, create ai art free, ai painting generator, text to art ai, free ai art generator online, ai artwork generator, generate art from text free, ai generated art, abstract art generator ai, anime art generator free, oil painting ai generator',
   openGraph: {
     title: 'AI Art Generator   -   Create Free AI Art Online | QuickToolify',

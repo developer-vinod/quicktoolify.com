@@ -15,7 +15,7 @@ const TOOL = `${SITE}/tools/ai-photo-enhancer`
 
 export const metadata: Metadata = {
   title: 'AI Photo Enhancer   -   Enhance & Restore Photos Free Online | QuickToolify',
-  description: 'Enhance photo quality with AI free online. Sharpen blurry photos, reduce noise, boost clarity & upscale 2x. Best free AI photo enhancer   –   no signup, no watermark. Powered by Hugging Face swin2SR.',
+  description: 'Enhance photo quality with AI free online. Sharpen blurry photos, reduce noise, boost clarity & upscale 2x. Best free AI photo enhancer   –   no signup,...',
   keywords: 'ai photo enhancer free, photo enhancer online, enhance image quality ai, sharpen photo online free, ai image enhancer free, photo quality enhancer, enhance blurry photo, ai photo restoration, photo denoiser online free, improve photo quality free, ai enhance image online, upscale photo free',
   openGraph: {
     title: 'AI Photo Enhancer   -   Enhance & Restore Photos Free Online | QuickToolify',

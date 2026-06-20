@@ -13,8 +13,8 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/unix-timestamp-converter`;
 
 export const metadata: Metadata = {
-  title: 'Unix Timestamp Converter   -   Convert Timestamp to Date Free',
-  description: 'Convert Unix timestamp to human-readable date/time instantly. Also convert date to timestamp. ISO, UTC, local formats. Live current timestamp. Free, no signup.',
+  title: 'Unix Timestamp Converter   -   Convert Timestamp to Date... | QuickToolify',
+  description: 'Convert Unix timestamp to human-readable date/time instantly. Also convert date to timestamp. ISO, UTC, local formats. Live current timestamp. Free, no...',
   keywords: 'unix timestamp converter, timestamp to date, convert unix timestamp, epoch converter, timestamp converter online, unix time converter',
   alternates: { canonical: TOOL },
   openGraph: { title: 'Unix Timestamp Converter Free | QuickToolify', description: 'Convert Unix timestamp to date or date to timestamp. ISO, UTC, local formats. Live current timestamp.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },

@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/palette-generator`;
 
 export const metadata: Metadata = {
-  title: 'Color Palette Generator   -   Generate Beautiful Color Schemes Free',
+  title: 'Color Palette Generator   -   Generate Beautiful Color Sc... | QuickToolify',
   description: 'Generate beautiful color palettes online free. Create color schemes for design. Get complementary colors. No signup needed.',
   keywords: 'palette generator, color palette generator, color scheme generator, generate colors free',
   alternates: { canonical: TOOL_URL },

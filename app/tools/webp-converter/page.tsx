@@ -14,8 +14,8 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/webp-converter`
 
 export const metadata: Metadata = {
-  title: 'WebP Converter   -   Convert WebP to JPG & JPG to WebP Free Online | QuickToolify',
-  description: 'Convert WebP to JPG, PNG online free. Also convert JPG to WebP, PNG to WebP. Fast WebP image converter   –   no signup, no watermark, 100% free. Best free WebP converter online.',
+  title: 'WebP Converter   -   Convert WebP to JPG & JPG to WebP Fr... | QuickToolify',
+  description: 'Convert WebP to JPG, PNG online free. Also convert JPG to WebP, PNG to WebP. Fast WebP image converter   –   no signup, no watermark, 100% free. Best fr...',
   keywords: 'webp converter, webp to jpg, jpg to webp, webp to png, png to webp, convert webp online free, webp converter online, webp to jpeg, webp to jpg converter free, convert webp to jpg, webp image converter, webp format converter, webp to jpg no signup, webp viewer online, open webp file online',
   openGraph: {
     title: 'WebP Converter   -   Convert WebP to JPG/PNG Free Online',

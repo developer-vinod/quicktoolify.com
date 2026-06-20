@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/merge-pdf`
 
 export const metadata: Metadata = {
   title: 'Merge PDF — Combine PDF Files Online Free | QuickToolify',
-  description: 'Merge multiple PDF files into one online FREE. Combine PDF pages instantly — no signup, no watermark, 100% free. Best free PDF merger. Unlimited merges. Better than Smallpdf & ILovePDF.',
+  description: 'Merge multiple PDF files into one online FREE. Combine PDF pages instantly — no signup, no watermark, 100% free. Best free PDF merger. Unlimited merges....',
   keywords: 'merge pdf, combine pdf, merge pdf files online free, pdf merger free, merge pdf online no signup, combine pdf files free, merge multiple pdf, join pdf files free, pdf merge tool, merge pdf without watermark, best free pdf merger, combine pdf pages free online',
   openGraph: {
     title: 'Merge PDF — Combine PDF Files Online Free | QuickToolify',

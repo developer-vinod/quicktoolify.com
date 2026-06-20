@@ -15,7 +15,7 @@ const TOOL = `${SITE}/tools/ai-image-generator`
 
 export const metadata: Metadata = {
   title: 'AI Image Generator   -   Free Text to Image Online | QuickToolify',
-  description: 'Generate stunning AI images free from text prompts. No signup, no watermark. Powered by FLUX.1-schnell   –   the best free AI image generator online. Create art, photos & illustrations instantly.',
+  description: 'Generate stunning AI images free from text prompts. No signup, no watermark. Powered by FLUX.1-schnell   –   the best free AI image generator online. Cr...',
   keywords: 'ai image generator free, text to image ai, ai image generator, free ai image generator, ai art generator free, generate image from text, flux ai image, ai image creator free online, ai generated images free, create ai art free, dalle free alternative, midjourney free alternative, stable diffusion online free, ai photo generator',
   openGraph: {
     title: 'AI Image Generator   -   Free Text to Image Online | QuickToolify',

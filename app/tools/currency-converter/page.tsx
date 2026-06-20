@@ -9,7 +9,7 @@ import RelatedTools from '@/components/RelatedTools'
 import CTABanner from '@/components/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Free Currency Converter - Live Exchange Rates for 150+ Currencies',
+  title: 'Free Currency Converter - Live Exchange Rates for 150+ Cu... | QuickToolify',
   description: 'Convert any currency with live exchange rates. Support for 150+ currencies worldwide. Instant, accurate, and completely free currency converter tool.',
   keywords: 'currency converter, exchange rates, forex converter, money converter, live currency rates, international currency',
   openGraph: {

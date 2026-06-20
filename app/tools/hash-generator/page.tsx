@@ -13,8 +13,8 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/hash-generator`
 
 export const metadata: Metadata = {
-  title: 'Hash Generator   -   MD5, SHA-1, SHA-256, SHA-512 Free Online | QuickToolify',
-  description: 'Generate MD5, SHA-1, SHA-256 and SHA-512 hashes online free. Hash any text string instantly. Real-time results, 100% browser-based. No signup, no watermark.',
+  title: 'Hash Generator   -   MD5, SHA-1, SHA-256, SHA-512 Free On... | QuickToolify',
+  description: 'Generate MD5, SHA-1, SHA-256 and SHA-512 hashes online free. Hash any text string instantly. Real-time results, 100% browser-based. No signup, no waterm...',
   keywords: 'hash generator, md5 generator, sha256 generator, sha1 hash online, sha512 generator, generate md5 hash free, hash text online, checksum generator, crypto hash online free',
   openGraph: {
     title: 'Hash Generator   -   MD5, SHA-1, SHA-256, SHA-512 Free Online',

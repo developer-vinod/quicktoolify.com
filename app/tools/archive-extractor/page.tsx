@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/archive-extractor`;
 
 export const metadata: Metadata = {
-  title: 'Archive Extractor   -   Extract ZIP, RAR, 7Z Files Free Online',
+  title: 'Archive Extractor   -   Extract ZIP, RAR, 7Z Files Free O... | QuickToolify',
   description: 'Extract ZIP, RAR, 7Z, TAR, GZIP files online free. No software needed. Fast, secure extraction. Supports all archive formats.',
   keywords: 'extract zip, extract rar, archive extractor, zip file opener, rar extractor',
   alternates: { canonical: TOOL_URL },

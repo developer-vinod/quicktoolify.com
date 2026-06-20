@@ -13,8 +13,8 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/pdf-to-excel`
 
 export const metadata: Metadata = {
-  title: 'PDF to Excel Converter   -   Convert PDF to Excel Free Online | QuickToolify',
-  description: 'Convert PDF to Excel spreadsheet online FREE. Extract tables from PDF to XLS/XLSX   –   no signup, no watermark, 100% free. Best free PDF to Excel converter.',
+  title: 'PDF to Excel Converter   -   Convert PDF to Excel Free On... | QuickToolify',
+  description: 'Convert PDF to Excel spreadsheet online FREE. Extract tables from PDF to XLS/XLSX   –   no signup, no watermark, 100% free. Best free PDF to Excel conve...',
   keywords: 'pdf to excel, convert pdf to excel free, pdf to xlsx, pdf to excel converter free, extract table from pdf, pdf to excel online free, pdf to spreadsheet free, convert pdf to xls free, pdf to excel no signup, pdf table extractor free',
   openGraph: {
     title: 'PDF to Excel Converter   -   Convert PDF to Excel Free | QuickToolify',

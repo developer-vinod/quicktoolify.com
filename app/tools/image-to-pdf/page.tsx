@@ -15,7 +15,7 @@ const TOOL = `${SITE}/tools/image-to-pdf`
 
 export const metadata: Metadata = {
   title: 'Image to PDF Converter — JPG to PDF Free Online | QuickToolify',
-  description: 'Convert JPG to PDF, PNG to PDF, WebP to PDF online FREE in seconds. High quality image to PDF — no signup, no watermark, 100% free. Full resolution PDF output. Works on mobile, tablet & desktop.',
+  description: 'Convert JPG to PDF, PNG to PDF, WebP to PDF online FREE in seconds. High quality image to PDF — no signup, no watermark, 100% free. Full resolution PDF...',
   keywords: 'image to pdf, jpg to pdf, png to pdf, convert image to pdf, jpg to pdf converter, jpg to pdf free, image to pdf free online, convert jpg to pdf online free, png to pdf converter, photo to pdf, picture to pdf, jpeg to pdf, jpg to pdf no signup, jpg to pdf no watermark, convert photo to pdf free, image to pdf high quality',
   openGraph: {
     title: 'Image to PDF Converter — JPG to PDF Free Online | QuickToolify',

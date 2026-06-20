@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/pdf-to-jpg`
 
 export const metadata: Metadata = {
   title: 'PDF to JPG Converter   -   Convert PDF to JPG Free Online | QuickToolify',
-  description: 'Convert PDF to JPG images online FREE. Extract PDF pages as high-quality JPG   –   no signup, no watermark, 100% free. Best free PDF to JPG converter. High resolution output.',
+  description: 'Convert PDF to JPG images online FREE. Extract PDF pages as high-quality JPG   –   no signup, no watermark, 100% free. Best free PDF to JPG converter. H...',
   keywords: 'pdf to jpg, pdf to jpg free, convert pdf to jpg, pdf to jpg online, pdf to jpeg, pdf to jpg converter free, extract images from pdf, pdf to jpg high quality, pdf to jpg online no signup, pdf to image free, pdf to jpg no watermark',
   openGraph: {
     title: 'PDF to JPG Converter   -   Convert PDF to JPG Free Online | QuickToolify',

@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/text-case-converter`;
 
 export const metadata: Metadata = {
-  title: 'Text Case Converter   -   UPPER, lower, Title, camelCase Free',
+  title: 'Text Case Converter   -   UPPER, lower, Title, camelCase... | QuickToolify',
   description: 'Convert text to uppercase, lowercase, title case, camelCase, snake_case, kebab-case & more. Free online text case converter. No signup, instant results.',
   alternates: { canonical: TOOL_URL },
   openGraph: {

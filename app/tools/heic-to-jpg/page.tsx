@@ -14,8 +14,8 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/heic-to-jpg`
 
 export const metadata: Metadata = {
-  title: 'HEIC to JPG Converter — Convert iPhone Photos Free, Fast, High Quality | QuickToolify',
-  description: 'Convert HEIC to JPG online FREE instantly. Best free HEIC to JPG converter — no software, no signup, no watermark. Also converts HEIF to JPG, PNG, WebP. Works on Windows 10/11, Android & Mac. Upload & download in seconds.',
+  title: 'HEIC to JPG Converter — Convert iPhone Photos Free, Fast,... | QuickToolify',
+  description: 'Convert HEIC to JPG online FREE instantly. Best free HEIC to JPG converter — no software, no signup, no watermark. Also converts HEIF to JPG, PNG, WebP....',
   keywords: 'heic to jpg, heic to jpg free, heic to jpg converter, convert heic to jpg, heic converter, heic to jpg online, heic to jpg windows 10, heic to jpg android, heic to jpg without software, heic to jpg free download, heic to jpeg, heif to jpg, heic to jpg converter free download, open heic file online, heic file opener, convert iphone photos to jpg, heic to jpg high quality, heic to jpg on mac, heic to jpg iphone',
   openGraph: {
     title: 'HEIC to JPG Converter — Convert iPhone Photos Free Online',

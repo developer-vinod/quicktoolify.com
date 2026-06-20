@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/pdf-watermark`
 
 export const metadata: Metadata = {
   title: 'Add Watermark to PDF   -   PDF Watermark Tool Free Online | QuickToolify',
-  description: 'Add text or image watermark to PDF online FREE. Protect your PDF documents with custom watermarks   –   no signup, no watermark on output (from us!), 100% free.',
+  description: 'Add text or image watermark to PDF online FREE. Protect your PDF documents with custom watermarks   –   no signup, no watermark on output (from us!), 10...',
   keywords: 'add watermark to pdf, pdf watermark, watermark pdf free, add watermark pdf online, pdf watermark tool free, text watermark pdf, image watermark pdf, protect pdf with watermark, watermark pdf online no signup, stamp pdf free online',
   openGraph: {
     title: 'Add Watermark to PDF   -   Free Online | QuickToolify',

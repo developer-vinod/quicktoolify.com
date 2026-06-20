@@ -13,8 +13,8 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/json-formatter`
 
 export const metadata: Metadata = {
-  title: 'JSON Formatter & Validator   -   Format, Beautify & Minify JSON Free | QuickToolify',
-  description: 'Format, validate, beautify and minify JSON online free. Pretty print JSON with syntax highlighting. Fix JSON errors instantly. No signup, no watermark   –   100% free.',
+  title: 'JSON Formatter & Validator   -   Format, Beautify & Minif... | QuickToolify',
+  description: 'Format, validate, beautify and minify JSON online free. Pretty print JSON with syntax highlighting. Fix JSON errors instantly. No signup, no watermark...',
   keywords: 'json formatter, json beautifier, json validator, format json online, pretty print json, json minifier, json viewer, json editor online free, validate json, json formatter online, json prettier, json lint, json format checker',
   openGraph: {
     title: 'JSON Formatter & Validator   -   Format & Beautify JSON Free Online',

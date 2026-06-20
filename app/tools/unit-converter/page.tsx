@@ -9,7 +9,7 @@ import RelatedTools from '@/components/RelatedTools'
 import CTABanner from '@/components/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Free Online Unit Converter - Length, Weight, Temperature & Volume',
+  title: 'Free Online Unit Converter - Length, Weight, Temperature... | QuickToolify',
   description: 'Convert between units instantly: meters to miles, kg to pounds, Celsius to Fahrenheit, and more. Online unit converter with accurate calculations.',
   keywords: 'unit converter, length converter, weight converter, temperature converter, volume converter, conversion tool, metric converter',
   openGraph: {

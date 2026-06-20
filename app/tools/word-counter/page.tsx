@@ -14,7 +14,7 @@ const TOOL_URL = `${SITE}/tools/word-counter`;
 
 export const metadata: Metadata = {
   title: 'Word Counter   -   Count Words & Characters Free Online',
-  description: 'Free online word counter. Count words, characters, sentences, paragraphs & reading time instantly. No signup, no limits. Perfect for essays, blogs & SEO content.',
+  description: 'Free online word counter. Count words, characters, sentences, paragraphs & reading time instantly. No signup, no limits. Perfect for essays, blogs & SEO...',
   alternates: { canonical: TOOL_URL },
   openGraph: {
     title: 'Word Counter   -   Count Words & Characters Free Online',

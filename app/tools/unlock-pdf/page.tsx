@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/unlock-pdf`
 
 export const metadata: Metadata = {
   title: 'Unlock PDF   -   Remove PDF Password Free Online | QuickToolify',
-  description: 'Remove password from PDF online FREE. Unlock protected PDF files instantly   –   no signup, no watermark, 100% free. Best free PDF unlocker. Browser-based, your files stay private.',
+  description: 'Remove password from PDF online FREE. Unlock protected PDF files instantly   –   no signup, no watermark, 100% free. Best free PDF unlocker. Browser-bas...',
   keywords: 'unlock pdf, remove pdf password, pdf unlocker free, unlock pdf online free, remove password from pdf, pdf password remover, unlock protected pdf free, decrypt pdf free online, pdf password unlock, remove pdf restriction free, unlock pdf without password, open password protected pdf',
   openGraph: {
     title: 'Unlock PDF   -   Remove PDF Password Free Online | QuickToolify',

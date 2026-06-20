@@ -13,9 +13,9 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/mp4-to-gif`
 
 export const metadata: Metadata = {
-  title: 'MP4 to GIF Converter   -   Convert Video to Animated GIF Online Free | QuickToolify',
+  title: 'MP4 to GIF Converter   -   Convert Video to Animated GIF... | QuickToolify',
   description:
-    'Convert MP4 videos to animated GIF online free. High-quality GIF creation from any video. No upload, browser-based, instant results. Perfect for social media.',
+    'Convert MP4 videos to animated GIF online free. High-quality GIF creation from any video. No upload, browser-based, instant results. Perfect for social...',
   keywords: 'mp4 to gif, video to gif, convert video to gif, animated gif maker, gif converter',
   openGraph: {
     title: 'MP4 to GIF Converter   -   Convert Video to GIF Online Free',

@@ -15,7 +15,7 @@ const TOOL = `${SITE}/tools/image-resizer`
 
 export const metadata: Metadata = {
   title: 'Image Resizer   -   Resize Image Online Free | Change Image Size | QuickToolify',
-  description: 'Resize images online FREE. Resize JPG, PNG, WebP to any pixel size. Resize image to 50KB, 100KB, 200KB. Social media presets   –   Instagram, Facebook, YouTube. Aspect ratio lock. No signup, no watermark.',
+  description: 'Resize images online FREE. Resize JPG, PNG, WebP to any pixel size. Resize image to 50KB, 100KB, 200KB. Social media presets   –   Instagram, Facebook,...',
   keywords: 'image resizer, resize image online, change image size, resize image free, resize photo online, resize jpg online free, resize png online, image resizer online free, resize image to 50kb, resize image to 100kb, resize image in kb, resize image in mb, image resizer 200kb, image resizer in cm, resize image online, resize image dimensions, photo resizer, picture resizer online free, resize image for instagram, resize image for facebook, resize image for youtube',
   openGraph: {
     title: 'Image Resizer   -   Resize Images Online Free | Any Size, Any Format',

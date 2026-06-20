@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/code-generator`;
 
 export const metadata: Metadata = {
-  title: 'AI Code Generator   -   Generate TypeScript, React & JavaScript Free',
+  title: 'AI Code Generator   -   Generate TypeScript, React & Java... | QuickToolify',
   description: 'Generate TypeScript, React, JavaScript & SQL code instantly using AI. No API keys needed. Free code generation powered by Qwen, Kiro & Gemini. 100% free.',
   keywords: 'code generator, ai code generator, typescript code generator, react code generator, free code generator',
   openGraph: {

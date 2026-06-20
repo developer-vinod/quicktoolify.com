@@ -17,7 +17,7 @@ const TOOL = `${SITE}/tools/jpg-to-png`
 export const metadata: Metadata = {
   title: 'JPG to PNG Converter — Convert JPG to PNG Free Online | QuickToolify',
   description:
-    'Convert JPG to PNG online FREE in seconds. 100% lossless quality. Supports transparent background, high-quality output. No signup, no watermark. Convert JPEG to PNG instantly — the #1 free JPG to PNG converter.',
+    'Convert JPG to PNG online FREE in seconds. 100% lossless quality. Supports transparent background, high-quality output. No signup, no watermark. Convert...',
   keywords:
     'jpg to png, convert jpg to png, jpg to png converter, jpeg to png, jpg to png free, jpg to png online, jpg to png transparent, jpg to png transparent free, jpg to png high quality, jpg to png 50kb, jpg to png 1mb, convert jpeg to png free, jpg png converter online free, change jpg to png, online jpg to png, jpg to png no watermark, jpg to png without background, convert jpg image to png',
   openGraph: {

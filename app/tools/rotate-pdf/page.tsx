@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/rotate-pdf`
 
 export const metadata: Metadata = {
   title: 'Rotate PDF   -   Rotate PDF Pages Free Online | QuickToolify',
-  description: 'Rotate PDF pages online FREE. Rotate single or all pages 90°, 180° or 270° instantly   –   no signup, no watermark, 100% free. Best free PDF rotator. Browser-based.',
+  description: 'Rotate PDF pages online FREE. Rotate single or all pages 90°, 180° or 270° instantly   –   no signup, no watermark, 100% free. Best free PDF rotator. Br...',
   keywords: 'rotate pdf, rotate pdf pages free, rotate pdf online, pdf rotator free, rotate pdf 90 degrees, rotate pdf 180 degrees, rotate single pdf page, rotate all pdf pages free, fix upside down pdf, rotate pdf without adobe, rotate pdf online no signup',
   openGraph: {
     title: 'Rotate PDF   -   Rotate PDF Pages Free Online | QuickToolify',

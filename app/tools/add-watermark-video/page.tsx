@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/add-watermark-video`;
 
 export const metadata: Metadata = {
-  title: 'Add Watermark to Video   -   Free Online Video Watermark Tool',
+  title: 'Add Watermark to Video   -   Free Online Video Watermark... | QuickToolify',
   description: 'Add text or image watermarks to video files online free. Batch watermark videos in one click. No software installation needed.',
   keywords: 'add watermark to video, video watermark online, batch watermark video, watermark video free',
   alternates: { canonical: TOOL_URL },

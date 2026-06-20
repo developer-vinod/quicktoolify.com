@@ -9,7 +9,7 @@ import RelatedTools from '@/components/RelatedTools'
 import CTABanner from '@/components/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Free WCAG Color Contrast Checker - Accessibility Compliance Tool',
+  title: 'Free WCAG Color Contrast Checker - Accessibility Complian... | QuickToolify',
   description: 'Check color contrast ratio for WCAG compliance. Ensure your website meets AA and AAA accessibility standards instantly.',
   keywords: 'color contrast checker, wcag compliance, accessibility checker, color contrast ratio, wcag aa aaa',
   openGraph: {

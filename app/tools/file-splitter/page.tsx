@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/file-splitter`;
 
 export const metadata: Metadata = {
-  title: 'File Splitter   -   Split Large Files into Smaller Parts Free',
+  title: 'File Splitter   -   Split Large Files into Smaller Parts... | QuickToolify',
   description: 'Split large files into smaller parts online free. Create file chunks for easier sharing or storage. No installation required.',
   keywords: 'file splitter, split large file, file chunker online, split file free',
   alternates: { canonical: TOOL_URL },

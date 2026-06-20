@@ -13,9 +13,9 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/csv-excel-converter`
 
 export const metadata: Metadata = {
-  title: 'CSV to Excel & Excel to CSV Converter   -   Free Spreadsheet Converter | QuickToolify',
+  title: 'CSV to Excel & Excel to CSV Converter   -   Free Spreadsh... | QuickToolify',
   description:
-    'Convert CSV to Excel (XLSX) or Excel to CSV online free. Custom separator support, no upload, instant results. Perfect for data analysis and spreadsheet management.',
+    'Convert CSV to Excel (XLSX) or Excel to CSV online free. Custom separator support, no upload, instant results. Perfect for data analysis and spreadsheet...',
   keywords: 'csv to excel, excel to csv, convert csv to xlsx, csv to xlsx converter, spreadsheet converter',
   openGraph: {
     title: 'CSV to Excel & Excel to CSV Converter   -   Free Online',

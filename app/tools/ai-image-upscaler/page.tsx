@@ -15,7 +15,7 @@ const TOOL = `${SITE}/tools/ai-image-upscaler`
 
 export const metadata: Metadata = {
   title: 'AI Image Upscaler   -   Upscale & Enhance Image Free Online | QuickToolify',
-  description: 'Upscale images with AI for free. Increase image resolution 2x or 4x without losing quality. Best free AI image upscaler   –   no signup, no watermark. Works on photos, illustrations & product images.',
+  description: 'Upscale images with AI for free. Increase image resolution 2x or 4x without losing quality. Best free AI image upscaler   –   no signup, no watermark. W...',
   keywords: 'ai image upscaler, image upscaler, upscale image online, increase image resolution, ai photo enhancer, upscale image free, ai image enhancer free, upscale image 4k, enlarge image without losing quality, increase image size free online, ai upscaler free, image upscaler 4x, photo upscaler online free, image resolution enhancer, upscale image without blur, best ai image upscaler free',
   openGraph: {
     title: 'AI Image Upscaler   -   Upscale & Enhance Image Free Online | QuickToolify',

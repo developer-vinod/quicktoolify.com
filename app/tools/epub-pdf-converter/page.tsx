@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/epub-pdf-converter`
 
 export const metadata: Metadata = {
-  title: 'EPUB to PDF & PDF to EPUB Converter   -   Free E-book Converter | QuickToolify',
+  title: 'EPUB to PDF & PDF to EPUB Converter   -   Free E-book Con... | QuickToolify',
   description:
     'Convert EPUB e-books to PDF or PDF to EPUB online free. High-quality conversion, no signup, no uploads. Perfect for Kindle, e-readers, and digital reading.',
   keywords: 'epub to pdf, pdf to epub, convert epub to pdf, ebook converter, e-book pdf',

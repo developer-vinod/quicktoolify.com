@@ -11,7 +11,7 @@ const TOOL_URL = `${SITE}/tools/text-sentiment-analyzer`;
 
 export const metadata: Metadata = {
   title: 'Text Sentiment Analyzer   -   Detect Emotional Tone Free',
-  description: 'Analyze text sentiment and emotional tone with AI. Get instant sentiment analysis, emotions detected, and actionable insights. Free online sentiment analyzer.',
+  description: 'Analyze text sentiment and emotional tone with AI. Get instant sentiment analysis, emotions detected, and actionable insights. Free online sentiment ana...',
   keywords: 'sentiment analyzer, emotion detection, text sentiment analysis, emotional tone checker, AI sentiment analysis free',
   alternates: { canonical: TOOL_URL },
   openGraph: {

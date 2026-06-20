@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/url-encoder`
 
 export const metadata: Metadata = {
   title: 'URL Encoder & Decoder   -   Encode Decode URLs Online Free | QuickToolify',
-  description: 'Encode and decode URLs online free. Percent-encode special characters in URLs. Decode %20, %3D, %26 and all URL-encoded strings instantly. No signup needed.',
+  description: 'Encode and decode URLs online free. Percent-encode special characters in URLs. Decode %20, %3D, %26 and all URL-encoded strings instantly. No signup nee...',
   keywords: 'url encoder, url decoder, encode url online, decode url online, percent encoding, url encode decode free, urlencode online, url encoding tool, encode special characters url',
   openGraph: {
     title: 'URL Encoder & Decoder   -   Encode & Decode URLs Free Online',

@@ -10,7 +10,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/readability-score-checker`;
 
 export const metadata: Metadata = {
-  title: 'Readability Score Checker   -   Check Content Difficulty Free',
+  title: 'Readability Score Checker   -   Check Content Difficulty... | QuickToolify',
   description: 'Check readability score and content difficulty. Analyze grade level, reading ease, and get suggestions to improve. Free readability analysis tool.',
   keywords: 'readability score, readability checker, flesch kincaid, content difficulty checker, reading level analyzer free',
   alternates: { canonical: TOOL_URL },

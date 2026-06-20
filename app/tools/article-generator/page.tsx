@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/article-generator`;
 
 export const metadata: Metadata = {
-  title: 'AI Article Generator   -   Write SEO-Optimized Blog Posts Free',
+  title: 'AI Article Generator   -   Write SEO-Optimized Blog Posts... | QuickToolify',
   description: 'Generate high-quality, SEO-optimized articles instantly. AI-powered article writer for blogs, content, and more. Free forever, no signup needed.',
   keywords: 'article generator, ai article writer, blog post generator, content generator, seo article writer',
   openGraph: {

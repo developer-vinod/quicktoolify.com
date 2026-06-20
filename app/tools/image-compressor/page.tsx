@@ -14,8 +14,8 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/image-compressor`
 
 export const metadata: Metadata = {
-  title: 'Image Compressor   -   Compress Images Online Free Without Quality Loss | QuickToolify',
-  description: 'Compress images online FREE without losing quality. Reduce JPG, PNG, WebP file size up to 90% in seconds. Compress image to 50KB, 100KB, 200KB, 1MB. No signup, no watermark. Best TinyPNG alternative   –   100% free.',
+  title: 'Image Compressor   -   Compress Images Online Free Withou... | QuickToolify',
+  description: 'Compress images online FREE without losing quality. Reduce JPG, PNG, WebP file size up to 90% in seconds. Compress image to 50KB, 100KB, 200KB, 1MB. No...',
   keywords: 'image compressor, compress image online, reduce image size, compress jpg online free, compress png online, image compressor free, compress image without losing quality, reduce image file size, image compressor online, compress image to 50kb, compress image to 100kb, compress image to 200kb, compress image to 1mb, compress image size, image size reducer, photo compressor, compress jpeg online free, tinypng alternative, image optimizer online free, compress image for web, reduce image size online free, compress image for whatsapp',
   openGraph: {
     title: 'Image Compressor   -   Compress Images Online Free Without Quality Loss',

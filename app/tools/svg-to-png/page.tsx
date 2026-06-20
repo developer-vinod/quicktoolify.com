@@ -14,9 +14,9 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/svg-to-png`
 
 export const metadata: Metadata = {
-  title: 'SVG to PNG & PNG to SVG Converter   -   Free Vector to Raster | QuickToolify',
+  title: 'SVG to PNG & PNG to SVG Converter   -   Free Vector to Ra... | QuickToolify',
   description:
-    'Convert SVG to PNG or PNG to SVG online free. High-quality vector ↔ raster conversion. No upload, browser-based, instant results. Perfect for web designers and developers.',
+    'Convert SVG to PNG or PNG to SVG online free. High-quality vector ↔ raster conversion. No upload, browser-based, instant results. Perfect for web design...',
   keywords: 'svg to png, png to svg, convert svg to png, vector to raster, svg to png converter, png to svg converter, free svg converter',
   openGraph: {
     title: 'SVG to PNG & PNG to SVG Converter   -   Free Online',

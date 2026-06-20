@@ -8,7 +8,7 @@ import RelatedTools from '@/components/RelatedTools'
 
 export const metadata: Metadata = {
   title: 'AI Blog Outline Generator - SEO Blog Ideas & Structure',
-  description: 'Generate SEO-friendly blog topics and outlines instantly. Create keyword-focused post structure with headings, intro, sections, and conclusion optimized for ranking and readability.',
+  description: 'Generate SEO-friendly blog topics and outlines instantly. Create keyword-focused post structure with headings, intro, sections, and conclusion optimized...',
   keywords: 'blog outline generator, SEO blog ideas, AI blog outline, content structure, article outline generator',
   openGraph: {
     title: 'AI Blog Outline Generator',
