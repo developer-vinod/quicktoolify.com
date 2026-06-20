@@ -14,18 +14,18 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/image-cropper`
 
 export const metadata: Metadata = {
-  title: 'Image Cropper � Crop Image Online Free with Live Preview | QuickToolify',
+  title: 'Image Cropper — Crop Image Online Free with Live Preview | QuickToolify',
   description: 'Crop images online FREE with live preview. Drag to crop any area, use aspect ratio presets (1:1, 16:9), social media sizes (Instagram, YouTube, passport). No signup, no watermark, 100% free. JPG, PNG, WebP supported.',
   keywords: 'crop image online, image cropper, photo cropper, crop photo free, online image crop tool, crop image to specific size, crop image for instagram, crop image free, image crop tool online, crop photo online free, crop image without watermark, crop jpg online free, crop png online, crop image for passport, free image cropper with preview, crop image to exact pixels, image cropper no upload, crop image in browser',
   openGraph: {
-    title: 'Image Cropper � Crop Image Online Free | QuickToolify',
-    description: 'Crop images to any size or aspect ratio online. Instagram, passport, custom crop � free, no signup, no watermark.',
+    title: 'Image Cropper — Crop Image Online Free | QuickToolify',
+    description: 'Crop images to any size or aspect ratio online. Instagram, passport, custom crop — free, no signup, no watermark.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Image Cropper' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Image Cropper � Crop Image Online Free | QuickToolify',
+    title: 'Image Cropper — Crop Image Online Free | QuickToolify',
     description: 'Crop images to any size free. Instagram, passport, custom ratios. No signup, no watermark.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
   },
@@ -37,7 +37,7 @@ const appSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Image Cropper',
-  description: 'Free online image cropper. Crop JPG, PNG, WebP images to any size, dimension or aspect ratio. Browser-based � no upload, no signup, no watermark.',
+  description: 'Free online image cropper. Crop JPG, PNG, WebP images to any size, dimension or aspect ratio. Browser-based — no upload, no signup, no watermark.',
   url: TOOL,
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Web Browser',
@@ -48,9 +48,9 @@ const appSchema = {
     'Crop to exact pixel dimensions',
     'Aspect ratio presets (1:1, 16:9, 4:3, 3:2)',
     'Crop for Instagram, Facebook, passport',
-    'Full resolution output � zero quality loss',
+    'Full resolution output — zero quality loss',
     'JPG, PNG, WebP supported',
-    'Browser-based � 100% private',
+    'Browser-based — 100% private',
     'No signup required',
     'No watermark',
     'Unlimited free crops',
@@ -62,14 +62,14 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to crop an image online for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Image Cropper, drag to select the crop area or choose an aspect ratio preset, then click Crop Image. Download your cropped image free � no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to crop an image online for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Image Cropper, drag to select the crop area or choose an aspect ratio preset, then click Crop Image. Download your cropped image free — no signup, no watermark.' } },
     { '@type': 'Question', name: 'Can I crop image to a specific pixel size?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Enter exact pixel dimensions for your crop area. Our tool crops your image to precisely the dimensions you specify.' } },
-    { '@type': 'Question', name: 'How to crop image for Instagram?', acceptedAnswer: { '@type': 'Answer', text: 'Use the 1:1 square aspect ratio preset. Upload your image and select 1:1. The crop area automatically snaps to square � perfect for Instagram posts (1080�1080).' } },
+    { '@type': 'Question', name: 'How to crop image for Instagram?', acceptedAnswer: { '@type': 'Answer', text: 'Use the 1:1 square aspect ratio preset. Upload your image and select 1:1. The crop area automatically snaps to square — perfect for Instagram posts (1080×1080).' } },
     { '@type': 'Question', name: 'Will cropping reduce image quality?', acceptedAnswer: { '@type': 'Answer', text: 'No. The cropped area is exported at full original resolution. No compression is applied during cropping, so quality is preserved perfectly.' } },
     { '@type': 'Question', name: 'What aspect ratios are available?', acceptedAnswer: { '@type': 'Answer', text: 'Free crop (any shape), 1:1 (square/Instagram), 16:9 (widescreen/YouTube), 4:3, 3:2, and more preset ratios are available.' } },
     { '@type': 'Question', name: 'What image formats can I crop?', acceptedAnswer: { '@type': 'Answer', text: 'JPG, PNG, and WebP images are all supported. Output is a high-quality JPG file.' } },
-    { '@type': 'Question', name: 'Is my image uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All cropping happens locally in your browser. Your image never leaves your device � 100% private, GDPR compliant.' } },
-    { '@type': 'Question', name: 'How to crop image for passport photo?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your photo and use custom crop with the specific passport dimensions required (e.g., 413�531 pixels for 35�45mm at 300 DPI).' } },
+    { '@type': 'Question', name: 'Is my image uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All cropping happens locally in your browser. Your image never leaves your device — 100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'How to crop image for passport photo?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your photo and use custom crop with the specific passport dimensions required (e.g., 413×531 pixels for 35×45mm at 300 DPI).' } },
   ],
 }
 
@@ -77,7 +77,7 @@ const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to Crop Image Online Free',
-  description: 'Crop your image to any size, aspect ratio or pixel dimension in 3 simple steps using QuickToolify Image Cropper � no signup, no watermark.',
+  description: 'Crop your image to any size, aspect ratio or pixel dimension in 3 simple steps using QuickToolify Image Cropper — no signup, no watermark.',
   totalTime: 'PT15S',
   supply: [{ '@type': 'HowToSupply', name: 'A JPG, PNG or WebP image file (up to 20MB)' }],
   tool: [{ '@type': 'HowToTool', name: 'QuickToolify Image Cropper', url: TOOL }],
@@ -109,7 +109,7 @@ export default function ImageCropperPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="Image Cropper"
-          subtitle="Crop Images Online Free � Any Size, Shape or Aspect Ratio."
+          subtitle="Crop Images Online Free — Any Size, Shape or Aspect Ratio."
           description="Crop photos for Instagram, passport, YouTube. Custom dimensions. No signup, no watermark, 100% free."
           rating={4.8}
           reviews="13.9K+ Reviews"
@@ -133,26 +133,26 @@ export default function ImageCropperPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">0%</span><span className="j2p-stat-lbl">Quality Loss</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private � No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
 
         <section className="j2p-seo-section" aria-label="About Image Cropping">
           <div className="j2p-seo-content">
-            <h2 id="about">Image Cropper � Crop Images Online Free to Any Size</h2>
+            <h2 id="about">Image Cropper — Crop Images Online Free to Any Size</h2>
             <p>
               QuickToolify&apos;s <strong>free online image cropper</strong> lets you crop any JPG, PNG or WebP image to exact pixel
-              dimensions, custom aspect ratios or preset sizes � entirely in your browser. No software, no signup, no watermark.
+              dimensions, custom aspect ratios or preset sizes — entirely in your browser. No software, no signup, no watermark.
             </p>
 
             <h3 id="usecases">Crop Images for Every Purpose</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '??', title: 'Instagram Square', description: '1:1 square crop (1080�1080) for Instagram posts � perfect fit every time.' },
-                { icon: '??', title: 'YouTube Thumbnail', description: '16:9 widescreen crop for YouTube thumbnails (1280�720).' },
-                { icon: '??', title: 'Passport / ID Photo', description: 'Crop to exact passport dimensions (35�45mm or custom px).' },
-                { icon: '??', title: 'LinkedIn Profile', description: 'Square crop (400�400) for LinkedIn and other professional profiles.' },
+                { icon: '??', title: 'Instagram Square', description: '1:1 square crop (1080×1080) for Instagram posts — perfect fit every time.' },
+                { icon: '??', title: 'YouTube Thumbnail', description: '16:9 widescreen crop for YouTube thumbnails (1280×720).' },
+                { icon: '??', title: 'Passport / ID Photo', description: 'Crop to exact passport dimensions (35×45mm or custom px).' },
+                { icon: '??', title: 'LinkedIn Profile', description: 'Square crop (400×400) for LinkedIn and other professional profiles.' },
                 { icon: '???', title: 'Remove Unwanted Areas', description: 'Remove distracting backgrounds, borders or people from photos.' },
                 { icon: '???', title: 'Product Photos', description: 'Crop product images to square for e-commerce listings (Amazon, Shopify).' },
               ].map((uc, i) => (
@@ -163,7 +163,7 @@ export default function ImageCropperPage() {
               ))}
             </div>
 
-            <h3 id="competitor">Best Free Image Cropper � How We Compare</h3>
+            <h3 id="competitor">Best Free Image Cropper — How We Compare</h3>
             <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
@@ -191,7 +191,7 @@ export default function ImageCropperPage() {
               ))}
             </div>
 
-            <h3 id="after-crop">After Cropping � What Next?</h3>
+            <h3 id="after-crop">After Cropping — What Next?</h3>
             <p>Once you&apos;ve cropped your image, further enhance it with our other free tools:</p>
             <ol className="j2p-steps-list">
               <li>Use <Link href="/tools/image-compressor" className="j2p-inline-link">Image Compressor</Link> to reduce file size for faster web loading</li>
@@ -204,7 +204,7 @@ export default function ImageCropperPage() {
 
         <HowItWorks
           title="How to Crop Image Online in 3 Steps"
-          subtitle="Fastest free image cropper � precise results in seconds"
+          subtitle="Fastest free image cropper — precise results in seconds"
           steps={[
             { number: '1', title: 'Upload Image', description: 'Upload your JPG, PNG or WebP image. Drag & drop or click to browse. Up to 20MB.' },
             { number: '2', title: 'Select Crop Area', description: 'Drag to select area, choose preset ratio (1:1, 16:9, 4:3) or enter exact pixel dimensions.' },
@@ -233,17 +233,17 @@ export default function ImageCropperPage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions � Image Cropper"
+          title="Frequently Asked Questions — Image Cropper"
           subtitle="Everything about cropping images online free"
           faqs={[
-            { question: 'How to crop an image online for free?', answer: 'Upload your image on QuickToolify Image Cropper, select the crop area or aspect ratio, then click Crop Image. Download free � no signup, no watermark.' },
+            { question: 'How to crop an image online for free?', answer: 'Upload your image on QuickToolify Image Cropper, select the crop area or aspect ratio, then click Crop Image. Download free — no signup, no watermark.' },
             { question: 'Can I crop image to a specific pixel size?', answer: 'Yes! Enter exact width and height in pixels. Our tool crops to precisely the dimensions you specify.' },
-            { question: 'How to crop image for Instagram?', answer: 'Use the 1:1 square aspect ratio preset. The crop area automatically snaps to square � perfect for Instagram posts.' },
+            { question: 'How to crop image for Instagram?', answer: 'Use the 1:1 square aspect ratio preset. The crop area automatically snaps to square — perfect for Instagram posts.' },
             { question: 'Will cropping reduce image quality?', answer: 'No. The cropped area is exported at full original resolution. No compression applied during cropping.' },
             { question: 'What aspect ratios are available?', answer: 'Free crop (any shape), 1:1 (square/Instagram), 16:9 (widescreen/YouTube), 4:3, 3:2 and more presets available.' },
-            { question: 'How to crop image for passport photo?', answer: 'Upload your photo and enter the specific passport dimensions (e.g., 413�531 pixels for 35�45mm at 300 DPI). Our tool crops to exactly those dimensions.' },
+            { question: 'How to crop image for passport photo?', answer: 'Upload your photo and enter the specific passport dimensions (e.g., 413×531 pixels for 35×45mm at 300 DPI). Our tool crops to exactly those dimensions.' },
             { question: 'What image formats can I crop?', answer: 'JPG, PNG and WebP are all supported as input. Output is a high-quality JPG file.' },
-            { question: 'Is my image uploaded to a server?', answer: 'No. All cropping happens locally in your browser. Your image never leaves your device � 100% private, GDPR compliant.' },
+            { question: 'Is my image uploaded to a server?', answer: 'No. All cropping happens locally in your browser. Your image never leaves your device — 100% private, GDPR compliant.' },
           ]}
         />
 

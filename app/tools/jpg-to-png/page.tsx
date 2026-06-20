@@ -15,13 +15,13 @@ const TOOL = `${SITE}/tools/jpg-to-png`
 
 /* --- SEO METADATA --------------------------------------- */
 export const metadata: Metadata = {
-  title: 'JPG to PNG Converter � Convert JPG to PNG Free Online | QuickToolify',
+  title: 'JPG to PNG Converter — Convert JPG to PNG Free Online | QuickToolify',
   description:
-    'Convert JPG to PNG online FREE in seconds. 100% lossless quality. Supports transparent background, high-quality output. No signup, no watermark. Convert JPEG to PNG instantly � the #1 free JPG to PNG converter.',
+    'Convert JPG to PNG online FREE in seconds. 100% lossless quality. Supports transparent background, high-quality output. No signup, no watermark. Convert JPEG to PNG instantly — the #1 free JPG to PNG converter.',
   keywords:
     'jpg to png, convert jpg to png, jpg to png converter, jpeg to png, jpg to png free, jpg to png online, jpg to png transparent, jpg to png transparent free, jpg to png high quality, jpg to png 50kb, jpg to png 1mb, convert jpeg to png free, jpg png converter online free, change jpg to png, online jpg to png, jpg to png no watermark, jpg to png without background, convert jpg image to png',
   openGraph: {
-    title: 'JPG to PNG Converter � Lossless Quality, Transparent Background, 100% Free',
+    title: 'JPG to PNG Converter — Lossless Quality, Transparent Background, 100% Free',
     description:
       'Convert JPG to PNG in 1 click. Lossless quality, transparency support. No signup, no watermark. Trusted by 1M+ users worldwide.',
     url: TOOL,
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
         url: `${SITE}/logo/quicktoolify-logo.png`,
         width: 1200,
         height: 630,
-        alt: 'QuickToolify JPG to PNG Converter � Free Online Tool',
+        alt: 'QuickToolify JPG to PNG Converter — Free Online Tool',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'JPG to PNG Converter � Free, Fast & Lossless | QuickToolify',
+    title: 'JPG to PNG Converter — Free, Fast & Lossless | QuickToolify',
     description:
       'Convert JPEG to PNG free online. Lossless quality, transparent background support. No signup, no watermark.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   },
 }
 
-/* --- SCHEMA.ORG � SoftwareApplication ------------------- */
+/* --- SCHEMA.ORG — SoftwareApplication ------------------- */
 const appSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -75,8 +75,8 @@ const appSchema = {
     'JPG to PNG lossless conversion',
     'JPEG to PNG support',
     'Transparent background PNG output',
-    'High quality output � no compression',
-    'Browser-based � no upload to server',
+    'High quality output — no compression',
+    'Browser-based — no upload to server',
     'No signup required',
     'No watermark',
     'Unlimited free conversions',
@@ -85,7 +85,7 @@ const appSchema = {
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
-/* --- SCHEMA.ORG � FAQPage -------------------------------- */
+/* --- SCHEMA.ORG — FAQPage -------------------------------- */
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -95,7 +95,7 @@ const faqSchema = {
       name: 'How to convert JPG to PNG for free?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Upload your JPG image on QuickToolify JPG to PNG Converter. The tool instantly converts it to lossless PNG format in your browser. Download your PNG file free � no signup, no watermark, no limits.',
+        text: 'Upload your JPG image on QuickToolify JPG to PNG Converter. The tool instantly converts it to lossless PNG format in your browser. Download your PNG file free — no signup, no watermark, no limits.',
       },
     },
     {
@@ -103,7 +103,7 @@ const faqSchema = {
       name: 'How to convert JPG to PNG transparent background?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Convert your JPG to PNG first using our free tool. Then use our Image Background Remover to make the background transparent. PNG format fully supports alpha transparency � perfect for logos and design assets.',
+        text: 'Convert your JPG to PNG first using our free tool. Then use our Image Background Remover to make the background transparent. PNG format fully supports alpha transparency — perfect for logos and design assets.',
       },
     },
     {
@@ -111,7 +111,7 @@ const faqSchema = {
       name: 'Will converting JPG to PNG reduce image quality?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. PNG is a lossless format. Converting JPG to PNG preserves all visual information from the original � zero quality degradation during the conversion process.',
+        text: 'No. PNG is a lossless format. Converting JPG to PNG preserves all visual information from the original — zero quality degradation during the conversion process.',
       },
     },
     {
@@ -119,7 +119,7 @@ const faqSchema = {
       name: 'What is the difference between JPG and PNG?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'JPG uses lossy compression � smaller file size but slight quality loss. PNG uses lossless compression � larger file size but perfect quality with support for transparent backgrounds. Use PNG for logos, icons, screenshots and design elements.',
+        text: 'JPG uses lossy compression — smaller file size but slight quality loss. PNG uses lossless compression — larger file size but perfect quality with support for transparent backgrounds. Use PNG for logos, icons, screenshots and design elements.',
       },
     },
     {
@@ -135,7 +135,7 @@ const faqSchema = {
       name: 'Why is my converted PNG file larger than the original JPG?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'PNG is lossless so it stores more pixel data than compressed JPG. A PNG file is typically 3�5� larger than a JPG of the same image. This is normal and indicates better quality preservation.',
+        text: 'PNG is lossless so it stores more pixel data than compressed JPG. A PNG file is typically 3×5 — larger than a JPG of the same image. This is normal and indicates better quality preservation.',
       },
     },
     {
@@ -143,7 +143,7 @@ const faqSchema = {
       name: 'Is my image uploaded to QuickToolify servers?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. All conversion happens entirely in your browser using JavaScript. Your image never leaves your device and is never sent to any server � 100% private.',
+        text: 'No. All conversion happens entirely in your browser using JavaScript. Your image never leaves your device and is never sent to any server — 100% private.',
       },
     },
     {
@@ -151,18 +151,18 @@ const faqSchema = {
       name: 'What is the maximum file size for JPG to PNG conversion?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You can upload JPG files up to 20MB. There is no limit on how many files you can convert � unlimited free conversions.',
+        text: 'You can upload JPG files up to 20MB. There is no limit on how many files you can convert — unlimited free conversions.',
       },
     },
   ],
 }
 
-/* --- SCHEMA.ORG � HowTo ---------------------------------- */
+/* --- SCHEMA.ORG — HowTo ---------------------------------- */
 const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to Convert JPG to PNG Online Free',
-  description: 'Convert your JPG or JPEG image to lossless PNG format in 3 simple steps using QuickToolify � no signup or watermark.',
+  description: 'Convert your JPG or JPEG image to lossless PNG format in 3 simple steps using QuickToolify — no signup or watermark.',
   totalTime: 'PT10S',
   supply: [{ '@type': 'HowToSupply', name: 'A JPG or JPEG image file (up to 20MB)' }],
   tool: [{ '@type': 'HowToTool', name: 'QuickToolify JPG to PNG Converter', url: TOOL }],
@@ -177,7 +177,7 @@ const howToSchema = {
     {
       '@type': 'HowToStep',
       name: 'Instant JPG to PNG conversion',
-      text: 'QuickToolify instantly converts your JPG to lossless PNG format � entirely in your browser. No upload, no waiting.',
+      text: 'QuickToolify instantly converts your JPG to lossless PNG format — entirely in your browser. No upload, no waiting.',
       url: TOOL,
       position: 2,
     },
@@ -191,7 +191,7 @@ const howToSchema = {
   ],
 }
 
-/* --- SCHEMA.ORG � BreadcrumbList ------------------------ */
+/* --- SCHEMA.ORG — BreadcrumbList ------------------------ */
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -219,7 +219,7 @@ export default function JpgToPngPage() {
         {/* -- TOOL HEADER -- */}
         <ToolHeader
           title="JPG to PNG Converter"
-          subtitle="Convert JPG to PNG Online Free � Lossless Quality, Transparent Background Support."
+          subtitle="Convert JPG to PNG Online Free — Lossless Quality, Transparent Background Support."
           description="Convert JPEG to PNG instantly in your browser. High quality, no watermark, no signup. 100% free JPG to PNG converter trusted by 1M+ users."
           rating={4.9}
           reviews="22.1K+ Reviews"
@@ -300,11 +300,11 @@ export default function JpgToPngPage() {
           </div>
 
           <div className="j2p-seo-content">
-            <h2 id="about">JPG to PNG Converter � Convert JPEG to PNG Free Online</h2>
+            <h2 id="about">JPG to PNG Converter — Convert JPEG to PNG Free Online</h2>
             <p>
               QuickToolify&apos;s <strong>free JPG to PNG converter</strong> instantly converts your JPEG images to{' '}
               <strong>lossless PNG format</strong> entirely in your browser. Upload any JPG or JPEG file and download
-              your high-quality PNG in under 2 seconds � no signup, no watermark, no hidden charges.
+              your high-quality PNG in under 2 seconds — no signup, no watermark, no hidden charges.
             </p>
 
             <h3 id="transparent">How to Convert JPG to PNG with Transparent Background</h3>
@@ -324,10 +324,10 @@ export default function JpgToPngPage() {
               </li>
             </ol>
 
-            <h3 id="quality">JPG vs PNG Quality � Why PNG Wins for Design</h3>
+            <h3 id="quality">JPG vs PNG Quality — Why PNG Wins for Design</h3>
             <p>
-              JPG uses <strong>lossy compression</strong> � every time you save a JPG it loses a little quality.
-              PNG uses <strong>lossless compression</strong> � zero quality loss, every single save. This makes PNG
+              JPG uses <strong>lossy compression</strong> — every time you save a JPG it loses a little quality.
+              PNG uses <strong>lossless compression</strong> — zero quality loss, every single save. This makes PNG
               the professional choice for <strong>logos, UI assets, screenshots, icons and digital artwork</strong>.
               Converting your JPG to PNG locks in quality permanently.
             </p>
@@ -352,7 +352,7 @@ export default function JpgToPngPage() {
               ))}
             </div>
 
-            <h3 id="competitor">Better Than ILoveIMG, CloudConvert &amp; Canva � Here&apos;s Why</h3>
+            <h3 id="competitor">Better Than ILoveIMG, CloudConvert &amp; Canva — Here&apos;s Why</h3>
             <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
@@ -385,7 +385,7 @@ export default function JpgToPngPage() {
         {/* -- HOW IT WORKS -- */}
         <HowItWorks
           title="How to Convert JPG to PNG in 3 Steps"
-          subtitle="Fastest free JPG to PNG converter � results in under 2 seconds"
+          subtitle="Fastest free JPG to PNG converter — results in under 2 seconds"
           steps={[
             {
               number: '1',
@@ -395,7 +395,7 @@ export default function JpgToPngPage() {
             {
               number: '2',
               title: 'Instant Conversion',
-              description: 'Your JPG is converted to lossless PNG format instantly in your browser � no upload needed.',
+              description: 'Your JPG is converted to lossless PNG format instantly in your browser — no upload needed.',
             },
             {
               number: '3',
@@ -417,8 +417,8 @@ export default function JpgToPngPage() {
         <RelatedTools
           title="More Free Image Conversion Tools"
           tools={[
-            { name: 'PNG to JPG Converter', description: 'Convert PNG to JPG � 5x smaller file size', slug: 'png-to-jpg' },
-            { name: 'Image Background Remover', description: 'AI removes background � transparent PNG', slug: 'image-background-remover' },
+            { name: 'PNG to JPG Converter', description: 'Convert PNG to JPG — 5x smaller file size', slug: 'png-to-jpg' },
+            { name: 'Image Background Remover', description: 'AI removes background — transparent PNG', slug: 'image-background-remover' },
             { name: 'Image Compressor', description: 'Compress PNG/JPG without quality loss', slug: 'image-compressor' },
             { name: 'WebP Converter', description: 'Convert WebP ? JPG/PNG free', slug: 'webp-converter' },
             { name: 'Image Resizer', description: 'Resize images to any dimension free', slug: 'image-resizer' },
@@ -431,23 +431,23 @@ export default function JpgToPngPage() {
 
         {/* -- FAQ -- */}
         <FAQ
-          title="Frequently Asked Questions � JPG to PNG Converter"
+          title="Frequently Asked Questions — JPG to PNG Converter"
           subtitle="Everything about converting JPG to PNG online free"
           faqs={[
             {
               question: 'How to convert JPG to PNG for free?',
               answer:
-                'Upload your JPG on QuickToolify JPG to PNG Converter. It instantly converts to lossless PNG in your browser. Download free � no signup, no watermark, no limits.',
+                'Upload your JPG on QuickToolify JPG to PNG Converter. It instantly converts to lossless PNG in your browser. Download free — no signup, no watermark, no limits.',
             },
             {
               question: 'How to convert JPG to PNG with transparent background?',
               answer:
-                'Convert JPG to PNG using our tool, then use our Image Background Remover to make the background transparent. PNG supports full alpha transparency � perfect for logos, icons and stickers.',
+                'Convert JPG to PNG using our tool, then use our Image Background Remover to make the background transparent. PNG supports full alpha transparency — perfect for logos, icons and stickers.',
             },
             {
               question: 'Will converting JPG to PNG reduce quality?',
               answer:
-                'No. PNG is lossless. Your converted PNG will be visually identical to the original JPG � zero quality degradation.',
+                'No. PNG is lossless. Your converted PNG will be visually identical to the original JPG — zero quality degradation.',
             },
             {
               question: 'What is the difference between JPG and PNG?',
@@ -462,17 +462,17 @@ export default function JpgToPngPage() {
             {
               question: 'Why is my converted PNG file larger than the JPG?',
               answer:
-                'PNG is lossless so it stores more pixel data than compressed JPG. A PNG is typically 3�5� larger than the equivalent JPG � this is normal and means better quality.',
+                'PNG is lossless so it stores more pixel data than compressed JPG. A PNG is typically 3×5 — larger than the equivalent JPG — this is normal and means better quality.',
             },
             {
               question: 'Is my image uploaded to QuickToolify servers?',
               answer:
-                'No. All processing runs entirely in your browser using JavaScript. Your image never leaves your device � 100% private and GDPR compliant.',
+                'No. All processing runs entirely in your browser using JavaScript. Your image never leaves your device — 100% private and GDPR compliant.',
             },
             {
               question: 'Is there a file size limit for JPG to PNG conversion?',
               answer:
-                'You can upload JPG files up to 20MB. There is no limit on the number of files you can convert � unlimited, completely free.',
+                'You can upload JPG files up to 20MB. There is no limit on the number of files you can convert — unlimited, completely free.',
             },
           ]}
         />
@@ -480,7 +480,7 @@ export default function JpgToPngPage() {
         {/* -- CTA BANNER -- */}
         <CTABanner
           title="Explore 211+ Free AI-Powered Tools"
-          subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges � just instant results."
+          subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges — just instant results."
           ctaText="Explore All Free Tools"
           ctaHref="/"
         />
