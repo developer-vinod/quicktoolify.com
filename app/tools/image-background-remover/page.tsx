@@ -161,12 +161,12 @@ export default function ImageBackgroundRemoverPage() {
             <h3 id="usecases">Best Use Cases — What Can You Remove Background From?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '???', title: 'Product Photos', description: 'E-commerce listings on Amazon, Shopify, Flipkart — clean white or transparent background.' },
-                { icon: '??', title: 'Portraits & Headshots', description: 'Professional profile photos, LinkedIn, passport-style photos.' },
-                { icon: '??', title: 'Logos & Branding', description: 'Remove background from logos and icons for transparent PNG assets.' },
-                { icon: '??', title: 'Social Media', description: 'Create stickers, overlays and transparent images for Instagram, WhatsApp.' },
-                { icon: '???', title: 'Graphic Design', description: 'Canva, Photoshop, PowerPoint — drop transparent PNGs anywhere.' },
-                { icon: '??', title: 'Animals & Complex Edges', description: 'Fur, hair, feathers — AI handles fine details other tools miss.' },
+                { icon: '🛍️', title: 'Product Photos', description: 'E-commerce listings on Amazon, Shopify, Flipkart — clean white or transparent background.' },
+                { icon: '👤', title: 'Portraits & Headshots', description: 'Professional profile photos, LinkedIn, passport-style photos.' },
+                { icon: '🏷️', title: 'Logos & Branding', description: 'Remove background from logos and icons for transparent PNG assets.' },
+                { icon: '📱', title: 'Social Media', description: 'Create stickers, overlays and transparent images for Instagram, WhatsApp.' },
+                { icon: '🎨', title: 'Graphic Design', description: 'Canva, Photoshop, PowerPoint — drop transparent PNGs anywhere.' },
+                { icon: '🐶', title: 'Animals & Complex Edges', description: 'Fur, hair, feathers — AI handles fine details other tools miss.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -185,13 +185,13 @@ export default function ImageBackgroundRemoverPage() {
                 <div role="columnheader">PhotoRoom</div>
               </div>
               {[
-                ['100% Free Forever', '?', '? 1 free/month', '?? Limited free', '? Subscription'],
-                ['No Signup Required', '?', '? Required', '? Required', '? Required'],
-                ['Files Stay on Device', '? Browser-only', '? Uploaded', '? Uploaded', '? Uploaded'],
-                ['HD Output Quality', '? Full resolution', '?? Downscaled free', '?', '?'],
-                ['No Watermark', '?', '?? Free watermarked', '?', '? Free watermark'],
-                ['Unlimited Removals', '?', '? 1/month free', '?? Limited', '? Paid'],
-                ['100% Private', '? No upload', '?', '?', '?'],
+                ['100% Free Forever', 'Yes', '1 free/month', 'Limited free', 'Subscription'],
+                ['No Signup Required', 'Yes', 'Required', 'Required', 'Required'],
+                ['Files Stay on Device', 'Browser-only', 'Uploaded', 'Uploaded', 'Uploaded'],
+                ['HD Output Quality', 'Full resolution', 'Downscaled (free)', 'Varies', 'Varies'],
+                ['No Watermark', 'Yes', 'Free watermarked', 'Varies', 'Free watermarked'],
+                ['Unlimited Removals', 'Yes', '1/month free', 'Limited', 'Paid'],
+                ['100% Private', 'No upload', 'Varies', 'Varies', 'Varies'],
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
                   <div role="cell" className="j2p-ct-feature">{row[0]}</div>
