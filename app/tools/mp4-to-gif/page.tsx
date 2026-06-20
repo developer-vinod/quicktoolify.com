@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/mp4-to-gif`
 
 export const metadata: Metadata = {
-  title: 'MP4 to GIF Converter — Convert Video to Animated GIF Online Free | QuickToolify',
+  title: 'MP4 to GIF Converter   -   Convert Video to Animated GIF... | QuickToolify',
   description:
-    'Convert MP4 videos to animated GIF online free. High-quality GIF creation from any video. No upload, browser-based, instant results. Perfect for social media.',
+    'Convert MP4 videos to animated GIF online free. High-quality GIF creation from any video. No upload, browser-based, instant results. Perfect for social...',
   keywords: 'mp4 to gif, video to gif, convert video to gif, animated gif maker, gif converter',
   openGraph: {
-    title: 'MP4 to GIF Converter — Convert Video to GIF Online Free',
+    title: 'MP4 to GIF Converter   -   Convert Video to GIF Online Free',
     description: 'Create animated GIFs from MP4 videos instantly. No uploads, no signup, high-quality output.',
     url: TOOL,
     siteName: 'QuickToolify',
@@ -48,7 +48,7 @@ export default function Mp4ToGifPage() {
       <ToolLayout activeCategorySlug="video-tools">
         <ToolHeader
           title="MP4 to GIF Converter"
-          subtitle="Convert Videos to Animated GIF — Free & Instant"
+          subtitle="Convert Videos to Animated GIF   –   Free & Instant"
           description="Turn any video (MP4, WEBM, MOV) into a high-quality animated GIF. Perfect for social media, messaging, and web sharing."
           rating={4.8}
           reviews="2.1K+ Reviews"
@@ -71,7 +71,7 @@ export default function Mp4ToGifPage() {
           steps={[
             { number: '1', title: 'Upload Video', description: 'Choose an MP4, WEBM or MOV file from your device.' },
             { number: '2', title: 'Adjust GIF Settings', description: 'Set frame rate and quality for your animated GIF.' },
-            { number: '3', title: 'Download GIF', description: 'Your GIF is ready instantly — share on social media or web.' },
+            { number: '3', title: 'Download GIF', description: 'Your GIF is ready instantly   –   share on social media or web.' },
           ]}
         />
 

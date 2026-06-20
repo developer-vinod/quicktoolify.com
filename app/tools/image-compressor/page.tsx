@@ -14,11 +14,11 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/image-compressor`
 
 export const metadata: Metadata = {
-  title: 'Image Compressor — Compress Images Online Free Without Quality Loss | QuickToolify',
-  description: 'Compress images online FREE without losing quality. Reduce JPG, PNG, WebP file size up to 90% in seconds. Compress image to 50KB, 100KB, 200KB, 1MB. No signup, no watermark. Best TinyPNG alternative — 100% free.',
+  title: 'Image Compressor   -   Compress Images Online Free Withou... | QuickToolify',
+  description: 'Compress images online FREE without losing quality. Reduce JPG, PNG, WebP file size up to 90% in seconds. Compress image to 50KB, 100KB, 200KB, 1MB. No...',
   keywords: 'image compressor, compress image online, reduce image size, compress jpg online free, compress png online, image compressor free, compress image without losing quality, reduce image file size, image compressor online, compress image to 50kb, compress image to 100kb, compress image to 200kb, compress image to 1mb, compress image size, image size reducer, photo compressor, compress jpeg online free, tinypng alternative, image optimizer online free, compress image for web, reduce image size online free, compress image for whatsapp',
   openGraph: {
-    title: 'Image Compressor — Compress Images Online Free Without Quality Loss',
+    title: 'Image Compressor   -   Compress Images Online Free Without Quality Loss',
     description: 'Reduce JPG, PNG, WebP image file size up to 90% instantly. Compress to 50KB, 100KB, 200KB. No signup, no watermark. Best TinyPNG alternative.',
     url: TOOL,
     siteName: 'QuickToolify',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Image Compressor — Compress Images Online Free | QuickToolify',
+    title: 'Image Compressor   -   Compress Images Online Free | QuickToolify',
     description: 'Reduce JPG, PNG, WebP size up to 90% instantly. No quality loss. No signup, no watermark. 100% free.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
   },
@@ -55,7 +55,7 @@ const appSchema = {
     'Custom quality slider (10%-100%)',
     'No watermark',
     'No signup required',
-    'Browser-based — 100% private',
+    'Browser-based   –   100% private',
     'Unlimited free compressions',
   ],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
@@ -65,13 +65,13 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to compress image online for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Image Compressor. Set compression level or quality percentage and click Compress. Download the smaller image — 100% free, no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to compress image online for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Image Compressor. Set compression level or quality percentage and click Compress. Download the smaller image   –   100% free, no signup, no watermark.' } },
     { '@type': 'Question', name: 'How to compress image to 50KB or 100KB?', acceptedAnswer: { '@type': 'Answer', text: 'Use the Target File Size option. Enter 50 or 100 in KB and our binary-search algorithm automatically adjusts compression quality to hit your exact target file size.' } },
     { '@type': 'Question', name: 'Can I compress image without losing quality?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Our smart compression algorithm reduces file size by 40-90% while maintaining visual quality nearly identical to the original. Most users cannot tell the difference.' } },
     { '@type': 'Question', name: 'How to compress image for WhatsApp?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image and set Target File Size to 1MB or less. WhatsApp has a 16MB limit for images. Our compressor will reduce your image well below that limit while keeping good quality.' } },
     { '@type': 'Question', name: 'Is QuickToolify better than TinyPNG?', acceptedAnswer: { '@type': 'Answer', text: 'QuickToolify has no monthly limits (TinyPNG limits free users to 20 files/month), processes entirely in your browser (TinyPNG uploads your files), and gives you precise quality control with target file size feature.' } },
     { '@type': 'Question', name: 'What image formats can I compress?', acceptedAnswer: { '@type': 'Answer', text: 'JPG, JPEG, PNG and WebP formats are all supported for compression.' } },
-    { '@type': 'Question', name: 'Is my image uploaded to your server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All compression runs in your browser using JavaScript. Your image never leaves your device — 100% private and GDPR compliant.' } },
+    { '@type': 'Question', name: 'Is my image uploaded to your server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All compression runs in your browser using JavaScript. Your image never leaves your device   –   100% private and GDPR compliant.' } },
     { '@type': 'Question', name: 'How much can I reduce image file size?', acceptedAnswer: { '@type': 'Answer', text: 'Typically 40-90% reduction. A 2MB JPG can become 200-500KB while looking nearly identical. Results vary by image content and chosen quality level.' } },
   ],
 }
@@ -80,7 +80,7 @@ const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to Compress Image Online Free',
-  description: 'Compress your JPG, PNG or WebP image in 3 simple steps using QuickToolify Image Compressor — up to 90% smaller, no quality loss.',
+  description: 'Compress your JPG, PNG or WebP image in 3 simple steps using QuickToolify Image Compressor   –   up to 90% smaller, no quality loss.',
   totalTime: 'PT10S',
   supply: [{ '@type': 'HowToSupply', name: 'A JPG, PNG or WebP image (up to 20MB)' }],
   tool: [{ '@type': 'HowToTool', name: 'QuickToolify Image Compressor', url: TOOL }],
@@ -112,8 +112,8 @@ export default function ImageCompressorPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="Image Compressor"
-          subtitle="Compress Images Online Free — Reduce JPG, PNG &amp; WebP Size up to 90%."
-          description="Compress image without losing quality. Target file size 50KB, 100KB, 200KB or 1MB. No signup, no watermark. Best TinyPNG alternative — 100% free."
+          subtitle="Compress Images Online Free   –   Reduce JPG, PNG &amp; WebP Size up to 90%."
+          description="Compress image without losing quality. Target file size 50KB, 100KB, 200KB or 1MB. No signup, no watermark. Best TinyPNG alternative   –   100% free."
           rating={4.9}
           reviews="18.3K+ Reviews"
           category="Image Tools"
@@ -136,7 +136,7 @@ export default function ImageCompressorPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Target KB</span><span className="j2p-stat-lbl">Precise Size Control</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private   –   No Upload</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
@@ -144,18 +144,18 @@ export default function ImageCompressorPage() {
         {/* Rich SEO Content */}
         <section className="j2p-seo-section" aria-label="About Image Compression">
           <div className="j2p-seo-content">
-            <h2 id="about">Image Compressor — Compress Images Online Free Without Quality Loss</h2>
+            <h2 id="about">Image Compressor   –   Compress Images Online Free Without Quality Loss</h2>
             <p>
               QuickToolify&apos;s <strong>free image compressor</strong> reduces the file size of your JPG, PNG, and WebP images by up to 90%
-              without visible quality loss. All processing happens in your browser — <strong>no server upload</strong>, no software to install,
+              without visible quality loss. All processing happens in your browser   –   <strong>no server upload</strong>, no software to install,
               no signup, no watermark, completely free.
             </p>
 
-            <h3 id="target">Compress Image to Specific KB — 50KB, 100KB, 200KB, 1MB</h3>
+            <h3 id="target">Compress Image to Specific KB   –   50KB, 100KB, 200KB, 1MB</h3>
             <p>
               Need to <strong>compress image to 50KB</strong> for a form submission? Or <strong>compress to 100KB</strong> for a website upload?
-              Use the <strong>Target File Size</strong> feature — enter your desired size in KB or MB and our binary-search algorithm
-              automatically finds the optimal quality level to hit your exact target. This is unique to QuickToolify — TinyPNG does not offer this feature.
+              Use the <strong>Target File Size</strong> feature   –   enter your desired size in KB or MB and our binary-search algorithm
+              automatically finds the optimal quality level to hit your exact target. This is unique to QuickToolify   –   TinyPNG does not offer this feature.
             </p>
 
             <h3 id="usecases">When Should You Compress Images?</h3>
@@ -203,19 +203,19 @@ export default function ImageCompressorPage() {
               ))}
             </div>
 
-            <h3 id="formats">Compress JPG, PNG &amp; WebP — All Formats Supported</h3>
+            <h3 id="formats">Compress JPG, PNG &amp; WebP   –   All Formats Supported</h3>
             <p>
-              <strong>Compress JPG online</strong> — our algorithm removes hidden EXIF metadata and re-encodes at optimal quality.
+              <strong>Compress JPG online</strong>   –   our algorithm removes hidden EXIF metadata and re-encodes at optimal quality.
               A 5MB DSLR photo can become under 500KB with no visible difference.
-              <strong>Compress PNG online</strong> — reduce PNG size while preserving transparency.
-              <strong>Compress WebP</strong> — the modern web format made even smaller for blazing fast page loads.
+              <strong>Compress PNG online</strong>   –   reduce PNG size while preserving transparency.
+              <strong>Compress WebP</strong>   –   the modern web format made even smaller for blazing fast page loads.
             </p>
           </div>
         </section>
 
         <HowItWorks
           title="How to Compress Image Online in 3 Steps"
-          subtitle="Fastest free image compressor — results in under 2 seconds"
+          subtitle="Fastest free image compressor   –   results in under 2 seconds"
           steps={[
             { number: '1', title: 'Upload Image', description: 'Upload JPG, PNG or WebP image up to 20MB. Drag & drop or click to browse.' },
             { number: '2', title: 'Set Compression', description: 'Choose Low/Medium/High/Max compression or set an exact target file size in KB/MB.' },
@@ -244,23 +244,23 @@ export default function ImageCompressorPage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions — Image Compressor"
+          title="Frequently Asked Questions   –   Image Compressor"
           subtitle="Everything about compressing images online free"
           faqs={[
-            { question: 'How to compress image online for free?', answer: 'Upload your image on QuickToolify Image Compressor. Set quality level and click Compress. Download instantly — 100% free, no signup, no watermark, no limits.' },
+            { question: 'How to compress image online for free?', answer: 'Upload your image on QuickToolify Image Compressor. Set quality level and click Compress. Download instantly   –   100% free, no signup, no watermark, no limits.' },
             { question: 'How to compress image to 50KB or 100KB?', answer: 'Use the Target File Size feature. Enter 50 or 100 in KB and our algorithm automatically adjusts compression quality to hit your exact target size.' },
             { question: 'Is QuickToolify better than TinyPNG?', answer: 'Yes. QuickToolify has no monthly limits (TinyPNG limits free users to 20 files/month), processes in your browser (TinyPNG uploads your files), and has a unique target file size feature TinyPNG lacks.' },
             { question: 'Can I compress image without losing quality?', answer: 'Yes. Our smart compression removes invisible image data while preserving visual quality. Most images look identical at 60-80% smaller file size.' },
             { question: 'How to compress image for WhatsApp?', answer: 'Set Target File Size to 1MB. WhatsApp supports images up to 16MB but compresses them anyway. Compressing to 1MB beforehand gives you better quality control.' },
             { question: 'How to compress image for online forms (50KB limit)?', answer: 'Use Target File Size and enter 50 in KB. Our algorithm will compress to just under 50KB while keeping maximum possible quality.' },
             { question: 'What image formats can I compress?', answer: 'JPG, JPEG, PNG and WebP are all supported as input. Output can be JPG, PNG or WebP.' },
-            { question: 'Is my image uploaded to your server?', answer: 'No. All compression runs in your browser using JavaScript. Your image never leaves your device — 100% private, GDPR compliant.' },
+            { question: 'Is my image uploaded to your server?', answer: 'No. All compression runs in your browser using JavaScript. Your image never leaves your device   –   100% private, GDPR compliant.' },
           ]}
         />
 
         <CTABanner
           title="Explore 211+ Free AI-Powered Tools"
-          subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges — just instant results."
+          subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges   –   just instant results."
           ctaText="Explore All Free Tools"
           ctaHref="/"
         />

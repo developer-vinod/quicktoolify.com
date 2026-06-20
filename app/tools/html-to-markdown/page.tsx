@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/html-to-markdown`;
 
 export const metadata: Metadata = {
-  title: 'HTML to Markdown Converter — Free Online Tool',
+  title: 'HTML to Markdown Converter   -   Free Online Tool',
   description: 'Convert HTML code to Markdown instantly. Free online HTML to Markdown converter for developers, writers, and content editors.',
   keywords: 'html to markdown converter, convert html to markdown, html markdown tool, markdown generator, free html converter',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'HTML to Markdown Converter — Free Online | QuickToolify',
+    title: 'HTML to Markdown Converter   -   Free Online | QuickToolify',
     description: 'Convert HTML code to Markdown format instantly with a free online converter.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HTML to Markdown Converter — Free',
+    title: 'HTML to Markdown Converter   -   Free',
     description: 'Instantly convert HTML to Markdown with a free online tool. No signup required.',
   },
   robots: { index: true, follow: true },

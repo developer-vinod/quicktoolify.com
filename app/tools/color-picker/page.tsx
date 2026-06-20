@@ -10,7 +10,7 @@ import CTABanner from '@/components/CTABanner'
 
 export const metadata: Metadata = {
   title: 'Free Online Color Picker - HEX, RGB, HSL Color Tool',
-  description: 'Pick and convert colors with our free online color picker. Get HEX, RGB, and HSL color codes. Use eyedropper tool or color wheel for instant color selection.',
+  description: 'Pick and convert colors with our free online color picker. Get HEX, RGB, and HSL color codes. Use eyedropper tool or color wheel for instant color selec...',
   keywords: 'color picker, hex color, rgb color, hsl color, eyedropper tool, color converter, color codes',
   openGraph: {
     title: 'Free Online Color Picker Tool',
@@ -125,7 +125,7 @@ export default function Page() {
 
       <SimpleAdSlots position="middle" />
       <HowItWorks steps={howItWorksSteps} />
-      <FAQ title="Color Picker — FAQ" subtitle="Common questions" faqs={faqItems} />
+      <FAQ title="Color Picker   –   FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Color Converter', description: 'Convert color formats', slug: 'color-picker' }, { name: 'Gradient Generator', description: 'Create beautiful gradients', slug: 'color-picker' }]} />
       <CTABanner title="Pick Colors in Seconds" subtitle="Get HEX, RGB, and HSL codes instantly!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>

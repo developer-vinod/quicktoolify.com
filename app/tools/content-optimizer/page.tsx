@@ -13,11 +13,11 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/content-optimizer`;
 
 export const metadata: Metadata = {
-  title: 'AI Content Optimizer — Improve Your Writing for SEO & Engagement',
+  title: 'AI Content Optimizer   -   Improve Your Writing for SEO &... | QuickToolify',
   description: 'Optimize your content for better SEO, engagement, and readability. AI-powered content improvement tool. 100% free, instant results.',
   keywords: 'content optimizer, content improvement, seo optimizer, readability checker, content enhancer',
   openGraph: {
-    title: 'AI Content Optimizer — Free Online | QuickToolify',
+    title: 'AI Content Optimizer   -   Free Online | QuickToolify',
     description: 'Optimize content for SEO and engagement. Improve readability and impact instantly. 100% free.',
     url: TOOL,
     siteName: 'QuickToolify',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Content Optimizer — Free | QuickToolify',
+    title: 'AI Content Optimizer   -   Free | QuickToolify',
     description: 'Optimize your content instantly. Better SEO, more engagement. 100% free, no signup.',
   },
   alternates: { canonical: TOOL },

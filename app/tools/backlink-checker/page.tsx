@@ -1,0 +1,135 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import BacklinkCheckerClient from './BacklinkCheckerClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/backlink-checker`;
+
+export const metadata: Metadata = {
+  title: 'Backlink Checker   -   Free Backlink Analysis Tool',
+  description: 'Check backlinks to any website and analyze domain authority, link quality, and referring domains for free.',
+  keywords: 'backlink checker, backlink analysis, check backlinks free, domain authority checker',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'Backlink Checker   -   Free Online | QuickToolify',
+    description: 'Analyze backlinks, referring domains, and authority metrics instantly.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Backlink Checker Free | QuickToolify',
+    description: 'Check backlinks and domain authority instantly.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+  },
+};
+
+const faqs = [
+  { question: 'What is a backlink?', answer: 'A backlink is a link from one website to another. Backlinks help search engines understand website authority and ranking.' },
+  { question: 'Why are backlinks important?', answer: 'Quality backlinks improve SEO, increase organic traffic, and signal trust to search engines.' },
+  { question: 'What is domain authority?', answer: 'Domain authority is a score that predicts how well a website will rank in search engines. Higher scores indicate stronger sites.' },
+  { question: 'Can I check any website?', answer: 'Yes, this tool works with any public website URL.' },
+  { question: 'Is this tool free?', answer: 'Yes, the backlink checker is free to use with no signup required.' },
+  { question: 'What metrics are shown?', answer: 'You get total backlinks, referring domains, domain authority, and sample backlink details.' },
+  { question: 'Can I export results?', answer: 'You can copy the backlink list and domain metrics for your SEO reports.' },
+  { question: 'How often should I check backlinks?', answer: 'Check backlinks regularly to monitor new links and lost links for SEO health.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Backlink Checker',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Check backlinks and domain authority for any website free online.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '4300', bestRating: '5' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'SEO Tools', item: `${SITE}/category/seo-tools` },
+      { '@type': 'ListItem', position: 3, name: 'Backlink Checker', item: TOOL_URL },
+    ],
+  },
+];
+
+const relatedTools = [
+  { name: 'Website Speed Test', slug: 'page-speed-test', description: 'Test website speed.', icon: '⚡', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'SSL Checker', slug: 'ssl-checker', description: 'Check SSL status.', icon: '🔒', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'SEO Audit Tool', slug: 'seo-audit-tool', description: 'Analyze SEO issues.', icon: '📈', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword density.', icon: '🔍', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', description: 'Audit meta tags.', icon: '📝', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Backlink Audit', slug: 'backlink-audit', description: 'Review backlink profile.', icon: '🧾', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+];
+
+export default function BacklinkCheckerPage() {
+  return (
+    <>
+      {schemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
+      <ToolLayout activeCategorySlug="seo-tools">
+        <ToolHeader
+          slug="backlink-checker"
+          category="SEO Tools"
+          categorySlug="seo-tools"
+          iconBg="#ede9fe"
+          iconColor="#7c3aed"
+          title="Backlink Checker"
+          subtitle="Check Backlinks and Domain Authority   –   Free"
+          description="Analyze backlinks to any website for free. Discover referring domains, link quality, and authority metrics instantly."
+          rating={4.6}
+          reviews="4.3K+ Reviews"
+        />
+        <SimpleAdSlots position="top" />
+        <BacklinkCheckerClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Enter Website', description: 'Type the domain or URL you want to analyze.' },
+            { number: '2', title: 'Run Check', description: 'Get backlink counts and authority metrics.' },
+            { number: '3', title: 'Review Links', description: 'See referring domains and link details.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use QuickToolify Backlink Checker?"
+          features={[
+            { title: 'Instant Link Audit', description: 'Get backlink insights instantly.' },
+            { title: 'Authority Score', description: 'See domain authority estimates.' },
+            { title: 'Referring Domains', description: 'Review how many domains link back.' },
+            { title: 'Free Tool', description: 'No signup or payment required.' },
+            { title: 'SEO Insights', description: 'Use results to improve link profile.' },
+            { title: 'Easy Sharing', description: 'Copy results for your SEO reports.' },
+          ]}
+        />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools title="Related SEO Tools" tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}

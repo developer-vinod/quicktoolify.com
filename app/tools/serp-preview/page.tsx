@@ -1,0 +1,133 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import SerpPreviewClient from './SerpPreviewClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/serp-preview`;
+
+export const metadata: Metadata = {
+  title: 'Google SERP Preview Tool   -   Search Result Snippet Simu... | QuickToolify',
+  description: 'Preview how your page title, URL, and description will appear in Google search results. Optimize your SERP snippet for higher CTR.',
+  keywords: 'serp preview tool, google snippet preview, search result simulator, seo snippet checker',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'Google SERP Preview Tool   -   Free Online | QuickToolify',
+    description: 'Simulate your search snippet and optimize titles and descriptions for higher clicks.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Google SERP Preview Tool   -   Free',
+    description: 'Preview and optimize your search result snippet before publishing.',
+  },
+  robots: { index: true, follow: true },
+};
+
+const faqs = [
+  { question: 'What is a SERP preview tool?', answer: 'A SERP preview tool shows how your page title, URL, and description will look in search results so you can optimize for clicks and avoid truncation.' },
+  { question: 'How do I use the SERP preview?', answer: 'Enter your page title, URL, and meta description. The tool displays a search result preview and highlights any length issues.' },
+  { question: 'Why should I optimize my search snippet?', answer: 'A well-optimized snippet increases click-through rates and attracts more organic traffic from search engines.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SERP Preview Tool',
+    applicationCategory: 'SEOApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Preview your Google search result snippet with title, URL, and description before publishing.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })),
+  },
+];
+
+export default function SerpPreviewPage() {
+  return (
+    <>
+      {schemas.map((schema, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
+      <ToolLayout activeCategorySlug="seo-tools">
+        <ToolHeader
+          title="Google SERP Preview"
+          subtitle="Simulate Your Search Result Snippet Before Publishing"
+          description="Preview your page title, URL, and meta description exactly as they will appear in Google search results."
+          rating={4.7}
+          reviews="1.2K+ Reviews"
+          category="SEO Tools"
+          categorySlug="seo-tools"
+          slug="serp-preview"
+          iconBg="#dbeafe"
+          iconColor="#2563eb"
+        />
+
+        <SimpleAdSlots position="top" />
+        <SerpPreviewClient />
+        <SimpleAdSlots position="between" />
+
+        <section className="tool-seo-section">
+          <div className="tool-seo-inner">
+            <h2>Get the Perfect Search Snippet</h2>
+            <p>Your search snippet is the first impression users get in Google. A great title and description can dramatically improve click-through rates. Use our SERP preview tool to polish your search listing and keep your text inside recommended character limits.</p>
+
+            <h3>Optimize for clicks</h3>
+            <p>Search engines display only part of your title and description when they are too long. Our tool shows exactly how your snippet will appear so you can fix truncation and make every word count.</p>
+
+            <h3>Write better titles and descriptions</h3>
+            <ul>
+              <li>Keep titles under 60 characters</li>
+              <li>Keep descriptions under 160 characters</li>
+              <li>Use active language and target keywords naturally</li>
+              <li>Avoid duplication across pages</li>
+            </ul>
+          </div>
+        </section>
+
+        <SimpleAdSlots position="middle" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Enter your snippet', description: 'Add your title, URL, and meta description.' },
+            { number: '2', title: 'See the preview', description: 'Check how it appears in a Google search result.' },
+            { number: '3', title: 'Adjust for CTR', description: 'Edit your text until it is compelling and within limits.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use SERP Preview?"
+          features={[
+            { title: 'Search snippet accuracy', description: 'See a realistic preview of your result in Google.' },
+            { title: 'Avoid truncation', description: 'Keep titles and descriptions within recommended lengths.' },
+            { title: 'Improve visibility', description: 'Write snippets designed to earn more clicks.' },
+          ]}
+        />
+
+        <SimpleAdSlots position="between" />
+        <FAQ faqs={faqs} />
+        <RelatedTools
+          title="Related SEO Tools"
+          tools={[
+            { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', description: 'Audit your page metadata for SEO quality.', icon: '🛠️', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+            { name: 'Canonical URL Checker', slug: 'canonical-url-checker', description: 'Validate canonical URLs to prevent duplicate content.', icon: '🔗', iconBg: '#dcfce7', iconColor: '#22c55e' },
+            { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword usage and content balance.', icon: '📊', iconBg: '#fef3c7', iconColor: '#d97706' },
+          ]}
+        />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}

@@ -13,11 +13,11 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/meta-description-writer`;
 
 export const metadata: Metadata = {
-  title: 'AI Meta Description Writer — Generate SEO Meta Tags Free',
+  title: 'AI Meta Description Writer   -   Generate SEO Meta Tags Free',
   description: 'Generate compelling SEO meta descriptions that boost CTR. AI-powered meta tag creator. Free, instant results.',
   keywords: 'meta description generator, meta tag generator, seo meta description, google meta tags',
   openGraph: {
-    title: 'AI Meta Description Writer — Free Online | QuickToolify',
+    title: 'AI Meta Description Writer   -   Free Online | QuickToolify',
     description: 'Generate SEO-optimized meta descriptions in seconds. Boost CTR and rankings. 100% free.',
     url: TOOL,
     siteName: 'QuickToolify',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Meta Description Writer — Free | QuickToolify',
+    title: 'AI Meta Description Writer   -   Free | QuickToolify',
     description: 'Create SEO meta descriptions instantly. Improve CTR. 100% free, no signup.',
   },
   alternates: { canonical: TOOL },

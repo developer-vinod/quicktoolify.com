@@ -12,10 +12,10 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/paraphrase-tool`;
 
 export const metadata: Metadata = {
-  title: 'AI Paraphrase Tool — Rewrite Text Online Free',
+  title: 'AI Paraphrase Tool   -   Rewrite Text Online Free',
   description: 'Rewrite and rephrase text instantly. AI paraphrasing tool for better writing. 100% free.',
   keywords: 'paraphrase tool, rewrite text, rephrase generator, text rewriter',
-  openGraph: { title: 'AI Paraphrase Tool — Free | QuickToolify', description: 'Rewrite text with AI. 100% free, instant results.', url: TOOL },
+  openGraph: { title: 'AI Paraphrase Tool   -   Free | QuickToolify', description: 'Rewrite text with AI. 100% free, instant results.', url: TOOL },
 };
 
 export default function ParaphrasePage() {

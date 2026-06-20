@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/base64-encoder`;
 
 export const metadata: Metadata = {
-  title: 'Base64 Encoder Decoder — Encode & Decode Online Free',
+  title: 'Base64 Encoder Decoder   -   Encode & Decode Online Free',
   description: 'Encode text to Base64 or decode Base64 strings instantly. Free online Base64 encoder decoder. No signup, secure, works in browser. Instant results.',
   alternates: { canonical: TOOL_URL },
   openGraph: { title: 'Base64 Encoder Decoder Free | QuickToolify', description: 'Encode and decode Base64 strings instantly. Free, secure, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 const faqs = [
   { question: 'What is Base64 encoding?', answer: 'Base64 is an encoding scheme that converts binary data to ASCII text. It represents binary data using 64 printable characters (A-Z, a-z, 0-9, +, /), making it safe for transmission in text-based protocols.' },
   { question: 'When should I use Base64 encoding?', answer: 'Use Base64 when embedding binary data (images, files) in text formats like JSON, XML, HTML, or email. Also used in HTTP Basic Authentication and JWT tokens.' },
-  { question: 'Does Base64 encrypt my data?', answer: 'No. Base64 is encoding, not encryption. It is easily decoded. Do not use it to protect sensitive data — use proper encryption for security.' },
+  { question: 'Does Base64 encrypt my data?', answer: 'No. Base64 is encoding, not encryption. It is easily decoded. Do not use it to protect sensitive data   –   use proper encryption for security.' },
   { question: 'How much larger is Base64 output?', answer: 'Base64 encoded output is approximately 33% larger than the original data. Every 3 bytes of input becomes 4 Base64 characters.' },
   { question: 'Can I decode any Base64 string?', answer: 'Yes, as long as it is valid Base64 encoding. Invalid characters will show an error message.' },
   { question: 'Does it support Unicode/emoji?', answer: 'Yes, our tool properly handles UTF-8 text including Unicode characters and emojis.' },
@@ -52,7 +52,7 @@ export default function Base64Page() {
     <>
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="converter-tools">
-        <ToolHeader slug="base64-encoder" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" title="Base64 Encoder / Decoder" subtitle="Encode & Decode Base64 Strings Instantly — Free Online" description="Encode text to Base64 or decode Base64 strings back to plain text. Supports UTF-8, Unicode, and emoji. Secure browser-based processing. Free, instant, no signup." rating={4.8} reviews="11.3K+ Reviews" />
+        <ToolHeader slug="base64-encoder" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" title="Base64 Encoder / Decoder" subtitle="Encode & Decode Base64 Strings Instantly   –   Free Online" description="Encode text to Base64 or decode Base64 strings back to plain text. Supports UTF-8, Unicode, and emoji. Secure browser-based processing. Free, instant, no signup." rating={4.8} reviews="11.3K+ Reviews" />
         <SimpleAdSlots position="top" />
         <Base64Client />
         <SimpleAdSlots position="between" />

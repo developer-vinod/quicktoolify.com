@@ -16,9 +16,9 @@ const TOOL = `${SITE}/tools/pdf-to-word-converter`
 
 // ─── SEO Metadata ──────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  // ~58 chars — Google shows ~60
-  title: 'PDF to Word Converter — Free Online, No Signup | QuickToolify',
-  // ~155 chars — Google shows 155-160
+  // ~58 chars   –   Google shows ~60
+  title: 'PDF to Word Converter   -   Free Online, No Signup | QuickToolify',
+  // ~155 chars   –   Google shows 155-160
   description: 'Convert PDF to Word (DOCX) free online in seconds. Editable output, no signup, no watermark, unlimited conversions. Better than Smallpdf & ILovePDF.',
   keywords: [
     // Primary
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     'convert pdf to word google docs',
   ].join(', '),
   openGraph: {
-    title: 'PDF to Word Converter — Free, Unlimited, No Signup',
+    title: 'PDF to Word Converter   -   Free, Unlimited, No Signup',
     description: 'Convert any PDF to editable Word DOCX in seconds. No signup, no watermark, unlimited free conversions. Better than Smallpdf & ILovePDF.',
     url: TOOL,
     siteName: 'QuickToolify',
@@ -56,13 +56,13 @@ export const metadata: Metadata = {
       url: `${SITE}/logo/quicktoolify-logo.png`,
       width: 1200,
       height: 630,
-      alt: 'QuickToolify PDF to Word Converter — Free Online Tool',
+      alt: 'QuickToolify PDF to Word Converter   –   Free Online Tool',
     }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PDF to Word Converter — Free, No Signup, No Watermark',
-    description: 'Convert PDF to editable DOCX free. Unlimited conversions. No upload to server — 100% private.',
+    title: 'PDF to Word Converter   -   Free, No Signup, No Watermark',
+    description: 'Convert PDF to editable DOCX free. Unlimited conversions. No upload to server   –   100% private.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
   },
   alternates: { canonical: TOOL },
@@ -78,7 +78,7 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: 'PDF to Word Converter',
   alternateName: ['PDF to DOCX Converter', 'PDF to Word Online Free', 'Convert PDF to Word Free'],
-  description: 'Free online PDF to Word converter. Convert PDF to editable DOCX in seconds — no signup, no watermark, unlimited conversions. Browser-based: your files never leave your device.',
+  description: 'Free online PDF to Word converter. Convert PDF to editable DOCX in seconds   –   no signup, no watermark, unlimited conversions. Browser-based: your files never leave your device.',
   url: TOOL,
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web Browser, Windows, macOS, Android, iOS',
@@ -94,14 +94,14 @@ const appSchema = {
   featureList: [
     'Convert PDF to editable Word DOCX',
     'Convert scanned PDF to Word',
-    'Multi-page PDF support — all pages converted',
+    'Multi-page PDF support   –   all pages converted',
     'Text extraction with layout & heading preservation',
     'Page breaks between PDF pages',
-    'Browser-based — files never uploaded to server',
+    'Browser-based   –   files never uploaded to server',
     'No signup required',
     'No watermark on output',
     'Up to 50MB PDF support',
-    'Unlimited free conversions — no daily limit',
+    'Unlimited free conversions   –   no daily limit',
     'Works on Windows, Mac, Android, iPhone',
   ],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
@@ -115,7 +115,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How to convert PDF to Word for free?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF to Word Converter. Our tool automatically extracts text, preserves layout and generates an editable DOCX file in seconds. Download free — no signup, no watermark, no limits.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF to Word Converter. Our tool automatically extracts text, preserves layout and generates an editable DOCX file in seconds. Download free   –   no signup, no watermark, no limits.' },
     },
     {
       '@type': 'Question',
@@ -130,12 +130,12 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'Can I convert PDF to Word without Adobe Acrobat?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Yes! QuickToolify converts PDF to Word entirely in your browser — no Adobe, no desktop software needed. Works on any device with a web browser.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes! QuickToolify converts PDF to Word entirely in your browser   –   no Adobe, no desktop software needed. Works on any device with a web browser.' },
     },
     {
       '@type': 'Question',
       name: 'Is this PDF to Word converter really free with no watermark?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Yes, 100% free — no hidden charges, no monthly limits, no signup, no watermark on output. Unlike Smallpdf (2 free conversions/day), QuickToolify is unlimited forever.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Yes, 100% free   –   no hidden charges, no monthly limits, no signup, no watermark on output. Unlike Smallpdf (2 free conversions/day), QuickToolify is unlimited forever.' },
     },
     {
       '@type': 'Question',
@@ -145,12 +145,12 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'What is the maximum PDF size for conversion?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Upload PDF files up to 50MB. No page limit — all pages are converted. Unlimited free conversions.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Upload PDF files up to 50MB. No page limit   –   all pages are converted. Unlimited free conversions.' },
     },
     {
       '@type': 'Question',
       name: 'Is my PDF uploaded to QuickToolify servers?',
-      acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion happens entirely in your browser using pdfjs-dist and docx libraries. Your PDF never leaves your device — 100% private, GDPR compliant.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion happens entirely in your browser using pdfjs-dist and docx libraries. Your PDF never leaves your device   –   100% private, GDPR compliant.' },
     },
     {
       '@type': 'Question',
@@ -160,7 +160,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'How to convert PDF to editable Word on mobile?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Open quicktoolify.com/tools/pdf-to-word-converter in your phone browser (Chrome or Safari). Upload your PDF and download the DOCX directly. Works on Android and iPhone — no app needed.' },
+      acceptedAnswer: { '@type': 'Answer', text: 'Open quicktoolify.com/tools/pdf-to-word-converter in your phone browser (Chrome or Safari). Upload your PDF and download the DOCX directly. Works on Android and iPhone   –   no app needed.' },
     },
   ],
 }
@@ -169,8 +169,8 @@ const faqSchema = {
 const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: 'How to Convert PDF to Word Online Free — 3 Steps',
-  description: 'Convert your PDF to editable Word DOCX in 3 steps using QuickToolify — free, no signup, no upload to server.',
+  name: 'How to Convert PDF to Word Online Free   –   3 Steps',
+  description: 'Convert your PDF to editable Word DOCX in 3 steps using QuickToolify   –   free, no signup, no upload to server.',
   totalTime: 'PT30S',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
   supply: [{ '@type': 'HowToSupply', name: 'A PDF file (text-based, up to 50MB)' }],
@@ -187,14 +187,14 @@ const howToSchema = {
     {
       '@type': 'HowToStep',
       name: 'Automatic PDF to Word conversion',
-      text: 'QuickToolify extracts text from every page, detects headings and structure, and builds an editable Word document in your browser — no server upload.',
+      text: 'QuickToolify extracts text from every page, detects headings and structure, and builds an editable Word document in your browser   –   no server upload.',
       url: TOOL,
       position: 2,
     },
     {
       '@type': 'HowToStep',
       name: 'Download your editable Word DOCX',
-      text: 'Download your .docx Word file instantly — free, no watermark, no signup. Open in Microsoft Word, Google Docs, LibreOffice or Apple Pages.',
+      text: 'Download your .docx Word file instantly   –   free, no watermark, no signup. Open in Microsoft Word, Google Docs, LibreOffice or Apple Pages.',
       url: `${TOOL}/result`,
       position: 3,
     },
@@ -216,7 +216,7 @@ const breadcrumbSchema = {
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'PDF to Word Converter — Free Online, No Signup | QuickToolify',
+  name: 'PDF to Word Converter   –   Free Online, No Signup | QuickToolify',
   description: 'Convert PDF to editable Word DOCX free. No signup, no watermark, unlimited conversions.',
   url: TOOL,
   inLanguage: 'en-US',
@@ -233,20 +233,20 @@ const webPageSchema = {
 export default function PDFToWordConverterPage() {
   return (
     <>
-      {/* Structured Data — multiple schemas = max SERP visibility */}
+      {/* Structured Data   –   multiple schemas = max SERP visibility */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />
 
-      {/* Sticky 160x600 ads — both sides */}
+      {/* Sticky 160x600 ads   –   both sides */}
       <StickySkyscraper />
 
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="PDF to Word Converter"
-          subtitle="Convert PDF to Editable Word Free — No Signup, No Watermark, Unlimited."
+          subtitle="Convert PDF to Editable Word Free   –   No Signup, No Watermark, Unlimited."
           description="Convert any PDF to editable Word DOCX in seconds. Text, headings &amp; layout preserved. 100% free, no signup, no watermark. Better than Smallpdf &amp; ILovePDF."
           rating={4.9}
           reviews="47.8K+ Reviews"
@@ -288,7 +288,7 @@ export default function PDFToWordConverterPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat">
             <span className="j2p-stat-num">0s</span>
-            <span className="j2p-stat-lbl">No Upload — Private</span>
+            <span className="j2p-stat-lbl">No Upload   –   Private</span>
           </div>
         </div>
 
@@ -298,12 +298,12 @@ export default function PDFToWordConverterPage() {
         <section className="j2p-seo-section" aria-label="PDF to Word Converter Guide">
           <div className="j2p-seo-content">
 
-            <h2 id="about">PDF to Word Converter — Convert PDF to Editable DOCX Free Online</h2>
+            <h2 id="about">PDF to Word Converter   –   Convert PDF to Editable DOCX Free Online</h2>
             <p>
-              QuickToolify&apos;s <strong>free PDF to Word converter</strong> is the fastest way to get an editable Word document from any PDF —
+              QuickToolify&apos;s <strong>free PDF to Word converter</strong> is the fastest way to get an editable Word document from any PDF   –  
               no signup, no watermark, no daily limits. Unlike <strong>Smallpdf</strong> (2 free conversions/day) and <strong>ILovePDF</strong> (limited free tier),
               QuickToolify converts <strong>unlimited PDFs completely free</strong>. All conversion runs in your browser using
-              <strong> pdfjs-dist</strong> and <strong>docx</strong> libraries — your PDF never leaves your device.
+              <strong> pdfjs-dist</strong> and <strong>docx</strong> libraries   –   your PDF never leaves your device.
             </p>
 
             {/* ── Quick Answer Box (targets featured snippet) ── */}
@@ -327,7 +327,7 @@ export default function PDFToWordConverterPage() {
             <h3 id="usecases">When Do You Need PDF to Word Conversion?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '📝', title: 'Edit PDF Content', description: 'Need to edit a PDF? Convert to Word first — edit freely in Microsoft Word, Google Docs or LibreOffice.' },
+                { icon: '📝', title: 'Edit PDF Content', description: 'Need to edit a PDF? Convert to Word first   –   edit freely in Microsoft Word, Google Docs or LibreOffice.' },
                 { icon: '📄', title: 'Reuse PDF Text', description: 'Extract and reuse text from reports, contracts, invoices and official documents without retyping.' },
                 { icon: '🏢', title: 'Business Documents', description: 'Convert PDF proposals, quotes and forms into editable Word templates for easy modification.' },
                 { icon: '📚', title: 'Academic Papers', description: 'Convert PDF research papers to Word for citing, annotating, referencing and formatting.' },
@@ -386,11 +386,11 @@ export default function PDFToWordConverterPage() {
             </p>
             <div className="ptw-tech-steps">
               {[
-                { step: '01', title: 'PDF Parsed', description: 'pdfjs-dist reads every page of your PDF — text, structure, positions.' },
+                { step: '01', title: 'PDF Parsed', description: 'pdfjs-dist reads every page of your PDF   –   text, structure, positions.' },
                 { step: '02', title: 'Text Extracted', description: 'Text items grouped by Y-position into clean lines, sorted top-to-bottom.' },
                 { step: '03', title: 'Headings Detected', description: 'Short uppercase lines automatically mapped to Word Heading styles.' },
                 { step: '04', title: 'DOCX Built', description: 'docx library assembles paragraphs with page breaks between PDF pages.' },
-                { step: '05', title: 'Download Ready', description: 'Your .docx file downloads instantly — never sent to any server.' },
+                { step: '05', title: 'Download Ready', description: 'Your .docx file downloads instantly   –   never sent to any server.' },
               ].map((s, i) => (
                 <div key={i} className="ptw-tech-step">
                   <div className="ptw-tech-num">{s.step}</div>
@@ -405,11 +405,11 @@ export default function PDFToWordConverterPage() {
             {/* ── Scanned PDF section (targets "convert scanned PDF" keyword) ── */}
             <h3 id="scanned">How to Convert Scanned PDF to Word Free</h3>
             <p>
-              <strong>Scanned PDFs</strong> contain images of text rather than actual text data — so standard extraction gives limited results.
+              <strong>Scanned PDFs</strong> contain images of text rather than actual text data   –   so standard extraction gives limited results.
               For scanned documents:
             </p>
             <ol className="j2p-steps-list">
-              <li>Try uploading on QuickToolify — if text is selectable in your PDF reader, it will extract well</li>
+              <li>Try uploading on QuickToolify   –   if text is selectable in your PDF reader, it will extract well</li>
               <li>Use <strong>Google Drive OCR</strong>: Upload PDF → right-click → Open with Google Docs (free OCR)</li>
               <li>Use <strong>Microsoft Word 2016+</strong>: File → Open → select PDF (built-in OCR conversion)</li>
               <li>Our <Link href="/tools/pdf-to-image" className="j2p-inline-link">PDF to Image</Link> tool can extract pages as high-res images for manual OCR</li>
@@ -418,8 +418,8 @@ export default function PDFToWordConverterPage() {
             {/* ── After Conversion Tips ── */}
             <h3 id="tips">Tips for Best PDF to Word Conversion Results</h3>
             <ol className="j2p-steps-list">
-              <li><strong>Use text-based PDFs</strong> (not scanned) — these have selectable text for perfect extraction</li>
-              <li><strong>Simple single-column layouts</strong> convert best — tables and multi-column may be simplified</li>
+              <li><strong>Use text-based PDFs</strong> (not scanned)   –   these have selectable text for perfect extraction</li>
+              <li><strong>Simple single-column layouts</strong> convert best   –   tables and multi-column may be simplified</li>
               <li>After conversion, use <strong>Ctrl+A → Clear Formatting</strong> in Word to normalize styles</li>
               <li>Use <strong>Find &amp; Replace</strong> (Ctrl+H) in Word to fix any extra spaces</li>
               <li>Need a smaller PDF? Use our <Link href="/tools/pdf-compressor" className="j2p-inline-link">PDF Compressor</Link> first, then convert</li>
@@ -438,10 +438,10 @@ export default function PDFToWordConverterPage() {
               Don&apos;t have Microsoft Word? After downloading the .docx from QuickToolify, open it for free in:
             </p>
             <ul className="j2p-steps-list">
-              <li><strong>Google Docs</strong> — upload .docx → automatically opens as editable document</li>
-              <li><strong>LibreOffice Writer</strong> — free desktop app, full .docx support</li>
-              <li><strong>WPS Office</strong> — free mobile & desktop app with Word compatibility</li>
-              <li><strong>Microsoft Word Online</strong> — free browser version at office.com</li>
+              <li><strong>Google Docs</strong>   –   upload .docx → automatically opens as editable document</li>
+              <li><strong>LibreOffice Writer</strong>   –   free desktop app, full .docx support</li>
+              <li><strong>WPS Office</strong>   –   free mobile & desktop app with Word compatibility</li>
+              <li><strong>Microsoft Word Online</strong>   –   free browser version at office.com</li>
             </ul>
 
           </div>
@@ -449,7 +449,7 @@ export default function PDFToWordConverterPage() {
 
         <HowItWorks
           title="How to Convert PDF to Word in 3 Steps"
-          subtitle="Free PDF to Word conversion — editable DOCX in under 30 seconds"
+          subtitle="Free PDF to Word conversion   –   editable DOCX in under 30 seconds"
           steps={[
             {
               number: '1',
@@ -459,7 +459,7 @@ export default function PDFToWordConverterPage() {
             {
               number: '2',
               title: 'Automatic Conversion',
-              description: 'Our tool extracts text from every page, auto-detects headings, preserves layout and builds your DOCX — 100% in your browser.',
+              description: 'Our tool extracts text from every page, auto-detects headings, preserves layout and builds your DOCX   –   100% in your browser.',
             },
             {
               number: '3',
@@ -478,7 +478,7 @@ export default function PDFToWordConverterPage() {
         <RelatedTools
           title="More Free PDF Tools You Need"
           tools={[
-            { name: 'PDF Compressor', description: 'Reduce PDF file size — no quality loss', slug: 'pdf-compressor' },
+            { name: 'PDF Compressor', description: 'Reduce PDF file size   –   no quality loss', slug: 'pdf-compressor' },
             { name: 'Merge PDF', description: 'Combine multiple PDFs into one', slug: 'merge-pdf' },
             { name: 'Split PDF', description: 'Extract specific pages from PDF', slug: 'split-pdf' },
             { name: 'PDF to JPG', description: 'Convert PDF pages to images', slug: 'pdf-to-jpg' },
@@ -490,12 +490,12 @@ export default function PDFToWordConverterPage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions — PDF to Word Converter"
-          subtitle="Everything about converting PDF to Word online free — answered"
+          title="Frequently Asked Questions   –   PDF to Word Converter"
+          subtitle="Everything about converting PDF to Word online free   –   answered"
           faqs={[
             {
               question: 'How to convert PDF to Word for free?',
-              answer: 'Upload your PDF on QuickToolify. It extracts text and builds an editable DOCX. Download free — no signup, no watermark, no limits.',
+              answer: 'Upload your PDF on QuickToolify. It extracts text and builds an editable DOCX. Download free   –   no signup, no watermark, no limits.',
             },
             {
               question: 'How to convert scanned PDF to Word online free?',
@@ -507,7 +507,7 @@ export default function PDFToWordConverterPage() {
             },
             {
               question: 'Can I convert PDF to Word without Adobe Acrobat?',
-              answer: 'Yes. QuickToolify works in any browser — no Adobe, no desktop software. Free, instant, works on Windows, Mac, Android and iPhone.',
+              answer: 'Yes. QuickToolify works in any browser   –   no Adobe, no desktop software. Free, instant, works on Windows, Mac, Android and iPhone.',
             },
             {
               question: 'Will formatting be preserved in the Word file?',
@@ -515,11 +515,11 @@ export default function PDFToWordConverterPage() {
             },
             {
               question: 'Is there a PDF size or page limit?',
-              answer: 'Upload PDFs up to 50MB with no page limit. All pages converted — no cap on conversions per day.',
+              answer: 'Upload PDFs up to 50MB with no page limit. All pages converted   –   no cap on conversions per day.',
             },
             {
               question: 'Is my PDF secure when converting?',
-              answer: 'Completely. All processing runs in your browser using pdfjs-dist and docx libraries. Your PDF never leaves your device — GDPR compliant.',
+              answer: 'Completely. All processing runs in your browser using pdfjs-dist and docx libraries. Your PDF never leaves your device   –   GDPR compliant.',
             },
             {
               question: 'How to convert PDF to Word on phone (Android/iPhone)?',
@@ -530,7 +530,7 @@ export default function PDFToWordConverterPage() {
 
         <CTABanner
           title="Explore 211+ Free AI-Powered Tools"
-          subtitle="PDF tools, image tools, SEO tools, developer tools and more. No account, no hidden charges — just instant results."
+          subtitle="PDF tools, image tools, SEO tools, developer tools and more. No account, no hidden charges   –   just instant results."
           ctaText="Explore All Free Tools"
           ctaHref="/"
         />

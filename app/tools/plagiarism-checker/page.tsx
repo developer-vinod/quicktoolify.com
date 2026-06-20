@@ -10,12 +10,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/plagiarism-checker`;
 
 export const metadata: Metadata = {
-  title: 'Plagiarism Checker — Detect Duplicate Content Free Online',
+  title: 'Plagiarism Checker   -   Detect Duplicate Content Free On... | QuickToolify',
   description: 'Check for duplicate content, plagiarism, and repeated text. Free plagiarism checker with instant results. No signup required.',
   keywords: 'plagiarism checker, duplicate content detector, plagiarism detector free, content checker online',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Plagiarism Checker — Detect Duplicate Content | QuickToolify',
+    title: 'Plagiarism Checker   -   Detect Duplicate Content | QuickToolify',
     description: 'Instantly check for plagiarism and duplicate content in your text. Free, fast, and accurate detection.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Plagiarism Checker — Detect Duplicate Content',
+    title: 'Plagiarism Checker   -   Detect Duplicate Content',
     description: 'Check for plagiarism and duplicate content online for free.',
   },
   robots: { index: true, follow: true },

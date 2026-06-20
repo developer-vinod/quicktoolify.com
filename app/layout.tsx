@@ -6,6 +6,8 @@ import Footer from '@/components/Footer';
 import AdsPreviewToggle from '@/components/AdsPreviewToggle';
 import GlobalAds from '@/components/GlobalAds';
 import Analytics from '@/components/Analytics';
+import StickyLeftAd from '@/components/StickyLeftAd';
+import StickyRightAd from '@/components/StickyRightAd';
 
 const SITE = 'https://quicktoolify.com';
 
@@ -128,6 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <meta charSet="utf-8" />
         {/* ── Canonical & hreflang for geo-targeting (Tier-1 priority) ── */}
         <link rel="canonical" href={SITE} />
         <link rel="alternate" hrefLang="en-US" href={SITE} />
@@ -141,7 +144,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/logo/favicon-32x32.png" type="image/png" sizes="32x32" />
         <link rel="icon" href="/logo/favicon-16x16.png" type="image/png" sizes="16x16" />
         <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png" />
-        <link rel="manifest" href="/logo/site.webmanifest" />
+        <link rel="manifest" href="/manifest.json" />
 
         {/* ── Performance: preconnect to ad servers ── */}
         <link rel="preconnect" href="https://verticallysaturate.com" />
@@ -183,6 +186,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         {/* Global overlay ads: Vignette (best CPM), In-Page Push, Social Bar */}
         <GlobalAds />
+        {/* Sticky sidebar ads */}
+        <StickyLeftAd />
+        <StickyRightAd />
       </body>
     </html>
   );

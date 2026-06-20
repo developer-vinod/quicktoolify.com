@@ -1,0 +1,135 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import DateCalculatorClient from './DateCalculatorClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/date-calculator`;
+
+export const metadata: Metadata = {
+  title: 'Date Calculator   -   Calculate Days Between Dates Free',
+  description: 'Calculate days between two dates. Add or subtract days from dates. Free date calculator online. No signup needed.',
+  keywords: 'date calculator, calculate days between dates, days between calculator, date difference',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'Date Calculator   -   Free Online | QuickToolify',
+    description: 'Calculate days between dates instantly. Add/subtract days. Free, no signup.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Date Calculator Free | QuickToolify',
+    description: 'Calculate days between dates and add/subtract days instantly.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+  },
+};
+
+const faqs = [
+  { question: 'What can I calculate?', answer: 'Days between dates, add/subtract days, find past/future dates, calculate age, business days.' },
+  { question: 'Does it count weekends?', answer: 'Yes, by default includes all days. Option to exclude weekends for business day calculation.' },
+  { question: 'What year range works?', answer: 'Works for years 1900-2100 and beyond. Any date in calendar history.' },
+  { question: 'Does it include both dates?', answer: 'By default includes both start and end dates. Results show inclusive count.' },
+  { question: 'How do I add days?', answer: 'Enter a start date and number of days to add. Result shows new future date.' },
+  { question: 'How do I subtract days?', answer: 'Enter a start date and negative number or use subtract option for past dates.' },
+  { question: 'Is this free?', answer: 'Yes, 100% free. No signup, unlimited calculations.' },
+  { question: 'What about leap years?', answer: 'Yes, automatically accounts for leap years in calculations.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Date Calculator',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Calculate days between dates, add/subtract days. Free date calculator online.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '3100', bestRating: '5' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Date & Time Tools', item: `${SITE}/category/date-time-tools` },
+      { '@type': 'ListItem', position: 3, name: 'Date Calculator', item: TOOL_URL },
+    ],
+  },
+];
+
+const relatedTools = [
+  { name: 'Timezone Converter', slug: 'timezone-converter', description: 'Convert time zones.', icon: '🌍', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Timestamp Converter', slug: 'timestamp-converter', description: 'Convert Unix timestamps.', icon: '⏱️', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Age Calculator', slug: 'age-calculator-online', description: 'Calculate exact age.', icon: '👤', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Unit Converter', slug: 'unit-converter', description: 'Convert units.', icon: '📏', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Currency Converter', slug: 'currency-converter', description: 'Convert currencies.', icon: '💱', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check your IP.', icon: '📍', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+];
+
+export default function DateCalculatorPage() {
+  return (
+    <>
+      {schemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
+      <ToolLayout activeCategorySlug="date-time-tools">
+        <ToolHeader
+          slug="date-calculator"
+          category="Date & Time Tools"
+          categorySlug="date-time-tools"
+          iconBg="#f5f3ff"
+          iconColor="#7c3aed"
+          title="Date Calculator"
+          subtitle="Calculate Days Between Dates   –   Free"
+          description="Calculate days between two dates, add/subtract days, find past/future dates. Free date math calculator, no signup needed."
+          rating={4.6}
+          reviews="3.1K+ Reviews"
+        />
+        <SimpleAdSlots position="top" />
+        <DateCalculatorClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Select Dates', description: 'Pick two dates or a date and number of days.' },
+            { number: '2', title: 'Choose Mode', description: 'Calculate days between or add/subtract days.' },
+            { number: '3', title: 'Get Result', description: 'See calculation instantly.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use QuickToolify Date Calculator?"
+          features={[
+            { title: 'Multiple Modes', description: 'Calculate days, add/subtract days.' },
+            { title: 'Leap Years', description: 'Auto-accounts for leap years.' },
+            { title: 'Business Days', description: 'Option to exclude weekends.' },
+            { title: '100% Free', description: 'No signup, unlimited calculations.' },
+            { title: 'Any Date Range', description: 'Works for historical and future dates.' },
+            { title: 'Instant Results', description: 'Get answers immediately.' },
+          ]}
+        />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools title="Related Date Tools" tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}

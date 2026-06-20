@@ -1,0 +1,135 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import AddWatermarkVideoClient from './AddWatermarkVideoClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/add-watermark-video`;
+
+export const metadata: Metadata = {
+  title: 'Add Watermark to Video   -   Free Online Video Watermark... | QuickToolify',
+  description: 'Add text or image watermarks to video files online free. Batch watermark videos in one click. No software installation needed.',
+  keywords: 'add watermark to video, video watermark online, batch watermark video, watermark video free',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'Add Watermark to Video   -   Free Online | QuickToolify',
+    description: 'Add text or logo watermarks to videos instantly. Batch process videos online for free.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Video Watermark Tool Free | QuickToolify',
+    description: 'Add text or image watermarks to videos online instantly.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+  },
+};
+
+const faqs = [
+  { question: 'Can I add a watermark to my video for free?', answer: 'Yes, this tool lets you add text or image watermarks to video files online for free without requiring software.' },
+  { question: 'Which video formats are supported?', answer: 'Common formats including MP4, MOV, AVI, and WEBM are supported. Upload and watermark your video quickly.' },
+  { question: 'Can I add multiple watermarks?', answer: 'Yes, you can add both text and image watermarks if needed for branding and protection.' },
+  { question: 'Does watermarking reduce video quality?', answer: 'No, the tool preserves the original video quality while overlaying the watermark.' },
+  { question: 'Can I watermark multiple videos at once?', answer: 'Yes, the batch mode supports watermarking multiple videos in one go.' },
+  { question: 'Is my uploaded video secure?', answer: 'Files are processed securely and removed shortly after processing to protect your privacy.' },
+  { question: 'Do I need to sign up?', answer: 'No signup is required. The tool is free and ready to use instantly.' },
+  { question: 'Can I download the watermarked video?', answer: 'Yes, after processing you can download the watermarked video file directly.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Add Watermark to Video',
+    applicationCategory: 'VideoApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Add text or image watermarks to video files online free.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '3600', bestRating: '5' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Video Tools', item: `${SITE}/category/video-tools` },
+      { '@type': 'ListItem', position: 3, name: 'Add Watermark to Video', item: TOOL_URL },
+    ],
+  },
+];
+
+const relatedTools = [
+  { name: 'Video Compressor', slug: 'video-compressor', description: 'Compress video files.', icon: '🎬', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Video Trimmer', slug: 'video-trimmer', description: 'Trim video length.', icon: '✂️', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Video to GIF', slug: 'video-to-gif', description: 'Convert video to GIF.', icon: '🎞️', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Video Watermark Remover', slug: 'video-watermark-remover', description: 'Remove watermarks from video.', icon: '🧽', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Video Duration Reducer', slug: 'video-duration-reducer', description: 'Shorten videos.', icon: '⏱️', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert videos to MP4.', icon: '🔁', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+];
+
+export default function AddWatermarkVideoPage() {
+  return (
+    <>
+      {schemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
+      <ToolLayout activeCategorySlug="video-tools">
+        <ToolHeader
+          slug="add-watermark-video"
+          category="Video Tools"
+          categorySlug="video-tools"
+          iconBg="#ede9fe"
+          iconColor="#7c3aed"
+          title="Add Watermark to Video"
+          subtitle="Add Text or Image Watermark to Videos   –   Free"
+          description="Add a watermark to your video files online. Batch watermark multiple videos with text or logo overlays in seconds."
+          rating={4.7}
+          reviews="3.6K+ Reviews"
+        />
+        <SimpleAdSlots position="top" />
+        <AddWatermarkVideoClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Upload Video', description: 'Select one or more videos to watermark.' },
+            { number: '2', title: 'Choose Watermark', description: 'Add text or upload a logo watermark.' },
+            { number: '3', title: 'Download Video', description: 'Get your watermarked videos instantly.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use QuickToolify Video Watermark Tool?"
+          features={[
+            { title: 'Batch Processing', description: 'Watermark multiple videos at once.' },
+            { title: 'Text & Logo Watermarks', description: 'Add custom text or image branding.' },
+            { title: 'Fast Online Tool', description: 'No downloads or installations required.' },
+            { title: 'Free to Use', description: 'No signup, no hidden fees.' },
+            { title: 'Secure Processing', description: 'Files are removed after processing.' },
+            { title: 'High Quality', description: 'Video quality is preserved during watermarking.' },
+          ]}
+        />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools title="Related Video Tools" tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}

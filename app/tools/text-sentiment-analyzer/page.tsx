@@ -10,12 +10,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/text-sentiment-analyzer`;
 
 export const metadata: Metadata = {
-  title: 'Text Sentiment Analyzer — Detect Emotional Tone Free',
-  description: 'Analyze text sentiment and emotional tone with AI. Get instant sentiment analysis, emotions detected, and actionable insights. Free online sentiment analyzer.',
+  title: 'Text Sentiment Analyzer   -   Detect Emotional Tone Free',
+  description: 'Analyze text sentiment and emotional tone with AI. Get instant sentiment analysis, emotions detected, and actionable insights. Free online sentiment ana...',
   keywords: 'sentiment analyzer, emotion detection, text sentiment analysis, emotional tone checker, AI sentiment analysis free',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Text Sentiment Analyzer — Detect Emotional Tone | QuickToolify',
+    title: 'Text Sentiment Analyzer   -   Detect Emotional Tone | QuickToolify',
     description: 'Instantly analyze text sentiment and emotional tone with AI. Detect positive, negative, neutral, or mixed sentiments.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Text Sentiment Analyzer — Detect Emotional Tone',
+    title: 'Text Sentiment Analyzer   -   Detect Emotional Tone',
     description: 'Analyze text for sentiment and emotional tone with AI. Powered by Groq API.',
   },
   robots: { index: true, follow: true },

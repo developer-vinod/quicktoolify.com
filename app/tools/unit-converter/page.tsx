@@ -9,7 +9,7 @@ import RelatedTools from '@/components/RelatedTools'
 import CTABanner from '@/components/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Free Online Unit Converter - Length, Weight, Temperature & Volume',
+  title: 'Free Online Unit Converter - Length, Weight, Temperature... | QuickToolify',
   description: 'Convert between units instantly: meters to miles, kg to pounds, Celsius to Fahrenheit, and more. Online unit converter with accurate calculations.',
   keywords: 'unit converter, length converter, weight converter, temperature converter, volume converter, conversion tool, metric converter',
   openGraph: {
@@ -125,7 +125,7 @@ export default function Page() {
 
       <SimpleAdSlots position="middle" />
       <HowItWorks steps={howItWorksSteps} />
-      <FAQ title="Unit Converter — FAQ" subtitle="Common questions" faqs={faqItems} />
+      <FAQ title="Unit Converter   –   FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Currency Converter', description: 'Convert currencies instantly', slug: 'currency-converter' }, { name: 'Temperature Converter', description: 'Convert temperature units', slug: 'unit-converter' }]} />
       <CTABanner title="Convert Units Faster" subtitle="Use our free unit converter and save time on every calculation!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>

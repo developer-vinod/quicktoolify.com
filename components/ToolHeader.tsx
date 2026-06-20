@@ -3,8 +3,9 @@ import { getToolIcon } from '@/lib/toolIcons'
 
 interface ToolHeaderProps {
   title: string
-  subtitle: string
+  subtitle?: string
   description?: string
+  keyword?: string
   rating?: number
   reviews?: string
   category?: string
@@ -19,7 +20,7 @@ interface ToolHeaderProps {
 
 export default function ToolHeader({
   title,
-  subtitle,
+  subtitle = '',
   description,
   rating = 4.9,
   reviews = '12.5K+ Reviews',
@@ -33,6 +34,26 @@ export default function ToolHeader({
   // Use slug-based icon (preferred) or fall back to iconType string as slug
   const resolvedSlug = slug || iconType || categorySlug
   const icon = getToolIcon(resolvedSlug, iconColor, 28)
+  const pageUrl = slug ? `https://quicktoolify.com/tools/${slug}` : 'https://quicktoolify.com'
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    url: pageUrl,
+    description,
+    mainEntity: {
+      '@type': 'SoftwareApplication',
+      name: title,
+      applicationCategory: category,
+      operatingSystem: 'Web',
+      url: pageUrl,
+      publisher: {
+        '@type': 'Organization',
+        name: 'QuickToolify',
+        url: 'https://quicktoolify.com',
+      },
+    },
+  }
 
   return (
     <section className="th-section">
@@ -55,7 +76,7 @@ export default function ToolHeader({
                 <h1 className="th-title">{title}</h1>
                 <span className="th-ai-badge">AI Powered</span>
               </div>
-              <p className="th-subtitle">{subtitle}</p>
+              {subtitle ? <p className="th-subtitle">{subtitle}</p> : null}
               {description && <p className="th-desc">{description}</p>}
             </div>
           </div>
@@ -96,6 +117,7 @@ export default function ToolHeader({
           </button>
         </div>
       </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </section>
   )
 }

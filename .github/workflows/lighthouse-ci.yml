@@ -1,0 +1,29 @@
+name: Lighthouse CI
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Lighthouse for image-background-remover
+        run: |
+          npx -y lighthouse "https://quicktoolify-com.vercel.app/tools/image-background-remover?ads_preview=1" --output=json --output-path=./scripts/lh-image-background-remover.json --chrome-flags="--no-sandbox"
+
+      - name: Run Lighthouse for image-compressor
+        run: |
+          npx -y lighthouse "https://quicktoolify-com.vercel.app/tools/image-compressor" --output=json --output-path=./scripts/lh-image-compressor.json --chrome-flags="--no-sandbox"
+
+      - name: Run Lighthouse for pdf-to-image
+        run: |
+          npx -y lighthouse "https://quicktoolify-com.vercel.app/tools/pdf-to-image" --output=json --output-path=./scripts/lh-pdf-to-image.json --chrome-flags="--no-sandbox"
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: scripts/lh-*.json

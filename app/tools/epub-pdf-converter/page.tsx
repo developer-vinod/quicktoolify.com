@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/epub-pdf-converter`
 
 export const metadata: Metadata = {
-  title: 'EPUB to PDF & PDF to EPUB Converter — Free E-book Converter | QuickToolify',
+  title: 'EPUB to PDF & PDF to EPUB Converter   -   Free E-book Con... | QuickToolify',
   description:
     'Convert EPUB e-books to PDF or PDF to EPUB online free. High-quality conversion, no signup, no uploads. Perfect for Kindle, e-readers, and digital reading.',
   keywords: 'epub to pdf, pdf to epub, convert epub to pdf, ebook converter, e-book pdf',
   openGraph: {
-    title: 'EPUB to PDF & PDF to EPUB Converter — Free Online',
+    title: 'EPUB to PDF & PDF to EPUB Converter   -   Free Online',
     description: 'Convert e-books between EPUB and PDF formats instantly. No uploads, no signup required.',
     url: TOOL,
     siteName: 'QuickToolify',
@@ -48,7 +48,7 @@ export default function EpubPdfConverterPage() {
       <ToolLayout activeCategorySlug="file-converters">
         <ToolHeader
           title="EPUB to PDF & PDF to EPUB Converter"
-          subtitle="Convert E-Books Between Formats — Free & Instant"
+          subtitle="Convert E-Books Between Formats   –   Free & Instant"
           description="Convert EPUB e-books to PDF or PDF documents to EPUB format directly in your browser. Perfect for reading on any device."
           rating={4.7}
           reviews="1.8K+ Reviews"
@@ -71,7 +71,7 @@ export default function EpubPdfConverterPage() {
           steps={[
             { number: '1', title: 'Upload E-Book', description: 'Choose your EPUB or PDF file from your device.' },
             { number: '2', title: 'Instant Conversion', description: 'Your file is converted instantly in the browser.' },
-            { number: '3', title: 'Download', description: 'Save your converted EPUB or PDF — no signup needed.' },
+            { number: '3', title: 'Download', description: 'Save your converted EPUB or PDF   –   no signup needed.' },
           ]}
         />
 

@@ -11,7 +11,7 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/remove-empty-rows`
 
 export const metadata: Metadata = {
-  title: 'Remove Empty Rows — Clean CSV & Excel Files Free | QuickToolify',
+  title: 'Remove Empty Rows   -   Clean CSV & Excel Files Free | QuickToolify',
   description: 'Remove empty rows from CSV or Excel files. Clean datasets for analysis and processing. Browser-first, private.' ,
   keywords: 'remove empty rows excel, delete blank rows csv, clean excel file, remove blank rows xlsx',
   alternates: { canonical: TOOL },
@@ -30,12 +30,12 @@ export default function RemoveEmptyRowsPage() {
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>Remove Empty Rows from CSV or Excel — Fast & Private</h2>
+            <h2>Remove Empty Rows from CSV or Excel   –   Fast & Private</h2>
             <p>Remove empty rows from large CSV or Excel files with a single click. Keep headers and data intact.</p>
           </div>
         </section>
         <HowItWorks title="How to Clean Empty Rows" subtitle="Simple steps" steps={[{ number: '1', title: 'Upload', description: 'Upload CSV or Excel file.' }, { number: '2', title: 'Download', description: 'Download the cleaned file.' }]} />
-        <FAQ title="Remove Empty Rows — FAQ" subtitle="Questions and answers" faqs={[{ question: 'Will my file be uploaded to a server?', answer: 'No. CSV processing is done in browser. Excel processing requires SheetJS and runs in the browser when available.' }]} />
+        <FAQ title="Remove Empty Rows   –   FAQ" subtitle="Questions and answers" faqs={[{ question: 'Will my file be uploaded to a server?', answer: 'No. CSV processing is done in browser. Excel processing requires SheetJS and runs in the browser when available.' }]} />
         <CTABanner title="More Free Data Tools" subtitle="Convert, clean and analyze" ctaText="Explore Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -8,7 +8,7 @@ import RelatedTools from '@/components/RelatedTools'
 
 export const metadata: Metadata = {
   title: 'AI Meta Description Generator - SEO Descriptions',
-  description: 'Generate SEO-optimized meta descriptions for your web pages using AI. Improve click-through rates and search rankings with compelling 155-160 character descriptions.',
+  description: 'Generate SEO-optimized meta descriptions for your web pages using AI. Improve click-through rates and search rankings with compelling 155-160 character...',
   keywords: 'meta description generator, SEO description, AI description, search description, meta tag generator',
   openGraph: {
     title: 'AI Meta Description Generator',

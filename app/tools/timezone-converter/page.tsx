@@ -1,0 +1,135 @@
+import { Metadata } from 'next';
+import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
+import TimezoneConverterClient from './TimezoneConverterClient';
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+
+const SITE = 'https://quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/timezone-converter`;
+
+export const metadata: Metadata = {
+  title: 'Timezone Converter   -   Convert Time Between Zones Free',
+  description: 'Convert time between different timezones worldwide. World clock converter free online. No signup needed.',
+  keywords: 'timezone converter, time zone converter, world clock, convert time zones',
+  alternates: { canonical: TOOL_URL },
+  openGraph: {
+    title: 'Timezone Converter   -   Free Online | QuickToolify',
+    description: 'Convert time between timezones instantly. World clock. Free, no signup.',
+    url: TOOL_URL,
+    siteName: 'QuickToolify',
+    type: 'website',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Timezone Converter Free | QuickToolify',
+    description: 'Convert time between timezones worldwide. Free world clock.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+  },
+};
+
+const faqs = [
+  { question: 'What is UTC?', answer: 'UTC (Coordinated Universal Time) is the global reference timezone. All other timezones are offsets from UTC (±1 to ±14 hours).' },
+  { question: 'What is GMT?', answer: 'GMT (Greenwich Mean Time) and UTC are almost identical. GMT doesn\'t adjust for daylight saving time.' },
+  { question: 'What is DST?', answer: 'DST (Daylight Saving Time) adjusts clocks forward/backward by 1 hour in spring/fall. Not all regions observe DST.' },
+  { question: 'How many timezones are there?', answer: 'There are 24 main timezones, but 38+ are in use accounting for half-hour and quarter-hour offsets.' },
+  { question: 'Why are timezones offset by half hours?', answer: 'Some regions like India (+5:30), Nepal (+5:45), and Australia use non-standard offsets for geographic or historical reasons.' },
+  { question: 'Can I schedule across timezones?', answer: 'Yes, this tool helps find best meeting times by comparing timezones for multiple locations.' },
+  { question: 'Is this free?', answer: 'Yes, 100% free. No signup, unlimited conversions, always accurate.' },
+  { question: 'Does it account for DST?', answer: 'Yes, automatically adjusts for daylight saving time when applicable.' },
+];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Timezone Converter',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    url: TOOL_URL,
+    description: 'Convert time between different timezones worldwide instantly.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '5600', bestRating: '5' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Date & Time Tools', item: `${SITE}/category/date-time-tools` },
+      { '@type': 'ListItem', position: 3, name: 'Timezone Converter', item: TOOL_URL },
+    ],
+  },
+];
+
+const relatedTools = [
+  { name: 'Date Calculator', slug: 'date-calculator', description: 'Calculate days between dates.', icon: '📅', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Timestamp Converter', slug: 'timestamp-converter', description: 'Convert Unix timestamps.', icon: '⏱️', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Age Calculator', slug: 'age-calculator-online', description: 'Calculate your exact age.', icon: '👤', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check IP and timezone.', icon: '🌐', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Unit Converter', slug: 'unit-converter', description: 'Convert various units.', icon: '📏', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Currency Converter', slug: 'currency-converter', description: 'Live exchange rates.', icon: '💱', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+];
+
+export default function TimezoneConverterPage() {
+  return (
+    <>
+      {schemas.map((s, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
+      ))}
+      <ToolLayout activeCategorySlug="date-time-tools">
+        <ToolHeader
+          slug="timezone-converter"
+          category="Date & Time Tools"
+          categorySlug="date-time-tools"
+          iconBg="#f5f3ff"
+          iconColor="#7c3aed"
+          title="Timezone Converter"
+          subtitle="Convert Time Between Timezones   –   Free World Clock"
+          description="Convert time between timezones worldwide. Check time in multiple cities, schedule meetings across zones. Free, no signup needed."
+          rating={4.7}
+          reviews="5.6K+ Reviews"
+        />
+        <SimpleAdSlots position="top" />
+        <TimezoneConverterClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          steps={[
+            { number: '1', title: 'Select Time', description: 'Pick a date and time to convert.' },
+            { number: '2', title: 'Choose Timezones', description: 'Select source and destination zones.' },
+            { number: '3', title: 'View Result', description: 'See converted time instantly.' },
+          ]}
+        />
+        <WhyChoose
+          title="Why Use QuickToolify Timezone Converter?"
+          features={[
+            { title: '350+ Timezones', description: 'All worldwide timezones supported.' },
+            { title: 'Instant Conversion', description: 'Convert time in milliseconds.' },
+            { title: 'DST Aware', description: 'Auto-adjusts for daylight saving time.' },
+            { title: '100% Accurate', description: 'Real UTC/GMT calculations.' },
+            { title: 'No Signup', description: 'Free forever, unlimited use.' },
+            { title: 'Mobile Friendly', description: 'Works on all devices.' },
+          ]}
+        />
+        <SimpleAdSlots position="middle" />
+        <FAQ faqs={faqs} />
+        <RelatedTools title="Related Date & Time Tools" tools={relatedTools} />
+        <CTABanner />
+      </ToolLayout>
+    </>
+  );
+}

@@ -13,11 +13,11 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/sql-formatter`
 
 export const metadata: Metadata = {
-  title: 'SQL Formatter & Beautifier — Format SQL Queries Online Free | QuickToolify',
-  description: 'Format, beautify and prettify SQL queries online free. Supports MySQL, PostgreSQL, SQLite, MSSQL. Clean indentation, keyword highlighting. No signup needed.',
+  title: 'SQL Formatter & Beautifier   -   Format SQL Queries Onlin... | QuickToolify',
+  description: 'Format, beautify and prettify SQL queries online free. Supports MySQL, PostgreSQL, SQLite, MSSQL. Clean indentation, keyword highlighting. No signup nee...',
   keywords: 'sql formatter, sql beautifier, format sql online, sql query formatter, sql prettifier, sql formatter online free, mysql formatter, postgresql formatter, sql indentation, sql syntax highlighter',
   openGraph: {
-    title: 'SQL Formatter & Beautifier — Format SQL Queries Free Online',
+    title: 'SQL Formatter & Beautifier   -   Format SQL Queries Free Online',
     description: 'Format and beautify SQL queries instantly. MySQL, PostgreSQL, SQLite support. No signup, 100% free.',
     url: TOOL,
     siteName: 'QuickToolify',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SQL Formatter — Format SQL Online Free | QuickToolify',
+    title: 'SQL Formatter   -   Format SQL Online Free | QuickToolify',
     description: 'Format SQL queries with proper indentation and keyword highlighting. Free, no signup.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
   },
@@ -53,11 +53,11 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to format SQL query online?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your SQL query into QuickToolify SQL Formatter and click Format SQL. Your query gets proper indentation, keyword uppercasing and line breaks — instantly, free, no signup.' } },
+    { '@type': 'Question', name: 'How to format SQL query online?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your SQL query into QuickToolify SQL Formatter and click Format SQL. Your query gets proper indentation, keyword uppercasing and line breaks   –   instantly, free, no signup.' } },
     { '@type': 'Question', name: 'Does it support MySQL and PostgreSQL?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. QuickToolify SQL Formatter supports standard SQL syntax used in MySQL, PostgreSQL, SQLite, MSSQL and most other relational databases.' } },
     { '@type': 'Question', name: 'What is SQL beautifying?', acceptedAnswer: { '@type': 'Answer', text: 'SQL beautifying adds proper indentation, line breaks, and uppercases SQL keywords (SELECT, FROM, WHERE, JOIN, etc.) making complex queries easy to read and maintain.' } },
     { '@type': 'Question', name: 'Can I minify SQL queries?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Click Minify SQL to remove all extra whitespace and line breaks, creating the most compact version for use in production code or APIs.' } },
-    { '@type': 'Question', name: 'Is my SQL data secure?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. All SQL formatting runs in your browser. Your query is never sent to any server — 100% private.' } },
+    { '@type': 'Question', name: 'Is my SQL data secure?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. All SQL formatting runs in your browser. Your query is never sent to any server   –   100% private.' } },
     { '@type': 'Question', name: 'What is the difference between SQL formatter and SQL validator?', acceptedAnswer: { '@type': 'Answer', text: 'A SQL formatter beautifies and indents your SQL. A SQL validator checks syntax correctness. Our tool focuses on formatting with basic syntax structure support.' } },
     { '@type': 'Question', name: 'Does it uppercase SQL keywords?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. SQL keywords like SELECT, FROM, WHERE, JOIN, ORDER BY, GROUP BY are automatically uppercased for standard convention and readability.' } },
     { '@type': 'Question', name: 'Can I use it for stored procedures?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Paste your stored procedure or complex multi-statement SQL and it will format the whole query with proper indentation.' } },
@@ -97,7 +97,7 @@ export default function SqlFormatterPage() {
       <ToolLayout activeCategorySlug="developer-tools">
         <ToolHeader
           title="SQL Formatter & Beautifier"
-          subtitle="Format, Beautify & Prettify SQL Queries Online Free — Instant Results"
+          subtitle="Format, Beautify & Prettify SQL Queries Online Free   –   Instant Results"
           description="Format SQL with proper indentation and keyword uppercasing. MySQL, PostgreSQL, SQLite supported. No signup, 100% free."
           rating={4.8}
           reviews="7.3K+ Reviews"
@@ -127,11 +127,11 @@ export default function SqlFormatterPage() {
 
         <section className="j2p-seo-section" aria-label="About SQL Formatter">
           <div className="j2p-seo-content">
-            <h2 id="about">SQL Formatter — Format & Beautify SQL Queries Online Free</h2>
+            <h2 id="about">SQL Formatter   –   Format & Beautify SQL Queries Online Free</h2>
             <p>
               QuickToolify&apos;s <strong>free SQL formatter</strong> instantly formats raw or minified SQL queries with proper indentation,
               line breaks and keyword uppercasing. Works with MySQL, PostgreSQL, SQLite, MSSQL and standard SQL.
-              All processing is done in your browser — no server upload, no signup, completely free.
+              All processing is done in your browser   –   no server upload, no signup, completely free.
             </p>
 
             <h3 id="usecases">Why Format SQL Queries?</h3>
@@ -212,14 +212,14 @@ export default function SqlFormatterPage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions — SQL Formatter"
+          title="Frequently Asked Questions   –   SQL Formatter"
           subtitle="Everything about formatting SQL queries online"
           faqs={[
-            { question: 'How to format SQL query online?', answer: 'Paste your SQL into the input editor on QuickToolify SQL Formatter and click Format SQL. Your query gets proper indentation and uppercased keywords — free, no signup.' },
+            { question: 'How to format SQL query online?', answer: 'Paste your SQL into the input editor on QuickToolify SQL Formatter and click Format SQL. Your query gets proper indentation and uppercased keywords   –   free, no signup.' },
             { question: 'Does it support MySQL and PostgreSQL?', answer: 'Yes. Standard SQL syntax used in MySQL, PostgreSQL, SQLite, MSSQL and other relational databases is fully supported.' },
             { question: 'What is SQL beautifying?', answer: 'SQL beautifying adds indentation, line breaks and uppercases SQL keywords (SELECT, FROM, WHERE, JOIN, etc.) to make complex queries readable and maintainable.' },
             { question: 'Can I minify SQL queries?', answer: 'Yes. Click Minify SQL to remove all whitespace, creating compact SQL for production use in APIs and application code.' },
-            { question: 'Is my SQL data secure?', answer: 'Yes. All formatting runs in your browser. Your SQL queries are never sent to any server — 100% private and secure.' },
+            { question: 'Is my SQL data secure?', answer: 'Yes. All formatting runs in your browser. Your SQL queries are never sent to any server   –   100% private and secure.' },
             { question: 'Does it uppercase SQL keywords automatically?', answer: 'Yes. Keywords like SELECT, FROM, WHERE, JOIN, ORDER BY, GROUP BY, HAVING, LIMIT are all automatically uppercased.' },
             { question: 'Can I format stored procedures?', answer: 'Yes. Paste any stored procedure, function or multi-statement SQL and it formats the entire block with proper indentation.' },
             { question: 'What indentation style is used?', answer: 'The formatter uses 2-space indentation by default, aligning clauses for maximum readability. You can adjust the indent size in the settings.' },

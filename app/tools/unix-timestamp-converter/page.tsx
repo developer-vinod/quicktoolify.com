@@ -13,8 +13,8 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/unix-timestamp-converter`;
 
 export const metadata: Metadata = {
-  title: 'Unix Timestamp Converter — Convert Timestamp to Date Free',
-  description: 'Convert Unix timestamp to human-readable date/time instantly. Also convert date to timestamp. ISO, UTC, local formats. Live current timestamp. Free, no signup.',
+  title: 'Unix Timestamp Converter   -   Convert Timestamp to Date... | QuickToolify',
+  description: 'Convert Unix timestamp to human-readable date/time instantly. Also convert date to timestamp. ISO, UTC, local formats. Live current timestamp. Free, no...',
   keywords: 'unix timestamp converter, timestamp to date, convert unix timestamp, epoch converter, timestamp converter online, unix time converter',
   alternates: { canonical: TOOL },
   openGraph: { title: 'Unix Timestamp Converter Free | QuickToolify', description: 'Convert Unix timestamp to date or date to timestamp. ISO, UTC, local formats. Live current timestamp.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
@@ -44,14 +44,14 @@ export default function UnixTimestampPage() {
     <>
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="date-time-tools">
-        <ToolHeader slug="unix-timestamp-converter" title="Unix Timestamp Converter" subtitle="Convert Unix Timestamp to Date/Time — Free Online Tool" description="Instantly convert Unix timestamps to human-readable dates in Local, UTC, ISO 8601 format. Also convert dates to timestamps. Includes live current timestamp." rating={4.9} reviews="14.8K+ Reviews" category="Date & Time Tools" categorySlug="date-time-tools" iconBg="#fee2e2" iconColor="#ef4444" />
+        <ToolHeader slug="unix-timestamp-converter" title="Unix Timestamp Converter" subtitle="Convert Unix Timestamp to Date/Time   –   Free Online Tool" description="Instantly convert Unix timestamps to human-readable dates in Local, UTC, ISO 8601 format. Also convert dates to timestamps. Includes live current timestamp." rating={4.9} reviews="14.8K+ Reviews" category="Date & Time Tools" categorySlug="date-time-tools" iconBg="#fee2e2" iconColor="#ef4444" />
         <SimpleAdSlots position="top" />
         <UnixTimestampClient />
         <SimpleAdSlots position="between" />
 
         <section className="tool-seo-section">
           <div className="tool-seo-inner">
-            <h2>Unix Timestamp Converter — Free Epoch Time Tool</h2>
+            <h2>Unix Timestamp Converter   –   Free Epoch Time Tool</h2>
             <p>Convert any <strong>Unix timestamp to human-readable date and time</strong> instantly. Our tool supports both seconds (10-digit) and milliseconds (13-digit) timestamps, and outputs in Local time, UTC, ISO 8601, and relative formats. Also convert any date to Unix timestamp.</p>
             <h3>Common Unix Timestamps</h3>
             <div className="tool-compare-table"><table><thead><tr><th>Timestamp</th><th>Date</th><th>Significance</th></tr></thead><tbody><tr><td>0</td><td>Jan 1, 1970</td><td>Unix epoch start</td></tr><tr><td>1000000000</td><td>Sep 9, 2001</td><td>1 billion seconds</td></tr><tr><td>1234567890</td><td>Feb 13, 2009</td><td>Famous Unix time</td></tr><tr><td>2000000000</td><td>May 18, 2033</td><td>2 billion seconds</td></tr><tr><td>2147483647</td><td>Jan 19, 2038</td><td>32-bit overflow date</td></tr></tbody></table></div>
@@ -63,7 +63,7 @@ export default function UnixTimestampPage() {
         <HowItWorks title="How to Use Unix Timestamp Converter" subtitle="Convert in seconds" steps={[{ number: '1', title: 'Enter Timestamp', description: 'Paste your Unix timestamp or click "Use Now" for the current time.' }, { number: '2', title: 'Get All Formats', description: 'Instantly see Local, UTC, ISO 8601, and relative date/time.' }, { number: '3', title: 'Copy Result', description: 'Click Copy next to any format you need.' }]} />
         <WhyChoose title="Why Use QuickToolify Timestamp Converter?" />
         <SimpleAdSlots position="middle" />
-        <FAQ title="Unix Timestamp Converter — FAQ" faqs={faqs} />
+        <FAQ title="Unix Timestamp Converter   –   FAQ" faqs={faqs} />
         <RelatedTools title="More Free Date & Developer Tools" tools={[{ name: 'JSON Formatter', description: 'Format and validate JSON online free', slug: 'json-formatter' }, { name: 'Base64 Encoder/Decoder', description: 'Encode and decode Base64 strings', slug: 'base64-encoder' }, { name: 'Random Number Generator', description: 'Generate random numbers instantly', slug: 'random-number-generator' }, { name: 'Hash Generator', description: 'Generate MD5, SHA-256 hashes', slug: 'hash-generator' }, { name: 'UUID Generator', description: 'Generate unique UUIDs', slug: 'uuid-generator' }, { name: 'URL Encoder/Decoder', description: 'Encode and decode URLs', slug: 'url-encoder' }]} />
         <CTABanner title="Explore 211+ Free Developer & Time Tools" subtitle="Timestamp converter, JSON formatter, UUID generator and 200+ more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>

@@ -13,12 +13,12 @@ const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/generate-sitemap-online`;
 
 export const metadata: Metadata = {
-  title: 'XML Sitemap Generator — Free Sitemap Creator',
+  title: 'XML Sitemap Generator   -   Free Sitemap Creator',
   description: 'Generate XML sitemaps for your website instantly. Create a sitemap for search engines and improve indexing with a free tool.',
   keywords: 'xml sitemap generator, sitemap creator, generate sitemap, sitemap.xml online free, seo sitemap tool',
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'XML Sitemap Generator — Free Sitemap Creator | QuickToolify',
+    title: 'XML Sitemap Generator   -   Free Sitemap Creator | QuickToolify',
     description: 'Create XML sitemaps for websites instantly with a free sitemap generator.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'XML Sitemap Generator — Free',
+    title: 'XML Sitemap Generator   -   Free',
     description: 'Generate XML sitemap files quickly for search engine indexing and SEO.',
   },
   robots: { index: true, follow: true },

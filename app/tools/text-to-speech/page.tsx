@@ -120,7 +120,7 @@ export default function Page() {
 
       <SimpleAdSlots position="middle" />
       <HowItWorks steps={howItWorksSteps} />
-      <FAQ title="Text to Speech — FAQ" subtitle="Common questions" faqs={faqItems} />
+      <FAQ title="Text to Speech   –   FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Word Counter', description: 'Count words and characters', slug: 'word-counter' }, { name: 'Text Case Converter', description: 'Convert text case styles', slug: 'text-case-converter' }]} />
       <CTABanner title="Listen to Text Instantly" subtitle="Convert your text to natural speech in seconds!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>

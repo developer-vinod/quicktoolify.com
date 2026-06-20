@@ -14,16 +14,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/ai-photo-enhancer`
 
 export const metadata: Metadata = {
-  title: 'AI Photo Enhancer — Enhance & Restore Photos Free Online | QuickToolify',
-  description: 'Enhance photo quality with AI free online. Sharpen blurry photos, reduce noise, boost clarity & upscale 2x. Best free AI photo enhancer — no signup, no watermark. Powered by Hugging Face swin2SR.',
+  title: 'AI Photo Enhancer   -   Enhance & Restore Photos Free Online | QuickToolify',
+  description: 'Enhance photo quality with AI free online. Sharpen blurry photos, reduce noise, boost clarity & upscale 2x. Best free AI photo enhancer   –   no signup,...',
   keywords: 'ai photo enhancer free, photo enhancer online, enhance image quality ai, sharpen photo online free, ai image enhancer free, photo quality enhancer, enhance blurry photo, ai photo restoration, photo denoiser online free, improve photo quality free, ai enhance image online, upscale photo free',
   openGraph: {
-    title: 'AI Photo Enhancer — Enhance & Restore Photos Free Online | QuickToolify',
+    title: 'AI Photo Enhancer   -   Enhance & Restore Photos Free Online | QuickToolify',
     description: 'AI-powered photo enhancement. Sharpen, denoise & upscale 2x. Free, no signup, no watermark.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify AI Photo Enhancer' }],
   },
-  twitter: { card: 'summary_large_image', title: 'AI Photo Enhancer — Free Online | QuickToolify', description: 'Sharpen blurry photos, reduce noise & upscale 2x with AI. Free, no signup.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'AI Photo Enhancer   -   Free Online | QuickToolify', description: 'Sharpen blurry photos, reduce noise & upscale 2x with AI. Free, no signup.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -42,12 +42,12 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How does the AI photo enhancer work?', acceptedAnswer: { '@type': 'Answer', text: 'Our AI photo enhancer uses the swin2SR model from Hugging Face — a transformer-based super-resolution model that analyzes your image and reconstructs fine details, sharpens edges, and reduces noise at the pixel level.' } },
+    { '@type': 'Question', name: 'How does the AI photo enhancer work?', acceptedAnswer: { '@type': 'Answer', text: 'Our AI photo enhancer uses the swin2SR model from Hugging Face   –   a transformer-based super-resolution model that analyzes your image and reconstructs fine details, sharpens edges, and reduces noise at the pixel level.' } },
     { '@type': 'Question', name: 'Can it fix blurry or low quality photos?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! swin2SR is specifically trained for image restoration and super-resolution. It works well on slightly blurry photos, old scanned images, and low-resolution pictures.' } },
     { '@type': 'Question', name: 'Is the AI photo enhancer free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, 100% free. No signup, no watermark, no credit card. Unlike Remini (subscription) or VanceAI (credits), QuickToolify is completely free.' } },
     { '@type': 'Question', name: 'What is the maximum file size?', acceptedAnswer: { '@type': 'Answer', text: 'Maximum 10MB per image. For larger files, use our AI Image Upscaler which supports up to 20MB via Cloudinary.' } },
-    { '@type': 'Question', name: 'How long does enhancement take?', acceptedAnswer: { '@type': 'Answer', text: 'Usually 20–60 seconds. The swin2SR model runs on Hugging Face servers. If the model is cold, first request may take up to 90 seconds.' } },
-    { '@type': 'Question', name: 'What output format is produced?', acceptedAnswer: { '@type': 'Answer', text: 'Output is PNG — lossless format preserving all enhancement quality. No compression artifacts.' } },
+    { '@type': 'Question', name: 'How long does enhancement take?', acceptedAnswer: { '@type': 'Answer', text: 'Usually 20  –  60 seconds. The swin2SR model runs on Hugging Face servers. If the model is cold, first request may take up to 90 seconds.' } },
+    { '@type': 'Question', name: 'What output format is produced?', acceptedAnswer: { '@type': 'Answer', text: 'Output is PNG   –   lossless format preserving all enhancement quality. No compression artifacts.' } },
   ],
 }
 
@@ -88,19 +88,19 @@ export default function AiPhotoEnhancerPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">PNG</span><span className="j2p-stat-lbl">Lossless Output</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free — No Signup</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free   –   No Signup</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
 
         <section className="j2p-seo-section" aria-label="About AI Photo Enhancer">
           <div className="j2p-seo-content">
-            <h2 id="about">AI Photo Enhancer — Sharpen & Improve Photo Quality Free</h2>
+            <h2 id="about">AI Photo Enhancer   –   Sharpen & Improve Photo Quality Free</h2>
             <p>
-              QuickToolify&apos;s <strong>free AI photo enhancer</strong> uses the <strong>swin2SR model</strong> from Hugging Face —
+              QuickToolify&apos;s <strong>free AI photo enhancer</strong> uses the <strong>swin2SR model</strong> from Hugging Face   –  
               a state-of-the-art transformer-based super-resolution AI. It analyzes your photo at the pixel level,
               reconstructs fine details, sharpens edges, and reduces noise to deliver a cleaner, sharper, higher-resolution result.
-              No Remini subscription, no VanceAI credits — 100% free.
+              No Remini subscription, no VanceAI credits   –   100% free.
             </p>
 
             <h3 id="usecases">When to Use AI Photo Enhancer</h3>
@@ -120,7 +120,7 @@ export default function AiPhotoEnhancerPage() {
               ))}
             </div>
 
-            <h3 id="after">After Enhancing — Next Steps</h3>
+            <h3 id="after">After Enhancing   –   Next Steps</h3>
             <ol className="j2p-steps-list">
               <li><Link href="/tools/image-compressor" className="j2p-inline-link">Compress the enhanced image</Link> to reduce file size</li>
               <li><Link href="/tools/image-background-remover" className="j2p-inline-link">Remove background</Link> from your enhanced photo</li>
@@ -131,10 +131,10 @@ export default function AiPhotoEnhancerPage() {
 
         <HowItWorks
           title="How to Enhance Photos with AI in 3 Steps"
-          subtitle="swin2SR AI — real enhancement in under a minute"
+          subtitle="swin2SR AI   –   real enhancement in under a minute"
           steps={[
             { number: '1', title: 'Upload Photo', description: 'Upload your JPG, PNG or WebP photo. Max 10MB. Drag & drop or browse.' },
-            { number: '2', title: 'AI Enhances', description: 'Hugging Face swin2SR model analyzes and reconstructs your image — sharpening, denoising, and upscaling 2x.' },
+            { number: '2', title: 'AI Enhances', description: 'Hugging Face swin2SR model analyzes and reconstructs your image   –   sharpening, denoising, and upscaling 2x.' },
             { number: '3', title: 'Download PNG', description: 'Download your enhanced lossless PNG. No watermark, no signup, completely free.' },
           ]}
         />
@@ -156,15 +156,15 @@ export default function AiPhotoEnhancerPage() {
         />
         <SimpleAdSlots position="between" />
         <FAQ
-          title="Frequently Asked Questions — AI Photo Enhancer"
+          title="Frequently Asked Questions   –   AI Photo Enhancer"
           subtitle="Everything about enhancing photos with AI"
           faqs={[
-            { question: 'How does the AI photo enhancer work?', answer: 'Uses swin2SR model from Hugging Face — a transformer super-resolution model that reconstructs fine details, sharpens edges, and reduces noise.' },
+            { question: 'How does the AI photo enhancer work?', answer: 'Uses swin2SR model from Hugging Face   –   a transformer super-resolution model that reconstructs fine details, sharpens edges, and reduces noise.' },
             { question: 'Can it fix blurry or low quality photos?', answer: 'Yes! swin2SR is trained for image restoration and super-resolution. Works well on blurry, old scanned, and low-resolution images.' },
             { question: 'Is the AI photo enhancer free?', answer: 'Yes, 100% free. No signup, no watermark, no credit card. Unlike Remini and VanceAI, QuickToolify is completely free.' },
             { question: 'What is the maximum file size?', answer: 'Maximum 10MB per image. For larger files, use our AI Image Upscaler which supports up to 20MB.' },
-            { question: 'How long does enhancement take?', answer: 'Usually 20–60 seconds. First request may take up to 90 seconds if model is cold.' },
-            { question: 'What output format is produced?', answer: 'Output is PNG — lossless format preserving all enhancement quality without compression artifacts.' },
+            { question: 'How long does enhancement take?', answer: 'Usually 20  –  60 seconds. First request may take up to 90 seconds if model is cold.' },
+            { question: 'What output format is produced?', answer: 'Output is PNG   –   lossless format preserving all enhancement quality without compression artifacts.' },
           ]}
         />
         <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />

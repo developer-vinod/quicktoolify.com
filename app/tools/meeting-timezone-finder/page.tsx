@@ -13,7 +13,7 @@ const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/meeting-timezone-finder`;
 
 export const metadata: Metadata = {
-  title: 'AI Meeting Time Zone Finder — Find Best Meeting Time Free',
+  title: 'AI Meeting Time Zone Finder   -   Find Best Meeting Time... | QuickToolify',
   description: 'Find the best meeting time across multiple time zones. AI-powered scheduler for global teams. No signup, 100% free.',
   keywords: 'meeting time zone finder, best meeting time calculator, timezone converter meeting, global team scheduler, meeting planner',
   openGraph: {

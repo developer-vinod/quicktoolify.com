@@ -191,7 +191,7 @@ export default function YoutubeDownloaderPage() {
           iconBg="#fee2e2"
           iconColor="#ef4444"
           title="YouTube Video Downloader"
-          subtitle="Download HD YouTube Videos Free — MP4, 1080p, 720p Formats"
+          subtitle="Download HD YouTube Videos Free   –   MP4, 1080p, 720p Formats"
           description="Download YouTube videos online in HD quality (1080p, 720p, 480p) as MP4, WebM, or MP3. Fast, secure, and completely free. No sign-up required."
           rating={4.8}
           reviews="2.8K+ Reviews"

@@ -13,11 +13,11 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/json-formatter`
 
 export const metadata: Metadata = {
-  title: 'JSON Formatter & Validator — Format, Beautify & Minify JSON Free | QuickToolify',
-  description: 'Format, validate, beautify and minify JSON online free. Pretty print JSON with syntax highlighting. Fix JSON errors instantly. No signup, no watermark — 100% free.',
+  title: 'JSON Formatter & Validator   -   Format, Beautify & Minif... | QuickToolify',
+  description: 'Format, validate, beautify and minify JSON online free. Pretty print JSON with syntax highlighting. Fix JSON errors instantly. No signup, no watermark...',
   keywords: 'json formatter, json beautifier, json validator, format json online, pretty print json, json minifier, json viewer, json editor online free, validate json, json formatter online, json prettier, json lint, json format checker',
   openGraph: {
-    title: 'JSON Formatter & Validator — Format & Beautify JSON Free Online',
+    title: 'JSON Formatter & Validator   -   Format & Beautify JSON Free Online',
     description: 'Format, validate and minify JSON online free. Syntax highlighting, error detection, pretty print. No signup required.',
     url: TOOL,
     siteName: 'QuickToolify',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'JSON Formatter & Validator — Free Online | QuickToolify',
+    title: 'JSON Formatter & Validator   -   Free Online | QuickToolify',
     description: 'Format, validate, beautify & minify JSON free. Instant error detection. No signup.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
   },
@@ -56,8 +56,8 @@ const faqSchema = {
     { '@type': 'Question', name: 'How to format JSON online?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your JSON into the input box on QuickToolify JSON Formatter and click "Format JSON". Your JSON will be instantly beautified with proper indentation and syntax highlighting.' } },
     { '@type': 'Question', name: 'What is JSON formatting?', acceptedAnswer: { '@type': 'Answer', text: 'JSON formatting (or JSON beautifying) adds proper indentation and line breaks to minified or compact JSON, making it human-readable. A minified JSON like {"a":1,"b":2} becomes nicely indented with each key on a new line.' } },
     { '@type': 'Question', name: 'How to validate JSON?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your JSON and click Validate or Format. If there is a syntax error, the tool will show you the exact line and character where the error is, making it easy to fix.' } },
-    { '@type': 'Question', name: 'How to minify JSON?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your JSON and click "Minify JSON". This removes all whitespace and line breaks, creating the most compact version of your JSON — ideal for APIs and production code.' } },
-    { '@type': 'Question', name: 'Is my JSON data secure?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. All JSON processing runs in your browser. Your data is never uploaded to any server — 100% private and secure.' } },
+    { '@type': 'Question', name: 'How to minify JSON?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your JSON and click "Minify JSON". This removes all whitespace and line breaks, creating the most compact version of your JSON   –   ideal for APIs and production code.' } },
+    { '@type': 'Question', name: 'Is my JSON data secure?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. All JSON processing runs in your browser. Your data is never uploaded to any server   –   100% private and secure.' } },
     { '@type': 'Question', name: 'What causes JSON validation errors?', acceptedAnswer: { '@type': 'Answer', text: 'Common JSON errors: missing commas between key-value pairs, trailing commas, unquoted keys, single quotes instead of double quotes, missing closing brackets or braces. Our validator highlights the exact error location.' } },
     { '@type': 'Question', name: 'Can I format large JSON files?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. QuickToolify JSON Formatter handles large JSON files efficiently in the browser without any file size limits or upload required.' } },
     { '@type': 'Question', name: 'What is the difference between JSON format and minify?', acceptedAnswer: { '@type': 'Answer', text: 'JSON Format (beautify) adds indentation and line breaks for human readability. JSON Minify removes all whitespace to reduce file size for faster data transfer in APIs.' } },
@@ -98,7 +98,7 @@ export default function JsonFormatterPage() {
       <ToolLayout activeCategorySlug="developer-tools">
         <ToolHeader
           title="JSON Formatter & Validator"
-          subtitle="Format, Beautify, Validate & Minify JSON Online Free — Instant Results"
+          subtitle="Format, Beautify, Validate & Minify JSON Online Free   –   Instant Results"
           description="Pretty print JSON with syntax highlighting. Detect errors instantly. No signup, no watermark, 100% browser-based."
           rating={4.9}
           reviews="9.2K+ Reviews"
@@ -130,10 +130,10 @@ export default function JsonFormatterPage() {
         {/* SEO Content */}
         <section className="j2p-seo-section" aria-label="About JSON Formatter">
           <div className="j2p-seo-content">
-            <h2 id="about">JSON Formatter — Format, Validate & Beautify JSON Online Free</h2>
+            <h2 id="about">JSON Formatter   –   Format, Validate & Beautify JSON Online Free</h2>
             <p>
               QuickToolify&apos;s <strong>free JSON formatter</strong> instantly formats, validates and beautifies raw or minified JSON.
-              Paste your JSON, click Format, and get clean, readable JSON with proper indentation and syntax highlighting — all in your browser,
+              Paste your JSON, click Format, and get clean, readable JSON with proper indentation and syntax highlighting   –   all in your browser,
               no server upload, no signup, no watermark.
             </p>
 
@@ -194,7 +194,7 @@ export default function JsonFormatterPage() {
 
         <HowItWorks
           title="How to Format JSON Online in 3 Steps"
-          subtitle="Fastest free JSON formatter — results in under 1 second"
+          subtitle="Fastest free JSON formatter   –   results in under 1 second"
           steps={[
             { number: '1', title: 'Paste Your JSON', description: 'Paste raw, minified or broken JSON into the input editor on the left side.' },
             { number: '2', title: 'Format or Minify', description: 'Click Format JSON for pretty-printing with indentation, or Minify for compact output.' },
@@ -223,17 +223,17 @@ export default function JsonFormatterPage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions — JSON Formatter"
+          title="Frequently Asked Questions   –   JSON Formatter"
           subtitle="Everything about formatting and validating JSON online"
           faqs={[
             { question: 'How to format JSON online?', answer: 'Paste your JSON into the input editor, click Format JSON, and get instantly beautified JSON with proper indentation and syntax highlighting. Completely free, no signup.' },
-            { question: 'How to validate JSON?', answer: 'Paste your JSON and click Format. If the JSON is invalid, the tool highlights the exact error line and shows what is wrong — missing comma, unquoted key, extra bracket, etc.' },
+            { question: 'How to validate JSON?', answer: 'Paste your JSON and click Format. If the JSON is invalid, the tool highlights the exact error line and shows what is wrong   –   missing comma, unquoted key, extra bracket, etc.' },
             { question: 'How to minify JSON?', answer: 'Paste your JSON and click Minify JSON. All whitespace and line breaks are removed, creating the most compact version for APIs and production use.' },
-            { question: 'Is my JSON data secure?', answer: 'Yes. All JSON processing happens in your browser using JavaScript. Your data never gets uploaded to any server — completely private.' },
+            { question: 'Is my JSON data secure?', answer: 'Yes. All JSON processing happens in your browser using JavaScript. Your data never gets uploaded to any server   –   completely private.' },
             { question: 'What causes JSON errors?', answer: 'Common JSON errors: missing commas, trailing commas after the last item, single quotes instead of double quotes, unquoted property names, and missing/extra brackets or braces.' },
             { question: 'Can I format large JSON files?', answer: 'Yes. QuickToolify handles large JSON efficiently in the browser with no file size limits. Just paste your JSON and format instantly.' },
             { question: 'What is pretty-print JSON?', answer: 'Pretty-print JSON formats your JSON with 2-space or 4-space indentation and newlines, making nested objects and arrays easy to read and understand.' },
-            { question: 'Does JSON Formatter fix errors automatically?', answer: 'No — it detects and shows you the exact error. JSON has strict syntax rules, so auto-fixing could change your intended data structure. You fix the error, then format.' },
+            { question: 'Does JSON Formatter fix errors automatically?', answer: 'No   –   it detects and shows you the exact error. JSON has strict syntax rules, so auto-fixing could change your intended data structure. You fix the error, then format.' },
           ]}
         />
 

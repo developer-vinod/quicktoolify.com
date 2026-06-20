@@ -15,6 +15,9 @@ const uniqueCategories = categories.filter(
   (cat, idx, arr) => arr.findIndex(c => c.slug === cat.slug) === idx && cat.tools.length > 0
 )
 
+// Only show categories where every tool is live
+const fullyLiveCategories = uniqueCategories.filter(cat => cat.tools.every(t => t.isLive))
+
 // Count tools per category (use total count so sidebar stays in sync)
 function totalCount(cat: typeof categories[0]) {
   return cat.tools.length
@@ -128,9 +131,12 @@ export default function ToolLayout({ children, activeCategorySlug }: ToolLayoutP
 
           {/* Category list */}
           <div className="sidebar-section">
-            <h3 className="sidebar-title">All Categories</h3>
+            <div className="sidebar-title-row">
+              <h3 className="sidebar-title">All Categories</h3>
+              <span className="sidebar-note">Only fully live categories shown</span>
+            </div>
             <ul className="sidebar-cat-list">
-              {uniqueCategories.map((cat) => {
+              {fullyLiveCategories.map((cat) => {
                 const isActive = cat.slug === activeCategorySlug
                 const total = totalCount(cat)
                 const live = liveCount(cat)

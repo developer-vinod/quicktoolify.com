@@ -14,11 +14,11 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/image-resizer`
 
 export const metadata: Metadata = {
-  title: 'Image Resizer — Resize Image Online Free | Change Image Size | QuickToolify',
-  description: 'Resize images online FREE. Resize JPG, PNG, WebP to any pixel size. Resize image to 50KB, 100KB, 200KB. Social media presets — Instagram, Facebook, YouTube. Aspect ratio lock. No signup, no watermark.',
+  title: 'Image Resizer   -   Resize Image Online Free | Change Image Size | QuickToolify',
+  description: 'Resize images online FREE. Resize JPG, PNG, WebP to any pixel size. Resize image to 50KB, 100KB, 200KB. Social media presets   –   Instagram, Facebook,...',
   keywords: 'image resizer, resize image online, change image size, resize image free, resize photo online, resize jpg online free, resize png online, image resizer online free, resize image to 50kb, resize image to 100kb, resize image in kb, resize image in mb, image resizer 200kb, image resizer in cm, resize image online, resize image dimensions, photo resizer, picture resizer online free, resize image for instagram, resize image for facebook, resize image for youtube',
   openGraph: {
-    title: 'Image Resizer — Resize Images Online Free | Any Size, Any Format',
+    title: 'Image Resizer   -   Resize Images Online Free | Any Size, Any Format',
     description: 'Resize JPG, PNG, WebP to any dimension. Pixel-perfect, social media presets, aspect ratio lock. Target file size 50KB-1MB. No signup, no watermark.',
     url: TOOL,
     siteName: 'QuickToolify',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Image Resizer — Resize Images Online Free | QuickToolify',
+    title: 'Image Resizer   -   Resize Images Online Free | QuickToolify',
     description: 'Resize JPG, PNG, WebP to any size. 30+ social media presets. Aspect ratio lock. Target KB. No signup.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
   },
@@ -59,7 +59,7 @@ const appSchema = {
     'Quality control slider',
     'No watermark',
     'No signup required',
-    'Browser-based — 100% private',
+    'Browser-based   –   100% private',
   ],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -68,13 +68,13 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to resize an image online for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Image Resizer, enter your desired width and height in pixels, then click Resize Image. Your resized image downloads instantly — 100% free, no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to resize an image online for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your image on QuickToolify Image Resizer, enter your desired width and height in pixels, then click Resize Image. Your resized image downloads instantly   –   100% free, no signup, no watermark.' } },
     { '@type': 'Question', name: 'How to resize image to 50KB or 100KB?', acceptedAnswer: { '@type': 'Answer', text: 'Use the Target File Size option in Export Settings. Enter 50 or 100 in KB. Our algorithm automatically adjusts compression quality to hit your exact target file size while keeping maximum quality.' } },
     { '@type': 'Question', name: 'How to resize image for Instagram?', acceptedAnswer: { '@type': 'Answer', text: 'Use the Social Media Presets tab and select Instagram. Choose from Square Post (1080×1080), Portrait (1080×1350), Landscape (1080×608) or Story (1080×1920).' } },
     { '@type': 'Question', name: 'Can I resize image in cm or inches?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Switch the unit dropdown from px to cm or inch. Enter your desired dimensions in centimetres or inches for printing requirements.' } },
     { '@type': 'Question', name: 'Will resizing reduce image quality?', acceptedAnswer: { '@type': 'Answer', text: 'No. Our bicubic interpolation algorithm maintains sharpness when resizing. You also control the output quality percentage in Export Settings.' } },
     { '@type': 'Question', name: 'How to resize image for Facebook, YouTube or LinkedIn?', acceptedAnswer: { '@type': 'Answer', text: 'Use Social Media Presets. Facebook Cover (851×315), YouTube Thumbnail (1280×720), LinkedIn Cover (1584×396) and 30+ more presets are available.' } },
-    { '@type': 'Question', name: 'Is my image uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All image processing happens entirely in your browser. Your image never leaves your device — 100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'Is my image uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All image processing happens entirely in your browser. Your image never leaves your device   –   100% private, GDPR compliant.' } },
     { '@type': 'Question', name: 'What image formats can I resize?', acceptedAnswer: { '@type': 'Answer', text: 'JPG, JPEG, PNG and WebP are supported as input. You can save your resized image as JPG, PNG or WebP.' } },
   ],
 }
@@ -83,7 +83,7 @@ const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to Resize Image Online Free',
-  description: 'Resize your image to any dimension in 3 simple steps using QuickToolify Image Resizer — pixels, cm, inches, or social media presets.',
+  description: 'Resize your image to any dimension in 3 simple steps using QuickToolify Image Resizer   –   pixels, cm, inches, or social media presets.',
   totalTime: 'PT15S',
   supply: [{ '@type': 'HowToSupply', name: 'A JPG, PNG or WebP image (up to 20MB)' }],
   tool: [{ '@type': 'HowToTool', name: 'QuickToolify Image Resizer', url: TOOL }],
@@ -115,7 +115,7 @@ export default function ImageResizerPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="Image Resizer"
-          subtitle="Resize Images Online Free — JPG, PNG, WebP to Any Size Instantly."
+          subtitle="Resize Images Online Free   –   JPG, PNG, WebP to Any Size Instantly."
           description="Resize in pixels, cm or inches. 30+ social media presets. Aspect ratio lock. Target file size 50KB-1MB. No signup, no watermark. 100% free."
           rating={4.9}
           reviews="15.7K+ Reviews"
@@ -139,7 +139,7 @@ export default function ImageResizerPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Target KB</span><span className="j2p-stat-lbl">Exact File Size</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private   –   No Upload</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
@@ -147,14 +147,14 @@ export default function ImageResizerPage() {
         {/* Rich SEO Content */}
         <section className="j2p-seo-section" aria-label="About Image Resizing">
           <div className="j2p-seo-content">
-            <h2 id="about">Image Resizer — Resize Images Online Free for Any Purpose</h2>
+            <h2 id="about">Image Resizer   –   Resize Images Online Free for Any Purpose</h2>
             <p>
               QuickToolify&apos;s <strong>free image resizer</strong> lets you resize any JPG, PNG or WebP image to exact pixel dimensions,
-              centimetres or inches — entirely in your browser. No software, no signup, no watermark. With <strong>30+ social media presets</strong>,
+              centimetres or inches   –   entirely in your browser. No software, no signup, no watermark. With <strong>30+ social media presets</strong>,
               aspect ratio lock and target file size control, it&apos;s the most powerful free image resizer available.
             </p>
 
-            <h3 id="social">Social Media Image Size Guide — Resize for Every Platform</h3>
+            <h3 id="social">Social Media Image Size Guide   –   Resize for Every Platform</h3>
             <div className="j2p-usecases-grid">
               {[
                 { icon: '📸', title: 'Instagram', description: 'Post: 1080×1080 · Story: 1080×1920 · Portrait: 1080×1350 · Landscape: 1080×608' },
@@ -171,14 +171,14 @@ export default function ImageResizerPage() {
               ))}
             </div>
 
-            <h3 id="target">Resize Image to Specific File Size — 50KB, 100KB, 200KB, 1MB</h3>
+            <h3 id="target">Resize Image to Specific File Size   –   50KB, 100KB, 200KB, 1MB</h3>
             <p>
               Need to <strong>resize image to 50KB</strong> for a government form? Or <strong>100KB</strong> for a job portal?
-              Use the Export Settings <strong>Target File Size</strong> feature — enter your KB or MB limit and our algorithm
+              Use the Export Settings <strong>Target File Size</strong> feature   –   enter your KB or MB limit and our algorithm
               automatically adjusts quality to meet your exact target. Works on JPG and WebP output formats.
             </p>
 
-            <h3 id="competitor">Best Free Image Resizer — How We Compare</h3>
+            <h3 id="competitor">Best Free Image Resizer   –   How We Compare</h3>
             <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
@@ -206,10 +206,10 @@ export default function ImageResizerPage() {
               ))}
             </div>
 
-            <h3 id="units">Resize in Pixels, CM or Inches — For Print &amp; Web</h3>
+            <h3 id="units">Resize in Pixels, CM or Inches   –   For Print &amp; Web</h3>
             <p>
               Toggle between <strong>pixels</strong> (for screens and web), <strong>centimetres</strong> (for print design at 300 DPI)
-              and <strong>inches</strong> (for US-standard print sizes). Our tool converts units automatically — just switch and type.
+              and <strong>inches</strong> (for US-standard print sizes). Our tool converts units automatically   –   just switch and type.
               Combine with our <Link href="/tools/image-compressor" className="j2p-inline-link">Image Compressor</Link> to get the perfect
               dimensions AND file size.
             </p>
@@ -218,7 +218,7 @@ export default function ImageResizerPage() {
 
         <HowItWorks
           title="How to Resize Image Online in 3 Steps"
-          subtitle="Fastest free image resizer — pixel-perfect results in seconds"
+          subtitle="Fastest free image resizer   –   pixel-perfect results in seconds"
           steps={[
             { number: '1', title: 'Upload Image', description: 'Upload JPG, PNG or WebP image up to 20MB. Drag & drop or click to browse.' },
             { number: '2', title: 'Set Dimensions', description: 'Enter width & height in px/cm/inch, choose a social media preset, or set percentage scale.' },
@@ -247,23 +247,23 @@ export default function ImageResizerPage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions — Image Resizer"
+          title="Frequently Asked Questions   –   Image Resizer"
           subtitle="Everything about resizing images online free"
           faqs={[
-            { question: 'How to resize an image online for free?', answer: 'Upload your image, set desired width and height in pixels, then click Resize Image. Download instantly — 100% free, no signup, no watermark.' },
+            { question: 'How to resize an image online for free?', answer: 'Upload your image, set desired width and height in pixels, then click Resize Image. Download instantly   –   100% free, no signup, no watermark.' },
             { question: 'How to resize image to 50KB or 100KB?', answer: 'Use Target File Size in Export Settings. Enter 50 or 100 in KB. Our algorithm automatically adjusts compression to hit your exact target size.' },
-            { question: 'How to resize image for Instagram?', answer: 'Use Social Media Presets tab → Instagram. Square Post (1080×1080), Portrait (1080×1350), Story (1080×1920) — all available in one click.' },
+            { question: 'How to resize image for Instagram?', answer: 'Use Social Media Presets tab → Instagram. Square Post (1080×1080), Portrait (1080×1350), Story (1080×1920)   –   all available in one click.' },
             { question: 'Can I resize image in cm or inches?', answer: 'Yes! Switch unit dropdown from px to cm or inch. Enter dimensions in centimetres or inches for print-ready output.' },
             { question: 'Will resizing reduce image quality?', answer: 'No. Our bicubic interpolation maintains sharpness. You also control quality percentage in Export Settings for full control.' },
             { question: 'How to resize for Facebook, YouTube, LinkedIn?', answer: 'Social Media Presets tab has 30+ presets: Facebook Cover (851×315), YouTube Thumbnail (1280×720), LinkedIn Cover (1584×396) and many more.' },
             { question: 'Is there a file size limit?', answer: 'You can upload images up to 20MB. No limit on how many images you can resize.' },
-            { question: 'Are my images uploaded to a server?', answer: 'No. All resizing happens in your browser. Your image never leaves your device — 100% private, GDPR compliant.' },
+            { question: 'Are my images uploaded to a server?', answer: 'No. All resizing happens in your browser. Your image never leaves your device   –   100% private, GDPR compliant.' },
           ]}
         />
 
         <CTABanner
           title="Explore 211+ Free AI-Powered Tools"
-          subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges — just instant results."
+          subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges   –   just instant results."
           ctaText="Explore All Free Tools"
           ctaHref="/"
         />

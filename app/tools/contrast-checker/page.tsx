@@ -9,7 +9,7 @@ import RelatedTools from '@/components/RelatedTools'
 import CTABanner from '@/components/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Free WCAG Color Contrast Checker - Accessibility Compliance Tool',
+  title: 'Free WCAG Color Contrast Checker - Accessibility Complian... | QuickToolify',
   description: 'Check color contrast ratio for WCAG compliance. Ensure your website meets AA and AAA accessibility standards instantly.',
   keywords: 'color contrast checker, wcag compliance, accessibility checker, color contrast ratio, wcag aa aaa',
   openGraph: {
@@ -125,7 +125,7 @@ export default function Page() {
 
       <SimpleAdSlots position="middle" />
       <HowItWorks steps={howItWorksSteps} />
-      <FAQ title="Color Contrast — FAQ" subtitle="Common questions" faqs={faqItems} />
+      <FAQ title="Color Contrast   –   FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Color Picker', description: 'Pick and analyze colors', slug: 'color-picker' }, { name: 'RGB to Hex', description: 'Convert RGB to HEX', slug: 'rgb-to-hex' }]} />
       <CTABanner title="Make Your Website Accessible" subtitle="Check color contrast and ensure WCAG compliance instantly!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>
