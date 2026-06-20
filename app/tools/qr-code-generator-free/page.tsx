@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import QRCodeGeneratorClient from './qrcodegeneratorclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'QR Code Generator - Create Free QR Codes Online',

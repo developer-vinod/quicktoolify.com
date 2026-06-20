@@ -3,6 +3,8 @@ import YAMLToJSONConverterClient from './YAMLToJSONConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'YAML to JSON Converter | Convert YAML Online',
@@ -87,6 +89,7 @@ export default function YAMLToJSONConverterPage() {
         subtitle="Convert YAML configs to JSON"
         description="Convert YAML configuration syntax into JSON format. Ideal for developers working with APIs, cloud configs, and data transformation."
       />
+        <SimpleAdSlots position="top" />
 
       <YAMLToJSONConverterClient />
 

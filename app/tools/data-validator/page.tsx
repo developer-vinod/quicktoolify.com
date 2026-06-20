@@ -26,6 +26,7 @@ export default function DataValidator() {
         iconColor="#16a34a"
         slug="data-validator"
       />
+        <SimpleAdSlots position="top" />
       
       <DataValidatorClient />
 
@@ -61,6 +62,8 @@ export default function DataValidator() {
         <div className="jf-faq-item">
           <h3>What happens with invalid data?</h3>
           <p>Invalid records are flagged in the report but not deleted. You can review and fix them before importing into your system.</p>
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
         </div>
 
         <div className="jf-faq-item">

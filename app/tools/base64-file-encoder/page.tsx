@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import Base64FileEncoderClient from './base64-file-encoderClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'Base64 File Encoder - Free Online Tool | QuickToolify',

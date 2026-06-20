@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import DuplicateFileFinderClient from "@/components/DuplicateFileFinderClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Duplicate File Finder - Find Duplicate Files",
@@ -26,6 +28,7 @@ export default function DuplicateFileFinder() {
         iconColor="#f59e0b"
         slug="duplicate-file-finder"
       />
+        <SimpleAdSlots position="top" />
       
       <DuplicateFileFinderClient />
 

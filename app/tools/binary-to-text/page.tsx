@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/binary-to-text`;
@@ -50,6 +51,7 @@ const relatedTools = [
 export default function BinaryToTextPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="converter-tools">
         <ToolHeader slug="binary-to-text" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" title="Binary to Text Converter" subtitle="Convert Binary Code to Text or Text to Binary   –   Free Online" description="Convert binary code (0s and 1s) to readable text or convert text to binary. 8-bit ASCII encoding. Instant error detection. Free, no signup." rating={4.7} reviews="7.3K+ Reviews" />

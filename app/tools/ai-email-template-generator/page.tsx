@@ -5,6 +5,7 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import AIEmailTemplateClient from './aiemailtemplateClient'
 import FAQ from '@/components/FAQ'
 import RelatedTools from '@/components/RelatedTools'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'AI Email Template Generator - Professional Emails',

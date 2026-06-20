@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import WebsiteDowntimeClient from './websitedowntimeclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Website Downtime Detector - Check if Site is Down',

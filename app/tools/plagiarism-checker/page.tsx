@@ -5,6 +5,7 @@ import PlagiarismCheckerClient from './PlagiarismCheckerClient';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/plagiarism-checker`;
@@ -61,6 +62,7 @@ const schemas = [
 export default function PlagiarismCheckerPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((schema, index) => (
         <script
           key={index}

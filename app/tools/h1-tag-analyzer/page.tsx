@@ -5,6 +5,7 @@ import H1TagAnalyzerClient from './H1TagAnalyzerClient';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/h1-tag-analyzer`;
@@ -78,6 +79,7 @@ const schemas = [
 export default function H1TagAnalyzerPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((schema, index) => (
         <script
           key={index}

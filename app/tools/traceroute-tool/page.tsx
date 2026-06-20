@@ -3,6 +3,8 @@ import TracerouteToolClient from './TracerouteToolClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'Traceroute Tool | Trace Network Path Online',
@@ -58,6 +60,7 @@ export default function TracerouteToolPage() {
           subtitle="Trace network route to host"
           description="Trace the network path packets take to reach a destination. Analyze hops, latency, and identify routing issues instantly."
         />
+        <SimpleAdSlots position="top" />
       <TracerouteToolClient />
       <section className="tool-features">
         <h2>Features</h2>

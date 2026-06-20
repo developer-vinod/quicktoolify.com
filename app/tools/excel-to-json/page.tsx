@@ -8,6 +8,7 @@ import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/excel-to-json`
@@ -28,6 +29,7 @@ const appSchema = {
 export default function ExcelToJsonPage() {
   return (
     <>
+      <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <ToolLayout activeCategorySlug="excel-tools">
         <ToolHeader title="Excel to JSON Converter" subtitle="Convert XLSX & CSV to JSON instantly in your browser" description="Convert Excel spreadsheets to JSON arrays. No upload, instant download." category="Excel Tools" categorySlug="excel-tools" slug="excel-to-json" iconBg="#dcfce7" iconColor="#16a34a" />

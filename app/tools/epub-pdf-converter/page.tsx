@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/epub-pdf-converter`
@@ -43,6 +44,7 @@ const appSchema = {
 export default function EpubPdfConverterPage() {
   return (
     <>
+      <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
 
       <ToolLayout activeCategorySlug="file-converters">

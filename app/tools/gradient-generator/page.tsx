@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import GradientGeneratorClient from "@/components/GradientGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Gradient Generator - Create CSS Gradients",
@@ -26,6 +28,7 @@ export default function GradientGenerator() {
         iconColor="#f59e0b"
         slug="gradient-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <GradientGeneratorClient />
 

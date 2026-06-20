@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import BusinessDaysCalculatorClient from "@/components/BusinessDaysCalculatorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Business Days Calculator - Count Working Days",
@@ -26,6 +28,7 @@ export default function BusinessDaysCalculator() {
         iconColor="#ef4444"
         slug="business-days-calculator"
       />
+        <SimpleAdSlots position="top" />
       
       <BusinessDaysCalculatorClient />
 

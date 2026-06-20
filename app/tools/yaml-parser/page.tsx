@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import YAMLParserClient from './yamlparserclient';
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'YAML Parser & Validator | Free Online Tool',
@@ -24,6 +25,7 @@ const schema = {
 export default function YAMLParserPage() {
   return (
     <>
+      <GlobalAds />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

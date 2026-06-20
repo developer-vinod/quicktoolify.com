@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import ExcelTextExtractorClient from "@/components/ExcelTextExtractorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Excel Text Extractor - Extract Text from Cells",
@@ -26,6 +28,7 @@ export default function ExcelTextExtractor() {
         iconColor="#16a34a"
         slug="excel-text-extractor"
       />
+        <SimpleAdSlots position="top" />
       
       <ExcelTextExtractorClient />
 

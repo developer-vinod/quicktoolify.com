@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import DocumentMergerClient from "@/components/DocumentMergerClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Document Merger - Merge PDF, DOCX, and TXT Files",
@@ -26,6 +28,7 @@ export default function DocumentMerger() {
         iconColor="#f59e0b"
         slug="document-merger"
       />
+        <SimpleAdSlots position="top" />
       
       <DocumentMergerClient />
 

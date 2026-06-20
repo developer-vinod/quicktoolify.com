@@ -3,6 +3,8 @@ import PortScannerClient from './PortScannerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'Port Scanner | Check Open Ports Online',
@@ -58,6 +60,7 @@ export default function PortScannerPage() {
           subtitle="Scan open TCP/UDP ports"
         description="Scan network ports to check which services are running. Identify open ports and running services on any host or IP address."
       />
+        <SimpleAdSlots position="top" />
       <PortScannerClient />
       <section className="tool-features">
         <h2>Features</h2>

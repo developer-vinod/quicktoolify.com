@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import RandomTeamGeneratorClient from "@/components/RandomTeamGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Random Team Generator - Create Random Teams",
@@ -26,6 +28,7 @@ export default function RandomTeamGenerator() {
         iconColor="#a855f7"
         slug="random-team-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <RandomTeamGeneratorClient />
 

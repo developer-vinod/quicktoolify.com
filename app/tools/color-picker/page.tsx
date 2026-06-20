@@ -7,6 +7,7 @@ import HowItWorks from '@/components/HowItWorks'
 import FAQ from '@/components/FAQ'
 import RelatedTools from '@/components/RelatedTools'
 import CTABanner from '@/components/CTABanner'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Free Online Color Picker - HEX, RGB, HSL Color Tool',

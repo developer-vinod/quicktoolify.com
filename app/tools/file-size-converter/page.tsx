@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import FileSizeConverterClient from './file-size-converterClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'File Size Converter - Free Online Tool | QuickToolify',

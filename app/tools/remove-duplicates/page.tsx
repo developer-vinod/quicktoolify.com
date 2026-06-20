@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/remove-duplicates`;
@@ -50,6 +51,7 @@ const relatedTools = [
 export default function RemoveDuplicatesPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">
         <ToolHeader slug="remove-duplicates" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Remove Duplicate Lines" subtitle="Remove Duplicate Lines from Text Instantly   –   Free Online" description="Paste any text and instantly remove all duplicate lines. Options for case sensitivity, trim whitespace, sort output, and remove empty lines. Free, no signup." rating={4.8} reviews="6.2K+ Reviews" />

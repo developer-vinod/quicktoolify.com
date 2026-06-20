@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import WorldClockClient from "@/components/WorldClockClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "World Clock - Display Time Across Timezones",
@@ -26,6 +28,7 @@ export default function WorldClock() {
         iconColor="#ef4444"
         slug="world-clock"
       />
+        <SimpleAdSlots position="top" />
       
       <WorldClockClient />
 

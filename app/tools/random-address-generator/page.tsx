@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import RandomAddressGeneratorClient from "@/components/RandomAddressGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Random Address Generator - Generate Fake Addresses",
@@ -26,6 +28,7 @@ export default function RandomAddressGenerator() {
         iconColor="#a855f7"
         slug="random-address-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <RandomAddressGeneratorClient />
 

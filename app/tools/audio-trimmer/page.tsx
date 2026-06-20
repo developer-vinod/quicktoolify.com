@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/audio-trimmer`;
@@ -88,6 +89,7 @@ const relatedTools = [
 export default function AudioTrimmerPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}

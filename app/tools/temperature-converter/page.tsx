@@ -3,6 +3,8 @@ import TemperatureConverterClient from './TemperatureConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'Temperature Converter | Celsius Fahrenheit Kelvin',
@@ -87,6 +89,7 @@ export default function TemperatureConverterPage() {
         subtitle="Celsius, Fahrenheit & Kelvin"
         description="Convert between Celsius (°C), Fahrenheit (°F), and Kelvin (K) instantly. Essential for scientists, students, travelers, and weather enthusiasts."
       />
+        <SimpleAdSlots position="top" />
 
       <TemperatureConverterClient />
 

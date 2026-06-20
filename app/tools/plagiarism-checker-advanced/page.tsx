@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import PlagiarismCheckerClient from './plagiarismcheckerclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Plagiarism Checker - Detect Copy & Original Content',

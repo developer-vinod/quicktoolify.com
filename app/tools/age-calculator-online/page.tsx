@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import AgeCalculatorClient from './agecalculatorclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Age Calculator - Calculate Age in Years, Months & Days',

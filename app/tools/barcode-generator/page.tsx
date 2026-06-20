@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import BarcodeGeneratorClient from "@/components/BarcodeGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Barcode Generator - Generate Barcodes",
@@ -26,6 +28,7 @@ export default function BarcodeGenerator() {
         iconColor="#f59e0b"
         slug="barcode-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <BarcodeGeneratorClient />
 

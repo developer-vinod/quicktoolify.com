@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/mp4-to-gif`
@@ -43,6 +44,7 @@ const appSchema = {
 export default function Mp4ToGifPage() {
   return (
     <>
+      <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
 
       <ToolLayout activeCategorySlug="video-tools">

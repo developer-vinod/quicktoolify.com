@@ -3,6 +3,8 @@ import IPWHOISLookupClient from './IPWHOISLookupClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'IP WHOIS Lookup | Domain Ownership Checker',
@@ -58,6 +60,7 @@ export default function IPWHOISLookupPage() {
         subtitle="Domain & IP WHOIS information"
         description="Look up domain ownership, registrar information, and nameservers. Check WHOIS records for any domain or IP address instantly."
       />
+        <SimpleAdSlots position="top" />
       <IPWHOISLookupClient />
       <section className="tool-features">
         <h2>Features</h2>

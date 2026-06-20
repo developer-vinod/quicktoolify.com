@@ -3,6 +3,7 @@ import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import AISalesColorClient from './aisalescopyclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'AI Sales Copy Generator - Persuasive Content',

@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import PDFToExcelConverterClient from "@/components/PDFToExcelConverterClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "PDF to Excel Converter - Extract Tables from PDF",
@@ -26,6 +28,7 @@ export default function PDFToExcelConverter() {
         iconColor="#16a34a"
         slug="pdf-to-excel-converter"
       />
+        <SimpleAdSlots position="top" />
       
       <PDFToExcelConverterClient />
 

@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import PortScannerClient from './portscannerClient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Port Scanner Online - Check Open Ports',

@@ -3,6 +3,8 @@ import RomanNumeralConverterClient from './RomanNumeralConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'Roman Numeral Converter | Convert to Arabic Numbers',
@@ -87,6 +89,7 @@ export default function RomanNumeralConverterPage() {
         subtitle="Roman ↔ Arabic numbers"
         description="Easily convert between Roman numerals and Arabic numbers (1-3999). Perfect for historical dates, book chapters, and academic writing."
       />
+        <SimpleAdSlots position="top" />
 
       <RomanNumeralConverterClient />
 

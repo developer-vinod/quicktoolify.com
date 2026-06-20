@@ -3,6 +3,8 @@ import VideoReverserClient from './VideoReverserClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Video Reverser | Reverse Video Online Free',
@@ -49,6 +51,7 @@ export default function VideoReverserPage() {
         category="Video Tools"
         categorySlug="video-tools"
       />
+        <SimpleAdSlots position="top" />
       <VideoReverserClient />
       <FAQ faqList={faqs} />
     </ToolLayout>

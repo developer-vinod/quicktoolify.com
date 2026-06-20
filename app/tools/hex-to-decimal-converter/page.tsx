@@ -3,6 +3,8 @@ import HexToDecimalConverterClient from './HexToDecimalConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 
 export const metadata: Metadata = {
@@ -88,6 +90,7 @@ export default function HexToDecimalConverterPage() {
         subtitle="Hexadecimal ↔ Decimal conversion"
         description="Convert hexadecimal (base-16) numbers to decimal (base-10) format. Essential for programmers, web developers, and tech professionals."
       />
+        <SimpleAdSlots position="top" />
 
       <HexToDecimalConverterClient />
 

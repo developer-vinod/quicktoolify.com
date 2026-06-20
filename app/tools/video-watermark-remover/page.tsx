@@ -3,6 +3,8 @@ import VideoWatermarkRemoverClient from './VideoWatermarkRemoverClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Video Watermark Remover | Remove Logos & Text',
@@ -47,6 +49,7 @@ export default function VideoWatermarkRemoverPage() {
         subtitle="Remove watermarks from videos"
         description="Remove watermarks, logos, and text overlays from videos. AI-powered removal with inpainting technology. Create watermark-free videos."
       />
+        <SimpleAdSlots position="top" />
       <VideoWatermarkRemoverClient />
       <section className="tool-features">
         <h2>Features</h2>

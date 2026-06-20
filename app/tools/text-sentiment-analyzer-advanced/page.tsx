@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import TextSentimentClient from './textsentimentclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Text Sentiment Analyzer - Analyze Emotions in Text',

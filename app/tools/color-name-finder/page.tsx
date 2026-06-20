@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import ColorNameFinderClient from "@/components/ColorNameFinderClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Color Name Finder - Find Color Names",
@@ -26,6 +28,7 @@ export default function ColorNameFinder() {
         iconColor="#f59e0b"
         slug="color-name-finder"
       />
+        <SimpleAdSlots position="top" />
       
       <ColorNameFinderClient />
 

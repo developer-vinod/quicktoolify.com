@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import ColorPaletteExtractorClient from './color-palette-extractorClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'Color Palette Extractor - Free Online Tool | QuickToolify',

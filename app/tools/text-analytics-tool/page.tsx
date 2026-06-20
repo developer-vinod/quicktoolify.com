@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import TextAnalyticsToolClient from './text-analytics-toolClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'Text Analytics Tool - Free Online Tool | QuickToolify',

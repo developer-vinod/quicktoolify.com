@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import RandomNameGeneratorClient from './randomnamegeneratorclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Random Name Generator - Generate Names Instantly',

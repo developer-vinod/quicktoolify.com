@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import RandomColorClient from './randomcolorclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Random Color Generator - Get Random Colors',

@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import ColorAccessibilityCheckerClient from "@/components/ColorAccessibilityCheckerClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Color Accessibility Checker - Check WCAG Contrast",
@@ -26,6 +28,7 @@ export default function ColorAccessibilityChecker() {
         iconColor="#f59e0b"
         slug="color-accessibility-checker"
       />
+        <SimpleAdSlots position="top" />
       
       <ColorAccessibilityCheckerClient />
 

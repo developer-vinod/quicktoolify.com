@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import VideoToMP3Client from './videomp3client'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Video to MP3 Converter - Extract Audio from Video',

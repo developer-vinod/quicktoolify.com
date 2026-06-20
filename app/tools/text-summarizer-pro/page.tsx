@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import TextSummarizerProClient from './text-summarizer-proClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'Text Summarizer Pro - Summarize Text with Compression Ratio | QuickToolify',

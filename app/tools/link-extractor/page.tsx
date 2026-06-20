@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import LinkExtractorClient from './link-extractorClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'Link Extractor - Free Online Tool | QuickToolify',

@@ -9,6 +9,7 @@ import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import Link from 'next/link'
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/jpg-to-png`
@@ -208,6 +209,7 @@ const breadcrumbSchema = {
 export default function JpgToPngPage() {
   return (
     <>
+      <GlobalAds />
       {/* Structured Data */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />

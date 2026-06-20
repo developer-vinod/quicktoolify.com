@@ -10,6 +10,7 @@ import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import StickySkyscraper from '@/components/StickySkyscraper'
 import Link from 'next/link'
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/pdf-to-word-converter`
@@ -233,6 +234,7 @@ const webPageSchema = {
 export default function PDFToWordConverterPage() {
   return (
     <>
+      <GlobalAds />
       {/* Structured Data   –   multiple schemas = max SERP visibility */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />

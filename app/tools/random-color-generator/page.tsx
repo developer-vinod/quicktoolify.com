@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import RandomColorGeneratorClient from "@/components/RandomColorGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Random Color Generator - Generate Random Colors",
@@ -26,6 +28,7 @@ export default function RandomColorGenerator() {
         iconColor="#a855f7"
         slug="random-color-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <RandomColorGeneratorClient />
 

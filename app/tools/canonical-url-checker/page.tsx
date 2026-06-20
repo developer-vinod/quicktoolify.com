@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/canonical-url-checker`;
@@ -60,6 +61,7 @@ const schemas = [
 export default function CanonicalUrlCheckerPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}

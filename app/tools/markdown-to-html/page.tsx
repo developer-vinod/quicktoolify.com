@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import MarkdownToHtmlClient from './markdown-to-htmlClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'Markdown to HTML - Free Online Tool | QuickToolify',

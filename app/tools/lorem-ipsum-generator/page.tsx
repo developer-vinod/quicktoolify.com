@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/lorem-ipsum-generator`;
@@ -50,6 +51,7 @@ const relatedTools = [
 export default function LoremIpsumPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">
         <ToolHeader slug="lorem-ipsum-generator" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Lorem Ipsum Generator" subtitle="Generate Placeholder Text Instantly   –   Free Online" description="Generate lorem ipsum placeholder text in paragraphs, sentences, words or exact bytes. Classic 'Lorem ipsum...' start option included. Free, instant, no signup." rating={4.9} reviews="9.6K+ Reviews" />

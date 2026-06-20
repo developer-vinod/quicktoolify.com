@@ -5,6 +5,7 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import AIProductDescriptionClient from './aiproductdescriptionclient'
 import FAQ from '@/components/FAQ'
 import RelatedTools from '@/components/RelatedTools'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'AI Product Description Writer - E-commerce Descriptions',

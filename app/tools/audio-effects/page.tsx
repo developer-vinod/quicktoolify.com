@@ -3,6 +3,8 @@ import AudioEffectsClient from './AudioEffectsClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Audio Effects Tool | Apply Reverb, Echo & More',
@@ -49,6 +51,7 @@ export default function AudioEffectsPage() {
         category="Audio Tools"
         categorySlug="audio-tools"
       />
+        <SimpleAdSlots position="top" />
       <AudioEffectsClient />
       <FAQ faqList={faqs} />
     </ToolLayout>

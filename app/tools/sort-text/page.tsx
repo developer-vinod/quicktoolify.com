@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/sort-text`;
@@ -50,6 +51,7 @@ const relatedTools = [
 export default function SortTextPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">
         <ToolHeader slug="sort-text" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Sort Text Alphabetically" subtitle="Sort Lines A to Z, Z to A, by Length or Shuffle   –   Free Online" description="Sort lines A→Z, Z→A, by length, reverse, or shuffle randomly. Options for case sensitivity and duplicate removal. Free, instant, no signup." rating={4.8} reviews="5.2K+ Reviews" />

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import CSSFormatterClient from './cssformatterclient';
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'CSS Formatter & Validator | Free Online Tool',
@@ -24,6 +25,7 @@ const schema = {
 export default function CSSFormatterPage() {
   return (
     <>
+      <GlobalAds />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

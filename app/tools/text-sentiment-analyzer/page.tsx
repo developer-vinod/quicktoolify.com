@@ -5,6 +5,7 @@ import TextSentimentAnalyzerClient from './TextSentimentAnalyzerClient';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/text-sentiment-analyzer`;
@@ -67,6 +68,7 @@ const schemas = [
 export default function TextSentimentAnalyzerPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((schema, index) => (
         <script
           key={index}

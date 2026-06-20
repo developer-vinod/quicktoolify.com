@@ -3,6 +3,8 @@ import URLStatusBatchCheckerClient from './URLStatusBatchCheckerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'URL Status Batch Checker | Check Multiple URLs',
@@ -58,6 +60,7 @@ export default function URLStatusBatchCheckerPage() {
           subtitle="Bulk HTTP status checks"
           description="Check HTTP status and uptime for multiple URLs simultaneously. Perfect for monitoring websites, validating links, and bulk verification."
         />
+        <SimpleAdSlots position="top" />
       <URLStatusBatchCheckerClient />
       <section className="tool-features">
         <h2>Features</h2>

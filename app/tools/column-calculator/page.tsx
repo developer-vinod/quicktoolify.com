@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import ColumnCalculatorClient from "@/components/ColumnCalculatorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Column Calculator - Calculate Sum, Average, Min, Max",
@@ -26,6 +28,7 @@ export default function ColumnCalculator() {
         iconColor="#16a34a"
         slug="column-calculator"
       />
+        <SimpleAdSlots position="top" />
       
       <ColumnCalculatorClient />
 

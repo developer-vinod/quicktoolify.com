@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import AttendanceCalculatorClient from "@/components/AttendanceCalculatorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Attendance Calculator - Track Attendance Percentage",
@@ -26,6 +28,7 @@ export default function AttendanceCalculator() {
         iconColor="#ef4444"
         slug="attendance-calculator"
       />
+        <SimpleAdSlots position="top" />
       
       <AttendanceCalculatorClient />
 

@@ -26,6 +26,7 @@ export default function RandomEmailGenerator() {
         iconColor="#a855f7"
         slug="random-email-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <RandomEmailGeneratorClient />
 
@@ -66,6 +67,8 @@ export default function RandomEmailGenerator() {
         <div className="jf-faq-item">
           <h3>Can I copy all emails at once?</h3>
           <p>Yes! The "Copy All Emails" button copies all generated emails to your clipboard, separated by newlines for easy import into testing tools.</p>
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
         </div>
       </div>
     </div>

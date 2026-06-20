@@ -3,6 +3,8 @@ import AudioNormalizerClient from './AudioNormalizerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Audio Normalizer | Adjust Audio Levels',
@@ -52,6 +54,7 @@ export default function AudioNormalizerPage() {
         iconBg="#fce7f3"
         iconColor="#ec4899"
       />
+        <SimpleAdSlots position="top" />
       <AudioNormalizerClient />
       <section className="tool-features">
         <h2>Features</h2>

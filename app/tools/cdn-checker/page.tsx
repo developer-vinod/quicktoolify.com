@@ -3,6 +3,8 @@ import CDNCheckerClient from './CDNCheckerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'CDN Checker | Detect Content Delivery Network',
@@ -58,6 +60,7 @@ export default function CDNCheckerPage() {
         subtitle="Detect CDN provider"
         description="Identify which content delivery network a website is using. Detect Cloudflare, AWS CloudFront, Fastly, Akamai, and more CDN providers."
       />
+        <SimpleAdSlots position="top" />
       <CDNCheckerClient />
       <section className="tool-features">
         <h2>Features</h2>

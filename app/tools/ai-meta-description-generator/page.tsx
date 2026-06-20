@@ -5,6 +5,7 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import AIMetaDescriptionGeneratorClient from './aimetadescriptiongeneratorclient'
 import FAQ from '@/components/FAQ'
 import RelatedTools from '@/components/RelatedTools'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'AI Meta Description Generator - SEO Descriptions',

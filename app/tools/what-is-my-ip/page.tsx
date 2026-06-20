@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/what-is-my-ip`;
@@ -42,6 +43,7 @@ const schemas = [
 export default function WhatIsMyIpPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="web-tools">
         <ToolHeader slug="what-is-my-ip" title="What is My IP Address?" subtitle="Find Your Public IP Address, Location, ISP & Timezone Instantly" description="Instantly detect your public IP address with city, country, ISP/organization, timezone and GPS coordinates. Free, no signup needed." rating={4.9} reviews="21.5K+ Reviews" category="Web Tools" categorySlug="web-tools" iconBg="#dbeafe" iconColor="#3b82f6" />

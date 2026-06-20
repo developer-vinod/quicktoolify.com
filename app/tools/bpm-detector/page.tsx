@@ -3,6 +3,8 @@ import BPMDetectorClient from './BPMDetectorClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'BPM Detector | Detect Song Tempo Online',
@@ -52,6 +54,7 @@ export default function BPMDetectorPage() {
         iconBg="#fce7f3"
         iconColor="#ec4899"
       />
+        <SimpleAdSlots position="top" />
       <BPMDetectorClient />
       <section className="tool-features">
         <h2>Features</h2>

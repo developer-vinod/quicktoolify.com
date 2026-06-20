@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import AudioFadeEffectsClient from './audio-fade-effectsClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'Audio Fade In/Out - Free Online Tool | QuickToolify',

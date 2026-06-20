@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import RandomStringGeneratorClient from "@/components/RandomStringGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Random String Generator - Generate Random Strings",
@@ -26,6 +28,7 @@ export default function RandomStringGenerator() {
         iconColor="#a855f7"
         slug="random-string-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <RandomStringGeneratorClient />
 

@@ -3,6 +3,8 @@ import PitchShifterClient from './PitchShifterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Pitch Shifter | Change Audio Pitch Online',
@@ -52,6 +54,7 @@ export default function PitchShifterPage() {
         iconBg="#fce7f3"
         iconColor="#ec4899"
       />
+        <SimpleAdSlots position="top" />
       <PitchShifterClient />
       <section className="tool-features">
         <h2>Features</h2>

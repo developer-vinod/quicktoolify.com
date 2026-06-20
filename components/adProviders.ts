@@ -1,9 +1,9 @@
 // Centralized ad provider config used across ad components
 export const CONTENT_MAX_WIDTH = 1240
 
-export type AdType = '728x90' | '300x250' | 'native' | '160x600' | 'social' | 'vignette'
+export type AdType = '728x90' | '300x250' | 'native' | '160x600' | 'social' | 'vignette' | 'inpage-push'
 
-export const AD_PROVIDERS: Record<AdType, { key?: string; src: string; width?: number; height?: number; isNative?: boolean }> = {
+export const AD_PROVIDERS: Record<AdType, { key?: string; src: string; width?: number; height?: number; isNative?: boolean; zone?: string }> = {
   '728x90': {
     key: '4f22110b23539aa8545bdc4af62dbe47',
     src: 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js',
@@ -29,8 +29,14 @@ export const AD_PROVIDERS: Record<AdType, { key?: string; src: string; width?: n
     src: 'https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js',
   },
   'vignette': {
-    // vignette provider script (different domain)
+    // vignette banner - BEST $2-8 CPM
     src: 'https://n6wxm.com/vignette.min.js',
+    zone: '9221950',
+  },
+  'inpage-push': {
+    // In-Page Push $0.5-3 CPM
+    src: 'https://nap5k.com/tag.min.js',
+    zone: '9221959',
   }
 }
 

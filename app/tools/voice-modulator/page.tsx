@@ -3,6 +3,8 @@ import VoiceModulatorClient from './VoiceModulatorClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Voice Modulator | Change Voice Pitch & Speed',
@@ -49,6 +51,7 @@ export default function VoiceModulatorPage() {
         category="Audio Tools"
         categorySlug="audio-tools"
       />
+        <SimpleAdSlots position="top" />
       <VoiceModulatorClient />
       <FAQ faqList={faqs} />
     </ToolLayout>

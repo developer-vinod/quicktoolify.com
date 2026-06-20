@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import NumberBaseConverterClient from './number-base-converterClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'Number Base Converter - Free Online Tool | QuickToolify',

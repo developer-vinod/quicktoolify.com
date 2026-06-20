@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import IPWhoisClient from './ipwhoisClient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'IP WHOIS Lookup - Find IP Information',

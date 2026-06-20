@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import PivotTableGeneratorClient from "@/components/PivotTableGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Pivot Table Generator - Create Pivot Tables",
@@ -26,6 +28,7 @@ export default function PivotTableGenerator() {
         iconColor="#16a34a"
         slug="pivot-table-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <PivotTableGeneratorClient />
 

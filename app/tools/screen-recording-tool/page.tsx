@@ -3,6 +3,8 @@ import ScreenRecordingToolClient from './ScreenRecordingToolClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Screen Recording Tool | Capture Screen Online',
@@ -47,6 +49,7 @@ export default function ScreenRecordingToolPage() {
         subtitle="Record screen and audio"
         description="Record your screen with optional audio. Create tutorials, demos, presentations, and gameplay videos. Browser-based recording tool."
       />
+        <SimpleAdSlots position="top" />
       <ScreenRecordingToolClient />
       <section className="tool-features">
         <h2>Features</h2>

@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/hash-generator`
@@ -54,6 +55,7 @@ const schemas = [
 export default function HashGeneratorPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="developer-tools">
         <ToolHeader title="Hash Generator" subtitle="Generate MD5, SHA-1, SHA-256 & SHA-512 Hashes Online Free" description="Hash any text instantly. All 4 algorithms at once. Real-time results, 100% browser-based, no signup." rating={4.9} reviews="6.8K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="hash-generator" iconBg="#e0e7ff" iconColor="#4f46e5" />

@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import EpochConverterClient from "@/components/EpochConverterClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Epoch Converter - Convert Unix Timestamps",
@@ -26,6 +28,7 @@ export default function EpochConverter() {
         iconColor="#ef4444"
         slug="epoch-converter"
       />
+        <SimpleAdSlots position="top" />
       
       <EpochConverterClient />
 

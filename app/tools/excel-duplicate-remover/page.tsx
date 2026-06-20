@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import ExcelDuplicateRemoverClient from "@/components/ExcelDuplicateRemoverClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Excel Duplicate Remover - Remove Duplicate Rows",
@@ -26,6 +28,7 @@ export default function ExcelDuplicateRemover() {
         iconColor="#16a34a"
         slug="excel-duplicate-remover"
       />
+        <SimpleAdSlots position="top" />
       
       <ExcelDuplicateRemoverClient />
 

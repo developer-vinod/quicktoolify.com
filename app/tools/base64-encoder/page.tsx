@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/base64-encoder`;
@@ -50,6 +51,7 @@ const relatedTools = [
 export default function Base64Page() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="converter-tools">
         <ToolHeader slug="base64-encoder" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" title="Base64 Encoder / Decoder" subtitle="Encode & Decode Base64 Strings Instantly   –   Free Online" description="Encode text to Base64 or decode Base64 strings back to plain text. Supports UTF-8, Unicode, and emoji. Secure browser-based processing. Free, instant, no signup." rating={4.8} reviews="11.3K+ Reviews" />

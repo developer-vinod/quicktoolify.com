@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import QRCodeGeneratorClient from "@/components/QRCodeGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "QR Code Generator - Create QR Codes",
@@ -26,6 +28,7 @@ export default function QRCodeGenerator() {
         iconColor="#f59e0b"
         slug="qr-code-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <QRCodeGeneratorClient />
 

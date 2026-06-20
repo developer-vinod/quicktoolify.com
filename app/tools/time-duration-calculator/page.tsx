@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import TimeDurationCalculatorClient from "@/components/TimeDurationCalculatorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Time Duration Calculator - Calculate Time Difference",
@@ -26,6 +28,7 @@ export default function TimeDurationCalculator() {
         iconColor="#ef4444"
         slug="time-duration-calculator"
       />
+        <SimpleAdSlots position="top" />
       
       <TimeDurationCalculatorClient />
 

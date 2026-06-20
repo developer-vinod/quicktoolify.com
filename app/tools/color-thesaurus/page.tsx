@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import ColorThesaurusClient from "@/components/ColorThesaurusClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Color Thesaurus - Find Similar Colors",
@@ -26,6 +28,7 @@ export default function ColorThesaurus() {
         iconColor="#f59e0b"
         slug="color-thesaurus"
       />
+        <SimpleAdSlots position="top" />
       
       <ColorThesaurusClient />
 

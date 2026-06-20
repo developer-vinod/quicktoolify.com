@@ -3,6 +3,8 @@ import GIFToVideoConverterClient from './GIFToVideoConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'GIF to Video Converter | Convert GIF to MP4',
@@ -47,6 +49,7 @@ export default function GIFToVideoConverterPage() {
         subtitle="Convert GIFs to video"
         description="Convert animated GIFs to MP4, WebM, or MOV video format. Reduce file size up to 90% while preserving animation quality."
       />
+        <SimpleAdSlots position="top" />
       <GIFToVideoConverterClient />
       <section className="tool-features">
         <h2>Features</h2>

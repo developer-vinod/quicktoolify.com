@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/unix-timestamp-converter`;
@@ -42,6 +43,7 @@ const schemas = [
 export default function UnixTimestampPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="date-time-tools">
         <ToolHeader slug="unix-timestamp-converter" title="Unix Timestamp Converter" subtitle="Convert Unix Timestamp to Date/Time   –   Free Online Tool" description="Instantly convert Unix timestamps to human-readable dates in Local, UTC, ISO 8601 format. Also convert dates to timestamps. Includes live current timestamp." rating={4.9} reviews="14.8K+ Reviews" category="Date & Time Tools" categorySlug="date-time-tools" iconBg="#fee2e2" iconColor="#ef4444" />

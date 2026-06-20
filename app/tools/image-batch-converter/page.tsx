@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import ImageBatchConverterClient from "@/components/ImageBatchConverterClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Image Batch Converter - Convert Multiple Images",
@@ -26,6 +28,7 @@ export default function ImageBatchConverter() {
         iconColor="#f59e0b"
         slug="image-batch-converter"
       />
+        <SimpleAdSlots position="top" />
       
       <ImageBatchConverterClient />
 

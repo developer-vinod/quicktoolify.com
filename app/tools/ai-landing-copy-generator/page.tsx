@@ -5,6 +5,7 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import AILandingCopyGeneratorClient from './ailandingcopygeneratorclient'
 import FAQ from '@/components/FAQ'
 import RelatedTools from '@/components/RelatedTools'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'AI Landing Page Copy Generator - High Converting Headlines',

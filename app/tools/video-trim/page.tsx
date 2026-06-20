@@ -3,6 +3,8 @@ import VideoTrimClient from './VideoTrimClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Video Trim Tool | Cut & Trim Videos Online Free',
@@ -49,6 +51,7 @@ export default function VideoTrimPage() {
         category="Video Tools"
         categorySlug="video-tools"
       />
+        <SimpleAdSlots position="top" />
       <VideoTrimClient />
       <FAQ faqList={faqs} />
     </ToolLayout>

@@ -3,6 +3,8 @@ import EmailServerCheckerClient from './EmailServerCheckerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'Email Server Checker | Validate Email Hosting',
@@ -58,6 +60,7 @@ export default function EmailServerCheckerPage() {
           subtitle="Check MX & SMTP settings"
         description="Validate email addresses and check email server configuration. Verify MX records, SMTP connectivity, and domain mail hosting."
       />
+        <SimpleAdSlots position="top" />
       <EmailServerCheckerClient />
       <section className="tool-features">
         <h2>Features</h2>

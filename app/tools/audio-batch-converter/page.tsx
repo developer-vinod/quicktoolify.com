@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import AudioBatchConverterClient from "@/components/AudioBatchConverterClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Audio Batch Converter - Convert Multiple Audio Files",
@@ -26,6 +28,7 @@ export default function AudioBatchConverter() {
         iconColor="#f59e0b"
         slug="audio-batch-converter"
       />
+        <SimpleAdSlots position="top" />
       
       <AudioBatchConverterClient />
 

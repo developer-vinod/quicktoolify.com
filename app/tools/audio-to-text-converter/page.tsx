@@ -3,6 +3,8 @@ import AudioToTextConverterClient from './AudioToTextConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Audio to Text Converter | Speech Recognition',
@@ -52,6 +54,7 @@ export default function AudioToTextConverterPage() {
         iconBg="#fce7f3"
         iconColor="#ec4899"
       />
+        <SimpleAdSlots position="top" />
       <AudioToTextConverterClient />
       <section className="tool-features">
         <h2>Features</h2>

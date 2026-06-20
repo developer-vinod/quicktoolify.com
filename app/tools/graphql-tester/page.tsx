@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import GraphQLTesterClient from './graphqltesterclient';
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'GraphQL Query Tester | Test GraphQL APIs Online Free',
@@ -24,6 +25,7 @@ const schema = {
 export default function GraphQLTesterPage() {
   return (
     <>
+      <GlobalAds />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

@@ -6,6 +6,8 @@ import ToolAdSlots from '@/components/ToolAdSlots'
 import { getBrandedFilename, triggerDownload } from '@/lib/downloadUtils'
 import StickySkyscraper from '@/components/StickySkyscraper'
 import MotivationalPopup from '@/components/MotivationalPopup'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 const RELATED: Record<string, { name: string; description: string; slug: string; bg: string; color: string }[]> = {
   'image-compressor': [

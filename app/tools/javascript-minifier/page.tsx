@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import JavaScriptMinifierClient from './javascriptminifierclient';
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'JavaScript Minifier | Compress JS Code Online Free',
@@ -24,6 +25,7 @@ const schema = {
 export default function JavaScriptMinifierPage() {
   return (
     <>
+      <GlobalAds />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

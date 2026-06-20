@@ -8,6 +8,7 @@ import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/excel-formula-builder`
@@ -24,6 +25,7 @@ const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplicat
 export default function ExcelFormulaBuilderPage() {
   return (
     <>
+      <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <ToolLayout activeCategorySlug="excel-tools">
         <ToolHeader title="Excel Formula Builder" subtitle="Generate Excel formulas from plain English" description="Turn natural language into Excel formulas for faster spreadsheets." category="Excel Tools" categorySlug="excel-tools" slug="excel-formula-builder" iconBg="#dcfce7" iconColor="#16a34a" />

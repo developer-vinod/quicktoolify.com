@@ -3,6 +3,8 @@ import MP4ConverterClient from './MP4ConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'MP4 Converter | Convert Video Formats Online',
@@ -47,6 +49,7 @@ export default function MP4ConverterPage() {
         subtitle="Video format conversion"
         description="Convert video between multiple formats including MP4, WebM, MOV, AVI, MKV, and FLV. Instant format conversion online."
       />
+        <SimpleAdSlots position="top" />
       <MP4ConverterClient />
       <section className="tool-features">
         <h2>Features</h2>

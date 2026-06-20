@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import CSVToJSONClient from './csvtojsonclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'CSV to JSON Converter - Convert Data Online Free',

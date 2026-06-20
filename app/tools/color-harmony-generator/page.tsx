@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import ColorHarmonyGeneratorClient from "@/components/ColorHarmonyGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Color Harmony Generator - Generate Color Schemes",
@@ -26,6 +28,7 @@ export default function ColorHarmonyGenerator() {
         iconColor="#f59e0b"
         slug="color-harmony-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <ColorHarmonyGeneratorClient />
 

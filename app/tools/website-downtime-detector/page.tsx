@@ -3,6 +3,8 @@ import WebsiteDowntimeDetectorClient from './WebsiteDowntimeDetectorClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 export const metadata: Metadata = {
   title: 'Website Downtime Detector | Check If Site is UP',
@@ -58,6 +60,7 @@ export default function WebsiteDowntimeDetectorPage() {
           subtitle="Check website availability"
         description="Instantly check if any website is up or down. Get HTTP status codes and response information to diagnose connectivity issues."
       />
+        <SimpleAdSlots position="top" />
       <WebsiteDowntimeDetectorClient />
       <section className="tool-features">
         <h2>Features</h2>

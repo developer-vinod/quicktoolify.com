@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/random-number-generator`;
@@ -50,6 +51,7 @@ const relatedTools = [
 export default function RandomNumberPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="random-tools">
         <ToolHeader slug="random-number-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Random Number Generator" subtitle="Generate Random Numbers Free   –   Custom Range & Quantity" description="Generate random numbers between any range. Custom min/max, quantity up to 1000, no-duplicate mode, and sort option. Perfect for lotteries, giveaways, and testing." rating={4.8} reviews="14.6K+ Reviews" />

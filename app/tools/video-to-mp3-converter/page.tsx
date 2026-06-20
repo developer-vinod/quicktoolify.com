@@ -3,6 +3,8 @@ import VideoToMP3ConverterClient from './VideoToMP3ConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 
 export const metadata: Metadata = {
@@ -48,6 +50,7 @@ export default function VideoToMP3ConverterPage() {
         subtitle="Extract audio from video"
         description="Extract audio from any video and convert to MP3 format. Perfect for creating music files, podcasts, and audio extraction."
       />
+        <SimpleAdSlots position="top" />
       <VideoToMP3ConverterClient />
       <section className="tool-features">
         <h2>Features</h2>

@@ -6,6 +6,7 @@ import RemoveEmptyRowsClient from './removeemptyrowsclient'
 import HowItWorks from '@/components/HowItWorks'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/remove-empty-rows`
@@ -22,6 +23,7 @@ const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplicat
 export default function RemoveEmptyRowsPage() {
   return (
     <>
+      <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <ToolLayout activeCategorySlug="excel-tools">
         <ToolHeader title="Remove Empty Rows" subtitle="Clean CSV & Excel files by removing blank rows" description="Quickly remove empty rows so your data is analysis-ready." category="Excel Tools" categorySlug="excel-tools" slug="remove-empty-rows" iconBg="#dcfce7" iconColor="#16a34a" />

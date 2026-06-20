@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/meeting-timezone-finder`;
@@ -104,6 +105,7 @@ export default function MeetingTimeZoneFinderPage() {
   const relatedTools = (dateCategory?.tools || []).slice(0, 6).map((t: any) => ({ name: t.name, description: t.desc || '', slug: t.slug }))
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}

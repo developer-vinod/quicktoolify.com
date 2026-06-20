@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import AgeCalculatorClient from "@/components/AgeCalculatorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Age Calculator - Calculate Age in Years",
@@ -26,6 +28,7 @@ export default function AgeCalculator() {
         iconColor="#ef4444"
         slug="age-calculator"
       />
+        <SimpleAdSlots position="top" />
       
       <AgeCalculatorClient />
 

@@ -3,6 +3,7 @@ import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import AIPressReleaseClient from './aipressreleaseclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'AI Press Release Generator - Create Press Releases',

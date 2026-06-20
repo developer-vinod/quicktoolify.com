@@ -4,6 +4,7 @@ import ToolHeader from '@/components/ToolHeader'
 import MP3CutterClient from './mp3cutterclient'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'MP3 Cutter - Trim & Cut MP3 Songs Online Free',

@@ -3,6 +3,7 @@ import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import AISummarizerClient from './aisummarizerclient'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'AI Summarizer - Condense Articles & Notes',

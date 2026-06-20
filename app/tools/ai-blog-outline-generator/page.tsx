@@ -5,6 +5,7 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import AIBlogOutlineGeneratorClient from './aiblogoutlinegeneratorclient'
 import FAQ from '@/components/FAQ'
 import RelatedTools from '@/components/RelatedTools'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'AI Blog Outline Generator - SEO Blog Ideas & Structure',

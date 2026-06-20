@@ -3,6 +3,8 @@ import VideoDurationReducerClient from './VideoDurationReducerClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Video Duration Reducer | Compress Video Length',
@@ -47,6 +49,7 @@ export default function VideoDurationReducerPage() {
         subtitle="Reduce video length quickly"
         description="Reduce video length and compress video duration. Trim, speed up, or skip frames. Perfect for creating highlights and shorts."
       />
+        <SimpleAdSlots position="top" />
       <VideoDurationReducerClient />
       <section className="tool-features">
         <h2>Features</h2>

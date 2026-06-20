@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import RandomQuoteGeneratorClient from "@/components/RandomQuoteGeneratorClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Random Quote Generator - Get Inspirational Quotes",
@@ -26,6 +28,7 @@ export default function RandomQuoteGenerator() {
         iconColor="#a855f7"
         slug="random-quote-generator"
       />
+        <SimpleAdSlots position="top" />
       
       <RandomQuoteGeneratorClient />
 

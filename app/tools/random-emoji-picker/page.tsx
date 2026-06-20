@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import RandomEmojiPickerClient from "@/components/RandomEmojiPickerClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "Random Emoji Picker - Pick Random Emojis",
@@ -26,6 +28,7 @@ export default function RandomEmojiPicker() {
         iconColor="#a855f7"
         slug="random-emoji-picker"
       />
+        <SimpleAdSlots position="top" />
       
       <RandomEmojiPickerClient />
 

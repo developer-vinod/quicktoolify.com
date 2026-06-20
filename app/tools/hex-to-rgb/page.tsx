@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com';
 const TOOL = `${SITE}/tools/hex-to-rgb`;
@@ -43,6 +44,7 @@ const schemas = [
 export default function HexToRgbPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="color-tools">
         <ToolHeader slug="hex-to-rgb" title="HEX to RGB Converter" subtitle="Convert HEX Color Codes to RGB, HSL Instantly   –   Free Online" description="Enter any HEX color code and instantly get RGB, HSL values. Includes visual color picker and 15 preset colors. Perfect for web designers and developers." rating={4.9} reviews="8.6K+ Reviews" category="Color Tools" categorySlug="color-tools" iconBg="#fef3c7" iconColor="#f59e0b" />

@@ -8,6 +8,7 @@ import RelatedTools from '@/components/RelatedTools'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/regex-tester`
@@ -54,6 +55,7 @@ const schemas = [
 export default function RegexTesterPage() {
   return (
     <>
+      <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="developer-tools">
         <ToolHeader title="Regex Tester" subtitle="Test Regular Expressions Online Free   –   Real-time Match Highlighting" description="Test regex patterns with real-time highlighting. Match + Replace modes. Quick patterns for email, URL, phone, IP. No signup." rating={4.9} reviews="7.1K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="regex-tester" iconBg="#e0e7ff" iconColor="#4f46e5" />

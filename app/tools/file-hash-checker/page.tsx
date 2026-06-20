@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import ToolHeader from "@/components/ToolHeader";
 import FileHashCheckerClient from "@/components/FileHashCheckerClient";
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: "File Hash Checker - Calculate File Hashes",
@@ -26,6 +28,7 @@ export default function FileHashChecker() {
         iconColor="#f59e0b"
         slug="file-hash-checker"
       />
+        <SimpleAdSlots position="top" />
       
       <FileHashCheckerClient />
 

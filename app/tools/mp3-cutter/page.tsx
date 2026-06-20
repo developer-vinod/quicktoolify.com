@@ -3,6 +3,8 @@ import MP3CutterClient from './MP3CutterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'MP3 Cutter | Trim Audio Segments Online',
@@ -52,6 +54,7 @@ export default function MP3CutterPage() {
         iconBg="#fce7f3"
         iconColor="#ec4899"
       />
+        <SimpleAdSlots position="top" />
       <MP3CutterClient />
       <section className="tool-features">
         <h2>Features</h2>

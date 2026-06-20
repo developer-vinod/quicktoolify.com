@@ -3,6 +3,8 @@ import PodcastEditorClient from './PodcastEditorClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'Podcast Editor | Edit & Merge Podcast Audio',
@@ -52,6 +54,7 @@ export default function PodcastEditorPage() {
         iconBg="#fce7f3"
         iconColor="#ec4899"
       />
+        <SimpleAdSlots position="top" />
       <PodcastEditorClient />
       <section className="tool-features">
         <h2>Features</h2>

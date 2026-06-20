@@ -1,5 +1,7 @@
 import ToolLayout from '@/components/ToolLayout';
 import TextDiffCheckerClient from './text-diff-checkerClient';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata = {
   title: 'Text Diff Checker - Free Online Tool | QuickToolify',

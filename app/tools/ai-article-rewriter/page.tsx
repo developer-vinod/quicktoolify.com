@@ -3,6 +3,7 @@ import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import AIArticleRewriterClient from './aiarewriterclient'
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'AI Article Rewriter - Rewrite Content for Clarity',

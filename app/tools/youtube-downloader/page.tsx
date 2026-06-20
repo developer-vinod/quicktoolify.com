@@ -4,6 +4,7 @@ import ToolHeader from '../../../components/ToolHeader';
 import ToolLayout from '../../../components/ToolLayout';
 import RelatedTools from '../../../components/RelatedTools';
 import FAQ from '../../../components/FAQ';
+import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
   title: 'YouTube Video Downloader | Free HD Download MP4, 1080p, 720p',
@@ -174,6 +175,7 @@ export default function YoutubeDownloaderPage() {
 
   return (
     <>
+      <GlobalAds />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -196,6 +198,7 @@ export default function YoutubeDownloaderPage() {
           rating={4.8}
           reviews="2.8K+ Reviews"
         />
+        <SimpleAdSlots position="top" />
 
         <section className="keyword-highlight-section">
           <div className="container">

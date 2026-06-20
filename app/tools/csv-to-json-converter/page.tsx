@@ -3,6 +3,8 @@ import CSVToJSONConverterClient from './CSVToJSONConverterClient';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FAQ from '@/components/FAQ';
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
  
 
 export const metadata: Metadata = {
@@ -88,6 +90,7 @@ export default function CSVToJSONConverterPage() {
         subtitle="Convert CSV data to JSON format"
         description="Instantly convert CSV (Comma-Separated Values) data into JSON format. Perfect for data transformation, API workflows, and more."
       />
+        <SimpleAdSlots position="top" />
 
       <CSVToJSONConverterClient />
 

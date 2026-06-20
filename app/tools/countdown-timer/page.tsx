@@ -20,12 +20,15 @@ export default function CountdownTimer() {
         title="Countdown Timer" 
         subtitle="Set countdown to any date"
         description="Create a live countdown timer to track time until your important event or deadline"
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import GlobalAds from '@/components/GlobalAds'
         category="Date & Time Tools"
         categorySlug="date-time-tools"
         iconBg="#fee2e2"
         iconColor="#ef4444"
         slug="countdown-timer"
       />
+        <SimpleAdSlots position="top" />
       
       <CountdownTimerClient />
 
