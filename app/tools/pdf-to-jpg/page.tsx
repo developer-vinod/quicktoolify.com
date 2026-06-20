@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/pdf-to-jpg`
 
 export const metadata: Metadata = {
   title: 'PDF to JPG Converter   -   Convert PDF to JPG Free Online | QuickToolify',
-  description: 'Convert PDF to JPG images online FREE. Extract PDF pages as high-quality JPG  –  no signup, no watermark, 100% free. Best free PDF to JPG converter. High resolution output.',
+  description: 'Convert PDF to JPG images online FREE. Extract PDF pages as high-quality JPG   –   no signup, no watermark, 100% free. Best free PDF to JPG converter. High resolution output.',
   keywords: 'pdf to jpg, pdf to jpg free, convert pdf to jpg, pdf to jpg online, pdf to jpeg, pdf to jpg converter free, extract images from pdf, pdf to jpg high quality, pdf to jpg online no signup, pdf to image free, pdf to jpg no watermark',
   openGraph: {
     title: 'PDF to JPG Converter   -   Convert PDF to JPG Free Online | QuickToolify',
@@ -40,11 +40,11 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to convert PDF to JPG for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF to JPG. It renders pages as high-quality JPG images. Download free  –  no signup, no watermark, unlimited conversions.' } },
-    { '@type': 'Question', name: 'What resolution are the output JPG images?', acceptedAnswer: { '@type': 'Answer', text: 'PDF pages are rendered at 2x scale using pdfjs-dist for high quality output  –  approximately 150-200 DPI equivalent.' } },
-    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion runs in your browser. Your PDF never leaves your device  –  100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'How to convert PDF to JPG for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF to JPG. It renders pages as high-quality JPG images. Download free   –   no signup, no watermark, unlimited conversions.' } },
+    { '@type': 'Question', name: 'What resolution are the output JPG images?', acceptedAnswer: { '@type': 'Answer', text: 'PDF pages are rendered at 2x scale using pdfjs-dist for high quality output   –   approximately 150-200 DPI equivalent.' } },
+    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion runs in your browser. Your PDF never leaves your device   –   100% private, GDPR compliant.' } },
     { '@type': 'Question', name: 'Can I convert all pages to JPG?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! All pages of your PDF are converted to individual high-quality JPG images. Download them all instantly.' } },
-    { '@type': 'Question', name: 'What is the maximum PDF size I can convert?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PDFs up to 50MB. Unlimited conversions, completely free  –  no daily limits.' } },
+    { '@type': 'Question', name: 'What is the maximum PDF size I can convert?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PDFs up to 50MB. Unlimited conversions, completely free   –   no daily limits.' } },
     { '@type': 'Question', name: 'Is QuickToolify PDF to JPG better than Adobe Acrobat?', acceptedAnswer: { '@type': 'Answer', text: 'For free users, yes. QuickToolify is 100% free with no daily limits, no signup, and fully browser-based. Adobe Acrobat requires a paid subscription and uploads your file to their servers.' } },
     { '@type': 'Question', name: 'Can I convert PDF to JPG on mobile (Android/iPhone)?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Open quicktoolify.com/tools/pdf-to-jpg in Chrome or Safari on your phone. Upload your PDF and download the JPG images directly. No app installation needed.' } },
     { '@type': 'Question', name: 'Can I convert PDF to PNG instead of JPG?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Use our PDF to Image tool which supports both JPG and PNG output formats. PNG is great for images requiring transparency or lossless quality.' } },
@@ -58,7 +58,7 @@ const howToSchema = {
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
   step: [
     { '@type': 'HowToStep', name: 'Upload PDF File', text: 'Upload your PDF file up to 50MB. Drag & drop or click to browse. No signup needed.', url: `${TOOL}`, position: 1 },
-    { '@type': 'HowToStep', name: 'Auto Convert to JPG', text: 'PDF pages are rendered as high-quality JPG images at 2x scale using pdfjs-dist. Runs entirely in your browser  –  no server upload.', url: `${TOOL}`, position: 2 },
+    { '@type': 'HowToStep', name: 'Auto Convert to JPG', text: 'PDF pages are rendered as high-quality JPG images at 2x scale using pdfjs-dist. Runs entirely in your browser   –   no server upload.', url: `${TOOL}`, position: 2 },
     { '@type': 'HowToStep', name: 'Download JPG Images Free', text: 'Download your high-resolution JPG images free. No watermark, no signup required.', url: `${TOOL}`, position: 3 },
   ],
 }
@@ -82,7 +82,7 @@ export default function PdfToJpgPage() {
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="PDF to JPG Converter"
-          subtitle="Convert PDF to JPG Images Free Online  –  High Quality, Instant."
+          subtitle="Convert PDF to JPG Images Free Online   –   High Quality, Instant."
           description="Extract PDF pages as high-quality JPG images. No signup, no watermark. 100% free PDF to JPG converter."
           rating={4.9} reviews="22.1K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-to-jpg"
@@ -103,13 +103,13 @@ export default function PdfToJpgPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">50MB</span><span className="j2p-stat-lbl">Max File Size</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private  –  No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private   –   No Upload</span></div>
         </div>
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>PDF to JPG Converter  –  Convert PDF Pages to Images Free</h2>
-            <p>QuickToolify&apos;s <strong>free PDF to JPG converter</strong> renders PDF pages as high-quality JPG images using <strong>pdfjs-dist</strong> at 2x scale  –  entirely in your browser. No server upload, no signup, no watermark.</p>
+            <h2>PDF to JPG Converter   –   Convert PDF Pages to Images Free</h2>
+            <p>QuickToolify&apos;s <strong>free PDF to JPG converter</strong> renders PDF pages as high-quality JPG images using <strong>pdfjs-dist</strong> at 2x scale   –   entirely in your browser. No server upload, no signup, no watermark.</p>
             <h3>When Do You Need PDF to JPG Conversion?</h3>
             <div className="j2p-usecases-grid">
               {[
@@ -126,7 +126,7 @@ export default function PdfToJpgPage() {
                 </div>
               ))}
             </div>
-            <h3>QuickToolify vs Adobe vs Smallpdf  –  PDF to JPG</h3>
+            <h3>QuickToolify vs Adobe vs Smallpdf   –   PDF to JPG</h3>
             <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
@@ -175,13 +175,13 @@ export default function PdfToJpgPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions  –  PDF to JPG" subtitle="Everything about converting PDF to JPG online free"
+        <FAQ title="Frequently Asked Questions   –   PDF to JPG" subtitle="Everything about converting PDF to JPG online free"
           faqs={[
-            { question: 'How to convert PDF to JPG for free?', answer: 'Upload your PDF on QuickToolify PDF to JPG. Pages rendered as high-quality JPG. Download free  –  no signup, no watermark, unlimited.' },
-            { question: 'What resolution are the output JPG images?', answer: 'Pages rendered at 2x scale using pdfjs-dist  –  approximately 150-200 DPI equivalent quality.' },
-            { question: 'Is my PDF uploaded to a server?', answer: 'No. All conversion runs in your browser. Your PDF never leaves your device  –  100% private, GDPR compliant.' },
+            { question: 'How to convert PDF to JPG for free?', answer: 'Upload your PDF on QuickToolify PDF to JPG. Pages rendered as high-quality JPG. Download free   –   no signup, no watermark, unlimited.' },
+            { question: 'What resolution are the output JPG images?', answer: 'Pages rendered at 2x scale using pdfjs-dist   –   approximately 150-200 DPI equivalent quality.' },
+            { question: 'Is my PDF uploaded to a server?', answer: 'No. All conversion runs in your browser. Your PDF never leaves your device   –   100% private, GDPR compliant.' },
             { question: 'Can I convert multiple PDF pages to JPG?', answer: 'Yes! All pages of your PDF are converted to individual high-quality JPG images. Download them all instantly.' },
-            { question: 'What is the maximum PDF size?', answer: 'You can upload PDFs up to 50MB. Unlimited conversions, completely free  –  no daily limits.' },
+            { question: 'What is the maximum PDF size?', answer: 'You can upload PDFs up to 50MB. Unlimited conversions, completely free   –   no daily limits.' },
             { question: 'Is QuickToolify better than Adobe for PDF to JPG?', answer: 'For free users, yes. QuickToolify is 100% free, unlimited, no signup, browser-based. Adobe requires a paid subscription and uploads your file to their servers.' },
             { question: 'Can I convert PDF to JPG on my phone?', answer: 'Yes! Open quicktoolify.com/tools/pdf-to-jpg in Chrome or Safari on Android or iPhone. Upload PDF and download JPG images. No app needed.' },
             { question: 'Can I get PNG output instead of JPG?', answer: 'Yes! Use our PDF to Image tool which supports both JPG and PNG output. PNG is ideal for images needing transparency or lossless quality.' },

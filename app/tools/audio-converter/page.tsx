@@ -99,7 +99,7 @@ export default function AudioConverterPage() {
           iconBg="#fce7f3"
           iconColor="#ec4899"
           title="Audio Converter"
-          subtitle="Convert Audio Between MP3, WAV, AAC, OGG, FLAC  –  Free"
+          subtitle="Convert Audio Between MP3, WAV, AAC, OGG, FLAC   –   Free"
           description="Convert audio files between multiple formats. MP3, WAV, AAC, OGG, FLAC, M4A, OPUS. Fast, free, no signup needed."
           rating={4.7}
           reviews="2.1K+ Reviews"

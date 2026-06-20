@@ -99,7 +99,7 @@ export default function FileCompressorPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="File Compressor"
-          subtitle="Compress Files to ZIP Format  –  Free Online"
+          subtitle="Compress Files to ZIP Format   –   Free Online"
           description="Compress files to ZIP format instantly. Reduce file size and upload easier. No signup, works with all file types."
           rating={4.6}
           reviews="2.2K+ Reviews"

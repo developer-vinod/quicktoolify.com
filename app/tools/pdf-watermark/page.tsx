@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/pdf-watermark`
 
 export const metadata: Metadata = {
   title: 'Add Watermark to PDF   -   PDF Watermark Tool Free Online | QuickToolify',
-  description: 'Add text or image watermark to PDF online FREE. Protect your PDF documents with custom watermarks  –  no signup, no watermark on output (from us!), 100% free.',
+  description: 'Add text or image watermark to PDF online FREE. Protect your PDF documents with custom watermarks   –   no signup, no watermark on output (from us!), 100% free.',
   keywords: 'add watermark to pdf, pdf watermark, watermark pdf free, add watermark pdf online, pdf watermark tool free, text watermark pdf, image watermark pdf, protect pdf with watermark, watermark pdf online no signup, stamp pdf free online',
   openGraph: {
     title: 'Add Watermark to PDF   -   Free Online | QuickToolify',
@@ -40,9 +40,9 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to add watermark to PDF for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF Watermark Tool. Add your custom text watermark and download the watermarked PDF free  –  no signup, no extra watermarks added by us.' } },
+    { '@type': 'Question', name: 'How to add watermark to PDF for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF Watermark Tool. Add your custom text watermark and download the watermarked PDF free   –   no signup, no extra watermarks added by us.' } },
     { '@type': 'Question', name: 'What types of watermarks can I add?', acceptedAnswer: { '@type': 'Answer', text: 'You can add text watermarks with custom text, size, color, opacity and position. Image watermarks are coming soon.' } },
-    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs in your browser using pdf-lib. Your PDF never leaves your device  –  100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs in your browser using pdf-lib. Your PDF never leaves your device   –   100% private, GDPR compliant.' } },
     { '@type': 'Question', name: 'What is the maximum file size?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PDFs up to 50MB. Unlimited watermarks, completely free.' } },
   ],
 }
@@ -65,7 +65,7 @@ export default function PdfWatermarkPage() {
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="Add Watermark to PDF"
-          subtitle="Add Text Watermark to PDF Free Online  –  Custom, Instant, No Signup."
+          subtitle="Add Text Watermark to PDF Free Online   –   Custom, Instant, No Signup."
           description="Protect your PDF with custom text watermarks. Adjust opacity, size, color and position. No signup, 100% free."
           rating={4.8} reviews="8.9K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-watermark"
@@ -86,13 +86,13 @@ export default function PdfWatermarkPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">50MB</span><span className="j2p-stat-lbl">Max File Size</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private  –  No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private   –   No Upload</span></div>
         </div>
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>Add Watermark to PDF  –  Protect Your Documents Free Online</h2>
-            <p>QuickToolify&apos;s <strong>free PDF watermark tool</strong> adds custom text watermarks to all pages of your PDF  –  entirely in your browser using <strong>pdf-lib</strong>. No server upload, no signup, no watermarks from us on your output.</p>
+            <h2>Add Watermark to PDF   –   Protect Your Documents Free Online</h2>
+            <p>QuickToolify&apos;s <strong>free PDF watermark tool</strong> adds custom text watermarks to all pages of your PDF   –   entirely in your browser using <strong>pdf-lib</strong>. No server upload, no signup, no watermarks from us on your output.</p>
             <h3>Why Add Watermarks to PDFs?</h3>
             <div className="j2p-usecases-grid">
               {[
@@ -114,7 +114,7 @@ export default function PdfWatermarkPage() {
         <HowItWorks title="How to Add Watermark to PDF in 3 Steps" subtitle="Stamp PDF with custom watermark instantly"
           steps={[
             { number: '1', title: 'Upload PDF', description: 'Upload your PDF file up to 50MB.' },
-            { number: '2', title: 'Add Watermark', description: 'Custom watermark applied to all pages in your browser  –  no server upload.' },
+            { number: '2', title: 'Add Watermark', description: 'Custom watermark applied to all pages in your browser   –   no server upload.' },
             { number: '3', title: 'Download', description: 'Download your watermarked PDF free. No signup required.' },
           ]}
         />
@@ -132,12 +132,12 @@ export default function PdfWatermarkPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions  –  PDF Watermark" subtitle="Everything about adding watermarks to PDFs free"
+        <FAQ title="Frequently Asked Questions   –   PDF Watermark" subtitle="Everything about adding watermarks to PDFs free"
           faqs={[
-            { question: 'How to add watermark to PDF for free?', answer: 'Upload your PDF on QuickToolify PDF Watermark Tool. Add custom text and download watermarked PDF free  –  no signup.' },
+            { question: 'How to add watermark to PDF for free?', answer: 'Upload your PDF on QuickToolify PDF Watermark Tool. Add custom text and download watermarked PDF free   –   no signup.' },
             { question: 'What types of watermarks can I add?', answer: 'Text watermarks with custom text, opacity, size and position. Image watermarks coming soon.' },
             { question: 'Will the watermark appear on every page?', answer: 'Yes. The watermark is automatically applied to all pages of your PDF document.' },
-            { question: 'Is my PDF uploaded to a server?', answer: 'No. All processing runs in your browser. Your PDF never leaves your device  –  100% private.' },
+            { question: 'Is my PDF uploaded to a server?', answer: 'No. All processing runs in your browser. Your PDF never leaves your device   –   100% private.' },
             { question: 'What is the maximum file size?', answer: 'You can upload PDFs up to 50MB. Unlimited watermarks, completely free.' },
           ]}
         />

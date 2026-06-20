@@ -99,7 +99,7 @@ export default function VideoCompressorPage() {
           iconBg="#cffafe"
           iconColor="#06b6d4"
           title="Video Compressor"
-          subtitle="Reduce Video Size Up to 90%  –  Free Online"
+          subtitle="Reduce Video Size Up to 90%   –   Free Online"
           description="Compress video files online free. Reduce video size without losing quality. Support MP4, WebM, MOV. Fast, easy, no signup needed."
           rating={4.7}
           reviews="3.2K+ Reviews"

@@ -48,7 +48,7 @@ export default function CsvExcelConverterPage() {
       <ToolLayout activeCategorySlug="file-converters">
         <ToolHeader
           title="CSV to Excel & Excel to CSV Converter"
-          subtitle="Convert Spreadsheet Formats Instantly  –  Free & Secure"
+          subtitle="Convert Spreadsheet Formats Instantly   –   Free & Secure"
           description="Convert CSV files to Excel (XLSX) or Excel to CSV with full support for custom delimiters. Perfect for data analysts and business professionals."
           rating={4.8}
           reviews="2.3K+ Reviews"
@@ -71,7 +71,7 @@ export default function CsvExcelConverterPage() {
           steps={[
             { number: '1', title: 'Upload File', description: 'Choose your CSV or Excel file from your device.' },
             { number: '2', title: 'Set Options', description: 'Select delimiter for CSV conversion (comma, semicolon, tab, pipe).' },
-            { number: '3', title: 'Download', description: 'Your converted file downloads instantly  –  no signup needed.' },
+            { number: '3', title: 'Download', description: 'Your converted file downloads instantly   –   no signup needed.' },
           ]}
         />
 

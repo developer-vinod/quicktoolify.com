@@ -99,7 +99,7 @@ export default function FileMergerPage() {
           iconBg="#f8fafc"
           iconColor="#2563eb"
           title="File Merger"
-          subtitle="Merge Multiple Files Into One Document  –  Free"
+          subtitle="Merge Multiple Files Into One Document   –   Free"
           description="Combine multiple files into a single merged document online. Fast, secure, and free file merger tool."
           rating={4.6}
           reviews="2.7K+ Reviews"

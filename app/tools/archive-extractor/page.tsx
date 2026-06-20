@@ -99,7 +99,7 @@ export default function ArchiveExtractorPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="Archive Extractor"
-          subtitle="Extract ZIP, RAR, 7Z Files  –  Free Online"
+          subtitle="Extract ZIP, RAR, 7Z Files   –   Free Online"
           description="Extract any archive file online free. ZIP, RAR, 7Z, TAR, GZIP. No software, instant extraction, no signup needed."
           rating={4.8}
           reviews="5.2K+ Reviews"

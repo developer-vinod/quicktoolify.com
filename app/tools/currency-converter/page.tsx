@@ -125,7 +125,7 @@ export default function Page() {
 
       <SimpleAdSlots position="middle" />
       <HowItWorks steps={howItWorksSteps} />
-      <FAQ title="Currency Converter  –  FAQ" subtitle="Common questions" faqs={faqItems} />
+      <FAQ title="Currency Converter   –   FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Unit Converter', description: 'Convert units instantly', slug: 'unit-converter' }, { name: 'Exchange Rate API', description: 'Get live exchange rates', slug: 'currency-converter' }]} />
       <CTABanner title="Convert Currencies Fast" subtitle="Get live exchange rates for 150+ currencies worldwide!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>

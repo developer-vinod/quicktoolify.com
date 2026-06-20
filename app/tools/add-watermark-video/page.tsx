@@ -99,7 +99,7 @@ export default function AddWatermarkVideoPage() {
           iconBg="#ede9fe"
           iconColor="#7c3aed"
           title="Add Watermark to Video"
-          subtitle="Add Text or Image Watermark to Videos  –  Free"
+          subtitle="Add Text or Image Watermark to Videos   –   Free"
           description="Add a watermark to your video files online. Batch watermark multiple videos with text or logo overlays in seconds."
           rating={4.7}
           reviews="3.6K+ Reviews"

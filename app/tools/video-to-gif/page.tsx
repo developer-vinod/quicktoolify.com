@@ -99,7 +99,7 @@ export default function VideoToGifPage() {
           iconBg="#cffafe"
           iconColor="#06b6d4"
           title="Video to GIF Converter"
-          subtitle="Convert Videos to Animated GIFs  –  Free Online"
+          subtitle="Convert Videos to Animated GIFs   –   Free Online"
           description="Convert any video to an animated GIF. Trim the video, adjust frame rate, and create perfect GIFs for sharing. No signup, instant results."
           rating={4.8}
           reviews="4.1K+ Reviews"

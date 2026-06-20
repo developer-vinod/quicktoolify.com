@@ -99,7 +99,7 @@ export default function VideoTrimmerPage() {
           iconBg="#cffafe"
           iconColor="#06b6d4"
           title="Video Trimmer"
-          subtitle="Trim and Cut Videos  –  Free Online"
+          subtitle="Trim and Cut Videos   –   Free Online"
           description="Trim videos and remove unwanted start and end sections. Fast, free, no signup needed. Perfect for editing clips and creating shorts."
           rating={4.6}
           reviews="2.8K+ Reviews"

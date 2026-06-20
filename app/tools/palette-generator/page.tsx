@@ -99,7 +99,7 @@ export default function PaletteGeneratorPage() {
           iconBg="#fef3c7"
           iconColor="#f59e0b"
           title="Color Palette Generator"
-          subtitle="Generate Beautiful Color Schemes  –  Free"
+          subtitle="Generate Beautiful Color Schemes   –   Free"
           description="Generate stunning color palettes for your designs. Create color schemes that work harmoniously. Free palette generator, no signup needed."
           rating={4.8}
           reviews="6.7K+ Reviews"

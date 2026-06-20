@@ -99,7 +99,7 @@ export default function VolumeBoosterPage() {
           iconBg="#fce7f3"
           iconColor="#ec4899"
           title="Volume Booster"
-          subtitle="Increase Audio Volume Up to 200%  –  Free"
+          subtitle="Increase Audio Volume Up to 200%   –   Free"
           description="Boost audio volume instantly. Make quiet audio louder. 50-200% amplification. No quality loss, works with all formats."
           rating={4.5}
           reviews="1.8K+ Reviews"

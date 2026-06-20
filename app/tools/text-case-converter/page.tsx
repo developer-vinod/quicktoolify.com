@@ -22,12 +22,12 @@ export const metadata: Metadata = {
     url: TOOL_URL, siteName: 'QuickToolify', type: 'website',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Text Case Converter Free | QuickToolify', description: 'Convert text case instantly  –  12 formats. Free, no signup.' },
+  twitter: { card: 'summary_large_image', title: 'Text Case Converter Free | QuickToolify', description: 'Convert text case instantly   –   12 formats. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
 
 const faqs = [
-  { question: 'What is a text case converter?', answer: 'A text case converter transforms your text into different capitalization formats  –  like uppercase, lowercase, title case, camelCase, snake_case and more  –  instantly with a single click.' },
+  { question: 'What is a text case converter?', answer: 'A text case converter transforms your text into different capitalization formats   –   like uppercase, lowercase, title case, camelCase, snake_case and more   –   instantly with a single click.' },
   { question: 'What text cases does this support?', answer: 'We support 12 formats: UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, aLtErNaTiNg, iNVERSE, and dot.case.' },
   { question: 'What is camelCase used for?', answer: 'camelCase is used in programming for variable names (e.g., myVariableName). It starts lowercase and capitalizes each subsequent word.' },
   { question: 'What is snake_case?', answer: 'snake_case uses underscores between words and all lowercase letters. Common in Python variable names, database columns, and file names.' },
@@ -83,7 +83,7 @@ export default function TextCaseConverterPage() {
           iconBg="#d1fae5"
           iconColor="#10b981"
           title="Text Case Converter"
-          subtitle="Convert Text to 12 Different Cases  –  Free Online"
+          subtitle="Convert Text to 12 Different Cases   –   Free Online"
           description="Convert text to 12 different cases: UPPERCASE, lowercase, Title Case, camelCase, snake_case, kebab-case, PascalCase & more. Free, instant, no signup."
           rating={4.8} reviews="8.9K+ Reviews"
         />
@@ -95,7 +95,7 @@ export default function TextCaseConverterPage() {
           { number: '2', title: 'Choose Case', description: 'Click any of the 12 case format buttons.' },
           { number: '3', title: 'Copy Result', description: 'Click Copy to get your converted text.' },
         ]} />
-        <WhyChoose title="Why Use QuickToolify Case Converter?" features={[{ title: '12 Case Formats', description: 'From basic uppercase to developer formats like snake_case and camelCase.' }, { title: 'Instant Conversion', description: 'Results appear immediately  –  no loading, no waiting.' }, { title: 'Developer-Friendly', description: 'snake_case, camelCase, PascalCase, kebab-case for coding projects.' }, { title: '100% Private', description: 'Text never leaves your browser. Zero data storage.' }, { title: 'No Signup', description: 'Use instantly without creating any account.' }, { title: 'Mobile Ready', description: 'Works perfectly on all devices and screen sizes.' }]} />
+        <WhyChoose title="Why Use QuickToolify Case Converter?" features={[{ title: '12 Case Formats', description: 'From basic uppercase to developer formats like snake_case and camelCase.' }, { title: 'Instant Conversion', description: 'Results appear immediately   –   no loading, no waiting.' }, { title: 'Developer-Friendly', description: 'snake_case, camelCase, PascalCase, kebab-case for coding projects.' }, { title: '100% Private', description: 'Text never leaves your browser. Zero data storage.' }, { title: 'No Signup', description: 'Use instantly without creating any account.' }, { title: 'Mobile Ready', description: 'Works perfectly on all devices and screen sizes.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

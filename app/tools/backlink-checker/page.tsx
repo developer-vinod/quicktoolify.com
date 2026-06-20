@@ -99,7 +99,7 @@ export default function BacklinkCheckerPage() {
           iconBg="#ede9fe"
           iconColor="#7c3aed"
           title="Backlink Checker"
-          subtitle="Check Backlinks and Domain Authority  –  Free"
+          subtitle="Check Backlinks and Domain Authority   –   Free"
           description="Analyze backlinks to any website for free. Discover referring domains, link quality, and authority metrics instantly."
           rating={4.6}
           reviews="4.3K+ Reviews"

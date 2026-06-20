@@ -48,7 +48,7 @@ export default function Mp4ToGifPage() {
       <ToolLayout activeCategorySlug="video-tools">
         <ToolHeader
           title="MP4 to GIF Converter"
-          subtitle="Convert Videos to Animated GIF  –  Free & Instant"
+          subtitle="Convert Videos to Animated GIF   –   Free & Instant"
           description="Turn any video (MP4, WEBM, MOV) into a high-quality animated GIF. Perfect for social media, messaging, and web sharing."
           rating={4.8}
           reviews="2.1K+ Reviews"
@@ -71,7 +71,7 @@ export default function Mp4ToGifPage() {
           steps={[
             { number: '1', title: 'Upload Video', description: 'Choose an MP4, WEBM or MOV file from your device.' },
             { number: '2', title: 'Adjust GIF Settings', description: 'Set frame rate and quality for your animated GIF.' },
-            { number: '3', title: 'Download GIF', description: 'Your GIF is ready instantly  –  share on social media or web.' },
+            { number: '3', title: 'Download GIF', description: 'Your GIF is ready instantly   –   share on social media or web.' },
           ]}
         />
 

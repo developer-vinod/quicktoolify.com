@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: 'Lorem Ipsum Generator   -   Free Placeholder Text Online',
   description: 'Generate lorem ipsum placeholder text instantly. Choose paragraphs, sentences, words or bytes. Classic lorem ipsum start option. Free, no signup.',
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Lorem Ipsum Generator Free | QuickToolify', description: 'Generate lorem ipsum placeholder text  –  paragraphs, sentences or words. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'Lorem Ipsum Generator Free | QuickToolify', description: 'Generate lorem ipsum placeholder text   –   paragraphs, sentences or words. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Lorem Ipsum Generator Free | QuickToolify', description: 'Generate placeholder lorem ipsum text instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -26,7 +26,7 @@ const faqs = [
   { question: 'How do I generate Lorem Ipsum text?', answer: 'Select whether you want paragraphs, sentences, words, or bytes. Set the quantity and click Generate. Copy the result with one click.' },
   { question: 'Can I generate a specific number of words?', answer: 'Yes! Switch to Words mode and enter exactly how many words you need.' },
   { question: 'Does it always start with "Lorem ipsum"?', answer: 'By default yes. You can uncheck the "Start with Lorem ipsum" option to get completely random generated text instead.' },
-  { question: 'What is the Bytes option?', answer: 'The Bytes option generates exactly the number of characters/bytes you specify  –  useful when you need exactly 500 or 1000 bytes of placeholder text.' },
+  { question: 'What is the Bytes option?', answer: 'The Bytes option generates exactly the number of characters/bytes you specify   –   useful when you need exactly 500 or 1000 bytes of placeholder text.' },
   { question: 'Is this free?', answer: 'Yes, 100% free forever. No signup, no limits, generate as much as you need.' },
   { question: 'Is the text random every time?', answer: 'Yes. Each generation creates unique randomized Lorem Ipsum text using our extensive word database.' },
   { question: 'Can I use Lorem Ipsum for production content?', answer: 'Lorem Ipsum is meant for placeholder/mockup purposes only. Replace it with real content before publishing.' },
@@ -52,7 +52,7 @@ export default function LoremIpsumPage() {
     <>
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">
-        <ToolHeader slug="lorem-ipsum-generator" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Lorem Ipsum Generator" subtitle="Generate Placeholder Text Instantly  –  Free Online" description="Generate lorem ipsum placeholder text in paragraphs, sentences, words or exact bytes. Classic 'Lorem ipsum...' start option included. Free, instant, no signup." rating={4.9} reviews="9.6K+ Reviews" />
+        <ToolHeader slug="lorem-ipsum-generator" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Lorem Ipsum Generator" subtitle="Generate Placeholder Text Instantly   –   Free Online" description="Generate lorem ipsum placeholder text in paragraphs, sentences, words or exact bytes. Classic 'Lorem ipsum...' start option included. Free, instant, no signup." rating={4.9} reviews="9.6K+ Reviews" />
         <SimpleAdSlots position="top" />
         <LoremIpsumClient />
         <SimpleAdSlots position="between" />

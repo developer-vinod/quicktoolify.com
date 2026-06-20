@@ -99,7 +99,7 @@ export default function DnsLookupPage() {
           iconBg="#dbeafe"
           iconColor="#3b82f6"
           title="DNS Lookup Tool"
-          subtitle="Check DNS Records (A, MX, CNAME, TXT, NS)  –  Free"
+          subtitle="Check DNS Records (A, MX, CNAME, TXT, NS)   –   Free"
           description="Instantly look up DNS records for any domain. Check A, MX, CNAME, TXT, NS records. Free DNS record checker, no signup needed."
           rating={4.8}
           reviews="8.2K+ Reviews"

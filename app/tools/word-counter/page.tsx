@@ -93,8 +93,8 @@ export default function WordCounterPage() {
           iconBg="#d1fae5"
           iconColor="#10b981"
           title="Word Counter"
-          subtitle="Count Words, Characters, Sentences & Paragraphs Instantly  –  Free Online"
-          description="Count words, characters, sentences & paragraphs instantly. Get reading time, speaking time, and keyword frequency analysis  –  free, no signup."
+          subtitle="Count Words, Characters, Sentences & Paragraphs Instantly   –   Free Online"
+          description="Count words, characters, sentences & paragraphs instantly. Get reading time, speaking time, and keyword frequency analysis   –   free, no signup."
           rating={4.9} reviews="12.5K+ Reviews"
         />
         <SimpleAdSlots position="top" />
@@ -104,8 +104,8 @@ export default function WordCounterPage() {
         {/* SEO Content */}
         <section className="tool-seo-section">
           <div className="tool-seo-inner">
-            <h2>Free Online Word Counter  –  Instant Results</h2>
-            <p>Our <strong>word counter tool</strong> is the fastest and most accurate way to count words online. Whether you're writing a blog post, academic essay, social media caption, or SEO content, knowing your exact word count matters. Our tool goes beyond simple word counting  –  get <strong>character count</strong>, sentence count, paragraph count, estimated reading time, and top keyword frequency all in one place.</p>
+            <h2>Free Online Word Counter   –   Instant Results</h2>
+            <p>Our <strong>word counter tool</strong> is the fastest and most accurate way to count words online. Whether you're writing a blog post, academic essay, social media caption, or SEO content, knowing your exact word count matters. Our tool goes beyond simple word counting   –   get <strong>character count</strong>, sentence count, paragraph count, estimated reading time, and top keyword frequency all in one place.</p>
 
             <h3>Why Word Count Matters for SEO</h3>
             <p>Search engines like Google consider content length as a ranking factor. Long-form content (1500+ words) typically ranks higher for competitive keywords. Our word counter helps you hit your target word count and optimize keyword density simultaneously. Use the <strong>keyword frequency</strong> section to ensure your primary keyword appears 1-2% of the time.</p>
@@ -114,7 +114,7 @@ export default function WordCounterPage() {
             <p>Teachers set word limits for essays and assignments. Our <strong>free character counter</strong> helps students stay within limits for college applications (650 words), Twitter (280 chars), LinkedIn posts (3000 chars), and more. Writers tracking their daily word count goals will find the real-time counter invaluable.</p>
 
             <h3>How to Count Words in a Document</h3>
-            <p>Simply copy text from your Word document, Google Doc, or any source, then paste it into our word counter box. The stats update instantly  –  no button to click, no page to reload. Works for any language that uses spaces between words.</p>
+            <p>Simply copy text from your Word document, Google Doc, or any source, then paste it into our word counter box. The stats update instantly   –   no button to click, no page to reload. Works for any language that uses spaces between words.</p>
 
             <h3>Comparison with Other Word Counters</h3>
             <div className="tool-compare-table">
@@ -141,7 +141,7 @@ export default function WordCounterPage() {
             { number: '3', title: 'Optimize Content', description: 'Use keyword frequency data to optimize your content for SEO and hit your target word count.' },
           ]}
         />
-        <WhyChoose title="Why Use QuickToolify Word Counter?" features={[{ title: 'Real-Time Counting', description: 'Stats update instantly as you type  –  no button clicks needed.' }, { title: 'Keyword Analysis', description: 'See top keywords and frequency to optimize SEO content density.' }, { title: 'Reading Time', description: 'Know exactly how long your content takes to read and speak.' }, { title: '100% Private', description: 'Your text never leaves your browser. Zero data storage, zero privacy concerns.' }, { title: 'No Signup', description: 'Start counting immediately. No account, no email, no hassle.' }, { title: 'Unlimited Use', description: 'Count words in documents of any length, as many times as you want.' }]} />
+        <WhyChoose title="Why Use QuickToolify Word Counter?" features={[{ title: 'Real-Time Counting', description: 'Stats update instantly as you type   –   no button clicks needed.' }, { title: 'Keyword Analysis', description: 'See top keywords and frequency to optimize SEO content density.' }, { title: 'Reading Time', description: 'Know exactly how long your content takes to read and speak.' }, { title: '100% Private', description: 'Your text never leaves your browser. Zero data storage, zero privacy concerns.' }, { title: 'No Signup', description: 'Start counting immediately. No account, no email, no hassle.' }, { title: 'Unlimited Use', description: 'Count words in documents of any length, as many times as you want.' }]} />
         <SimpleAdSlots position="between" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

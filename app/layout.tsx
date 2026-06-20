@@ -128,6 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <meta charSet="utf-8" />
         {/* ── Canonical & hreflang for geo-targeting (Tier-1 priority) ── */}
         <link rel="canonical" href={SITE} />
         <link rel="alternate" hrefLang="en-US" href={SITE} />

@@ -13,23 +13,8 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
   const response = NextResponse.next();
 
-  // Content Security Policy (CSP)
-  // Allow inline scripts for GA4 + ads, but restrict external sources
-  response.headers.set(
-    'Content-Security-Policy',
-    `
-      default-src 'self' https:;
-      script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://res.cloudinary.com;
-      img-src 'self' data: https: https://res.cloudinary.com;
-      style-src 'self' 'unsafe-inline';
-      font-src 'self' data:;
-      connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://api.cloudinary.com;
-      frame-src 'self' https://www.googletagmanager.com;
-      object-src 'none';
-      base-uri 'self';
-      form-action 'self';
-    `.replace(/\n/g, ' ')
-  );
+  // Content Security Policy is handled in next.config.mjs to avoid duplicate
+  // policy headers and ensure the same script/style sources are permitted.
 
   // HSTS: Force HTTPS for 1 year + subdomains
   response.headers.set(

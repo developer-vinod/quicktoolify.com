@@ -44,7 +44,7 @@ const faqs = [
   {
     question: 'Is this encryption secure?',
     answer:
-      'Base64 is not secure  –  just encoding. XOR cipher provides basic encryption suitable for simple obfuscation. For sensitive data, use professional encryption like AES-256.',
+      'Base64 is not secure   –   just encoding. XOR cipher provides basic encryption suitable for simple obfuscation. For sensitive data, use professional encryption like AES-256.',
   },
   {
     question: 'Can I encrypt any text?',

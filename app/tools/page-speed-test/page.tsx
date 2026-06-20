@@ -99,7 +99,7 @@ export default function PageSpeedTestPage() {
           iconBg="#eef2ff"
           iconColor="#6366f1"
           title="Website Speed Test"
-          subtitle="Test Page Speed and Core Web Vitals  –  Free"
+          subtitle="Test Page Speed and Core Web Vitals   –   Free"
           description="Analyze website loading speed, Core Web Vitals, and performance metrics instantly. Free speed test tool."
           rating={4.7}
           reviews="5.2K+ Reviews"

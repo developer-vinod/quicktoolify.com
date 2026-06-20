@@ -99,7 +99,7 @@ export default function SSLCertificateInfoPage() {
           iconBg="#dbeafe"
           iconColor="#3b82f6"
           title="SSL Certificate Info"
-          subtitle="Check SSL Certificate Details  –  Free"
+          subtitle="Check SSL Certificate Details   –   Free"
           description="View SSL certificate details, expiry date, issuer, encryption for any domain. Free certificate checker, no signup needed."
           rating={4.7}
           reviews="3.4K+ Reviews"

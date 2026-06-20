@@ -51,7 +51,7 @@ const faqSchema = {
       name: 'How do I convert SVG to PNG?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Upload your SVG file using our free converter. Set your desired scale/resolution and click Convert. Your PNG downloads instantly  –  no signup needed.',
+        text: 'Upload your SVG file using our free converter. Set your desired scale/resolution and click Convert. Your PNG downloads instantly   –   no signup needed.',
       },
     },
     {
@@ -82,7 +82,7 @@ export default function SvgToPngPage() {
       <ToolLayout activeCategorySlug="design-tools">
         <ToolHeader
           title="SVG to PNG & PNG to SVG Converter"
-          subtitle="Bidirectional Vector ↔ Raster Conversion  –  Free & Instant"
+          subtitle="Bidirectional Vector ↔ Raster Conversion   –   Free & Instant"
           description="Convert SVG to PNG or PNG to SVG directly in your browser. No uploads, no signup, 100% private and fast."
           rating={4.9}
           reviews="3.2K+ Reviews"
@@ -105,7 +105,7 @@ export default function SvgToPngPage() {
           steps={[
             { number: '1', title: 'Upload File', description: 'Choose SVG or PNG file from your computer.' },
             { number: '2', title: 'Set Options', description: 'For SVG→PNG, adjust scale resolution. For PNG→SVG, select tracing quality.' },
-            { number: '3', title: 'Download', description: 'Your converted file downloads instantly  –  no signup or watermark.' },
+            { number: '3', title: 'Download', description: 'Your converted file downloads instantly   –   no signup or watermark.' },
           ]}
         />
 

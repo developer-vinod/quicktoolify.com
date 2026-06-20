@@ -56,7 +56,7 @@ export default function RegexTesterPage() {
     <>
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="developer-tools">
-        <ToolHeader title="Regex Tester" subtitle="Test Regular Expressions Online Free  –  Real-time Match Highlighting" description="Test regex patterns with real-time highlighting. Match + Replace modes. Quick patterns for email, URL, phone, IP. No signup." rating={4.9} reviews="7.1K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="regex-tester" iconBg="#e0e7ff" iconColor="#4f46e5" />
+        <ToolHeader title="Regex Tester" subtitle="Test Regular Expressions Online Free   –   Real-time Match Highlighting" description="Test regex patterns with real-time highlighting. Match + Replace modes. Quick patterns for email, URL, phone, IP. No signup." rating={4.9} reviews="7.1K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="regex-tester" iconBg="#e0e7ff" iconColor="#4f46e5" />
         <SimpleAdSlots position="top" />
         <RegexTesterClient />
         <div className="j2p-stats-bar">
@@ -71,7 +71,7 @@ export default function RegexTesterPage() {
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>Regex Tester  –  Test Regular Expressions Online Free</h2>
+            <h2>Regex Tester   –   Test Regular Expressions Online Free</h2>
             <p>QuickToolify&apos;s <strong>free regex tester</strong> lets you test regular expressions with real-time match highlighting. Write your pattern, paste test text, and see all matches highlighted instantly. Supports match count, replace mode, and 6 ready-to-use quick patterns for email, URL, phone, IPv4, dates and hex colors.</p>
             <h3>Common Regex Patterns You Can Test</h3>
             <div className="j2p-usecases-grid">
@@ -86,7 +86,7 @@ export default function RegexTesterPage() {
             </div>
           </div>
         </section>
-        <HowItWorks title="How to Test Regex in 3 Steps" subtitle="Free regex tester  –  real-time results" steps={[
+        <HowItWorks title="How to Test Regex in 3 Steps" subtitle="Free regex tester   –   real-time results" steps={[
           { number: '1', title: 'Enter Your Pattern', description: 'Type your regex pattern and flags, or click a quick pattern like Email, URL, Phone.' },
           { number: '2', title: 'Paste Test String', description: 'Enter the text to test. Matches are highlighted in yellow in real-time as you type.' },
           { number: '3', title: 'View Results', description: 'See match count and all matched values. Switch to Replace mode to test substitutions.' },
@@ -102,7 +102,7 @@ export default function RegexTesterPage() {
           { name: 'URL Encoder/Decoder', description: 'Encode & decode URLs', slug: 'url-encoder' },
         ]} />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions  –  Regex Tester" subtitle="Everything about testing regular expressions" faqs={[
+        <FAQ title="Frequently Asked Questions   –   Regex Tester" subtitle="Everything about testing regular expressions" faqs={[
           { question: 'How to test a regular expression online?', answer: 'Enter your regex in the pattern field, paste test text, and matches highlight in real-time. Free, no signup on QuickToolify.' },
           { question: 'What are regex flags?', answer: 'g: global (all matches), i: case-insensitive, m: multiline, s: dotAll, u: unicode, y: sticky. Combine them like gi for global case-insensitive.' },
           { question: 'How to match email with regex?', answer: 'Pattern: [a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,} with flag gi. Use the Email quick pattern button to load it automatically.' },

@@ -99,7 +99,7 @@ export default function DateCalculatorPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="Date Calculator"
-          subtitle="Calculate Days Between Dates  –  Free"
+          subtitle="Calculate Days Between Dates   –   Free"
           description="Calculate days between two dates, add/subtract days, find past/future dates. Free date math calculator, no signup needed."
           rating={4.6}
           reviews="3.1K+ Reviews"

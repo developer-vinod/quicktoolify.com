@@ -28,7 +28,7 @@ const faqs = [
   { question: 'Can I generate negative numbers?', answer: 'Yes. Set a negative minimum value (e.g. -100 to 100) and it works perfectly.' },
   { question: 'Can I sort the results?', answer: 'Yes, enable Sort Results to get numbers in ascending order.' },
   { question: 'What are common uses for random numbers?', answer: 'Lottery draws, giveaways, picking winners, dice simulation, generating test data, statistical sampling, game development, and educational purposes.' },
-  { question: 'Are the numbers truly random?', answer: 'They use JavaScript\'s Math.random() which is a pseudo-random number generator  –  suitable for most non-cryptographic uses.' },
+  { question: 'Are the numbers truly random?', answer: 'They use JavaScript\'s Math.random() which is a pseudo-random number generator   –   suitable for most non-cryptographic uses.' },
   { question: 'Is this free?', answer: 'Yes, 100% free forever. No signup required.' },
 ];
 
@@ -52,12 +52,12 @@ export default function RandomNumberPage() {
     <>
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="random-tools">
-        <ToolHeader slug="random-number-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Random Number Generator" subtitle="Generate Random Numbers Free  –  Custom Range & Quantity" description="Generate random numbers between any range. Custom min/max, quantity up to 1000, no-duplicate mode, and sort option. Perfect for lotteries, giveaways, and testing." rating={4.8} reviews="14.6K+ Reviews" />
+        <ToolHeader slug="random-number-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Random Number Generator" subtitle="Generate Random Numbers Free   –   Custom Range & Quantity" description="Generate random numbers between any range. Custom min/max, quantity up to 1000, no-duplicate mode, and sort option. Perfect for lotteries, giveaways, and testing." rating={4.8} reviews="14.6K+ Reviews" />
         <SimpleAdSlots position="top" />
         <RandomNumberClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={[{ number: '1', title: 'Set Range', description: 'Enter your minimum and maximum values.' }, { number: '2', title: 'Choose Options', description: 'Set quantity, enable no-duplicates, or sort results.' }, { number: '3', title: 'Generate & Copy', description: 'Click Generate and copy your random numbers.' }]} />
-        <WhyChoose title="Why Use QuickToolify Random Number Generator?" features={[{ title: 'Custom Range', description: 'Any range from negatives to millions. Full flexibility.' }, { title: 'Bulk Generate', description: 'Generate up to 1000 random numbers simultaneously.' }, { title: 'No Duplicates', description: 'Guarantee unique numbers  –  perfect for lotteries and draws.' }, { title: 'Sort Option', description: 'Get results in ascending order with one checkbox.' }, { title: '100% Private', description: 'All generation happens in your browser. Zero data stored.' }, { title: 'Free Forever', description: 'No signup, no account, unlimited generations.' }]} />
+        <WhyChoose title="Why Use QuickToolify Random Number Generator?" features={[{ title: 'Custom Range', description: 'Any range from negatives to millions. Full flexibility.' }, { title: 'Bulk Generate', description: 'Generate up to 1000 random numbers simultaneously.' }, { title: 'No Duplicates', description: 'Guarantee unique numbers   –   perfect for lotteries and draws.' }, { title: 'Sort Option', description: 'Get results in ascending order with one checkbox.' }, { title: '100% Private', description: 'All generation happens in your browser. Zero data stored.' }, { title: 'Free Forever', description: 'No signup, no account, unlimited generations.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

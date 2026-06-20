@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { question: 'What is my IP address?', answer: 'Your IP (Internet Protocol) address is a unique number assigned to your device when it connects to the internet. It identifies your device and approximate location to websites and online services.' },
-  { question: 'What is the difference between public and private IP?', answer: 'Public IP: assigned by your ISP, visible to websites  –  this is what our tool shows. Private IP: assigned by your router for your local network (e.g. 192.168.x.x), only visible within your home network.' },
+  { question: 'What is the difference between public and private IP?', answer: 'Public IP: assigned by your ISP, visible to websites   –   this is what our tool shows. Private IP: assigned by your router for your local network (e.g. 192.168.x.x), only visible within your home network.' },
   { question: 'Why does my IP location show a different city?', answer: 'IP geolocation is approximate. Your ISP may register their servers in a different city than your actual location. VPNs also change your apparent location.' },
   { question: 'Does my IP address change?', answer: 'Most home ISPs provide dynamic IP addresses that can change periodically. Businesses often have static IPs that never change. Mobile data IPs change frequently.' },
   { question: 'Can websites see my IP address?', answer: 'Yes. Every website you visit can see your IP address. This is normal and necessary for internet communication. Use a VPN if you want to mask your real IP.' },
@@ -51,19 +51,19 @@ export default function WhatIsMyIpPage() {
 
         <section className="tool-seo-section">
           <div className="tool-seo-inner">
-            <h2>What is My IP Address  –  Free IP Lookup Tool</h2>
+            <h2>What is My IP Address   –   Free IP Lookup Tool</h2>
             <p>Your <strong>public IP address</strong> is what the internet sees when you go online. Every website, server, and online service receives your IP address with every request you make. Our free tool shows your IP address along with geolocation data including city, country, ISP, and timezone.</p>
-            <h3>IPv4 vs IPv6  –  What's the Difference?</h3>
+            <h3>IPv4 vs IPv6   –   What's the Difference?</h3>
             <p><strong>IPv4</strong> addresses look like 192.168.1.1 (four groups of numbers). <strong>IPv6</strong> addresses are longer like 2001:0db8:85a3::8a2e:0370:7334. IPv6 was created because IPv4 addresses are running out. Most devices support both.</p>
             <h3>Competitor Comparison</h3>
             <div className="tool-compare-table"><table><thead><tr><th>Feature</th><th>QuickToolify</th><th>WhatIsMyIP.com</th><th>IPinfo.io</th><th>MxToolbox</th></tr></thead><tbody><tr><td>Show IP Address</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr><tr><td>City & Country</td><td>✅</td><td>✅</td><td>✅</td><td>⚠️</td></tr><tr><td>ISP Info</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr><tr><td>Timezone</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr><tr><td>Google Maps Link</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr><tr><td>No Ads, Clean UI</td><td>✅</td><td>❌</td><td>⚠️</td><td>❌</td></tr></tbody></table></div>
           </div>
         </section>
 
-        <HowItWorks title="How to Check Your IP Address" subtitle="Automatic  –  no steps needed!" steps={[{ number: '1', title: 'Open the Page', description: 'Just open this page. Your IP is detected automatically  –  no button to click.' }, { number: '2', title: 'View Full Details', description: 'See your public IP, city, country, ISP, timezone, and coordinates.' }, { number: '3', title: 'Copy Your IP', description: 'Click Copy next to your IP address or any other field.' }]} />
+        <HowItWorks title="How to Check Your IP Address" subtitle="Automatic   –   no steps needed!" steps={[{ number: '1', title: 'Open the Page', description: 'Just open this page. Your IP is detected automatically   –   no button to click.' }, { number: '2', title: 'View Full Details', description: 'See your public IP, city, country, ISP, timezone, and coordinates.' }, { number: '3', title: 'Copy Your IP', description: 'Click Copy next to your IP address or any other field.' }]} />
         <WhyChoose title="Why Use QuickToolify IP Checker?" />
         <SimpleAdSlots position="middle" />
-        <FAQ title="What is My IP  –  FAQ" faqs={faqs} />
+        <FAQ title="What is My IP   –   FAQ" faqs={faqs} />
         <RelatedTools title="More Free Web Tools" tools={[{ name: 'DNS Lookup', description: 'Check DNS records for any domain', slug: 'dns-lookup' }, { name: 'SSL Certificate Info', description: 'View SSL certificate details', slug: 'ssl-certificate-info' }, { name: 'HTTP Status Checker', description: 'Check HTTP status codes', slug: 'http-status-checker' }, { name: 'JSON Formatter', description: 'Format and validate JSON online', slug: 'json-formatter' }, { name: 'URL Encoder/Decoder', description: 'Encode and decode URLs', slug: 'url-encoder' }, { name: 'Base64 Encoder/Decoder', description: 'Encode and decode Base64', slug: 'base64-encoder' }]} />
         <CTABanner title="Explore 211+ Free Online Tools" subtitle="Web tools, developer tools, image tools, PDF tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>

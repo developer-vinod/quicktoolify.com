@@ -99,7 +99,7 @@ export default function AudioTrimmerPage() {
           iconBg="#fce7f3"
           iconColor="#ec4899"
           title="Audio Trimmer"
-          subtitle="Trim and Cut Audio Files  –  Free Online"
+          subtitle="Trim and Cut Audio Files   –   Free Online"
           description="Trim audio files and remove unwanted start and end sections. Fast, free, no signup. MP3, WAV, AAC supported."
           rating={4.6}
           reviews="1.9K+ Reviews"

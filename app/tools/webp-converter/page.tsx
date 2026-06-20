@@ -15,7 +15,7 @@ const TOOL = `${SITE}/tools/webp-converter`
 
 export const metadata: Metadata = {
   title: 'WebP Converter   -   Convert WebP to JPG & JPG to WebP Free Online | QuickToolify',
-  description: 'Convert WebP to JPG, PNG online free. Also convert JPG to WebP, PNG to WebP. Fast WebP image converter  –  no signup, no watermark, 100% free. Best free WebP converter online.',
+  description: 'Convert WebP to JPG, PNG online free. Also convert JPG to WebP, PNG to WebP. Fast WebP image converter   –   no signup, no watermark, 100% free. Best free WebP converter online.',
   keywords: 'webp converter, webp to jpg, jpg to webp, webp to png, png to webp, convert webp online free, webp converter online, webp to jpeg, webp to jpg converter free, convert webp to jpg, webp image converter, webp format converter, webp to jpg no signup, webp viewer online, open webp file online',
   openGraph: {
     title: 'WebP Converter   -   Convert WebP to JPG/PNG Free Online',
@@ -31,39 +31,39 @@ export const metadata: Metadata = {
 const appSchema = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication',
   name: 'WebP Converter',
-  description: 'Free online WebP converter. Convert WebP to JPG, PNG and vice versa instantly. Browser-based  –  no upload, no signup, no watermark.',
+  description: 'Free online WebP converter. Convert WebP to JPG, PNG and vice versa instantly. Browser-based   –   no upload, no signup, no watermark.',
   url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '17823', bestRating: '5', worstRating: '1' },
-  featureList: ['WebP to JPG conversion', 'WebP to PNG conversion', 'JPG to WebP conversion', 'PNG to WebP conversion', '25-34% smaller WebP files', 'Browser-based  –  100% private', 'No signup required', 'No watermark', 'Unlimited free conversions'],
+  featureList: ['WebP to JPG conversion', 'WebP to PNG conversion', 'JPG to WebP conversion', 'PNG to WebP conversion', '25-34% smaller WebP files', 'Browser-based   –   100% private', 'No signup required', 'No watermark', 'Unlimited free conversions'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to convert WebP to JPG for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your WebP image on QuickToolify WebP Converter. It instantly converts to JPG. Download free  –  no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to convert WebP to JPG for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your WebP image on QuickToolify WebP Converter. It instantly converts to JPG. Download free   –   no signup, no watermark.' } },
     { '@type': 'Question', name: 'Why convert JPG to WebP?', acceptedAnswer: { '@type': 'Answer', text: 'WebP files are 25-34% smaller than JPG at equal quality. Using WebP on websites improves loading speed and Google PageSpeed scores, directly boosting SEO rankings.' } },
     { '@type': 'Question', name: 'How to open WebP files on Windows?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your WebP file on QuickToolify and convert it to JPG. Then you can open the JPG on any Windows PC, iPhone or Android without any special software.' } },
-    { '@type': 'Question', name: 'Does WebP support transparency like PNG?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! WebP supports both lossy and lossless compression, including alpha transparency  –  similar to PNG but with smaller file sizes.' } },
+    { '@type': 'Question', name: 'Does WebP support transparency like PNG?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! WebP supports both lossy and lossless compression, including alpha transparency   –   similar to PNG but with smaller file sizes.' } },
     { '@type': 'Question', name: 'Can I convert WebP to PNG?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Upload your WebP file and it will be converted to PNG with full quality and transparency preserved.' } },
     { '@type': 'Question', name: 'Why is WebP not supported everywhere?', acceptedAnswer: { '@type': 'Answer', text: 'WebP is a relatively new format. While modern browsers support it, some older software, email clients and messaging apps may not. Converting WebP to JPG ensures universal compatibility.' } },
-    { '@type': 'Question', name: 'Is my image uploaded to your server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion happens in your browser. Your images never leave your device  –  100% private, GDPR compliant.' } },
-    { '@type': 'Question', name: 'What is the maximum file size?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload images up to 20MB. There is no limit on the number of conversions  –  unlimited, completely free.' } },
+    { '@type': 'Question', name: 'Is my image uploaded to your server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All conversion happens in your browser. Your images never leave your device   –   100% private, GDPR compliant.' } },
+    { '@type': 'Question', name: 'What is the maximum file size?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload images up to 20MB. There is no limit on the number of conversions   –   unlimited, completely free.' } },
   ],
 }
 
 const howToSchema = {
   '@context': 'https://schema.org', '@type': 'HowTo',
   name: 'How to Convert WebP Images Online Free',
-  description: 'Convert WebP to JPG, PNG or JPG/PNG to WebP in 3 simple steps using QuickToolify  –  no signup, no watermark.',
+  description: 'Convert WebP to JPG, PNG or JPG/PNG to WebP in 3 simple steps using QuickToolify   –   no signup, no watermark.',
   totalTime: 'PT10S',
   supply: [{ '@type': 'HowToSupply', name: 'A WebP, JPG or PNG image file (up to 20MB)' }],
   tool: [{ '@type': 'HowToTool', name: 'QuickToolify WebP Converter', url: TOOL }],
   step: [
     { '@type': 'HowToStep', name: 'Upload your image', text: 'Drag & drop your WebP, JPG or PNG image onto the uploader, or click to browse.', url: TOOL, position: 1 },
-    { '@type': 'HowToStep', name: 'Instant conversion', text: 'Your image is instantly converted to the target format in your browser  –  no server upload required.', url: TOOL, position: 2 },
+    { '@type': 'HowToStep', name: 'Instant conversion', text: 'Your image is instantly converted to the target format in your browser   –   no server upload required.', url: TOOL, position: 2 },
     { '@type': 'HowToStep', name: 'Download converted image', text: 'Download your converted image instantly. No watermark, no signup, completely free.', url: TOOL, position: 3 },
   ],
 }
@@ -87,7 +87,7 @@ export default function WebpConverterPage() {
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
           title="WebP Converter"
-          subtitle="Convert WebP to JPG, PNG  –  or JPG/PNG to WebP. Free &amp; Instant."
+          subtitle="Convert WebP to JPG, PNG   –   or JPG/PNG to WebP. Free &amp; Instant."
           description="Best free WebP image converter. 25-34% smaller files. No signup, no watermark, 100% free. Works on all devices."
           rating={4.8} reviews="17.8K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="webp-converter"
@@ -106,17 +106,17 @@ export default function WebpConverterPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">&lt;2s</span><span className="j2p-stat-lbl">Conversion Time</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private  –  No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private   –   No Upload</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
 
         <section className="j2p-seo-section" aria-label="About WebP Conversion">
           <div className="j2p-seo-content">
-            <h2 id="about">WebP Converter  –  Convert WebP to JPG, PNG Free Online</h2>
+            <h2 id="about">WebP Converter   –   Convert WebP to JPG, PNG Free Online</h2>
             <p>
-              QuickToolify&apos;s <strong>free WebP converter</strong> lets you convert in any direction  –  <strong>WebP to JPG</strong>,
-              <strong>WebP to PNG</strong>, <strong>JPG to WebP</strong> and <strong>PNG to WebP</strong>  –  all in seconds, entirely in your browser.
+              QuickToolify&apos;s <strong>free WebP converter</strong> lets you convert in any direction   –   <strong>WebP to JPG</strong>,
+              <strong>WebP to PNG</strong>, <strong>JPG to WebP</strong> and <strong>PNG to WebP</strong>   –   all in seconds, entirely in your browser.
               No software, no signup, no watermark, completely free.
             </p>
 
@@ -132,8 +132,8 @@ export default function WebpConverterPage() {
                 { icon: '🌐', title: 'WebP for Websites', description: 'Smallest file size for web. Supported by all modern browsers. Best for SEO & PageSpeed.' },
                 { icon: '📱', title: 'JPG for Sharing', description: 'Universal compatibility. Best for WhatsApp, email, social media and older devices.' },
                 { icon: '🎨', title: 'PNG for Transparency', description: 'When you need transparent backgrounds. Logos, icons and design assets.' },
-                { icon: '📸', title: 'WebP for Photos', description: '30% smaller than JPG with same quality  –  ideal for photo galleries and blogs.' },
-                { icon: '💼', title: 'JPG for Business', description: 'Product photos, LinkedIn banners, presentations  –  universal format everywhere.' },
+                { icon: '📸', title: 'WebP for Photos', description: '30% smaller than JPG with same quality   –   ideal for photo galleries and blogs.' },
+                { icon: '💼', title: 'JPG for Business', description: 'Product photos, LinkedIn banners, presentations   –   universal format everywhere.' },
                 { icon: '🛍️', title: 'WebP for E-commerce', description: 'Faster product image loading improves conversion rates and Google Shopping rankings.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
@@ -143,7 +143,7 @@ export default function WebpConverterPage() {
               ))}
             </div>
 
-            <h3 id="competitor">Best Free WebP Converter  –  How We Compare</h3>
+            <h3 id="competitor">Best Free WebP Converter   –   How We Compare</h3>
             <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
@@ -174,18 +174,18 @@ export default function WebpConverterPage() {
             <h3 id="open-webp">How to Open WebP Files on Windows &amp; iPhone</h3>
             <p>
               WebP is not supported by Windows Photo Viewer or older iPhones. The easiest solution: use QuickToolify to
-              <strong> convert WebP to JPG</strong> instantly  –  then open the JPG anywhere. No software installation needed.
-              Also works on Android via Chrome browser  –  just upload and download JPG.
+              <strong> convert WebP to JPG</strong> instantly   –   then open the JPG anywhere. No software installation needed.
+              Also works on Android via Chrome browser   –   just upload and download JPG.
             </p>
           </div>
         </section>
 
         <HowItWorks
           title="How to Convert WebP in 3 Steps"
-          subtitle="Instant WebP converter  –  no installation, no signup needed"
+          subtitle="Instant WebP converter   –   no installation, no signup needed"
           steps={[
             { number: '1', title: 'Upload Image', description: 'Upload WebP, JPG or PNG image. Drag & drop or click to browse. Up to 20MB.' },
-            { number: '2', title: 'Instant Convert', description: 'Converted to your target format instantly in your browser  –  no upload required.' },
+            { number: '2', title: 'Instant Convert', description: 'Converted to your target format instantly in your browser   –   no upload required.' },
             { number: '3', title: 'Download Free', description: 'Download your converted image instantly. No watermark, no signup.' },
           ]}
         />
@@ -206,17 +206,17 @@ export default function WebpConverterPage() {
         />
         <SimpleAdSlots position="between" />
         <FAQ
-          title="Frequently Asked Questions  –  WebP Converter"
+          title="Frequently Asked Questions   –   WebP Converter"
           subtitle="Everything about converting WebP images online free"
           faqs={[
-            { question: 'How to convert WebP to JPG for free?', answer: 'Upload your WebP image on QuickToolify WebP Converter. It instantly converts to JPG. Download free  –  no signup, no watermark, no limits.' },
+            { question: 'How to convert WebP to JPG for free?', answer: 'Upload your WebP image on QuickToolify WebP Converter. It instantly converts to JPG. Download free   –   no signup, no watermark, no limits.' },
             { question: 'Why convert JPG to WebP?', answer: 'WebP files are 25-34% smaller than JPG at equal quality. Using WebP on websites improves loading speed and Google PageSpeed scores.' },
             { question: 'How to open WebP files on Windows?', answer: 'Upload your WebP file on QuickToolify and convert to JPG. Then open the JPG on any Windows PC, iPhone or Android without extra software.' },
             { question: 'Does WebP support transparency?', answer: 'Yes! WebP supports alpha transparency like PNG. Converting PNG to WebP keeps transparency while making the file 26% smaller.' },
             { question: 'Can I convert WebP to PNG?', answer: 'Yes! Upload your WebP file and it will be converted to PNG with full quality and transparency preserved.' },
             { question: 'Why is WebP not working in some apps?', answer: 'WebP is a newer format. Older software, some email clients and messaging apps may not support it. Converting to JPG ensures universal compatibility.' },
-            { question: 'Is there a file size limit?', answer: 'You can upload images up to 20MB. Unlimited conversions  –  completely free.' },
-            { question: 'Are my images uploaded to your server?', answer: 'No. All conversion runs in your browser. Your images never leave your device  –  100% private, GDPR compliant.' },
+            { question: 'Is there a file size limit?', answer: 'You can upload images up to 20MB. Unlimited conversions   –   completely free.' },
+            { question: 'Are my images uploaded to your server?', answer: 'No. All conversion runs in your browser. Your images never leave your device   –   100% private, GDPR compliant.' },
           ]}
         />
         <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />

@@ -99,7 +99,7 @@ export default function HttpStatusCheckerPage() {
           iconBg="#dbeafe"
           iconColor="#3b82f6"
           title="HTTP Status Checker"
-          subtitle="Check HTTP Status Codes and Headers  –  Free"
+          subtitle="Check HTTP Status Codes and Headers   –   Free"
           description="Check HTTP status codes and response headers instantly. See 200, 301, 404, 500 and all HTTP codes. Free, no signup needed."
           rating={4.7}
           reviews="4.9K+ Reviews"

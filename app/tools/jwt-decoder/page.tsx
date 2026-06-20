@@ -14,7 +14,7 @@ const TOOL = `${SITE}/tools/jwt-decoder`
 
 export const metadata: Metadata = {
   title: 'JWT Decoder   -   Decode JWT Tokens Online Free | QuickToolify',
-  description: 'Decode JWT tokens online free. View header, payload and signature. Check expiry, issued at and all claims. No signup, no server upload  –  100% private.',
+  description: 'Decode JWT tokens online free. View header, payload and signature. Check expiry, issued at and all claims. No signup, no server upload   –   100% private.',
   keywords: 'jwt decoder, decode jwt token, jwt parser, jwt viewer online, jwt token decoder free, json web token decoder, jwt claims viewer, jwt expiry checker, decode bearer token',
   openGraph: {
     title: 'JWT Decoder   -   Decode JSON Web Tokens Free Online',
@@ -54,7 +54,7 @@ const faqSchema = {
   mainEntity: [
     { '@type': 'Question', name: 'How to decode a JWT token?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your JWT token into QuickToolify JWT Decoder. The header, payload and signature are instantly decoded and shown in readable JSON format. Free, no signup required.' } },
     { '@type': 'Question', name: 'What is a JWT token?', acceptedAnswer: { '@type': 'Answer', text: 'JWT (JSON Web Token) is a compact, URL-safe way of representing claims between two parties. It has 3 parts separated by dots: Header.Payload.Signature. The header and payload are Base64URL-encoded JSON.' } },
-    { '@type': 'Question', name: 'Is it safe to decode JWT tokens online?', acceptedAnswer: { '@type': 'Answer', text: 'On QuickToolify, yes  –  all decoding happens in your browser. Your JWT token is never sent to any server. However, never share production JWT tokens with third-party services.' } },
+    { '@type': 'Question', name: 'Is it safe to decode JWT tokens online?', acceptedAnswer: { '@type': 'Answer', text: 'On QuickToolify, yes   –   all decoding happens in your browser. Your JWT token is never sent to any server. However, never share production JWT tokens with third-party services.' } },
     { '@type': 'Question', name: 'Can I verify JWT signature?', acceptedAnswer: { '@type': 'Answer', text: 'Signature verification requires the secret key or public key used to sign the token. Our decoder shows the decoded payload but cannot verify the signature without the secret.' } },
     { '@type': 'Question', name: 'How to check JWT expiry?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your JWT and our decoder automatically reads the exp (expiration) and iat (issued-at) claims and shows them as human-readable dates with a status indicator (valid/expired).' } },
     { '@type': 'Question', name: 'What are common JWT claims?', acceptedAnswer: { '@type': 'Answer', text: 'Common JWT claims: sub (subject), iss (issuer), aud (audience), exp (expiration), iat (issued at), nbf (not before), jti (JWT ID). Our decoder shows all claims in a readable format.' } },
@@ -96,7 +96,7 @@ export default function JwtDecoderPage() {
       <ToolLayout activeCategorySlug="developer-tools">
         <ToolHeader
           title="JWT Decoder"
-          subtitle="Decode JWT Tokens Online Free  –  View Header, Payload & Claims Instantly"
+          subtitle="Decode JWT Tokens Online Free   –   View Header, Payload & Claims Instantly"
           description="Decode any JSON Web Token. View header, payload, all claims and expiry date. 100% browser-based, no server upload, no signup."
           rating={4.9}
           reviews="8.6K+ Reviews"
@@ -117,7 +117,7 @@ export default function JwtDecoderPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Expiry Check</span><span className="j2p-stat-lbl">Instant Status</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private  –  No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private   –   No Upload</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Free</span><span className="j2p-stat-lbl">No Limits</span></div>
         </div>
@@ -126,10 +126,10 @@ export default function JwtDecoderPage() {
 
         <section className="j2p-seo-section" aria-label="About JWT Decoder">
           <div className="j2p-seo-content">
-            <h2 id="about">JWT Decoder  –  Decode JSON Web Tokens Online Free</h2>
+            <h2 id="about">JWT Decoder   –   Decode JSON Web Tokens Online Free</h2>
             <p>
               QuickToolify&apos;s <strong>free JWT decoder</strong> instantly decodes any JSON Web Token and displays the header, payload
-              and all claims in a readable, syntax-highlighted format. Check expiry, issued-at dates and all custom claims  – 
+              and all claims in a readable, syntax-highlighted format. Check expiry, issued-at dates and all custom claims   –  
               all in your browser, nothing uploaded to any server, no signup required.
             </p>
 
@@ -137,7 +137,7 @@ export default function JwtDecoderPage() {
             <div className="j2p-usecases-grid">
               {[
                 { icon: '🔍', title: 'Debug Authentication', description: 'Inspect JWT tokens from API responses to debug login, auth and session issues.' },
-                { icon: '⏱️', title: 'Check Token Expiry', description: 'See exactly when a JWT expires and when it was issued  –  without writing code.' },
+                { icon: '⏱️', title: 'Check Token Expiry', description: 'See exactly when a JWT expires and when it was issued   –   without writing code.' },
                 { icon: '👤', title: 'View User Claims', description: 'Read sub, email, roles and custom claims embedded in the token payload.' },
                 { icon: '🛠️', title: 'API Development', description: 'Verify your server is generating JWTs with the correct claims and algorithm.' },
                 { icon: '🔐', title: 'Security Audit', description: 'Check JWT algorithm (alg), issuer (iss) and audience (aud) for security review.' },
@@ -210,14 +210,14 @@ export default function JwtDecoderPage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions  –  JWT Decoder"
+          title="Frequently Asked Questions   –   JWT Decoder"
           subtitle="Everything about decoding JSON Web Tokens"
           faqs={[
             { question: 'How to decode a JWT token?', answer: 'Paste your JWT token into QuickToolify JWT Decoder. The header, payload and all claims are instantly decoded and shown in readable JSON. Free, no signup required.' },
-            { question: 'What is a JWT token?', answer: 'JWT (JSON Web Token) is a compact way of representing claims. It has 3 parts: Header.Payload.Signature  –  separated by dots. Header and payload are Base64URL-encoded JSON.' },
-            { question: 'Is it safe to paste JWT tokens online?', answer: 'On QuickToolify, yes  –  all decoding is browser-based. Your token never reaches any server. However, never share production tokens with external services that process them server-side.' },
+            { question: 'What is a JWT token?', answer: 'JWT (JSON Web Token) is a compact way of representing claims. It has 3 parts: Header.Payload.Signature   –   separated by dots. Header and payload are Base64URL-encoded JSON.' },
+            { question: 'Is it safe to paste JWT tokens online?', answer: 'On QuickToolify, yes   –   all decoding is browser-based. Your token never reaches any server. However, never share production tokens with external services that process them server-side.' },
             { question: 'How to check if a JWT is expired?', answer: 'Paste the JWT and look at the exp (expiration) field. QuickToolify automatically shows a Valid or Expired badge and the exact expiry date in human-readable format.' },
-            { question: 'Can I verify the JWT signature?', answer: 'Signature verification requires the secret or public key. Our decoder shows the decoded payload without signature verification  –  use it for reading claims and checking expiry.' },
+            { question: 'Can I verify the JWT signature?', answer: 'Signature verification requires the secret or public key. Our decoder shows the decoded payload without signature verification   –   use it for reading claims and checking expiry.' },
             { question: 'What are common JWT claims?', answer: 'sub (subject), iss (issuer), aud (audience), exp (expiration), iat (issued at), nbf (not before), jti (JWT ID), and any custom claims set by your application.' },
             { question: 'How to decode a Bearer token?', answer: 'Remove the "Bearer " prefix from the Authorization header value. Paste just the token (the three dot-separated parts) into the decoder.' },
             { question: 'What JWT algorithms are supported?', answer: 'Our decoder works with all JWT algorithms: HS256, HS384, HS512, RS256, RS384, RS512, ES256, ES384, ES512 and PS256. The algorithm is shown in the decoded header.' },

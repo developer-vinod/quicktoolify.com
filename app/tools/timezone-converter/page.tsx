@@ -99,7 +99,7 @@ export default function TimezoneConverterPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="Timezone Converter"
-          subtitle="Convert Time Between Timezones  –  Free World Clock"
+          subtitle="Convert Time Between Timezones   –   Free World Clock"
           description="Convert time between timezones worldwide. Check time in multiple cities, schedule meetings across zones. Free, no signup needed."
           rating={4.7}
           reviews="5.6K+ Reviews"
