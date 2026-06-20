@@ -14,11 +14,11 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/video-to-mp3`
 
 export const metadata: Metadata = {
-  title: 'Video to MP3 Converter � Extract Audio from Video Online Free | QuickToolify',
+  title: 'Video to MP3 Converter — Extract Audio from Video Online Free | QuickToolify',
   description:
     'Extract MP3 audio from MP4, MOV or WEBM videos online free. High quality MP3 output, no signup, no upload required. Convert video to MP3 in your browser in seconds.',
   openGraph: {
-    title: 'Video to MP3 Converter � Extract Audio from Video Online Free',
+    title: 'Video to MP3 Converter — Extract Audio from Video Online Free',
     description: 'Convert MP4 to MP3, MOV to MP3 or WEBM to MP3 quickly in your browser. No uploads, private and fast.',
     url: TOOL,
     siteName: 'QuickToolify',

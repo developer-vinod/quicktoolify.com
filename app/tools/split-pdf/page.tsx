@@ -13,16 +13,16 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/split-pdf`
 
 export const metadata: Metadata = {
-  title: 'Split PDF � Split PDF Pages Online Free | QuickToolify',
-  description: 'Split PDF into separate pages online FREE. Extract specific pages from PDF instantly � no signup, no watermark, 100% free. Best free PDF splitter. Unlimited splits.',
+  title: 'Split PDF — Split PDF Pages Online Free | QuickToolify',
+  description: 'Split PDF into separate pages online FREE. Extract specific pages from PDF instantly — no signup, no watermark, 100% free. Best free PDF splitter. Unlimited splits.',
   keywords: 'split pdf, split pdf online free, pdf splitter free, split pdf pages, extract pages from pdf free, split pdf into individual pages, divide pdf online free, separate pdf pages free, pdf page extractor, split pdf no signup, split pdf without watermark',
   openGraph: {
-    title: 'Split PDF � Split PDF Pages Online Free | QuickToolify',
+    title: 'Split PDF — Split PDF Pages Online Free | QuickToolify',
     description: 'Split PDF into separate pages free. No signup, no watermark. Unlimited splits.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Split PDF � Free Online | QuickToolify', description: 'Split PDF pages free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Split PDF — Free Online | QuickToolify', description: 'Split PDF pages free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }
@@ -40,10 +40,10 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to split a PDF into separate pages for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify Split PDF. Our tool extracts pages and makes each available as a separate PDF. Download free � no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to split a PDF into separate pages for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify Split PDF. Our tool extracts pages and makes each available as a separate PDF. Download free — no signup, no watermark.' } },
     { '@type': 'Question', name: 'Can I extract specific pages from a PDF?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Our tool splits your PDF so you can extract any specific page or range of pages as separate PDF files.' } },
     { '@type': 'Question', name: 'Will splitting a PDF reduce quality?', acceptedAnswer: { '@type': 'Answer', text: 'No. Splitting preserves all content, formatting, images and text exactly as in the original PDF.' } },
-    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs in your browser using pdfjs-dist and pdf-lib. Your PDF never leaves your device � 100% private.' } },
+    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs in your browser using pdfjs-dist and pdf-lib. Your PDF never leaves your device — 100% private.' } },
     { '@type': 'Question', name: 'What is the maximum PDF size for splitting?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PDFs up to 50MB. Unlimited splits, completely free.' } },
   ],
 }
@@ -78,7 +78,7 @@ export default function SplitPdfPage() {
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="Split PDF"
-          subtitle="Split PDF Pages Online Free � Extract Any Page Instantly."
+          subtitle="Split PDF Pages Online Free — Extract Any Page Instantly."
           description="Split PDF into separate pages or extract specific pages. Unlimited splits. No signup, no watermark. 100% free PDF splitter."
           rating={4.8} reviews="19.8K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="split-pdf"
@@ -99,13 +99,13 @@ export default function SplitPdfPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">50MB</span><span className="j2p-stat-lbl">Max File Size</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private � No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
         </div>
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>Split PDF � Extract Pages from PDF Free Online</h2>
-            <p>QuickToolify&apos;s <strong>free PDF splitter</strong> extracts pages from your PDF instantly � in your browser, no server upload, no signup, no watermark.</p>
+            <h2>Split PDF — Extract Pages from PDF Free Online</h2>
+            <p>QuickToolify&apos;s <strong>free PDF splitter</strong> extracts pages from your PDF instantly — in your browser, no server upload, no signup, no watermark.</p>
             <h3>When Do You Need to Split a PDF?</h3>
             <div className="j2p-usecases-grid">
               {[
@@ -122,7 +122,7 @@ export default function SplitPdfPage() {
                 </div>
               ))}
             </div>
-            <h3>QuickToolify vs Smallpdf vs ILovePDF � Split PDF</h3>
+            <h3>QuickToolify vs Smallpdf vs ILovePDF — Split PDF</h3>
             <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
@@ -150,10 +150,10 @@ export default function SplitPdfPage() {
             </div>
           </div>
         </section>
-        <HowItWorks title="How to Split PDF in 3 Steps" subtitle="Fastest free PDF splitter � instant results"
+        <HowItWorks title="How to Split PDF in 3 Steps" subtitle="Fastest free PDF splitter — instant results"
           steps={[
             { number: '1', title: 'Upload PDF', description: 'Upload your PDF file up to 50MB. Drag & drop or click to browse.' },
-            { number: '2', title: 'Auto Split', description: 'PDF pages extracted into separate files in your browser � no server upload.' },
+            { number: '2', title: 'Auto Split', description: 'PDF pages extracted into separate files in your browser — no server upload.' },
             { number: '3', title: 'Download Free', description: 'Download your split PDF pages. No watermark, no signup required.' },
           ]}
         />
@@ -171,13 +171,13 @@ export default function SplitPdfPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions � Split PDF" subtitle="Everything about splitting PDF files online free"
+        <FAQ title="Frequently Asked Questions — Split PDF" subtitle="Everything about splitting PDF files online free"
           faqs={[
-            { question: 'How to split a PDF into separate pages for free?', answer: 'Upload your PDF on QuickToolify Split PDF. Pages are extracted separately. Download free � no signup, no watermark, unlimited.' },
+            { question: 'How to split a PDF into separate pages for free?', answer: 'Upload your PDF on QuickToolify Split PDF. Pages are extracted separately. Download free — no signup, no watermark, unlimited.' },
             { question: 'Can I extract specific pages from a PDF?', answer: 'Yes! Our tool splits your PDF so you can extract any specific page as a separate PDF file.' },
             { question: 'Will splitting reduce PDF quality?', answer: 'No. Splitting preserves all content, formatting, images and text exactly as in the original.' },
             { question: 'How many pages can I split?', answer: 'No page limit. Split PDFs with any number of pages, completely free and unlimited.' },
-            { question: 'Is my PDF uploaded to a server?', answer: 'No. All processing runs in your browser. Your PDF never leaves your device � 100% private.' },
+            { question: 'Is my PDF uploaded to a server?', answer: 'No. All processing runs in your browser. Your PDF never leaves your device — 100% private.' },
             { question: 'What is the maximum PDF size?', answer: 'You can upload PDFs up to 50MB. Unlimited splits, completely free.' },
           ]}
         />

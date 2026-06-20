@@ -14,20 +14,20 @@ const SITE = 'https://quicktoolify.com'
 const TOOL = `${SITE}/tools/pdf-to-image`
 
 /* -----------------------------------------------
-   SEO METADATA � Targeting high-volume keywords:
+   SEO METADATA — Targeting high-volume keywords:
    "pdf to image", "pdf to jpg", "pdf to jpg free",
    "convert pdf to jpg online", "pdf to image online"
 ----------------------------------------------- */
 export const metadata: Metadata = {
-  title: 'PDF to Image Converter � Convert PDF to JPG & PNG Free Online | QuickToolify',
+  title: 'PDF to Image Converter — Convert PDF to JPG & PNG Free Online | QuickToolify',
   description:
-    'Convert PDF to JPG or PNG images free online. All pages converted at once � no signup, no watermark, no software. High-quality output up to 300 DPI. Works on Windows, Mac, iPhone & Android. 100% browser-based, your file never leaves your device.',
+    'Convert PDF to JPG or PNG images free online. All pages converted at once — no signup, no watermark, no software. High-quality output up to 300 DPI. Works on Windows, Mac, iPhone & Android. 100% browser-based, your file never leaves your device.',
   keywords:
     'pdf to image, pdf to jpg, pdf to jpg free, convert pdf to jpg online, pdf to jpg converter, pdf to png, convert pdf to image, pdf to jpg online free, pdf pages to images, pdf to jpg high quality, pdf to jpg no signup, pdf to jpg windows, pdf to jpg android, pdf to image app, pdf to image 300 dpi, free pdf to jpg converter, extract pages from pdf as images, pdf page to jpg',
   openGraph: {
-    title: 'PDF to Image Converter � All Pages, Free, Instant | QuickToolify',
+    title: 'PDF to Image Converter — All Pages, Free, Instant | QuickToolify',
     description:
-      'Convert every PDF page to high-quality JPG or PNG in seconds. Free, no signup, no watermark. Browser-based � files stay on your device.',
+      'Convert every PDF page to high-quality JPG or PNG in seconds. Free, no signup, no watermark. Browser-based — files stay on your device.',
     url: TOOL,
     siteName: 'QuickToolify',
     type: 'website',
@@ -37,13 +37,13 @@ export const metadata: Metadata = {
         url: `${SITE}/logo/quicktoolify-logo.png`,
         width: 1200,
         height: 630,
-        alt: 'QuickToolify � Free PDF to Image Converter',
+        alt: 'QuickToolify — Free PDF to Image Converter',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PDF to Image � Convert All Pages Free | QuickToolify',
+    title: 'PDF to Image — Convert All Pages Free | QuickToolify',
     description:
       'Free PDF to JPG/PNG converter. All pages at once. No signup, no watermark. Up to 300 DPI output.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
@@ -70,7 +70,7 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: 'PDF to Image Converter',
   description:
-    'Free online PDF to JPG/PNG converter. Converts all PDF pages to high-quality images instantly. Browser-based � no upload, no signup, no watermark. Up to 300 DPI output.',
+    'Free online PDF to JPG/PNG converter. Converts all PDF pages to high-quality images instantly. Browser-based — no upload, no signup, no watermark. Up to 300 DPI output.',
   url: TOOL,
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Web Browser',
@@ -87,9 +87,9 @@ const appSchema = {
     'Convert all PDF pages to images at once',
     'JPG and PNG output formats',
     'Resolution: 72 DPI, 150 DPI, 300 DPI',
-    'JPEG quality control (50�100%)',
+    'JPEG quality control (50—100%)',
     'Download all pages as ZIP',
-    'Browser-based � no upload required',
+    'Browser-based — no upload required',
     'No signup, no watermark, no file size limit',
     '100% free forever',
   ],
@@ -145,15 +145,15 @@ const faqSchema = {
       name: 'What is the maximum PDF file size supported?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You can convert PDF files up to 50MB. There are no daily limits or conversion quotas � unlimited free conversions forever.',
+        text: 'You can convert PDF files up to 50MB. There are no daily limits or conversion quotas — unlimited free conversions forever.',
       },
     },
     {
       '@type': 'Question',
-      name: 'JPG vs PNG � which format should I choose?',
+      name: 'JPG vs PNG — which format should I choose?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Choose JPG for smaller file sizes � ideal for sharing, social media, or email. Choose PNG for lossless quality � best when you need pixel-perfect accuracy or plan to edit the image further.',
+        text: 'Choose JPG for smaller file sizes — ideal for sharing, social media, or email. Choose PNG for lossless quality — best when you need pixel-perfect accuracy or plan to edit the image further.',
       },
     },
     {
@@ -161,7 +161,7 @@ const faqSchema = {
       name: 'Why is QuickToolify better than ILovePDF or Smallpdf?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'QuickToolify is 100% free with no daily limits (Smallpdf limits free users to 2 tasks/day). No signup required (ILovePDF requires registration for API use). Files never leave your browser � unlike cloud-based tools that upload your documents to their servers.',
+        text: 'QuickToolify is 100% free with no daily limits (Smallpdf limits free users to 2 tasks/day). No signup required (ILovePDF requires registration for API use). Files never leave your browser — unlike cloud-based tools that upload your documents to their servers.',
       },
     },
   ],
@@ -171,7 +171,7 @@ const howToSchema = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
   name: 'How to Convert PDF to JPG Image Online Free',
-  description: 'Convert all PDF pages to JPG or PNG images in 3 simple steps � free, instant, no signup.',
+  description: 'Convert all PDF pages to JPG or PNG images in 3 simple steps — free, instant, no signup.',
   totalTime: 'PT20S',
   step: [
     {
@@ -192,7 +192,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 3,
       name: 'Download Images',
-      text: 'Click Convert � all pages are processed in your browser. Download individual images or all as a ZIP file.',
+      text: 'Click Convert — all pages are processed in your browser. Download individual images or all as a ZIP file.',
       url: TOOL,
     },
   ],
@@ -212,7 +212,7 @@ const reviewSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: 'QuickToolify PDF to Image Converter',
-  description: 'Free browser-based PDF to JPG/PNG converter � all pages, no signup.',
+  description: 'Free browser-based PDF to JPG/PNG converter — all pages, no signup.',
   url: TOOL,
   aggregateRating: {
     '@type': 'AggregateRating',
@@ -239,8 +239,8 @@ export default function PdfToImagePage() {
         {/* -- Header -- */}
         <ToolHeader
           title="PDF to Image Converter"
-          subtitle="Convert Every PDF Page to JPG or PNG � Free, Instant, No Signup."
-          description="Convert all pages of any PDF to high-quality JPG or PNG images in your browser. Choose resolution up to 300 DPI. Download as ZIP. 100% private � your file never leaves your device."
+          subtitle="Convert Every PDF Page to JPG or PNG — Free, Instant, No Signup."
+          description="Convert all pages of any PDF to high-quality JPG or PNG images in your browser. Choose resolution up to 300 DPI. Download as ZIP. 100% private — your file never leaves your device."
           rating={4.9}
           reviews="21.4K+ Reviews"
           category="PDF Tools"
@@ -250,10 +250,10 @@ export default function PdfToImagePage() {
           iconColor="#7c3aed"
         />
 
-        {/* Ad � top */}
+        {/* Ad — top */}
         <SimpleAdSlots position="top" />
 
-        {/* -- THE TOOL � fully working client component -- */}
+        {/* -- THE TOOL — fully working client component -- */}
         <PdfToImageClient />
 
         {/* -- Stats bar -- */}
@@ -266,31 +266,31 @@ export default function PdfToImagePage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">JPG + PNG</span><span className="j2p-stat-lbl">Output Formats</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private � No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
         </div>
 
         <SimpleAdSlots position="between" />
 
         {/* -- SEO content section -- */}
-        <section className="j2p-seo-section" aria-label="PDF to Image Converter � Detailed Guide">
+        <section className="j2p-seo-section" aria-label="PDF to Image Converter — Detailed Guide">
           <div className="j2p-seo-content">
 
-            <h2 id="about">PDF to Image Converter � Convert PDF to JPG &amp; PNG Free Online</h2>
+            <h2 id="about">PDF to Image Converter — Convert PDF to JPG &amp; PNG Free Online</h2>
             <p>
               QuickToolify&apos;s <strong>free PDF to image converter</strong> turns every page of your PDF into
-              a high-quality <strong>JPG or PNG image</strong> � entirely inside your browser using
+              a high-quality <strong>JPG or PNG image</strong> — entirely inside your browser using
               Mozilla&apos;s <strong>PDF.js</strong> engine. No server upload, no software, no signup, no
               watermark, and no daily limit. Works on Windows, Mac, Android and iPhone.
             </p>
             <p>
               Unlike competitors that limit free conversions to 2 per day or require creating an account,
               QuickToolify gives you <strong>unlimited free conversions</strong> forever. Choose your output
-              format, set resolution (72�300 DPI), adjust JPEG quality, and download all pages as a
-              single ZIP file � in seconds.
+              format, set resolution (72—300 DPI), adjust JPEG quality, and download all pages as a
+              single ZIP file — in seconds.
             </p>
 
             {/* Competitor comparison */}
-            <h3 id="compare">PDF to Image Converter Comparison � QuickToolify vs Competitors</h3>
+            <h3 id="compare">PDF to Image Converter Comparison — QuickToolify vs Competitors</h3>
             <div className="j2p-compare-table" role="table" aria-label="PDF to Image converter comparison">
                 <div className="j2p-ct-head" role="row">
                   <div role="columnheader">Feature</div>
@@ -327,17 +327,17 @@ export default function PdfToImagePage() {
               {[
                 {
                   icon: '?',
-                  title: '72 DPI � Fast Preview',
+                  title: '72 DPI — Fast Preview',
                   description: 'Best for quick thumbnails, webpage previews, or internal reference. Smallest file size.',
                 },
                 {
                   icon: '??',
-                  title: '150 DPI � Balanced',
+                  title: '150 DPI — Balanced',
                   description: 'Perfect for social media, email, and general sharing. Great quality with moderate file size. Recommended for most users.',
                 },
                 {
                   icon: '???',
-                  title: '300 DPI � Print Quality',
+                  title: '300 DPI — Print Quality',
                   description: 'Professional print-ready output. Use when you need to insert PDF pages into Word, PowerPoint or design tools.',
                 },
               ].map((uc, i) => (
@@ -376,7 +376,7 @@ export default function PdfToImagePage() {
             <h3 id="windows">How to Convert PDF to Image on Windows (Without Software)</h3>
             <p>
               Windows 10 and Windows 11 don&apos;t have a built-in tool to convert PDF to JPG.
-              The fastest free solution � no installation needed:
+              The fastest free solution — no installation needed:
             </p>
             <ol className="j2p-steps-list">
               <li>Open <strong>Chrome or Edge</strong> on Windows</li>
@@ -387,23 +387,23 @@ export default function PdfToImagePage() {
             </ol>
             <p>
               No Adobe Acrobat, no Microsoft Office, no third-party apps required.
-              Works entirely in your browser � your PDF stays on your computer.
+              Works entirely in your browser — your PDF stays on your computer.
             </p>
 
             {/* Privacy section */}
             <h3 id="privacy">Is This PDF to Image Converter Safe?</h3>
             <p>
-              <strong>Yes � 100% safe and private.</strong> QuickToolify uses{' '}
-              <strong>Mozilla PDF.js (pdfjs-dist)</strong> � the same engine used in Firefox � to render
+              <strong>Yes — 100% safe and private.</strong> QuickToolify uses{' '}
+              <strong>Mozilla PDF.js (pdfjs-dist)</strong> — the same engine used in Firefox — to render
               PDF pages directly in your browser. Your PDF file is{' '}
               <strong>never uploaded to any server</strong>. All processing happens locally on your device.
               This makes QuickToolify compliant with <strong>GDPR, HIPAA</strong> and other privacy
-              regulations � unlike cloud-based tools like ILovePDF, Smallpdf, or Adobe that send your
+              regulations — unlike cloud-based tools like ILovePDF, Smallpdf, or Adobe that send your
               files to remote servers.
             </p>
 
             {/* After converting */}
-            <h3 id="next">After Converting PDF to Image � What Next?</h3>
+            <h3 id="next">After Converting PDF to Image — What Next?</h3>
             <p>Once you have your images, you can:</p>
             <ol className="j2p-steps-list">
               <li>
@@ -434,7 +434,7 @@ export default function PdfToImagePage() {
         {/* -- How It Works -- */}
         <HowItWorks
           title="How to Convert PDF to Image in 3 Steps"
-          subtitle="Fastest free PDF to JPG converter � browser-based, no software"
+          subtitle="Fastest free PDF to JPG converter — browser-based, no software"
           steps={[
             {
               number: '1',
@@ -446,7 +446,7 @@ export default function PdfToImagePage() {
               number: '2',
               title: 'Choose Format & Resolution',
               description:
-                'Pick JPG or PNG, set 72/150/300 DPI resolution, adjust JPEG quality (50�100%). Click Convert.',
+                'Pick JPG or PNG, set 72/150/300 DPI resolution, adjust JPEG quality (50—100%). Click Convert.',
             },
             {
               number: '3',
@@ -462,7 +462,7 @@ export default function PdfToImagePage() {
           title="Why QuickToolify is the Best Free PDF to Image Converter"
         />
 
-        {/* Ad � middle */}
+        {/* Ad — middle */}
         <SimpleAdSlots position="middle" />
 
         {/* -- Related Tools -- */}
@@ -484,13 +484,13 @@ export default function PdfToImagePage() {
 
         {/* -- FAQ -- */}
         <FAQ
-          title="PDF to Image Converter � Frequently Asked Questions"
+          title="PDF to Image Converter — Frequently Asked Questions"
           subtitle="Everything you need to know about converting PDF to JPG/PNG online free"
           faqs={[
             {
               question: 'How to convert PDF to JPG for free?',
               answer:
-                'Upload your PDF on QuickToolify, choose JPG format, select your resolution (150 DPI recommended), and click Convert. All pages are converted instantly. Download free � no signup, no watermark, unlimited conversions.',
+                'Upload your PDF on QuickToolify, choose JPG format, select your resolution (150 DPI recommended), and click Convert. All pages are converted instantly. Download free — no signup, no watermark, unlimited conversions.',
             },
             {
               question: 'Can I convert all pages of a PDF to images at once?',
@@ -500,32 +500,32 @@ export default function PdfToImagePage() {
             {
               question: 'What resolution should I use for PDF to image conversion?',
               answer:
-                '150 DPI (2x) is the best choice for most users � sharp quality for social media, email and sharing. Use 300 DPI (3x) for print-ready or professional use. Use 72 DPI (1x) for quick thumbnails or previews.',
+                '150 DPI (2x) is the best choice for most users — sharp quality for social media, email and sharing. Use 300 DPI (3x) for print-ready or professional use. Use 72 DPI (1x) for quick thumbnails or previews.',
             },
             {
               question: 'How to convert PDF to image on Windows without software?',
               answer:
-                'Open QuickToolify in Chrome or Edge on Windows � no installation needed. Upload your PDF, set options, click Convert, and download your JPG images. Works on Windows 10 and Windows 11.',
+                'Open QuickToolify in Chrome or Edge on Windows — no installation needed. Upload your PDF, set options, click Convert, and download your JPG images. Works on Windows 10 and Windows 11.',
             },
             {
               question: 'Does my PDF get uploaded to a server?',
               answer:
-                'No. All conversion runs in your browser using Mozilla PDF.js (pdfjs-dist). Your PDF never reaches any server. 100% private � fully GDPR compliant.',
+                'No. All conversion runs in your browser using Mozilla PDF.js (pdfjs-dist). Your PDF never reaches any server. 100% private — fully GDPR compliant.',
             },
             {
               question: 'What is the maximum PDF file size?',
               answer:
-                'You can convert PDFs up to 50 MB. There are no daily limits or conversion quotas � convert as many PDFs as you need, completely free.',
+                'You can convert PDFs up to 50 MB. There are no daily limits or conversion quotas — convert as many PDFs as you need, completely free.',
             },
             {
               question: 'Should I choose JPG or PNG output?',
               answer:
-                'JPG produces smaller files � ideal for sharing, social media, or email. PNG is lossless � best for further editing in Photoshop, Canva, or when you need pixel-perfect accuracy.',
+                'JPG produces smaller files — ideal for sharing, social media, or email. PNG is lossless — best for further editing in Photoshop, Canva, or when you need pixel-perfect accuracy.',
             },
             {
               question: 'Why is QuickToolify better than ILovePDF or Smallpdf?',
               answer:
-                'QuickToolify is 100% free with no daily limits. Smallpdf allows only 2 free tasks per day. ILovePDF requires account registration. Both upload your files to their servers � QuickToolify never does. Your privacy is guaranteed.',
+                'QuickToolify is 100% free with no daily limits. Smallpdf allows only 2 free tasks per day. ILovePDF requires account registration. Both upload your files to their servers — QuickToolify never does. Your privacy is guaranteed.',
             },
             {
               question: 'Can I convert password-protected PDFs?',
@@ -533,7 +533,7 @@ export default function PdfToImagePage() {
                 'Password-protected PDFs are not supported as the browser cannot render locked files. Remove the password first using a PDF unlock tool, then convert.',
             },
             {
-              question: 'Is this tool really free � no hidden charges?',
+              question: 'Is this tool really free — no hidden charges?',
               answer:
                 'Yes. 100% free, unlimited, no signup, no watermark, no premium tier. QuickToolify is supported by non-intrusive ads, not paywalls.',
             },
@@ -543,7 +543,7 @@ export default function PdfToImagePage() {
         {/* -- CTA Banner -- */}
         <CTABanner
           title="Explore 50+ More Free PDF &amp; Image Tools"
-          subtitle="Compress, merge, split, resize, convert � all free, all in your browser, no signup needed."
+          subtitle="Compress, merge, split, resize, convert — all free, all in your browser, no signup needed."
           ctaText="Explore All Free Tools"
           ctaHref="/"
         />
