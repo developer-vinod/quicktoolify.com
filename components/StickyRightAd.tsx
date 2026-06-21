@@ -36,7 +36,7 @@ export default function StickyRightAd() {
   return (
     <div
       id="sticky-right-ad-container"
-      className="fixed right-2 top-1/4 z-40 hidden lg:block w-80"
+      className="sticky-side-ad sticky-right-ad"
     />
   );
 }
