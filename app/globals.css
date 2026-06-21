@@ -301,6 +301,26 @@ button, input { font: inherit; }
   .btn-nav-pill { display: none; }
 }
 
+/* ── Native banner ad styles ── */
+.native-banner {
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  padding: 1rem 0; margin: 1.25rem 0; border-radius: 12px; background: #fff;
+  border: 1px solid rgba(99,102,241,0.06); box-shadow: 0 8px 24px -14px rgba(15,23,42,0.08);
+}
+.native-banner__inner { display:flex; gap:1rem; align-items:center; padding:0.8rem 1rem; }
+.native-banner__label { font-weight:700; color:var(--mid); font-size:0.95rem; }
+.native-banner__cta { font-weight:600; color:var(--indigo); background: linear-gradient(135deg,#f8fafc,#f3f4ff); padding:0.45rem 0.8rem; border-radius:8px; }
+.native-banner--placeholder { opacity: 0.95; background: linear-gradient(180deg,#fff,#fbfbff); }
+.native-banner--hero { max-width: 1100px; margin: 1.25rem auto; }
+.native-banner--mid { max-width: 980px; margin: 1rem auto; }
+.native-banner--below-faq { max-width: 1100px; margin: 1.6rem auto; }
+
+@media (max-width: 860px) {
+  .native-banner { padding: 0.75rem 0.6rem; margin: 0.9rem 0; }
+  .native-banner__inner { flex-direction: column; gap:0.45rem; }
+}
+
+
 /* ═══════════════ HERO ═══════════════ */
 .hero-section {
   padding: 3rem 0 2rem;

@@ -3,6 +3,7 @@ import { categories, getCategoryBySlug } from '../../../lib/categories'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import SidebarFixedAd from '@/components/SidebarFixedAd'
+import NativeBannerAd from '@/components/NativeBannerAd'
 import CategoryFeatures from '@/components/CategoryFeatures'
 import CategoryComparison from '@/components/CategoryComparison'
 import CategoryFAQ from '@/components/CategoryFAQ'
@@ -270,6 +271,9 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           <SidebarFixedAd />
         </div>
 
+        {/* ── NATIVE BANNER (HERO) – optional native banner below hero/sidebar ad ── */}
+        <NativeBannerAd adHtml={process.env.NEXT_PUBLIC_NATIVE_AD_HTML ?? ''} className="native-banner--hero" ariaLabel="Sponsored content" />
+
         {/* ── LIVE TOOLS ── */}
         {liveTools.length > 0 && (
           <section className="cp-tools-section">
@@ -345,6 +349,9 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         {/* ── FEATURE HIGHLIGHTS (NEW) ── */}
         <CategoryFeatures categoryColor={cat.color} />
 
+        {/* ── NATIVE BANNER (MID) – between features and comparison ── */}
+        <NativeBannerAd adHtml={process.env.NEXT_PUBLIC_NATIVE_AD_HTML ?? ''} className="native-banner--mid" ariaLabel="Sponsored content" />
+
         {/* ── COMPARISON TABLE (NEW) ── */}
         <CategoryComparison categoryName={cat.name} categoryColor={cat.color} />
 
@@ -364,6 +371,9 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           faqs={getFAQData(cat.name)} 
           categoryColor={cat.color} 
         />
+
+        {/* ── NATIVE BANNER (BELOW FAQ) – contextual native banner before why section ── */}
+        <NativeBannerAd adHtml={process.env.NEXT_PUBLIC_NATIVE_AD_HTML ?? ''} className="native-banner--below-faq" ariaLabel="Sponsored content" />
 
         {/* ── WHY USE THIS CATEGORY (LEGACY - OPTIONAL) ── */}
         <section className="cp-why-section">
