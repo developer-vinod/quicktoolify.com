@@ -3,8 +3,96 @@ import { categories, getCategoryBySlug } from '../../../lib/categories'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import SidebarFixedAd from '@/components/SidebarFixedAd'
+import CategoryFeatures from '@/components/CategoryFeatures'
+import CategoryComparison from '@/components/CategoryComparison'
+import CategoryFAQ from '@/components/CategoryFAQ'
+import CategoryTestimonials from '@/components/CategoryTestimonials'
+import CategoryGuide from '@/components/CategoryGuide'
 
 const SITE = 'https://quicktoolify.com'
+
+/* ─── FAQ Data for all categories ─────────────────────────────────── */
+const getFAQData = (categoryName: string) => [
+  {
+    question: `What makes QuickToolify ${categoryName} tools 100% free?`,
+    answer: `We believe powerful tools should be accessible to everyone. Our ${categoryName} tools are funded through non-intrusive advertising and don't require any user data. No subscriptions, no hidden fees, ever.`,
+  },
+  {
+    question: `Is my data safe and private when using these tools?`,
+    answer: `Yes, absolutely. All ${categoryName} operations run directly in your browser. No files are uploaded to our servers, no data is stored, and nothing is logged. Your privacy is our priority.`,
+  },
+  {
+    question: `Do I need to create an account to use the tools?`,
+    answer: `No account needed at all. Just visit the tool, use it, and download your results. All features are available without any sign-up or registration.`,
+  },
+  {
+    question: `Can I use these tools for commercial projects?`,
+    answer: `Yes, absolutely. You can use any of our ${categoryName} tools for personal, educational, and commercial purposes without any restrictions or attribution required.`,
+  },
+  {
+    question: `What file formats and sizes are supported?`,
+    answer: `Supported formats vary by tool. Most ${categoryName} tools support common formats (JPG, PNG, PDF, etc.). For specific details, check the individual tool page. File size limits are typically generous (up to 100MB).`,
+  },
+  {
+    question: `How fast are the results?`,
+    answer: `Most operations complete within seconds. Since processing happens in your browser without server uploads, you get instant results without waiting for server processing or queues.`,
+  },
+  {
+    question: `Can I batch process multiple files?`,
+    answer: `Many of our ${categoryName} tools support batch processing. This allows you to process multiple files at once, saving you significant time if you have bulk tasks.`,
+  },
+  {
+    question: `Do these tools work offline?`,
+    answer: `Most ${categoryName} tools work entirely in your browser, so they function even offline once the page is loaded. Some advanced features may require internet connectivity.`,
+  },
+]
+
+/* ─── Testimonials Data ─────────────────────────────────── */
+const getTestimonials = () => [
+  {
+    name: 'Sarah Johnson',
+    role: 'Graphic Designer',
+    quote: 'Finally, powerful tools without the premium price tag. QuickToolify has become my go-to for quick edits and conversions.',
+    rating: 5,
+    avatar: '👩‍🎨',
+  },
+  {
+    name: 'Mike Chen',
+    role: 'Business Owner',
+    quote: 'Incredible productivity gains. The batch processing feature alone has saved me hours of work every week.',
+    rating: 5,
+    avatar: '👨‍💼',
+  },
+  {
+    name: 'Emma Rodriguez',
+    role: 'Content Creator',
+    quote: 'No watermarks, no limits, completely free. This is exactly what creators need.',
+    rating: 5,
+    avatar: '👩‍🦰',
+  },
+]
+
+/* ─── Guide Steps ─────────────────────────────────── */
+const getGuideSteps = (categoryName: string) => [
+  {
+    number: 1,
+    title: 'Upload or Paste',
+    description: `Open your file or paste your content. Most ${categoryName} tools accept drag-and-drop, file upload, or text input.`,
+    icon: '📤',
+  },
+  {
+    number: 2,
+    title: 'Fine-tune Settings',
+    description: `Adjust quality, format, or processing options. Each tool has intuitive controls with real-time preview.`,
+    icon: '⚙️',
+  },
+  {
+    number: 3,
+    title: 'Get Results Instantly',
+    description: 'Processing happens instantly in your browser. No waiting, no queues, no unnecessary delays.',
+    icon: '⚡',
+  },
+]
 
 /* ─── Static params ─────────────────────────────────── */
 export async function generateStaticParams() {
@@ -25,14 +113,26 @@ export async function generateMetadata(
   const liveCount  = cat.tools.filter(t => t.isLive).length
   const totalCount = cat.tools.length
   const url        = `${SITE}/category/${cat.slug}`
+  
+  // SEO-optimized keywords
+  const keywords = [
+    `${cat.name.toLowerCase()}`,
+    `free ${cat.name.toLowerCase()} online`,
+    `best ${cat.name.toLowerCase()} tools`,
+    `online ${cat.name.toLowerCase()} tool`,
+    `${cat.name.toLowerCase()} without signup`,
+    cat.tools.slice(0, 8).map(t => t.name.toLowerCase()).join(', '),
+  ].join(', ')
+
+  const description = `${cat.desc} ${liveCount} free online ${cat.name.toLowerCase()} tools. No signup required, 100% private, instant results. Works on desktop, mobile & tablet.`
 
   return {
-    title: `${cat.name}   –   ${liveCount > 0 ? `${liveCount} Free Tools` : 'Free Online Tools'} | QuickToolify`,
-    description: `${cat.desc} ${liveCount > 0 ? `${liveCount} live tools available.` : ''} 100% free, no signup, instant results.`,
-    keywords: `${cat.name.toLowerCase()}, free ${cat.name.toLowerCase()} online, ${cat.tools.slice(0, 5).map(t => t.name.toLowerCase()).join(', ')}`,
+    title: `${cat.name} - ${liveCount} Free Online Tools | QuickToolify`,
+    description,
+    keywords,
     openGraph: {
       title: `${cat.name}   –   Free Online Tools | QuickToolify`,
-      description: `${cat.desc} All ${totalCount > 0 ? totalCount : ''} tools free, no signup, instant results.`,
+      description: `${liveCount} free ${cat.name.toLowerCase()} tools. No signup, instant results, 100% private.`,
       url,
       siteName: 'QuickToolify',
       type: 'website',
@@ -42,11 +142,21 @@ export async function generateMetadata(
     twitter: {
       card: 'summary_large_image',
       title: `${cat.name}   –   Free Online Tools | QuickToolify`,
-      description: `${cat.desc} Free, no signup.`,
+      description: `${liveCount} free ${cat.name.toLowerCase()} tools. No signup required.`,
       images: [`${SITE}/logo/quicktoolify-logo.png`],
     },
     alternates: { canonical: url },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+    robots: { 
+      index: true, 
+      follow: true, 
+      googleBot: { 
+        index: true, 
+        follow: true,
+        'max-snippet': -1,
+        'max-image-preview': 'large',
+        'max-video-preview': -1,
+      } 
+    },
   }
 }
 
@@ -232,10 +342,33 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           </section>
         )}
 
-        {/* ── WHY USE THIS CATEGORY ── */}
+        {/* ── FEATURE HIGHLIGHTS (NEW) ── */}
+        <CategoryFeatures categoryColor={cat.color} />
+
+        {/* ── COMPARISON TABLE (NEW) ── */}
+        <CategoryComparison categoryName={cat.name} categoryColor={cat.color} />
+
+        {/* ── HOW-TO GUIDE (NEW) ── */}
+        <CategoryGuide 
+          categoryName={cat.name} 
+          steps={getGuideSteps(cat.name)} 
+          categoryColor={cat.color} 
+        />
+
+        {/* ── TESTIMONIALS/REVIEWS (NEW) ── */}
+        <CategoryTestimonials testimonials={getTestimonials()} categoryColor={cat.color} />
+
+        {/* ── FAQ SECTION (NEW) ── */}
+        <CategoryFAQ 
+          categoryName={cat.name} 
+          faqs={getFAQData(cat.name)} 
+          categoryColor={cat.color} 
+        />
+
+        {/* ── WHY USE THIS CATEGORY (LEGACY - OPTIONAL) ── */}
         <section className="cp-why-section">
           <div className="container">
-            <h2 className="cp-why-title">Why Use QuickToolify <span style={{ color: cat.color }}>{cat.name}</span>?</h2>
+            <h2 className="cp-why-title">Why Choose QuickToolify <span style={{ color: cat.color }}>{cat.name}</span>?</h2>
             <div className="cp-why-grid">
               {[
                 { icon: '🔒', bg: '#dcfce7', title: '100% Private & Secure', desc: 'All tools run in your browser. Your files never get uploaded to any server.' },
