@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Script from 'next/script';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import PasswordGeneratorClient from './PasswordGeneratorClient';
@@ -9,13 +10,40 @@ import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
 import GlobalAds from '@/components/GlobalAds'
+import { generateToolMetadata, generateAllSchemas } from '@/lib/seo-schemas';
 
 const SITE = 'https://quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/password-generator`;
 
+const toolProps = {
+  toolName: 'Password Generator',
+  description: 'Generate secure random passwords. Customize length, uppercase, numbers, and symbols.',
+  toolSlug: 'password-generator',
+  rating: 4.8,
+  ratingCount: 18500,
+  lastModified: new Date().toISOString().split('T')[0],
+  howToSteps: [
+    { step: 1, title: 'Set Password Length', description: 'Choose desired password length (8-128 characters)' },
+    { step: 2, title: 'Select Character Types', description: 'Toggle uppercase, lowercase, numbers, and symbols' },
+    { step: 3, title: 'Generate & Copy', description: 'Click Generate to create a random secure password' },
+  ],
+  faqs: [
+    { question: 'How does the password generator work?', answer: 'It uses the browser\'s cryptographically secure crypto.getRandomValues() API to generate truly random passwords. You choose length and character types.' },
+    { question: 'How long should my password be?', answer: 'For most accounts, 16+ characters is recommended. For high-security accounts (banking, email), use 20+ characters with all character types.' },
+    { question: 'Is it safe to generate passwords online?', answer: 'Yes. Our tool uses your browser\'s built-in cryptographic random number generator. Passwords are generated locally and never sent to any server.' },
+    { question: 'What is the "Exclude Ambiguous" option?', answer: 'This removes characters that look similar (0/O, l/1, I) making passwords easier to read and type manually.' },
+    { question: 'Can I generate multiple passwords at once?', answer: 'Yes! Select up to 50 passwords at once and copy them all with one click.' },
+    { question: 'What makes a strong password?', answer: 'Length (16+), mix of uppercase, lowercase, numbers, and symbols. Avoid dictionary words and personal information.' },
+    { question: 'Do you store generated passwords?', answer: 'Never. Everything happens in your browser. No passwords are ever sent to or stored on our servers.' },
+    { question: 'Is this free?', answer: 'Yes, 100% free forever. No signup, no limits.' },
+  ],
+};
+
+const schemas = generateAllSchemas(toolProps);
+
 export const metadata: Metadata = {
-  title: 'Password Generator   -   Strong Random Password Free Online',
-  description: 'Generate strong random passwords instantly. Custom length 4-128 chars, uppercase, lowercase, numbers, symbols. Bulk generation. 100% secure, no signup.',
+  ...generateToolMetadata(toolProps),
+  title: 'Strong Password Generator - Free Secure Passwords | QuickToolify',
   alternates: { canonical: TOOL_URL },
   openGraph: { title: 'Strong Password Generator Free | QuickToolify', description: 'Generate strong random passwords up to 128 chars. Bulk generation. 100% secure, free.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Password Generator Free | QuickToolify', description: 'Generate strong secure passwords instantly. Free, no signup.' },
@@ -33,12 +61,6 @@ const faqs = [
   { question: 'Is this free?', answer: 'Yes, 100% free forever. No signup, no limits.' },
 ];
 
-const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Strong Password Generator', applicationCategory: 'SecurityApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Generate cryptographically secure random passwords with custom length and character options.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '18420', bestRating: '5' } },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
-  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Random Tools', item: `${SITE}/category/random-tools` }, { '@type': 'ListItem', position: 3, name: 'Password Generator', item: TOOL_URL }] },
-];
-
 const relatedTools = [
   { name: 'UUID Generator', slug: 'uuid-generator', description: 'Generate unique UUIDs instantly.', icon: '🆔', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
   { name: 'Hash Generator', slug: 'hash-generator', description: 'Generate MD5, SHA-256 hashes.', icon: '#', iconBg: '#fee2e2', iconColor: '#ef4444' },
@@ -52,7 +74,31 @@ export default function PasswordGeneratorPage() {
   return (
     <>
       <GlobalAds />
-      {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
+      <Script
+        id="software-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.software) }}
+      />
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.faq) }}
+      />
+      <Script
+        id="howto-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }}
+      />
+      <Script
+        id="organization-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.organization) }}
+      />
       <ToolLayout activeCategorySlug="random-tools">
         <ToolHeader slug="password-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Strong Password Generator" subtitle="Generate Secure Random Passwords Free   –   Up to 128 Characters" description="Generate cryptographically secure random passwords. Custom length 4-128 chars. Include uppercase, lowercase, numbers, symbols. Generate up to 50 passwords at once." rating={4.9} reviews="18.4K+ Reviews" />
         <SimpleAdSlots position="top" />

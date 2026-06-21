@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import summarizeTFIDF from '@/lib/tfidf';
 
 interface SummaryRequest {
   text: string;
@@ -15,9 +16,14 @@ interface SummaryResponse {
 }
 
 function generateLocalSummary(text: string, length: string): string {
-  const sentences = text.split(/[.!?]+/).filter((s) => s.trim());
-  const targetLength = length === 'short' ? Math.ceil(sentences.length * 0.3) : length === 'medium' ? Math.ceil(sentences.length * 0.5) : Math.ceil(sentences.length * 0.7);
-  return sentences.slice(0, targetLength).join('. ') + '.';
+  try {
+    return summarizeTFIDF(text, { length: (['short', 'medium', 'long'].includes(length) ? (length as any) : 'medium') });
+  } catch (e) {
+    // fallback to trivial sentence slice
+    const sentences = text.split(/[.!?]+/).filter((s) => s.trim());
+    const targetLength = length === 'short' ? Math.ceil(sentences.length * 0.3) : length === 'medium' ? Math.ceil(sentences.length * 0.5) : Math.ceil(sentences.length * 0.7);
+    return sentences.slice(0, targetLength).join('. ') + '.';
+  }
 }
 
 async function summarizeWithGemini(text: string, length: string): Promise<string> {
@@ -61,20 +67,25 @@ export async function POST(request: NextRequest): Promise<NextResponse<SummaryRe
       });
     }
 
-    let summary = '';
-    let source = 'Local (Fallback)';
+    // Use local TF-IDF summarizer by default to avoid external API costs/latency.
+    let summary = generateLocalSummary(text, length);
+    let source = 'TF-IDF Local';
 
-    try {
-      summary = await summarizeWithGemini(text, length);
-      source = '9Router (Gemini)';
-    } catch (error) {
-      summary = generateLocalSummary(text, length);
+    // Optional: if explicit GROQ/Gemini usage is enabled via env, attempt remote call
+    const useRemote = !!process.env.USE_GROQ_API || !!process.env.GROQ_API_KEY;
+    if (useRemote) {
+      try {
+        summary = await summarizeWithGemini(text, length);
+        source = '9Router (Gemini)';
+      } catch (err) {
+        // keep local summary
+      }
     }
 
     return NextResponse.json({
       success: true,
       summary,
-      model: 'gemini',
+      model: useRemote ? 'gemini' : 'tfidf-local',
       source,
       timestamp: new Date().toISOString(),
     });

@@ -195,3 +195,22 @@ $ npm run build
 **Created:** June 21, 2026  
 **Tool:** Resume Builder v1.0 - AI-Powered Resume Generation  
 **Status:** ✅ Production Ready
+
+---
+
+## Work Remaining
+
+- **AI Provider Integrations:** wire Groq / OpenAI / Claude providers and feature-flag per user tier.
+- **Template Library:** add Modern, Classic, Creative, and ATS-optimized templates with preview thumbnails.
+- **Resume Parser:** implement upload & parse (PDF/DOCX) to prefill the form fields.
+- **Export Improvements:** add server-side DOCX generation and refined PDF styling (page-break control, margins).
+- **Multi-language:** support Spanish, French, and regional formatting (date, phone) toggles.
+- **Cover Letter Generator:** single-click cover letter based on job description and resume tone.
+- **Testing:** unit tests for API and client, plus Cypress E2E for generation & download flows.
+- **Analytics & Telemetry:** track downloads, template usage, and generation errors; add event hooks.
+- **Accessibility:** keyboard navigation, ARIA labels, and WCAG 2.1 AA audit fixes.
+- **Performance:** lazy-load heavy components, optimize bundle, and reduce initial payload.
+- **Monetization:** add gated premium templates and resume review upsell flow.
+- **Docs & Onboarding:** update README, add usage examples and integration notes for devs.
+
+Priority: start with AI provider switcher, parser, and export improvements (high impact).

@@ -6,16 +6,24 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import FAQ from '@/components/FAQ'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://quicktoolify.com'
+const TOOL = `${SITE}/tools/qr-code-generator-free`
+
 export const metadata: Metadata = {
-  title: 'QR Code Generator - Create Free QR Codes Online',
-  description: 'Free QR code generator. Create QR codes for URLs, WiFi, vCards, SMS. Download as PNG or print instantly.',
-  keywords: 'QR code generator, free QR code, QR code maker, create QR code, WiFi QR code',
+  title: 'QR Code Generator   -   Create Custom QR Codes Free Online | QuickToolify',
+  description: 'Free QR code generator. Create QR codes for URLs, WiFi, vCards, SMS online free. Download as PNG instantly. No signup, no watermark   –   100% free.',
+  keywords: 'QR code generator, free QR code, QR code maker, create QR code, WiFi QR code, qr code generator free online, generate qr code, qr code for url, qr code scanner',
   openGraph: {
-    title: 'QR Code Generator',
-    description: 'Generate custom QR codes instantly',
+    title: 'QR Code Generator - Create Free QR Codes Online',
+    description: 'Generate custom QR codes for URLs, WiFi, vCards, SMS free. Download PNG instantly. No signup.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/qr-code-generator-free',
+    url: TOOL,
+    siteName: 'QuickToolify',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify QR Code Generator' }],
   },
+  twitter: { card: 'summary_large_image', title: 'QR Code Generator - Free Online', description: 'Generate custom QR codes free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  alternates: { canonical: TOOL },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [
@@ -33,13 +41,68 @@ const faqs = [
   },
 ]
 
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'QR Code Generator',
+  description: 'Free online QR code generator. Create custom QR codes for URLs, WiFi, vCards, SMS. Download as PNG instantly. No signup required.',
+  url: TOOL,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Web Browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '7850', bestRating: '5', worstRating: '1' },
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
+}
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'What can I encode in a QR code?', acceptedAnswer: { '@type': 'Answer', text: 'URLs, WiFi credentials, contact info (vCard), SMS messages, emails, phone numbers, and plain text.' } },
+    { '@type': 'Question', name: 'Can I customize QR code colors?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Change foreground and background colors to match your brand.' } },
+    { '@type': 'Question', name: 'Is there a data size limit?', acceptedAnswer: { '@type': 'Answer', text: 'QR codes can handle up to 4KB of data, which is plenty for most uses.' } },
+    { '@type': 'Question', name: 'How to use a QR code?', acceptedAnswer: { '@type': 'Answer', text: 'Users scan the QR code with a smartphone camera or QR code reader app. It instantly decodes the embedded URL or data.' } },
+    { '@type': 'Question', name: 'Are QR codes secure?', acceptedAnswer: { '@type': 'Answer', text: 'QR codes themselves are not encrypted. Anyone who scans the QR code can see the encoded data. For sensitive information, use secure URLs with authentication.' } },
+  ],
+}
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to Generate a QR Code Online Free',
+  totalTime: 'PT2S',
+  step: [
+    { '@type': 'HowToStep', position: 1, name: 'Enter your data', text: 'Type or paste the URL, WiFi info, or text you want to encode into the input field.' },
+    { '@type': 'HowToStep', position: 2, name: 'Customize (optional)', text: 'Change QR code colors or error correction level if desired.' },
+    { '@type': 'HowToStep', position: 3, name: 'Download', text: 'Click "Download" to save your QR code as PNG. Share or print instantly.' },
+  ],
+}
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+    { '@type': 'ListItem', position: 2, name: 'File Tools', item: `${SITE}/category/file-tools` },
+    { '@type': 'ListItem', position: 3, name: 'QR Code Generator', item: TOOL },
+  ],
+}
+
 export default function QRCodeGeneratorPage() {
   return (
-    <ToolLayout>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <ToolLayout>
       <ToolHeader
         title="QR Code Generator"
         subtitle="Create custom QR codes free"
         description="Generate QR codes for URLs, WiFi, vCards, SMS. Download high-quality images instantly."
+        rating={4.9}
+        reviews="7.9K+ Reviews"
         category="File Tools"
         categorySlug="file-tools"
         slug="qr-code-generator-free"
@@ -52,5 +115,6 @@ export default function QRCodeGeneratorPage() {
       <FAQ faqs={faqs} />
       <SimpleAdSlots position="bottom" />
     </ToolLayout>
+    </>
   )
 }

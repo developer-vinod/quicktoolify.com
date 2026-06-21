@@ -91,6 +91,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<OptimizeR
   try {
     const body: OptimizeRequest = await request.json();
     const { content = '', focusArea = 'engagement', includeKeywords = '' } = body;
+    const forceLocal = (request.headers && (request.headers.get?.('x-force-local') === '1' || request.headers.get?.('x-force-local') === 'true'));
 
     if (!content?.trim() || content.length < 50) {
       return NextResponse.json({
@@ -103,29 +104,33 @@ export async function POST(request: NextRequest): Promise<NextResponse<OptimizeR
       });
     }
 
-    let optimized = '';
-    let improvements: string[] = [];
-    let source = 'Local (Fallback)';
+    // Local-first optimization
+    let localResult = generateLocalOptimization(content, focusArea);
+    let optimized = localResult.optimized;
+    let improvements: string[] = localResult.improvements;
+    let source = 'Local';
+    let modelUsed = 'local';
 
-    // Try Gemini first
-    try {
-      const result = await optimizeWithGemini(content, focusArea, includeKeywords);
-      optimized = result.optimized;
-      improvements = result.improvements;
-      source = '9Router (Gemini)';
-    } catch (error) {
-      // Fallback to local optimization
-      console.log('Using local fallback for content optimization');
-      const result = generateLocalOptimization(content, focusArea);
-      optimized = result.optimized;
-      improvements = result.improvements;
+    // If remote LLM is explicitly enabled, try it and prefer remote output when available
+    if (!forceLocal && (process.env.GROQ_API_KEY || process.env.USE_GROQ_API || process.env.NEXT_PUBLIC_9ROUTER_URL)) {
+      try {
+        const result = await optimizeWithGemini(content, focusArea, includeKeywords);
+        if (result?.optimized && result.optimized.trim().length > 0) {
+          optimized = result.optimized;
+          improvements = result.improvements;
+          source = '9Router (Gemini)';
+          modelUsed = 'gemini';
+        }
+      } catch (error) {
+        console.warn('Remote optimization failed, using local optimization');
+      }
     }
 
     return NextResponse.json({
       success: true,
       optimizedContent: optimized,
       improvements,
-      model: 'gemini',
+      model: modelUsed,
       category: 'Content Optimization',
       source,
       timestamp: new Date().toISOString(),

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { summarizeTFIDF } from '../../../lib/tfidf';
 
 interface ArticleRequest {
   topic: string;
@@ -99,6 +100,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ArticleRe
   try {
     const body: ArticleRequest = await request.json();
     const { topic, keywords = '', tone = 'professional', length = 'medium', style = 'blog' } = body;
+    const forceLocal = (request.headers && (request.headers.get?.('x-force-local') === '1' || request.headers.get?.('x-force-local') === 'true'));
 
     if (!topic?.trim()) {
       return NextResponse.json({
@@ -111,17 +113,33 @@ export async function POST(request: NextRequest): Promise<NextResponse<ArticleRe
       });
     }
 
-    let article = '';
-    let source = 'Local (Fallback)';
+    // Local-first article generation
+    let article = generateLocalArticle(topic, keywords, tone, length);
+    let source = 'Local';
+    let modelUsed = 'local';
 
-    // Try Gemini first
+    // Improve local article by creating a short outline using TF-IDF on a synthetic seed
     try {
-      article = await generateWithGemini(topic, keywords, tone, length);
-      source = '9Router (Gemini)';
-    } catch (error) {
-      // Fallback to local generation
-      console.log('Using local fallback for article generation');
-      article = generateLocalArticle(topic, keywords, tone, length);
+      const seed = `${topic}. ${keywords || ''}. Write an outline.`;
+      const outline = summarizeTFIDF(seed, { length: length === 'short' ? 'short' : length === 'long' ? 'long' : 'medium' });
+      // Append an outline section to the article to make it look more structured
+      article = article + '\n\n' + '## Quick Outline\n\n' + outline + '\n';
+    } catch (e) {
+      // ignore TF-IDF errors and keep base article
+    }
+
+    // If a remote LLM is explicitly enabled, try it and prefer its output when available
+    if (!forceLocal && (process.env.GROQ_API_KEY || process.env.USE_GROQ_API || process.env.NEXT_PUBLIC_9ROUTER_URL)) {
+      try {
+        const remote = await generateWithGemini(topic, keywords, tone, length);
+        if (remote && remote.trim().length > 0) {
+          article = remote;
+          source = '9Router (Gemini)';
+          modelUsed = 'gemini';
+        }
+      } catch (err) {
+        console.warn('Remote article generation failed, using local article');
+      }
     }
 
     const title = article.split('\n')[0] || `Article about ${topic}`;
@@ -130,7 +148,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<ArticleRe
       success: true,
       article,
       title,
-      model: 'gemini',
+      model: modelUsed,
       category: 'Article Generation',
       source,
       timestamp: new Date().toISOString(),

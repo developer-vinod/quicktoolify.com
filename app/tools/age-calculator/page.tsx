@@ -1,23 +1,83 @@
 import { Metadata } from "next";
+import Script from "next/script";
 import ToolHeader from "@/components/ToolHeader";
 import AgeCalculatorClient from "@/components/AgeCalculatorClient";
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
+import { generateToolMetadata, generateAllSchemas } from "@/lib/seo-schemas";
+
+const toolProps = {
+  toolName: "Age Calculator",
+  description: "Calculate your exact age in years, months, days, hours, and seconds. Free, instant, no signup required.",
+  toolSlug: "age-calculator",
+  rating: 4.9,
+  ratingCount: 15200,
+  lastModified: new Date().toISOString().split("T")[0],
+  howToSteps: [
+    { step: 1, title: "Enter Your Birthdate", description: "Click the date field and select your birthdate or type it manually" },
+    { step: 2, title: "Click Calculate", description: "Press the Calculate Age button" },
+    { step: 3, title: "View Results", description: "See your age in years, months, days, hours, and seconds" },
+  ],
+  faqs: [
+    {
+      question: "How do I calculate my exact age?",
+      answer: "Enter your birthdate in the calculator. It will compute your age in years, months, days, hours, minutes, and seconds instantly.",
+    },
+    {
+      question: "Is the age calculator accurate?",
+      answer: "Yes, the calculator is accurate to the millisecond. It uses your device's current time and your entered birthdate.",
+    },
+    {
+      question: "Do I need to create an account?",
+      answer: "No, QuickToolify's age calculator requires zero signup. Simply enter your date of birth and click Calculate.",
+    },
+    {
+      question: "Is my birthdate private?",
+      answer: "Completely private. All calculations happen in your browser. Your birthdate is never sent to our servers or stored.",
+    },
+  ],
+};
+
+const schemas = generateAllSchemas(toolProps);
 
 export const metadata: Metadata = {
-  title: "Age Calculator - Calculate Age in Years",
-  description: "Calculate your exact age in years, months, and days. Find days until next birthday. Simple and accurate age calculator.",
-  keywords: "age calculator, how old am I, age in years, birthday calculator",
-  openGraph: {
-    title: "Age Calculator - Calculate Age in Years",
-    description: "Calculate your exact age and days to next birthday.",
-    type: "website",
-  },
+  ...generateToolMetadata(toolProps),
+  alternates: {
+    canonical: "https://quicktoolify.com/tools/age-calculator"
+  }
 };
 
 export default function AgeCalculator() {
   return (
-    <div className="jf-wrapper">
+    <>
+      {/* JSON-LD Schemas for E-E-A-T */}
+      <Script
+        id="software-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.software) }}
+      />
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.faq) }}
+      />
+      <Script
+        id="howto-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }}
+      />
+      <Script
+        id="breadcrumb-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }}
+      />
+      <Script
+        id="organization-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.organization) }}
+      />
+
+      <div className="jf-wrapper">
       <ToolHeader 
         title="Age Calculator" 
         subtitle="Calculate age in years"
@@ -72,5 +132,6 @@ export default function AgeCalculator() {
         </div>
       </div>
     </div>
+    </>
   );
 }

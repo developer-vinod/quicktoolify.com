@@ -46,6 +46,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<GrammarRe
   try {
     const body: GrammarRequest = await request.json();
     const { text = '' } = body;
+    const forceLocal = (request.headers && (request.headers.get?.('x-force-local') === '1' || request.headers.get?.('x-force-local') === 'true'));
 
     if (!text?.trim() || text.length < 10) {
       return NextResponse.json({
@@ -57,25 +58,67 @@ export async function POST(request: NextRequest): Promise<NextResponse<GrammarRe
       });
     }
 
-    let correctedText = '';
-    let errors: string[] = [];
-    let source = 'Local (Fallback)';
+    // Local-first grammar checking: simple deterministic corrections and suggestions.
+    function generateLocalGrammarSuggestions(input: string): { corrected: string; errors: string[] } {
+      let corrected = input;
+      const errors: string[] = [];
 
-    try {
-      const result = await checkWithGemini(text);
-      correctedText = result.corrected;
-      errors = result.errors;
-      source = '9Router (Gemini)';
-    } catch (error) {
-      correctedText = text;
-      errors = ['No errors found'];
+      // 1) Remove double spaces
+      if (/\s{2,}/.test(corrected)) {
+        corrected = corrected.replace(/\s{2,}/g, ' ');
+        errors.push('Removed extra spaces');
+      }
+
+      // 2) Fix repeated words like "the the"
+      if (/\b(\w+)\s+\1\b/i.test(corrected)) {
+        corrected = corrected.replace(/\b(\w+)\s+\1\b/gi, '$1');
+        errors.push('Removed repeated words');
+      }
+
+      // 3) Ensure sentences start with capital letter
+      corrected = corrected
+        .split(/([.!?]\s+)/)
+        .map((part) => {
+          if (/[.!?]\s+$/.test(part)) return part;
+          return part.replace(/^(\s*)([a-z])/, (_m, s, ch) => s + ch.toUpperCase());
+        })
+        .join('');
+
+      // 4) Trim leading/trailing spaces
+      const trimmed = corrected.trim();
+      if (trimmed.length !== corrected.length) {
+        corrected = trimmed;
+        errors.push('Trimmed whitespace');
+      }
+
+      if (errors.length === 0) errors.push('No issues found');
+      return { corrected, errors };
+    }
+
+    let { corrected: correctedText, errors } = generateLocalGrammarSuggestions(text);
+    let source = 'Local';
+    let modelUsed = 'local';
+
+    // If remote LLM is enabled, try it and prefer its output when available
+    if (!forceLocal && (process.env.GROQ_API_KEY || process.env.USE_GROQ_API || process.env.NEXT_PUBLIC_9ROUTER_URL)) {
+      try {
+        const result = await checkWithGemini(text);
+        if (result?.corrected && result.corrected.trim().length > 0) {
+          correctedText = result.corrected;
+          errors = result.errors;
+          source = '9Router (Gemini)';
+          modelUsed = 'gemini';
+        }
+      } catch (error) {
+        console.warn('Remote grammar check failed, using local suggestions');
+      }
     }
 
     return NextResponse.json({
       success: true,
       correctedText,
       errors,
-      model: 'gemini',
+      model: modelUsed,
       source,
       timestamp: new Date().toISOString(),
     });

@@ -66,6 +66,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<Paraphras
   try {
     const body: ParaphraseRequest = await request.json();
     const { text = '', style = 'professional' } = body;
+    const forceLocal = (request.headers && (request.headers.get?.('x-force-local') === '1' || request.headers.get?.('x-force-local') === 'true'));
 
     if (!text?.trim() || text.length < 20) {
       return NextResponse.json({
@@ -77,24 +78,35 @@ export async function POST(request: NextRequest): Promise<NextResponse<Paraphras
       });
     }
 
-    let paraphrasedText = '';
-    let source = 'Local (Fallback)';
+    // Local-first paraphrasing: deterministic fallback used by default.
+    let paraphrasedText = generateLocalParaphrase(text);
+    let source = 'Local';
+    let modelUsed = 'local';
 
-    try {
-      paraphrasedText = await paraphraseWithGemini(text, style);
-      source = '9Router (Gemini)';
-    } catch (error) {
-      paraphrasedText = generateLocalParaphrase(text);
+    // If a remote LLM is explicitly enabled via env, try it and prefer its output when available.
+    if (!forceLocal && (process.env.GROQ_API_KEY || process.env.USE_GROQ_API || process.env.NEXT_PUBLIC_9ROUTER_URL)) {
+      try {
+        const remote = await paraphraseWithGemini(text, style);
+        if (remote && remote.trim().length > 0) {
+          paraphrasedText = remote;
+          source = '9Router (Gemini)';
+          modelUsed = 'gemini';
+        }
+      } catch (error) {
+        // keep local paraphrase on remote failure
+        console.warn('Remote paraphrase failed, using local paraphrase');
+      }
     }
 
     return NextResponse.json({
       success: true,
       paraphrasedText,
-      model: 'gemini',
+      model: modelUsed,
       source,
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
+    console.error('Paraphrase error:', error);
     return NextResponse.json({
       success: false,
       model: 'gemini',

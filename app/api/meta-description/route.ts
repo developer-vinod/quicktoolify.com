@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import summarizeTFIDF from '@/lib/tfidf';
 
 interface MetaRequest {
   title: string;
@@ -18,12 +19,21 @@ interface MetaResponse {
   error?: string;
 }
 
+function truncateToLength(s: string, max = 160) {
+  if (s.length <= max) return s;
+  // prefer to cut at word boundary
+  return s.substring(0, max).replace(/\s+\S*$/, '') + '...';
+}
+
 function generateLocalMeta(title: string, content = '', keywords = ''): string {
-  const baseDescription = `${title}. ${content.substring(0, 50)}...`;
-  return baseDescription.substring(0, 160);
+  // Use TF-IDF to pick the most representative sentences from content
+  const summary = content ? summarizeTFIDF(content, { length: 'short' }) : '';
+  const base = `${title} - ${summary}`.replace(/\s+/g, ' ').trim();
+  return truncateToLength(base, 155);
 }
 
 async function generateWithGemini(title: string, content: string, keywords: string): Promise<{ meta: string; suggestions: string[] }> {
+  if (!process.env.GROQ_API_KEY && !process.env.USE_GROQ_API) throw new Error('Remote API disabled');
   try {
     const prompt = `Create an SEO-optimized meta description for:\n\nTitle: ${title}\nContent: ${content.substring(0, 200)}\nKeywords: ${keywords || 'auto-detect'}\n\nRequirements:\n- 150-160 characters\n- Compelling and click-worthy\n- Include main keyword\n- Clear call-to-action\n- Include 2-3 alternative suggestions`;
 
@@ -60,7 +70,7 @@ async function generateWithGemini(title: string, content: string, keywords: stri
     const meta = lines[0]?.replace(/^[-•]\s*/, '') || generateLocalMeta(title, content, keywords);
     const suggestions = lines.slice(1, 4).map((line: string) => line.replace(/^[-•]\s*/, '').trim());
 
-    return { meta, suggestions };
+    return { meta: truncateToLength(meta, 155), suggestions };
   } catch (error) {
     console.error('Gemini error:', error);
     throw error;
@@ -75,7 +85,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<MetaRespo
     if (!title?.trim()) {
       return NextResponse.json({
         success: false,
-        model: 'gemini',
+        model: 'local',
         category: 'SEO Optimization',
         source: 'Error',
         timestamp: new Date().toISOString(),
@@ -85,18 +95,27 @@ export async function POST(request: NextRequest): Promise<NextResponse<MetaRespo
 
     let metaDescription = '';
     let suggestions: string[] = [];
-    let source = 'Local (Fallback)';
+    let source = 'Local (TF-IDF)';
 
-    // Try Gemini first
+    // Prefer local deterministic generation; use remote only if explicitly enabled
     try {
-      const result = await generateWithGemini(title, content, keywords);
-      metaDescription = result.meta;
-      suggestions = result.suggestions;
-      source = '9Router (Gemini)';
-    } catch (error) {
-      // Fallback
-      console.log('Using local fallback for meta description');
       metaDescription = generateLocalMeta(title, content, keywords);
+      suggestions = [metaDescription];
+
+      const useRemote = !!process.env.GROQ_API_KEY || !!process.env.USE_GROQ_API;
+      if (useRemote) {
+        try {
+          const result = await generateWithGemini(title, content, keywords);
+          metaDescription = result.meta;
+          suggestions = result.suggestions;
+          source = '9Router (Gemini)';
+        } catch (err) {
+          // keep local
+        }
+      }
+    } catch (err) {
+      metaDescription = truncateToLength(`${title}. ${content.substring(0, 120)}`, 155);
+      suggestions = [metaDescription];
     }
 
     return NextResponse.json({
@@ -104,7 +123,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<MetaRespo
       metaDescription,
       suggestions,
       wordCount: metaDescription.length,
-      model: 'gemini',
+      model: source === '9Router (Gemini)' ? 'gemini' : 'tfidf-local',
       category: 'SEO Optimization',
       source,
       timestamp: new Date().toISOString(),
@@ -113,7 +132,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<MetaRespo
     console.error('Meta description error:', error);
     return NextResponse.json({
       success: false,
-      model: 'gemini',
+      model: 'local',
       category: 'SEO Optimization',
       source: 'Error',
       timestamp: new Date().toISOString(),
