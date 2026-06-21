@@ -12,9 +12,10 @@ export async function POST(request: NextRequest) {
     }
 
     const apiKey = process.env.GROQ_API_KEY;
+    const forceLocal = String(request.headers.get('x-force-local') || '') === '1'
 
-    if (!apiKey) {
-      // Fallback: Basic sentiment analysis without Groq
+    // If forced local or no API key, use fallback analyzer
+    if (forceLocal || !apiKey) {
       return analyzeWithFallback(text);
     }
 
@@ -61,8 +62,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(analysisResult);
   } catch (error: any) {
+    console.error('Sentiment analyzer error:', error)
     // Always fallback to basic analysis if there's any error
-    return analyzeWithFallback(request.body ? await request.json().then(r => r.text) : '');
+    return analyzeWithFallback('');
   }
 }
 
