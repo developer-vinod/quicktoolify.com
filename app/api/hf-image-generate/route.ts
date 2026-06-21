@@ -28,8 +28,27 @@ export async function POST(req: NextRequest) {
     }
 
     const hfToken = process.env.HF_TOKEN
-    if (!hfToken) {
-      return NextResponse.json({ error: 'HF_TOKEN not configured' }, { status: 500 })
+    const forceLocal = String(req.headers.get('x-force-local') || '') === '1'
+
+    if (forceLocal || !hfToken) {
+      // Local deterministic SVG fallback for image generation
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>\n` +
+        `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}'>` +
+        `<rect width='100%' height='100%' fill='#0f172a'/>` +
+        `<foreignObject x='10' y='10' width='${width - 20}' height='${height - 20}'>` +
+        `<div xmlns='http://www.w3.org/1999/xhtml' style='color:#e2e8f0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.2;padding:8px;'>` +
+        `<h3 style="margin:0 0 8px 0;font-size:18px">Local image placeholder</h3>` +
+        `<p style="margin:0">Prompt: ${escapeHtml(prompt).slice(0, 300)}</p>` +
+        `</div></foreignObject></svg>`
+
+      return new NextResponse(svg, {
+        status: 200,
+        headers: {
+          'Content-Type': 'image/svg+xml; charset=utf-8',
+          'Cache-Control': 'no-store, no-cache',
+          'X-Processed-By': 'local-svg-fallback',
+        },
+      })
     }
 
     const apiUrl = `https://api-inference.huggingface.co/models/${model}`
@@ -90,4 +109,13 @@ export async function POST(req: NextRequest) {
     const message = err instanceof Error ? err.message : 'Generation failed'
     return NextResponse.json({ error: message }, { status: 500 })
   }
+}
+
+function escapeHtml(str: string) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }
