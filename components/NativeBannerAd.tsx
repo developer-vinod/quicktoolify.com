@@ -1,23 +1,27 @@
 "use client"
 import React, { useEffect, useRef } from 'react'
-import { isAdsEnabled } from './adHelpers'
+import { isAdsEnabled, isNativeBannerEnabled, getNativeAdHtml } from './adHelpers'
 
 type Props = {
   adHtml?: string
   className?: string
   ariaLabel?: string
+  slot?: string
 }
 
-export default function NativeBannerAd({ adHtml = '', className = '', ariaLabel = 'Sponsored content' }: Props) {
+export default function NativeBannerAd({ adHtml = '', className = '', ariaLabel = 'Sponsored content', slot }: Props) {
   const ref = useRef<HTMLDivElement | null>(null)
-  const enabled = isAdsEnabled()
+  const enabled = isAdsEnabled() && isNativeBannerEnabled()
 
   useEffect(() => {
     if (!enabled || !ref.current) return
-    if (!adHtml) return
+    // if no adHtml passed, try client-side provider
+    let html = adHtml
+    if (!html) html = getNativeAdHtml(slot)
+    if (!html) return
 
     // Inject HTML and re-run any inline scripts so ad network snippets can execute
-    ref.current.innerHTML = adHtml
+    ref.current.innerHTML = html
     const scripts = Array.from(ref.current.querySelectorAll('script'))
     scripts.forEach((oldScript) => {
       const newScript = document.createElement('script')
@@ -25,7 +29,7 @@ export default function NativeBannerAd({ adHtml = '', className = '', ariaLabel 
       newScript.text = oldScript.text
       oldScript.parentNode?.replaceChild(newScript, oldScript)
     })
-  }, [enabled, adHtml])
+  }, [enabled, adHtml, slot])
 
   if (!enabled) {
     return (
