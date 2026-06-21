@@ -9,8 +9,44 @@ import CategoryComparison from '@/components/CategoryComparison'
 import CategoryFAQ from '@/components/CategoryFAQ'
 import CategoryTestimonials from '@/components/CategoryTestimonials'
 import CategoryGuide from '@/components/CategoryGuide'
+import CategoryRelatedClusters from '@/components/CategoryRelatedClusters'
 
 const SITE = 'https://quicktoolify.com'
+
+/* ─── Anchor Text Generator for SEO ────────────────────────────────── */
+/**
+ * Generate descriptive anchor text for tool cards based on tool name and category
+ * Examples: "Compress Images Free", "Convert PDF to Excel", "Generate AI Art"
+ */
+function generateAnchorText(toolName: string, categoryName: string): string {
+  // Remove common suffixes from tool name for cleaner anchor text
+  let cleanName = toolName
+    .replace(/\s+(Free|Online|Tool|Generator|Converter|Checker|Analyzer|Writer|Editor)\s*$/i, '')
+    .trim()
+
+  // Add inline CTA verb based on tool patterns
+  if (cleanName.toLowerCase().includes('convert') || cleanName.toLowerCase().includes('to')) {
+    return `Convert with ${cleanName} (Free)`
+  }
+  if (cleanName.toLowerCase().includes('generator')) {
+    return `Generate with ${cleanName} (Free)`
+  }
+  if (cleanName.toLowerCase().includes('compress') || cleanName.toLowerCase().includes('resize')) {
+    return `${cleanName} Online (Free)`
+  }
+  if (cleanName.toLowerCase().includes('checker') || cleanName.toLowerCase().includes('analyzer')) {
+    return `Check with ${cleanName} (Free)`
+  }
+  if (cleanName.toLowerCase().includes('remover')) {
+    return `Remove with ${cleanName} (Free)`
+  }
+  if (cleanName.toLowerCase().includes('extractor') || cleanName.toLowerCase().includes('extract')) {
+    return `Extract with ${cleanName} (Free)`
+  }
+
+  // Default: "Use [Tool Name] Free"
+  return `${cleanName} Online (Free)`
+}
 
 /* ─── FAQ Data for all categories ─────────────────────────────────── */
 const getFAQData = (categoryName: string) => [
@@ -301,7 +337,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                     <h2 className="cp-tool-name">{tool.name}</h2>
                     <p className="cp-tool-desc">{tool.desc}</p>
                     <span className="cp-tool-use" style={{ color: cat.color }}>
-                      Use Now
+                      {generateAnchorText(tool.name, cat.name)}
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                         <path d="M5 12h14M12 5l7 7-7 7"/>
                       </svg>
@@ -395,6 +431,13 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
             </div>
           </div>
         </section>
+
+        {/* ── RELATED CATEGORY CLUSTERS (SEO INTERNAL LINKING) ── */}
+        <CategoryRelatedClusters 
+          categorySlug={cat.slug}
+          categoryName={cat.name}
+          categoryColor={cat.color}
+        />
 
         {/* ── OTHER CATEGORIES ── */}
         <section className="cp-other-cats">
