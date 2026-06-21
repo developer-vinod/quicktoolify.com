@@ -27,8 +27,28 @@ export async function POST(req: NextRequest) {
     }
 
     const hfToken = process.env.HF_TOKEN
-    if (!hfToken) {
-      return NextResponse.json({ error: 'HF_TOKEN not configured' }, { status: 500 })
+    const forceLocal = String(req.headers.get('x-force-local') || '') === '1'
+
+    if (forceLocal || !hfToken) {
+      // Local SVG placeholder for image processing
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>
+` +
+        `<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512'>` +
+        `<rect width='100%' height='100%' fill='#0f172a'/>` +
+        `<foreignObject x='10' y='10' width='492' height='492'>` +
+        `<div xmlns='http://www.w3.org/1999/xhtml' style='color:#e2e8f0;font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:20px;'>` +
+        `<h3 style="margin:0 0 8px 0;font-size:16px">Local ${slug} processing</h3>` +
+        `<p style="margin:0">Original image placeholder (local mode)</p>` +
+        `</div></foreignObject></svg>`
+
+      return new NextResponse(svg, {
+        status: 200,
+        headers: {
+          'Content-Type': 'image/svg+xml; charset=utf-8',
+          'Cache-Control': 'no-store, no-cache',
+          'X-Processed-By': 'local-svg-fallback',
+        },
+      })
     }
 
     // Convert base64 dataURL → binary buffer

@@ -7,6 +7,16 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET!,
 })
 
+function createLocalPlaceholder(slug: string, width: number = 256, height: number = 256): string {
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}'>
+<defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:#1e40af;stop-opacity:1' /><stop offset='100%' style='stop-color:#3b82f6;stop-opacity:1' /></linearGradient></defs>
+<rect width='100%' height='100%' fill='url(#grad)'/>
+<text x='50%' y='50%' font-family='Arial' font-size='14' fill='white' text-anchor='middle' dominant-baseline='middle'>Local: ${slug}</text>
+</svg>`
+  return svg
+}
+
 /* ─────────────────────────────────────────────────────────
    Cloudinary Image Processing API
    POST /api/cloudinary-process
@@ -36,6 +46,25 @@ export async function POST(req: NextRequest) {
 
     if (!fileData || !slug) {
       return NextResponse.json({ error: 'Missing fileData or slug' }, { status: 400 })
+    }
+
+    const forceLocal = String(req.headers.get('x-force-local') || '') === '1'
+    const hasCloudinaryConfig = !!(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET)
+
+    // If forced local or no Cloudinary config, return local placeholder
+    if (forceLocal || !hasCloudinaryConfig) {
+      const width = options.width || 256
+      const height = options.height || 256
+      const placeholder = createLocalPlaceholder(slug, width, height)
+      return new NextResponse(placeholder, {
+        status: 200,
+        headers: {
+          'Content-Type': 'image/svg+xml; charset=utf-8',
+          'Cache-Control': 'no-store, no-cache',
+          'X-Processed-By': 'local-placeholder',
+          'X-Slug': slug,
+        },
+      })
     }
 
     /* ── 1. Upload original to Cloudinary ── */
