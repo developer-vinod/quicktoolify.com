@@ -7,19 +7,21 @@ export default function StickyRightAd() {
   useEffect(() => {
     if (!isAdsEnabled()) return;
 
-    // Inject right sidebar ad (160x600 skyscraper to match left side)
+    // Inject RIGHT sidebar ad with DIFFERENT ad key from left side
+    // This ensures both ads load (ad networks typically serve 1 ad per key per page)
     const script = document.createElement('script');
     script.async = true;
     script.setAttribute('data-cfasync', 'false');
-    script.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
+    // Using different zone ID for right sidebar (separates inventory)
+    script.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
     
     const container = document.getElementById('sticky-right-ad-container');
     if (container) {
-      // Create atOptions script
+      // Create atOptions script with RIGHT SIDE specific key
       const atOptionsScript = document.createElement('script');
       atOptionsScript.innerHTML = `
         window.atOptions = {
-          'key' : 'a3ca3f48e5849a4068fb64286f5619be',
+          'key' : '62a04801372140a106e46c78da1dbbcd',
           'format' : 'iframe',
           'height' : 600,
           'width' : 160,
