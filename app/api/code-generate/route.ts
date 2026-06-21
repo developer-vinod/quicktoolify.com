@@ -220,63 +220,55 @@ export async function POST(req: NextRequest) {
 
     // Select best model based on prompt
     const modelSelection = selectBestModel(prompt);
-    const routerUrl = process.env.NEXT_PUBLIC_9ROUTER_URL || 'http://localhost:20128/v1';
 
-    try {
-      // Try using 9Router first
-      const response = await fetch(`${routerUrl}/chat/completions`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: modelSelection.model,
-          messages: [
-            {
-              role: 'system',
-              content: 'तुम एक expert code generator हो। Clean, readable, और optimized code लिखो। हमेशा best practices follow करो।'
-            },
-            {
-              role: 'user',
-              content: prompt
-            }
-          ],
-          temperature: 0.7,
-          max_tokens: 2000,
-        }),
-      });
+    // Respect header to force local-only behavior
+    const forceLocal = (req.headers && (req.headers.get?.('x-force-local') === '1' || req.headers.get?.('x-force-local') === 'true'));
 
-      if (response.ok) {
-        const data = await response.json();
-        const generatedCode = data.choices?.[0]?.message?.content || 'No code generated';
-        
-        return NextResponse.json({
-          success: true,
-          code: generatedCode,
-          language: 'typescript',
-          model: modelSelection.model,
-          category: modelSelection.category,
-          reason: modelSelection.reason,
-          source: '9Router',
-          timestamp: new Date().toISOString(),
+    // Local-first: generate a code snippet from templates immediately
+    let generatedCode = generateLocalCode(prompt);
+    let source = 'Local';
+    let modelUsed = modelSelection.model;
+
+    // If remote router is explicitly enabled and not forced-local, try remote for a higher-quality result
+    if (!forceLocal && (process.env.GROQ_API_KEY || process.env.USE_GROQ_API || process.env.NEXT_PUBLIC_9ROUTER_URL)) {
+      const routerUrl = process.env.NEXT_PUBLIC_9ROUTER_URL || 'http://localhost:20128/v1';
+      try {
+        const response = await fetch(`${routerUrl}/chat/completions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: modelSelection.model,
+            messages: [
+              { role: 'system', content: 'You are an expert code generator. Write clean, secure, and well-documented code.' },
+              { role: 'user', content: prompt },
+            ],
+            temperature: 0.7,
+            max_tokens: 2000,
+          }),
         });
-      }
-    } catch (routerError) {
-      console.warn('9Router error, falling back to local generation:', routerError);
-      // Fall back to local generation if 9Router fails
-    }
 
-    // Fallback to local generation if 9Router is not available
-    const generatedCode = generateLocalCode(prompt);
+        if (response.ok) {
+          const data = await response.json();
+          const remoteCode = data.choices?.[0]?.message?.content || '';
+          if (remoteCode && remoteCode.trim().length > 0) {
+            generatedCode = remoteCode;
+            source = '9Router (Gemini)';
+            modelUsed = modelSelection.model;
+          }
+        }
+      } catch (routerError) {
+        console.warn('Remote code generation failed; keeping local snippet', routerError);
+      }
+    }
 
     return NextResponse.json({
       success: true,
       code: generatedCode,
       language: 'typescript',
-      model: modelSelection.model,
+      model: modelUsed,
       category: modelSelection.category,
       reason: modelSelection.reason,
-      source: 'Local (Fallback)',
+      source,
       timestamp: new Date().toISOString(),
     });
   } catch (error) {
