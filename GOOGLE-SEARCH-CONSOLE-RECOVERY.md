@@ -14,6 +14,14 @@ This project is in a migration recovery phase. The exported Search Console data 
 
 ## Search Console Actions
 
+Google Search Console domain verification is handled through a Cloudflare DNS TXT record on `quicktoolify.com`:
+
+```text
+google-site-verification=...
+```
+
+Keep this DNS record in Cloudflare. Because the domain property is verified at DNS level, a `google-site-verification` meta tag in the website HTML is not required.
+
 1. Submit `https://www.quicktoolify.com/sitemap.xml` in Search Console.
 2. Use URL Inspection and request indexing for `https://www.quicktoolify.com/`.
 3. Request indexing for the highest-value tool URLs first:
