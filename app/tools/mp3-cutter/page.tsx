@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'MP3 Cutter',
     description: 'Trim and cut audio segments instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/mp3-cutter',
+    url: 'https://www.quicktoolify.com/tools/mp3-cutter',
   },
 };
 

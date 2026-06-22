@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Audio to Text Converter',
     description: 'Convert speech to text with AI transcription',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/audio-to-text-converter-pro',
+    url: 'https://www.quicktoolify.com/tools/audio-to-text-converter-pro',
   },
 }
 

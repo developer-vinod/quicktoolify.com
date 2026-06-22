@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: 'Free Unix Timestamp Converter',
     description: 'Convert Unix timestamps to human-readable dates instantly.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/timestamp-converter',
+    url: 'https://www.quicktoolify.com/tools/timestamp-converter',
   },
 }
 
@@ -26,7 +26,7 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: 'Timestamp Converter',
   description: 'Free online tool to convert Unix timestamps to dates and times.',
-  url: 'https://quicktoolify.com/tools/timestamp-converter',
+  url: 'https://www.quicktoolify.com/tools/timestamp-converter',
   applicationCategory: 'Utility',
   aggregateRating: {
     '@type': 'AggregateRating',

@@ -34,7 +34,7 @@ export default function ToolHeader({
   // Use slug-based icon (preferred) or fall back to iconType string as slug
   const resolvedSlug = slug || iconType || categorySlug
   const icon = getToolIcon(resolvedSlug, iconColor, 28)
-  const pageUrl = slug ? `https://quicktoolify.com/tools/${slug}` : 'https://quicktoolify.com'
+  const pageUrl = slug ? `https://www.quicktoolify.com/tools/${slug}` : 'https://www.quicktoolify.com'
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -50,7 +50,7 @@ export default function ToolHeader({
       publisher: {
         '@type': 'Organization',
         name: 'QuickToolify',
-        url: 'https://quicktoolify.com',
+        url: 'https://www.quicktoolify.com',
       },
     },
   }

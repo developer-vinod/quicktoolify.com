@@ -18,7 +18,7 @@ const schema = {
   '@type': 'WebApplication',
   name: 'JavaScript Minifier',
   description: 'Free online JavaScript minifier and code compressor tool',
-  url: 'https://quicktoolify.com/tools/javascript-minifier',
+  url: 'https://www.quicktoolify.com/tools/javascript-minifier',
   applicationCategory: 'DeveloperApplication',
 };
 

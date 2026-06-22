@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'BPM Detector',
     description: 'Detect song tempo and BPM instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/bpm-detector',
+    url: 'https://www.quicktoolify.com/tools/bpm-detector',
   },
 };
 

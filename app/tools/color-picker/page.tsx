@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: 'Free Online Color Picker Tool',
     description: 'Pick colors and get HEX, RGB, and HSL codes instantly with our free online color picker.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/color-picker',
+    url: 'https://www.quicktoolify.com/tools/color-picker',
   },
 }
 
@@ -26,7 +26,7 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: 'Color Picker',
   description: 'Free online color picker tool to select colors and get HEX, RGB, and HSL color codes.',
-  url: 'https://quicktoolify.com/tools/color-picker',
+  url: 'https://www.quicktoolify.com/tools/color-picker',
   applicationCategory: 'Utility',
   aggregateRating: {
     '@type': 'AggregateRating',

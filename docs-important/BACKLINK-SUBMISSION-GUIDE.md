@@ -86,40 +86,40 @@ Go to: https://search.google.com/search-console/
 Use URL Inspection → Request Indexing for these URLs (do 10/day):
 
 **Day 1:**
-1. https://quicktoolify.com/
-2. https://quicktoolify.com/pdf-tools/compress-pdf
-3. https://quicktoolify.com/image-tools/image-compressor
-4. https://quicktoolify.com/image-tools/remove-background
-5. https://quicktoolify.com/calculator-tools/emi-calculator
-6. https://quicktoolify.com/calculator-tools/bmi-calculator
-7. https://quicktoolify.com/calculator-tools/gst-calculator
-8. https://quicktoolify.com/text-tools/word-counter
-9. https://quicktoolify.com/pdf-tools/merge-pdf
-10. https://quicktoolify.com/developer-tools/json-formatter
+1. https://www.quicktoolify.com/
+2. https://www.quicktoolify.com/pdf-tools/compress-pdf
+3. https://www.quicktoolify.com/image-tools/image-compressor
+4. https://www.quicktoolify.com/image-tools/remove-background
+5. https://www.quicktoolify.com/calculator-tools/emi-calculator
+6. https://www.quicktoolify.com/calculator-tools/bmi-calculator
+7. https://www.quicktoolify.com/calculator-tools/gst-calculator
+8. https://www.quicktoolify.com/text-tools/word-counter
+9. https://www.quicktoolify.com/pdf-tools/merge-pdf
+10. https://www.quicktoolify.com/developer-tools/json-formatter
 
 **Day 2:**
-1. https://quicktoolify.com/image-tools/image-resizer
-2. https://quicktoolify.com/image-tools/image-converter
-3. https://quicktoolify.com/security-tools/password-generator
-4. https://quicktoolify.com/security-tools/qr-code-generator
-5. https://quicktoolify.com/video-tools/video-compressor
-6. https://quicktoolify.com/video-tools/video-to-mp3
-7. https://quicktoolify.com/downloader-tools/youtube-downloader
-8. https://quicktoolify.com/downloader-tools/instagram-dp-viewer
-9. https://quicktoolify.com/seo-tools/seo-analyzer
-10. https://quicktoolify.com/calculator-tools/age-calculator
+1. https://www.quicktoolify.com/image-tools/image-resizer
+2. https://www.quicktoolify.com/image-tools/image-converter
+3. https://www.quicktoolify.com/security-tools/password-generator
+4. https://www.quicktoolify.com/security-tools/qr-code-generator
+5. https://www.quicktoolify.com/video-tools/video-compressor
+6. https://www.quicktoolify.com/video-tools/video-to-mp3
+7. https://www.quicktoolify.com/downloader-tools/youtube-downloader
+8. https://www.quicktoolify.com/downloader-tools/instagram-dp-viewer
+9. https://www.quicktoolify.com/seo-tools/seo-analyzer
+10. https://www.quicktoolify.com/calculator-tools/age-calculator
 
 **Day 3:**
-1. https://quicktoolify.com/pdf-tools
-2. https://quicktoolify.com/image-tools
-3. https://quicktoolify.com/calculator-tools
-4. https://quicktoolify.com/text-tools
-5. https://quicktoolify.com/developer-tools
-6. https://quicktoolify.com/video-tools
-7. https://quicktoolify.com/security-tools
-8. https://quicktoolify.com/seo-tools
-9. https://quicktoolify.com/downloader-tools
-10. https://quicktoolify.com/ai-tools
+1. https://www.quicktoolify.com/pdf-tools
+2. https://www.quicktoolify.com/image-tools
+3. https://www.quicktoolify.com/calculator-tools
+4. https://www.quicktoolify.com/text-tools
+5. https://www.quicktoolify.com/developer-tools
+6. https://www.quicktoolify.com/video-tools
+7. https://www.quicktoolify.com/security-tools
+8. https://www.quicktoolify.com/seo-tools
+9. https://www.quicktoolify.com/downloader-tools
+10. https://www.quicktoolify.com/ai-tools
 
 ---
 

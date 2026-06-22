@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Port Scanner',
     description: 'Scan open ports on any server instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/port-scanner-security-check',
+    url: 'https://www.quicktoolify.com/tools/port-scanner-security-check',
   },
 }
 

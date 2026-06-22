@@ -18,7 +18,7 @@ const schema = {
   '@type': 'WebApplication',
   name: 'CSS Formatter & Validator',
   description: 'Free online CSS formatter, validator and beautifier tool',
-  url: 'https://quicktoolify.com/tools/css-formatter',
+  url: 'https://www.quicktoolify.com/tools/css-formatter',
   applicationCategory: 'DeveloperApplication',
 };
 

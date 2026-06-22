@@ -12,7 +12,7 @@ import SimpleAdSlots from '@/components/SimpleAdSlots';
 import GlobalAds from '@/components/GlobalAds'
 import { generateToolMetadata, generateAllSchemas } from '@/lib/seo-schemas';
 
-const SITE = 'https://quicktoolify.com';
+const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/password-generator`;
 
 const toolProps = {

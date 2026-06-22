@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: 'Free Online Unit Converter Tool',
     description: 'Convert between different units instantly with our free online unit converter.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/unit-converter',
+    url: 'https://www.quicktoolify.com/tools/unit-converter',
   },
 }
 
@@ -26,7 +26,7 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: 'Unit Converter',
   description: 'Free online tool to convert between different units of measurement including length, weight, temperature, and volume.',
-  url: 'https://quicktoolify.com/tools/unit-converter',
+  url: 'https://www.quicktoolify.com/tools/unit-converter',
   applicationCategory: 'Utility',
   aggregateRating: {
     '@type': 'AggregateRating',

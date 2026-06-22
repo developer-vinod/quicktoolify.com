@@ -74,7 +74,7 @@
 1. **Submit to Google Search Console** ✅ (Already done)
    ```bash
    # Verify sitemap submission
-   https://quicktoolify.com/sitemap.xml
+   https://www.quicktoolify.com/sitemap.xml
    ```
 
 2. **Build Quality Backlinks** (Target: 50+ backlinks)

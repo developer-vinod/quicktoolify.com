@@ -126,7 +126,7 @@ git push origin main
 
 1. **Google Search Console**
    - Go to: https://search.google.com/search-console
-   - Submit sitemap: `https://quicktoolify.com/sitemap.xml`
+   - Submit sitemap: `https://www.quicktoolify.com/sitemap.xml`
    - Request indexing for top 10 pages manually
 
 2. **IndexNow (Automatic)**
@@ -135,7 +135,7 @@ git push origin main
 
 3. **Bing Webmaster Tools**
    - Go to: https://www.bing.com/webmasters
-   - Submit sitemap: `https://quicktoolify.com/sitemap.xml`
+   - Submit sitemap: `https://www.quicktoolify.com/sitemap.xml`
 
 ---
 

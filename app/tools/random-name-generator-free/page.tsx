@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Random Name Generator',
     description: 'Generate random names for any purpose',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/random-name-generator-free',
+    url: 'https://www.quicktoolify.com/tools/random-name-generator-free',
   },
 }
 

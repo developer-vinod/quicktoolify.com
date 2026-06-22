@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'AI Email Template Generator',
     description: 'Create professional email templates instantly with AI',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-email-template-generator',
+    url: 'https://www.quicktoolify.com/tools/ai-email-template-generator',
   },
 }
 

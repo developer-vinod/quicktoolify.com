@@ -1,7 +1,9 @@
 import { MetadataRoute } from 'next'
 import { categories } from '@/lib/categories'
+import { existsSync } from 'fs'
+import { join } from 'path'
 
-const SITE = 'https://quicktoolify.com'
+const SITE = 'https://www.quicktoolify.com'
 
 // Deduplicate categories by slug
 function uniqueCategories() {
@@ -19,7 +21,8 @@ function liveTools() {
   const tools: { slug: string; categorySlug: string }[] = []
   categories.forEach(cat => {
     cat.tools.forEach(tool => {
-      if (tool.isLive && !seen.has(tool.slug)) {
+      const hasPage = existsSync(join(process.cwd(), 'app', 'tools', tool.slug, 'page.tsx'))
+      if (tool.isLive && hasPage && !seen.has(tool.slug)) {
         seen.add(tool.slug)
         tools.push({ slug: tool.slug, categorySlug: cat.slug })
       }

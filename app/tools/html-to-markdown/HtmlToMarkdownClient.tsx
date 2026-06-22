@@ -27,7 +27,7 @@ function htmlToMarkdown(html: string) {
 }
 
 export default function HtmlToMarkdownClient() {
-  const [html, setHtml] = useState('<h1>Hello World</h1>\n<p>This is a sample <strong>HTML</strong> snippet with <a href="https://quicktoolify.com">links</a>.</p>');
+  const [html, setHtml] = useState('<h1>Hello World</h1>\n<p>This is a sample <strong>HTML</strong> snippet with <a href="https://www.quicktoolify.com">links</a>.</p>');
   const [copied, setCopied] = useState(false);
 
   const markdown = useMemo(() => htmlToMarkdown(html), [html]);

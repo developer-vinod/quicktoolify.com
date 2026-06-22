@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Email Server Checker',
     description: 'Check email server status and verify MX records',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/email-server-status-checker',
+    url: 'https://www.quicktoolify.com/tools/email-server-status-checker',
   },
 }
 

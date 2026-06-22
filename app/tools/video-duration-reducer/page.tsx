@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Video Duration Reducer',
     description: 'Reduce video length and compress videos instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/video-duration-reducer',
+    url: 'https://www.quicktoolify.com/tools/video-duration-reducer',
   },
 };
 

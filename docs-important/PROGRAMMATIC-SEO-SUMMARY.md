@@ -60,7 +60,7 @@ git push origin main
 
 ### **Step 3: Submit to Google**
 1. Go to Google Search Console
-2. Submit sitemap: `https://quicktoolify.com/sitemap.xml`
+2. Submit sitemap: `https://www.quicktoolify.com/sitemap.xml`
 3. Wait 24-48 hours for indexing
 
 ---

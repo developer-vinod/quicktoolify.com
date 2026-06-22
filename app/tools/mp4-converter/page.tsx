@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'MP4 Converter',
     description: 'Convert videos between multiple formats instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/mp4-converter',
+    url: 'https://www.quicktoolify.com/tools/mp4-converter',
   },
 };
 

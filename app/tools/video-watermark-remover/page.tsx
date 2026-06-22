@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Video Watermark Remover',
     description: 'Remove watermarks and logos from videos instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/video-watermark-remover',
+    url: 'https://www.quicktoolify.com/tools/video-watermark-remover',
   },
 };
 

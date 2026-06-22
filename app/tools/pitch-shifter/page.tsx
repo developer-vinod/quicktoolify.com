@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Pitch Shifter',
     description: 'Change audio pitch instantly without speed change',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/pitch-shifter',
+    url: 'https://www.quicktoolify.com/tools/pitch-shifter',
   },
 };
 

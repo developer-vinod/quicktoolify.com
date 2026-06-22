@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: 'Free Live Currency Converter',
     description: 'Convert currencies instantly with real-time exchange rates. Support for 150+ currencies.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/currency-converter',
+    url: 'https://www.quicktoolify.com/tools/currency-converter',
   },
 }
 
@@ -26,7 +26,7 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: 'Currency Converter',
   description: 'Free online currency converter with live exchange rates supporting 150+ currencies worldwide.',
-  url: 'https://quicktoolify.com/tools/currency-converter',
+  url: 'https://www.quicktoolify.com/tools/currency-converter',
   applicationCategory: 'FinanceApplication',
   aggregateRating: {
     '@type': 'AggregateRating',

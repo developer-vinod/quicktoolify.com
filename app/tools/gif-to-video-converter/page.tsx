@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'GIF to Video Converter',
     description: 'Convert animated GIFs to video format instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/gif-to-video-converter',
+    url: 'https://www.quicktoolify.com/tools/gif-to-video-converter',
   },
 };
 

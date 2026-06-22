@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'Hex to Decimal Converter',
     description: 'Convert hex numbers to decimal quickly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/hex-to-decimal-converter',
+    url: 'https://www.quicktoolify.com/tools/hex-to-decimal-converter',
   },
   twitter: {
     card: 'summary',
@@ -58,7 +58,7 @@ export default function HexToDecimalConverterPage() {
     '@type': 'SoftwareApplication',
     name: 'Hex to Decimal Converter',
     description: 'Convert hexadecimal numbers to decimal format',
-    url: 'https://quicktoolify.com/tools/hex-to-decimal-converter',
+    url: 'https://www.quicktoolify.com/tools/hex-to-decimal-converter',
     applicationCategory: 'Utility',
     offers: {
       '@type': 'Offer',

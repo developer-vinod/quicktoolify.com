@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Voice Modulator',
     description: 'Transform your voice instantly with pitch and speed controls',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/voice-modulator',
+    url: 'https://www.quicktoolify.com/tools/voice-modulator',
   },
 };
 

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'CSV to JSON Converter',
     description: 'Convert your CSV data to JSON format instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/csv-to-json-converter',
+    url: 'https://www.quicktoolify.com/tools/csv-to-json-converter',
   },
   twitter: {
     card: 'summary',
@@ -58,7 +58,7 @@ export default function CSVToJSONConverterPage() {
     '@type': 'SoftwareApplication',
     name: 'CSV to JSON Converter',
     description: 'Convert CSV data to JSON format online',
-    url: 'https://quicktoolify.com/tools/csv-to-json-converter',
+    url: 'https://www.quicktoolify.com/tools/csv-to-json-converter',
     applicationCategory: 'Utility',
     offers: {
       '@type': 'Offer',

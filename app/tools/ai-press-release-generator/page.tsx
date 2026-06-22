@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'AI Press Release Generator',
     description: 'Create professional press releases instantly with AI',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-press-release-generator',
+    url: 'https://www.quicktoolify.com/tools/ai-press-release-generator',
   },
 }
 

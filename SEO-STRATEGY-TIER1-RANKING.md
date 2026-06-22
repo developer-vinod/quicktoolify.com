@@ -146,7 +146,7 @@ Add to EVERY tool page:
   "author": {
     "@type": "Organization",
     "name": "QuickToolify",
-    "url": "https://quicktoolify.com",
+    "url": "https://www.quicktoolify.com",
     "sameAs": ["https://twitter.com/quicktoolify", "https://linkedin.com/company/..."]
   },
   "dateModified": "[TODAY'S DATE]"
@@ -190,9 +190,9 @@ Example format:
 
 1. **Country-specific alternate links:**
 ```html
-<link rel="alternate" hreflang="en-US" href="https://quicktoolify.com/tools/age-calculator" />
-<link rel="alternate" hreflang="en-GB" href="https://quicktoolify.com/tools/age-calculator" />
-<link rel="alternate" hreflang="en-AU" href="https://quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="en-US" href="https://www.quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="en-GB" href="https://www.quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="en-AU" href="https://www.quicktoolify.com/tools/age-calculator" />
 ```
 
 2. **Geo-aware metadata:**

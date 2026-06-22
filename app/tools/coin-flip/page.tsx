@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: 'Free Online Coin Flip',
     description: 'Flip a coin to make random decisions instantly.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/coin-flip',
+    url: 'https://www.quicktoolify.com/tools/coin-flip',
   },
 }
 
@@ -26,7 +26,7 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: 'Coin Flip',
   description: 'Free online coin flipper to make quick random decisions. 50/50 heads or tails.',
-  url: 'https://quicktoolify.com/tools/coin-flip',
+  url: 'https://www.quicktoolify.com/tools/coin-flip',
   applicationCategory: 'Game',
   aggregateRating: {
     '@type': 'AggregateRating',

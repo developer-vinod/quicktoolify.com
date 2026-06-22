@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'AI Product Description Writer',
     description: 'Create compelling product descriptions that increase conversions',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-product-description-writer',
+    url: 'https://www.quicktoolify.com/tools/ai-product-description-writer',
   },
 }
 

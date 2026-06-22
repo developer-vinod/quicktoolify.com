@@ -32,7 +32,7 @@ Contains 50+ tools across categories:
 - Developer Tools (5 tools)
 - Downloader Tools (4 tools)
 
-**API Endpoint:** `https://quicktoolify.com/api/chatgpt-feed`
+**API Endpoint:** `https://www.quicktoolify.com/api/chatgpt-feed`
 
 ### 4. Product Feed API ✅
 **File:** `app/api/chatgpt-feed/route.ts`
@@ -98,9 +98,9 @@ After approval, monitor:
 
 If ChatGPT team reaches out:
 - **Contact Email**: support@quicktoolify.com
-- **Product Feed URL**: https://quicktoolify.com/api/chatgpt-feed
-- **Sitemap**: https://quicktoolify.com/sitemap.xml
-- **Robots.txt**: https://quicktoolify.com/robots.txt
+- **Product Feed URL**: https://www.quicktoolify.com/api/chatgpt-feed
+- **Sitemap**: https://www.quicktoolify.com/sitemap.xml
+- **Robots.txt**: https://www.quicktoolify.com/robots.txt
 
 ## 🎉 Success Metrics
 

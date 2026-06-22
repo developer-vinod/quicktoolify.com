@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 export default function QRCodeGeneratorClient() {
-  const [input, setInput] = useState('https://quicktoolify.com')
+  const [input, setInput] = useState('https://www.quicktoolify.com')
   const [qrType, setQrType] = useState('url')
   const [fgColor, setFgColor] = useState('#000000')
   const [bgColor, setBgColor] = useState('#ffffff')

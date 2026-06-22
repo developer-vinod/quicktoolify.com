@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Website Downtime Detector',
     description: 'Check if any website is up or down instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/website-downtime-checker',
+    url: 'https://www.quicktoolify.com/tools/website-downtime-checker',
   },
 }
 

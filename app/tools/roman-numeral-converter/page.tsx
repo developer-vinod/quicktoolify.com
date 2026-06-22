@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Roman Numeral Converter',
     description: 'Convert Roman numerals to Arabic numbers and vice versa',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/roman-numeral-converter',
+    url: 'https://www.quicktoolify.com/tools/roman-numeral-converter',
   },
   twitter: {
     card: 'summary',
@@ -57,7 +57,7 @@ export default function RomanNumeralConverterPage() {
     '@type': 'SoftwareApplication',
     name: 'Roman Numeral Converter',
     description: 'Convert between Roman numerals and Arabic numbers',
-    url: 'https://quicktoolify.com/tools/roman-numeral-converter',
+    url: 'https://www.quicktoolify.com/tools/roman-numeral-converter',
     applicationCategory: 'Utility',
     offers: {
       '@type': 'Offer',

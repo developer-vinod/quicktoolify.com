@@ -161,7 +161,7 @@ Tried 5 different tools:
 
 Finally found QuickToolify - completely free, no limits, no watermarks.
 
-Link: https://quicktoolify.com/pdf-tools/compress-pdf
+Link: https://www.quicktoolify.com/pdf-tools/compress-pdf
 
 Hope this helps someone else!
 ```

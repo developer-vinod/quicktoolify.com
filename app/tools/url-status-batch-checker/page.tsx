@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'URL Status Batch Checker',
     description: 'Check multiple website URLs at the same time',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/url-status-batch-checker',
+    url: 'https://www.quicktoolify.com/tools/url-status-batch-checker',
   },
 };
 
@@ -47,7 +47,7 @@ export default function URLStatusBatchCheckerPage() {
     '@type': 'SoftwareApplication',
     name: 'URL Status Batch Checker',
     description: 'Check status of multiple URLs simultaneously',
-    url: 'https://quicktoolify.com/tools/url-status-batch-checker',
+    url: 'https://www.quicktoolify.com/tools/url-status-batch-checker',
     applicationCategory: 'Utility',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };

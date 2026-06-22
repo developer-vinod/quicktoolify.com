@@ -203,7 +203,7 @@ function generateMetadataExport() {
   return `export const metadata: Metadata = {
   ...generateToolMetadata(toolProps),
   alternates: {
-    canonical: "https://quicktoolify.com/tools/\${toolProps.toolSlug}"
+    canonical: "https://www.quicktoolify.com/tools/\${toolProps.toolSlug}"
   }
 };`;
 }

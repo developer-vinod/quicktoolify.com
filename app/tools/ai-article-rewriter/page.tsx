@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'AI Article Rewriter',
     description: 'Rewrite your existing content with AI to improve flow, tone, and SEO.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-article-rewriter',
+    url: 'https://www.quicktoolify.com/tools/ai-article-rewriter',
   },
 }
 

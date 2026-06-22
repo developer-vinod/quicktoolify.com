@@ -31,7 +31,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: '/',
       },
     ],
-    sitemap: 'https://quicktoolify.com/sitemap.xml',
-    host: 'https://quicktoolify.com',
+    sitemap: 'https://www.quicktoolify.com/sitemap.xml',
+    host: 'https://www.quicktoolify.com',
   }
 }

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'YAML to JSON Converter',
     description: 'Convert YAML to JSON format quickly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/yaml-to-json-converter',
+    url: 'https://www.quicktoolify.com/tools/yaml-to-json-converter',
   },
   twitter: {
     card: 'summary',
@@ -57,7 +57,7 @@ export default function YAMLToJSONConverterPage() {
     '@type': 'SoftwareApplication',
     name: 'YAML to JSON Converter',
     description: 'Convert YAML configuration to JSON format',
-    url: 'https://quicktoolify.com/tools/yaml-to-json-converter',
+    url: 'https://www.quicktoolify.com/tools/yaml-to-json-converter',
     applicationCategory: 'Utility',
     offers: {
       '@type': 'Offer',

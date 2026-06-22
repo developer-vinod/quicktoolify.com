@@ -11,7 +11,7 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import Link from 'next/link'
 import GlobalAds from '@/components/GlobalAds'
 
-const SITE = 'https://quicktoolify.com'
+const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/image-to-pdf`
 
 export const metadata: Metadata = {

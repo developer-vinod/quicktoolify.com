@@ -25,7 +25,7 @@ while ((match = toolRegex.exec(categoriesContent)) !== null) {
 
 // Try multiple URLs - domain first, then preview
 const baseUrls = [
-  'https://quicktoolify.com',
+  'https://www.quicktoolify.com',
   'https://quicktoolify-ldn14q629-vinodgoswami3063-gmailcoms-projects.vercel.app'
 ];
 

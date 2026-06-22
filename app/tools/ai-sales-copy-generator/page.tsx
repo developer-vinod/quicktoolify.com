@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'AI Sales Copy Generator',
     description: 'Create persuasive sales copy that increases conversions',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-sales-copy-generator',
+    url: 'https://www.quicktoolify.com/tools/ai-sales-copy-generator',
   },
 }
 

@@ -312,7 +312,7 @@ Publishes blog post with quality checks and schema generation.
 {
   "success": true,
   "slug": "...",
-  "url": "https://quicktoolify.com/blog/...",
+  "url": "https://www.quicktoolify.com/blog/...",
   "indexed": true,
   "postId": "uuid",
   "quality": {

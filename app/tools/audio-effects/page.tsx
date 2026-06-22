@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Audio Effects Tool',
     description: 'Apply professional audio effects instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/audio-effects',
+    url: 'https://www.quicktoolify.com/tools/audio-effects',
   },
 };
 

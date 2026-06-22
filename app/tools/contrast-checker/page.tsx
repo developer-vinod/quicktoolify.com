@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: 'Free Color Contrast Checker',
     description: 'Check WCAG color contrast compliance for accessible web design.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/contrast-checker',
+    url: 'https://www.quicktoolify.com/tools/contrast-checker',
   },
 }
 
@@ -26,7 +26,7 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: 'Color Contrast Checker',
   description: 'Free online tool to check color contrast ratios and ensure WCAG accessibility compliance.',
-  url: 'https://quicktoolify.com/tools/contrast-checker',
+  url: 'https://www.quicktoolify.com/tools/contrast-checker',
   applicationCategory: 'DesignApplication',
   aggregateRating: {
     '@type': 'AggregateRating',

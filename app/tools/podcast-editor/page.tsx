@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Podcast Editor',
     description: 'Edit and merge podcast audio tracks instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/podcast-editor',
+    url: 'https://www.quicktoolify.com/tools/podcast-editor',
   },
 };
 

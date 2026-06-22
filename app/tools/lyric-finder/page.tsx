@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Lyric Finder',
     description: 'Find lyrics for any song instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/lyric-finder',
+    url: 'https://www.quicktoolify.com/tools/lyric-finder',
   },
 };
 

@@ -13,6 +13,10 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'quicktoolify.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'www.quicktoolify.com',
+      },
     ],
     formats: ['image/avif', 'image/webp'],
   },

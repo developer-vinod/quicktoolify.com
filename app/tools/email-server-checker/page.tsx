@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Email Server Checker',
     description: 'Validate email addresses and check email server configuration',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/email-server-checker',
+    url: 'https://www.quicktoolify.com/tools/email-server-checker',
   },
 };
 
@@ -47,7 +47,7 @@ export default function EmailServerCheckerPage() {
     '@type': 'SoftwareApplication',
     name: 'Email Server Checker',
     description: 'Validate email addresses and verify email server configuration',
-    url: 'https://quicktoolify.com/tools/email-server-checker',
+    url: 'https://www.quicktoolify.com/tools/email-server-checker',
     applicationCategory: 'Utility',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };

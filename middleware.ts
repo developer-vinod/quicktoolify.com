@@ -85,8 +85,8 @@ const SEO_REDIRECT_MAP: Record<string, string> = {
 const REDIRECT_MAP: Record<string, string> = {
   'countdown-timer-online': 'countdown-timer',
   'qr-code-generator': 'qr-code-generator-free',
-  'random-name-picker': 'random-name-generator',
-  'pdf-to-word-converter': 'pdf-to-word',
+  'random-name-picker': 'random-name-generator-free',
+  'pdf-to-word-converter': '/category/pdf-tools',
   'pdf-to-excel-converter': 'pdf-to-excel',
   'pdf-to-image': 'pdf-to-jpg',
   'mp3-cutter-trimmer-online': 'audio-trimmer',
@@ -98,21 +98,28 @@ const REDIRECT_MAP: Record<string, string> = {
   'video-to-mp3-converter': 'video-to-mp3',
   'plagiarism-detector-pro': 'plagiarism-checker',
   'number-base-converter': 'unit-converter',
-  'random-team-generator': 'random-name-generator',
+  'random-team-generator': 'random-name-generator-free',
   'random-string-generator': 'password-generator',
   'epoch-converter': 'unix-timestamp-converter',
   'audio-fade-effects': 'audio-effects',
   'ip-whois-lookup-advanced': 'ip-whois-lookup',
-  'random-address-generator': 'random-name-generator',
+  'random-address-generator': 'random-name-generator-free',
   'random-color-generator-palette': 'random-color-generator',
   'file-metadata-extractor': 'file-hash-checker',
   'h1-tag-analyzer': 'meta-tag-analyzer',
   'internal-link-analyzer': 'link-extractor',
   'canonical-url-checker': 'url-status-batch-checker',
-  'robots-txt-generator': 'schema-generator',
+  'robots-txt-generator': '/category/seo-tools',
   'schema-validator': 'json-formatter',
   'graphql-tester': 'json-formatter',
   'jwt-decoder': 'base64-encoder',
+  'schema-generator': 'meta-tag-analyzer',
+  'generate-sitemap-online': '/category/seo-tools',
+  'favicon-generator': 'image-resizer',
+  'image-color-extractor': 'color-palette-extractor',
+  'ai-image-generator': 'ai-art-generator',
+  'ai-photo-enhancer': 'ai-image-upscaler',
+  'grammar-checker-pro': 'grammar-checker',
 };
 
 // Tools permanently removed (410 Gone)
@@ -124,26 +131,26 @@ const TOOLS_GONE = new Set([
   'ai-landing-copy-generator',
   'screen-recording-tool',
   'video-reverser',
-  'schema-generator',
-  'generate-sitemap-online'
 ]);
 
 export function middleware(request: NextRequest) {
+  const host = request.headers.get('host')?.toLowerCase() || '';
   const pathname = request.nextUrl.pathname;
+
+  if (host === 'quicktoolify.com') {
+    const canonicalUrl = request.nextUrl.clone();
+    canonicalUrl.hostname = 'www.quicktoolify.com';
+    canonicalUrl.protocol = 'https';
+    return NextResponse.redirect(canonicalUrl, { status: 308 });
+  }
+
+  const isVercelPreviewHost = host.endsWith('.vercel.app');
 
   // Handle 301 redirects for removed tools and SEO-optimized URLs
   if (pathname.startsWith('/tools/')) {
     const parts = pathname.split('/').filter(Boolean);
     if (parts.length >= 2 && parts[0] === 'tools') {
       const toolName = parts[1];
-      
-      if (TOOLS_GONE.has(toolName)) {
-        // Return 410 Gone for permanently removed tools
-        return new NextResponse(
-          JSON.stringify({ error: `Tool "${toolName}" has been permanently removed.` }),
-          { status: 410, statusText: 'Gone' }
-        );
-      }
       
       // Check SEO redirect map first (Phase 4)
       let redirectTarget = SEO_REDIRECT_MAP[toolName];
@@ -154,9 +161,20 @@ export function middleware(request: NextRequest) {
       }
       
       if (redirectTarget) {
-        const newUrl = new URL(`/tools/${redirectTarget}`, request.url);
+        const newUrl = new URL(
+          redirectTarget.startsWith('/') ? redirectTarget : `/tools/${redirectTarget}`,
+          request.url
+        );
         newUrl.search = request.nextUrl.search;
         return NextResponse.redirect(newUrl, { status: 301 });
+      }
+
+      if (TOOLS_GONE.has(toolName)) {
+        // Return 410 Gone only when there is no useful replacement.
+        return new NextResponse(
+          JSON.stringify({ error: `Tool "${toolName}" has been permanently removed.` }),
+          { status: 410, statusText: 'Gone' }
+        );
       }
     }
   }
@@ -168,7 +186,12 @@ export function middleware(request: NextRequest) {
       const toolPart = parts[1];
       const redirectTarget = REDIRECT_MAP[toolPart];
       
-      if (redirectTarget && redirectTarget !== toolPart && !TOOLS_GONE.has(toolPart)) {
+      if (
+        redirectTarget &&
+        !redirectTarget.startsWith('/') &&
+        redirectTarget !== toolPart &&
+        !TOOLS_GONE.has(toolPart)
+      ) {
         const newPath = pathname.replace(`/${toolPart}`, `/${redirectTarget}`);
         const newUrl = new URL(newPath, request.url);
         newUrl.search = request.nextUrl.search;
@@ -179,6 +202,10 @@ export function middleware(request: NextRequest) {
 
   // Continue with security headers
   const response = NextResponse.next();
+
+  if (isVercelPreviewHost) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  }
 
   // Content Security Policy is handled in next.config.mjs to avoid duplicate
   // policy headers and ensure the same script/style sources are permitted.

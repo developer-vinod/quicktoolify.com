@@ -32,10 +32,10 @@ export function generateSoftwareApplicationSchema(props: ToolSchemaProps) {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    '@id': `https://quicktoolify.com/tools/${toolSlug}#software`,
+    '@id': `https://www.quicktoolify.com/tools/${toolSlug}#software`,
     name: toolName,
     description,
-    url: `https://quicktoolify.com/tools/${toolSlug}`,
+    url: `https://www.quicktoolify.com/tools/${toolSlug}`,
     applicationCategory: 'UtilityApplication',
     operatingSystem: 'Web',
     offers: {
@@ -53,10 +53,10 @@ export function generateSoftwareApplicationSchema(props: ToolSchemaProps) {
     },
     author: {
       '@type': 'Organization',
-      '@id': 'https://quicktoolify.com/#organization',
+      '@id': 'https://www.quicktoolify.com/#organization',
       name: 'QuickToolify',
-      url: 'https://quicktoolify.com',
-      logo: 'https://quicktoolify.com/logo.png',
+      url: 'https://www.quicktoolify.com',
+      logo: 'https://www.quicktoolify.com/logo.png',
       sameAs: [
         'https://twitter.com/quicktoolify',
         'https://linkedin.com/company/quicktoolify',
@@ -79,10 +79,10 @@ export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    '@id': 'https://quicktoolify.com/#organization',
+    '@id': 'https://www.quicktoolify.com/#organization',
     name: 'QuickToolify',
-    url: 'https://quicktoolify.com',
-    logo: 'https://quicktoolify.com/logo.png',
+    url: 'https://www.quicktoolify.com',
+    logo: 'https://www.quicktoolify.com/logo.png',
     description:
       'Free online productivity tools for developers, marketers, and professionals. Converters, generators, analyzers, and formatters. No signup required.',
     foundingDate: '2020',
@@ -107,7 +107,7 @@ export function generateFAQSchema(props: ToolSchemaProps) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    '@id': `https://quicktoolify.com/tools/${props.toolSlug}#faq`,
+    '@id': `https://www.quicktoolify.com/tools/${props.toolSlug}#faq`,
     mainEntity: props.faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
@@ -125,7 +125,7 @@ export function generateHowToSchema(props: ToolSchemaProps) {
   return {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    '@id': `https://quicktoolify.com/tools/${props.toolSlug}#howto`,
+    '@id': `https://www.quicktoolify.com/tools/${props.toolSlug}#howto`,
     name: `How to Use ${props.toolName}`,
     description: `Learn how to use QuickToolify's ${props.toolName} in ${props.howToSteps.length} easy steps`,
     step: props.howToSteps.map((step) => ({
@@ -146,19 +146,19 @@ export function generateBreadcrumbSchema(toolName: string, toolSlug: string) {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://quicktoolify.com',
+        item: 'https://www.quicktoolify.com',
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Tools',
-        item: 'https://quicktoolify.com/tools',
+        item: 'https://www.quicktoolify.com/tools',
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: toolName,
-        item: `https://quicktoolify.com/tools/${toolSlug}`,
+        item: `https://www.quicktoolify.com/tools/${toolSlug}`,
       },
     ],
   };
@@ -211,11 +211,11 @@ export function generateToolMetadata(props: ToolSchemaProps) {
     openGraph: {
       title: toolName,
       description,
-      url: `https://quicktoolify.com/tools/${toolSlug}`,
+      url: `https://www.quicktoolify.com/tools/${toolSlug}`,
       type: 'website',
       images: [
         {
-          url: `https://quicktoolify.com/og-tools/${toolSlug}.png`,
+          url: `https://www.quicktoolify.com/og-tools/${toolSlug}.png`,
           width: 1200,
           height: 630,
           alt: `${toolName} - QuickToolify`,
@@ -227,7 +227,7 @@ export function generateToolMetadata(props: ToolSchemaProps) {
       card: 'summary_large_image',
       title: toolName,
       description,
-      image: `https://quicktoolify.com/og-tools/${toolSlug}.png`,
+      image: `https://www.quicktoolify.com/og-tools/${toolSlug}.png`,
       creator: '@quicktoolify',
     },
 

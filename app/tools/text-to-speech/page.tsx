@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     title: 'Free Text to Speech Converter',
     description: 'Convert any text to natural speech with multiple voices and languages.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/text-to-speech',
+    url: 'https://www.quicktoolify.com/tools/text-to-speech',
   },
 }
 
@@ -26,7 +26,7 @@ const appSchema = {
   '@type': 'SoftwareApplication',
   name: 'Text to Speech Converter',
   description: 'Free online tool to convert text to speech with multiple languages and voice options.',
-  url: 'https://quicktoolify.com/tools/text-to-speech',
+  url: 'https://www.quicktoolify.com/tools/text-to-speech',
   applicationCategory: 'Utility',
   aggregateRating: {
     '@type': 'AggregateRating',

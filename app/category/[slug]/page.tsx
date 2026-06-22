@@ -10,8 +10,14 @@ import CategoryFAQ from '@/components/CategoryFAQ'
 import CategoryTestimonials from '@/components/CategoryTestimonials'
 import CategoryGuide from '@/components/CategoryGuide'
 import CategoryRelatedClusters from '@/components/CategoryRelatedClusters'
+import { existsSync } from 'fs'
+import { join } from 'path'
 
-const SITE = 'https://quicktoolify.com'
+const SITE = 'https://www.quicktoolify.com'
+
+function hasToolPage(slug: string) {
+  return existsSync(join(process.cwd(), 'app', 'tools', slug, 'page.tsx'))
+}
 
 /* ─── Anchor Text Generator for SEO ────────────────────────────────── */
 /**
@@ -147,7 +153,7 @@ export async function generateMetadata(
   const cat = getCategoryBySlug(params.slug)
   if (!cat) return {}
 
-  const liveCount  = cat.tools.filter(t => t.isLive).length
+  const liveCount  = cat.tools.filter(t => t.isLive && hasToolPage(t.slug)).length
   const totalCount = cat.tools.length
   const url        = `${SITE}/category/${cat.slug}`
   
@@ -202,8 +208,8 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
   const cat = getCategoryBySlug(params.slug)
   if (!cat) notFound()
 
-  const liveTools   = cat.tools.filter(t => t.isLive)
-  const comingTools = cat.tools.filter(t => !t.isLive)
+  const liveTools   = cat.tools.filter(t => t.isLive && hasToolPage(t.slug))
+  const comingTools = cat.tools.filter(t => !t.isLive || !hasToolPage(t.slug))
   const url         = `${SITE}/category/${cat.slug}`
 
   /* ── Schema.org ── */

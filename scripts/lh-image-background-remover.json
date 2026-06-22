@@ -5935,7 +5935,7 @@
       "description": "Canonical links suggest which URL to show in search results. [Learn more about canonical links](https://developer.chrome.com/docs/lighthouse/seo/canonical/).",
       "score": 0,
       "scoreDisplayMode": "binary",
-      "explanation": "Multiple conflicting URLs (https://quicktoolify.com/tools/image-background-remover, https://quicktoolify.com/)"
+      "explanation": "Multiple conflicting URLs (https://www.quicktoolify.com/tools/image-background-remover, https://www.quicktoolify.com/)"
     },
     "structured-data": {
       "id": "structured-data",
@@ -12836,7 +12836,7 @@
       "core/audits/seo/canonical.js | explanationConflict": [
         {
           "values": {
-            "urlList": "https://quicktoolify.com/tools/image-background-remover, https://quicktoolify.com/"
+            "urlList": "https://www.quicktoolify.com/tools/image-background-remover, https://www.quicktoolify.com/"
           },
           "path": "audits.canonical.explanation"
         }

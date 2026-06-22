@@ -23,7 +23,7 @@
 - Total: 3,618 pages in one organized sitemap
 - Proper XML format with lastmod, changefreq, priority
 
-**Check it:** https://quicktoolify.com/programmatic-sitemap.xml
+**Check it:** https://www.quicktoolify.com/programmatic-sitemap.xml
 
 ---
 
@@ -48,7 +48,7 @@
 - Proper XML format
 - Auto-updates timestamps
 
-**Check it:** https://quicktoolify.com/sitemap-index.xml
+**Check it:** https://www.quicktoolify.com/sitemap-index.xml
 
 ---
 
@@ -70,7 +70,7 @@
 - Response time: 48 hours
 - Disclosure policy
 
-**Check it:** https://quicktoolify.com/.well-known/security.txt
+**Check it:** https://www.quicktoolify.com/.well-known/security.txt
 
 ---
 
@@ -99,7 +99,7 @@
 google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
 ```
 
-**Check it:** https://quicktoolify.com/ads.txt
+**Check it:** https://www.quicktoolify.com/ads.txt
 
 ---
 
@@ -133,7 +133,7 @@ export const metadata = {
 }
 ```
 
-**Test it:** https://quicktoolify.com/api/og?title=PDF%20Compressor&description=Free%20PDF%20compression&category=PDF%20Tools
+**Test it:** https://www.quicktoolify.com/api/og?title=PDF%20Compressor&description=Free%20PDF%20compression&category=PDF%20Tools
 
 ---
 
@@ -161,7 +161,7 @@ fetch('/api/submit-url', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
-    url: 'https://quicktoolify.com/new-page'
+    url: 'https://www.quicktoolify.com/new-page'
   })
 })
 
@@ -171,9 +171,9 @@ fetch('/api/submit-url', {
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({
     urls: [
-      'https://quicktoolify.com/page1',
-      'https://quicktoolify.com/page2',
-      'https://quicktoolify.com/page3'
+      'https://www.quicktoolify.com/page1',
+      'https://www.quicktoolify.com/page2',
+      'https://www.quicktoolify.com/page3'
     ]
   })
 })
@@ -294,7 +294,7 @@ INDEXNOW_KEY=your-generated-key-here
 ### **4. Test OG Images** 🔥
 ```
 Test URL:
-https://quicktoolify.com/api/og?title=Test&description=Testing
+https://www.quicktoolify.com/api/og?title=Test&description=Testing
 
 Share on Twitter/Facebook to see the image!
 ```
@@ -308,14 +308,14 @@ Share on Twitter/Facebook to see the image!
 ```typescript
 // Before:
 sitemap: [
-  'https://quicktoolify.com/sitemap.xml',
-  'https://quicktoolify.com/image-sitemap.xml',
-  'https://quicktoolify.com/news-sitemap.xml',
+  'https://www.quicktoolify.com/sitemap.xml',
+  'https://www.quicktoolify.com/image-sitemap.xml',
+  'https://www.quicktoolify.com/news-sitemap.xml',
 ],
 
 // After:
 sitemap: [
-  'https://quicktoolify.com/sitemap-index.xml', // Master sitemap
+  'https://www.quicktoolify.com/sitemap-index.xml', // Master sitemap
 ],
 ```
 
@@ -326,12 +326,12 @@ sitemap: [
 ## 🔍 **VERIFICATION CHECKLIST**
 
 ### **After Deployment (2-5 minutes):**
-- [ ] Check https://quicktoolify.com/sitemap-index.xml
-- [ ] Check https://quicktoolify.com/programmatic-sitemap.xml
-- [ ] Check https://quicktoolify.com/.well-known/security.txt
-- [ ] Check https://quicktoolify.com/ads.txt
-- [ ] Test https://quicktoolify.com/api/og?title=Test
-- [ ] Check https://quicktoolify.com/sw.js
+- [ ] Check https://www.quicktoolify.com/sitemap-index.xml
+- [ ] Check https://www.quicktoolify.com/programmatic-sitemap.xml
+- [ ] Check https://www.quicktoolify.com/.well-known/security.txt
+- [ ] Check https://www.quicktoolify.com/ads.txt
+- [ ] Test https://www.quicktoolify.com/api/og?title=Test
+- [ ] Check https://www.quicktoolify.com/sw.js
 
 ### **This Week:**
 - [ ] Update ads.txt with your AdSense ID

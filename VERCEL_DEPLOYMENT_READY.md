@@ -92,9 +92,9 @@ Once deployment completes:
 
 ### 1. **Visit Production**
 ```
-https://quicktoolify.com/tools/word-to-pdf
-https://quicktoolify.com/tools/image-cropper
-https://quicktoolify.com/tools/merge-pdf
+https://www.quicktoolify.com/tools/word-to-pdf
+https://www.quicktoolify.com/tools/image-cropper
+https://www.quicktoolify.com/tools/merge-pdf
 ```
 
 ### 2. **Hard Refresh** (clear cache)
@@ -157,7 +157,7 @@ Mac:           Cmd + Shift + R
 ## 🔗 Quick Links
 
 - **Vercel Dashboard**: https://vercel.com/dashboard
-- **Production URL**: https://quicktoolify.com
+- **Production URL**: https://www.quicktoolify.com
 - **GitHub Repo**: https://github.com/developer-vinod/quicktoolify.com
 - **Latest Commits**: https://github.com/developer-vinod/quicktoolify.com/commits/main
 

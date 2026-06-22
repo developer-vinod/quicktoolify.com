@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'CDN Checker Tool',
     description: 'Detect which content delivery network a website uses',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/cdn-checker',
+    url: 'https://www.quicktoolify.com/tools/cdn-checker',
   },
 };
 
@@ -47,7 +47,7 @@ export default function CDNCheckerPage() {
     '@type': 'SoftwareApplication',
     name: 'CDN Checker',
     description: 'Detect content delivery network providers',
-    url: 'https://quicktoolify.com/tools/cdn-checker',
+    url: 'https://www.quicktoolify.com/tools/cdn-checker',
     applicationCategory: 'Utility',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };

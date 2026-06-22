@@ -12,7 +12,7 @@ inclusion: always
 - **Styling:** Tailwind CSS + custom CSS (globals.css)
 - **Package Manager:** npm
 - **OS:** Windows (win32) / bash shell
-- **Live URL:** https://quicktoolify.com
+- **Live URL:** https://www.quicktoolify.com
 
 ## 🎯 SEO Strategy — #1 Ranking Priority
 Every page MUST have:

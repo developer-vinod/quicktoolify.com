@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Age Calculator',
     description: 'Calculate your exact age from date of birth',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/age-calculator-online',
+    url: 'https://www.quicktoolify.com/tools/age-calculator-online',
   },
 }
 

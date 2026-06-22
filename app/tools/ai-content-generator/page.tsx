@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'AI Content Generator',
     description: 'Generate SEO-friendly articles and website content instantly with AI.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-content-generator',
+    url: 'https://www.quicktoolify.com/tools/ai-content-generator',
   },
 }
 

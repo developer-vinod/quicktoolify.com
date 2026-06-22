@@ -43,7 +43,7 @@ const schemas = generateAllSchemas(toolProps);
 export const metadata: Metadata = {
   ...generateToolMetadata(toolProps),
   alternates: {
-    canonical: "https://quicktoolify.com/tools/age-calculator"
+    canonical: "https://www.quicktoolify.com/tools/age-calculator"
   }
 };
 

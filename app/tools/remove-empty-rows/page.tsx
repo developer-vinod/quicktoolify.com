@@ -8,7 +8,7 @@ import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import GlobalAds from '@/components/GlobalAds'
 
-const SITE = 'https://quicktoolify.com'
+const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/remove-empty-rows`
 
 export const metadata: Metadata = {

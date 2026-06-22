@@ -34,12 +34,12 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: 'website',
-    url: 'https://quicktoolify.com/tools/youtube-downloader',
+    url: 'https://www.quicktoolify.com/tools/youtube-downloader',
     title: 'YouTube Video Downloader - Download HD Videos Free',
     description: 'Download YouTube videos in HD (1080p, 720p) as MP4 or MP3. Fast, secure, no sign-up required.',
     images: [
       {
-        url: 'https://quicktoolify.com/og-youtube-downloader.jpg',
+        url: 'https://www.quicktoolify.com/og-youtube-downloader.jpg',
         width: 1200,
         height: 630,
         alt: 'YouTube Video Downloader Tool'
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Video Downloader - Free HD Download',
     description: 'Download YouTube videos in HD (1080p, 720p) as MP4 or MP3. No sign-up needed.',
-    images: ['https://quicktoolify.com/og-youtube-downloader.jpg']
+    images: ['https://www.quicktoolify.com/og-youtube-downloader.jpg']
   },
   robots: {
     index: true,
@@ -64,10 +64,10 @@ export const metadata: Metadata = {
     }
   },
   alternates: {
-    canonical: 'https://quicktoolify.com/tools/youtube-downloader',
+    canonical: 'https://www.quicktoolify.com/tools/youtube-downloader',
     languages: {
-      'en-US': 'https://quicktoolify.com/tools/youtube-downloader',
-      'hi-IN': 'https://quicktoolify.com/hi/tools/youtube-downloader'
+      'en-US': 'https://www.quicktoolify.com/tools/youtube-downloader',
+      'hi-IN': 'https://www.quicktoolify.com/hi/tools/youtube-downloader'
     }
   }
 };
@@ -144,7 +144,7 @@ export default function YoutubeDownloaderPage() {
     name: 'YouTube Video Downloader',
     description:
       'Free online tool to download YouTube videos in HD (1080p, 720p) as MP4, WebM, or MP3 without sign-up',
-    url: 'https://quicktoolify.com/tools/youtube-downloader',
+    url: 'https://www.quicktoolify.com/tools/youtube-downloader',
     applicationCategory: 'Multimedia',
     offers: {
       '@type': 'Offer',

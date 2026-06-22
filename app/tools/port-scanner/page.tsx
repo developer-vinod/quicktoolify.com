@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Port Scanner Tool',
     description: 'Check which ports are open on any host',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/port-scanner',
+    url: 'https://www.quicktoolify.com/tools/port-scanner',
   },
 };
 
@@ -47,7 +47,7 @@ export default function PortScannerPage() {
     '@type': 'SoftwareApplication',
     name: 'Port Scanner',
     description: 'Scan for open ports on network hosts',
-    url: 'https://quicktoolify.com/tools/port-scanner',
+    url: 'https://www.quicktoolify.com/tools/port-scanner',
     applicationCategory: 'Utility',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };

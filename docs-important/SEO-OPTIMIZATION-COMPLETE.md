@@ -185,13 +185,13 @@
 After Vercel deploys these changes, test:
 
 1. **Title Case Converter:**
-   - URL: https://quicktoolify.com/text-tools/title-case-converter
+   - URL: https://www.quicktoolify.com/text-tools/title-case-converter
    - Test: Mobile responsiveness
    - Test: Schema markup validation
    - Test: Core Web Vitals
 
 2. **Remove Duplicate Lines:**
-   - URL: https://quicktoolify.com/text-tools/remove-duplicate-lines
+   - URL: https://www.quicktoolify.com/text-tools/remove-duplicate-lines
    - Test: Mobile responsiveness
    - Test: Schema markup validation
    - Test: Core Web Vitals

@@ -10,7 +10,7 @@ import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
 import GlobalAds from '@/components/GlobalAds'
 
-const SITE = 'https://quicktoolify.com';
+const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/archive-extractor`;
 
 export const metadata: Metadata = {

@@ -54,7 +54,7 @@
   "@context": "https://schema.org",
   "@type": ["SoftwareApplication", "WebApplication"],
   "name": "Image Background Remover",
-  "url": "https://quicktoolify.com/tools/image-background-remover",
+  "url": "https://www.quicktoolify.com/tools/image-background-remover",
   "description": "Remove background from photos, products & portraits instantly with AI. Free online tool, no signup.",
   "applicationCategory": "Productivity",
   "operatingSystem": "Web",
@@ -72,7 +72,7 @@
   "author": {
     "@type": "Organization",
     "name": "QuickToolify",
-    "url": "https://quicktoolify.com"
+    "url": "https://www.quicktoolify.com"
   },
   "featureList": [
     "AI-powered background removal",
@@ -111,12 +111,12 @@
 {
   "@type": "CollectionPage",
   "name": "Free Image Tools",
-  "url": "https://quicktoolify.com/category/image-tools",
+  "url": "https://www.quicktoolify.com/category/image-tools",
   "hasPart": [
     {
       "@type": "SoftwareApplication",
       "name": "Image Background Remover",
-      "url": "https://quicktoolify.com/tools/image-background-remover"
+      "url": "https://www.quicktoolify.com/tools/image-background-remover"
     }
   ]
 }
@@ -393,9 +393,9 @@ Schema:
 {
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {"position": 1, "name": "Home", "item": "https://quicktoolify.com"},
-    {"position": 2, "name": "Image Tools", "item": "https://quicktoolify.com/category/image-tools"},
-    {"position": 3, "name": "Image Background Remover", "item": "https://quicktoolify.com/tools/image-background-remover"}
+    {"position": 1, "name": "Home", "item": "https://www.quicktoolify.com"},
+    {"position": 2, "name": "Image Tools", "item": "https://www.quicktoolify.com/category/image-tools"},
+    {"position": 3, "name": "Image Background Remover", "item": "https://www.quicktoolify.com/tools/image-background-remover"}
   ]
 }
 ```

@@ -16,7 +16,7 @@
 
 2. **`app/api/chatgpt-feed/route.ts`**
    - API endpoint serving the product feed
-   - URL: `https://quicktoolify.com/api/chatgpt-feed`
+   - URL: `https://www.quicktoolify.com/api/chatgpt-feed`
    - Cached for optimal performance
 
 3. **`CHATGPT_INTEGRATION.md`**
@@ -68,11 +68,11 @@
    ```
 
 2. **Verify Feed URL**
-   - Visit: https://quicktoolify.com/api/chatgpt-feed
+   - Visit: https://www.quicktoolify.com/api/chatgpt-feed
    - Should return JSON with all products
 
 3. **Test Robots.txt**
-   - Visit: https://quicktoolify.com/robots.txt
+   - Visit: https://www.quicktoolify.com/robots.txt
    - Verify GPTBot is allowed
 
 ### After Approval:
@@ -98,7 +98,7 @@
      "id": "tool-slug",
      "name": "Tool Name",
      "description": "Tool description for ChatGPT",
-     "url": "https://quicktoolify.com/category/tool-slug",
+     "url": "https://www.quicktoolify.com/category/tool-slug",
      "category": "Category Name",
      "tags": ["tag1", "tag2", "tag3"]
    }
@@ -140,17 +140,17 @@ If ChatGPT team contacts you:
 
 **Product Feed URL:**
 ```
-https://quicktoolify.com/api/chatgpt-feed
+https://www.quicktoolify.com/api/chatgpt-feed
 ```
 
 **Sitemap:**
 ```
-https://quicktoolify.com/sitemap.xml
+https://www.quicktoolify.com/sitemap.xml
 ```
 
 **Robots.txt:**
 ```
-https://quicktoolify.com/robots.txt
+https://www.quicktoolify.com/robots.txt
 ```
 
 **Contact:**

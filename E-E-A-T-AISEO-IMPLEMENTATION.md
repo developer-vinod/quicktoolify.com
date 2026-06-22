@@ -27,10 +27,10 @@ export default function ToolPage() {
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://quicktoolify.com/tools/age-calculator/#software",
+        "@id": "https://www.quicktoolify.com/tools/age-calculator/#software",
         "name": toolName,
         "description": toolDescription,
-        "url": "https://quicktoolify.com/tools/age-calculator",
+        "url": "https://www.quicktoolify.com/tools/age-calculator",
         "applicationCategory": "UtilityApplication",
         "operatingSystem": "Web",
         "offers": {
@@ -48,10 +48,10 @@ export default function ToolPage() {
         },
         "author": {
           "@type": "Organization",
-          "@id": "https://quicktoolify.com/#organization",
+          "@id": "https://www.quicktoolify.com/#organization",
           "name": "QuickToolify",
-          "url": "https://quicktoolify.com",
-          "logo": "https://quicktoolify.com/logo.png",
+          "url": "https://www.quicktoolify.com",
+          "logo": "https://www.quicktoolify.com/logo.png",
           "sameAs": [
             "https://twitter.com/quicktoolify",
             "https://linkedin.com/company/quicktoolify",
@@ -72,7 +72,7 @@ export default function ToolPage() {
       },
       {
         "@type": "FAQPage",
-        "@id": "https://quicktoolify.com/tools/age-calculator/#faq",
+        "@id": "https://www.quicktoolify.com/tools/age-calculator/#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -102,7 +102,7 @@ export default function ToolPage() {
       },
       {
         "@type": "HowTo",
-        "@id": "https://quicktoolify.com/tools/age-calculator/#howto",
+        "@id": "https://www.quicktoolify.com/tools/age-calculator/#howto",
         "name": "How to Calculate Your Age Using QuickToolify",
         "description": "Learn how to calculate your exact age in 3 simple steps",
         "step": [
@@ -125,10 +125,10 @@ export default function ToolPage() {
       },
       {
         "@type": "Organization",
-        "@id": "https://quicktoolify.com/#organization",
+        "@id": "https://www.quicktoolify.com/#organization",
         "name": "QuickToolify",
-        "url": "https://quicktoolify.com",
-        "logo": "https://quicktoolify.com/logo.png",
+        "url": "https://www.quicktoolify.com",
+        "logo": "https://www.quicktoolify.com/logo.png",
         "description": "Free online tools for productivity, conversion, generation, and analysis",
         "foundingDate": "2020",
         "areaServed": ["US", "GB", "CA", "AU", "DE", "FR", "JP", "SG"],
@@ -170,11 +170,11 @@ export const metadata = {
   openGraph: {
     title: 'Age Calculator - Calculate Your Exact Age Online',
     description: 'Free online age calculator. Enter your birthdate and instantly see your age in years, months, days, and seconds.',
-    url: 'https://quicktoolify.com/tools/age-calculator',
+    url: 'https://www.quicktoolify.com/tools/age-calculator',
     type: 'website',
     images: [
       {
-        url: 'https://quicktoolify.com/og-age-calculator.png',
+        url: 'https://www.quicktoolify.com/og-age-calculator.png',
         width: 1200,
         height: 630,
         alt: 'Age Calculator Tool by QuickToolify'
@@ -186,12 +186,12 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Free Age Calculator - No Signup',
     description: 'Calculate your age instantly. Accurate to the second.',
-    image: 'https://quicktoolify.com/og-age-calculator.png',
+    image: 'https://www.quicktoolify.com/og-age-calculator.png',
     creator: '@quicktoolify'
   },
   
   alternates: {
-    canonical: 'https://quicktoolify.com/tools/age-calculator'
+    canonical: 'https://www.quicktoolify.com/tools/age-calculator'
   },
   
   other: {
@@ -548,13 +548,13 @@ export function addGeoHeaders(req: Request) {
 ```tsx
 // Add to Head of every tool page
 
-<link rel="alternate" hreflang="en-US" href="https://quicktoolify.com/tools/age-calculator" />
-<link rel="alternate" hreflang="en-GB" href="https://quicktoolify.com/tools/age-calculator" />
-<link rel="alternate" hreflang="en-CA" href="https://quicktoolify.com/tools/age-calculator" />
-<link rel="alternate" hreflang="en-AU" href="https://quicktoolify.com/tools/age-calculator" />
-<link rel="alternate" hreflang="de-DE" href="https://quicktoolify.com/tools/age-calculator" />
-<link rel="alternate" hreflang="fr-FR" href="https://quicktoolify.com/tools/age-calculator" />
-<link rel="alternate" hreflang="x-default" href="https://quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="en-US" href="https://www.quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="en-GB" href="https://www.quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="en-CA" href="https://www.quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="en-AU" href="https://www.quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="de-DE" href="https://www.quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="fr-FR" href="https://www.quicktoolify.com/tools/age-calculator" />
+<link rel="alternate" hreflang="x-default" href="https://www.quicktoolify.com/tools/age-calculator" />
 ```
 
 ---

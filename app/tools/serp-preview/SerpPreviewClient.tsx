@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 
 export default function SerpPreviewClient() {
   const [title, setTitle] = useState('');
-  const [url, setUrl] = useState('https://quicktoolify.com/sample-page');
+  const [url, setUrl] = useState('https://www.quicktoolify.com/sample-page');
   const [description, setDescription] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -34,13 +34,13 @@ export default function SerpPreviewClient() {
 
   const handleSample = () => {
     setTitle('Free Google SERP Preview Tool for SEO Snippets');
-    setUrl('https://quicktoolify.com/serp-preview');
+    setUrl('https://www.quicktoolify.com/serp-preview');
     setDescription('See how your title, URL and meta description will look in search results. Optimize your snippet for clicks and visibility.');
   };
 
   const handleClear = () => {
     setTitle('');
-    setUrl('https://quicktoolify.com/sample-page');
+    setUrl('https://www.quicktoolify.com/sample-page');
     setDescription('');
   };
 

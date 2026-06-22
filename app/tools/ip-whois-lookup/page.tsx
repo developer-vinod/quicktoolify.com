@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'IP WHOIS Lookup Tool',
     description: 'Check domain ownership and registrar information',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ip-whois-lookup',
+    url: 'https://www.quicktoolify.com/tools/ip-whois-lookup',
   },
 };
 
@@ -47,7 +47,7 @@ export default function IPWHOISLookupPage() {
     '@type': 'SoftwareApplication',
     name: 'IP WHOIS Lookup',
     description: 'Look up domain ownership and IP address information',
-    url: 'https://quicktoolify.com/tools/ip-whois-lookup',
+    url: 'https://www.quicktoolify.com/tools/ip-whois-lookup',
     applicationCategory: 'Utility',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };

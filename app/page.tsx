@@ -5,7 +5,7 @@ import Sections2 from '../components/Sections2';
 import StickySkyscraper from '../components/StickySkyscraper';
 import { NativeBanner, VignetteBanner } from '../components/AdSlots';
 
-const SITE = 'https://quicktoolify.com';
+const SITE = 'https://www.quicktoolify.com';
 
 export const metadata: Metadata = {
   title: 'QuickToolify   -   211+ Free Online Tools | AI, PDF, Image | No Signup',

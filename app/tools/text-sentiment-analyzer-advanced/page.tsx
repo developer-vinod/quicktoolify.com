@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Text Sentiment Analyzer',
     description: 'Analyze emotions and sentiment in text',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/text-sentiment-analyzer-advanced',
+    url: 'https://www.quicktoolify.com/tools/text-sentiment-analyzer-advanced',
   },
 }
 

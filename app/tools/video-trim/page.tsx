@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Video Trim Tool',
     description: 'Trim and cut your videos instantly with precise controls',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/video-trim',
+    url: 'https://www.quicktoolify.com/tools/video-trim',
   },
 };
 

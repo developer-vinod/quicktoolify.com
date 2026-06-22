@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'AI Summarizer',
     description: 'Summarize long text into concise overviews and key takeaways with AI.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-summarizer',
+    url: 'https://www.quicktoolify.com/tools/ai-summarizer',
   },
 }
 

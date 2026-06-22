@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: 'AI FAQ Generator',
     description: 'Generate comprehensive FAQ sections instantly with AI',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-faq-generator',
+    url: 'https://www.quicktoolify.com/tools/ai-faq-generator',
   },
 }
 

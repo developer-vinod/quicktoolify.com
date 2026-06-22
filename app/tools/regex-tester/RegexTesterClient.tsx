@@ -17,7 +17,7 @@ const SAMPLE_PATTERNS = [
 ]
 
 const SAMPLE_TEXT = `Contact us at support@quicktoolify.com or sales@company.org
-Visit https://quicktoolify.com or https://www.example.co.uk/path
+Visit https://www.quicktoolify.com or https://www.example.co.uk/path
 Call +1 (555) 123-4567 or 800-555-9876
 Server IP: 192.168.1.1 or 10.0.0.254
 Meeting on 12/25/2024 and 01/01/2025

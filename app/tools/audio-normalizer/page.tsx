@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Audio Normalizer',
     description: 'Normalize audio levels instantly to standard loudness',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/audio-normalizer',
+    url: 'https://www.quicktoolify.com/tools/audio-normalizer',
   },
 };
 

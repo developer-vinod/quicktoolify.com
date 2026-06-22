@@ -12,7 +12,7 @@ export function generateToolSchema(tool: {
   category?: string;
   faqs?: Array<{ q: string; a: string }>;
 }) {
-  const baseUrl = 'https://quicktoolify.com';
+  const baseUrl = 'https://www.quicktoolify.com';
   const toolUrl = `${baseUrl}/tools/${tool.slug}`;
 
   // Main SoftwareApplication + WebApplication schema

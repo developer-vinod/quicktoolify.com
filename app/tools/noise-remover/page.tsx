@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Noise Remover',
     description: 'Remove background noise from audio instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/noise-remover',
+    url: 'https://www.quicktoolify.com/tools/noise-remover',
   },
 };
 

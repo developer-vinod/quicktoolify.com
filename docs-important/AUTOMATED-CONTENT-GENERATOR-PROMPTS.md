@@ -12,7 +12,7 @@ Copy any prompt below, replace [TOOL_NAME] and [TOOL_URL] with your actual tool,
 I need a 1500-word SEO-optimized blog post for US/UK/Canada audience.
 
 Tool: [TOOL_NAME]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 Target Country: United States, United Kingdom, Canada, Australia
 
 Please write a blog post with:
@@ -47,7 +47,7 @@ Generate the complete blog post now.
 Create a YouTube video script for US/UK/Canada audience.
 
 Tool: [TOOL_NAME]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 Video Length: 3-5 minutes
 Target Audience: US, UK, Canada, Australia
 
@@ -81,7 +81,7 @@ Generate the complete video script now.
 Create 10 social media posts for [TOOL_NAME] targeting US/UK/Canada audience.
 
 Tool: [TOOL_NAME]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 
 For each post, include:
 1. **Platform**: Reddit, Twitter, Pinterest, or Facebook
@@ -108,7 +108,7 @@ Generate all 10 posts now.
 ```
 Write a comparison article: "Best Free [TOOL_CATEGORY] in 2026 (US/UK Guide)"
 
-My Tool: [TOOL_NAME] - https://quicktoolify.com/[TOOL_URL]
+My Tool: [TOOL_NAME] - https://www.quicktoolify.com/[TOOL_URL]
 Competitors: [COMPETITOR_1], [COMPETITOR_2], [COMPETITOR_3]
 
 Article Structure:
@@ -141,7 +141,7 @@ Generate the complete article now.
 Create country-specific content for [TOOL_NAME].
 
 Tool: [TOOL_NAME]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 
 Generate 5 separate blog posts, one for each country:
 
@@ -189,7 +189,7 @@ Generate all 5 posts now.
 Create an FAQ page for [TOOL_NAME] optimized for US/UK/Canada users.
 
 Tool: [TOOL_NAME]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 
 Generate 20 FAQs with answers:
 
@@ -223,7 +223,7 @@ Generate all 20 FAQs now.
 Create a weekly email newsletter promoting [TOOL_NAME] to US/UK/Canada subscribers.
 
 Tool: [TOOL_NAME]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 
 Newsletter Structure:
 
@@ -254,7 +254,7 @@ Generate the complete newsletter now.
 Create 5 Reddit posts for [TOOL_NAME] that won't get flagged as spam.
 
 Tool: [TOOL_NAME]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 
 Target Subreddits:
 - r/productivity
@@ -291,7 +291,7 @@ Generate all 5 posts now.
 Create 10 Pinterest pin descriptions for [TOOL_NAME].
 
 Tool: [TOOL_NAME]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 
 For each pin:
 
@@ -320,7 +320,7 @@ Generate all 10 pin descriptions now.
 Create a Twitter thread (10 tweets) about [TOOL_NAME].
 
 Tool: [TOOL_NAME]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 
 Thread Structure:
 
@@ -354,7 +354,7 @@ I need a complete content package for [TOOL_NAME] targeting US/UK/Canada audienc
 
 Tool: [TOOL_NAME]
 Category: [CATEGORY]
-URL: https://quicktoolify.com/[TOOL_URL]
+URL: https://www.quicktoolify.com/[TOOL_URL]
 
 Please generate:
 
@@ -408,7 +408,7 @@ Share across platforms targeting US/UK/Canada
 Prompt: Blog Post Generator
 
 Tool: Remove Background
-URL: https://quicktoolify.com/image-tools/remove-background
+URL: https://www.quicktoolify.com/image-tools/remove-background
 Target: US, UK, Canada
 
 [Paste Prompt 1 with these values]
@@ -420,7 +420,7 @@ Target: US, UK, Canada
 Prompt: YouTube Script Generator
 
 Tool: PDF Compressor
-URL: https://quicktoolify.com/pdf-tools/compress-pdf
+URL: https://www.quicktoolify.com/pdf-tools/compress-pdf
 Target: US, UK, Canada
 
 [Paste Prompt 2 with these values]
@@ -432,7 +432,7 @@ Target: US, UK, Canada
 Prompt: Social Media Post Generator
 
 Tool: Password Generator
-URL: https://quicktoolify.com/security-tools/password-generator
+URL: https://www.quicktoolify.com/security-tools/password-generator
 Target: US, UK, Canada
 
 [Paste Prompt 3 with these values]

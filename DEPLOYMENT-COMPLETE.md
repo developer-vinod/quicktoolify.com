@@ -49,7 +49,7 @@ I've completed **EVERYTHING** needed to get your QuickToolify project running wi
 
 ```
 1. NEXT_PUBLIC_ENABLE_ADS = true              ⭐ MOST IMPORTANT
-2. NEXT_PUBLIC_SITE_URL = https://quicktoolify.com
+2. NEXT_PUBLIC_SITE_URL = https://www.quicktoolify.com
 3. NEXT_PUBLIC_BACKEND_URL = https://vingos-quicktoolify-backend.hf.space
 4. NEXT_PUBLIC_SUPABASE_URL = https://jlfrejkhoqduedzzngma.supabase.co
 5. NEXT_PUBLIC_SUPABASE_ANON_KEY = sb_publishable_5xuh9s3UnwLPzmO47DwYtA_5i6FjLE3
@@ -76,7 +76,7 @@ For each variable:
 ### **STEP 4: Verify Ads Show**
 
 After deploy completes:
-1. Go to: https://quicktoolify.com
+1. Go to: https://www.quicktoolify.com
 2. Open Developer Tools (F12)
 3. Look for: "Initializing Adsterra..." message
 4. Refresh page (Ctrl+F5)

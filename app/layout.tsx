@@ -9,7 +9,9 @@ import Analytics from '@/components/Analytics';
 import StickyLeftAd from '@/components/StickyLeftAd';
 import StickyRightAd from '@/components/StickyRightAd';
 
-const SITE = 'https://quicktoolify.com';
+const SITE = 'https://www.quicktoolify.com';
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE;
+const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -56,10 +58,8 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE || 'YOUR_GOOGLE_VERIFICATION_CODE',
-    other: {
-      'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION || 'YOUR_BING_VERIFICATION_CODE',
-    },
+    ...(googleVerification ? { google: googleVerification } : {}),
+    ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
   },
   category: 'technology',
 };

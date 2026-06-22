@@ -25,7 +25,7 @@ Create separate sitemap for programmatic pages!
 // app/programmatic-sitemap.xml/route.ts
 import { TOOLS, USE_CASES, AUDIENCES } from '@/lib/programmatic-seo-expanded'
 
-const BASE_URL = 'https://quicktoolify.com'
+const BASE_URL = 'https://www.quicktoolify.com'
 
 export async function GET() {
   const now = new Date().toISOString()
@@ -86,7 +86,7 @@ ${allPages.map(page => `  <url>
 **Create this file:**
 ```typescript
 // app/sitemap-index.xml/route.ts
-const BASE_URL = 'https://quicktoolify.com'
+const BASE_URL = 'https://www.quicktoolify.com'
 
 export async function GET() {
   const now = new Date().toISOString()
@@ -123,7 +123,7 @@ export async function GET() {
 **Then update robots.ts:**
 ```typescript
 sitemap: [
-  'https://quicktoolify.com/sitemap-index.xml', // Master sitemap
+  'https://www.quicktoolify.com/sitemap-index.xml', // Master sitemap
 ],
 ```
 
@@ -144,15 +144,15 @@ mkdir -p public/.well-known
 Contact: mailto:contact@quicktoolify.com
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en, hi
-Canonical: https://quicktoolify.com/.well-known/security.txt
-Policy: https://quicktoolify.com/security-policy
+Canonical: https://www.quicktoolify.com/.well-known/security.txt
+Policy: https://www.quicktoolify.com/security-policy
 
 # Security Policy
 We take security seriously. If you discover a security vulnerability, 
 please report it to us at contact@quicktoolify.com.
 
 # Scope
-- https://quicktoolify.com
+- https://www.quicktoolify.com
 - All subdomains of quicktoolify.com
 
 # Safe Harbor
@@ -337,7 +337,7 @@ REVALIDATION_SECRET=your-secret-key-here
 **Usage:**
 ```bash
 # Revalidate a specific page
-curl -X POST "https://quicktoolify.com/api/revalidate?secret=your-secret" \
+curl -X POST "https://www.quicktoolify.com/api/revalidate?secret=your-secret" \
   -H "Content-Type: application/json" \
   -d '{"path": "/pdf-tools/compress-pdf"}'
 ```
@@ -365,7 +365,7 @@ Let me read it first...
 import { NextRequest, NextResponse } from 'next/server'
 
 const INDEXNOW_KEY = process.env.INDEXNOW_KEY || 'your-key-here'
-const BASE_URL = 'https://quicktoolify.com'
+const BASE_URL = 'https://www.quicktoolify.com'
 
 export async function POST(request: NextRequest) {
   try {
@@ -404,7 +404,7 @@ export async function POST(request: NextRequest) {
 fetch('/api/submit-url', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ url: 'https://quicktoolify.com/new-page' }),
+  body: JSON.stringify({ url: 'https://www.quicktoolify.com/new-page' }),
 })
 ```
 

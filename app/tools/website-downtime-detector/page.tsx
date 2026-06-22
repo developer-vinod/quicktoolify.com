@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Website Downtime Detector',
     description: 'Check if any website is up or down instantly',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/website-downtime-detector',
+    url: 'https://www.quicktoolify.com/tools/website-downtime-detector',
   },
 };
 
@@ -47,7 +47,7 @@ export default function WebsiteDowntimeDetectorPage() {
     '@type': 'SoftwareApplication',
     name: 'Website Downtime Detector',
     description: 'Check if websites are up or down',
-    url: 'https://quicktoolify.com/tools/website-downtime-detector',
+    url: 'https://www.quicktoolify.com/tools/website-downtime-detector',
     applicationCategory: 'Utility',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };

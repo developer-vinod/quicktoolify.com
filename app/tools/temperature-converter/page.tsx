@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Temperature Converter',
     description: 'Convert Celsius, Fahrenheit, and Kelvin temperatures',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/temperature-converter',
+    url: 'https://www.quicktoolify.com/tools/temperature-converter',
   },
   twitter: {
     card: 'summary',
@@ -57,7 +57,7 @@ export default function TemperatureConverterPage() {
     '@type': 'SoftwareApplication',
     name: 'Temperature Converter',
     description: 'Convert between Celsius, Fahrenheit, and Kelvin',
-    url: 'https://quicktoolify.com/tools/temperature-converter',
+    url: 'https://www.quicktoolify.com/tools/temperature-converter',
     applicationCategory: 'Utility',
     offers: {
       '@type': 'Offer',

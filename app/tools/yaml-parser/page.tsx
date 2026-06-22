@@ -18,7 +18,7 @@ const schema = {
   '@type': 'WebApplication',
   name: 'YAML Parser & Validator',
   description: 'Free online YAML parser and validator tool',
-  url: 'https://quicktoolify.com/tools/yaml-parser',
+  url: 'https://www.quicktoolify.com/tools/yaml-parser',
   applicationCategory: 'DeveloperApplication',
 };
 

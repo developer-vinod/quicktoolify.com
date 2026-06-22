@@ -54,7 +54,7 @@ Click **"Add"** → **"Save"**
 #### Variable 2️⃣: Site URL
 ```
 NAME:  NEXT_PUBLIC_SITE_URL
-VALUE: https://quicktoolify.com
+VALUE: https://www.quicktoolify.com
 ENVIRONMENT: Production
 ```
 
@@ -120,7 +120,7 @@ Open [`/.env.production`](/.env.production) file in your editor - copy remaining
 
 After redeploy:
 
-- [ ] Go to https://quicktoolify.com (homepage)
+- [ ] Go to https://www.quicktoolify.com (homepage)
 - [ ] Open **Developer Tools** (F12 or Right-click → Inspect)
 - [ ] Go to **Console** tab
 - [ ] Look for messages: `"Initializing Adsterra..."` or `"Ad provider loaded"`

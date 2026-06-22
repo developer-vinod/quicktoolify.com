@@ -10,7 +10,7 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
 
-const SITE = 'https://quicktoolify.com'
+const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/resume-builder`
 
 export const metadata: Metadata = {

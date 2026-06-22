@@ -77,7 +77,7 @@ components/ResumeBuilderClient.tsx # Fallback component (links to tool page)
 ## How to Use
 
 ### Access the Tool
-Visit: `https://quicktoolify.com/tools/resume-builder`
+Visit: `https://www.quicktoolify.com/tools/resume-builder`
 
 ### User Workflow
 1. Fill in professional information (name, email, phone, etc.)

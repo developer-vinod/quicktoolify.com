@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Traceroute Tool',
     description: 'Trace network path to any destination',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/traceroute-tool',
+    url: 'https://www.quicktoolify.com/tools/traceroute-tool',
   },
 };
 
@@ -47,7 +47,7 @@ export default function TracerouteToolPage() {
     '@type': 'SoftwareApplication',
     name: 'Traceroute Tool',
     description: 'Trace network route to any destination host',
-    url: 'https://quicktoolify.com/tools/traceroute-tool',
+    url: 'https://www.quicktoolify.com/tools/traceroute-tool',
     applicationCategory: 'Utility',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };

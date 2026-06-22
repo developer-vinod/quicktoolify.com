@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'AI Blog Outline Generator',
     description: 'Generate SEO-friendly blog topics and outlines with AI.',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-blog-outline-generator',
+    url: 'https://www.quicktoolify.com/tools/ai-blog-outline-generator',
   },
 }
 

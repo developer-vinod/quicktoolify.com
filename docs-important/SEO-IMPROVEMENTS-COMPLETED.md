@@ -195,10 +195,10 @@ All 9 advanced SEO improvements have been successfully implemented for Quicktool
 3. **Security.txt Validator:** https://securitytxt.org/
 
 ### Test Your Sitemaps:
-1. Main sitemap: https://quicktoolify.com/sitemap.xml
-2. News sitemap: https://quicktoolify.com/news-sitemap.xml
-3. Sitemap index: https://quicktoolify.com/sitemap-index.xml
-4. Image sitemap: https://quicktoolify.com/image-sitemap.xml
+1. Main sitemap: https://www.quicktoolify.com/sitemap.xml
+2. News sitemap: https://www.quicktoolify.com/news-sitemap.xml
+3. Sitemap index: https://www.quicktoolify.com/sitemap-index.xml
+4. Image sitemap: https://www.quicktoolify.com/image-sitemap.xml
 
 ### Submit to Search Engines:
 1. **Google Search Console:** Submit all 4 sitemaps

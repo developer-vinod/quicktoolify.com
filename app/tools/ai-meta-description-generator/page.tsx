@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: 'AI Meta Description Generator',
     description: 'Create SEO-optimized meta descriptions instantly with AI',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/ai-meta-description-generator',
+    url: 'https://www.quicktoolify.com/tools/ai-meta-description-generator',
   },
 }
 

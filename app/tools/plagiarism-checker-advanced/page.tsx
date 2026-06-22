@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: 'Plagiarism Checker',
     description: 'Detect plagiarism and check content originality',
     type: 'website',
-    url: 'https://quicktoolify.com/tools/plagiarism-checker-advanced',
+    url: 'https://www.quicktoolify.com/tools/plagiarism-checker-advanced',
   },
 }
 
