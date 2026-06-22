@@ -6,6 +6,7 @@
     "build": "next build",
     "start": "next start",
     "ping-sitemap": "node scripts/ping-sitemap.js",
+    "gsc-recovery-audit": "node scripts/gsc-recovery-audit.js",
     "lint": "next lint",
     "analyze": "ANALYZE=true next build"
   },
