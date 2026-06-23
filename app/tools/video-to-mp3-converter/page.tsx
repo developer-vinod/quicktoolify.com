@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Upload Video', description: 'Click to browse or drag and drop your MP4, WebM, or MOV video file.' },
-  { title: 'Choose Quality', description: 'Select audio bitrate: 64kbps for speech, 192kbps for music, 320kbps for maximum quality.' },
-  { title: 'Convert & Download', description: 'Click Convert to MP3 and download your audio file instantly.' },
+  { number: '01', title: 'Upload Video', description: 'Click to browse or drag and drop your MP4, WebM, or MOV video file.' },
+  { number: '02', title: 'Choose Quality', description: 'Select audio bitrate: 64kbps for speech, 192kbps for music, 320kbps for maximum quality.' },
+  { number: '03', title: 'Convert & Download', description: 'Click Convert to MP3 and download your audio file instantly.' },
 ]
 
 const features = [
-  { title: 'Quality Control', description: 'Choose from 64 to 320kbps to balance file size and audio quality.' },
-  { title: 'No Server Upload', description: '100% browser-based — your video never leaves your device.' },
-  { title: 'No Watermark', description: 'Clean audio output, no branding or watermarks added.' },
-  { title: 'Multiple Formats', description: 'MP4, WebM, MOV, AVI supported.' },
-  { title: 'Up to 500MB', description: 'Handles large video files directly in the browser.' },
-  { title: 'Free Forever', description: 'No signup, no cost, unlimited conversions.' },
+  { number: '04', title: 'Quality Control', description: 'Choose from 64 to 320kbps to balance file size and audio quality.' },
+  { number: '05', title: 'No Server Upload', description: '100% browser-based — your video never leaves your device.' },
+  { number: '06', title: 'No Watermark', description: 'Clean audio output, no branding or watermarks added.' },
+  { number: '07', title: 'Multiple Formats', description: 'MP4, WebM, MOV, AVI supported.' },
+  { number: '08', title: 'Up to 500MB', description: 'Handles large video files directly in the browser.' },
+  { number: '09', title: 'Free Forever', description: 'No signup, no cost, unlimited conversions.' },
 ]
 
 const relatedTools = [

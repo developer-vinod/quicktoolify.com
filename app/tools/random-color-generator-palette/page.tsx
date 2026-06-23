@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Click Generate', description: 'Hit "Generate Palette" to get 5 random colors instantly in HEX, RGB, and HSL.' },
-  { title: 'Lock Your Favorites', description: 'Click the lock icon on colors you want to keep, then regenerate to refresh the others.' },
-  { title: 'Copy Any Format', description: 'Click any color value to copy it — HEX, RGB, or HSL — directly to your clipboard.' },
+  { number: '01', title: 'Click Generate', description: 'Hit "Generate Palette" to get 5 random colors instantly in HEX, RGB, and HSL.' },
+  { number: '02', title: 'Lock Your Favorites', description: 'Click the lock icon on colors you want to keep, then regenerate to refresh the others.' },
+  { number: '03', title: 'Copy Any Format', description: 'Click any color value to copy it — HEX, RGB, or HSL — directly to your clipboard.' },
 ]
 
 const features = [
-  { title: 'HEX, RGB & HSL', description: 'Every color shown in all three formats with one-click copy.' },
-  { title: 'Lock & Regenerate', description: 'Lock favorites and regenerate only the colors you want changed.' },
-  { title: 'Harmony Modes', description: 'Complementary, analogous, and triadic palette generation.' },
-  { title: '3–8 Colors', description: 'Choose palette size from 3 to 8 colors.' },
-  { title: 'Keyboard Shortcut', description: 'Press Space bar to quickly generate a new palette.' },
-  { title: 'Free Forever', description: 'No account, no watermark. Use it as often as you need.' },
+  { number: '04', title: 'HEX, RGB & HSL', description: 'Every color shown in all three formats with one-click copy.' },
+  { number: '05', title: 'Lock & Regenerate', description: 'Lock favorites and regenerate only the colors you want changed.' },
+  { number: '06', title: 'Harmony Modes', description: 'Complementary, analogous, and triadic palette generation.' },
+  { number: '07', title: '3–8 Colors', description: 'Choose palette size from 3 to 8 colors.' },
+  { number: '08', title: 'Keyboard Shortcut', description: 'Press Space bar to quickly generate a new palette.' },
+  { number: '09', title: 'Free Forever', description: 'No account, no watermark. Use it as often as you need.' },
 ]
 
 const relatedTools = [

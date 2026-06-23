@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Click Start Recording', description: 'Hit Start Recording, then choose to capture your full screen, a specific window, or just a browser tab.' },
-  { title: 'Record Your Screen', description: 'Your screen is recorded with optional audio. A timer shows the recording duration.' },
-  { title: 'Stop & Download', description: 'Click Stop Recording and your video downloads instantly as WebM. No upload to any server.' },
+  { number: '01', title: 'Click Start Recording', description: 'Hit Start Recording, then choose to capture your full screen, a specific window, or just a browser tab.' },
+  { number: '02', title: 'Record Your Screen', description: 'Your screen is recorded with optional audio. A timer shows the recording duration.' },
+  { number: '03', title: 'Stop & Download', description: 'Click Stop Recording and your video downloads instantly as WebM. No upload to any server.' },
 ]
 
 const features = [
-  { title: 'No Install Required', description: 'Works entirely in your browser — no plugins, no extensions.' },
-  { title: 'Record with Audio', description: 'Capture system audio and microphone simultaneously.' },
-  { title: 'Full Screen or Window', description: 'Choose to record the entire screen, a window, or a single tab.' },
-  { title: '100% Private', description: 'Recording stays in your browser — never uploaded to any server.' },
-  { title: 'No Time Limit', description: 'Record for as long as you need without restrictions.' },
-  { title: 'Free Forever', description: 'No signup, no cost, no watermark on your recordings.' },
+  { number: '04', title: 'No Install Required', description: 'Works entirely in your browser — no plugins, no extensions.' },
+  { number: '05', title: 'Record with Audio', description: 'Capture system audio and microphone simultaneously.' },
+  { number: '06', title: 'Full Screen or Window', description: 'Choose to record the entire screen, a window, or a single tab.' },
+  { number: '07', title: '100% Private', description: 'Recording stays in your browser — never uploaded to any server.' },
+  { number: '08', title: 'No Time Limit', description: 'Record for as long as you need without restrictions.' },
+  { number: '09', title: 'Free Forever', description: 'No signup, no cost, no watermark on your recordings.' },
 ]
 
 const relatedTools = [

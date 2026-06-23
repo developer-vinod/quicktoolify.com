@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Enter Participants', description: 'Paste your list of names — one per line or comma-separated.' },
-  { title: 'Set Team Size or Count', description: 'Choose the number of teams or how many people per team.' },
-  { title: 'Generate & Copy', description: 'Click Generate Teams to get randomly balanced teams. Copy or shuffle again instantly.' },
+  { number: '01', title: 'Enter Participants', description: 'Paste your list of names — one per line or comma-separated.' },
+  { number: '02', title: 'Set Team Size or Count', description: 'Choose the number of teams or how many people per team.' },
+  { number: '03', title: 'Generate & Copy', description: 'Click Generate Teams to get randomly balanced teams. Copy or shuffle again instantly.' },
 ]
 
 const features = [
-  { title: 'Balanced Distribution', description: 'Teams are as equal as possible with no person left out.' },
-  { title: 'Shuffle Again', description: 'Re-randomize without re-entering names.' },
-  { title: 'Rename Teams', description: 'Click any team name to give it a custom label.' },
-  { title: 'Copy All Teams', description: 'Export all teams as formatted text with one click.' },
-  { title: 'Up to 500 People', description: 'Handles large groups for any event or project.' },
-  { title: 'Free Forever', description: 'No signup, no ads blocking results, unlimited use.' },
+  { number: '04', title: 'Balanced Distribution', description: 'Teams are as equal as possible with no person left out.' },
+  { number: '05', title: 'Shuffle Again', description: 'Re-randomize without re-entering names.' },
+  { number: '06', title: 'Rename Teams', description: 'Click any team name to give it a custom label.' },
+  { number: '07', title: 'Copy All Teams', description: 'Export all teams as formatted text with one click.' },
+  { number: '08', title: 'Up to 500 People', description: 'Handles large groups for any event or project.' },
+  { number: '09', title: 'Free Forever', description: 'No signup, no ads blocking results, unlimited use.' },
 ]
 
 const relatedTools = [

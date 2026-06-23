@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Paste Your Timestamp', description: 'Enter a Unix epoch timestamp (seconds or milliseconds) or a human-readable date into the input field.' },
-  { title: 'Choose Conversion Direction', description: 'Select "Epoch to Date" or "Date to Epoch" depending on which format you need.' },
-  { title: 'Instant Result', description: 'The converted value appears immediately in UTC and local time. Copy with one click.' },
+  { number: '01', title: 'Paste Your Timestamp', description: 'Enter a Unix epoch timestamp (seconds or milliseconds) or a human-readable date into the input field.' },
+  { number: '02', title: 'Choose Conversion Direction', description: 'Select "Epoch to Date" or "Date to Epoch" depending on which format you need.' },
+  { number: '03', title: 'Instant Result', description: 'The converted value appears immediately in UTC and local time. Copy with one click.' },
 ]
 
 const features = [
-  { title: 'Bidirectional Conversion', description: 'Convert epoch → date and date → epoch with a single tool.' },
-  { title: 'Auto-detects Seconds/Ms', description: 'Automatically handles both 10-digit (seconds) and 13-digit (milliseconds) timestamps.' },
-  { title: 'UTC + Local Time', description: 'Shows results in both UTC and your local timezone simultaneously.' },
-  { title: '100% Browser-Based', description: 'No server involved. All conversion happens instantly in your browser.' },
-  { title: 'One-Click Copy', description: 'Copy the result to clipboard instantly with a single click.' },
-  { title: 'Free Forever', description: 'No signup, no account needed. Use unlimited times at zero cost.' },
+  { number: '04', title: 'Bidirectional Conversion', description: 'Convert epoch → date and date → epoch with a single tool.' },
+  { number: '05', title: 'Auto-detects Seconds/Ms', description: 'Automatically handles both 10-digit (seconds) and 13-digit (milliseconds) timestamps.' },
+  { number: '06', title: 'UTC + Local Time', description: 'Shows results in both UTC and your local timezone simultaneously.' },
+  { number: '07', title: '100% Browser-Based', description: 'No server involved. All conversion happens instantly in your browser.' },
+  { number: '08', title: 'One-Click Copy', description: 'Copy the result to clipboard instantly with a single click.' },
+  { number: '09', title: 'Free Forever', description: 'No signup, no account needed. Use unlimited times at zero cost.' },
 ]
 
 const relatedTools = [

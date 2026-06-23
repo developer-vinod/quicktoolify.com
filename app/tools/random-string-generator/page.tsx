@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Configure Options', description: 'Set string length, choose character types (letters, numbers, symbols), and select how many strings to generate.' },
-  { title: 'Click Generate', description: 'Hit Generate and get cryptographically secure random strings instantly.' },
-  { title: 'Copy Results', description: 'Copy individual strings or all results at once with a single click.' },
+  { number: '01', title: 'Configure Options', description: 'Set string length, choose character types (letters, numbers, symbols), and select how many strings to generate.' },
+  { number: '02', title: 'Click Generate', description: 'Hit Generate and get cryptographically secure random strings instantly.' },
+  { number: '03', title: 'Copy Results', description: 'Copy individual strings or all results at once with a single click.' },
 ]
 
 const features = [
-  { title: 'Cryptographically Secure', description: 'Uses window.crypto.getRandomValues() — suitable for passwords and tokens.' },
-  { title: 'Fully Customizable', description: 'Choose length, charset, quantity, and exclude ambiguous characters.' },
-  { title: 'Bulk Generation', description: 'Generate up to 100 unique strings at once.' },
-  { title: 'Multiple Presets', description: 'One-click presets for passwords, API keys, UUIDs, and hex tokens.' },
-  { title: '100% Private', description: 'All generation is local. Nothing sent to any server.' },
-  { title: 'Free Forever', description: 'No signup, no account, unlimited use at zero cost.' },
+  { number: '04', title: 'Cryptographically Secure', description: 'Uses window.crypto.getRandomValues() — suitable for passwords and tokens.' },
+  { number: '05', title: 'Fully Customizable', description: 'Choose length, charset, quantity, and exclude ambiguous characters.' },
+  { number: '06', title: 'Bulk Generation', description: 'Generate up to 100 unique strings at once.' },
+  { number: '07', title: 'Multiple Presets', description: 'One-click presets for passwords, API keys, UUIDs, and hex tokens.' },
+  { number: '08', title: '100% Private', description: 'All generation is local. Nothing sent to any server.' },
+  { number: '09', title: 'Free Forever', description: 'No signup, no account, unlimited use at zero cost.' },
 ]
 
 const relatedTools = [

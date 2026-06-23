@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Add Your Names', description: 'Type or paste your list of names — one per line or comma-separated.' },
-  { title: 'Set Pick Count', description: 'Choose how many names to pick at once (1 to all names).' },
-  { title: 'Pick & Reveal', description: 'Click the Pick button to randomly select names with a fun reveal animation.' },
+  { number: '01', title: 'Add Your Names', description: 'Type or paste your list of names — one per line or comma-separated.' },
+  { number: '02', title: 'Set Pick Count', description: 'Choose how many names to pick at once (1 to all names).' },
+  { number: '03', title: 'Pick & Reveal', description: 'Click the Pick button to randomly select names with a fun reveal animation.' },
 ]
 
 const features = [
-  { title: 'Animated Reveal', description: 'Fun spin animation makes the selection exciting for contests and giveaways.' },
-  { title: 'Multi-Pick', description: 'Pick multiple unique winners at once from your list.' },
-  { title: 'Remove After Pick', description: 'Automatically removes selected names to prevent duplicates.' },
-  { title: 'Up to 1000 Names', description: 'Handles large lists up to 1000 entries with ease.' },
-  { title: 'Fair & Cryptographic', description: 'Every name has an equal chance — uses secure random selection.' },
-  { title: 'Free Forever', description: 'No account needed, no watermarks, unlimited picks.' },
+  { number: '04', title: 'Animated Reveal', description: 'Fun spin animation makes the selection exciting for contests and giveaways.' },
+  { number: '05', title: 'Multi-Pick', description: 'Pick multiple unique winners at once from your list.' },
+  { number: '06', title: 'Remove After Pick', description: 'Automatically removes selected names to prevent duplicates.' },
+  { number: '07', title: 'Up to 1000 Names', description: 'Handles large lists up to 1000 entries with ease.' },
+  { number: '08', title: 'Fair & Cryptographic', description: 'Every name has an equal chance — uses secure random selection.' },
+  { number: '09', title: 'Free Forever', description: 'No account needed, no watermarks, unlimited picks.' },
 ]
 
 const relatedTools = [

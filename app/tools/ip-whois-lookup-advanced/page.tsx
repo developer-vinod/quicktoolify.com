@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Enter IP Address', description: 'Type any IPv4 or IPv6 address in the input field, or leave blank to look up your own current IP.' },
-  { title: 'Click Lookup', description: 'Hit the Lookup button and the tool fetches location, ISP, ASN, timezone, and WHOIS info instantly.' },
-  { title: 'View & Copy Results', description: 'All details appear in a clean card. Copy any field with one click or export the full result as JSON.' },
+  { number: '01', title: 'Enter IP Address', description: 'Type any IPv4 or IPv6 address in the input field, or leave blank to look up your own current IP.' },
+  { number: '02', title: 'Click Lookup', description: 'Hit the Lookup button and the tool fetches location, ISP, ASN, timezone, and WHOIS info instantly.' },
+  { number: '03', title: 'View & Copy Results', description: 'All details appear in a clean card. Copy any field with one click or export the full result as JSON.' },
 ]
 
 const features = [
-  { title: 'IPv4 & IPv6 Support', description: 'Looks up both IPv4 and IPv6 addresses with full detail.' },
-  { title: 'Auto-Detect Your IP', description: 'Leave the field blank to instantly see info about your own public IP.' },
-  { title: 'ISP & ASN Data', description: 'Shows the exact ISP, organization name, and ASN for any IP.' },
-  { title: 'Geolocation Details', description: 'Country, region, city, latitude, longitude, and timezone.' },
-  { title: 'WHOIS Registration', description: 'Displays IP block registration info from the WHOIS database.' },
-  { title: 'Free & Unlimited', description: 'No signup, no API key needed. Unlimited lookups at no cost.' },
+  { number: '04', title: 'IPv4 & IPv6 Support', description: 'Looks up both IPv4 and IPv6 addresses with full detail.' },
+  { number: '05', title: 'Auto-Detect Your IP', description: 'Leave the field blank to instantly see info about your own public IP.' },
+  { number: '06', title: 'ISP & ASN Data', description: 'Shows the exact ISP, organization name, and ASN for any IP.' },
+  { number: '07', title: 'Geolocation Details', description: 'Country, region, city, latitude, longitude, and timezone.' },
+  { number: '08', title: 'WHOIS Registration', description: 'Displays IP block registration info from the WHOIS database.' },
+  { number: '09', title: 'Free & Unlimited', description: 'No signup, no API key needed. Unlimited lookups at no cost.' },
 ]
 
 const relatedTools = [
