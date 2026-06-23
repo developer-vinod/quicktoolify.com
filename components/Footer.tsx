@@ -122,11 +122,11 @@ export default function Footer() {
               <h4 className="footer-col-title">Resources</h4>
               <ul className="footer-links">
                 {[
-                  { label: 'Blog',              href: '/' },
-                  { label: 'Guides',            href: '/' },
-                  { label: 'How to Use',        href: '/' },
-                  { label: 'Help Center',       href: '/' },
+                  { label: 'All Tools',         href: '/tools' },
                   { label: 'FAQs',              href: '/faq' },
+                  { label: 'Sitemap',           href: '/sitemap-page' },
+                  { label: 'Help Center',       href: '/contact' },
+                  { label: 'Blog',              href: '/' },
                   { label: 'API Documentation', href: '/' },
                 ].map((l,i) => (
                   <li key={i}><a href={l.href}>› {l.label}</a></li>
@@ -139,12 +139,12 @@ export default function Footer() {
               <h4 className="footer-col-title">Company</h4>
               <ul className="footer-links">
                 {[
-                  { label: 'About Us',           href: '/' },
-                  { label: 'Contact Us',         href: '/' },
-                  { label: 'Careers',            href: '/' },
-                  { label: 'Affiliate Program',  href: '/' },
-                  { label: 'Terms of Use',       href: '/terms' },
+                  { label: 'About Us',           href: '/about' },
+                  { label: 'Contact Us',         href: '/contact' },
+                  { label: 'Terms of Service',   href: '/terms' },
                   { label: 'Privacy Policy',     href: '/privacy' },
+                  { label: 'Cookie Policy',      href: '/cookie-policy' },
+                  { label: 'Disclaimer',         href: '/disclaimer' },
                 ].map((l,i) => (
                   <li key={i}><a href={l.href}>› {l.label}</a></li>
                 ))}
