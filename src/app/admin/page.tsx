@@ -1,0 +1,455 @@
+'use client';
+import { useState, useEffect } from 'react';
+import Toast from '@/components/Toast';
+
+type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs';
+
+type GenerateMode = 'auto' | 'custom';
+
+interface BlogMeta {
+  id: string; slug: string; title: string; excerpt: string;
+  category: string; reading_time: string; published_at: string; featured_image?: string;
+}
+
+const TABS: [Tab, string][] = [
+  ['generate', '⚡ Generate'],
+  ['catchup', '🔄 Catch-up'],
+  ['schedule', '📅 Schedule'],
+  ['blogs', '📝 All Blogs'],
+  ['logs', '📋 Logs'],
+];
+
+export default function AdminPage() {
+  const [token, setToken] = useState('');
+  const [authed, setAuthed] = useState(false);
+  const [authError, setAuthError] = useState('');
+  const [activeTab, setActiveTab] = useState<Tab>('generate');
+
+  // Generate tab
+  const [topic, setTopic] = useState('');
+  const [mode, setMode] = useState<GenerateMode>('auto');
+  const [generating, setGenerating] = useState(false);
+  const [genResult, setGenResult] = useState<any>(null);
+  const [genError, setGenError] = useState('');
+  // Toast
+  const [toastMessage, setToastMessage] = useState('');
+  const [showToast, setShowToast] = useState(false);
+
+  // Catch-up tab
+  const [catchupLoading, setCatchupLoading] = useState(false);
+  const [catchupResult, setCatchupResult] = useState<any[]>([]);
+
+  // Schedule tab
+  const [scheduleData, setScheduleData] = useState<any>(null);
+
+  // Blogs tab
+  const [blogs, setBlogs] = useState<BlogMeta[]>([]);
+  const [blogsLoading, setBlogsLoading] = useState(false);
+
+  // Logs tab
+  const [logs, setLogs] = useState<any[]>([]);
+  const [logsLoading, setLogsLoading] = useState(false);
+
+  async function login() {
+    const res = await fetch('/api/admin/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: token }),
+    });
+    const data = await res.json();
+    if (data.success) { setAuthed(true); setAuthError(''); try { localStorage.setItem('qt_admin_token', token); } catch {} }
+    else setAuthError('Wrong code. Try again.');
+  }
+
+  // Persist admin token in localStorage for convenience
+  useEffect(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('qt_admin_token') : null;
+    if (saved) {
+      (async () => {
+        try {
+          const res = await fetch('/api/admin/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: saved }),
+          });
+          const d = await res.json();
+          if (d.success) { setToken(saved); setAuthed(true); }
+        } catch {
+          // ignore
+        }
+      })();
+    }
+  }, []);
+
+  async function generateBlog() {
+    setGenerating(true); setGenResult(null); setGenError('');
+    if (mode === 'custom' && !topic.trim()) {
+      setGenError('Please enter a custom topic or switch to AI mode.');
+      setGenerating(false);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/admin/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+        body: JSON.stringify({ topic: topic.trim() || undefined, mode }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setGenResult(data); setTopic('');
+        setToastMessage(`Blog generated: ${data.post?.title || data.post?.slug || 'Untitled'}`);
+        setShowToast(true);
+        // refresh blogs list so admin sees new post count
+        loadBlogs();
+      } else setGenError(data.message || 'Generation failed');
+    } catch (e: any) { setGenError(e.message); }
+    setGenerating(false);
+  }
+
+  async function runCatchup(count: number) {
+    setCatchupLoading(true); setCatchupResult([]);
+    try {
+      const res = await fetch('/api/admin/catchup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+        body: JSON.stringify({ count }),
+      });
+      const data = await res.json();
+      if (data.success) setCatchupResult(data.results || []);
+      else setCatchupResult([{ error: data.message }]);
+    } catch (e: any) { setCatchupResult([{ error: e.message }]); }
+    setCatchupLoading(false);
+  }
+
+  async function loadSchedule() {
+    const res = await fetch('/api/admin/schedule', { headers: { 'x-admin-token': token } });
+    const data = await res.json();
+    if (data.success) setScheduleData(data);
+  }
+
+  async function loadBlogs() {
+    setBlogsLoading(true);
+    const res = await fetch('/api/admin/blogs', { headers: { 'x-admin-token': token } });
+    const data = await res.json();
+    if (data.blogs) setBlogs(data.blogs);
+    setBlogsLoading(false);
+  }
+
+  async function deleteBlog(id: string) {
+    if (!confirm('Delete this blog?')) return;
+    await fetch('/api/admin/blogs', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+      body: JSON.stringify({ id }),
+    });
+    loadBlogs();
+  }
+
+  async function loadLogs() {
+    setLogsLoading(true);
+    const res = await fetch('/api/admin/logs', { headers: { 'x-admin-token': token } });
+    const data = await res.json();
+    if (data.logs) setLogs(data.logs);
+    setLogsLoading(false);
+  }
+
+  useEffect(() => {
+    if (!authed) return;
+    if (blogs.length === 0) loadBlogs();
+    if (activeTab === 'blogs') loadBlogs();
+    if (activeTab === 'logs') loadLogs();
+    if (activeTab === 'schedule') loadSchedule();
+    if (activeTab === 'catchup') setCatchupResult([]);
+  }, [activeTab, authed]);
+
+  // ── Login screen ────────────────────────────────────────────────────────────
+  if (!authed) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+        <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-sm border border-gray-100">
+          <div className="text-center mb-6">
+            <div className="text-4xl mb-2">🔐</div>
+            <h1 className="text-2xl font-bold text-gray-900">QuickToolify Admin</h1>
+            <p className="text-gray-500 text-sm mt-1">Enter your 4-digit access PIN to manage blog publishing.</p>
+          </div>
+          <input
+            type="password" placeholder="Enter 4-digit PIN"
+            value={token} onChange={e => setToken(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
+            onKeyDown={e => e.key === 'Enter' && login()}
+            className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-center text-2xl tracking-widest mb-3 focus:outline-none focus:border-orange-400"
+          />
+          {authError && <p className="text-red-500 text-sm text-center mb-3">{authError}</p>}
+          <button onClick={login} className="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 rounded-xl">
+            Unlock Dashboard
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Main admin ──────────────────────────────────────────────────────────────
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">QuickToolify Admin Dashboard</h1>
+          <p className="text-gray-500 text-sm">QuickToolify blog publishing and site management</p>
+        </div>
+        <button onClick={() => { try { localStorage.removeItem('qt_admin_token'); } catch {} setAuthed(false); setToken(''); }} className="bg-red-500 hover:bg-red-400 text-white px-4 py-2 rounded-lg text-sm font-medium">
+          Logout
+        </button>
+      </div>
+
+      {/* Tabs */}
+      <div className="bg-white border-b border-gray-200 px-6">
+        <div className="flex gap-1 overflow-x-auto">
+          {TABS.map(([id, label]) => (
+            <button key={id} onClick={() => setActiveTab(id)}
+              className={`px-5 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition ${
+                activeTab === id ? 'border-orange-500 text-orange-600' : 'border-transparent text-gray-500 hover:text-gray-800'
+              }`}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-4 py-8">
+        <div className="grid gap-4 mb-8 md:grid-cols-[1.8fr_auto]">
+          <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm">
+            <p className="text-sm text-gray-500 uppercase tracking-[0.2em] mb-3">Website Blog Page</p>
+            <div className="flex items-end gap-4">
+              <div>
+                <p className="text-4xl font-bold text-gray-900">{blogsLoading ? '...' : blogs.length}</p>
+                <p className="text-sm text-gray-500 mt-1">Published posts visible on / and /blog</p>
+              </div>
+              <div className="rounded-full bg-orange-50 text-orange-700 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em]">Live</div>
+            </div>
+            {blogs[0] && (
+              <p className="mt-4 text-sm text-gray-600">
+                Latest: <span className="font-semibold">{blogs[0].title}</span>
+              </p>
+            )}
+          </div>
+          <div className="flex items-center justify-end">
+            <a href="/blog" target="_blank" rel="noreferrer"
+              className="inline-flex items-center justify-center rounded-2xl bg-orange-600 px-6 py-3 text-sm font-semibold text-white hover:bg-orange-500 transition">
+              View Blog Page
+            </a>
+          </div>
+        </div>
+
+        {/* ── GENERATE TAB ────────────────────────────────────────────── */}
+        {activeTab === 'generate' && (
+          <div className="space-y-5">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h2 className="text-xl font-bold text-gray-900 mb-5">Generate QuickToolify Blog</h2>
+              <p className="text-sm text-gray-500 mb-4">Publish a new AI-written blog directly to the website blog page.</p>
+
+              {/* Mode selector */}
+              <div className="flex gap-3 mb-4">
+                {(['auto', 'custom'] as const).map(m => (
+                  <button key={m} onClick={() => setMode(m)}
+                    className={`flex-1 py-2.5 rounded-xl font-medium text-sm border-2 transition ${
+                      mode === m ? 'bg-orange-600 border-orange-600 text-white' : 'border-gray-200 text-gray-600 hover:border-orange-300'
+                    }`}>
+                    {m === 'auto' ? '🤖 AI Topic' : '✍️ Custom Topic'}
+                  </button>
+                ))}
+              </div>
+
+              {/* Topic input */}
+              <input
+                type="text" placeholder="Enter custom blog topic when in Custom Topic mode"
+                value={topic} onChange={e => setTopic(e.target.value)}
+                className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 mb-4 focus:outline-none focus:border-orange-400"
+              />
+
+              <button onClick={generateBlog} disabled={generating}
+                className="w-full bg-orange-600 hover:bg-orange-500 disabled:bg-orange-300 text-white font-bold py-4 rounded-xl text-lg transition">
+                {generating ? '🔄 Generating... hold on' : '🚀 Generate Blog'}
+              </button>
+              <p className="text-xs text-gray-400 mt-3">Generated posts are saved to the website blog page automatically.</p>
+            </div>
+
+            {/* Error */}
+            {genError && (
+              <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-red-700">
+                ❌ {genError}
+              </div>
+            )}
+
+            {/* Success */}
+            {genResult?.success && (
+              <div className="bg-green-50 border border-green-200 rounded-2xl p-6">
+                <h3 className="text-green-700 font-bold text-lg mb-3">✅ Blog Generated!</h3>
+                <p className="text-gray-800 font-semibold">{genResult.post?.title}</p>
+                <p className="text-gray-500 text-sm mt-1">{genResult.post?.excerpt?.slice(0,120)}...</p>
+                <div className="mt-4 flex gap-3 flex-wrap">
+                  <a href={`/blog/${genResult.post?.slug}`} target="_blank"
+                    className="bg-orange-600 text-white px-5 py-2 rounded-lg text-sm font-medium">
+                    View Blog →
+                  </a>
+                </div>
+                <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2">
+                  {genResult.publishResults?.map((r: any) => (
+                    <div key={r.platform} className={`text-xs p-2 rounded-lg text-center ${r.success ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                      {r.success ? '✅' : '⚠️'} {r.platform}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── CATCH-UP TAB ────────────────────────────────────────────── */}
+        {activeTab === 'catchup' && (
+          <div className="space-y-5">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              <h2 className="text-xl font-bold text-gray-900 mb-2">🔄 Generate Missed Blogs</h2>
+              <p className="text-gray-500 text-sm mb-5">
+                Last post was 2 Jun. Generate catch-up blogs for June 3–8 (6 missed days).
+              </p>
+              <div className="grid grid-cols-3 gap-3">
+                {[1, 3, 6].map(n => (
+                  <button key={n} onClick={() => runCatchup(n)} disabled={catchupLoading}
+                    className="bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white py-4 rounded-xl font-bold">
+                    {catchupLoading ? '...' : `Generate ${n} Blog${n > 1 ? 's' : ''}`}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {catchupResult.length > 0 && (
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <h3 className="font-bold text-gray-900 mb-3">Results ({catchupResult.length})</h3>
+                <div className="space-y-2">
+                  {catchupResult.map((r, i) => (
+                    <div key={i} className={`p-3 rounded-xl text-sm ${r.error ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
+                      {r.error ? `❌ ${r.error}` : `✅ ${r.title} — ${r.published} platforms`}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── SCHEDULE TAB ────────────────────────────────────────────── */}
+        {activeTab === 'schedule' && (
+          <div className="space-y-5">
+            {!scheduleData ? (
+              <div className="bg-white rounded-2xl p-6 text-center">
+                <button onClick={loadSchedule} className="bg-orange-600 text-white px-8 py-3 rounded-xl font-bold">
+                  Load Schedule
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="bg-orange-50 border border-orange-200 rounded-2xl p-6">
+                  <h2 className="text-xl font-bold text-orange-800 mb-1">📅 Today: {scheduleData.today?.dayName}</h2>
+                  <p className="text-gray-700"><strong>Content:</strong> {scheduleData.today?.contentType} blog</p>
+                  <p className="text-gray-700"><strong>Topic:</strong> {scheduleData.today?.topic}</p>
+                  <p className="text-gray-600 text-sm mt-1"><strong>Platforms:</strong> {scheduleData.today?.platforms?.join(', ')}</p>
+                  <p className="text-green-700 text-sm mt-2">⏰ Auto-post: {scheduleData.today?.nextCron}</p>
+                  {scheduleData.today?.linkedinPost && (
+                    <p className="text-blue-700 text-sm">💼 LinkedIn: {scheduleData.today.linkedinPost}</p>
+                  )}
+                </div>
+                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                  <table className="w-full text-sm">
+                    <thead className="bg-gray-50">
+                      <tr>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Day</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Content Type</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Platforms</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Priority</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {scheduleData.weeklySchedule?.map((s: any, i: number) => (
+                        <tr key={s.day} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                          <td className="px-4 py-3 font-medium">{s.day}</td>
+                          <td className="px-4 py-3 capitalize text-orange-700">{s.contentType}</td>
+                          <td className="px-4 py-3 text-gray-500 text-xs">{s.platforms?.join(', ')}</td>
+                          <td className="px-4 py-3">
+                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${s.priority === 'high' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600'}`}>
+                              {s.priority}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* ── BLOGS TAB ───────────────────────────────────────────────── */}
+        {activeTab === 'blogs' && (
+          <div>
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-xl font-bold text-gray-900">All Blogs ({blogs.length})</h2>
+              <button onClick={loadBlogs} className="text-orange-600 text-sm hover:underline">Refresh</button>
+            </div>
+            {blogsLoading ? (
+              <p className="text-center text-gray-400 py-10">Loading...</p>
+            ) : blogs.length === 0 ? (
+              <p className="text-center text-gray-400 py-10">No blogs yet. Generate one!</p>
+            ) : (
+              <div className="space-y-3">
+                {blogs.map(blog => (
+                  <div key={blog.id} className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 flex items-center gap-4">
+                    {blog.featured_image && (
+                      <img src={blog.featured_image} alt="" className="w-16 h-12 object-cover rounded-lg" />
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-gray-900 truncate">{blog.title}</p>
+                      <p className="text-gray-400 text-xs mt-0.5">{blog.category} · {blog.reading_time} · {new Date(blog.published_at).toLocaleDateString('en-IN')}</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <a href={`/blog/${blog.slug}`} target="_blank"
+                        className="bg-orange-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-orange-500">View</a>
+                      <button onClick={() => deleteBlog(blog.id)}
+                        className="bg-red-50 text-red-600 text-xs px-3 py-2 rounded-lg hover:bg-red-100 border border-red-100">Del</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ── LOGS TAB ────────────────────────────────────────────────── */}
+        {activeTab === 'logs' && (
+          <div>
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-xl font-bold text-gray-900">System Logs</h2>
+              <button onClick={loadLogs} className="text-orange-600 text-sm hover:underline">Refresh</button>
+            </div>
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+              <div className="max-h-96 overflow-y-auto p-4 font-mono text-xs space-y-1">
+                {logsLoading && <p className="text-gray-400 text-center py-4">Loading logs...</p>}
+                {!logsLoading && logs.length === 0 && <p className="text-gray-400 text-center py-4">No logs today yet.</p>}
+                {logs.map((log, i) => (
+                  <div key={i} className={`flex gap-2 ${log.level === 'ERROR' ? 'text-red-600' : log.level === 'SUCCESS' ? 'text-green-600' : log.level === 'WARN' ? 'text-yellow-600' : 'text-gray-500'}`}>
+                    <span className="text-gray-400 shrink-0">{log.timestamp?.slice(11, 19)}</span>
+                    <span className="shrink-0 font-bold">[{log.module}]</span>
+                    <span className="break-all">{log.message}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+      </div>
+      <Toast message={toastMessage} visible={showToast} onClose={() => setShowToast(false)} />
+    </div>
+  );
+}

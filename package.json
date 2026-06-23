@@ -1,14 +1,22 @@
 {
-  "name": "quicktoolify-landing",
+  "name": "quicktoolify-blog-generator",
+  "version": "1.0.0",
   "private": true,
+  "description": "Automated blog generation system for QuickToolify - 211+ free online tools",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3001",
     "build": "next build",
     "start": "next start",
     "ping-sitemap": "node scripts/ping-sitemap.js",
     "gsc-recovery-audit": "node scripts/gsc-recovery-audit.js",
     "lint": "next lint",
-    "analyze": "ANALYZE=true next build"
+    "analyze": "ANALYZE=true next build",
+    "generate-blogs": "node scripts/generate-blogs-qt.mjs",
+    "generate-single": "node scripts/generate-single-blog.mjs",
+    "test-groq": "node scripts/test-groq.mjs",
+    "daily-blog": "node scripts/schedule-daily-blog-qt.mjs",
+    "list-topics": "node scripts/list-blog-topics.mjs",
+    "publish-blog": "node scripts/publish-blog-to-main.mjs"
   },
   "dependencies": {
     "@imgly/background-removal": "^1.7.0",
@@ -26,12 +34,23 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "web-vitals": "^4.0.1",
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "@supabase/supabase-js": "^2.105.3",
+    "gray-matter": "^4.0.3",
+    "reading-time": "^1.5.0",
+    "remark": "^15.0.0",
+    "remark-gfm": "^4.0.0",
+    "remark-html": "^16.0.0"
   },
   "devDependencies": {
     "@types/node": "20.14.5",
     "@types/react": "18.3.4",
     "@types/react-dom": "18.3.0",
-    "typescript": "5.6.3"
+    "typescript": "5.6.3",
+    "autoprefixer": "^10.0.1",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.3",
+    "postcss": "^8",
+    "tailwindcss": "^3.3.0"
   }
 }
