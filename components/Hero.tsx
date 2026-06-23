@@ -17,7 +17,7 @@ export default function Hero() {
               <span className="htb-dot" />
               <span className="htb-item">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-                Trusted by 1M+ Users
+                Built for Global Users
               </span>
               <span className="htb-dot" />
               <span className="htb-item">
@@ -27,15 +27,15 @@ export default function Hero() {
             </div>
 
             <h1 className="hero-heading">
-              211+ Free Forever<br />
-              <span className="hero-purple">AI-Powered</span> Tools
+              200+ Free Online<br />
+              <span className="hero-purple">AI, PDF &amp; Image</span> Tools
             </h1>
 
             <p className="hero-tagline">
-              Fast. Smart. Private. <span className="hero-purple">100% Free Forever — No Signup, No Limits.</span>
+              Fast. Smart. Private. <span className="hero-purple">Free Online Tools - No Signup, No Watermark.</span>
             </p>
             <p className="hero-sub">
-              All the tools you need in one place. No sign up, no watermark, no hidden charges. Professional results in seconds, from any device.
+              Compress images, edit PDFs, write with AI, format code, check SEO, convert files and finish daily tasks from one browser-friendly toolkit.
             </p>
 
             {/* 4 feature pills */}
@@ -69,11 +69,11 @@ export default function Hero() {
             {/* CTA buttons */}
             <div className="hero-actions">
               <a href="/category/image-tools" className="btn-explore">
-                Explore All Tools →
+                Explore Free Tools
               </a>
               <a href="/category/pdf-tools" className="btn-browse">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                Browse Categories
+                Browse Tool Categories
               </a>
             </div>
 

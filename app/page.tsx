@@ -8,61 +8,95 @@ import { NativeBanner, VignetteBanner } from '../components/AdSlots';
 const SITE = 'https://www.quicktoolify.com';
 
 export const metadata: Metadata = {
-  title: 'QuickToolify   -   211+ Free Online Tools | AI, PDF, Image | No Signup',
+  title: 'Free Online Tools - AI, PDF, Image, SEO & Developer Tools | QuickToolify',
   description:
-    '211+ free online tools: AI image generator, PDF to Word, background remover, image compressor, merge PDF & more. No signup, no watermark, 100% free forever. Instant results.',
+    'Use 200+ free online tools for AI writing, PDF editing, image compression, SEO, text, developer tasks and file conversion. No signup, no watermark, fast results.',
   alternates: { canonical: SITE },
   keywords: [
-    'free online tools', 'ai image generator free', 'pdf to word converter free',
-    'background remover free', 'image compressor online', 'merge pdf free',
-    'free tools no signup', 'online tools free', 'pdf compressor free', 'quicktoolify'
+    'free online tools', 'online tools', 'free AI tools', 'free PDF tools',
+    'free image tools', 'free SEO tools', 'developer tools online',
+    'image compressor online', 'pdf compressor online', 'background remover free',
+    'free tools no signup', 'quicktoolify'
   ],
   openGraph: {
-    title: 'QuickToolify   -   211+ Free Online Tools | AI, PDF, Image',
+    title: 'QuickToolify - Free Online Tools for AI, PDF, Image, SEO & Developers',
     description:
-      '211+ free online tools: AI image generator, PDF to Word, background remover, image compressor & more. No signup, no watermark, 100% free.',
+      '200+ free online tools for AI writing, PDFs, images, SEO, text, developers and converters. No signup, no watermark, fast browser-friendly tools.',
     url: SITE,
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify   –   211+ Free AI-Powered Online Tools' }],
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify - Free Online Tools' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'QuickToolify   -   211+ Free Online Tools | AI, PDF, Image',
-    description: '211+ free online tools for images, PDFs, SEO, developers & more. No signup, no watermark.',
+    title: 'QuickToolify - Free Online Tools for AI, PDF, Image, SEO & Developers',
+    description: '200+ free online tools for images, PDFs, SEO, developers, writing and converters. No signup required.',
     images: [`${SITE}/logo/quicktoolify-logo.png`],
   },
 };
-
-// Homepage-specific schema   –   ItemList of top tools
+// Homepage-specific schema - category hubs and top valid tools
 const toolsListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: '211+ Free AI-Powered Online Tools   –   QuickToolify',
-  description: 'Complete collection of free online tools for images, PDFs, SEO, developers and more.',
+  name: 'Free Online Tools - QuickToolify',
+  description: 'Complete collection of free online tools for AI writing, images, PDFs, SEO, developers, text, audio, video and more.',
   url: SITE,
-  numberOfItems: 211,
+  numberOfItems: 200,
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Image Background Remover', url: `${SITE}/tools/image-background-remover`, description: 'Remove background from image free with AI. Transparent PNG download.' },
-    { '@type': 'ListItem', position: 2, name: 'Image Compressor', url: `${SITE}/tools/image-compressor`, description: 'Compress JPG, PNG, WebP images free. Reduce size up to 90%.' },
-    { '@type': 'ListItem', position: 3, name: 'PDF to Word Converter', url: `${SITE}/tools/pdf-to-word-converter`, description: 'Convert PDF to editable Word DOCX free. No signup, no watermark.' },
-    { '@type': 'ListItem', position: 4, name: 'PDF Compressor', url: `${SITE}/tools/pdf-compressor`, description: 'Compress PDF file size online free. Unlimited compressions.' },
-    { '@type': 'ListItem', position: 5, name: 'Image Resizer', url: `${SITE}/tools/image-resizer`, description: 'Resize images to any dimension online free.' },
-    { '@type': 'ListItem', position: 6, name: 'Merge PDF', url: `${SITE}/tools/merge-pdf`, description: 'Merge multiple PDF files into one free online.' },
-    { '@type': 'ListItem', position: 7, name: 'Image Cropper', url: `${SITE}/tools/image-cropper`, description: 'Crop images online free. Any size or aspect ratio.' },
-    { '@type': 'ListItem', position: 8, name: 'AI Image Upscaler', url: `${SITE}/tools/ai-image-upscaler`, description: 'Upscale images with AI   –   4x resolution enhancement free.' },
-    { '@type': 'ListItem', position: 9, name: 'JPG to PNG Converter', url: `${SITE}/tools/jpg-to-png`, description: 'Convert JPG to PNG with transparency free.' },
-    { '@type': 'ListItem', position: 10, name: 'Split PDF', url: `${SITE}/tools/split-pdf`, description: 'Split PDF into separate pages online free.' },
+    { '@type': 'ListItem', position: 1, name: 'Free Image Tools', url: `${SITE}/category/image-tools`, description: 'Compress, resize, crop, convert and enhance images online.' },
+    { '@type': 'ListItem', position: 2, name: 'Free PDF Tools', url: `${SITE}/category/pdf-tools`, description: 'Compress, merge, split, convert and manage PDF files online.' },
+    { '@type': 'ListItem', position: 3, name: 'Free AI Writing Tools', url: `${SITE}/category/ai-writer-tools`, description: 'Generate, rewrite, summarize and improve text with AI.' },
+    { '@type': 'ListItem', position: 4, name: 'Free SEO Tools', url: `${SITE}/category/seo-tools`, description: 'Analyze pages, metadata, keywords, links and search snippets.' },
+    { '@type': 'ListItem', position: 5, name: 'Free Developer Tools', url: `${SITE}/category/developer-tools`, description: 'Format JSON, minify code, test regex and convert developer data.' },
+    { '@type': 'ListItem', position: 6, name: 'Image Compressor', url: `${SITE}/tools/image-compressor`, description: 'Compress JPG, PNG and WebP images online for free.' },
+    { '@type': 'ListItem', position: 7, name: 'Image Background Remover', url: `${SITE}/tools/image-background-remover`, description: 'Remove image backgrounds and download transparent PNG files.' },
+    { '@type': 'ListItem', position: 8, name: 'PDF Compressor', url: `${SITE}/tools/pdf-compressor`, description: 'Reduce PDF file size online without signup.' },
+    { '@type': 'ListItem', position: 9, name: 'Merge PDF', url: `${SITE}/tools/merge-pdf`, description: 'Merge multiple PDF files into one document online.' },
+    { '@type': 'ListItem', position: 10, name: 'Word Counter', url: `${SITE}/tools/word-counter`, description: 'Count words, characters and reading time instantly.' },
   ],
 };
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is QuickToolify?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'QuickToolify is an all-in-one collection of free online tools for AI writing, PDFs, images, SEO, developers, text, converters, files, audio and video.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Are QuickToolify tools free?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. QuickToolify tools are free to use and do not require signup for core workflows.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Which QuickToolify tools should I start with?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Popular starting points include Image Compressor, Background Remover, PDF Compressor, Merge PDF, Word Counter, JSON Formatter and Resume Builder.',
+      },
+    },
+  ],
+};
 export default function HomePage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(toolsListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <main>
         {/* ── Single sticky skyscraper component   –   no duplicates ── */}
