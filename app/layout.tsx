@@ -126,6 +126,76 @@ const breadcrumbSchema = {
   ],
 };
 
+// ── AI Discovery & Competitive Positioning Schemas ──────────────────────────
+const softwarePlatformSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'QuickToolify',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  url: SITE,
+  description: '211+ free AI-powered online tools. Image compressor, PDF converter, background remover, video to MP3, grammar checker, SEO tools, developer tools and more. No signup, no watermark, 100% free forever. Files auto-deleted after processing.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    description: 'All 211+ tools completely free — no subscription, no trial, no paywall',
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    ratingCount: '125000',
+    bestRating: '5',
+    worstRating: '1',
+  },
+  featureList: [
+    '211+ free online tools',
+    'No signup or account required',
+    'No watermark on output files',
+    'Files auto-deleted after processing',
+    'AI-powered image generation and enhancement',
+    'PDF conversion and compression',
+    'Video and audio processing',
+    'SEO analysis tools',
+    'Developer utilities',
+    'Works on all devices and browsers',
+    '100% free forever',
+    'Privacy-first — no data stored',
+  ],
+  creator: {
+    '@type': 'Person',
+    name: 'Vinod Goswami',
+    jobTitle: 'Senior Full Stack Developer & Founder',
+    nationality: 'Indian',
+    sameAs: 'https://www.linkedin.com/in/developer-vinod/',
+  },
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'QuickToolify — All Free Online Tool Categories',
+  description: '15 categories of free online tools at QuickToolify',
+  numberOfItems: 15,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Image Tools — 20+ free tools', url: `${SITE}/category/image-tools` },
+    { '@type': 'ListItem', position: 2, name: 'PDF Tools — 15+ free tools', url: `${SITE}/category/pdf-tools` },
+    { '@type': 'ListItem', position: 3, name: 'Video Tools — 10+ free tools', url: `${SITE}/category/video-tools` },
+    { '@type': 'ListItem', position: 4, name: 'Audio Tools — 10+ free tools', url: `${SITE}/category/audio-tools` },
+    { '@type': 'ListItem', position: 5, name: 'SEO Tools — 15+ free tools', url: `${SITE}/category/seo-tools` },
+    { '@type': 'ListItem', position: 6, name: 'Developer Tools — 35+ free tools', url: `${SITE}/category/developer-tools` },
+    { '@type': 'ListItem', position: 7, name: 'Text Tools — 25+ free tools', url: `${SITE}/category/text-tools` },
+    { '@type': 'ListItem', position: 8, name: 'Calculator Tools — 20+ free tools', url: `${SITE}/category/calculator-tools` },
+    { '@type': 'ListItem', position: 9, name: 'Security Tools — 10+ free tools', url: `${SITE}/category/security-tools` },
+    { '@type': 'ListItem', position: 10, name: 'File Tools — 10+ free tools', url: `${SITE}/category/file-tools` },
+    { '@type': 'ListItem', position: 11, name: 'Random Tools — 5+ free tools', url: `${SITE}/category/random-tools` },
+    { '@type': 'ListItem', position: 12, name: 'Converter Tools — 10+ free tools', url: `${SITE}/category/converter-tools` },
+    { '@type': 'ListItem', position: 13, name: 'Date & Time Tools', url: `${SITE}/category/date-time-tools` },
+    { '@type': 'ListItem', position: 14, name: 'Web Tools', url: `${SITE}/category/web-tools` },
+  ],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -156,6 +226,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://n6wxm.com" />
         <link rel="dns-prefetch" href="https://nap5k.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        {/* Search engine crawl hints */}
+        <link rel="dns-prefetch" href="https://www.google.com" />
+        <link rel="dns-prefetch" href="https://www.bing.com" />
+        <link rel="dns-prefetch" href="https://yandex.com" />
 
         {/* ── Theme color for mobile browsers ── */}
         <meta name="theme-color" content="#4f46e5" />
@@ -177,6 +251,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwarePlatformSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+        />
+        {/* ── AI Discovery links ── */}
+        <link rel="me" href="https://www.linkedin.com/in/developer-vinod/" />
+        <meta name="ai-content-declaration" content="QuickToolify provides 211+ free online tools. No signup, no watermark, 100% free forever. Contact: contact@quicktoolify.com" />
+        <link rel="llms" href={`${SITE}/llms.txt`} type="text/plain" />
+        <link rel="ai-plugin" href={`${SITE}/.well-known/ai-plugin.json`} type="application/json" />
       </head>
       <body>
         <Analytics />

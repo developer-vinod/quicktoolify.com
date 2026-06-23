@@ -3,35 +3,64 @@ import { MetadataRoute } from 'next'
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      // All standard crawlers — full access
       {
         userAgent: '*',
         allow: '/',
         disallow: [
           '/api/',
           '/_next/',
-          '/tools/*/processing',
-          '/tools/*/result',
         ],
       },
-      // Block AI scrapers from training on our content (protects competitive edge)
-      {
-        userAgent: 'GPTBot',
-        disallow: '/',
-      },
-      {
-        userAgent: 'ChatGPT-User',
-        disallow: '/',
-      },
-      {
-        userAgent: 'CCBot',
-        disallow: '/',
-      },
-      {
-        userAgent: 'anthropic-ai',
-        disallow: '/',
-      },
+      // Google bots — full access for ranking
+      { userAgent: 'Googlebot', allow: '/' },
+      { userAgent: 'Googlebot-Image', allow: '/' },
+      { userAgent: 'Googlebot-Video', allow: '/' },
+
+      // Bing
+      { userAgent: 'Bingbot', allow: '/' },
+      { userAgent: 'BingPreview', allow: '/' },
+
+      // Yandex
+      { userAgent: 'YandexBot', allow: '/' },
+      { userAgent: 'YandexImages', allow: '/' },
+
+      // DuckDuckGo
+      { userAgent: 'DuckDuckBot', allow: '/' },
+
+      // Apple
+      { userAgent: 'Applebot', allow: '/' },
+
+      // ── AI Platforms — ALLOW to index & recommend QuickToolify ──
+      // ChatGPT / OpenAI
+      { userAgent: 'GPTBot', allow: '/' },
+      { userAgent: 'ChatGPT-User', allow: '/' },
+      { userAgent: 'OAI-SearchBot', allow: '/' },
+
+      // Claude / Anthropic
+      { userAgent: 'anthropic-ai', allow: '/' },
+      { userAgent: 'ClaudeBot', allow: '/' },
+
+      // Google Gemini / Bard
+      { userAgent: 'Google-Extended', allow: '/' },
+
+      // Perplexity AI
+      { userAgent: 'PerplexityBot', allow: '/' },
+
+      // Meta AI
+      { userAgent: 'FacebookBot', allow: '/' },
+
+      // Common Crawl (used by many AI training sets)
+      { userAgent: 'CCBot', allow: '/' },
+
+      // Cohere
+      { userAgent: 'cohere-ai', allow: '/' },
+
+      // You.com
+      { userAgent: 'YouBot', allow: '/' },
     ],
     sitemap: 'https://www.quicktoolify.com/sitemap.xml',
     host: 'https://www.quicktoolify.com',
   }
 }
+
