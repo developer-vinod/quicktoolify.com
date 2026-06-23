@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Enter Your Number', description: 'Type your number into the input field and select its current base (decimal, binary, octal, or hex).' },
-  { title: 'All Bases Shown Instantly', description: 'The tool simultaneously displays the equivalent value in all four number bases.' },
-  { title: 'Copy Any Result', description: 'Click the copy button next to any result to copy it to your clipboard in one click.' },
+  { number: '01', title: 'Enter Your Number', description: 'Type your number into the input field and select its current base (decimal, binary, octal, or hex).' },
+  { number: '02', title: 'All Bases Shown Instantly', description: 'The tool simultaneously displays the equivalent value in all four number bases.' },
+  { number: '03', title: 'Copy Any Result', description: 'Click the copy button next to any result to copy it to your clipboard in one click.' },
 ]
 
 const features = [

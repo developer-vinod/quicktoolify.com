@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Click Generate', description: 'Hit "Generate Palette" to get 5 random colors instantly in HEX, RGB, and HSL.' },
-  { title: 'Lock Your Favorites', description: 'Click the lock icon on colors you want to keep, then regenerate to refresh the others.' },
-  { title: 'Copy Any Format', description: 'Click any color value to copy it — HEX, RGB, or HSL — directly to your clipboard.' },
+  { number: '01', title: 'Click Generate', description: 'Hit "Generate Palette" to get 5 random colors instantly in HEX, RGB, and HSL.' },
+  { number: '02', title: 'Lock Your Favorites', description: 'Click the lock icon on colors you want to keep, then regenerate to refresh the others.' },
+  { number: '03', title: 'Copy Any Format', description: 'Click any color value to copy it — HEX, RGB, or HSL — directly to your clipboard.' },
 ]
 
 const features = [

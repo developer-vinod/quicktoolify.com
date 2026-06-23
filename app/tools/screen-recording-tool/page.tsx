@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Click Start Recording', description: 'Hit Start Recording, then choose to capture your full screen, a specific window, or just a browser tab.' },
-  { title: 'Record Your Screen', description: 'Your screen is recorded with optional audio. A timer shows the recording duration.' },
-  { title: 'Stop & Download', description: 'Click Stop Recording and your video downloads instantly as WebM. No upload to any server.' },
+  { number: '01', title: 'Click Start Recording', description: 'Hit Start Recording, then choose to capture your full screen, a specific window, or just a browser tab.' },
+  { number: '02', title: 'Record Your Screen', description: 'Your screen is recorded with optional audio. A timer shows the recording duration.' },
+  { number: '03', title: 'Stop & Download', description: 'Click Stop Recording and your video downloads instantly as WebM. No upload to any server.' },
 ]
 
 const features = [

@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Upload Video', description: 'Click to browse or drag and drop your MP4, WebM, or MOV video file.' },
-  { title: 'Choose Quality', description: 'Select audio bitrate: 64kbps for speech, 192kbps for music, 320kbps for maximum quality.' },
-  { title: 'Convert & Download', description: 'Click Convert to MP3 and download your audio file instantly.' },
+  { number: '01', title: 'Upload Video', description: 'Click to browse or drag and drop your MP4, WebM, or MOV video file.' },
+  { number: '02', title: 'Choose Quality', description: 'Select audio bitrate: 64kbps for speech, 192kbps for music, 320kbps for maximum quality.' },
+  { number: '03', title: 'Convert & Download', description: 'Click Convert to MP3 and download your audio file instantly.' },
 ]
 
 const features = [

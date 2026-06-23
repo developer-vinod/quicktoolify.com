@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Upload Your Video', description: 'Drag and drop or click to upload your MP4, WebM, or MOV video.' },
-  { title: 'Set Options', description: 'Choose quality, set trim timestamps if needed, and select stereo or mono output.' },
-  { title: 'Convert & Download', description: 'Click Convert and download your extracted audio file instantly.' },
+  { number: '01', title: 'Upload Your Video', description: 'Drag and drop or click to upload your MP4, WebM, or MOV video.' },
+  { number: '02', title: 'Set Options', description: 'Choose quality, set trim timestamps if needed, and select stereo or mono output.' },
+  { number: '03', title: 'Convert & Download', description: 'Click Convert and download your extracted audio file instantly.' },
 ]
 
 const features = [

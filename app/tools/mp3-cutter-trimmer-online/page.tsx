@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Upload Your MP3', description: 'Click to browse or drag and drop your MP3 file. It loads instantly in your browser.' },
-  { title: 'Set Start & End Points', description: 'Drag the range sliders or type exact timestamps to select the portion you want to keep. Preview in real time.' },
-  { title: 'Download Trimmed File', description: 'Click Download to save the cut MP3. No re-encoding — original quality preserved.' },
+  { number: '01', title: 'Upload Your MP3', description: 'Click to browse or drag and drop your MP3 file. It loads instantly in your browser.' },
+  { number: '02', title: 'Set Start & End Points', description: 'Drag the range sliders or type exact timestamps to select the portion you want to keep. Preview in real time.' },
+  { number: '03', title: 'Download Trimmed File', description: 'Click Download to save the cut MP3. No re-encoding — original quality preserved.' },
 ]
 
 const features = [

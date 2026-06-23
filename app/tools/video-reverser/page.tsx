@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Upload Your Video', description: 'Click to browse or drag and drop your MP4, WebM, or MOV file.' },
-  { title: 'Choose Options', description: 'Toggle whether to reverse the audio track as well as the video.' },
-  { title: 'Download Reversed Video', description: 'Click Reverse & Download to get your backwards video instantly.' },
+  { number: '01', title: 'Upload Your Video', description: 'Click to browse or drag and drop your MP4, WebM, or MOV file.' },
+  { number: '02', title: 'Choose Options', description: 'Toggle whether to reverse the audio track as well as the video.' },
+  { number: '03', title: 'Download Reversed Video', description: 'Click Reverse & Download to get your backwards video instantly.' },
 ]
 
 const features = [

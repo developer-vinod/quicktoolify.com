@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Paste or Upload Text', description: 'Paste your text directly into the editor or upload a .txt or .docx file.' },
-  { title: 'Run Plagiarism Check', description: 'Click the Check Plagiarism button. The tool analyzes the text and highlights suspicious passages.' },
-  { title: 'Review Results', description: 'See your overall similarity score and review highlighted duplicate sentences with source suggestions.' },
+  { number: '01', title: 'Paste or Upload Text', description: 'Paste your text directly into the editor or upload a .txt or .docx file.' },
+  { number: '02', title: 'Run Plagiarism Check', description: 'Click the Check Plagiarism button. The tool analyzes the text and highlights suspicious passages.' },
+  { number: '03', title: 'Review Results', description: 'See your overall similarity score and review highlighted duplicate sentences with source suggestions.' },
 ]
 
 const features = [

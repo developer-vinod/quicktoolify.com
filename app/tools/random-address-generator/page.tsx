@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Select Country', description: 'Choose US, UK, Canada, or Australia to get country-appropriate address formats.' },
-  { title: 'Set Quantity', description: 'Choose how many addresses to generate (1–50).' },
-  { title: 'Generate & Copy', description: 'Click Generate and copy individual fields or the full address with one click.' },
+  { number: '01', title: 'Select Country', description: 'Choose US, UK, Canada, or Australia to get country-appropriate address formats.' },
+  { number: '02', title: 'Set Quantity', description: 'Choose how many addresses to generate (1–50).' },
+  { number: '03', title: 'Generate & Copy', description: 'Click Generate and copy individual fields or the full address with one click.' },
 ]
 
 const features = [

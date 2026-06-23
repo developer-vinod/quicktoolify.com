@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Configure Options', description: 'Set string length, choose character types (letters, numbers, symbols), and select how many strings to generate.' },
-  { title: 'Click Generate', description: 'Hit Generate and get cryptographically secure random strings instantly.' },
-  { title: 'Copy Results', description: 'Copy individual strings or all results at once with a single click.' },
+  { number: '01', title: 'Configure Options', description: 'Set string length, choose character types (letters, numbers, symbols), and select how many strings to generate.' },
+  { number: '02', title: 'Click Generate', description: 'Hit Generate and get cryptographically secure random strings instantly.' },
+  { number: '03', title: 'Copy Results', description: 'Copy individual strings or all results at once with a single click.' },
 ]
 
 const features = [

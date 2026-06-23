@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Paste Your Timestamp', description: 'Enter a Unix epoch timestamp (seconds or milliseconds) or a human-readable date into the input field.' },
-  { title: 'Choose Conversion Direction', description: 'Select "Epoch to Date" or "Date to Epoch" depending on which format you need.' },
-  { title: 'Instant Result', description: 'The converted value appears immediately in UTC and local time. Copy with one click.' },
+  { number: '01', title: 'Paste Your Timestamp', description: 'Enter a Unix epoch timestamp (seconds or milliseconds) or a human-readable date into the input field.' },
+  { number: '02', title: 'Choose Conversion Direction', description: 'Select "Epoch to Date" or "Date to Epoch" depending on which format you need.' },
+  { number: '03', title: 'Instant Result', description: 'The converted value appears immediately in UTC and local time. Copy with one click.' },
 ]
 
 const features = [

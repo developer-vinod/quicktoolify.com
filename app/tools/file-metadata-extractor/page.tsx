@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Drop or Select File', description: 'Drag and drop any file onto the tool, or click to browse and select from your device.' },
-  { title: 'Metadata Extracted Instantly', description: 'File name, size, type, MIME type, last modified date, and image dimensions appear immediately.' },
-  { title: 'Copy or Export', description: 'Copy individual values or export the full metadata as JSON for use in your projects.' },
+  { number: '01', title: 'Drop or Select File', description: 'Drag and drop any file onto the tool, or click to browse and select from your device.' },
+  { number: '02', title: 'Metadata Extracted Instantly', description: 'File name, size, type, MIME type, last modified date, and image dimensions appear immediately.' },
+  { number: '03', title: 'Copy or Export', description: 'Copy individual values or export the full metadata as JSON for use in your projects.' },
 ]
 
 const features = [

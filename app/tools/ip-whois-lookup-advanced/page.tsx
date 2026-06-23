@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Enter IP Address', description: 'Type any IPv4 or IPv6 address in the input field, or leave blank to look up your own current IP.' },
-  { title: 'Click Lookup', description: 'Hit the Lookup button and the tool fetches location, ISP, ASN, timezone, and WHOIS info instantly.' },
-  { title: 'View & Copy Results', description: 'All details appear in a clean card. Copy any field with one click or export the full result as JSON.' },
+  { number: '01', title: 'Enter IP Address', description: 'Type any IPv4 or IPv6 address in the input field, or leave blank to look up your own current IP.' },
+  { number: '02', title: 'Click Lookup', description: 'Hit the Lookup button and the tool fetches location, ISP, ASN, timezone, and WHOIS info instantly.' },
+  { number: '03', title: 'View & Copy Results', description: 'All details appear in a clean card. Copy any field with one click or export the full result as JSON.' },
 ]
 
 const features = [

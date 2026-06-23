@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Enter Participants', description: 'Paste your list of names — one per line or comma-separated.' },
-  { title: 'Set Team Size or Count', description: 'Choose the number of teams or how many people per team.' },
-  { title: 'Generate & Copy', description: 'Click Generate Teams to get randomly balanced teams. Copy or shuffle again instantly.' },
+  { number: '01', title: 'Enter Participants', description: 'Paste your list of names — one per line or comma-separated.' },
+  { number: '02', title: 'Set Team Size or Count', description: 'Choose the number of teams or how many people per team.' },
+  { number: '03', title: 'Generate & Copy', description: 'Click Generate Teams to get randomly balanced teams. Copy or shuffle again instantly.' },
 ]
 
 const features = [

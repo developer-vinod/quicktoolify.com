@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Add Your Names', description: 'Type or paste your list of names — one per line or comma-separated.' },
-  { title: 'Set Pick Count', description: 'Choose how many names to pick at once (1 to all names).' },
-  { title: 'Pick & Reveal', description: 'Click the Pick button to randomly select names with a fun reveal animation.' },
+  { number: '01', title: 'Add Your Names', description: 'Type or paste your list of names — one per line or comma-separated.' },
+  { number: '02', title: 'Set Pick Count', description: 'Choose how many names to pick at once (1 to all names).' },
+  { number: '03', title: 'Pick & Reveal', description: 'Click the Pick button to randomly select names with a fun reveal animation.' },
 ]
 
 const features = [

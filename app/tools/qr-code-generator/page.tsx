@@ -39,9 +39,9 @@ const faqs = [
 ]
 
 const steps = [
-  { title: 'Enter Your Content', description: 'Type or paste a URL, text, email, phone number, or any content you want to encode.' },
-  { title: 'Customize (Optional)', description: 'Adjust colors, size, and error correction level to suit your needs.' },
-  { title: 'Download PNG', description: 'Click Download to save your QR code as a high-quality PNG image — no watermark.' },
+  { number: '01', title: 'Enter Your Content', description: 'Type or paste a URL, text, email, phone number, or any content you want to encode.' },
+  { number: '02', title: 'Customize (Optional)', description: 'Adjust colors, size, and error correction level to suit your needs.' },
+  { number: '03', title: 'Download PNG', description: 'Click Download to save your QR code as a high-quality PNG image — no watermark.' },
 ]
 
 const features = [
