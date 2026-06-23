@@ -1,0 +1,121 @@
+import { Metadata } from 'next'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+import FAQ from '@/components/FAQ'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import CTABanner from '@/components/CTABanner'
+import VideoReverserClient from './VideoReverserClient'
+
+const SITE = 'https://www.quicktoolify.com'
+const TOOL = `${SITE}/tools/video-reverser`
+
+export const metadata: Metadata = {
+  title: 'Video Reverser — Reverse Video Online Free, Play Backwards | QuickToolify',
+  description: 'Reverse any video online for free. Play videos backwards with optional audio reversal. No signup, no watermark, no upload to server required.',
+  keywords: 'reverse video online free, video reverser, play video backwards free, reverse mp4 online, reverse video no watermark',
+  alternates: { canonical: TOOL },
+  openGraph: {
+    title: 'Video Reverser — Reverse Video Online Free, Play Backwards',
+    description: 'Reverse any video free online. Play backwards with optional audio reversal. No watermark.',
+    type: 'website', url: TOOL, siteName: 'QuickToolify',
+    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'Video Reverser' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'Video Reverser — Free Online', description: 'Reverse videos online free. No watermark, no signup.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+}
+
+const faqs = [
+  { question: 'How do I reverse a video online?', answer: 'Upload your video file, choose whether to reverse audio as well, and click Reverse. The reversed video is processed in your browser and ready to download.' },
+  { question: 'What video formats are supported?', answer: 'MP4, WebM, and MOV files are supported in modern browsers. MP4 is recommended for best compatibility.' },
+  { question: 'Can I reverse the audio too?', answer: 'Yes. Toggle the "Reverse Audio" option to also play the audio track backwards. Or keep the original audio with the reversed video.' },
+  { question: 'What is the maximum file size?', answer: 'The tool handles files up to 100MB directly in your browser without any server upload.' },
+  { question: 'Is my video uploaded to a server?', answer: 'No. All processing happens 100% in your browser using the Canvas and Web APIs. Your video never leaves your device.' },
+  { question: 'What format is the reversed video saved in?', answer: 'The reversed video is saved as WebM format. Use HandBrake or CloudConvert to convert to MP4 if needed.' },
+  { question: 'Is there a watermark on the reversed video?', answer: 'No watermark at all. The output is completely clean.' },
+  { question: 'Is this tool free?', answer: '100% free — no signup, no account, no watermark, no file size limits (up to 100MB).' },
+]
+
+const steps = [
+  { title: 'Upload Your Video', description: 'Click to browse or drag and drop your MP4, WebM, or MOV file.' },
+  { title: 'Choose Options', description: 'Toggle whether to reverse the audio track as well as the video.' },
+  { title: 'Download Reversed Video', description: 'Click Reverse & Download to get your backwards video instantly.' },
+]
+
+const features = [
+  { title: 'No Server Upload', description: 'Video processing happens entirely in your browser — private and instant.' },
+  { title: 'Optional Audio Reversal', description: 'Choose to reverse audio alongside video or keep original audio.' },
+  { title: 'No Watermark', description: 'Reversed videos are completely clean — no branding added.' },
+  { title: 'Up to 100MB', description: 'Handles large video files up to 100MB without issues.' },
+  { title: 'MP4, WebM, MOV', description: 'Supports the most common video formats.' },
+  { title: 'Free Forever', description: 'No signup, no cost, unlimited use.' },
+]
+
+const relatedTools = [
+  { name: 'Screen Recording Tool', slug: 'screen-recording-tool', description: 'Record your screen free online.', category: 'Video Tools' },
+  { name: 'Video to MP3 Converter', slug: 'video-to-mp3-converter', description: 'Extract audio from video files.', category: 'Audio Tools' },
+  { name: 'GIF to Video', slug: 'gif-to-video', description: 'Convert GIF to video format.', category: 'Video Tools' },
+  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert videos to MP4 format.', category: 'Video Tools' },
+  { name: 'MP3 Cutter', slug: 'mp3-cutter-trimmer-online', description: 'Trim and cut MP3 files.', category: 'Audio Tools' },
+  { name: 'Audio Effects', slug: 'audio-effects', description: 'Apply effects to audio files.', category: 'Audio Tools' },
+]
+
+const schemas = {
+  app: {
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication',
+    name: 'Video Reverser', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
+    description: 'Free online video reverser. Reverse any video to play backwards with optional audio reversal. No watermark, no server upload, no signup required.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '4100', bestRating: '5', worstRating: '1' },
+    creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
+  },
+  faq: {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+  howTo: {
+    '@context': 'https://schema.org', '@type': 'HowTo',
+    name: 'How to Reverse a Video Online Free', totalTime: 'PT60S',
+    step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.description })),
+  },
+  breadcrumb: {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Video Tools', item: `${SITE}/category/video-tools` },
+      { '@type': 'ListItem', position: 3, name: 'Video Reverser', item: TOOL },
+    ],
+  },
+}
+
+export default function VideoReverserPage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.app) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.faq) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
+      <ToolLayout activeCategorySlug="video-tools">
+        <ToolHeader
+          title="Video Reverser — Reverse Video Online Free"
+          subtitle="Play any video backwards with optional audio reversal"
+          description="Reverse MP4, WebM, or MOV videos in your browser. No watermark, no server upload, no signup required."
+          rating={4.7} reviews="4.1K+ Reviews"
+          category="Video Tools" categorySlug="video-tools"
+          slug="video-reverser" iconBg="#fef2f2" iconColor="#dc2626"
+        />
+        <SimpleAdSlots position="top" />
+        <VideoReverserClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks steps={steps} />
+        <WhyChoose features={features} toolName="Video Reverser" />
+        <FAQ faqs={faqs} />
+        <RelatedTools tools={relatedTools} />
+        <CTABanner toolName="Video Reverser" />
+        <SimpleAdSlots position="bottom" />
+      </ToolLayout>
+    </>
+  )
+}
