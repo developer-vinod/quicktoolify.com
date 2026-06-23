@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { number: '01', title: 'Enter Your Number', description: 'Type your number into the input field and select its current base (decimal, binary, octal, or hex).' },
-  { number: '02', title: 'All Bases Shown Instantly', description: 'The tool simultaneously displays the equivalent value in all four number bases.' },
-  { number: '03', title: 'Copy Any Result', description: 'Click the copy button next to any result to copy it to your clipboard in one click.' },
+  { title: 'Enter Your Number', description: 'Type your number into the input field and select its current base (decimal, binary, octal, or hex).' },
+  { title: 'All Bases Shown Instantly', description: 'The tool simultaneously displays the equivalent value in all four number bases.' },
+  { title: 'Copy Any Result', description: 'Click the copy button next to any result to copy it to your clipboard in one click.' },
 ]
 
 const features = [
-  { number: '04', title: 'All 4 Bases At Once', description: 'Decimal, binary, octal, and hexadecimal shown simultaneously.' },
-  { number: '05', title: 'Instant Conversion', description: 'Results update live as you type — no button press needed.' },
-  { number: '06', title: 'Supports Hex Input', description: 'Enter hex values like FF, 1A3F directly without any prefix.' },
-  { number: '07', title: '100% Browser-Based', description: 'No server calls. All math happens locally in your browser.' },
-  { number: '08', title: 'One-Click Copy', description: 'Copy any result with a single click.' },
-  { number: '09', title: 'Free Forever', description: 'No account or signup required. Unlimited use at zero cost.' },
+  { title: 'All 4 Bases At Once', description: 'Decimal, binary, octal, and hexadecimal shown simultaneously.' },
+  { title: 'Instant Conversion', description: 'Results update live as you type — no button press needed.' },
+  { title: 'Supports Hex Input', description: 'Enter hex values like FF, 1A3F directly without any prefix.' },
+  { title: '100% Browser-Based', description: 'No server calls. All math happens locally in your browser.' },
+  { title: 'One-Click Copy', description: 'Copy any result with a single click.' },
+  { title: 'Free Forever', description: 'No account or signup required. Unlimited use at zero cost.' },
 ]
 
 const relatedTools = [
@@ -110,10 +110,10 @@ export default function NumberBaseConverterPage() {
         <NumberBaseConverterClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
-        <WhyChoose features={features} toolName="Number Base Converter" />
+        <WhyChoose title="Why Choose Number Base Converter" features={features} />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
-        <CTABanner toolName="Number Base Converter" />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+        <CTABanner />
         <SimpleAdSlots position="bottom" />
       </ToolLayout>
     </>

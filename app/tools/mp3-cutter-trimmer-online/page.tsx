@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { number: '01', title: 'Upload Your MP3', description: 'Click to browse or drag and drop your MP3 file. It loads instantly in your browser.' },
-  { number: '02', title: 'Set Start & End Points', description: 'Drag the range sliders or type exact timestamps to select the portion you want to keep. Preview in real time.' },
-  { number: '03', title: 'Download Trimmed File', description: 'Click Download to save the cut MP3. No re-encoding — original quality preserved.' },
+  { title: 'Upload Your MP3', description: 'Click to browse or drag and drop your MP3 file. It loads instantly in your browser.' },
+  { title: 'Set Start & End Points', description: 'Drag the range sliders or type exact timestamps to select the portion you want to keep. Preview in real time.' },
+  { title: 'Download Trimmed File', description: 'Click Download to save the cut MP3. No re-encoding — original quality preserved.' },
 ]
 
 const features = [
-  { number: '04', title: 'No Re-encoding', description: 'Cuts audio at exact points without quality loss — preserves original bitrate.' },
-  { number: '05', title: 'Live Preview', description: 'Preview your selected clip before downloading to make sure it sounds right.' },
-  { number: '06', title: 'Fade In / Fade Out', description: 'Add smooth fade effects to the start and end of your clip.' },
-  { number: '07', title: '100% Private', description: 'Files never leave your browser. Zero server uploads.' },
-  { number: '08', title: 'Make Ringtones', description: 'Perfect for creating custom ringtones from any song.' },
-  { number: '09', title: 'Free & No Watermark', description: 'No signup, no cost, no audio watermark on downloaded files.' },
+  { title: 'No Re-encoding', description: 'Cuts audio at exact points without quality loss — preserves original bitrate.' },
+  { title: 'Live Preview', description: 'Preview your selected clip before downloading to make sure it sounds right.' },
+  { title: 'Fade In / Fade Out', description: 'Add smooth fade effects to the start and end of your clip.' },
+  { title: '100% Private', description: 'Files never leave your browser. Zero server uploads.' },
+  { title: 'Make Ringtones', description: 'Perfect for creating custom ringtones from any song.' },
+  { title: 'Free & No Watermark', description: 'No signup, no cost, no audio watermark on downloaded files.' },
 ]
 
 const relatedTools = [
@@ -110,10 +110,10 @@ export default function Mp3CutterPage() {
         <Mp3CutterClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
-        <WhyChoose features={features} toolName="MP3 Cutter" />
+        <WhyChoose title="Why Choose MP3 Cutter" features={features} />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
-        <CTABanner toolName="MP3 Cutter" />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+        <CTABanner />
         <SimpleAdSlots position="bottom" />
       </ToolLayout>
     </>

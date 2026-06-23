@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { number: '01', title: 'Configure Options', description: 'Set string length, choose character types (letters, numbers, symbols), and select how many strings to generate.' },
-  { number: '02', title: 'Click Generate', description: 'Hit Generate and get cryptographically secure random strings instantly.' },
-  { number: '03', title: 'Copy Results', description: 'Copy individual strings or all results at once with a single click.' },
+  { title: 'Configure Options', description: 'Set string length, choose character types (letters, numbers, symbols), and select how many strings to generate.' },
+  { title: 'Click Generate', description: 'Hit Generate and get cryptographically secure random strings instantly.' },
+  { title: 'Copy Results', description: 'Copy individual strings or all results at once with a single click.' },
 ]
 
 const features = [
-  { number: '04', title: 'Cryptographically Secure', description: 'Uses window.crypto.getRandomValues() — suitable for passwords and tokens.' },
-  { number: '05', title: 'Fully Customizable', description: 'Choose length, charset, quantity, and exclude ambiguous characters.' },
-  { number: '06', title: 'Bulk Generation', description: 'Generate up to 100 unique strings at once.' },
-  { number: '07', title: 'Multiple Presets', description: 'One-click presets for passwords, API keys, UUIDs, and hex tokens.' },
-  { number: '08', title: '100% Private', description: 'All generation is local. Nothing sent to any server.' },
-  { number: '09', title: 'Free Forever', description: 'No signup, no account, unlimited use at zero cost.' },
+  { title: 'Cryptographically Secure', description: 'Uses window.crypto.getRandomValues() — suitable for passwords and tokens.' },
+  { title: 'Fully Customizable', description: 'Choose length, charset, quantity, and exclude ambiguous characters.' },
+  { title: 'Bulk Generation', description: 'Generate up to 100 unique strings at once.' },
+  { title: 'Multiple Presets', description: 'One-click presets for passwords, API keys, UUIDs, and hex tokens.' },
+  { title: '100% Private', description: 'All generation is local. Nothing sent to any server.' },
+  { title: 'Free Forever', description: 'No signup, no account, unlimited use at zero cost.' },
 ]
 
 const relatedTools = [
@@ -110,10 +110,10 @@ export default function RandomStringGeneratorPage() {
         <RandomStringClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
-        <WhyChoose features={features} toolName="Random String Generator" />
+        <WhyChoose title="Why Choose Random String Generator" features={features} />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
-        <CTABanner toolName="Random String Generator" />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+        <CTABanner />
         <SimpleAdSlots position="bottom" />
       </ToolLayout>
     </>

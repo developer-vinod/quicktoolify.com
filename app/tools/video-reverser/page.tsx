@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { number: '01', title: 'Upload Your Video', description: 'Click to browse or drag and drop your MP4, WebM, or MOV file.' },
-  { number: '02', title: 'Choose Options', description: 'Toggle whether to reverse the audio track as well as the video.' },
-  { number: '03', title: 'Download Reversed Video', description: 'Click Reverse & Download to get your backwards video instantly.' },
+  { title: 'Upload Your Video', description: 'Click to browse or drag and drop your MP4, WebM, or MOV file.' },
+  { title: 'Choose Options', description: 'Toggle whether to reverse the audio track as well as the video.' },
+  { title: 'Download Reversed Video', description: 'Click Reverse & Download to get your backwards video instantly.' },
 ]
 
 const features = [
-  { number: '04', title: 'No Server Upload', description: 'Video processing happens entirely in your browser — private and instant.' },
-  { number: '05', title: 'Optional Audio Reversal', description: 'Choose to reverse audio alongside video or keep original audio.' },
-  { number: '06', title: 'No Watermark', description: 'Reversed videos are completely clean — no branding added.' },
-  { number: '07', title: 'Up to 100MB', description: 'Handles large video files up to 100MB without issues.' },
-  { number: '08', title: 'MP4, WebM, MOV', description: 'Supports the most common video formats.' },
-  { number: '09', title: 'Free Forever', description: 'No signup, no cost, unlimited use.' },
+  { title: 'No Server Upload', description: 'Video processing happens entirely in your browser — private and instant.' },
+  { title: 'Optional Audio Reversal', description: 'Choose to reverse audio alongside video or keep original audio.' },
+  { title: 'No Watermark', description: 'Reversed videos are completely clean — no branding added.' },
+  { title: 'Up to 100MB', description: 'Handles large video files up to 100MB without issues.' },
+  { title: 'MP4, WebM, MOV', description: 'Supports the most common video formats.' },
+  { title: 'Free Forever', description: 'No signup, no cost, unlimited use.' },
 ]
 
 const relatedTools = [
@@ -110,10 +110,10 @@ export default function VideoReverserPage() {
         <VideoReverserClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
-        <WhyChoose features={features} toolName="Video Reverser" />
+        <WhyChoose title="Why Choose Video Reverser" features={features} />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
-        <CTABanner toolName="Video Reverser" />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+        <CTABanner />
         <SimpleAdSlots position="bottom" />
       </ToolLayout>
     </>

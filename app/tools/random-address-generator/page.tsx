@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { number: '01', title: 'Select Country', description: 'Choose US, UK, Canada, or Australia to get country-appropriate address formats.' },
-  { number: '02', title: 'Set Quantity', description: 'Choose how many addresses to generate (1–50).' },
-  { number: '03', title: 'Generate & Copy', description: 'Click Generate and copy individual fields or the full address with one click.' },
+  { title: 'Select Country', description: 'Choose US, UK, Canada, or Australia to get country-appropriate address formats.' },
+  { title: 'Set Quantity', description: 'Choose how many addresses to generate (1–50).' },
+  { title: 'Generate & Copy', description: 'Click Generate and copy individual fields or the full address with one click.' },
 ]
 
 const features = [
-  { number: '04', title: 'Multiple Countries', description: 'US, UK, Canada, Australia with correct formats and postal codes.' },
-  { number: '05', title: 'Bulk Generation', description: 'Generate up to 50 addresses at once.' },
-  { number: '06', title: 'Realistic Data', description: 'Plausible street names, cities, states, and zip codes.' },
-  { number: '07', title: 'Copy Any Field', description: 'Copy street, city, state, zip individually or the full address.' },
-  { number: '08', title: 'JSON Export', description: 'Export all addresses as JSON for use in test scripts.' },
-  { number: '09', title: 'Free Forever', description: 'No account needed, unlimited generation.' },
+  { title: 'Multiple Countries', description: 'US, UK, Canada, Australia with correct formats and postal codes.' },
+  { title: 'Bulk Generation', description: 'Generate up to 50 addresses at once.' },
+  { title: 'Realistic Data', description: 'Plausible street names, cities, states, and zip codes.' },
+  { title: 'Copy Any Field', description: 'Copy street, city, state, zip individually or the full address.' },
+  { title: 'JSON Export', description: 'Export all addresses as JSON for use in test scripts.' },
+  { title: 'Free Forever', description: 'No account needed, unlimited generation.' },
 ]
 
 const relatedTools = [
@@ -110,10 +110,10 @@ export default function RandomAddressGeneratorPage() {
         <RandomAddressClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
-        <WhyChoose features={features} toolName="Random Address Generator" />
+        <WhyChoose title="Why Choose Random Address Generator" features={features} />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
-        <CTABanner toolName="Random Address Generator" />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+        <CTABanner />
         <SimpleAdSlots position="bottom" />
       </ToolLayout>
     </>

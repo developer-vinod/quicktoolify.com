@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { number: '01', title: 'Paste or Upload Text', description: 'Paste your text directly into the editor or upload a .txt or .docx file.' },
-  { number: '02', title: 'Run Plagiarism Check', description: 'Click the Check Plagiarism button. The tool analyzes the text and highlights suspicious passages.' },
-  { number: '03', title: 'Review Results', description: 'See your overall similarity score and review highlighted duplicate sentences with source suggestions.' },
+  { title: 'Paste or Upload Text', description: 'Paste your text directly into the editor or upload a .txt or .docx file.' },
+  { title: 'Run Plagiarism Check', description: 'Click the Check Plagiarism button. The tool analyzes the text and highlights suspicious passages.' },
+  { title: 'Review Results', description: 'See your overall similarity score and review highlighted duplicate sentences with source suggestions.' },
 ]
 
 const features = [
-  { number: '04', title: 'SEO & Academic Use', description: 'Designed for both content writers avoiding Google penalties and students checking essays.' },
-  { number: '05', title: 'Sentence-Level Highlights', description: 'Highlights individual sentences that are flagged as potentially duplicate.' },
-  { number: '06', title: 'Similarity Score', description: 'Shows a clear percentage score so you know exactly how much needs rewriting.' },
-  { number: '07', title: 'No Word Limit', description: 'Check up to 2000 words at once — no artificial restrictions.' },
-  { number: '08', title: '100% Private', description: 'Text is never stored or shared. Fully private analysis.' },
-  { number: '09', title: 'Free Forever', description: 'No signup, no credit card, unlimited checks at zero cost.' },
+  { title: 'SEO & Academic Use', description: 'Designed for both content writers avoiding Google penalties and students checking essays.' },
+  { title: 'Sentence-Level Highlights', description: 'Highlights individual sentences that are flagged as potentially duplicate.' },
+  { title: 'Similarity Score', description: 'Shows a clear percentage score so you know exactly how much needs rewriting.' },
+  { title: 'No Word Limit', description: 'Check up to 2000 words at once — no artificial restrictions.' },
+  { title: '100% Private', description: 'Text is never stored or shared. Fully private analysis.' },
+  { title: 'Free Forever', description: 'No signup, no credit card, unlimited checks at zero cost.' },
 ]
 
 const relatedTools = [
@@ -110,10 +110,10 @@ export default function PlagiarismDetectorPage() {
         <PlagiarismClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
-        <WhyChoose features={features} toolName="Plagiarism Checker" />
+        <WhyChoose title="Why Choose Plagiarism Checker" features={features} />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
-        <CTABanner toolName="Plagiarism Checker" />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+        <CTABanner />
         <SimpleAdSlots position="bottom" />
       </ToolLayout>
     </>

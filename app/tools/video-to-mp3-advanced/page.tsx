@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { number: '01', title: 'Upload Your Video', description: 'Drag and drop or click to upload your MP4, WebM, or MOV video.' },
-  { number: '02', title: 'Set Options', description: 'Choose quality, set trim timestamps if needed, and select stereo or mono output.' },
-  { number: '03', title: 'Convert & Download', description: 'Click Convert and download your extracted audio file instantly.' },
+  { title: 'Upload Your Video', description: 'Drag and drop or click to upload your MP4, WebM, or MOV video.' },
+  { title: 'Set Options', description: 'Choose quality, set trim timestamps if needed, and select stereo or mono output.' },
+  { title: 'Convert & Download', description: 'Click Convert and download your extracted audio file instantly.' },
 ]
 
 const features = [
-  { number: '04', title: 'Audio Trimming', description: 'Extract only a specific time range from the video.' },
-  { number: '05', title: 'Quality Control', description: '64–320kbps to balance file size and audio fidelity.' },
-  { number: '06', title: 'Stereo & Mono', description: 'Choose stereo for music or mono for speech/podcasts.' },
-  { number: '07', title: 'Volume Normalizer', description: 'Normalize audio volume for consistent output levels.' },
-  { number: '08', title: '100% Private', description: 'Files never leave your browser — no server upload.' },
-  { number: '09', title: 'Free & No Watermark', description: 'Completely free, clean audio output, no branding.' },
+  { title: 'Audio Trimming', description: 'Extract only a specific time range from the video.' },
+  { title: 'Quality Control', description: '64–320kbps to balance file size and audio fidelity.' },
+  { title: 'Stereo & Mono', description: 'Choose stereo for music or mono for speech/podcasts.' },
+  { title: 'Volume Normalizer', description: 'Normalize audio volume for consistent output levels.' },
+  { title: '100% Private', description: 'Files never leave your browser — no server upload.' },
+  { title: 'Free & No Watermark', description: 'Completely free, clean audio output, no branding.' },
 ]
 
 const relatedTools = [
@@ -110,10 +110,10 @@ export default function VideoToMp3AdvancedPage() {
         <VideoToMp3AdvancedClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
-        <WhyChoose features={features} toolName="Video to MP3 Advanced" />
+        <WhyChoose title="Why Choose Video to MP3 Advanced" features={features} />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
-        <CTABanner toolName="Video to MP3 Advanced" />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+        <CTABanner />
         <SimpleAdSlots position="bottom" />
       </ToolLayout>
     </>

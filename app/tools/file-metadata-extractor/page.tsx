@@ -39,18 +39,18 @@ const faqs = [
 ]
 
 const steps = [
-  { number: '01', title: 'Drop or Select File', description: 'Drag and drop any file onto the tool, or click to browse and select from your device.' },
-  { number: '02', title: 'Metadata Extracted Instantly', description: 'File name, size, type, MIME type, last modified date, and image dimensions appear immediately.' },
-  { number: '03', title: 'Copy or Export', description: 'Copy individual values or export the full metadata as JSON for use in your projects.' },
+  { title: 'Drop or Select File', description: 'Drag and drop any file onto the tool, or click to browse and select from your device.' },
+  { title: 'Metadata Extracted Instantly', description: 'File name, size, type, MIME type, last modified date, and image dimensions appear immediately.' },
+  { title: 'Copy or Export', description: 'Copy individual values or export the full metadata as JSON for use in your projects.' },
 ]
 
 const features = [
-  { number: '04', title: '100% Private', description: 'Files never leave your browser. Zero server uploads, zero data collection.' },
-  { number: '05', title: 'All File Types', description: 'Works with images, PDFs, videos, audio, documents — any file type.' },
-  { number: '06', title: 'EXIF Data Support', description: 'Extracts EXIF metadata from JPEG photos including camera info and GPS.' },
-  { number: '07', title: 'Drag & Drop', description: 'Drop multiple files at once to extract metadata from all of them.' },
-  { number: '08', title: 'JSON Export', description: 'Export all extracted metadata as a JSON file for programmatic use.' },
-  { number: '09', title: 'Free Forever', description: 'No signup, no limits, no cost. Works on any device with a browser.' },
+  { title: '100% Private', description: 'Files never leave your browser. Zero server uploads, zero data collection.' },
+  { title: 'All File Types', description: 'Works with images, PDFs, videos, audio, documents — any file type.' },
+  { title: 'EXIF Data Support', description: 'Extracts EXIF metadata from JPEG photos including camera info and GPS.' },
+  { title: 'Drag & Drop', description: 'Drop multiple files at once to extract metadata from all of them.' },
+  { title: 'JSON Export', description: 'Export all extracted metadata as a JSON file for programmatic use.' },
+  { title: 'Free Forever', description: 'No signup, no limits, no cost. Works on any device with a browser.' },
 ]
 
 const relatedTools = [
@@ -110,10 +110,10 @@ export default function FileMetadataExtractorPage() {
         <FileMetadataClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
-        <WhyChoose features={features} toolName="File Metadata Extractor" />
+        <WhyChoose title="Why Choose File Metadata Extractor" features={features} />
         <FAQ faqs={faqs} />
-        <RelatedTools tools={relatedTools} />
-        <CTABanner toolName="File Metadata Extractor" />
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+        <CTABanner />
         <SimpleAdSlots position="bottom" />
       </ToolLayout>
     </>
