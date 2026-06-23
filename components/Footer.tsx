@@ -126,7 +126,7 @@ export default function Footer() {
                   { label: 'Guides',            href: '/' },
                   { label: 'How to Use',        href: '/' },
                   { label: 'Help Center',       href: '/' },
-                  { label: 'FAQs',              href: '/' },
+                  { label: 'FAQs',              href: '/faq' },
                   { label: 'API Documentation', href: '/' },
                 ].map((l,i) => (
                   <li key={i}><a href={l.href}>› {l.label}</a></li>
@@ -143,8 +143,8 @@ export default function Footer() {
                   { label: 'Contact Us',         href: '/' },
                   { label: 'Careers',            href: '/' },
                   { label: 'Affiliate Program',  href: '/' },
-                  { label: 'Terms of Use',       href: '/' },
-                  { label: 'Privacy Policy',     href: '/' },
+                  { label: 'Terms of Use',       href: '/terms' },
+                  { label: 'Privacy Policy',     href: '/privacy' },
                 ].map((l,i) => (
                   <li key={i}><a href={l.href}>› {l.label}</a></li>
                 ))}
@@ -230,7 +230,7 @@ export default function Footer() {
             {/* Copyright */}
             <div className="fb-copy">
               <p>Made with ❤️ for productivity</p>
-              <p>© 2024 QuickToolify. All rights reserved.</p>
+              <p>© 2026 QuickToolify. All rights reserved.</p>
             </div>
 
           </div>
