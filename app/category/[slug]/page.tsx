@@ -180,13 +180,13 @@ export async function generateMetadata(
       siteName: 'QuickToolify',
       type: 'website',
       locale: 'en_US',
-      images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+      images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${cat.name}   –   Free Online Tools | QuickToolify`,
       description: `${liveCount} free ${cat.name.toLowerCase()} tools. No signup required.`,
-      images: [`${SITE}/logo/quicktoolify-logo.png`],
+      images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
     },
     alternates: { canonical: url },
     robots: { 
@@ -474,7 +474,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           <div className="container">
             <div className="cp-cta-inner">
               <div className="cp-cta-text">
-                <h2>Explore All 211+ Free AI-Powered Tools</h2>
+                <h2>Explore All 240+ Free AI-Powered Tools</h2>
                 <p>Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges.</p>
               </div>
               <Link href="/" className="cp-cta-btn">

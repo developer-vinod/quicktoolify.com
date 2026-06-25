@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'AI Image Generator — Generate Images from Text Free | QuickToolify',
     description: 'Generate stunning AI images from text prompts free. Powered by FLUX.1 — no signup, no watermark.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'AI Image Generator — Text to Image Free | QuickToolify', description: 'Generate AI images from text free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'AI Image Generator — Text to Image Free | QuickToolify', description: 'Generate AI images from text free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -184,7 +184,7 @@ export default function AIImageGeneratorPage() {
             { question: 'How is this different from Midjourney?', answer: 'QuickToolify is 100% free, no signup, works directly in your browser. Midjourney costs $10+/month and requires a Discord account to use.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="AI image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="AI image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

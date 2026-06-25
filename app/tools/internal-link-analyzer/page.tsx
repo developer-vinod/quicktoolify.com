@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Internal Link Analyzer — Check Internal Links Free | QuickToolify',
     description: 'Analyze internal link structure. Find broken links and improve site navigation SEO. Free, no signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Internal Link Analyzer — Check Links Free | QuickToolify', description: 'Check internal links structure. Find broken links. Free, instant.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Internal Link Analyzer — Check Links Free | QuickToolify', description: 'Check internal links structure. Find broken links. Free, instant.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -187,7 +187,7 @@ export default function InternalLinkAnalyzerPage() {
             { question: 'Is the internal link analyzer free?', answer: 'Yes, 100% free. No signup, no daily limits. Analyze any URL.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="SEO tools, image tools, developer tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="SEO tools, image tools, developer tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

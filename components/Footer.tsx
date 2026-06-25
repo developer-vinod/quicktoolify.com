@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Image from 'next/image';
 import PreFooterAd from '@/components/PreFooterAd';
 
 export default function Footer() {
@@ -42,13 +43,13 @@ export default function Footer() {
             {/* Col 1 — Brand */}
             <div className="footer-brand-col">
               <a href="/" className="footer-brand">
-                <img src="/logo/logo-icon-with background.png" alt="QuickToolify" className="footer-logo" />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="footer-logo" width={32} height={32} />
                 <span className="footer-brand-name">
                   <span className="fb-quick">Quick</span><span className="fb-toolify">Toolify</span>
                 </span>
               </a>
               <p className="footer-tagline">
-                Your all-in-one platform for 211+ free AI-powered tools. Faster, safer, and built for everyone.
+                Your all-in-one platform for 240+ free AI-powered tools. Faster, safer, and built for everyone.
               </p>
               <ul className="footer-features">
                 {[
@@ -175,7 +176,7 @@ export default function Footer() {
           <div className="footer-stats">
             {[
               { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>, bg: '#eef2ff', val: '1M+',  lbl: 'Happy Users' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,                bg: '#dcfce7', val: '211+', lbl: 'AI-Powered Tools' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,                bg: '#dcfce7', val: '240+', lbl: 'AI-Powered Tools' },
               { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 0"/><path d="M8 12h8M12 8v8"/></svg>, bg: '#fef3c7', val: '100%', lbl: 'Free Forever' },
               { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,                         bg: '#eef2ff', val: '10X',  lbl: 'Faster Results' },
               { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,          bg: '#fee2e2', val: '99%',  lbl: 'Satisfaction Rate' },
@@ -199,7 +200,7 @@ export default function Footer() {
             {/* Brand */}
             <div className="fb-brand-wrap">
               <a href="/" className="footer-brand">
-                <img src="/logo/logo-icon-with background.png" alt="QuickToolify" className="footer-logo" />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="footer-logo" width={32} height={32} />
                 <span className="footer-brand-name">
                   <span className="fb-quick">Quick</span><span className="fb-toolify">Toolify</span>
                 </span>

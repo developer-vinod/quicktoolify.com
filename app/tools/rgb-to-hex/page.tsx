@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: 'Convert RGB color values to HEX code instantly. Free online RGB to HEX converter with sliders and color picker. Get HSL too. No signup required.',
   keywords: 'rgb to hex, rgb to hex converter, convert rgb to hex, rgb color to hex, rgb hex converter online free',
   alternates: { canonical: TOOL },
-  openGraph: { title: 'RGB to HEX Converter Free | QuickToolify', description: 'Convert RGB to HEX with sliders and color picker. Get HSL too. Free, no signup.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'RGB to HEX Converter Free | QuickToolify', description: 'Convert RGB to HEX with sliders and color picker. Get HSL too. Free, no signup.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'RGB to HEX Converter Free | QuickToolify', description: 'Convert RGB colors to HEX instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -55,7 +55,7 @@ export default function RgbToHexPage() {
         <SimpleAdSlots position="middle" />
         <FAQ title="RGB to HEX Converter   –   FAQ" faqs={faqs} />
         <RelatedTools title="More Free Color Tools" tools={[{ name: 'HEX to RGB Converter', description: 'Convert HEX color codes to RGB and HSL', slug: 'hex-to-rgb' }, { name: 'Color Picker', description: 'Pick any color and get all formats', slug: 'color-picker' }, { name: 'Color Contrast Checker', description: 'Check WCAG accessibility contrast ratio', slug: 'contrast-checker' }, { name: 'Color Palette Generator', description: 'Generate beautiful color palettes', slug: 'palette-generator' }, { name: 'Image Compressor', description: 'Compress images without quality loss', slug: 'image-compressor' }, { name: 'WebP Converter', description: 'Convert images to WebP format', slug: 'webp-converter' }]} />
-        <CTABanner title="Explore 211+ Free Design & Developer Tools" subtitle="Color tools, image editors, PDF tools and more. No signup needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Design & Developer Tools" subtitle="Color tools, image editors, PDF tools and more. No signup needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   );

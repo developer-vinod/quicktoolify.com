@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: 'Find your public IP address instantly. See your city, country, ISP, timezone, and coordinates. Free, no signup, works on all devices.',
   keywords: 'what is my ip, my ip address, check my ip, find my ip, public ip address, ip location lookup, my ip location',
   alternates: { canonical: TOOL },
-  openGraph: { title: 'What is My IP Address Free | QuickToolify', description: 'Find your public IP address with city, country, ISP, and timezone. Free, instant.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'What is My IP Address Free | QuickToolify', description: 'Find your public IP address with city, country, ISP, and timezone. Free, instant.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'What is My IP Address | QuickToolify', description: 'Check your public IP address with location details instantly. Free.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -67,7 +67,7 @@ export default function WhatIsMyIpPage() {
         <SimpleAdSlots position="middle" />
         <FAQ title="What is My IP   –   FAQ" faqs={faqs} />
         <RelatedTools title="More Free Web Tools" tools={[{ name: 'DNS Lookup', description: 'Check DNS records for any domain', slug: 'dns-lookup' }, { name: 'SSL Certificate Info', description: 'View SSL certificate details', slug: 'ssl-certificate-info' }, { name: 'HTTP Status Checker', description: 'Check HTTP status codes', slug: 'http-status-checker' }, { name: 'JSON Formatter', description: 'Format and validate JSON online', slug: 'json-formatter' }, { name: 'URL Encoder/Decoder', description: 'Encode and decode URLs', slug: 'url-encoder' }, { name: 'Base64 Encoder/Decoder', description: 'Encode and decode Base64', slug: 'base64-encoder' }]} />
-        <CTABanner title="Explore 211+ Free Online Tools" subtitle="Web tools, developer tools, image tools, PDF tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="Web tools, developer tools, image tools, PDF tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   );

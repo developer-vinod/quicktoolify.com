@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Privacy Policy — QuickToolify',
     description: 'QuickToolify does not collect personal data or sell your information. 100% private.',
     type: 'website', url: `${SITE}/privacy`, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'Privacy Policy' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Privacy Policy' }],
   },
   robots: { index: true, follow: true },
 }

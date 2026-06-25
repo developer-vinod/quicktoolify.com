@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'JWT Decoder — Decode JWT Token Free Online | QuickToolify',
     description: 'Decode JWT tokens free online. View header, payload and signature instantly. No signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'JWT Decoder — Decode JWT Free | QuickToolify', description: 'Decode JWT tokens free online. No signup required.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'JWT Decoder — Decode JWT Free | QuickToolify', description: 'Decode JWT tokens free online. No signup required.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -184,7 +184,7 @@ export default function JwtDecoderPage() {
             { question: 'What is the difference between JWT and session tokens?', answer: 'JWT is stateless — all user data is in the token itself. Session tokens are just IDs pointing to server-stored data. JWTs scale better but cannot be revoked without additional infrastructure.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free Developer & AI Tools" subtitle="JWT decoder, JSON formatter, hash generator, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Developer & AI Tools" subtitle="JWT decoder, JSON formatter, hash generator, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

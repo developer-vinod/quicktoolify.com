@@ -5,21 +5,21 @@ const SITE = 'https://www.quicktoolify.com'
 
 export const metadata: Metadata = {
   title: 'About QuickToolify — Free AI Tools Platform Made in India',
-  description: 'QuickToolify is a free online tools platform built in India, serving users worldwide. 211+ tools across 15 categories — no signup, no cost, no limits. Built by Vinod Goswami.',
+  description: 'QuickToolify is a free online tools platform built in India, serving users worldwide. 240+ tools across 15 categories — no signup, no cost, no limits. Built by Vinod Goswami.',
   alternates: { canonical: `${SITE}/about` },
   openGraph: {
     title: 'About QuickToolify — Free AI Tools Platform Made in India',
-    description: '211+ free online tools. No signup, no cost, no limits. Built in India by Vinod Goswami.',
+    description: '240+ free online tools. No signup, no cost, no limits. Built in India by Vinod Goswami.',
     type: 'website',
     url: `${SITE}/about`,
     siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify About' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify About' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'About QuickToolify — Free AI Tools Platform',
-    description: '211+ free tools. No signup. Made in India.',
-    images: [`${SITE}/logo/quicktoolify-logo.png`],
+    description: '240+ free tools. No signup. Made in India.',
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -46,7 +46,7 @@ const personSchema = {
 }
 
 const stats = [
-  { value: '211+', label: 'Free Tools' },
+  { value: '240+', label: 'Free Tools' },
   { value: '15', label: 'Categories' },
   { value: '0', label: 'Signup Required' },
   { value: '100%', label: 'Free Forever' },
@@ -62,7 +62,7 @@ const principles = [
   {
     emoji: '🆓',
     title: 'Free Forever Promise',
-    desc: 'All 211+ tools on QuickToolify are completely free. No hidden charges, no premium tiers, no subscription traps. We sustain through non-intrusive ads.',
+    desc: 'All 240+ tools on QuickToolify are completely free. No hidden charges, no premium tiers, no subscription traps. We sustain through non-intrusive ads.',
     badge: 'No paywalls ever',
   },
   {
@@ -168,7 +168,7 @@ export default function AboutPage() {
             <h1 className="about-hero-title">About QuickToolify</h1>
             <p className="about-hero-sub">
               A free online tools platform built in India, serving users worldwide.<br />
-              211+ tools across 15 categories — no signup, no cost, no limits.
+              240+ tools across 15 categories — no signup, no cost, no limits.
             </p>
 
             {/* Stats */}
@@ -194,7 +194,7 @@ export default function AboutPage() {
                 resizing an image, or calculating an EMI.
               </p>
               <p>
-                So I built QuickToolify — a platform where anyone, anywhere in the world can use 211+ professional-grade tools
+                So I built QuickToolify — a platform where anyone, anywhere in the world can use 240+ professional-grade tools
                 without paying a single rupee or creating an account. Whether you are a student, a freelancer, a small business
                 owner, or a developer — these tools are for you.
               </p>
@@ -311,7 +311,7 @@ export default function AboutPage() {
         {/* ── Explore Categories ── */}
         <section className="about-section about-categories">
           <div className="about-container">
-            <h2 className="about-section-title">Explore Our 211+ Free Tools</h2>
+            <h2 className="about-section-title">Explore Our 240+ Free Tools</h2>
             <p className="about-section-sub">Organized into 15 categories for easy access.</p>
             <div className="about-cat-grid">
               {categories.map((c, i) => (
@@ -329,7 +329,7 @@ export default function AboutPage() {
         <section className="about-cta">
           <div className="about-container">
             <h2 className="about-cta-title">Start Using Free Tools Now</h2>
-            <p className="about-cta-sub">No registration. No credit card. No limits. Just 211+ free tools ready to use right now.</p>
+            <p className="about-cta-sub">No registration. No credit card. No limits. Just 240+ free tools ready to use right now.</p>
             <div className="about-cta-btns">
               <Link href="/" className="about-cta-primary">Browse All Tools</Link>
               <Link href="/contact" className="about-cta-secondary">Contact Us</Link>

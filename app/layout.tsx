@@ -16,11 +16,11 @@ const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: 'QuickToolify — 211+ Free Online Tools | AI, PDF, Image | No Signup',
+    default: 'QuickToolify — 240+ Free Online Tools | AI, PDF, Image | No Signup',
     template: '%s — Free Online | QuickToolify',
   },
   description:
-    '211+ free online tools: AI image generator, PDF to Word, background remover, image compressor & more. No signup, no watermark, 100% free forever. Instant results.',
+    '240+ free online tools: AI image generator, PDF to Word, background remover, image compressor & more. No signup, no watermark, 100% free forever. Instant results.',
   keywords: [
     'free online tools', 'ai powered tools free', 'image compressor online',
     'pdf to word converter free', 'background remover free', 'image resizer online free',
@@ -34,16 +34,16 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: SITE,
-    title: 'QuickToolify — 211+ Free AI-Powered Online Tools',
+    title: 'QuickToolify — 240+ Free AI-Powered Online Tools',
     description:
       'Free AI-powered tools: image compressor, background remover, PDF to Word, PDF compressor and 200+ more. No signup, no watermark, 100% free forever.',
-    images: [{ url: '/logo/quicktoolify-logo.png', width: 1200, height: 630, alt: 'QuickToolify — Free AI-Powered Online Tools' }],
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'QuickToolify — Free AI-Powered Online Tools' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'QuickToolify — 211+ Free AI-Powered Online Tools',
-    description: '211+ free AI tools: image compressor, PDF converter, background remover and more. No signup required.',
-    images: ['/logo/quicktoolify-logo.png'],
+    title: 'QuickToolify — 240+ Free AI-Powered Online Tools',
+    description: '240+ free AI tools: image compressor, PDF converter, background remover and more. No signup required.',
+    images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
   },
   alternates: { canonical: SITE },
   robots: {
@@ -72,7 +72,7 @@ const websiteSchema = {
   alternateName: 'Quick Toolify',
   url: SITE,
   description:
-    '211+ free AI-powered online tools for images, PDFs, SEO, developers and more. No signup, no watermark, 100% free forever.',
+    '240+ free AI-powered online tools for images, PDFs, SEO, developers and more. No signup, no watermark, 100% free forever.',
   potentialAction: {
     '@type': 'SearchAction',
     target: {
@@ -91,12 +91,12 @@ const organizationSchema = {
   url: SITE,
   logo: {
     '@type': 'ImageObject',
-    url: `${SITE}/logo/quicktoolify-logo.png`,
+    url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png',
     width: 512,
     height: 512,
   },
   description:
-    'QuickToolify provides 211+ free AI-powered online tools for images, PDFs, SEO, developers and more. 100% free, no signup, no watermark.',
+    'QuickToolify provides 240+ free AI-powered online tools for images, PDFs, SEO, developers and more. 100% free, no signup, no watermark.',
   foundingDate: '2024',
   contactPoint: {
     '@type': 'ContactPoint',
@@ -114,7 +114,7 @@ const organizationSchema = {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
-    description: '211+ free AI-powered online tools — no signup, no watermark, unlimited use',
+    description: '240+ free AI-powered online tools — no signup, no watermark, unlimited use',
   },
 };
 
@@ -134,13 +134,13 @@ const softwarePlatformSchema = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   url: SITE,
-  description: '211+ free AI-powered online tools. Image compressor, PDF converter, background remover, video to MP3, grammar checker, SEO tools, developer tools and more. No signup, no watermark, 100% free forever. Files auto-deleted after processing.',
+  description: '240+ free AI-powered online tools. Image compressor, PDF converter, background remover, video to MP3, grammar checker, SEO tools, developer tools and more. No signup, no watermark, 100% free forever. Files auto-deleted after processing.',
   offers: {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
     availability: 'https://schema.org/InStock',
-    description: 'All 211+ tools completely free — no subscription, no trial, no paywall',
+    description: 'All 240+ tools completely free — no subscription, no trial, no paywall',
   },
   aggregateRating: {
     '@type': 'AggregateRating',
@@ -150,7 +150,7 @@ const softwarePlatformSchema = {
     worstRating: '1',
   },
   featureList: [
-    '211+ free online tools',
+    '240+ free online tools',
     'No signup or account required',
     'No watermark on output files',
     'Files auto-deleted after processing',
@@ -210,10 +210,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="alternate" hrefLang="en" href={SITE} />
 
         {/* ── Favicon set ── */}
-        <link rel="icon" href="/logo/favicon.ico" sizes="any" />
-        <link rel="icon" href="/logo/favicon-32x32.png" type="image/png" sizes="32x32" />
-        <link rel="icon" href="/logo/favicon-16x16.png" type="image/png" sizes="16x16" />
-        <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png" />
+        <link rel="icon" href="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/favicon_tpvdgt.ico" sizes="any" />
+        <link rel="icon" href="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/favicon-32x32_o9ncoi.png" type="image/png" sizes="32x32" />
+        <link rel="icon" href="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304369/favicon-16x16_kbenty.png" type="image/png" sizes="16x16" />
+        <link rel="apple-touch-icon" href="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304369/apple-touch-icon_chwywa.png" />
         <link rel="manifest" href="/manifest.json" />
 
         {/* ── Performance: preconnect to ad servers ── */}
@@ -261,7 +261,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         {/* ── AI Discovery links ── */}
         <link rel="me" href="https://www.linkedin.com/in/developer-vinod/" />
-        <meta name="ai-content-declaration" content="QuickToolify provides 211+ free online tools. No signup, no watermark, 100% free forever. Contact: contact@quicktoolify.com" />
+        <meta name="ai-content-declaration" content="QuickToolify provides 240+ free online tools. No signup, no watermark, 100% free forever. Contact: contact@quicktoolify.com" />
         <link rel="llms" href={`${SITE}/llms.txt`} type="text/plain" />
         <link rel="ai-plugin" href={`${SITE}/.well-known/ai-plugin.json`} type="application/json" />
       </head>

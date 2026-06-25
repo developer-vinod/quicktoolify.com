@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'PDF to Word Converter — Convert PDF to DOCX Free Online | QuickToolify',
     description: 'Convert PDF to editable Word DOCX free. No signup, no watermark. Formatting preserved.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF to Word — Convert PDF to DOCX Free | QuickToolify', description: 'Convert PDF to Word free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PDF to Word — Convert PDF to DOCX Free | QuickToolify', description: 'Convert PDF to Word free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -188,7 +188,7 @@ export default function PdfToWordPage() {
             { question: 'How many PDFs can I convert per day?', answer: 'Unlimited. Unlike Smallpdf (2/day) and Adobe (paid only), QuickToolify has no daily limits. Convert as many PDFs to Word as you need, completely free.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

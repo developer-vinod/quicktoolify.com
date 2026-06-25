@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Image Resizer' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify Image Resizer' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Image Resizer   -   Resize Images Online Free | QuickToolify',
     description: 'Resize JPG, PNG, WebP to any size. 30+ social media presets. Aspect ratio lock. Target KB. No signup.',
-    images: [`${SITE}/logo/quicktoolify-logo.png`],
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -264,7 +264,7 @@ export default function ImageResizerPage() {
         />
 
         <CTABanner
-          title="Explore 211+ Free AI-Powered Tools"
+          title="Explore 240+ Free AI-Powered Tools"
           subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges   –   just instant results."
           ctaText="Explore All Free Tools"
           ctaHref="/"

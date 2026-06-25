@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'AI Summary Generator — Summarize Text Free Online | QuickToolify',
     description: 'Generate AI summaries free online. Summarize articles and text instantly. No signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'AI Summary Generator — Free Online | QuickToolify', description: 'Summarize any text free with AI. No signup, instant.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'AI Summary Generator — Free Online | QuickToolify', description: 'Summarize any text free with AI. No signup, instant.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -198,7 +198,7 @@ export default function SummaryGeneratorPage() {
             { question: 'Is the summary generator completely free?', answer: 'Yes, completely free with no usage limits. Generate unlimited summaries every day at no cost, no signup required.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Text tools, AI writer, grammar checker and more. No account needed, instant results." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Text tools, AI writer, grammar checker and more. No account needed, instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

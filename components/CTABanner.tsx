@@ -6,7 +6,7 @@ interface CTABannerProps {
 }
 
 export default function CTABanner({
-  title = 'Explore 211+ Free AI Tools',
+  title = 'Explore 240+ Free AI Tools',
   subtitle = 'Every tool on QuickToolify is 100% free, forever. No account, no hidden charges — just instant results.',
   ctaText = 'Explore All Free Tools',
   ctaHref = '/',

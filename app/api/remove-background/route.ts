@@ -26,9 +26,16 @@ export async function POST(req: NextRequest) {
     const apiKey = process.env.REMOVE_BG_API_KEY
     const forceLocal = String(req.headers.get('x-force-local') || '') === '1'
 
-    // ── If forced local or no API key → return local PNG placeholder ──
-    if (forceLocal || !apiKey) {
-      // Return a simple placeholder image (1x1 transparent PNG)
+    // ── If no API key configured → return clear error instead of silent fake image ──
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: 'Background removal service is currently unavailable. Please try again later.', fallback: false },
+        { status: 503 }
+      )
+    }
+
+    // ── Force-local header (for dev/testing only) still returns placeholder ──
+    if (forceLocal) {
       const placeholderPng = Buffer.from(
         'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
         'base64'

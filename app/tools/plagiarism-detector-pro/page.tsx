@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Plagiarism Checker Advanced — Detect Duplicate Content Free',
     description: 'Detect plagiarism and duplicate content instantly. Free, no signup required.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'Plagiarism Checker' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Plagiarism Checker' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Plagiarism Checker — Free Online', description: 'Detect duplicate content instantly. Free, no signup.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Plagiarism Checker — Free Online', description: 'Detect duplicate content instantly. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

@@ -2,6 +2,7 @@
 import { useState, useRef, useEffect, FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { categories } from '../lib/categories';
 
 // Pick top categories for mega menu
@@ -77,7 +78,7 @@ export default function Header() {
 
           {/* ── Logo ── */}
           <Link href="/" className="brand">
-            <img src="/logo/logo-icon-with background.png" alt="QuickToolify" className="brand-logo-img" />
+            <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="brand-logo-img" width={36} height={36} priority />
             <span className="brand-name">
               <span className="brand-quick">Quick</span><span className="brand-toolify">Toolify</span>
             </span>
@@ -139,7 +140,7 @@ export default function Header() {
                       All Categories
                     </Link>
                     <span className="mega-footer-divider" />
-                    <span className="mega-footer-badge">211+ Free Tools · No Signup · Instant Results</span>
+                    <span className="mega-footer-badge">240+ Free Tools · No Signup · Instant Results</span>
                   </div>
                 </div>
               )}

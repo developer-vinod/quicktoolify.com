@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Robots.txt Generator — Create robots.txt File Free Online | QuickToolify',
     description: 'Generate robots.txt file free. Control search engine crawling — no signup, 100% free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Robots.txt Generator — Free Online | QuickToolify', description: 'Create robots.txt free online. No signup required.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Robots.txt Generator — Free Online | QuickToolify', description: 'Create robots.txt free online. No signup required.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -184,7 +184,7 @@ export default function RobotsTxtGeneratorPage() {
             { question: 'Can robots.txt prevent content scraping?', answer: 'It can deter polite bots but malicious scrapers ignore robots.txt. For real protection, use rate limiting and bot detection at the server level.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered SEO Tools" subtitle="Robots.txt generator, sitemap generator, meta tag analyzer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered SEO Tools" subtitle="Robots.txt generator, sitemap generator, meta tag analyzer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

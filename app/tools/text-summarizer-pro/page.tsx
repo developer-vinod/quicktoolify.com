@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Text Summarizer Pro — Summarize with Compression Ratio | QuickToolify',
     description: 'Advanced text summarizer with adjustable ratio. Compress text to any length free. No signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Text Summarizer Pro — Free Online | QuickToolify', description: 'Summarize text with ratio control. No signup, free.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Text Summarizer Pro — Free Online | QuickToolify', description: 'Summarize text with ratio control. No signup, free.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -198,7 +198,7 @@ export default function TextSummarizerProPage() {
             { question: 'Is Text Summarizer Pro free?', answer: 'Yes, completely free. All Pro features including compression ratio, keyword extraction and multiple algorithms are available at no cost.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Text tools, AI writer, summarizer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Text tools, AI writer, summarizer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

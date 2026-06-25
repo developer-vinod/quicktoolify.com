@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     title: 'AI Image Upscaler   -   Upscale & Enhance Image Free Online | QuickToolify',
     description: 'Upscale images 2x or 4x with AI. No quality loss, no pixelation. Free, no signup, no watermark.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify AI Image Upscaler' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify AI Image Upscaler' }],
   },
-  twitter: { card: 'summary_large_image', title: 'AI Image Upscaler   -   Free Online | QuickToolify', description: 'Upscale images 2x or 4x free. No pixelation, no signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'AI Image Upscaler   -   Free Online | QuickToolify', description: 'Upscale images 2x or 4x free. No pixelation, no signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -224,7 +224,7 @@ export default function AiImageUpscalerPage() {
             { question: 'Is there a file size limit?', answer: 'You can upload images up to 20MB. No limit on how many images you can upscale   –   unlimited, completely free.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

@@ -37,3 +37,25 @@ Thumbs.db
 
 # Sensitive docs — API keys, tokens, credentials (NEVER commit)
 docs-important/
+
+# ── Build / type cache (NEVER commit) ──
+*.tsbuildinfo
+
+# ── Duplicate / generator sub-projects (NEVER commit) ──
+auto-blog-ganrate-quicktoolify/
+
+# ── Cleanup / scratch scripts (kept out of repo) ──
+_cleanup.ps1
+tmp_page.html
+temp*.js
+fix-*.js
+fix_*.py
+check_pages.py
+generateBatch*Tools.js
+toolPlan.js
+validate-all-tools.js
+test-live-tools.js
+remove-redundant-tools.js
+apply-eeat-schemas.js
+build_check.txt
+free_providers.*

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: `${SITE}/logo/quicktoolify-logo.png`,
+        url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`,
         width: 1200,
         height: 630,
         alt: 'QuickToolify JPG to PNG Converter — Free Online Tool',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'JPG to PNG Converter — Free, Fast & Lossless | QuickToolify',
     description:
       'Convert JPEG to PNG free online. Lossless quality, transparent background support. No signup, no watermark.',
-    images: [`${SITE}/logo/quicktoolify-logo.png`],
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   alternates: { canonical: TOOL },
   robots: {
@@ -481,7 +481,7 @@ export default function JpgToPngPage() {
 
         {/* -- CTA BANNER -- */}
         <CTABanner
-          title="Explore 211+ Free AI-Powered Tools"
+          title="Explore 240+ Free AI-Powered Tools"
           subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges — just instant results."
           ctaText="Explore All Free Tools"
           ctaHref="/"

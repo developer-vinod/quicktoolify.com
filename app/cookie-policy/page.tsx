@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Cookie Policy — QuickToolify',
     description: 'Learn about the minimal cookies QuickToolify uses to keep our tools free.',
     type: 'website', url: `${SITE}/cookie-policy`, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'Cookie Policy' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Cookie Policy' }],
   },
   robots: { index: true, follow: true },
 }

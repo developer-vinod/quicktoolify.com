@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify SQL Formatter' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify SQL Formatter' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'SQL Formatter   -   Format SQL Online Free | QuickToolify',
     description: 'Format SQL queries with proper indentation and keyword highlighting. Free, no signup.',
-    images: [`${SITE}/logo/quicktoolify-logo.png`],
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -229,7 +229,7 @@ export default function SqlFormatterPage() {
         />
 
         <CTABanner
-          title="Explore 211+ Free Developer & AI Tools"
+          title="Explore 240+ Free Developer & AI Tools"
           subtitle="JSON formatter, JWT decoder, image tools, PDF tools and more. No account, instant results."
           ctaText="Explore All Free Tools"
           ctaHref="/"

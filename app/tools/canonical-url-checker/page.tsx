@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Canonical URL Checker Free Online — Check Canonical Tags | QuickToolify',
     description: 'Check canonical URL tags free. Find canonical issues instantly — no signup, 100% free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Canonical URL Checker Free | QuickToolify', description: 'Check canonical tags free. No signup required.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Canonical URL Checker Free | QuickToolify', description: 'Check canonical tags free. No signup required.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -184,7 +184,7 @@ export default function CanonicalUrlCheckerPage() {
             { question: 'Should I use canonical or 301 redirect?', answer: 'Use 301 redirect when permanently redirecting users. Use canonical when the original URL should remain accessible but search engines should prefer the canonical version.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered SEO Tools" subtitle="Canonical checker, sitemap generator, meta tag analyzer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered SEO Tools" subtitle="Canonical checker, sitemap generator, meta tag analyzer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

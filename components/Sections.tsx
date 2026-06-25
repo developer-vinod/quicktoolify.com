@@ -1,5 +1,6 @@
 "use client";
 import { NativeBanner } from './AdSlots';
+import Image from 'next/image';
 import { categories } from '@/lib/categories';
 
 // deduplicate categories by slug (categories.ts may contain duplicates)
@@ -25,7 +26,7 @@ export default function Sections() {
             <div className="ct-header">
               <div className="ct-col ct-feat-col"><span className="ct-feat-title">Features</span></div>
               <div className="ct-col ct-us">
-                <img src="/logo/logo-icon-with background.png" alt="QuickToolify" className="ct-logo-img" />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="ct-logo-img" width={32} height={32} />
                 <span className="ct-brand-name"><span style={{color:'#0f172a'}}>Quick</span><span style={{color:'#7c3aed'}}>Toolify</span></span>
               </div>
               <div className="ct-col ct-other">
@@ -327,7 +328,7 @@ export default function Sections() {
             <div className="aio-app-card">
               {/* App header */}
               <div className="aio-app-header">
-                <img src="/logo/logo-icon-with background.png" alt="QuickToolify" className="aio-app-logo" />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="aio-app-logo" width={32} height={32} />
                 <span className="aio-app-brand"><span style={{color:'#0f172a'}}>Quick</span><span style={{color:'#7c3aed'}}>Toolify</span></span>
               </div>
               {/* Search */}

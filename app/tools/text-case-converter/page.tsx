@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Text Case Converter   -   Free Online | QuickToolify',
     description: 'Convert to uppercase, lowercase, title case, camelCase, snake_case & 8 more formats. Free, no signup.',
     url: TOOL_URL, siteName: 'QuickToolify', type: 'website',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image', title: 'Text Case Converter Free | QuickToolify', description: 'Convert text case instantly   –   12 formats. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },

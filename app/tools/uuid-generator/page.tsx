@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify UUID Generator' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify UUID Generator' }],
   },
-  twitter: { card: 'summary_large_image', title: 'UUID Generator   -   Free Online | QuickToolify', description: 'Generate UUID v4, v1 instantly. Bulk up to 100. No signup.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'UUID Generator   -   Free Online | QuickToolify', description: 'Generate UUID v4, v1 instantly. Bulk up to 100. No signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -118,7 +118,7 @@ export default function UuidGeneratorPage() {
           { question: 'Is UUID generation secure?', answer: 'Yes. UUID v4 uses the browser crypto.getRandomValues API which is cryptographically secure.' },
           { question: 'Can I use UUID as a database primary key?', answer: 'Yes. UUIDs are widely used as primary keys in distributed systems. PostgreSQL has gen_random_uuid(), MySQL has UUID(), and most ORMs support UUID primary keys.' },
         ]} />
-        <CTABanner title="Explore 211+ Free Developer & AI Tools" subtitle="UUID generator, JSON formatter, JWT decoder and 200+ more tools. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Developer & AI Tools" subtitle="UUID generator, JSON formatter, JWT decoder and 200+ more tools. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

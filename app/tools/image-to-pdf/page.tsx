@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     title: 'Image to PDF Converter — JPG to PDF Free Online | QuickToolify',
     description: 'Convert JPG, PNG, WebP images to PDF instantly. Full resolution, no signup, no watermark. 100% free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Image to PDF' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify Image to PDF' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Image to PDF — JPG to PDF Free | QuickToolify', description: 'Convert JPG, PNG to PDF free. No signup, no watermark. Full resolution.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Image to PDF — JPG to PDF Free | QuickToolify', description: 'Convert JPG, PNG to PDF free. No signup, no watermark. Full resolution.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -217,7 +217,7 @@ export default function ImageToPdfPage() {
             { question: 'Is it really free?', answer: 'Yes. 100% free, unlimited, no signup, no watermark. Unlike Smallpdf (2/day free), QuickToolify has no daily limits.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

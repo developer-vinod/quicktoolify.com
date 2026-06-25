@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'GraphQL Query Tester — Test GraphQL Free Online | QuickToolify',
     description: 'Test GraphQL queries free online. No signup, instant results. Best free GraphQL playground.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'GraphQL Query Tester — Free Online | QuickToolify', description: 'Test GraphQL queries free. No signup, instant results.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'GraphQL Query Tester — Free Online | QuickToolify', description: 'Test GraphQL queries free. No signup, instant results.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -199,7 +199,7 @@ export default function GraphqlTesterPage() {
             { question: 'Is the GraphQL Tester free to use?', answer: 'Completely free with no usage limits, no signup and no watermark. Test unlimited GraphQL queries forever at no cost.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free Developer & AI Tools" subtitle="GraphQL tester, JSON formatter, JWT decoder, SQL formatter and more. No signup required." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Developer & AI Tools" subtitle="GraphQL tester, JSON formatter, JWT decoder, SQL formatter and more. No signup required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

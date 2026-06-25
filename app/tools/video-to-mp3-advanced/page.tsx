@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Video to MP3 Converter Advanced — Extract, Trim & Convert Free',
     description: 'Extract audio from video with trim controls and quality options. Free, no watermark, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'Video to MP3 Advanced' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Video to MP3 Advanced' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Video to MP3 Advanced — Free Online', description: 'Extract audio from video with trim and quality options. Free.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Video to MP3 Advanced — Free Online', description: 'Extract audio from video with trim and quality options. Free.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

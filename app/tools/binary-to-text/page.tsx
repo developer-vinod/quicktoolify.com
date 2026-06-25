@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: 'Binary to Text Converter   -   Decode Binary Code Free On... | QuickToolify',
   description: 'Convert binary code to text or text to binary instantly. Free online binary translator. Enter 0s and 1s to decode. No signup, instant results.',
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Binary to Text Converter Free | QuickToolify', description: 'Convert binary to text or text to binary instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'Binary to Text Converter Free | QuickToolify', description: 'Convert binary to text or text to binary instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Binary to Text Converter Free | QuickToolify', description: 'Convert binary code to text instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };

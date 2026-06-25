@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     title: 'WebP Converter   -   Convert WebP to JPG/PNG Free Online',
     description: 'Convert WebP to JPG, PNG or JPG/PNG to WebP. 25-34% smaller files. Free, instant, no signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify WebP Converter' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify WebP Converter' }],
   },
-  twitter: { card: 'summary_large_image', title: 'WebP Converter   -   Free Online | QuickToolify', description: 'Convert WebP to JPG, PNG or JPG/PNG to WebP free. Instant, no signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'WebP Converter   -   Free Online | QuickToolify', description: 'Convert WebP to JPG, PNG or JPG/PNG to WebP free. Instant, no signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -221,7 +221,7 @@ export default function WebpConverterPage() {
             { question: 'Are my images uploaded to your server?', answer: 'No. All conversion runs in your browser. Your images never leave your device   –   100% private, GDPR compliant.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

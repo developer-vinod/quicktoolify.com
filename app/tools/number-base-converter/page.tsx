@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Number Base Converter — Binary, Decimal, Hex, Octal Free',
     description: 'Convert between decimal, binary, octal, and hexadecimal instantly. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'Number Base Converter' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Number Base Converter' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Number Base Converter — Free Online', description: 'Convert binary, decimal, hex, octal instantly. Free, no signup.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Number Base Converter — Free Online', description: 'Convert binary, decimal, hex, octal instantly. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

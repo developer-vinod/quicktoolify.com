@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'PDF to Excel Converter   -   Convert PDF to Excel Free | QuickToolify',
     description: 'Convert PDF tables to Excel spreadsheet free. No signup, no watermark.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF to Excel   -   Free Online | QuickToolify', description: 'Convert PDF to Excel free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PDF to Excel   -   Free Online | QuickToolify', description: 'Convert PDF to Excel free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }
@@ -143,7 +143,7 @@ export default function PdfToExcelPage() {
             { question: 'What is the maximum file size?', answer: 'You can upload PDFs up to 50MB. Unlimited conversions, completely free.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

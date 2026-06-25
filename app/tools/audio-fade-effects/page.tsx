@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Audio Fade In Out Effects — Add Fade to Audio Free Online | QuickToolify',
     description: 'Add professional fade in and fade out effects to audio files. Free, no signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Audio Fade Effects Free | QuickToolify', description: 'Add fade in and fade out to audio files. Free, no signup.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Audio Fade Effects Free | QuickToolify', description: 'Add fade in and fade out to audio files. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -187,7 +187,7 @@ export default function AudioFadeEffectsPage() {
             { question: 'Is the fade effects tool free?', answer: 'Yes, completely free. No signup, no watermark, no limits on usage.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Audio tools, image tools, developer tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Audio tools, image tools, developer tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

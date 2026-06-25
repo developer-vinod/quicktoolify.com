@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'PDF to Image Converter — Convert PDF to JPG/PNG Free | QuickToolify',
     description: 'Convert PDF pages to high-quality JPG or PNG images free. No signup, no watermark, instant download.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF to Image — Convert PDF to JPG Free | QuickToolify', description: 'Convert PDF to JPG/PNG free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PDF to Image — Convert PDF to JPG Free | QuickToolify', description: 'Convert PDF to JPG/PNG free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -187,7 +187,7 @@ export default function PdfToImagePage() {
             { question: 'Can I convert password-protected PDFs to images?', answer: 'You need to unlock the PDF first using our Unlock PDF tool, then convert to images.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="PDF tools, image tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

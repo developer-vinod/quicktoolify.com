@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'MP3 Cutter Online Free — Trim & Cut MP3, Make Ringtones',
     description: 'Cut and trim MP3 files online. Preview and download instantly. Free, no signup, no watermark.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'MP3 Cutter Online' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'MP3 Cutter Online' }],
   },
-  twitter: { card: 'summary_large_image', title: 'MP3 Cutter Online Free', description: 'Trim and cut MP3 files instantly. Free, no signup.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'MP3 Cutter Online Free', description: 'Trim and cut MP3 files instantly. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

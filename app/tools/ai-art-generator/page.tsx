@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'AI Art Generator   -   Create Free AI Art Online | QuickToolify',
     description: 'Generate stunning AI art from text. 12 art styles including oil painting, watercolor, anime. Free, no signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify AI Art Generator' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify AI Art Generator' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Free AI Art Generator | QuickToolify', description: 'Generate oil paintings, watercolor, anime art free. No signup, no watermark.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Free AI Art Generator | QuickToolify', description: 'Generate oil paintings, watercolor, anime art free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -135,7 +135,7 @@ export default function AiArtGeneratorPage() {
             { question: 'What makes a good art prompt?', answer: 'Be descriptive   –   subject, mood, atmosphere. E.g. "A stormy sea with lighthouse, dramatic lighting" + Oil Painting style.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

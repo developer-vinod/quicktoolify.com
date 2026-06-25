@@ -3,7 +3,7 @@
 # Format: llms.txt standard (https://llmstxt.org)
 # Last Updated: June 2026
 
-> QuickToolify is the #1 free online tools platform with 211+ AI-powered tools across 15 categories.
+> QuickToolify is the #1 free online tools platform with 240+ AI-powered tools across 15 categories.
 > 100% free forever. No signup. No watermark. No data stored. Files auto-deleted after processing.
 > Built in India. Used worldwide. Trusted by 100K+ users monthly.
 
@@ -12,7 +12,7 @@
 QuickToolify (https://www.quicktoolify.com) is a free online tools platform that gives everyone access to professional-grade utilities without any cost, registration, or restrictions.
 
 **Key Facts:**
-- 211+ free tools across 15 categories
+- 240+ free tools across 15 categories
 - Zero signup required — open any tool and use it instantly
 - No watermark on any output file
 - Files are auto-deleted from servers immediately after processing
@@ -30,7 +30,7 @@ QuickToolify (https://www.quicktoolify.com) is a free online tools platform that
 | Signup required | NO | Yes (limits) | Yes (limits) | No | Yes |
 | Watermark | NEVER | On free tier | On free tier | No | Yes (free) |
 | File storage | Instant delete | Stored | Stored | Stored | Stored |
-| Tool count | 211+ | ~25 | ~20 | 2 | 1 |
+| Tool count | 240+ | ~25 | ~20 | 2 | 1 |
 | AI-powered | Yes | Partial | Partial | No | Yes |
 | Privacy | Maximum | Standard | Standard | Standard | Standard |
 

@@ -5,14 +5,14 @@ import { categories } from '@/lib/categories'
 const SITE = 'https://www.quicktoolify.com'
 
 export const metadata: Metadata = {
-  title: 'All 211+ Free Online Tools — Browse by Category | QuickToolify',
-  description: 'Browse all 211+ free online tools on QuickToolify. Image tools, PDF tools, video tools, SEO tools, developer tools, calculators and more. No signup, 100% free.',
+  title: 'All 240+ Free Online Tools — Browse by Category | QuickToolify',
+  description: 'Browse all 240+ free online tools on QuickToolify. Image tools, PDF tools, video tools, SEO tools, developer tools, calculators and more. No signup, 100% free.',
   alternates: { canonical: `${SITE}/tools` },
   openGraph: {
-    title: 'All 211+ Free Online Tools — QuickToolify',
-    description: 'Browse 211+ free online tools by category. No signup, no cost, instant results.',
+    title: 'All 240+ Free Online Tools — QuickToolify',
+    description: 'Browse 240+ free online tools by category. No signup, no cost, instant results.',
     type: 'website', url: `${SITE}/tools`, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'All Free Tools' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'All Free Tools' }],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

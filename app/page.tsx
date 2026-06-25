@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify - Free Online Tools' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify - Free Online Tools' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'QuickToolify - Free Online Tools for AI, PDF, Image, SEO & Developers',
     description: '200+ free online tools for images, PDFs, SEO, developers, writing and converters. No signup required.',
-    images: [`${SITE}/logo/quicktoolify-logo.png`],
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
 };
 // Homepage-specific schema - category hubs and top valid tools

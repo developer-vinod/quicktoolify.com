@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     type: 'website',
     url: `${SITE}/contact`,
     siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'Contact QuickToolify' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Contact QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Contact QuickToolify',
     description: 'Get help and support. Email us or connect on LinkedIn.',
-    images: [`${SITE}/logo/quicktoolify-logo.png`],
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -204,7 +204,7 @@ export default function ContactPage() {
               </div>
               <div className="contact-founder-right">
                 <p className="contact-founder-msg">
-                  I built QuickToolify solo with the mission of making 211+ professional tools free for everyone.
+                  I built QuickToolify solo with the mission of making 240+ professional tools free for everyone.
                   I personally read every email and message — your feedback directly shapes what gets built next.
                 </p>
                 <div className="contact-founder-links">
@@ -272,8 +272,8 @@ export default function ContactPage() {
           <div className="contact-container">
             <p className="contact-bottom-flag">🇮🇳 Made in India with ❤️ for the world</p>
             <h2 className="contact-bottom-title">While you&apos;re here — try our free tools</h2>
-            <p className="contact-bottom-sub">211+ free tools, no signup, no cost. Always.</p>
-            <Link href="/" className="contact-bottom-btn">Browse All 211+ Free Tools →</Link>
+            <p className="contact-bottom-sub">240+ free tools, no signup, no cost. Always.</p>
+            <Link href="/" className="contact-bottom-btn">Browse All 240+ Free Tools →</Link>
           </div>
         </section>
 

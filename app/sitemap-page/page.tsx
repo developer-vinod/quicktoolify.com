@@ -5,20 +5,20 @@ import { categories } from '@/lib/categories'
 const SITE = 'https://www.quicktoolify.com'
 
 export const metadata: Metadata = {
-  title: 'Sitemap — All 211+ Free Tools | QuickToolify',
-  description: 'Complete sitemap of QuickToolify. Browse all 211+ free online tools organized by category. Find the exact tool you need instantly.',
+  title: 'Sitemap — All 240+ Free Tools | QuickToolify',
+  description: 'Complete sitemap of QuickToolify. Browse all 240+ free online tools organized by category. Find the exact tool you need instantly.',
   alternates: { canonical: `${SITE}/sitemap-page` },
   openGraph: {
-    title: 'Sitemap — All 211+ Free Tools | QuickToolify',
-    description: 'Browse all 211+ free tools organized by category.',
+    title: 'Sitemap — All 240+ Free Tools | QuickToolify',
+    description: 'Browse all 240+ free tools organized by category.',
     type: 'website', url: `${SITE}/sitemap-page`, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Sitemap' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify Sitemap' }],
   },
   robots: { index: true, follow: true },
 }
 
 const staticPages = [
-  { name: 'Homepage', url: '/', desc: '211+ free AI-powered tools' },
+  { name: 'Homepage', url: '/', desc: '240+ free AI-powered tools' },
   { name: 'About Us', url: '/about', desc: 'Our story, founder, and mission' },
   { name: 'Contact', url: '/contact', desc: 'Get help or give feedback' },
   { name: 'FAQ', url: '/faq', desc: 'Frequently asked questions' },

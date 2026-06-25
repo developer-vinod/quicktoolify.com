@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: 'FAQ — Frequently Asked Questions | QuickToolify',
     description: 'Everything you need to know about QuickToolify — free tools, privacy, and more.',
     type: 'website', url: `${SITE}/faq`, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'FAQ QuickToolify' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'FAQ QuickToolify' }],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -23,7 +23,7 @@ const faqSchema = {
     { '@type': 'Question', name: 'Is QuickToolify really free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Every single tool on QuickToolify is 100% free to use — forever. No subscriptions, no hidden charges, no premium tiers. We sustain through non-intrusive advertisements.' } },
     { '@type': 'Question', name: 'Do I need to create an account?', acceptedAnswer: { '@type': 'Answer', text: 'No account is required. Open any tool, use it instantly, and leave. No signup, no email, no password.' } },
     { '@type': 'Question', name: 'Are my uploaded files safe and private?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Most tools process files entirely in your browser — files never leave your device. For server-side tools, files are automatically deleted immediately after processing.' } },
-    { '@type': 'Question', name: 'How many tools does QuickToolify have?', acceptedAnswer: { '@type': 'Answer', text: 'QuickToolify has 211+ free tools across 15 categories including PDF, Image, Video, Audio, SEO, Developer tools, Calculators, and more.' } },
+    { '@type': 'Question', name: 'How many tools does QuickToolify have?', acceptedAnswer: { '@type': 'Answer', text: 'QuickToolify has 240+ free tools across 15 categories including PDF, Image, Video, Audio, SEO, Developer tools, Calculators, and more.' } },
     { '@type': 'Question', name: 'Is there a watermark on output files?', acceptedAnswer: { '@type': 'Answer', text: 'No. QuickToolify never adds a watermark to any file you process or download. Your output is completely clean.' } },
     { '@type': 'Question', name: 'What browsers does QuickToolify support?', acceptedAnswer: { '@type': 'Answer', text: 'QuickToolify works on all modern browsers including Chrome, Firefox, Edge, Safari, and Opera — on both desktop and mobile.' } },
   ],
@@ -36,7 +36,7 @@ const categories = [
       { q: 'Is QuickToolify really free?', a: 'Yes — every tool is 100% free forever. No subscriptions, no hidden charges, no premium tiers. We sustain through non-intrusive ads.' },
       { q: 'Do I need to create an account?', a: 'No. Open any tool and use it instantly. No signup, no email, no password required — ever.' },
       { q: 'Is there a file size limit?', a: 'Most browser-based tools handle files up to 50–100MB. Some server-side tools may have specific limits shown on the tool page.' },
-      { q: 'How many tools does QuickToolify have?', a: 'QuickToolify has 211+ free tools across 15 categories: PDF, Image, Video, Audio, Text, SEO, Developer, Calculator, Security, File, and more.' },
+      { q: 'How many tools does QuickToolify have?', a: 'QuickToolify has 240+ free tools across 15 categories: PDF, Image, Video, Audio, Text, SEO, Developer, Calculator, Security, File, and more.' },
     ],
   },
   {

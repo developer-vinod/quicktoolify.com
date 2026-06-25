@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Generate XML Sitemap Online Free — Sitemap Generator | QuickToolify',
     description: 'Generate XML sitemap online free. Create sitemap.xml instantly — no signup, 100% free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'XML Sitemap Generator Free Online | QuickToolify', description: 'Generate XML sitemap free. No signup required.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'XML Sitemap Generator Free Online | QuickToolify', description: 'Generate XML sitemap free. No signup required.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -184,7 +184,7 @@ export default function GenerateSitemapOnlinePage() {
             { question: 'Does a sitemap improve Google rankings?', answer: 'A sitemap ensures all pages are indexed. Unindexed pages cannot rank. For new or large sites, a sitemap is essential for SEO.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered SEO Tools" subtitle="Sitemap generator, robots.txt, meta tag analyzer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered SEO Tools" subtitle="Sitemap generator, robots.txt, meta tag analyzer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

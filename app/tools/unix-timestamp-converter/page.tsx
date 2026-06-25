@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: 'Convert Unix timestamp to human-readable date/time instantly. Also convert date to timestamp. ISO, UTC, local formats. Live current timestamp. Free, no...',
   keywords: 'unix timestamp converter, timestamp to date, convert unix timestamp, epoch converter, timestamp converter online, unix time converter',
   alternates: { canonical: TOOL },
-  openGraph: { title: 'Unix Timestamp Converter Free | QuickToolify', description: 'Convert Unix timestamp to date or date to timestamp. ISO, UTC, local formats. Live current timestamp.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'Unix Timestamp Converter Free | QuickToolify', description: 'Convert Unix timestamp to date or date to timestamp. ISO, UTC, local formats. Live current timestamp.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Unix Timestamp Converter Free | QuickToolify', description: 'Convert Unix timestamps to dates instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -67,7 +67,7 @@ export default function UnixTimestampPage() {
         <SimpleAdSlots position="middle" />
         <FAQ title="Unix Timestamp Converter   –   FAQ" faqs={faqs} />
         <RelatedTools title="More Free Date & Developer Tools" tools={[{ name: 'JSON Formatter', description: 'Format and validate JSON online free', slug: 'json-formatter' }, { name: 'Base64 Encoder/Decoder', description: 'Encode and decode Base64 strings', slug: 'base64-encoder' }, { name: 'Random Number Generator', description: 'Generate random numbers instantly', slug: 'random-number-generator' }, { name: 'Hash Generator', description: 'Generate MD5, SHA-256 hashes', slug: 'hash-generator' }, { name: 'UUID Generator', description: 'Generate unique UUIDs', slug: 'uuid-generator' }, { name: 'URL Encoder/Decoder', description: 'Encode and decode URLs', slug: 'url-encoder' }]} />
-        <CTABanner title="Explore 211+ Free Developer & Time Tools" subtitle="Timestamp converter, JSON formatter, UUID generator and 200+ more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Developer & Time Tools" subtitle="Timestamp converter, JSON formatter, UUID generator and 200+ more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   );

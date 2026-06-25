@@ -269,7 +269,7 @@ export default function ResultPage() {
             </div>
             <div className="result-cta-text">
               <h2>Your Productivity, Supercharged! ⚡</h2>
-              <p>Explore 211+ AI-powered tools to simplify your work.</p>
+              <p>Explore 240+ AI-powered tools to simplify your work.</p>
             </div>
             <Link href="/" className="result-cta-btn">Explore All Tools →</Link>
           </div>

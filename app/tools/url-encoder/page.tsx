@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify URL Encoder Decoder' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify URL Encoder Decoder' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'URL Encoder & Decoder   -   Free Online | QuickToolify',
     description: 'Encode & decode URLs free. Percent-encode special characters instantly. No signup.',
-    images: [`${SITE}/logo/quicktoolify-logo.png`],
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -227,7 +227,7 @@ export default function UrlEncoderPage() {
         />
 
         <CTABanner
-          title="Explore 211+ Free Developer & AI Tools"
+          title="Explore 240+ Free Developer & AI Tools"
           subtitle="URL encoder, JSON formatter, JWT decoder, image tools, PDF tools and more. No account needed."
           ctaText="Explore All Free Tools"
           ctaHref="/"

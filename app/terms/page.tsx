@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE}/terms` },
   openGraph: {
     title: 'Terms of Service — QuickToolify',
-    description: 'Terms of Service for QuickToolify — 211+ free online tools platform.',
+    description: 'Terms of Service for QuickToolify — 240+ free online tools platform.',
     type: 'website', url: `${SITE}/terms`, siteName: 'QuickToolify',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'Terms of Service' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Terms of Service' }],
   },
   robots: { index: true, follow: true },
 }
@@ -26,7 +26,7 @@ These terms apply to all users of the platform, including visitors, registered u
   },
   {
     title: '2. Description of Service',
-    content: `QuickToolify provides 211+ free online tools across categories including PDF, Image, Video, Audio, SEO, Developer, and more. All tools are provided free of charge with no registration required.
+    content: `QuickToolify provides 240+ free online tools across categories including PDF, Image, Video, Audio, SEO, Developer, and more. All tools are provided free of charge with no registration required.
 
 We reserve the right to modify, suspend, or discontinue any tool or service at any time without prior notice.`,
   },

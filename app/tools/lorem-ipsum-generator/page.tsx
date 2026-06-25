@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: 'Lorem Ipsum Generator   -   Free Placeholder Text Online',
   description: 'Generate lorem ipsum placeholder text instantly. Choose paragraphs, sentences, words or bytes. Classic lorem ipsum start option. Free, no signup.',
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Lorem Ipsum Generator Free | QuickToolify', description: 'Generate lorem ipsum placeholder text   –   paragraphs, sentences or words. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'Lorem Ipsum Generator Free | QuickToolify', description: 'Generate lorem ipsum placeholder text   –   paragraphs, sentences or words. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Lorem Ipsum Generator Free | QuickToolify', description: 'Generate placeholder lorem ipsum text instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };

@@ -2,6 +2,18 @@
   "functions": {
     "app/api/remove-background/route.ts": {
       "maxDuration": 60
+    },
+    "app/api/blog-generate/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/blog-cron/route.ts": {
+      "maxDuration": 60
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/blog-cron",
+      "schedule": "0 8 * * *"
+    }
+  ]
 }

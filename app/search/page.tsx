@@ -54,7 +54,7 @@ export default function SearchPage({ searchParams }: SearchPageProps) {
           <p className="search-label">Search QuickToolify</p>
           <h1 className="search-title">Find the right tool in seconds</h1>
           <p className="search-subtitle">
-            Search across 211+ free tools by name, category, keyword or purpose.
+            Search across 240+ free tools by name, category, keyword or purpose.
           </p>
         </div>
         <div className="search-query-box">

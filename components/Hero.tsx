@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 export default function Hero() {
   return (
     <>
@@ -213,7 +215,7 @@ export default function Hero() {
               <div className="orb-ring or-2" />
               <div className="orb-ring or-1" />
               <div className="orb-float">
-                <img src="/logo/logo-icon-with background.png" alt="QuickToolify" className="orb-img" />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="orb-img" width={120} height={120} priority />
               </div>
             </div>
 

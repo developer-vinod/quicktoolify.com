@@ -25,13 +25,13 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Image Compressor' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify Image Compressor' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Image Compressor   -   Compress Images Online Free | QuickToolify',
     description: 'Reduce JPG, PNG, WebP size up to 90% instantly. No quality loss. No signup, no watermark. 100% free.',
-    images: [`${SITE}/logo/quicktoolify-logo.png`],
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -261,7 +261,7 @@ export default function ImageCompressorPage() {
         />
 
         <CTABanner
-          title="Explore 211+ Free AI-Powered Tools"
+          title="Explore 240+ Free AI-Powered Tools"
           subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges   –   just instant results."
           ctaText="Explore All Free Tools"
           ctaHref="/"

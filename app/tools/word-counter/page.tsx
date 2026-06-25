@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Word Counter   -   Count Words & Characters Free Online',
     description: 'Count words, characters, sentences & reading time instantly. Free, no signup.',
     url: TOOL_URL, siteName: 'QuickToolify', type: 'website',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image', title: 'Word Counter Free Online | QuickToolify', description: 'Count words, characters, sentences instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },

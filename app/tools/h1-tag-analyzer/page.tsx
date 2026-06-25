@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'H1 Tag Analyzer — Check H1 Tags for SEO Free Online | QuickToolify',
     description: 'Find missing, duplicate or multiple H1 tags on any page. Fix heading SEO issues. Free, no signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'H1 Tag Analyzer — Check H1 SEO Free | QuickToolify', description: 'Analyze H1 tags. Find missing and duplicate H1s. Free, instant.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'H1 Tag Analyzer — Check H1 SEO Free | QuickToolify', description: 'Analyze H1 tags. Find missing and duplicate H1s. Free, instant.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -187,7 +187,7 @@ export default function H1TagAnalyzerPage() {
             { question: 'Is the H1 analyzer free?', answer: 'Yes, 100% free. No signup, no daily limits. Analyze as many URLs as you need.' },
           ]}
         />
-        <CTABanner title="Explore 211+ Free AI-Powered Tools" subtitle="SEO tools, image tools, developer tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="SEO tools, image tools, developer tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

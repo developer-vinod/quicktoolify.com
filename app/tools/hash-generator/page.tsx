@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Hash Generator   -   MD5, SHA-1, SHA-256, SHA-512 Free Online',
     description: 'Generate MD5, SHA-1, SHA-256 and SHA-512 hashes instantly. 100% browser-based, no signup, completely free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `${SITE}/logo/quicktoolify-logo.png`, width: 1200, height: 630, alt: 'QuickToolify Hash Generator' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify Hash Generator' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Hash Generator   -   MD5, SHA-256 Free | QuickToolify', description: 'Generate MD5, SHA-1, SHA-256, SHA-512 hashes free. Real-time results.', images: [`${SITE}/logo/quicktoolify-logo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Hash Generator   -   MD5, SHA-256 Free | QuickToolify', description: 'Generate MD5, SHA-1, SHA-256, SHA-512 hashes free. Real-time results.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -138,7 +138,7 @@ export default function HashGeneratorPage() {
           { question: 'Why does SHA-512 have 128 characters?', answer: 'SHA-512 produces a 512-bit (64-byte) hash. When encoded as hexadecimal (2 chars per byte), it is 128 characters long.' },
           { question: 'How to verify file integrity?', answer: 'Hash the file content and compare with the publisher\'s checksum. If MD5/SHA-256 matches, the file is intact. If different, it may be corrupted or tampered.' },
         ]} />
-        <CTABanner title="Explore 211+ Free Developer & AI Tools" subtitle="Hash generator, JSON formatter, JWT decoder and 200+ more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Developer & AI Tools" subtitle="Hash generator, JSON formatter, JWT decoder and 200+ more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

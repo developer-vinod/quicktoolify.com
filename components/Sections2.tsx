@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Image from 'next/image';
 import { NativeBanner } from './AdSlots';
 
 const categories = [
@@ -67,11 +68,11 @@ export default function Sections2() {
             <div className="pd-card pd-card-hero">
               <div className="pd-best-value">BEST VALUE</div>
               <div className="pd-hero-brand">
-                <img src="/logo/logo-icon-with background.png" alt="" className="pd-logo" />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="" className="pd-logo" width={32} height={32} />
                 <span>QuickToolify</span>
               </div>
               <ul className="pd-list pd-list-check">
-                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 211+ Free Forever AI Tools</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 240+ Free Forever AI Tools</li>
                 <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 14+ Powerful Categories</li>
                 <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free Forever — No Signup Ever</li>
                 <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Instant Results, No Limits</li>
@@ -103,7 +104,7 @@ export default function Sections2() {
       <section className="cats-section">
         <div className="container">
           <h2 className="cats-heading">
-            211+ Free Forever Tools Across <span className="sec-purple">14 Categories</span>
+            240+ Free Forever Tools Across <span className="sec-purple">14 Categories</span>
           </h2>
           <p className="cats-sub">Powerful AI tools for every need. All 100% free forever — no signup, no watermark.</p>
 
@@ -128,7 +129,7 @@ export default function Sections2() {
           {/* Stats strip */}
           <div className="cats-stats">
             {[
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, val: '211+', lbl: 'AI-Powered Tools' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, val: '240+', lbl: 'AI-Powered Tools' },
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>, val: '14+', lbl: 'Powerful Categories' },
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>, val: '1M+', lbl: 'Happy Users' },
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, val: '99%', lbl: 'Satisfaction Rate' },
