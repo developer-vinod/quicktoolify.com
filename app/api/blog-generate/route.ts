@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateAndSave } from '@/lib/blog-generator'
-import { publishToAll } from '@/lib/blog-publisher'
+import { publishToAll, type PublishResult } from '@/lib/blog-publisher'
 
 // Secure this endpoint with CRON_SECRET
 function isAuthorized(req: NextRequest): boolean {
@@ -27,12 +27,12 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. Publish to all platforms
-    let publishResults = []
+    let publishResults: PublishResult[] = []
     if (shouldPublish) {
       publishResults = await publishToAll(result.post)
     }
 
-    const published = publishResults.filter((r: { success: boolean }) => r.success).length
+    const published = publishResults.filter(r => r.success).length
 
     return NextResponse.json({
       success: true,

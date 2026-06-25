@@ -227,7 +227,9 @@ Output ONLY valid JSON. No markdown outside JSON.
   })
 
   const raw = response.choices[0]?.message?.content || ''
-  let parsed: Partial<BlogPost>
+  // AI returns camelCase keys (seoTitle/seoDescription); BlogPost uses snake_case,
+  // so type parsed loosely to accept both forms.
+  let parsed: Partial<BlogPost> & Record<string, unknown>
 
   try {
     parsed = JSON.parse(raw)
@@ -253,8 +255,8 @@ Output ONLY valid JSON. No markdown outside JSON.
     category: parsed.category || category,
     reading_time: readingTime,
     published_at: new Date().toISOString(),
-    seo_title: parsed.seoTitle || parsed.title || '',
-    seo_description: parsed.seoDescription || parsed.excerpt || '',
+    seo_title: (parsed.seoTitle as string) || parsed.title || '',
+    seo_description: (parsed.seoDescription as string) || parsed.excerpt || '',
     featured_image: getFeaturedImage(selectedTopic),
     viral_keywords: relevantKeywords,
   }
