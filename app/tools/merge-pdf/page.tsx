@@ -14,16 +14,30 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/merge-pdf`
 
 export const metadata: Metadata = {
-  title: 'Merge PDF — Combine PDF Files Online Free | QuickToolify',
-  description: 'Merge multiple PDF files into one online FREE. Combine PDF pages instantly — no signup, no watermark, 100% free. Best free PDF merger. Unlimited merges. Better than Smallpdf & ILovePDF.',
-  keywords: 'merge pdf, combine pdf, merge pdf files online free, pdf merger free, merge pdf online no signup, combine pdf files free, merge multiple pdf, join pdf files free, pdf merge tool, merge pdf without watermark, best free pdf merger, combine pdf pages free online',
+  title: 'Merge PDF - Combine PDF Files Online Free | QuickToolify',
+  description: '✅ Merge PDF Free Online: Combine multiple PDF files into one instantly. No signup, no watermark, 100% free forever. Unlimited merges. Better than Smallpdf & ILovePDF.',
+  keywords: [
+    'merge pdf',
+    'combine pdf',
+    'merge pdf files online free',
+    'pdf merger free',
+    'merge pdf online no signup',
+    'combine pdf files free',
+    'merge multiple pdf',
+    'join pdf files free',
+    'pdf merge tool',
+    'merge pdf without watermark',
+    'best free pdf merger',
+    'combine pdf pages free online',
+    'quicktoolify merge pdf'
+  ].join(', '),
   openGraph: {
-    title: 'Merge PDF — Combine PDF Files Online Free | QuickToolify',
-    description: 'Merge multiple PDFs into one instantly. Free, no signup, no watermark. Unlimited merges.',
+    title: 'Merge PDF - Combine PDF Files Online Free | QuickToolify',
+    description: '✅ Merge multiple PDFs into one instantly. Free, no signup, no watermark. Unlimited merges.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Merge PDF - Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Merge PDF — Combine PDFs Free | QuickToolify', description: 'Merge PDF files online free. No signup, no watermark. Unlimited.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Merge PDF - Combine PDFs Free | QuickToolify', description: '✅ Merge PDF files online free. No signup, no watermark. Unlimited.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }

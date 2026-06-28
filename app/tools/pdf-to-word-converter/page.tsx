@@ -14,16 +14,29 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/pdf-to-word-converter`
 
 export const metadata: Metadata = {
-  title: 'PDF to Word Converter — Convert PDF to DOCX Free Online | QuickToolify',
-  description: 'Convert PDF to Word online FREE. Convert PDF to editable DOCX instantly — no signup, no watermark, 100% free. Best free PDF to Word converter. Preserves formatting.',
-  keywords: 'pdf to word, convert pdf to word, pdf to docx, pdf to word free, pdf to word online, convert pdf to docx free, pdf to word converter free, pdf to doc online free, pdf to word no signup, pdf to word without watermark, pdf to editable word free',
+  title: 'PDF to Word Converter - Convert PDF to DOCX Free Online | QuickToolify',
+  description: '✅ PDF to Word Free Online: Convert PDF to editable DOCX with formatting preserved. No signup, no watermark, 100% free forever. Best free PDF to Word converter.',
+  keywords: [
+    'pdf to word',
+    'convert pdf to word',
+    'pdf to docx',
+    'pdf to word free',
+    'pdf to word online',
+    'convert pdf to docx free',
+    'pdf to word converter free',
+    'pdf to doc online free',
+    'pdf to word no signup',
+    'pdf to word without watermark',
+    'pdf to editable word free',
+    'quicktoolify pdf to word'
+  ].join(', '),
   openGraph: {
-    title: 'PDF to Word Converter — Convert PDF to DOCX Free Online | QuickToolify',
-    description: 'Convert PDF to editable Word DOCX free. No signup, no watermark. Formatting preserved.',
+    title: 'PDF to Word Converter - Convert PDF to DOCX Free Online | QuickToolify',
+    description: '✅ Convert PDF to editable Word DOCX free. No signup, no watermark. Formatting preserved.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'PDF to Word Converter - Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF to Word — Convert PDF to DOCX Free | QuickToolify', description: 'Convert PDF to Word free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PDF to Word - Convert PDF to DOCX Free | QuickToolify', description: '✅ Convert PDF to Word free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

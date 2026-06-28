@@ -14,16 +14,32 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/pdf-compressor`
 
 export const metadata: Metadata = {
-  title: 'PDF Compressor — Compress PDF File Size Free Online | QuickToolify',
-  description: 'Compress PDF file size online FREE without losing quality. Reduce PDF size instantly — no signup, no watermark, 100% free. Best free PDF compressor. Better than Smallpdf & ILovePDF.',
-  keywords: 'compress pdf, pdf compressor, reduce pdf size, compress pdf online free, pdf compressor free, reduce pdf file size, compress pdf without losing quality, shrink pdf free, pdf size reducer, compress pdf to 1mb, compress pdf to 200kb, compress pdf online no signup, best free pdf compressor, pdf compressor smallpdf alternative',
+  title: 'PDF Compressor - Compress PDF File Size Free Online | QuickToolify',
+  description: '✅ PDF Compressor Free Online: Compress PDF file size without losing quality. Reduce PDF to 1MB, 200KB or smaller. No signup, no watermark, 100% free forever. Better than Smallpdf & ILovePDF.',
+  keywords: [
+    'compress pdf',
+    'pdf compressor',
+    'reduce pdf size',
+    'compress pdf online free',
+    'pdf compressor free',
+    'reduce pdf file size',
+    'compress pdf without losing quality',
+    'shrink pdf free',
+    'pdf size reducer',
+    'compress pdf to 1mb',
+    'compress pdf to 200kb',
+    'compress pdf online no signup',
+    'best free pdf compressor',
+    'pdf compressor smallpdf alternative',
+    'quicktoolify pdf compressor'
+  ].join(', '),
   openGraph: {
-    title: 'PDF Compressor — Compress PDF File Size Free Online | QuickToolify',
-    description: 'Compress PDF size online free. No signup, no watermark. Unlimited compressions. Better than Smallpdf.',
+    title: 'PDF Compressor - Compress PDF File Size Free Online | QuickToolify',
+    description: '✅ Compress PDF size online free. No signup, no watermark. Unlimited compressions. Better than Smallpdf.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'PDF Compressor - Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF Compressor — Compress PDF Free | QuickToolify', description: 'Reduce PDF file size free. No signup, no watermark. Unlimited.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PDF Compressor - Compress PDF Free | QuickToolify', description: '✅ Reduce PDF file size free. No signup, no watermark. Unlimited.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }
