@@ -21,19 +21,24 @@ export default function StickySkyscraper() {
       if (!el || loadedRef.current) return
       loadedRef.current = true
 
-      // Each ad slot needs its own atOptions set immediately before invoke.js
+      // Use the components from AdSlots to avoid conflicts
       const provider = getProvider('160x600')
       if (!provider) return
 
+      // Create a unique namespace for each ad to avoid conflicts
+      const uniqueVar = `atOptions_${side}`
+      
       const inline = document.createElement('script')
       inline.textContent = `
-        window.atOptions = {
+        window.${uniqueVar} = {
           'key': '${provider.key}',
           'format': 'iframe',
           'height': ${provider.height},
           'width': ${provider.width},
           'params': {}
         };
+        // Temporarily set window.atOptions for the script load
+        window.atOptions = window.${uniqueVar};
       `
       el.appendChild(inline)
 
@@ -60,8 +65,8 @@ export default function StickySkyscraper() {
     // Small delay so page layout is settled before injecting
     const t = setTimeout(() => {
       inject(leftRef.current,  leftLoaded,  'left')
-      // Right ads need staggered offsets so they don't race for atOptions
-      setTimeout(() => inject(rightRef.current, rightLoaded, 'right'), 300)
+      // Inject right ad with a longer delay to ensure left is fully loaded first
+      setTimeout(() => inject(rightRef.current, rightLoaded, 'right'), 1000)
     }, 500)
 
     return () => { clearTimeout(t); window.removeEventListener('resize', updatePosition) }
@@ -69,11 +74,10 @@ export default function StickySkyscraper() {
 
   return (
     <>
-      <div className="sky-wrap sky-left" aria-hidden="true">
-        <p className="sky-label">Ad</p>
-        <div ref={leftRef} className="sky-container">
+      <div className="sticky-side-ad sticky-left-ad" aria-hidden="true">
+        <div ref={leftRef} style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center'}}>
           {(! (typeof window !== 'undefined' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
-            <div className="sky-placeholder" style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#64748b', borderRadius:8}}>
+            <div style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#94a3b8', borderRadius:8}}>
               <div style={{textAlign:'center'}}>
                 <div style={{fontWeight:600}}>Ad space</div>
                 <div style={{fontSize:12, color:'#94a3b8'}}>Enable ads for live creatives</div>
@@ -82,11 +86,10 @@ export default function StickySkyscraper() {
           )}
         </div>
       </div>
-      <div className="sky-wrap sky-right" aria-hidden="true">
-        <p className="sky-label">Ad</p>
-        <div ref={rightRef} className="sky-container">
+      <div className="sticky-side-ad sticky-right-ad" aria-hidden="true">
+        <div ref={rightRef} style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center'}}>
           {(! (typeof window !== 'undefined' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
-            <div className="sky-placeholder" style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#64748b', borderRadius:8}}>
+            <div style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#94a3b8', borderRadius:8}}>
               <div style={{textAlign:'center'}}>
                 <div style={{fontWeight:600}}>Ad space</div>
                 <div style={{fontSize:12, color:'#94a3b8'}}>Enable ads for live creatives</div>
