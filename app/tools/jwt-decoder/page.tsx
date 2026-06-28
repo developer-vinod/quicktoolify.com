@@ -14,16 +14,27 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/jwt-decoder`
 
 export const metadata: Metadata = {
-  title: 'JWT Decoder — Decode JWT Token Free Online | QuickToolify',
-  description: 'Decode JWT tokens online FREE. View JWT header, payload and signature instantly — no signup, 100% free. Best free JWT decoder and debugger tool.',
-  keywords: 'jwt decoder, decode jwt token, jwt debugger, jwt parser online, decode jwt online free, jwt token decoder, jwt payload viewer, jwt header decoder, json web token decoder',
+  title: 'JWT Decoder - Decode JWT Token Free Online | QuickToolify',
+  description: '✅ JWT Decoder Free Online: Decode JWT tokens and view header, payload, and signature instantly. No signup, 100% browser-based, completely private. Best free JWT decoder and debugger tool.',
+  keywords: [
+    'jwt decoder',
+    'decode jwt token',
+    'jwt debugger',
+    'jwt parser online',
+    'decode jwt online free',
+    'jwt token decoder',
+    'jwt payload viewer',
+    'jwt header decoder',
+    'json web token decoder',
+    'quicktoolify jwt decoder'
+  ].join(', '),
   openGraph: {
-    title: 'JWT Decoder — Decode JWT Token Free Online | QuickToolify',
-    description: 'Decode JWT tokens free online. View header, payload and signature instantly. No signup.',
+    title: 'JWT Decoder - Decode JWT Token Free Online | QuickToolify',
+    description: '✅ Decode JWT tokens free online. View header, payload and signature instantly. No signup, 100% browser-based.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'JWT Decoder - Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'JWT Decoder — Decode JWT Free | QuickToolify', description: 'Decode JWT tokens free online. No signup required.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'JWT Decoder - Decode JWT Free | QuickToolify', description: '✅ Decode JWT tokens free online. No signup required, 100% private.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
