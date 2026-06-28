@@ -14,12 +14,19 @@ const SITE = 'https://www.quicktoolify.com';
 const TOOL = `${SITE}/tools/rgb-to-hex`;
 
 export const metadata: Metadata = {
-  title: 'RGB to HEX Converter   -   Convert RGB Color to HEX Free... | QuickToolify',
-  description: 'Convert RGB color values to HEX code instantly. Free online RGB to HEX converter with sliders and color picker. Get HSL too. No signup required.',
-  keywords: 'rgb to hex, rgb to hex converter, convert rgb to hex, rgb color to hex, rgb hex converter online free',
+  title: 'RGB to HEX Converter - Convert RGB Color to HEX Free Online | QuickToolify',
+  description: '✅ RGB to HEX Converter Free Online: Convert RGB color values to HEX code instantly. Free online RGB to HEX converter with sliders and color picker. Get HSL too. No signup required, 100% free.',
+  keywords: [
+    'rgb to hex',
+    'rgb to hex converter',
+    'convert rgb to hex',
+    'rgb color to hex',
+    'rgb hex converter online free',
+    'quicktoolify rgb to hex'
+  ].join(', '),
   alternates: { canonical: TOOL },
-  openGraph: { title: 'RGB to HEX Converter Free | QuickToolify', description: 'Convert RGB to HEX with sliders and color picker. Get HSL too. Free, no signup.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image', title: 'RGB to HEX Converter Free | QuickToolify', description: 'Convert RGB colors to HEX instantly. Free, no signup.' },
+  openGraph: { title: 'RGB to HEX Converter Free Online | QuickToolify', description: '✅ Convert RGB to HEX with sliders and color picker. Get HSL too. Free, no signup.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'RGB to HEX Converter - Free Online Tool at QuickToolify' }] },
+  twitter: { card: 'summary_large_image', title: 'RGB to HEX Converter Free Online | QuickToolify', description: '✅ Convert RGB colors to HEX instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
 

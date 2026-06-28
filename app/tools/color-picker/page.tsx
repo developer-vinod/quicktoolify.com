@@ -10,14 +10,30 @@ import CTABanner from '@/components/CTABanner'
 import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
-  title: 'Free Online Color Picker - HEX, RGB, HSL Color Tool',
-  description: 'Pick and convert colors with our free online color picker. Get HEX, RGB, and HSL color codes. Use eyedropper tool or color wheel for instant color selec...',
-  keywords: 'color picker, hex color, rgb color, hsl color, eyedropper tool, color converter, color codes',
+  title: 'Free Online Color Picker - HEX, RGB, HSL Color Tool | QuickToolify',
+  description: '✅ Free Online Color Picker: Pick and convert colors with our free online color picker. Get HEX, RGB, and HSL color codes. Use eyedropper tool or color wheel for instant color selection. No signup, 100% free.',
+  keywords: [
+    'color picker',
+    'hex color',
+    'rgb color',
+    'hsl color',
+    'eyedropper tool',
+    'color converter',
+    'color codes',
+    'quicktoolify color picker'
+  ].join(', '),
   openGraph: {
-    title: 'Free Online Color Picker Tool',
-    description: 'Pick colors and get HEX, RGB, and HSL codes instantly with our free online color picker.',
+    title: 'Free Online Color Picker Tool | QuickToolify',
+    description: '✅ Pick colors and get HEX, RGB, and HSL codes instantly with our free online color picker. Free, no signup.',
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/color-picker',
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'Free Online Color Picker - Free Online Tool at QuickToolify' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free Online Color Picker Tool | QuickToolify',
+    description: '✅ Pick colors and get HEX, RGB, and HSL codes instantly with our free online color picker. Free, no signup.',
+    images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
   },
 }
 
