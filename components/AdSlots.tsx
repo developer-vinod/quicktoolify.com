@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { isAdsEnabled } from '@/components/adHelpers';
+import { isAdsEnabled, isNativeBannerEnabled } from '@/components/adHelpers';
+import { AD_PROVIDERS } from '@/components/adProviders';
 
 /* ── helper: inject script into a container div ── */
 function injectScript(el: HTMLDivElement, src: string, options?: Record<string, any>) {
@@ -36,7 +37,7 @@ export function Banner728({ label = '' }: { label?: string }) {
       const s = document.createElement('script');
       s.async = true;
       s.setAttribute('data-cfasync', 'false');
-      s.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
+      s.src = AD_PROVIDERS['native'].src;
       wrap.appendChild(s);
     };
 
@@ -77,9 +78,10 @@ export function Banner300({ label = '' }: { label?: string }) {
     const inject = () => {
       if (loaded.current) return;
       loaded.current = true;
-      injectScript(wrap, 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js', {
-        key: 'e47928d3c730444390ade2bdbbd2ba07',
-        format: 'iframe', height: 250, width: 300, params: {},
+      const provider = AD_PROVIDERS['300x250'];
+      injectScript(wrap, provider.src, {
+        key: provider.key,
+        format: 'iframe', height: provider.height, width: provider.width, params: {},
       });
     };
 
@@ -132,7 +134,7 @@ export function NativeBanner({ label = '' }: { label?: string }) {
       const s = document.createElement('script');
       s.async = true;
       s.setAttribute('data-cfasync', 'false');
-      s.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
+      s.src = AD_PROVIDERS['native'].src;
       wrap.appendChild(s);
     };
 
@@ -169,9 +171,10 @@ export function StickyLeftAd() {
     const wrap = wrapRef.current;
     if (!wrap || loaded.current) return;
     loaded.current = true;
-    injectScript(wrap, 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js', {
-      key: 'a3ca3f48e5849a4068fb64286f5619be',
-      format: 'iframe', height: 600, width: 160, params: {},
+    const provider = AD_PROVIDERS['160x600'];
+    injectScript(wrap, provider.src, {
+      key: provider.key,
+      format: 'iframe', height: provider.height, width: provider.width, params: {},
     });
   }, []);
   if (!isAdsEnabled()) return null;
@@ -190,9 +193,10 @@ export function StickyRightAd() {
     const wrap = wrapRef.current;
     if (!wrap || loaded.current) return;
     loaded.current = true;
-    injectScript(wrap, 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js', {
-      key: 'a3ca3f48e5849a4068fb64286f5619be',
-      format: 'iframe', height: 600, width: 160, params: {},
+    const provider = AD_PROVIDERS['160x600'];
+    injectScript(wrap, provider.src, {
+      key: provider.key,
+      format: 'iframe', height: provider.height, width: provider.width, params: {},
     });
   }, []);
   if (!isAdsEnabled()) return null;
