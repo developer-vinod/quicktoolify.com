@@ -1,8 +1,7 @@
-import type { Metadata } from 'next';
-import Hero from '../components/Hero';
-import Sections from '../components/Sections';
-import Sections2 from '../components/Sections2';
-import StickySkyscraper from '../components/StickySkyscraper';
+import type { Metadata } from 'next'
+import Hero from '../components/Hero'
+import Sections from '../components/Sections'
+import Sections2 from '../components/Sections2'
 import { NativeBanner, VignetteBanner } from '../components/AdSlots';
 
 const SITE = 'https://www.quicktoolify.com';
@@ -99,9 +98,6 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <main>
-        {/* ── Single sticky skyscraper component   –   no duplicates ── */}
-        <StickySkyscraper />
-
         {/* 1. Hero */}
         <Hero />
 
