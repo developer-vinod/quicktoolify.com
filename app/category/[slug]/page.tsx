@@ -2,7 +2,6 @@ import { Metadata } from 'next'
 import { categories, getCategoryBySlug } from '../../../lib/categories'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import SidebarFixedAd from '@/components/SidebarFixedAd'
 import { NativeBanner } from '@/components/AdSlots'
 import CategoryFeatures from '@/components/CategoryFeatures'
 import CategoryComparison from '@/components/CategoryComparison'
@@ -308,12 +307,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           </div>
         </section>
 
-        {/* ── FIXED 300x250 AD   –   below hero, above tools ── */}
-        <div className="cp-sidebar-ad-wrap">
-          <SidebarFixedAd />
-        </div>
-
-        {/* ── NATIVE BANNER (HERO) – optional native banner below hero/sidebar ad ── */}
+        {/* ── NATIVE BANNER (HERO) – below hero section ── */}
         <NativeBanner label="cat-hero" />
 
         {/* ── LIVE TOOLS ── */}
@@ -363,6 +357,9 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           </section>
         )}
 
+        {/* ── NATIVE BANNER – after live tools section ── */}
+        <NativeBanner label="cat-after-live-tools" />
+
         {/* ── COMING SOON TOOLS ── */}
         {comingTools.length > 0 && (
           <section className="cp-tools-section cp-coming-section">
@@ -396,14 +393,20 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           </section>
         )}
 
+        {/* ── NATIVE BANNER – after coming soon section ── */}
+        <NativeBanner label="cat-after-coming-soon" />
+
         {/* ── FEATURE HIGHLIGHTS (NEW) ── */}
         <CategoryFeatures categoryColor={cat.color} />
 
-        {/* ── NATIVE BANNER (MID) – between features and comparison ── */}
-        <NativeBanner label="cat-mid" />
+        {/* ── NATIVE BANNER – after features section ── */}
+        <NativeBanner label="cat-after-features" />
 
         {/* ── COMPARISON TABLE (NEW) ── */}
         <CategoryComparison categoryName={cat.name} categoryColor={cat.color} />
+
+        {/* ── NATIVE BANNER – after comparison table ── */}
+        <NativeBanner label="cat-after-comparison" />
 
         {/* ── HOW-TO GUIDE (NEW) ── */}
         <CategoryGuide 
@@ -412,8 +415,14 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           categoryColor={cat.color} 
         />
 
+        {/* ── NATIVE BANNER – after how-to guide ── */}
+        <NativeBanner label="cat-after-guide" />
+
         {/* ── TESTIMONIALS/REVIEWS (NEW) ── */}
         <CategoryTestimonials testimonials={getTestimonials()} categoryColor={cat.color} />
+
+        {/* ── NATIVE BANNER – after testimonials ── */}
+        <NativeBanner label="cat-after-testimonials" />
 
         {/* ── FAQ SECTION (NEW) ── */}
         <CategoryFAQ 
@@ -422,8 +431,8 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           categoryColor={cat.color} 
         />
 
-        {/* ── NATIVE BANNER (BELOW FAQ) – contextual native banner before why section ── */}
-        <NativeBanner label="cat-below-faq" />
+        {/* ── NATIVE BANNER – after FAQ ── */}
+        <NativeBanner label="cat-after-faq" />
 
         {/* ── WHY USE THIS CATEGORY (LEGACY - OPTIONAL) ── */}
         <section className="cp-why-section">
@@ -446,12 +455,18 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           </div>
         </section>
 
+        {/* ── NATIVE BANNER – after why section ── */}
+        <NativeBanner label="cat-after-why" />
+
         {/* ── RELATED CATEGORY CLUSTERS (SEO INTERNAL LINKING) ── */}
         <CategoryRelatedClusters 
           categorySlug={cat.slug}
           categoryName={cat.name}
           categoryColor={cat.color}
         />
+
+        {/* ── NATIVE BANNER – after related clusters ── */}
+        <NativeBanner label="cat-after-clusters" />
 
         {/* ── OTHER CATEGORIES ── */}
         <section className="cp-other-cats">
@@ -476,6 +491,9 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
             </div>
           </div>
         </section>
+
+        {/* ── NATIVE BANNER – after other categories ── */}
+        <NativeBanner label="cat-after-other-cats" />
 
         {/* ── BOTTOM CTA ── */}
         <section className="cp-cta-section">
