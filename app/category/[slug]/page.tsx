@@ -9,6 +9,7 @@ import CategoryFAQ from '@/components/CategoryFAQ'
 import CategoryTestimonials from '@/components/CategoryTestimonials'
 import CategoryGuide from '@/components/CategoryGuide'
 import CategoryRelatedClusters from '@/components/CategoryRelatedClusters'
+import BookmarkButton from '@/components/BookmarkButton'
 import { existsSync } from 'fs'
 import { join } from 'path'
 
@@ -229,7 +230,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 1, name: 'QuickToolify Home', item: SITE },
       { '@type': 'ListItem', position: 2, name: cat.name, item: url },
     ],
   }
@@ -302,6 +303,11 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
               <span style={{ color: cat.color }}>{cat.name}</span>
             </h1>
             <p className="cp-hero-desc">{cat.desc}</p>
+            
+            {/* Bookmark Button */}
+            <div style={{ marginTop: '1.5rem' }}>
+              <BookmarkButton title={cat.name} url={url} />
+            </div>
 
             {/* Trust pills */}
             <div className="cp-hero-pills" role="list" aria-label="Features">
