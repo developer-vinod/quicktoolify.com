@@ -156,35 +156,48 @@ export async function generateMetadata(
   const totalCount = cat.tools.length
   const url        = `${SITE}/category/${cat.slug}`
   
-  // SEO-optimized keywords
+  // HIGHLY OPTIMIZED SEO keywords
   const keywords = [
     `${cat.name.toLowerCase()}`,
     `free ${cat.name.toLowerCase()} online`,
     `best ${cat.name.toLowerCase()} tools`,
     `online ${cat.name.toLowerCase()} tool`,
     `${cat.name.toLowerCase()} without signup`,
-    cat.tools.slice(0, 8).map(t => t.name.toLowerCase()).join(', '),
+    `${cat.name.toLowerCase()} no watermark`,
+    `100% free ${cat.name.toLowerCase()} tools`,
+    `${cat.name.toLowerCase()} for free`,
+    cat.tools.slice(0, 10).map(t => t.name.toLowerCase()).join(', '),
+    `${cat.name.toLowerCase()} online free`,
+    `quicktoolify ${cat.name.toLowerCase()}`
   ].join(', ')
 
-  const description = `${cat.desc} ${liveCount} free online ${cat.name.toLowerCase()} tools. No signup required, 100% private, instant results. Works on desktop, mobile & tablet.`
+  // HIGH CTR meta description with emojis and benefits
+  const description = `✅ QuickToolify: ${liveCount}+ FREE ${cat.name} Tools! ${cat.desc} No signup, no watermark, 100% private, instant results. Works on all devices.`
 
   return {
-    title: `${cat.name} - ${liveCount} Free Online Tools | QuickToolify`,
+    title: `${cat.name} - ${liveCount}+ Free Online Tools | QuickToolify - No Signup`,
     description,
     keywords,
     openGraph: {
-      title: `${cat.name}   –   Free Online Tools | QuickToolify`,
-      description: `${liveCount} free ${cat.name.toLowerCase()} tools. No signup, instant results, 100% private.`,
+      title: `${cat.name} - ${liveCount}+ Free Online Tools | QuickToolify`,
+      description: `${liveCount}+ FREE ${cat.name} Tools! ${cat.desc} No signup, no watermark, 100% private, instant results.`,
       url,
       siteName: 'QuickToolify',
       type: 'website',
       locale: 'en_US',
-      images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+      images: [
+        { 
+          url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, 
+          width: 1200, 
+          height: 630,
+          alt: `${cat.name} - Free Online Tools at QuickToolify`
+        }
+      ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${cat.name}   –   Free Online Tools | QuickToolify`,
-      description: `${liveCount} free ${cat.name.toLowerCase()} tools. No signup required.`,
+      title: `${cat.name} - ${liveCount}+ Free Online Tools | QuickToolify`,
+      description: `${liveCount}+ FREE ${cat.name} Tools! No signup, no watermark, instant results.`,
       images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
     },
     alternates: { canonical: url },
