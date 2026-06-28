@@ -24,11 +24,15 @@ const categories = [
 
 const faqs = [
   { question: 'Is QuickToolify really free?',      a: 'Yes! QuickToolify is 100% free forever. No hidden charges, no premium plans, no credit card required. Every single tool is free forever — always.' },
-  { question: 'Do I need to create an account?',   a: 'No account needed. Just open any tool and start using it instantly. No sign-up, no login.' },
-  { question: 'Do you store my data or files?',    a: 'Never. All files are processed in your browser or deleted immediately after use. We never store your data.' },
-  { question: 'Are the tools safe to use?',        a: 'Absolutely. All tools are secure, private, and safe. Your data is never shared with third parties.' },
-  { question: 'Can I use QuickToolify on mobile?', answer: 'Yes! QuickToolify is fully responsive and works perfectly on all devices — mobile, tablet, and desktop.' },
+  { question: 'Do I need to create an account?',   a: 'No account needed. Just open any tool and start using it instantly. No sign-up, no login required.' },
+  { question: 'Do you store my data or files?',    a: 'Never. All files are processed in your browser or deleted immediately after use. We never store your data or files on our servers.' },
+  { question: 'Are the tools safe to use?',        a: 'Absolutely. All tools are secure, private, and safe. Your data is never shared with third parties. Perfect for users in USA, UK, Canada, and Australia.' },
+  { question: 'Can I use QuickToolify on mobile?', answer: 'Yes! QuickToolify is fully responsive and works perfectly on all devices — mobile, tablet, and desktop. Access tools from anywhere in the world.' },
   { question: 'How fast will I get my results?',   a: 'Results are instant. Most tools deliver output in under 5 seconds, powered by AI for accuracy and speed.' },
+  { question: 'Do you add watermarks to output files?', a: 'No! All tools provide watermark-free outputs. Your files remain clean and professional.' },
+  { question: 'What tools does QuickToolify offer?', a: 'QuickToolify offers 240+ free tools including AI writer, image compressor, PDF converter, background remover, SEO tools, developer tools, text tools, and many more.' },
+  { question: 'Is QuickToolify available worldwide?', a: 'Yes! QuickToolify is available globally. Users from USA, UK, Canada, Australia, and all other countries can access all tools for free.' },
+  { question: 'Can I use QuickToolify for commercial purposes?', a: 'Yes! All tools are free for both personal and commercial use. No restrictions on how you use your results.' },
 ];
 
 export default function Sections2() {
@@ -98,9 +102,13 @@ export default function Sections2() {
       </section>
 
       {/* ═══════════════════════════════════════
+          NATIVE BANNER AFTER PRICING
+      ═══════════════════════════════════════ */}
+      <NativeBanner label="after-pricing" />
+
+      {/* ═══════════════════════════════════════
           CATEGORIES GRID
       ═══════════════════════════════════════ */}
-      <NativeBanner label="between-pricing-cats" />
       <section className="cats-section">
         <div className="container">
           <h2 className="cats-heading">
@@ -156,9 +164,13 @@ export default function Sections2() {
       </section>
 
       {/* ═══════════════════════════════════════
+          NATIVE BANNER AFTER CATEGORIES
+      ═══════════════════════════════════════ */}
+      <NativeBanner label="after-categories" />
+
+      {/* ═══════════════════════════════════════
           WHAT CAN YOU DO
       ═══════════════════════════════════════ */}
-      <NativeBanner label="between-cats-wcd" />
       <section className="wcd-section">
         <div className="container">
           <h2 className="sec-heading">What Can You Do with <span className="sec-purple">QuickToolify</span>?</h2>
@@ -206,9 +218,13 @@ export default function Sections2() {
       </section>
 
       {/* ═══════════════════════════════════════
+          NATIVE BANNER AFTER WCD
+      ═══════════════════════════════════════ */}
+      <NativeBanner label="after-wcd" />
+
+      {/* ═══════════════════════════════════════
           FAQ
       ═══════════════════════════════════════ */}
-      <NativeBanner label="between-wcd-faq" />
       <section className="faq-section">
         <div className="container">
           <h2 className="sec-heading" style={{ textAlign: 'center' }}>Frequently Asked Questions</h2>
@@ -237,9 +253,14 @@ export default function Sections2() {
       </section>
 
       {/* ═══════════════════════════════════════
-          NATIVE FOOTER AFTER FAQ
+          NATIVE BANNER AFTER FAQ
       ═══════════════════════════════════════ */}
       <NativeBanner label="after-faq" />
+
+      {/* ═══════════════════════════════════════
+          NATIVE BANNER BEFORE CTA
+      ═══════════════════════════════════════ */}
+      <NativeBanner label="before-cta" />
 
       {/* ═══════════════════════════════════════
           CTA DARK BANNER
