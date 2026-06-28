@@ -1,8 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import ConditionalLayout from '@/components/ConditionalLayout';
 import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
 
@@ -301,9 +300,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Analytics />
-        <Header />
-        {children}
-        <Footer />
+        <ConditionalLayout>{children}</ConditionalLayout>
         {/* Conditional ads: don't show on admin pages */}
         <ConditionalAds />
       </body>
