@@ -15,15 +15,20 @@ const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: 'QuickToolify — 240+ Free Online Tools | AI, PDF, Image | No Signup',
-    template: '%s — Free Online | QuickToolify',
+    default: 'QuickToolify — 240+ Free Online Tools | AI, PDF, Image, SEO, Developer Tools | No Signup, No Watermark',
+    template: '%s — Free Online Tool | QuickToolify',
   },
   description:
-    '240+ free online tools: AI image generator, PDF to Word, background remover, image compressor & more. No signup, no watermark, 100% free forever. Instant results.',
+    'QuickToolify offers 240+ 100% FREE online tools: AI writing, PDF converter, image compressor, background remover, SEO tools, developer tools & more. No signup, no watermark, unlimited use! Instant results.',
   keywords: [
-    'free online tools', 'ai powered tools free', 'image compressor online',
-    'pdf to word converter free', 'background remover free', 'image resizer online free',
-    'pdf compressor free', 'merge pdf online free', 'free tools no signup', 'quicktoolify',
+    'free online tools', 'online tools free', 'free ai tools', 'free pdf tools',
+    'free image tools', 'image compressor online', 'background remover free',
+    'pdf to word converter free', 'pdf compressor free', 'merge pdf online free',
+    'free seo tools', 'developer tools online', 'free tools no signup',
+    'quicktoolify', 'online tools', 'free online tools no signup',
+    'ai tools free', 'free pdf converter', 'image resizer online free',
+    'json formatter', 'word counter', 'qr code generator', 'video to mp3',
+    'grammar checker', 'file converter', 'text tools', 'calculator tools'
   ],
   authors: [{ name: 'QuickToolify', url: SITE }],
   creator: 'QuickToolify',
@@ -33,15 +38,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: SITE,
-    title: 'QuickToolify — 240+ Free AI-Powered Online Tools',
+    title: 'QuickToolify — 240+ Free Online Tools | AI, PDF, Image, SEO, Developer Tools',
     description:
-      'Free AI-powered tools: image compressor, background remover, PDF to Word, PDF compressor and 200+ more. No signup, no watermark, 100% free forever.',
-    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'QuickToolify — Free AI-Powered Online Tools' }],
+      '240+ FREE online tools: AI writing, PDF converter, image compressor, background remover, SEO tools, developer tools & more. No signup, no watermark, instant results.',
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'QuickToolify — 240+ Free Online Tools' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'QuickToolify — 240+ Free AI-Powered Online Tools',
-    description: '240+ free AI tools: image compressor, PDF converter, background remover and more. No signup required.',
+    title: 'QuickToolify — 240+ Free Online Tools | AI, PDF, Image, SEO, Developer',
+    description: '240+ FREE online tools: AI writing, PDF converter, image compressor, background remover, SEO tools & more. No signup required.',
     images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
   },
   alternates: { canonical: SITE },
@@ -263,6 +268,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="ai-content-declaration" content="QuickToolify provides 240+ free online tools. No signup, no watermark, 100% free forever. Contact: contact@quicktoolify.com" />
         <link rel="llms" href={`${SITE}/llms.txt`} type="text/plain" />
         <link rel="ai-plugin" href={`${SITE}/.well-known/ai-plugin.json`} type="application/json" />
+        
+        {/* Apple Smart App Banner - Helps with iOS SEO and traffic */}
+        <meta name="apple-itunes-app" content="app-argument=https://www.quicktoolify.com" />
+        
+        {/* Mobile Optimization Tags */}
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="HandheldFriendly" content="true" />
+        <meta name="MobileOptimized" content="320" />
+        
+        {/* MS Tile & Windows App */}
+        <meta name="application-name" content="QuickToolify" />
+        <meta name="msapplication-TileImage" content="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png" />
+        <meta name="msapplication-TileColor" content="#4f46e5" />
+        
+        {/* Additional SEO tags */}
+        <meta name="abstract" content="QuickToolify - 240+ Free Online Tools for AI, PDF, Images, SEO & More" />
+        <meta name="subject" content="Free Online Tools, AI Tools, PDF Tools, Image Tools, SEO Tools" />
+        <meta name="rating" content="General" />
+        <meta name="distribution" content="Global" />
+        <meta name="author" content="QuickToolify" />
+        <meta name="copyright" content="© 2024 QuickToolify. All rights reserved." />
+        <meta name="designer" content="QuickToolify Team" />
+        <meta name="publisher" content="QuickToolify" />
+        <meta name="target" content="all" />
+        <meta name="coverage" content="Worldwide" />
+        
+        {/* Additional Open Graph tags */}
+        <meta property="og:site_name" content="QuickToolify" />
+        <meta property="og:image:alt" content="QuickToolify - Free Online Tools" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/png" />
       </head>
       <body>
         <Analytics />

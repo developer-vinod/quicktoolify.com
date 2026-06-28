@@ -7,30 +7,35 @@ import { NativeBanner, VignetteBanner } from '../components/AdSlots';
 const SITE = 'https://www.quicktoolify.com';
 
 export const metadata: Metadata = {
-  title: 'Free Online Tools - AI, PDF, Image, SEO & Developer Tools | QuickToolify',
+  title: '240+ Free Online Tools | AI, PDF, Image, SEO, Developer Tools | QuickToolify - No Signup',
   description:
-    'Use 200+ free online tools for AI writing, PDF editing, image compression, SEO, text, developer tasks and file conversion. No signup, no watermark, fast results.',
+    '✅ QuickToolify: 240+ FREE Online Tools! AI Writing, PDF Converter, Image Compressor, Background Remover, SEO Tools, Developer Tools & more. No signup, no watermark, 100% free forever!',
   alternates: { canonical: SITE },
   keywords: [
-    'free online tools', 'online tools', 'free AI tools', 'free PDF tools',
-    'free image tools', 'free SEO tools', 'developer tools online',
-    'image compressor online', 'pdf compressor online', 'background remover free',
-    'free tools no signup', 'quicktoolify'
+    'free online tools', 'online tools free', 'free ai tools', 'free pdf tools',
+    'free image tools', 'image compressor online', 'background remover free',
+    'pdf to word converter free', 'pdf compressor free', 'merge pdf online free',
+    'free seo tools', 'developer tools online', 'free tools no signup',
+    'quicktoolify', 'online tools', 'free online tools no signup',
+    'ai tools free', 'free pdf converter', 'image resizer online free',
+    'json formatter', 'word counter', 'qr code generator', 'video to mp3',
+    'grammar checker', 'file converter', 'text tools', 'calculator tools',
+    'best free online tools', 'online tools for free'
   ],
   openGraph: {
-    title: 'QuickToolify - Free Online Tools for AI, PDF, Image, SEO & Developers',
+    title: '240+ Free Online Tools | AI, PDF, Image, SEO, Developer | QuickToolify',
     description:
-      '200+ free online tools for AI writing, PDFs, images, SEO, text, developers and converters. No signup, no watermark, fast browser-friendly tools.',
+      '240+ FREE Online Tools at QuickToolify! AI writing, PDF converter, image compressor, background remover, SEO tools & more. No signup, no watermark, instant results!',
     url: SITE,
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify - Free Online Tools' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify - 240+ Free Online Tools' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'QuickToolify - Free Online Tools for AI, PDF, Image, SEO & Developers',
-    description: '200+ free online tools for images, PDFs, SEO, developers, writing and converters. No signup required.',
+    title: '240+ Free Online Tools | AI, PDF, Image, SEO, Developer | QuickToolify',
+    description: '240+ FREE Online Tools: AI writing, PDF converter, image compressor, background remover, SEO tools & more. No signup required!',
     images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
 };
