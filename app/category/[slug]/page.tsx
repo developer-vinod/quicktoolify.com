@@ -3,7 +3,7 @@ import { categories, getCategoryBySlug } from '../../../lib/categories'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import SidebarFixedAd from '@/components/SidebarFixedAd'
-import NativeBannerAd from '@/components/NativeBannerAd'
+import { NativeBanner } from '@/components/AdSlots'
 import CategoryFeatures from '@/components/CategoryFeatures'
 import CategoryComparison from '@/components/CategoryComparison'
 import CategoryFAQ from '@/components/CategoryFAQ'
@@ -314,7 +314,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         </div>
 
         {/* ── NATIVE BANNER (HERO) – optional native banner below hero/sidebar ad ── */}
-        <NativeBannerAd slot="hero" adHtml={process.env.NEXT_PUBLIC_NATIVE_AD_HTML ?? ''} className="native-banner--hero" ariaLabel="Sponsored content" />
+        <NativeBanner label="cat-hero" />
 
         {/* ── LIVE TOOLS ── */}
         {liveTools.length > 0 && (
@@ -329,26 +329,34 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
               </div>
 
               <div className="cp-tools-grid">
-                {liveTools.map((tool) => (
-                  <Link
-                    key={tool.slug}
-                    href={`/tools/${tool.slug}`}
-                    className="cp-tool-card cp-tool-live"
-                    style={{ '--tc': cat.color, '--tb': cat.bg } as React.CSSProperties}
-                    aria-label={`${tool.name}   –   ${tool.desc}`}
-                  >
-                    <div className="cp-tool-top">
-                      <span className="cp-live-badge" aria-label="Live">● LIVE</span>
-                    </div>
-                    <h2 className="cp-tool-name">{tool.name}</h2>
-                    <p className="cp-tool-desc">{tool.desc}</p>
-                    <span className="cp-tool-use" style={{ color: cat.color }}>
-                      {generateAnchorText(tool.name, cat.name)}
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                      </svg>
-                    </span>
-                  </Link>
+                {liveTools.map((tool, i) => (
+                  <>
+                    <Link
+                      key={tool.slug}
+                      href={`/tools/${tool.slug}`}
+                      className="cp-tool-card cp-tool-live"
+                      style={{ '--tc': cat.color, '--tb': cat.bg } as React.CSSProperties}
+                      aria-label={`${tool.name}   –   ${tool.desc}`}
+                    >
+                      <div className="cp-tool-top">
+                        <span className="cp-live-badge" aria-label="Live">● LIVE</span>
+                      </div>
+                      <h2 className="cp-tool-name">{tool.name}</h2>
+                      <p className="cp-tool-desc">{tool.desc}</p>
+                      <span className="cp-tool-use" style={{ color: cat.color }}>
+                        {generateAnchorText(tool.name, cat.name)}
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                          <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                      </span>
+                    </Link>
+                    {/* Insert Native Banner after every 4 tools (high engagement spot!) */}
+                    {(i + 1) % 4 === 0 && i !== liveTools.length - 1 && (
+                      <div style={{ gridColumn: '1 / -1', width: '100%', marginTop: '1rem', marginBottom: '1rem' }}>
+                        <NativeBanner label={`cat-tools-after-${i + 1}`} />
+                      </div>
+                    )}
+                  </>
                 ))}
               </div>
             </div>
@@ -392,7 +400,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         <CategoryFeatures categoryColor={cat.color} />
 
         {/* ── NATIVE BANNER (MID) – between features and comparison ── */}
-        <NativeBannerAd slot="mid" adHtml={process.env.NEXT_PUBLIC_NATIVE_AD_HTML ?? ''} className="native-banner--mid" ariaLabel="Sponsored content" />
+        <NativeBanner label="cat-mid" />
 
         {/* ── COMPARISON TABLE (NEW) ── */}
         <CategoryComparison categoryName={cat.name} categoryColor={cat.color} />
@@ -415,7 +423,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         />
 
         {/* ── NATIVE BANNER (BELOW FAQ) – contextual native banner before why section ── */}
-        <NativeBannerAd slot="below-faq" adHtml={process.env.NEXT_PUBLIC_NATIVE_AD_HTML ?? ''} className="native-banner--below-faq" ariaLabel="Sponsored content" />
+        <NativeBanner label="cat-below-faq" />
 
         {/* ── WHY USE THIS CATEGORY (LEGACY - OPTIONAL) ── */}
         <section className="cp-why-section">
