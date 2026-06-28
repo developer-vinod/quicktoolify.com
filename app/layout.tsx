@@ -6,8 +6,7 @@ import Footer from '@/components/Footer';
 import AdsPreviewToggle from '@/components/AdsPreviewToggle';
 import GlobalAds from '@/components/GlobalAds';
 import Analytics from '@/components/Analytics';
-import StickyLeftAd from '@/components/StickyLeftAd';
-import StickyRightAd from '@/components/StickyRightAd';
+import { StickyLeftAd, StickyRightAd } from '@/components/AdSlots';
 
 const SITE = 'https://www.quicktoolify.com';
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE;

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { isAdsEnabled } from '@/components/adHelpers';
 
 /* ── helper: inject script into a container div ── */
 function injectScript(el: HTMLDivElement, src: string, options?: Record<string, any>) {
@@ -24,6 +25,7 @@ export function Banner728({ label = '' }: { label?: string }) {
   const loaded = useRef(false);
 
   useEffect(() => {
+    if (!isAdsEnabled()) return;
     const wrap = wrapRef.current;
     if (!wrap) return;
 
@@ -50,6 +52,8 @@ export function Banner728({ label = '' }: { label?: string }) {
     }
   }, []);
 
+  if (!isAdsEnabled()) return null;
+
   return (
     <div className="ad-strip ad-native-strip">
       <div className="ad-label">Advertisement</div>
@@ -66,6 +70,7 @@ export function Banner300({ label = '' }: { label?: string }) {
   const loaded = useRef(false);
 
   useEffect(() => {
+    if (!isAdsEnabled()) return;
     const wrap = wrapRef.current;
     if (!wrap) return;
 
@@ -90,6 +95,8 @@ export function Banner300({ label = '' }: { label?: string }) {
     }
   }, []);
 
+  if (!isAdsEnabled()) return null;
+
   return (
     <div className="ad-strip ad-300-strip">
       <div className="ad-label">Advertisement</div>
@@ -108,6 +115,7 @@ export function NativeBanner({ label = '' }: { label?: string }) {
   const containerId = useRef('container-62a04801372140a106e46c78da1dbbcd');
 
   useEffect(() => {
+    if (!isAdsEnabled()) return;
     const wrap = wrapRef.current;
     if (!wrap) return;
 
@@ -140,6 +148,8 @@ export function NativeBanner({ label = '' }: { label?: string }) {
     }
   }, []);
 
+  if (!isAdsEnabled()) return null;
+
   return (
     <div className="ad-strip ad-native-strip">
       <div className="ad-label">Advertisement</div>
@@ -155,6 +165,7 @@ export function StickyLeftAd() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
   useEffect(() => {
+    if (!isAdsEnabled()) return;
     const wrap = wrapRef.current;
     if (!wrap || loaded.current) return;
     loaded.current = true;
@@ -163,6 +174,7 @@ export function StickyLeftAd() {
       format: 'iframe', height: 600, width: 160, params: {},
     });
   }, []);
+  if (!isAdsEnabled()) return null;
   return (
     <div className="sticky-side-ad sticky-left-ad">
       <div ref={wrapRef} style={{ minHeight: 600, width: 160 }} />
@@ -174,6 +186,7 @@ export function StickyRightAd() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
   useEffect(() => {
+    if (!isAdsEnabled()) return;
     const wrap = wrapRef.current;
     if (!wrap || loaded.current) return;
     loaded.current = true;
@@ -182,6 +195,7 @@ export function StickyRightAd() {
       format: 'iframe', height: 600, width: 160, params: {},
     });
   }, []);
+  if (!isAdsEnabled()) return null;
   return (
     <div className="sticky-side-ad sticky-right-ad">
       <div ref={wrapRef} style={{ minHeight: 600, width: 160 }} />
@@ -197,6 +211,7 @@ export function VignetteBanner({ label = '' }: { label?: string }) {
   const loaded = useRef(false);
 
   useEffect(() => {
+    if (!isAdsEnabled()) return;
     const wrap = wrapRef.current;
     if (!wrap || loaded.current) return;
     loaded.current = true;
@@ -211,6 +226,8 @@ export function VignetteBanner({ label = '' }: { label?: string }) {
     wrap.appendChild(script);
   }, []);
 
+  if (!isAdsEnabled()) return null;
+
   return <div ref={wrapRef} style={{ minHeight: 50 }} />;
 }
 
@@ -222,6 +239,7 @@ export function InPagePushAd({ label = '' }: { label?: string }) {
   const loaded = useRef(false);
 
   useEffect(() => {
+    if (!isAdsEnabled()) return;
     const wrap = wrapRef.current;
     if (!wrap || loaded.current) return;
     loaded.current = true;
@@ -236,6 +254,8 @@ export function InPagePushAd({ label = '' }: { label?: string }) {
     wrap.appendChild(script);
   }, []);
 
+  if (!isAdsEnabled()) return null;
+
   return <div ref={wrapRef} style={{ minHeight: 50 }} />;
 }
 
@@ -247,6 +267,7 @@ export function SocialBarAd({ label = '' }: { label?: string }) {
   const loaded = useRef(false);
 
   useEffect(() => {
+    if (!isAdsEnabled()) return;
     const wrap = wrapRef.current;
     if (!wrap || loaded.current) return;
     loaded.current = true;
@@ -256,6 +277,8 @@ export function SocialBarAd({ label = '' }: { label?: string }) {
     script.src = 'https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js';
     wrap.appendChild(script);
   }, []);
+
+  if (!isAdsEnabled()) return null;
 
   return <div ref={wrapRef} style={{ minHeight: 50 }} />;
 }
