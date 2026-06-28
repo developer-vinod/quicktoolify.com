@@ -14,22 +14,31 @@ const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/audio-trimmer`;
 
 export const metadata: Metadata = {
-  title: 'Audio Trimmer   -   Trim and Cut Audio Files Free',
-  description: 'Trim and cut audio files online free. Remove unwanted parts from MP3, WAV, AAC. No signup, instant results.',
-  keywords: 'audio trimmer, trim audio, cut audio, audio cutter free online',
+  title: 'Audio Trimmer - Trim and Cut Audio Files Free Online | QuickToolify',
+  description: '✅ Audio Trimmer Free Online: Trim and cut audio files online free. Remove unwanted parts from MP3, WAV, AAC. No signup, instant results, 100% free.',
+  keywords: [
+    'audio trimmer',
+    'trim audio',
+    'cut audio',
+    'audio cutter free online',
+    'mp3 trimmer',
+    'wav cutter',
+    'quicktoolify audio trimmer'
+  ].join(', '),
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Audio Trimmer   -   Free Online | QuickToolify',
-    description: 'Trim audio files instantly. MP3, WAV, AAC. Free, no signup.',
+    title: 'Audio Trimmer - Free Online | QuickToolify',
+    description: '✅ Trim audio files instantly. MP3, WAV, AAC. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Audio Trimmer - Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Audio Trimmer Free | QuickToolify',
-    description: 'Cut and trim audio files in seconds. Free online.',
+    title: 'Audio Trimmer Free Online | QuickToolify',
+    description: '✅ Cut and trim audio files in seconds. Free online.',
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   robots: {
     index: true,

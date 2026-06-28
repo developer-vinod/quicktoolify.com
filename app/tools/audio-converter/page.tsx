@@ -14,22 +14,30 @@ const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/audio-converter`;
 
 export const metadata: Metadata = {
-  title: 'Audio Converter   -   Convert Audio Formats Free Online',
-  description: 'Convert audio between MP3, WAV, AAC, OGG, FLAC formats online free. No signup, instant results. High quality conversion.',
-  keywords: 'audio converter, convert audio format, mp3 converter, wav converter free',
+  title: 'Audio Converter - Convert Audio Formats Free Online | QuickToolify',
+  description: '✅ Audio Converter Free Online: Convert audio between MP3, WAV, AAC, OGG, FLAC formats online free. No signup, instant results. High quality conversion, 100% free.',
+  keywords: [
+    'audio converter',
+    'convert audio format',
+    'mp3 converter',
+    'wav converter free',
+    'flac to mp3',
+    'quicktoolify audio converter'
+  ].join(', '),
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Audio Converter   -   Free Online | QuickToolify',
-    description: 'Convert audio to MP3, WAV, AAC, OGG, FLAC instantly. Free, no signup.',
+    title: 'Audio Converter - Free Online | QuickToolify',
+    description: '✅ Convert audio to MP3, WAV, AAC, OGG, FLAC instantly. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Audio Converter - Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Audio Converter Free | QuickToolify',
-    description: 'Convert audio files instantly. MP3, WAV, AAC, OGG, FLAC.',
+    title: 'Audio Converter Free Online | QuickToolify',
+    description: '✅ Convert audio files instantly. MP3, WAV, AAC, OGG, FLAC.',
+    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   robots: {
     index: true,

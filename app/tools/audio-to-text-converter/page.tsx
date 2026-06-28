@@ -7,14 +7,30 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
 export const metadata: Metadata = {
-  title: 'Audio to Text Converter | Speech Recognition',
-  description: 'Convert audio to text using AI speech recognition. Transcribe MP3, WAV files instantly. Support 10+ languages. Free online transcription tool.',
-  keywords: 'audio to text, speech to text, transcriber, speech recognition, transcription',
+  title: 'Audio to Text Converter - Free Speech Recognition | QuickToolify',
+  description: '✅ Audio to Text Converter Free Online: Convert audio to text using AI speech recognition. Transcribe MP3, WAV files instantly. Support 10+ languages. Free online transcription tool, no signup.',
+  keywords: [
+    'audio to text',
+    'speech to text',
+    'transcriber',
+    'speech recognition',
+    'transcription',
+    'mp3 to text',
+    'wav to text',
+    'quicktoolify audio to text'
+  ].join(', '),
   openGraph: {
-    title: 'Audio to Text Converter',
-    description: 'Convert speech to text instantly with AI',
+    title: 'Audio to Text Converter - Free Online | QuickToolify',
+    description: '✅ Convert speech to text instantly with AI. Free, no signup.',
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/audio-to-text-converter',
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'Audio to Text Converter - Free Online Tool at QuickToolify' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Audio to Text Converter - Free Online | QuickToolify',
+    description: '✅ Convert speech to text instantly with AI. Free, no signup.',
+    images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
   },
 };
 
