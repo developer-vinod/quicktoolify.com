@@ -78,10 +78,8 @@ export default function NotFound() {
                     borderRadius: '0.75rem', 
                     textDecoration: 'none',
                     border: `2px solid ${cat.color}20`,
-                    transition: 'transform 0.2s'
+                    display: 'block'
                   }}
-                  onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)' }}
-                  onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)' }}
                 >
                   <h3 style={{ margin: 0, color: cat.color }}>{cat.name}</h3>
                   <p style={{ margin: '0.5rem 0 0 0', color: '#475569' }}>{cat.count} Tools</p>
