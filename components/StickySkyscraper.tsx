@@ -72,7 +72,7 @@ export default function StickySkyscraper() {
       <div className="sky-wrap sky-left" aria-hidden="true">
         <p className="sky-label">Ad</p>
         <div ref={leftRef} className="sky-container">
-          {(! (typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
+          {(! (typeof window !== 'undefined' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
             <div className="sky-placeholder" style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#64748b', borderRadius:8}}>
               <div style={{textAlign:'center'}}>
                 <div style={{fontWeight:600}}>Ad space</div>
@@ -85,7 +85,7 @@ export default function StickySkyscraper() {
       <div className="sky-wrap sky-right" aria-hidden="true">
         <p className="sky-label">Ad</p>
         <div ref={rightRef} className="sky-container">
-          {(! (typeof window !== 'undefined' && process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
+          {(! (typeof window !== 'undefined' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true')) && (
             <div className="sky-placeholder" style={{width:160, height:600, display:'flex', alignItems:'center', justifyContent:'center', background:'#f8f9fc', color:'#64748b', borderRadius:8}}>
               <div style={{textAlign:'center'}}>
                 <div style={{fontWeight:600}}>Ad space</div>
