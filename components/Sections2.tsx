@@ -110,19 +110,27 @@ export default function Sections2() {
 
           <div className="cats-grid">
             {categories.map((cat, i) => (
-              <div key={i} className="cat-card">
-                <div className="cat-top">
-                  <span className="cat-ico" style={{ background: cat.bg }}>{cat.icon}</span>
-                  <div>
-                    <h3 className="cat-name">{cat.name}</h3>
-                    <p className="cat-desc">{cat.sub}</p>
+              <>
+                <div key={i} className="cat-card">
+                  <div className="cat-top">
+                    <span className="cat-ico" style={{ background: cat.bg }}>{cat.icon}</span>
+                    <div>
+                      <h3 className="cat-name">{cat.name}</h3>
+                      <p className="cat-desc">{cat.sub}</p>
+                    </div>
                   </div>
+                  <p className="cat-count" style={{ color: cat.color }}>{cat.count} Tools</p>
+                  <a href={`/category/${cat.slug}`} className="cat-btn" style={{ background: cat.color }}>
+                    Explore Tools →
+                  </a>
                 </div>
-                <p className="cat-count" style={{ color: cat.color }}>{cat.count} Tools</p>
-                <a href={`/category/${cat.slug}`} className="cat-btn" style={{ background: cat.color }}>
-                  Explore Tools →
-                </a>
-              </div>
+                {/* Insert Native Banner after every 6 categories (high engagement spot!) */}
+                {(i + 1) % 6 === 0 && i !== categories.length - 1 && (
+                  <div className="cat-grid-ad-wrapper" style={{ gridColumn: '1 / -1', width: '100%' }}>
+                    <NativeBanner label={`cat-grid-after-${i + 1}`} />
+                  </div>
+                )}
+              </>
             ))}
           </div>
 

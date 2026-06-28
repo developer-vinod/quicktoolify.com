@@ -105,6 +105,9 @@ export default function HomePage() {
         {/* 1. Hero */}
         <Hero />
 
+        {/* After Hero   –   Native Banner (Above the Fold - Prime Spot!) */}
+        <NativeBanner label="after-hero-native" />
+        
         {/* After Hero   –   Vignette Banner (Best CPM) */}
         <VignetteBanner label="after-hero" />
 
