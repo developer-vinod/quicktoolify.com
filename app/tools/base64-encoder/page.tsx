@@ -14,11 +14,18 @@ const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/base64-encoder`;
 
 export const metadata: Metadata = {
-  title: 'Base64 Encoder Decoder   -   Encode & Decode Online Free',
-  description: 'Encode text to Base64 or decode Base64 strings instantly. Free online Base64 encoder decoder. No signup, secure, works in browser. Instant results.',
+  title: 'Base64 Encoder Decoder - Encode & Decode Online Free | QuickToolify',
+  description: '✅ Base64 Encoder Decoder Free Online: Encode text to Base64 or decode Base64 strings instantly. Free online Base64 encoder decoder. No signup, secure, works in browser. Instant results, 100% free.',
+  keywords: [
+    'base64 encoder',
+    'base64 decoder',
+    'base64 encode',
+    'base64 decode',
+    'quicktoolify base64'
+  ].join(', '),
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Base64 Encoder Decoder Free | QuickToolify', description: 'Encode and decode Base64 strings instantly. Free, secure, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image', title: 'Base64 Encoder Decoder Free | QuickToolify', description: 'Encode/decode Base64 instantly. Free, no signup.' },
+  openGraph: { title: 'Base64 Encoder Decoder - Free Online | QuickToolify', description: '✅ Encode and decode Base64 strings instantly. Free, secure, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Base64 Encoder Decoder - Free Online Tool at QuickToolify' }] },
+  twitter: { card: 'summary_large_image', title: 'Base64 Encoder Decoder - Free Online | QuickToolify', description: '✅ Encode/decode Base64 instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
 

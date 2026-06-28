@@ -14,11 +14,18 @@ const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/binary-to-text`;
 
 export const metadata: Metadata = {
-  title: 'Binary to Text Converter   -   Decode Binary Code Free On... | QuickToolify',
-  description: 'Convert binary code to text or text to binary instantly. Free online binary translator. Enter 0s and 1s to decode. No signup, instant results.',
+  title: 'Binary to Text Converter - Decode Binary Code Free Online | QuickToolify',
+  description: '✅ Binary to Text Converter Free Online: Convert binary code to text or text to binary instantly. Free online binary translator. Enter 0s and 1s to decode. No signup, instant results, 100% free.',
+  keywords: [
+    'binary to text',
+    'text to binary',
+    'binary converter',
+    'binary translator',
+    'quicktoolify binary'
+  ].join(', '),
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Binary to Text Converter Free | QuickToolify', description: 'Convert binary to text or text to binary instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image', title: 'Binary to Text Converter Free | QuickToolify', description: 'Convert binary code to text instantly. Free, no signup.' },
+  openGraph: { title: 'Binary to Text Converter - Free Online | QuickToolify', description: '✅ Convert binary to text or text to binary instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Binary to Text Converter - Free Online Tool at QuickToolify' }] },
+  twitter: { card: 'summary_large_image', title: 'Binary to Text Converter - Free Online | QuickToolify', description: '✅ Convert binary code to text instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
 

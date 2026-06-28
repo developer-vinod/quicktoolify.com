@@ -8,19 +8,27 @@ import GlobalAds from '@/components/GlobalAds'
  
 
 export const metadata: Metadata = {
-  title: 'CSV to JSON Converter | Convert CSV Data Online',
-  description: 'Convert CSV spreadsheet data to JSON format instantly. Support for headers, custom delimiters, and more. Free online CSV to JSON tool.',
-  keywords: 'CSV to JSON, convert CSV, CSV converter, JSON converter, data conversion',
+  title: 'CSV to JSON Converter - Convert CSV Data Online Free | QuickToolify',
+  description: '✅ CSV to JSON Converter Free Online: Convert CSV spreadsheet data to JSON format instantly. Support for headers, custom delimiters, and more. Free online CSV to JSON tool. No signup, 100% free.',
+  keywords: [
+    'CSV to JSON',
+    'convert CSV to JSON',
+    'CSV to JSON converter',
+    'free CSV to JSON',
+    'quicktoolify csv to json'
+  ].join(', '),
   openGraph: {
-    title: 'CSV to JSON Converter',
-    description: 'Convert your CSV data to JSON format instantly',
+    title: 'CSV to JSON Converter - Free Online | QuickToolify',
+    description: '✅ Convert your CSV data to JSON format instantly. Free, no signup.',
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/csv-to-json-converter',
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'CSV to JSON Converter - Free Online Tool at QuickToolify' }],
   },
   twitter: {
-    card: 'summary',
-    title: 'CSV to JSON Converter',
-    description: 'Convert CSV to JSON quickly and easily',
+    card: 'summary_large_image',
+    title: 'CSV to JSON Converter - Free Online | QuickToolify',
+    description: '✅ Convert CSV to JSON quickly and easily. Free, no signup.',
+    images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
   },
 };
 
