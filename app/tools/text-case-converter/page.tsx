@@ -14,16 +14,25 @@ const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/text-case-converter`;
 
 export const metadata: Metadata = {
-  title: 'Text Case Converter   -   UPPER, lower, Title, camelCase... | QuickToolify',
-  description: 'Convert text to uppercase, lowercase, title case, camelCase, snake_case, kebab-case & more. Free online text case converter. No signup, instant results.',
+  title: 'Text Case Converter - UPPER, lower, Title, camelCase... | QuickToolify',
+  description: '✅ Text Case Converter Free Online: Convert text to uppercase, lowercase, title case, camelCase, snake_case, kebab-case & more. Free online text case converter. No signup, instant results, 100% free.',
+  keywords: [
+    'text case converter',
+    'uppercase converter',
+    'lowercase converter',
+    'title case converter',
+    'camelCase converter',
+    'snake_case converter',
+    'quicktoolify text case converter'
+  ].join(', '),
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Text Case Converter   -   Free Online | QuickToolify',
-    description: 'Convert to uppercase, lowercase, title case, camelCase, snake_case & 8 more formats. Free, no signup.',
+    title: 'Text Case Converter - Free Online | QuickToolify',
+    description: '✅ Convert to uppercase, lowercase, title case, camelCase, snake_case & 8 more formats. Free, no signup.',
     url: TOOL_URL, siteName: 'QuickToolify', type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Text Case Converter - Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Text Case Converter Free | QuickToolify', description: 'Convert text case instantly   –   12 formats. Free, no signup.' },
+  twitter: { card: 'summary_large_image', title: 'Text Case Converter Free | QuickToolify', description: '✅ Convert text case instantly   –   12 formats. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
 

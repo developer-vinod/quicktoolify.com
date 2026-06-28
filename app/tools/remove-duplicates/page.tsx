@@ -14,11 +14,18 @@ const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/remove-duplicates`;
 
 export const metadata: Metadata = {
-  title: 'Remove Duplicate Lines   -   Clean Text Free Online',
-  description: 'Remove duplicate lines from text instantly. Free online duplicate line remover with sort, trim & case options. No signup, instant results.',
+  title: 'Remove Duplicate Lines - Clean Text Free Online | QuickToolify',
+  description: '✅ Remove Duplicate Lines Free Online: Remove duplicate lines from text instantly. Free online duplicate line remover with sort, trim & case options. No signup, instant results, 100% free.',
+  keywords: [
+    'remove duplicate lines',
+    'duplicate line remover',
+    'delete duplicate lines',
+    'clean text online',
+    'quicktoolify remove duplicates'
+  ].join(', '),
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Remove Duplicate Lines Free Online | QuickToolify', description: 'Remove duplicate lines from any text instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
-  twitter: { card: 'summary_large_image', title: 'Remove Duplicate Lines Free | QuickToolify', description: 'Remove duplicate lines from text. Free, no signup.' },
+  openGraph: { title: 'Remove Duplicate Lines Free Online | QuickToolify', description: '✅ Remove duplicate lines from any text instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Remove Duplicate Lines - Free Online Tool at QuickToolify' }] },
+  twitter: { card: 'summary_large_image', title: 'Remove Duplicate Lines Free | QuickToolify', description: '✅ Remove duplicate lines from text. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
 
