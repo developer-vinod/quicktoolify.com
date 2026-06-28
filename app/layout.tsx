@@ -3,10 +3,8 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import AdsPreviewToggle from '@/components/AdsPreviewToggle';
-import GlobalAds from '@/components/GlobalAds';
+import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
-import StickySkyscraper from '@/components/StickySkyscraper';
 
 const SITE = 'https://www.quicktoolify.com';
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE;
@@ -305,12 +303,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analytics />
         <Header />
         {children}
-        <AdsPreviewToggle />
         <Footer />
-        {/* Global overlay ads: Vignette (best CPM), In-Page Push, Social Bar */}
-        <GlobalAds />
-        {/* Sticky sidebar ads (left + right, on all pages) */}
-        <StickySkyscraper />
+        {/* Conditional ads: don't show on admin pages */}
+        <ConditionalAds />
       </body>
     </html>
   );

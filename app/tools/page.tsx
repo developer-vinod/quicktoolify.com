@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { categories } from '@/lib/categories'
+import { NativeBanner } from '@/components/AdSlots'
 
 const SITE = 'https://www.quicktoolify.com'
 
