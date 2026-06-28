@@ -9,7 +9,7 @@ export default function ConditionalAds() {
   const pathname = usePathname();
 
   // Don't show ads on admin pages
-  if (pathname.startsWith('/admin')) {
+  if (pathname && pathname.startsWith('/admin')) {
     return null;
   }
 
