@@ -1,7 +1,7 @@
 // client-side helpers for controlling ad loading
 export function isAdsEnabled(): boolean {
   if (typeof window === 'undefined') return false
-  const envEnabled = process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
+  const envEnabled = process.env.NEXT_PUBLIC_ENABLE_ADS === 'true'
   try {
     const params = new URLSearchParams(window.location.search)
     const previewParam = params.get('ads_preview') === '1'
@@ -25,7 +25,7 @@ export function disableAdsPreview() {
 // Native banner controls
 export function isNativeBannerEnabled(slot?: string): boolean {
   if (typeof window === 'undefined') return false
-  const envEnabled = process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_ENABLE_NATIVE_BANNERS === 'true'
+  const envEnabled = process.env.NEXT_PUBLIC_ENABLE_NATIVE_BANNERS === 'true'
   try {
     const params = new URLSearchParams(window.location.search)
     const previewParam = params.get('native_ads') === '1'
