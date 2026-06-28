@@ -14,22 +14,28 @@ const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/keyword-density-checker`;
 
 export const metadata: Metadata = {
-  title: 'Keyword Density Checker   -   SEO Keyword Usage Tool',
-  description: 'Check keyword frequency and density in your content. Improve SEO balance with a free keyword density checker.',
-  keywords: 'keyword density checker, keyword frequency tool, seo keyword analyzer, content optimization',
+  title: 'Keyword Density Checker - SEO Keyword Usage Tool Free | QuickToolify',
+  description: '✅ Keyword Density Checker Free Online: Check keyword frequency and density in your content. Improve SEO balance with a free keyword density checker. No signup, 100% free.',
+  keywords: [
+    'keyword density checker',
+    'keyword frequency tool',
+    'seo keyword analyzer',
+    'content optimization',
+    'quicktoolify keyword density checker'
+  ].join(', '),
   alternates: { canonical: TOOL_URL },
   openGraph: {
-    title: 'Keyword Density Checker   -   Free SEO Tool | QuickToolify',
-    description: 'Analyze keyword usage in your content and get recommendations for optimal density.',
+    title: 'Keyword Density Checker - Free SEO Tool | QuickToolify',
+    description: '✅ Analyze keyword usage in your content and get recommendations for optimal density. No signup, 100% free.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Keyword Density Checker - Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Keyword Density Checker   -   Free',
-    description: 'Analyze keyword frequency and optimize your content for SEO and readability.',
+    title: 'Keyword Density Checker - Free',
+    description: '✅ Analyze keyword frequency and optimize your content for SEO and readability. No signup, 100% free.',
   },
   robots: { index: true, follow: true },
 };

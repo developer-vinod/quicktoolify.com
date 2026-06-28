@@ -14,16 +14,27 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/schema-generator`
 
 export const metadata: Metadata = {
-  title: 'Schema Markup Generator — Generate JSON-LD Schema Free | QuickToolify',
-  description: 'Generate JSON-LD schema markup free online. Create structured data for FAQPage, Article, Product, LocalBusiness & more. Get rich snippets in Google instantly.',
-  keywords: 'schema markup generator, json-ld generator free, structured data generator, schema.org generator, generate schema markup, rich snippets generator, faqpage schema, article schema, product schema',
+  title: 'Schema Markup Generator - Generate JSON-LD Schema Free | QuickToolify',
+  description: '✅ Schema Markup Generator Free Online: Generate JSON-LD schema markup free online. Create structured data for FAQPage, Article, Product, LocalBusiness & more. Get rich snippets in Google instantly. No signup, 100% free.',
+  keywords: [
+    'schema markup generator',
+    'json-ld generator free',
+    'structured data generator',
+    'schema.org generator',
+    'generate schema markup',
+    'rich snippets generator',
+    'faqpage schema',
+    'article schema',
+    'product schema',
+    'quicktoolify schema generator'
+  ].join(', '),
   openGraph: {
-    title: 'Schema Markup Generator — Generate JSON-LD Schema Free | QuickToolify',
-    description: 'Generate JSON-LD schema markup for rich snippets in Google. Free, no signup, instant.',
+    title: 'Schema Markup Generator - Generate JSON-LD Schema Free | QuickToolify',
+    description: '✅ Generate JSON-LD schema markup for rich snippets in Google. Free, no signup, instant.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Schema Markup Generator - Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Schema Generator — JSON-LD Schema Free | QuickToolify', description: 'Generate JSON-LD schema markup for rich snippets. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Schema Generator - JSON-LD Schema Free | QuickToolify', description: '✅ Generate JSON-LD schema markup for rich snippets. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
