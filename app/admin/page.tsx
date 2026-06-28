@@ -18,6 +18,9 @@ const NAV_ITEMS: { tab: Tab; label: string; icon: string }[] = [
   { tab: 'settings', label: 'Settings', icon: '⚙️' },
 ];
 
+// Default password for initial access
+const DEFAULT_PASSWORD = '1947';
+
 export default function AdminPage() {
   const [token, setToken] = useState('');
   const [authed, setAuthed] = useState(false);
@@ -25,6 +28,7 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
   const [blogs, setBlogs] = useState<BlogMeta[]>([]);
   const [blogsLoading, setBlogsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   // Check for saved token on load
   useEffect(() => {
@@ -37,13 +41,19 @@ export default function AdminPage() {
   }, []);
 
   async function attemptAuth() {
-    if (token.trim()) {
-      localStorage.setItem('quicktoolify-admin-token', token.trim());
-      setAuthed(true);
-      setAuthError('');
-      loadBlogs();
+    const trimmedToken = token.trim();
+    if (trimmedToken) {
+      // Check against default password first
+      if (trimmedToken === DEFAULT_PASSWORD) {
+        localStorage.setItem('quicktoolify-admin-token', trimmedToken);
+        setAuthed(true);
+        setAuthError('');
+        loadBlogs();
+      } else {
+        setAuthError('Incorrect password. Try again or contact the administrator.');
+      }
     } else {
-      setAuthError('Please enter your access token.');
+      setAuthError('Please enter the access password.');
     }
   }
 
@@ -65,56 +75,104 @@ export default function AdminPage() {
   // Login Screen
   if (!authed) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-900 flex items-center justify-center p-6">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 w-32 h-32 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 right-10 w-48 h-48 bg-purple-300 rounded-full blur-3xl"></div>
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-orange-900 to-slate-900 flex items-center justify-center p-6 overflow-hidden relative">
+        {/* Animated Background Orbs */}
+        <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-orange-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-purple-500/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/10 rounded-full blur-3xl"></div>
+        
+        {/* Floating Particles */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {[...Array(15)].map((_, i) => (
+            <div 
+              key={i}
+              className="absolute w-1 h-1 bg-white/20 rounded-full animate-float"
+              style={{ 
+                left: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 5}s`,
+                animationDuration: `${10 + Math.random() * 10}s`
+              }}
+            ></div>
+          ))}
         </div>
         
-        <div className="relative max-w-md w-full bg-white/95 backdrop-blur-sm rounded-3xl border border-white/20 shadow-2xl p-10">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center text-3xl shadow-lg">
-              ⚡
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">QuickToolify Admin</h1>
-              <p className="text-sm text-gray-500 mt-1">Sign in to your account</p>
-            </div>
-          </div>
-
-          <div className="space-y-5">
-            <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Access Token</label>
-              <input
-                type="password"
-                placeholder="Enter your access token"
-                value={token}
-                onChange={e => setToken(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && attemptAuth()}
-                className="w-full px-4 py-4 border-2 border-gray-200 rounded-2xl focus:outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100 transition-all text-gray-800"
-              />
-            </div>
-
-            {authError && (
-              <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-4 text-red-700 font-medium">
-                ❌ {authError}
+        <div className="relative w-full max-w-2xl">
+          {/* Main Login Card */}
+          <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[40px] shadow-2xl overflow-hidden">
+            {/* Header */}
+            <div className="p-10 text-center bg-gradient-to-br from-orange-500/10 to-purple-500/10 border-b border-white/10">
+              <div className="w-24 h-24 bg-gradient-to-br from-orange-400 to-orange-600 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-xl">
+                <span className="text-5xl">⚡</span>
               </div>
-            )}
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-white via-orange-100 to-purple-100 bg-clip-text text-transparent mb-3">QuickToolify</h1>
+              <p className="text-orange-200/80 text-lg font-medium">ADMIN CONTROL PANEL</p>
+            </div>
 
-            <button
-              onClick={attemptAuth}
-              className="w-full bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-400 text-white font-bold py-4 rounded-2xl text-lg transition-all shadow-lg hover:shadow-xl active:scale-98"
-            >
-              Enter Dashboard
-            </button>
+            {/* Form */}
+            <div className="p-10">
+              <div className="space-y-8">
+                <div>
+                  <label className="block text-sm font-semibold text-white/90 mb-3">Access Password</label>
+                  <div className="relative group">
+                    <div className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-200 text-2xl">🔐</div>
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder="Enter your password..."
+                      value={token}
+                      onChange={e => setToken(e.target.value)}
+                      onKeyDown={e => e.key === 'Enter' && attemptAuth()}
+                      className="w-full pl-14 pr-14 py-5 bg-white/10 border-2 border-white/10 rounded-2xl text-white placeholder-white/40 focus:outline-none focus:border-orange-400 focus:bg-white/15 transition-all text-lg shadow-inner"
+                    />
+                    <button 
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-white/60 hover:text-white transition-colors text-xl"
+                    >
+                      {showPassword ? '🙈' : '👁️'}
+                    </button>
+                  </div>
+                  <p className="text-white/40 text-sm mt-3 text-center">Default password: <span className="font-mono text-orange-300 font-bold">{DEFAULT_PASSWORD}</span></p>
+                </div>
+
+                {authError && (
+                  <div className="bg-red-500/20 border-2 border-red-400/30 rounded-2xl p-5 text-red-200 font-medium text-center">
+                    ❌ {authError}
+                  </div>
+                )}
+
+                <button
+                  onClick={attemptAuth}
+                  className="w-full bg-gradient-to-r from-orange-600 via-orange-500 to-purple-600 hover:from-orange-500 hover:via-orange-400 hover:to-purple-500 text-white font-bold py-5 rounded-2xl text-xl transition-all shadow-2xl hover:shadow-orange-500/30 active:scale-[0.98] hover:scale-[1.01] relative overflow-hidden group"
+                >
+                  <span className="relative z-10 flex items-center justify-center gap-2">
+                    Access Dashboard <span className="text-xl">→</span>
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                </button>
+              </div>
+              
+              <div className="mt-10 pt-8 border-t border-white/10 text-center">
+                <Link href="/" className="text-white/60 hover:text-white transition-colors text-base">
+                  ← Back to QuickToolify Homepage
+                </Link>
+              </div>
+            </div>
           </div>
-          
-          <div className="mt-8 text-center">
-            <Link href="/" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
-              ← Back to QuickToolify
-            </Link>
-          </div>
+
+          {/* Decorative Elements */}
+          <div className="absolute -top-8 -right-8 w-24 h-24 border-2 border-orange-400/30 rounded-3xl rotate-12"></div>
+          <div className="absolute -bottom-12 -left-12 w-32 h-32 border-2 border-purple-400/30 rounded-full rotate-[-12deg]"></div>
         </div>
+
+        {/* Global Styles */}
+        <style jsx global>{`
+          @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+          }
+          .animate-float { animation: float linear infinite; }
+        `}</style>
       </div>
     );
   }
