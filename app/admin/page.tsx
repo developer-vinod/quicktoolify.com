@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 
-type Tab = 'dashboard' | 'blogs' | 'tools' | 'seo' | 'settings';
+type Tab = 'dashboard' | 'auto-content' | 'blogs' | 'tools' | 'analytics' | 'seo' | 'users' | 'settings';
 
 interface BlogMeta {
   id: string; slug: string; title: string; excerpt: string;
@@ -12,9 +12,12 @@ interface BlogMeta {
 
 const NAV_ITEMS: { tab: Tab; label: string; icon: string }[] = [
   { tab: 'dashboard', label: 'Dashboard', icon: '📊' },
+  { tab: 'auto-content', label: 'Auto Content Generator', icon: '🤖' },
   { tab: 'blogs', label: 'Blog Management', icon: '📝' },
-  { tab: 'tools', label: 'Tools Analytics', icon: '🛠️' },
+  { tab: 'tools', label: 'Tools Management', icon: '🛠️' },
+  { tab: 'analytics', label: 'Analytics', icon: '📈' },
   { tab: 'seo', label: 'SEO Settings', icon: '🔍' },
+  { tab: 'users', label: 'User Management', icon: '👥' },
   { tab: 'settings', label: 'Settings', icon: '⚙️' },
 ];
 
@@ -28,6 +31,14 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
   const [blogs, setBlogs] = useState<BlogMeta[]>([]);
   const [blogsLoading, setBlogsLoading] = useState(false);
+  
+  // Auto Content Generator State
+  const [contentTopic, setContentTopic] = useState('');
+  const [contentKeywords, setContentKeywords] = useState('');
+  const [contentCategory, setContentCategory] = useState('Technology');
+  const [contentTone, setContentTone] = useState('Professional');
+  const [contentGenerating, setContentGenerating] = useState(false);
+  const [generatedContent, setGeneratedContent] = useState('');
 
   // Check for saved token on load
   useEffect(() => {
@@ -42,7 +53,6 @@ export default function AdminPage() {
   async function attemptAuth() {
     const trimmedToken = token.trim();
     if (trimmedToken) {
-      // Check against default password first
       if (trimmedToken === DEFAULT_PASSWORD) {
         localStorage.setItem('quicktoolify-admin-token', trimmedToken);
         setAuthed(true);
@@ -69,6 +79,20 @@ export default function AdminPage() {
     localStorage.removeItem('quicktoolify-admin-token');
     setAuthed(false);
     setToken('');
+  }
+
+  async function generateContent() {
+    if (!contentTopic) return;
+    setContentGenerating(true);
+    try {
+      // Simulate API call for content generation
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      setGeneratedContent(`## ${contentTopic}\n\nThis is a sample generated blog post about ${contentTopic}. It includes keywords like ${contentKeywords} and is written in a ${contentTone.toLowerCase()} tone.\n\nThis post would normally be generated via AI using the /api/blog-generate endpoint.\n\n### Key Points:\n1. First important point about ${contentTopic}\n2. Second key insight\n3. Actionable steps for readers\n\n### Conclusion\nThanks for reading!`);
+    } catch (e) {
+      console.error('Error generating content:', e);
+    } finally {
+      setContentGenerating(false);
+    }
   }
 
   // Login Screen (Split Layout)
@@ -145,7 +169,7 @@ export default function AdminPage() {
 
             {/* Footer */}
             <div className="mt-12 text-slate-500 text-sm flex items-center justify-center gap-3">
-              <span className="text-lg">�</span>
+              <span className="text-lg">🔐</span>
               <span className="font-medium">Secure Connection · QuickToolify © 2026</span>
             </div>
           </div>
@@ -274,7 +298,7 @@ export default function AdminPage() {
         {/* Top Bar */}
         <header className="bg-white border-b border-gray-200 px-8 py-5 sticky top-0 z-10">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-gray-900 capitalize">{activeTab}</h1>
+            <h1 className="text-2xl font-bold text-gray-900 capitalize">{activeTab.replace('-', ' ')}</h1>
             <div className="flex items-center gap-4">
               <Link
                 href="/"
@@ -317,27 +341,114 @@ export default function AdminPage() {
               {/* Quick Actions */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl p-8 text-white shadow-lg">
-                  <h3 className="text-2xl font-bold mb-3">Create New Blog</h3>
-                  <p className="text-purple-100 mb-6">Generate SEO-optimized blog posts with AI</p>
+                  <h3 className="text-2xl font-bold mb-3">Auto Generate Content</h3>
+                  <p className="text-purple-100 mb-6">Generate SEO-optimized blog posts with AI in minutes</p>
                   <button
-                    onClick={() => setActiveTab('blogs')}
+                    onClick={() => setActiveTab('auto-content')}
                     className="bg-white text-purple-600 font-bold px-8 py-3 rounded-xl hover:bg-purple-50 transition-colors shadow-sm"
                   >
-                    Get Started
+                    Start Generating
                   </button>
                 </div>
 
                 <div className="bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl p-8 text-white shadow-lg">
-                  <h3 className="text-2xl font-bold mb-3">SEO Analytics</h3>
-                  <p className="text-indigo-100 mb-6">Track your search rankings and performance</p>
+                  <h3 className="text-2xl font-bold mb-3">View Analytics</h3>
+                  <p className="text-indigo-100 mb-6">Track your site performance and user engagement</p>
                   <button
-                    onClick={() => setActiveTab('seo')}
+                    onClick={() => setActiveTab('analytics')}
                     className="bg-white text-indigo-600 font-bold px-8 py-3 rounded-xl hover:bg-indigo-50 transition-colors shadow-sm"
                   >
-                    View Analytics
+                    View Stats
                   </button>
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* Auto Content Generator */}
+          {activeTab === 'auto-content' && (
+            <div className="space-y-6">
+              <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">AI Content Generator</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Topic / Title</label>
+                    <input
+                      type="text"
+                      placeholder="e.g., 'How to Optimize Your Website for SEO'"
+                      value={contentTopic}
+                      onChange={(e) => setContentTopic(e.target.value)}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Keywords (comma separated)</label>
+                    <input
+                      type="text"
+                      placeholder="e.g., SEO, optimization, website"
+                      value={contentKeywords}
+                      onChange={(e) => setContentKeywords(e.target.value)}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                    <select
+                      value={contentCategory}
+                      onChange={(e) => setContentCategory(e.target.value)}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    >
+                      <option>Technology</option>
+                      <option>Marketing</option>
+                      <option>SEO</option>
+                      <option>Development</option>
+                      <option>Design</option>
+                      <option>Business</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Tone</label>
+                    <select
+                      value={contentTone}
+                      onChange={(e) => setContentTone(e.target.value)}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    >
+                      <option>Professional</option>
+                      <option>Friendly</option>
+                      <option>Casual</option>
+                      <option>Academic</option>
+                      <option>Persuasive</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button
+                  onClick={generateContent}
+                  disabled={contentGenerating || !contentTopic}
+                  className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 disabled:opacity-50 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-md"
+                >
+                  {contentGenerating ? 'Generating...' : 'Generate Blog Post'}
+                </button>
+              </div>
+
+              {generatedContent && (
+                <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+                  <div className="flex items-center justify-between mb-6">
+                    <h2 className="text-2xl font-bold text-gray-900">Generated Content</h2>
+                    <div className="flex gap-2">
+                      <button className="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-4 py-2 rounded-lg transition-colors">
+                        Edit
+                      </button>
+                      <button className="bg-purple-600 hover:bg-purple-500 text-white font-medium px-4 py-2 rounded-lg transition-colors">
+                        Save & Publish
+                      </button>
+                    </div>
+                  </div>
+                  <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 prose max-w-none">
+                    <pre className="whitespace-pre-wrap font-sans text-gray-800">{generatedContent}</pre>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -346,8 +457,11 @@ export default function AdminPage() {
             <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
               <div className="flex items-center justify-between mb-8">
                 <h2 className="text-2xl font-bold text-gray-900">Blog Management</h2>
-                <button className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md">
-                  + New Blog Post
+                <button 
+                  onClick={() => setActiveTab('auto-content')}
+                  className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md"
+                >
+                  + Generate New Blog
                 </button>
               </div>
               
@@ -357,7 +471,13 @@ export default function AdminPage() {
                 <div className="text-center py-16 text-gray-500">
                   <p className="text-4xl mb-4">📝</p>
                   <p className="text-xl font-semibold mb-2">No blogs yet</p>
-                  <p>Generate your first SEO-optimized blog post to get started</p>
+                  <p className="mb-6">Generate your first SEO-optimized blog post to get started</p>
+                  <button
+                    onClick={() => setActiveTab('auto-content')}
+                    className="bg-purple-600 hover:bg-purple-500 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+                  >
+                    Generate Blog
+                  </button>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -389,12 +509,121 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* Other Tabs (Placeholders) */}
-          {['tools', 'seo', 'settings'].includes(activeTab) && (
-            <div className="bg-white rounded-2xl border border-gray-200 p-12 text-center shadow-sm">
-              <p className="text-6xl mb-4">🚧</p>
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">Coming Soon</h2>
-              <p className="text-gray-500">This section is under development</p>
+          {/* Tools Management */}
+          {activeTab === 'tools' && (
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">Tools Management</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {['Image Compressor', 'PDF Converter', 'QR Code Generator', 'Password Generator', 'JSON Formatter', 'Text Case Converter', 'Color Picker', 'Age Calculator'].map((tool, i) => (
+                  <div key={i} className="border border-gray-200 rounded-xl p-4 flex items-center gap-3 hover:bg-gray-50 transition-colors">
+                    <div className="w-10 h-10 bg-gradient-to-br from-purple-100 to-indigo-100 rounded-lg flex items-center justify-center text-xl">
+                      🔧
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-gray-900 truncate">{tool}</p>
+                      <p className="text-xs text-gray-500">Active</p>
+                    </div>
+                    <button className="text-gray-400 hover:text-gray-600">
+                      ⋮
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Analytics */}
+          {activeTab === 'analytics' && (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  { label: 'Total Views', value: '15.2K', change: '+12%', color: 'purple' },
+                  { label: 'Unique Visitors', value: '8.5K', change: '+8%', color: 'indigo' },
+                  { label: 'Bounce Rate', value: '42%', change: '-3%', color: 'green' },
+                  { label: 'Avg. Session', value: '3m 24s', change: '+15%', color: 'blue' },
+                ].map((stat, i) => (
+                  <div key={i} className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+                    <p className="text-gray-500 text-sm font-medium mb-2">{stat.label}</p>
+                    <p className="text-4xl font-bold text-purple-600 mb-2">{stat.value}</p>
+                    <p className={`text-sm ${stat.change.startsWith('+') ? 'text-green-600' : 'text-red-600'}`}>
+                      {stat.change} from last month
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+                <h2 className="text-xl font-bold text-gray-900 mb-6">Traffic Overview</h2>
+                <div className="h-64 bg-gradient-to-b from-purple-50 to-indigo-50 rounded-xl flex items-center justify-center">
+                  <p className="text-gray-500 text-center">📈 Chart placeholder - integrate with your analytics API</p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SEO Settings */}
+          {activeTab === 'seo' && (
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">SEO Settings</h2>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Site Title</label>
+                  <input
+                    type="text"
+                    defaultValue="QuickToolify - Free Online Tools"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Meta Description</label>
+                  <textarea
+                    rows={3}
+                    defaultValue="QuickToolify offers 240+ free online tools for images, PDFs, SEO, and more. No signup required!"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  />
+                </div>
+                <button className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-md">
+                  Save SEO Settings
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* User Management */}
+          {activeTab === 'users' && (
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">User Management</h2>
+              <div className="text-center py-12 text-gray-500">
+                <p className="text-6xl mb-4">👥</p>
+                <p className="text-xl font-semibold mb-2">Coming Soon</p>
+                <p>User management features will be available in a future update</p>
+              </div>
+            </div>
+          )}
+
+          {/* Settings */}
+          {activeTab === 'settings' && (
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">Admin Settings</h2>
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">Change Access Code</label>
+                  <input
+                    type="password"
+                    placeholder="New access code"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 mb-2"
+                  />
+                  <input
+                    type="password"
+                    placeholder="Confirm new access code"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  />
+                </div>
+                <div className="pt-4 border-t border-gray-200">
+                  <button className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-md">
+                    Save Settings
+                  </button>
+                </div>
+              </div>
             </div>
           )}
         </div>
