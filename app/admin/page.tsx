@@ -135,6 +135,7 @@ export default function AdminPage() {
         id: '1',
         title: 'How to compress images without losing quality',
         slug: 'compress-images-free-online',
+        excerpt: 'Learn how to compress images perfectly for web without losing quality using free tools on QuickToolify.',
         category: 'Image Tools',
         reading_time: '5 min read',
         published_at: '2026-06-01T12:00:00Z',
