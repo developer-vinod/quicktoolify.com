@@ -85,7 +85,7 @@ export default function AdminPage() {
           <div className="w-full max-w-md relative z-10">
             {/* Logo */}
             <div className="flex items-center gap-4 mb-12">
-              <div className="w-16 h-16 bg-gradient-to-br from-orange-400 via-orange-500 to-red-500 rounded-2xl flex items-center justify-center text-4xl shadow-2xl shadow-orange-500/30 transform hover:scale-105 transition-transform duration-300">
+              <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 via-purple-600 to-purple-700 rounded-2xl flex items-center justify-center text-4xl shadow-2xl shadow-purple-500/30 transform hover:scale-105 transition-transform duration-300">
                 ⚡
               </div>
               <div>
@@ -97,7 +97,7 @@ export default function AdminPage() {
             {/* Heading */}
             <div className="mb-10">
               <h1 className="text-5xl font-black text-white mb-3 leading-tight">
-                Welcome<span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400"> Back</span>
+                Welcome<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400"> Back</span>
               </h1>
               <p className="text-slate-400 text-lg">Sign in to access your control center</p>
             </div>
@@ -106,18 +106,18 @@ export default function AdminPage() {
             <div className="space-y-6">
               <div>
                 <label className="block text-xs font-bold text-slate-500 uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-gradient-to-r from-orange-400 to-red-400 rounded-full animate-pulse"></span>
+                  <span className="w-1.5 h-1.5 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full animate-pulse"></span>
                   Access Code
                 </label>
                 <div className="relative group">
-                  <div className="absolute -inset-1 bg-gradient-to-r from-orange-600 to-red-600 rounded-2xl blur opacity-20 group-focus-within:opacity-100 transition duration-200"></div>
+                  <div className="absolute -inset-1 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl blur opacity-20 group-focus-within:opacity-100 transition duration-200"></div>
                   <input
                     type="password"
                     placeholder="••••••••"
                     value={token}
                     onChange={e => setToken(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && attemptAuth()}
-                    className="relative w-full py-6 px-6 bg-slate-800/80 border border-slate-700 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-orange-400 focus:bg-slate-800 transition-all duration-300 text-xl tracking-[0.5em] text-center font-mono"
+                    className="relative w-full py-6 px-6 bg-slate-800/80 border border-slate-700 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-400 focus:bg-slate-800 transition-all duration-300 text-xl tracking-[0.5em] text-center font-mono"
                     maxLength={20}
                     autoFocus
                   />
@@ -133,7 +133,7 @@ export default function AdminPage() {
 
               <button
                 onClick={attemptAuth}
-                className="w-full group relative overflow-hidden bg-gradient-to-r from-orange-600 via-orange-500 to-red-500 hover:from-orange-500 hover:via-orange-400 hover:to-red-400 text-white font-extrabold py-6 rounded-2xl text-xl transition-all duration-300 shadow-2xl shadow-orange-500/25 hover:shadow-orange-500/40 active:scale-[0.98]"
+                className="w-full group relative overflow-hidden bg-gradient-to-r from-indigo-600 via-purple-600 to-purple-700 hover:from-indigo-500 hover:via-purple-500 hover:to-purple-600 text-white font-extrabold py-6 rounded-2xl text-xl transition-all duration-300 shadow-2xl shadow-purple-500/25 hover:shadow-purple-500/40 active:scale-[0.98]"
               >
                 <span className="relative z-10 flex items-center justify-center gap-3">
                   Enter Dashboard
@@ -155,7 +155,7 @@ export default function AdminPage() {
         <div className="hidden lg:flex flex-1 bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 relative overflow-hidden items-center justify-center p-12">
           {/* Background Elements */}
           <div className="absolute top-[-30%] right-[-30%] w-[1000px] h-[1000px] bg-gradient-to-br from-indigo-500/20 to-purple-500/10 rounded-full blur-3xl animate-float"></div>
-          <div className="absolute bottom-[-30%] left-[-30%] w-[800px] h-[800px] bg-gradient-to-br from-orange-500/15 to-red-500/10 rounded-full blur-3xl animate-float-reverse"></div>
+          <div className="absolute bottom-[-30%] left-[-30%] w-[800px] h-[800px] bg-gradient-to-br from-indigo-500/15 to-purple-500/10 rounded-full blur-3xl animate-float-reverse"></div>
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full border border-white/10"></div>
 
           {/* Grid Pattern */}
@@ -166,8 +166,8 @@ export default function AdminPage() {
           <div className="relative w-full max-w-2xl z-10">
             {/* Badge */}
             <div className="inline-flex items-center gap-3 bg-white/10 border border-white/20 backdrop-blur-sm px-6 py-3 rounded-full mb-10 shadow-xl">
-              <span className="w-2 h-2 bg-gradient-to-r from-orange-400 to-red-400 rounded-full animate-ping"></span>
-              <span className="w-2 h-2 bg-gradient-to-r from-orange-400 to-red-400 rounded-full absolute"></span>
+              <span className="w-2 h-2 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full animate-ping"></span>
+              <span className="w-2 h-2 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full absolute"></span>
               <span className="text-white/70 text-xs font-bold uppercase tracking-[0.4em] ml-4">CONTROL ROOM</span>
             </div>
 
@@ -231,7 +231,7 @@ export default function AdminPage() {
       <aside className="w-72 bg-white border-r border-gray-200 flex flex-col fixed h-full z-20 shadow-sm">
         <div className="p-6 border-b border-gray-100">
           <Link href="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-orange-600 rounded-xl flex items-center justify-center text-xl shadow-sm">
+            <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-700 rounded-xl flex items-center justify-center text-xl shadow-sm">
               ⚡
             </div>
             <div>
@@ -248,7 +248,7 @@ export default function AdminPage() {
               onClick={() => setActiveTab(item.tab)}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition-all ${
                 activeTab === item.tab
-                  ? 'bg-gradient-to-r from-orange-600 to-orange-500 text-white shadow-md'
+                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
                   : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
               }`}
             >
@@ -283,7 +283,7 @@ export default function AdminPage() {
               >
                 👁️ View Site
               </Link>
-              <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white font-bold shadow-sm">
+              <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-700 rounded-full flex items-center justify-center text-white font-bold shadow-sm">
                 A
               </div>
             </div>
@@ -298,7 +298,7 @@ export default function AdminPage() {
               {/* Stats Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {[
-                  { label: 'Total Tools', value: '240+', color: 'orange' },
+                  { label: 'Total Tools', value: '240+', color: 'purple' },
                   { label: 'Blog Posts', value: blogs.length.toString(), color: 'indigo' },
                   { label: 'Total Views', value: '15.2K', color: 'green' },
                   { label: 'Users Today', value: '328', color: 'purple' },
@@ -306,7 +306,7 @@ export default function AdminPage() {
                   <div key={i} className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm hover:shadow-md transition-shadow">
                     <p className="text-gray-500 text-sm font-medium mb-2">{stat.label}</p>
                     <p className={`text-4xl font-bold ${
-                      stat.color === 'orange' ? 'text-orange-600' :
+                      stat.color === 'purple' ? 'text-purple-600' :
                       stat.color === 'indigo' ? 'text-indigo-600' :
                       stat.color === 'green' ? 'text-green-600' : 'text-purple-600'
                     }`}>{stat.value}</p>
@@ -316,12 +316,12 @@ export default function AdminPage() {
 
               {/* Quick Actions */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-8 text-white shadow-lg">
+                <div className="bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl p-8 text-white shadow-lg">
                   <h3 className="text-2xl font-bold mb-3">Create New Blog</h3>
-                  <p className="text-orange-100 mb-6">Generate SEO-optimized blog posts with AI</p>
+                  <p className="text-purple-100 mb-6">Generate SEO-optimized blog posts with AI</p>
                   <button
                     onClick={() => setActiveTab('blogs')}
-                    className="bg-white text-orange-600 font-bold px-8 py-3 rounded-xl hover:bg-orange-50 transition-colors shadow-sm"
+                    className="bg-white text-purple-600 font-bold px-8 py-3 rounded-xl hover:bg-purple-50 transition-colors shadow-sm"
                   >
                     Get Started
                   </button>
@@ -346,7 +346,7 @@ export default function AdminPage() {
             <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
               <div className="flex items-center justify-between mb-8">
                 <h2 className="text-2xl font-bold text-gray-900">Blog Management</h2>
-                <button className="bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-400 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md">
+                <button className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold px-6 py-3 rounded-xl transition-all shadow-md">
                   + New Blog Post
                 </button>
               </div>
@@ -378,7 +378,7 @@ export default function AdminPage() {
                         >
                           View
                         </Link>
-                        <button className="px-4 py-2 bg-orange-100 text-orange-700 rounded-lg font-semibold text-sm hover:bg-orange-200 transition-colors">
+                        <button className="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg font-semibold text-sm hover:bg-purple-200 transition-colors">
                           Edit
                         </button>
                       </div>
