@@ -891,7 +891,27 @@ button, input { font: inherit; }
   box-shadow: 0 20px 60px -16px rgba(99,102,241,0.2);
   padding: 1.5rem; overflow: hidden;
 }
+
+/* ═══════════════ ADMIN LOGIN ANIMATIONS ═══════════════ */
+@keyframes animate-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes animate-float-reverse {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(20px); }
+}
+@keyframes animate-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+.animate-float { animation: animate-float 6s ease-in-out infinite; }
+.animate-float-reverse { animation: animate-float-reverse 6s ease-in-out infinite; }
+.animate-shake { animation: animate-shake 0.5s ease-in-out; }
+
 .aio-app-header {
+
   display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;
 }
 .aio-app-logo { width: 2rem; height: 2rem; object-fit: contain; }

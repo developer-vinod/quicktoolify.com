@@ -76,133 +76,148 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen flex">
         {/* LEFT SIDE - Login */}
-        <div className="flex-1 flex flex-col items-center justify-center p-10 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-          <div className="w-full max-w-md">
+        <div className="flex-1 flex flex-col items-center justify-center p-8 md:p-12 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden">
+          {/* Background Grid */}
+          <div className="absolute inset-0 opacity-5">
+            <div className="w-full h-full" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
+          </div>
+          
+          <div className="w-full max-w-md relative z-10">
             {/* Logo */}
-            <div className="flex items-center gap-3 mb-10">
-              <div className="w-14 h-14 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center text-3xl shadow-lg">
+            <div className="flex items-center gap-4 mb-12">
+              <div className="w-16 h-16 bg-gradient-to-br from-orange-400 via-orange-500 to-red-500 rounded-2xl flex items-center justify-center text-4xl shadow-2xl shadow-orange-500/30 transform hover:scale-105 transition-transform duration-300">
                 ⚡
               </div>
               <div>
-                <h2 className="text-xl font-bold text-white">QuickToolify</h2>
-                <p className="text-slate-400 text-xs font-medium">ADMIN PORTAL</p>
+                <h2 className="text-2xl font-extrabold text-white tracking-tight">QuickToolify</h2>
+                <p className="text-slate-400 text-xs font-semibold uppercase tracking-widest">ADMINISTRATOR</p>
               </div>
             </div>
 
             {/* Heading */}
-            <h1 className="text-4xl font-bold text-white mb-3">
-              Welcome<span className="text-orange-400"> Back</span>
-            </h1>
-            <p className="text-slate-400 mb-10">Enter your access code to continue.</p>
+            <div className="mb-10">
+              <h1 className="text-5xl font-black text-white mb-3 leading-tight">
+                Welcome<span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400"> Back</span>
+              </h1>
+              <p className="text-slate-400 text-lg">Sign in to access your control center</p>
+            </div>
 
             {/* Form */}
             <div className="space-y-6">
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-[0.2em] mb-3 flex items-center gap-2">
-                  <span className="w-2 h-2 bg-cyan-400 rounded-full"></span>
+                <label className="block text-xs font-bold text-slate-500 uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 bg-gradient-to-r from-orange-400 to-red-400 rounded-full animate-pulse"></span>
                   Access Code
                 </label>
-                <div className="relative">
+                <div className="relative group">
+                  <div className="absolute -inset-1 bg-gradient-to-r from-orange-600 to-red-600 rounded-2xl blur opacity-20 group-focus-within:opacity-100 transition duration-200"></div>
                   <input
                     type="password"
                     placeholder="••••••••"
                     value={token}
                     onChange={e => setToken(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && attemptAuth()}
-                    className="w-full py-5 px-5 bg-slate-800/50 border-2 border-slate-700 rounded-2xl text-white placeholder-slate-600 focus:outline-none focus:border-orange-400 transition-all text-lg tracking-[0.3em] text-center"
+                    className="relative w-full py-6 px-6 bg-slate-800/80 border border-slate-700 rounded-2xl text-white placeholder-slate-500 focus:outline-none focus:border-orange-400 focus:bg-slate-800 transition-all duration-300 text-xl tracking-[0.5em] text-center font-mono"
                     maxLength={20}
+                    autoFocus
                   />
                 </div>
               </div>
 
               {authError && (
-                <div className="bg-red-500/10 border border-red-500/20 rounded-2xl p-4 text-red-300 text-sm text-center">
-                  {authError}
+                <div className="bg-gradient-to-r from-red-500/15 to-orange-500/10 border border-red-500/30 rounded-2xl p-5 text-red-200 text-sm text-center flex items-center justify-center gap-3 animate-shake">
+                  <span className="text-xl">⚠️</span>
+                  <span className="font-semibold">{authError}</span>
                 </div>
               )}
 
               <button
                 onClick={attemptAuth}
-                className="w-full bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-400 text-white font-bold py-5 rounded-2xl text-lg transition-all shadow-lg hover:shadow-orange-500/30 active:scale-[0.98]"
+                className="w-full group relative overflow-hidden bg-gradient-to-r from-orange-600 via-orange-500 to-red-500 hover:from-orange-500 hover:via-orange-400 hover:to-red-400 text-white font-extrabold py-6 rounded-2xl text-xl transition-all duration-300 shadow-2xl shadow-orange-500/25 hover:shadow-orange-500/40 active:scale-[0.98]"
               >
-                Enter Dashboard →
+                <span className="relative z-10 flex items-center justify-center gap-3">
+                  Enter Dashboard
+                  <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
               </button>
             </div>
 
             {/* Footer */}
-            <div className="mt-10 text-slate-500 text-xs flex items-center gap-2">
-              <span>🔒</span>
-              Authorized Access Only - QuickToolify © 2026
+            <div className="mt-12 text-slate-500 text-sm flex items-center justify-center gap-3">
+              <span className="text-lg">�</span>
+              <span className="font-medium">Secure Connection · QuickToolify © 2026</span>
             </div>
           </div>
         </div>
 
         {/* RIGHT SIDE - Info */}
-        <div className="flex-1 bg-gradient-to-br from-indigo-900 via-slate-900 to-indigo-900 relative overflow-hidden flex items-center justify-center p-10">
+        <div className="hidden lg:flex flex-1 bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 relative overflow-hidden items-center justify-center p-12">
           {/* Background Elements */}
-          <div className="absolute top-[-20%] right-[-20%] w-[800px] h-[800px] bg-indigo-500/20 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-[-20%] left-[-20%] w-[600px] h-[600px] bg-orange-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute top-1/3 left-1/3 w-[400px] h-[400px] bg-white/5 rounded-full"></div>
+          <div className="absolute top-[-30%] right-[-30%] w-[1000px] h-[1000px] bg-gradient-to-br from-indigo-500/20 to-purple-500/10 rounded-full blur-3xl animate-float"></div>
+          <div className="absolute bottom-[-30%] left-[-30%] w-[800px] h-[800px] bg-gradient-to-br from-orange-500/15 to-red-500/10 rounded-full blur-3xl animate-float-reverse"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full border border-white/10"></div>
 
-          {/* Diagonal Lines */}
-          <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
-            <div className="absolute -top-20 left-1/3 w-[200%] h-[400px] bg-gradient-to-r from-transparent via-white/5 to-transparent rotate-[-20deg]"></div>
-            <div className="absolute top-1/4 left-1/4 w-[200%] h-[300px] bg-gradient-to-r from-transparent via-white/3 to-transparent rotate-[-20deg]"></div>
+          {/* Grid Pattern */}
+          <div className="absolute inset-0 opacity-3">
+            <div className="w-full h-full" style={{ backgroundImage: 'linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)', backgroundSize: '60px 60px' }}></div>
           </div>
 
-          <div className="relative w-full max-w-lg z-10">
+          <div className="relative w-full max-w-2xl z-10">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-2 rounded-full mb-8">
-              <span className="w-1.5 h-1.5 bg-orange-400 rounded-full animate-pulse"></span>
-              <span className="text-white/60 text-xs font-semibold uppercase tracking-[0.2em]">ADMIN CONTROL ROOM</span>
+            <div className="inline-flex items-center gap-3 bg-white/10 border border-white/20 backdrop-blur-sm px-6 py-3 rounded-full mb-10 shadow-xl">
+              <span className="w-2 h-2 bg-gradient-to-r from-orange-400 to-red-400 rounded-full animate-ping"></span>
+              <span className="w-2 h-2 bg-gradient-to-r from-orange-400 to-red-400 rounded-full absolute"></span>
+              <span className="text-white/70 text-xs font-bold uppercase tracking-[0.4em] ml-4">CONTROL ROOM</span>
             </div>
 
             {/* Big Heading */}
-            <p className="text-lg text-slate-400 mb-2 font-medium">QUICKTOOLIFY</p>
-            <h1 className="text-7xl font-black text-white leading-tight mb-6">
+            <p className="text-xl text-slate-400 mb-3 font-semibold tracking-wide">QUICKTOOLIFY</p>
+            <h1 className="text-8xl font-black text-white leading-tight mb-8">
               ADMIN
               <br />
-              <span className="text-indigo-400">PANEL</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">DASHBOARD</span>
             </h1>
 
             {/* Description */}
-            <p className="text-slate-400 leading-relaxed mb-8 max-w-sm">
-              Manage your tools, blogs, SEO and analytics — all from one powerful control dashboard.
+            <p className="text-slate-400 text-lg leading-relaxed mb-10 max-w-xl">
+              Take full control of your platform. Manage tools, publish blogs, optimize SEO, and analyze performance — all from one intuitive interface.
             </p>
 
-            {/* Quote */}
-            <div className="bg-white/5 border-l-4 border-orange-400 p-6 rounded-r-2xl mb-10">
-              <p className="text-white/80 text-sm italic">
-                "The secret of getting ahead is getting started."
-              </p>
-              <p className="text-orange-400 text-xs font-semibold mt-3">— QuickToolify Team</p>
+            {/* Features Grid */}
+            <div className="grid grid-cols-2 gap-6 mb-10">
+              {[
+                { icon: '🛠️', label: '240+ Tools', desc: 'Manage all utilities' },
+                { icon: '📝', label: 'Blog Engine', desc: 'AI-powered content' },
+                { icon: '📊', label: 'Analytics', desc: 'Real-time insights' },
+                { icon: '🔍', label: 'SEO Suite', desc: 'Optimize performance' }
+              ].map((feature, i) => (
+                <div key={i} className="bg-white/5 border border-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/10 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl">
+                  <p className="text-4xl mb-3">{feature.icon}</p>
+                  <p className="text-white font-bold text-lg mb-1">{feature.label}</p>
+                  <p className="text-slate-500 text-sm">{feature.desc}</p>
+                </div>
+              ))}
             </div>
 
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-8">
+            <div className="flex items-center gap-10 pt-8 border-t border-white/10">
               <div>
-                <p className="text-3xl font-bold text-white">240+</p>
-                <p className="text-slate-500 text-xs font-medium uppercase tracking-wider">Tools</p>
+                <p className="text-4xl font-black text-white">240+</p>
+                <p className="text-slate-500 text-xs font-bold uppercase tracking-wider">ACTIVE TOOLS</p>
               </div>
+              <div className="w-px h-12 bg-white/20"></div>
               <div>
-                <p className="text-3xl font-bold text-white">15</p>
-                <p className="text-slate-500 text-xs font-medium uppercase tracking-wider">Categories</p>
+                <p className="text-4xl font-black text-white">99.9%</p>
+                <p className="text-slate-500 text-xs font-bold uppercase tracking-wider">UPTIME</p>
               </div>
+              <div className="w-px h-12 bg-white/20"></div>
               <div>
-                <p className="text-3xl font-bold text-white">1</p>
-                <p className="text-slate-500 text-xs font-medium uppercase tracking-wider">Platform</p>
+                <p className="text-4xl font-black text-white">1M+</p>
+                <p className="text-slate-500 text-xs font-bold uppercase tracking-wider">USERS</p>
               </div>
             </div>
 
-            {/* Logo Watermark */}
-            <div className="absolute bottom-10 right-10 opacity-10">
-              <div className="grid grid-cols-2 gap-1">
-                <div className="w-10 h-10 bg-indigo-500 rounded-tl-xl"></div>
-                <div className="w-10 h-10 bg-purple-500 rounded-tr-xl"></div>
-                <div className="w-10 h-10 bg-orange-500 rounded-bl-xl"></div>
-                <div className="w-10 h-10 bg-pink-500 rounded-br-xl"></div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
