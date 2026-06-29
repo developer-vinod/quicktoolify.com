@@ -1,6 +1,5 @@
 'use client';
 import { useState, useEffect } from 'react';
-import Toast from '@/components/Toast';
 
 type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs';
 
@@ -31,9 +30,7 @@ export default function AdminPage() {
   const [generating, setGenerating] = useState(false);
   const [genResult, setGenResult] = useState<any>(null);
   const [genError, setGenError] = useState('');
-  // Toast
-  const [toastMessage, setToastMessage] = useState('');
-  const [showToast, setShowToast] = useState(false);
+
 
   // Catch-up tab
   const [catchupLoading, setCatchupLoading] = useState(false);
@@ -93,8 +90,6 @@ export default function AdminPage() {
         },
       });
       setTopic('');
-      setToastMessage('Blog generated successfully!');
-      setShowToast(true);
       loadBlogs();
     } catch (e: any) { setGenError(e.message); }
     setGenerating(false);
@@ -585,7 +580,6 @@ export default function AdminPage() {
         )}
 
       </div>
-      <Toast message={toastMessage} visible={showToast} onClose={() => setShowToast(false)} />
     </div>
   );
 }
