@@ -1565,8 +1565,8 @@ button, input { font: inherit; }
 }
 
 /* Pin to screen edges — ads float beside content */
-.sticky-left-ad  { left: 0; background: rgba(255,0,0,0.1); }
-.sticky-right-ad { right: 0; background: rgba(0,255,0,0.1); }
+.sticky-left-ad  { left: 0; }
+.sticky-right-ad { right: 0; }
 
 /* On wide screens (1600px+): position naturally outside content */
 @media (min-width: 1600px) {
