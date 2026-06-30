@@ -1,4 +1,4 @@
-'use"use client";
+"use client";
 import { useEffect, useRef, useState } from 'react';
 import { isAdsEnabled } from '@/components/adHelpers';
 import { AD_PROVIDERS } from '@/components/adProviders';
