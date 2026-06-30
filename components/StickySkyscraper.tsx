@@ -36,37 +36,26 @@ function injectFreshSkyscraperAd(el: HTMLDivElement, side: 'left' | 'right') {
 export default function StickySkyscraper() {
   const leftRef   = useRef<HTMLDivElement>(null)
   const rightRef  = useRef<HTMLDivElement>(null)
-  const [leftIndex, setLeftIndex] = useState(0)
-  const [rightIndex, setRightIndex] = useState(0)
+  const [cycleIndex, setCycleIndex] = useState(0)
 
-  // Fast-cycling for both ads (every 3 seconds)
+  // Fast-cycling for both ads together (every 3 seconds)
   useEffect(() => {
-    const leftInterval = setInterval(() => {
-      setLeftIndex(prev => (prev + 1) % 10)
+    const interval = setInterval(() => {
+      setCycleIndex(prev => (prev + 1) % 10)
     }, 3000)
     
-    const rightInterval = setInterval(() => {
-      setRightIndex(prev => (prev + 1) % 10)
-    }, 3000)
-    
-    return () => {
-      clearInterval(leftInterval)
-      clearInterval(rightInterval)
-    }
+    return () => clearInterval(interval)
   }, [])
 
-  // Re-inject ad when index changes
+  // Re-inject both ads when index changes
   useEffect(() => {
     if (leftRef.current && isAdsEnabled()) {
       injectFreshSkyscraperAd(leftRef.current, 'left')
     }
-  }, [leftIndex])
-  
-  useEffect(() => {
     if (rightRef.current && isAdsEnabled()) {
       injectFreshSkyscraperAd(rightRef.current, 'right')
     }
-  }, [rightIndex])
+  }, [cycleIndex])
 
   // Positioning logic (unchanged)
   useEffect(() => {
