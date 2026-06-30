@@ -2,7 +2,6 @@
 import { NativeBanner } from './AdSlots';
 import Image from 'next/image';
 import { categories } from '@/lib/categories';
-import NativeAdSlider from './NativeAdSlider';
 
 // deduplicate categories by slug (categories.ts may contain duplicates)
 const uniqueCategories = categories.filter((cat, idx, arr) => arr.findIndex(c => c.slug === cat.slug) === idx)
@@ -13,6 +12,11 @@ const totalCategories = uniqueCategories.length
 export default function Sections() {
   return (
     <>
+      {/* ═══════════════════════════════════════
+          NATIVE AD BEFORE SECTION 1
+      ═══════════════════════════════════════ */}
+      <NativeBanner label="before-s1" />
+
       {/* ═══════════════════════════════════════
           SECTION 1 — COMPARISON TABLE
       ═══════════════════════════════════════ */}
@@ -221,21 +225,12 @@ export default function Sections() {
       <NativeBanner label="after-s2" />
 
       {/* ═══════════════════════════════════════
-          FAST-CHANGING NATIVE AD SLIDER (MAX IMPRESSIONS!)
-      ═══════════════════════════════════════ */}
-      <NativeAdSlider label="why-section-top" />
-
-      {/* ═══════════════════════════════════════
           SECTION 3 — WHY QUICKTOOLIFY
       ═══════════════════════════════════════ */}
       <section className="why-section">
         <div className="container">
           <div className="sec-tag">WHY QUICKTOOLIFY?</div>
           <h2 className="sec-heading">The Smart Choice for <span className="sec-purple">Professionals</span></h2>
-          
-          {/* FAST-CHANGING NATIVE AD SLIDER RIGHT AFTER HEADING! */}
-          <NativeAdSlider label="why-section-middle" />
-          
           <p className="sec-sub">Whether you're a developer, student, marketer, or business owner,<br />QuickToolify is built to simplify your work and save your time.</p>
 
           <div className="why-grid">
@@ -394,6 +389,11 @@ export default function Sections() {
 
         </div>
       </section>
+
+      {/* ═══════════════════════════════════════
+          NATIVE AD AFTER SECTION 4
+      ═══════════════════════════════════════ */}
+      <NativeBanner label="after-s4" />
     </>
   );
 }
