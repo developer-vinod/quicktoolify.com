@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs';
 
 type GenerateMode = 'auto' | 'custom';
+type AIProvider = 'groq' | 'gemini';
 
 interface BlogMeta {
   id: string; slug: string; title: string; excerpt: string;
@@ -28,6 +29,7 @@ export default function AdminPage() {
   // Generate tab
   const [topic, setTopic] = useState('');
   const [mode, setMode] = useState<GenerateMode>('auto');
+  const [aiProvider, setAiProvider] = useState<AIProvider>('groq');
   const [generating, setGenerating] = useState(false);
   const [genResult, setGenResult] = useState<any>(null);
   const [genError, setGenError] = useState('');
@@ -407,6 +409,18 @@ export default function AdminPage() {
                       mode === m ? 'bg-orange-600 border-orange-600 text-white' : 'border-gray-200 text-gray-600 hover:border-orange-300'
                     }`}>
                     {m === 'auto' ? '🤖 AI Topic' : '✍️ Custom Topic'}
+                  </button>
+                ))}
+              </div>
+
+              {/* AI Provider selector */}
+              <div className="flex gap-3 mb-4">
+                {(['groq', 'gemini'] as const).map(provider => (
+                  <button key={provider} onClick={() => setAiProvider(provider)}
+                    className={`flex-1 py-2.5 rounded-xl font-medium text-sm border-2 transition ${
+                      aiProvider === provider ? 'bg-purple-600 border-purple-600 text-white' : 'border-gray-200 text-gray-600 hover:border-purple-300'
+                    }`}>
+                    {provider === 'groq' ? '⚡ Groq (Fast)' : '🌟 Gemini (Quality)'}
                   </button>
                 ))}
               </div>
