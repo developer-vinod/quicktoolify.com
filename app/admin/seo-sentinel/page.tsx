@@ -2,12 +2,18 @@
 
 import { useState, useEffect } from 'react'
 
+interface SeoCheck {
+  status: 'pass' | 'warn' | 'fail'
+  detail: string
+  current?: string
+}
+
 interface SentinelAuditResult {
   url: string
   score: number
   eeatScore: number
   qualityScore: number
-  seoChecks: any
+  seoChecks: Record<string, SeoCheck>
   issues?: any[]
   recommendations?: any[]
   aiFixes?: any[]
