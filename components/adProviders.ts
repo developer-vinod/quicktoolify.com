@@ -1,5 +1,5 @@
 // Centralized ad provider config used across ad components
-export const CONTENT_MAX_WIDTH = 1240
+export const CONTENT_MAX_WIDTH = 1100
 
 export type AdType = '728x90' | '300x250' | 'native' | '160x600' | 'social' | 'vignette' | 'inpage-push'
 
