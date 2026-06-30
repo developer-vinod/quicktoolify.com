@@ -1,7 +1,18 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { SentinelAuditResult } from '@/lib/seo-sentinel'
+
+interface SentinelAuditResult {
+  url: string
+  score: number
+  eeatScore: number
+  qualityScore: number
+  seoChecks: any
+  issues?: any[]
+  recommendations?: any[]
+  aiFixes?: any[]
+  timestamp?: string
+}
 
 export default function SEOSentinelPage() {
   const [url, setUrl] = useState('')
