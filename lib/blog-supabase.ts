@@ -29,7 +29,7 @@ export async function saveBlogToSupabase(post: BlogPost): Promise<{ success: boo
   try {
     const supabase = getClient()
     const { data, error } = await supabase
-      .from('qt_blogs')
+      .from('blog_posts')
       .insert([{
         title: post.title,
         slug: post.slug,
@@ -58,7 +58,7 @@ export async function getAllBlogsFromSupabase(): Promise<BlogPost[]> {
   try {
     const supabase = getClient()
     const { data, error } = await supabase
-      .from('qt_blogs')
+      .from('blog_posts')
       .select('*')
       .order('published_at', { ascending: false })
     if (error) return []
@@ -71,7 +71,7 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
   try {
     const supabase = getClient()
     const { data, error } = await supabase
-      .from('qt_blogs')
+      .from('blog_posts')
       .select('*')
       .eq('slug', slug)
       .single()
