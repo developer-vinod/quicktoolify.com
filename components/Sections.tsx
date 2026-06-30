@@ -2,6 +2,7 @@
 import { NativeBanner } from './AdSlots';
 import Image from 'next/image';
 import { categories } from '@/lib/categories';
+import Link from 'next/link';
 
 // deduplicate categories by slug (categories.ts may contain duplicates)
 const uniqueCategories = categories.filter((cat, idx, arr) => arr.findIndex(c => c.slug === cat.slug) === idx)
@@ -394,6 +395,63 @@ export default function Sections() {
           NATIVE AD AFTER SECTION 4
       ═══════════════════════════════════════ */}
       <NativeBanner label="after-s4" />
+
+      {/* Featured Blogs Section */}
+      <section className="py-16 bg-gradient-to-b from-white to-gray-50">
+        <div className="container">
+          <div className="flex items-center justify-between mb-10">
+            <div>
+              <h2 className="text-4xl font-extrabold text-gray-900">📚 Featured Guides</h2>
+              <p className="text-gray-600 mt-2 text-lg">Free tutorials to help you work faster</p>
+            </div>
+            <Link href="/blog" className="text-orange-600 font-semibold hover:text-orange-700">
+              View All Articles →
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                title: 'How to Compress Images Without Losing Quality',
+                excerpt: 'Learn the best free tools to optimize images for your website while keeping them sharp and fast loading.',
+                category: 'Image Tools',
+                slug: 'compress-images-free-online-guide',
+                img: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'
+              },
+              {
+                title: 'PDF to Word Conversion: The Complete Free Guide',
+                excerpt: 'Convert your PDFs to editable Word documents for free with no watermark and no sign up required.',
+                category: 'PDF Tools',
+                slug: 'pdf-to-word-converter-guide',
+                img: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'
+              },
+              {
+                title: 'Top 10 Free SEO Tools Every Content Creator Needs',
+                excerpt: 'Boost your content ranking with these 100% free SEO tools for research, optimization, and analysis.',
+                category: 'SEO Tools',
+                slug: 'top-10-free-seo-tools',
+                img: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'
+              }
+            ].map((blog) => (
+              <Link key={blog.slug} href={`/blog/${blog.slug}`} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all group">
+                <div className="p-4">
+                  <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl h-32 flex items-center justify-center mb-4">
+                    <Image src={blog.img} alt={blog.title} width={80} height={80} className="object-contain" />
+                  </div>
+                  <span className="inline-block px-3 py-1 bg-orange-100 text-orange-800 text-xs font-semibold rounded-full mb-3">
+                    {blog.category}
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-orange-600 transition-colors">
+                    {blog.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm line-clamp-3">{blog.excerpt}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </>
   );
 }

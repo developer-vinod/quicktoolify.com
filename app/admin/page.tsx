@@ -8,6 +8,7 @@ type GenerateMode = 'auto' | 'custom';
 interface BlogMeta {
   id: string; slug: string; title: string; excerpt: string;
   category: string; reading_time: string; published_at: string; featured_image?: string;
+  tags?: string[]; viral_keywords?: string[]; seo_title?: string; seo_description?: string;
 }
 
 const TABS: [Tab, string][] = [
@@ -81,12 +82,23 @@ export default function AdminPage() {
     try {
       // Simulate API call for now
       await new Promise(resolve => setTimeout(resolve, 2000));
+      const title = topic || 'How to compress images without losing quality — Free online guide 2026';
+      const slug = 'compress-images-free-online-guide';
+      const excerpt = 'Learn how to compress images perfectly for web without losing quality using free tools on QuickToolify.';
+      
       setGenResult({
         success: true,
         post: {
-          title: topic || 'How to compress images without losing quality — Free online guide 2026',
-          slug: 'compress-images-free-online-guide',
-          excerpt: 'Learn how to compress images perfectly for web without losing quality using free tools on QuickToolify.',
+          title,
+          slug,
+          excerpt,
+          category: 'Image Tools',
+          reading_time: '5 min read',
+          featured_image: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png',
+          tags: ['image compression', 'free online tools', 'web design', 'SEO'],
+          viral_keywords: ['free', 'without losing quality', '2026', 'best', 'online'],
+          seo_title: title,
+          seo_description: excerpt
         },
       });
       setTopic('');
@@ -139,7 +151,11 @@ export default function AdminPage() {
         category: 'Image Tools',
         reading_time: '5 min read',
         published_at: '2026-06-01T12:00:00Z',
-        featured_image: '/logo/favicon.ico',
+        featured_image: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png',
+        tags: ['image compression', 'free online tools', 'web design', 'SEO'],
+        viral_keywords: ['free', 'without losing quality', '2026', 'best', 'online'],
+        seo_title: 'How to compress images without losing quality — Free online guide 2026',
+        seo_description: 'Learn how to compress images perfectly for web without losing quality using free tools on QuickToolify.'
       },
     ]);
     setBlogsLoading(false);
@@ -381,7 +397,7 @@ export default function AdminPage() {
           <div className="space-y-5">
             <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
               <h2 className="text-xl font-bold text-gray-900 mb-5">Generate QuickToolify Blog</h2>
-              <p className="text-sm text-gray-500 mb-4">Publish a new AI-written blog directly to the website blog page.</p>
+              <p className="text-sm text-gray-500 mb-4">Publish a new AI-written blog directly to the website blog page with SEO and viral optimization.</p>
 
               {/* Mode selector */}
               <div className="flex gap-3 mb-4">
@@ -401,9 +417,33 @@ export default function AdminPage() {
                 value={topic} onChange={e => setTopic(e.target.value)}
                 className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 mb-4 focus:outline-none focus:border-orange-400"
               />
+              
+              {/* SEO & Viral Section */}
+              <div className="mt-6 pt-6 border-t border-gray-100 space-y-4">
+                <h3 className="text-lg font-semibold text-gray-800 mb-4">📈 SEO & Viral Optimization</h3>
+                
+                {/* Viral Keywords */}
+                <div className="bg-orange-50 rounded-xl p-4 border border-orange-200">
+                  <p className="text-sm font-semibold text-orange-800 mb-2">🔥 Viral Keywords (add comma-separated)</p>
+                  <p className="text-xs text-orange-700 mb-2">Use words like "free", "2026", "best", "without losing quality"</p>
+                  <input type="text" placeholder="free, 2026, best, online" className="w-full border border-orange-300 rounded-lg px-3 py-2 text-sm" />
+                </div>
+                
+                {/* SEO Title */}
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1">SEO Title (max 60 chars)</label>
+                  <input type="text" placeholder="Optimized title for Google..." className="w-full border-2 border-gray-200 rounded-lg px-3 py-2" />
+                </div>
+                
+                {/* SEO Description */}
+                <div>
+                  <label className="block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1">SEO Description (max 160 chars)</label>
+                  <textarea placeholder="Meta description for search engines..." rows={2} className="w-full border-2 border-gray-200 rounded-lg px-3 py-2" />
+                </div>
+              </div>
 
               <button onClick={generateBlog} disabled={generating}
-                className="w-full bg-orange-600 hover:bg-orange-500 disabled:bg-orange-300 text-white font-bold py-4 rounded-xl text-lg transition">
+                className="w-full bg-orange-600 hover:bg-orange-500 disabled:bg-orange-300 text-white font-bold py-4 rounded-xl text-lg transition mt-4">
                 {generating ? '🔄 Generating... hold on' : '🚀 Generate Blog'}
               </button>
               <p className="text-xs text-gray-400 mt-3">Generated posts are saved to the website blog page automatically.</p>
