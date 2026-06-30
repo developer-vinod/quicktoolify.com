@@ -1,215 +1,181 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { isAdsEnabled, isNativeBannerEnabled } from '@/components/adHelpers';
 import { AD_PROVIDERS } from '@/components/adProviders';
 
-/* ── helper: inject script into a container div ── */
-function injectScript(el: HTMLDivElement, src: string, options?: Record<string, any>) {
-  if (!el || el.dataset.loaded) return;
-  el.dataset.loaded = '1';
+/* Helper to inject script with unique ID to force fresh ad loads */
+function injectFreshScript(el: HTMLDivElement, src: string, options?: Record<string, any>, containerId?: string) {
+  if (!el) return;
+  // Clear previous ad
+  el.innerHTML = '';
+  
+  // Create unique container for this load
+  const containerDiv = document.createElement('div');
+  if (containerId) containerDiv.id = containerId;
+  el.appendChild(containerDiv);
+  
   if (options) {
     const inline = document.createElement('script');
     inline.textContent = `window.atOptions = ${JSON.stringify(options)};`;
-    el.appendChild(inline);
+    containerDiv.appendChild(inline);
   }
+  
   const s = document.createElement('script');
   s.async = true;
+  if (src.includes('vertically')) s.setAttribute('data-cfasync', 'false');
   s.src = src;
-  el.appendChild(s);
+  containerDiv.appendChild(s);
 }
 
-/* ════════════════════════════════════════
-   BANNER 728x90 → Replaced with Native Banner (higher CPM)
-════════════════════════════════════════ */
+/* Fast-cycling base wrapper (reused by all ads!) */
+function FastCyclingAd({
+  label,
+  src,
+  options,
+  containerId,
+  minHeight,
+  maxWidth,
+  className,
+}: {
+  label: string;
+  src: string;
+  options?: Record<string, any>;
+  containerId?: string;
+  minHeight: number;
+  maxWidth?: string;
+  className?: string;
+}) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  // Cycle every 2.5 seconds for fresh impressions!
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex(prev => (prev + 1) % 10); // 10 cycles for extra freshness
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Re-inject ad every time index changes
+  useEffect(() => {
+    if (wrapRef.current && isAdsEnabled()) {
+      injectFreshScript(wrapRef.current, src, options, containerId);
+    }
+  }, [currentIndex, src, options, containerId]);
+
+  if (!isAdsEnabled()) return null;
+
+  return (
+    <div className={className || 'ad-strip'}>
+      <div className="ad-label">Advertisement</div>
+      <div 
+        ref={wrapRef} 
+        style={{ 
+          minHeight,
+          width: '100%',
+          ...(maxWidth ? { maxWidth } : {}),
+        }} 
+      />
+    </div>
+  );
+}
+
+/* BANNER 728x90 (fast cycling!) */
 export function Banner728({ label = '' }: { label?: string }) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const loaded = useRef(false);
-
-  useEffect(() => {
-    if (!isAdsEnabled()) return;
-    const wrap = wrapRef.current;
-    if (!wrap) return;
-
-    const inject = () => {
-      if (loaded.current) return;
-      loaded.current = true;
-      // Native Banner replaces 728x90 for higher CPM
-      const s = document.createElement('script');
-      s.async = true;
-      s.setAttribute('data-cfasync', 'false');
-      s.src = AD_PROVIDERS['native'].src;
-      wrap.appendChild(s);
-    };
-
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        ([e]) => { if (e.isIntersecting) { inject(); obs.disconnect(); } },
-        { rootMargin: '300px' }
-      );
-      obs.observe(wrap);
-      return () => obs.disconnect();
-    } else {
-      inject();
-    }
-  }, []);
-
-  if (!isAdsEnabled()) return null;
-
+  const provider = AD_PROVIDERS['native']; // Use native (higher CPM!)
   return (
-    <div className="ad-strip ad-native-strip">
-      <div className="ad-label">Advertisement</div>
-      <div ref={wrapRef} style={{ minHeight: 100, maxWidth: '100%' }} />
-    </div>
+    <FastCyclingAd
+      label={label}
+      src={provider.src}
+      minHeight={100}
+      maxWidth="100%"
+      className="ad-strip ad-native-strip"
+      containerId="container-62a04801372140a106e46c78da1dbbcd"
+    />
   );
 }
 
-/* ════════════════════════════════════════
-   BANNER 300x250
-════════════════════════════════════════ */
+/* BANNER 300x250 (fast cycling!) */
 export function Banner300({ label = '' }: { label?: string }) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const loaded = useRef(false);
-
-  useEffect(() => {
-    if (!isAdsEnabled()) return;
-    const wrap = wrapRef.current;
-    if (!wrap) return;
-
-    const inject = () => {
-      if (loaded.current) return;
-      loaded.current = true;
-      const provider = AD_PROVIDERS['300x250'];
-      injectScript(wrap, provider.src, {
+  const provider = AD_PROVIDERS['300x250'];
+  return (
+    <FastCyclingAd
+      label={label}
+      src={provider.src}
+      options={{
         key: provider.key,
-        format: 'iframe', height: provider.height, width: provider.width, params: {},
-      });
-    };
-
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        ([e]) => { if (e.isIntersecting) { inject(); obs.disconnect(); } },
-        { rootMargin: '300px' }
-      );
-      obs.observe(wrap);
-      return () => obs.disconnect();
-    } else {
-      inject();
-    }
-  }, []);
-
-  if (!isAdsEnabled()) return null;
-
-  return (
-    <div className="ad-strip ad-300-strip">
-      <div className="ad-label">Advertisement</div>
-      <div ref={wrapRef} style={{ minHeight: 250, width: 300, maxWidth: '100%' }} />
-    </div>
+        format: 'iframe',
+        height: provider.height,
+        width: provider.width,
+        params: {},
+      }}
+      minHeight={250}
+      maxWidth="300px"
+      className="ad-strip ad-300-strip"
+    />
   );
 }
 
-/* ════════════════════════════════════════
-   NATIVE BANNER — Adsterra format with correct container ID
-════════════════════════════════════════ */
+/* NATIVE BANNER (fast cycling!) */
 export function NativeBanner({ label = '' }: { label?: string }) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const loaded = useRef(false);
-  // CRITICAL: Use EXACT container ID that Adsterra script expects
-  const containerId = useRef('container-62a04801372140a106e46c78da1dbbcd');
-
-  useEffect(() => {
-    if (!isAdsEnabled()) return;
-    const wrap = wrapRef.current;
-    if (!wrap) return;
-
-    const inject = () => {
-      if (loaded.current) return;
-      loaded.current = true;
-
-      // Create the container div with EXACT ID Adsterra expects
-      const containerDiv = document.createElement('div');
-      containerDiv.id = containerId.current;
-      wrap.appendChild(containerDiv);
-
-      // Inject the Adsterra script with correct format
-      const s = document.createElement('script');
-      s.async = true;
-      s.setAttribute('data-cfasync', 'false');
-      s.src = AD_PROVIDERS['native'].src;
-      wrap.appendChild(s);
-    };
-
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        ([e]) => { if (e.isIntersecting) { inject(); obs.disconnect(); } },
-        { rootMargin: '300px' }
-      );
-      obs.observe(wrap);
-      return () => obs.disconnect();
-    } else {
-      inject();
-    }
-  }, []);
-
-  if (!isAdsEnabled()) return null;
-
+  const provider = AD_PROVIDERS['native'];
   return (
-    <div className="ad-strip ad-native-strip">
-      <div className="ad-label">Advertisement</div>
-      <div ref={wrapRef} style={{ minHeight: 100 }} />
-    </div>
+    <FastCyclingAd
+      label={label}
+      src={provider.src}
+      minHeight={100}
+      maxWidth="100%"
+      className="ad-strip ad-native-strip"
+      containerId="container-62a04801372140a106e46c78da1dbbcd"
+    />
   );
 }
 
-/* ════════════════════════════════════════
-   STICKY LEFT + RIGHT SKYSCRAPERS 160x600
-════════════════════════════════════════ */
+/* STICKY LEFT 160x600 (fast cycling!) */
 export function StickyLeftAd() {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const loaded = useRef(false);
-  useEffect(() => {
-    if (!isAdsEnabled()) return;
-    const wrap = wrapRef.current;
-    if (!wrap || loaded.current) return;
-    loaded.current = true;
-    const provider = AD_PROVIDERS['160x600'];
-    injectScript(wrap, provider.src, {
-      key: provider.key,
-      format: 'iframe', height: provider.height, width: provider.width, params: {},
-    });
-  }, []);
-  if (!isAdsEnabled()) return null;
+  const provider = AD_PROVIDERS['160x600'];
   return (
     <div className="sticky-side-ad sticky-left-ad">
-      <div ref={wrapRef} style={{ minHeight: 600, width: 160 }} />
+      <FastCyclingAd
+        label="sticky-left"
+        src={provider.src}
+        options={{
+          key: provider.key,
+          format: 'iframe',
+          height: provider.height,
+          width: provider.width,
+          params: {},
+        }}
+        minHeight={600}
+        className=""
+      />
     </div>
   );
 }
 
+/* STICKY RIGHT 160x600 (fast cycling!) */
 export function StickyRightAd() {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const loaded = useRef(false);
-  useEffect(() => {
-    if (!isAdsEnabled()) return;
-    const wrap = wrapRef.current;
-    if (!wrap || loaded.current) return;
-    loaded.current = true;
-    const provider = AD_PROVIDERS['160x600'];
-    injectScript(wrap, provider.src, {
-      key: provider.key,
-      format: 'iframe', height: provider.height, width: provider.width, params: {},
-    });
-  }, []);
-  if (!isAdsEnabled()) return null;
+  const provider = AD_PROVIDERS['160x600'];
   return (
     <div className="sticky-side-ad sticky-right-ad">
-      <div ref={wrapRef} style={{ minHeight: 600, width: 160 }} />
+      <FastCyclingAd
+        label="sticky-right"
+        src={provider.src}
+        options={{
+          key: provider.key,
+          format: 'iframe',
+          height: provider.height,
+          width: provider.width,
+          params: {},
+        }}
+        minHeight={600}
+        className=""
+      />
     </div>
   );
 }
 
-/* ════════════════════════════════════════
-   VIGNETTE BANNER — Best CPM format ($2-8)
-════════════════════════════════════════ */
+/* VIGNETTE BANNER (Best CPM - keep as-is, no cycling) */
 export function VignetteBanner({ label = '' }: { label?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
@@ -231,13 +197,10 @@ export function VignetteBanner({ label = '' }: { label?: string }) {
   }, []);
 
   if (!isAdsEnabled()) return null;
-
   return <div ref={wrapRef} style={{ minHeight: 50 }} />;
 }
 
-/* ════════════════════════════════════════
-   IN-PAGE PUSH — Sticky format ($0.5-3)
-════════════════════════════════════════ */
+/* IN-PAGE PUSH (keep as-is, no cycling) */
 export function InPagePushAd({ label = '' }: { label?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
@@ -259,13 +222,10 @@ export function InPagePushAd({ label = '' }: { label?: string }) {
   }, []);
 
   if (!isAdsEnabled()) return null;
-
   return <div ref={wrapRef} style={{ minHeight: 50 }} />;
 }
 
-/* ════════════════════════════════════════
-   SOCIAL BAR — Sidebar format
-════════════════════════════════════════ */
+/* SOCIAL BAR (keep as-is, no cycling) */
 export function SocialBarAd({ label = '' }: { label?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
@@ -283,7 +243,6 @@ export function SocialBarAd({ label = '' }: { label?: string }) {
   }, []);
 
   if (!isAdsEnabled()) return null;
-
   return <div ref={wrapRef} style={{ minHeight: 50 }} />;
 }
 

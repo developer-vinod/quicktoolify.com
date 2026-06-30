@@ -1,56 +1,75 @@
 "use client"
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { isAdsEnabled } from './adHelpers'
 import { AD_PROVIDERS, computeSkyscraperOffset, getProvider } from './adProviders'
+
+/* Helper function to inject fresh ad script */
+function injectFreshSkyscraperAd(el: HTMLDivElement, side: 'left' | 'right') {
+  if (!el) return
+  // Clear previous ad
+  el.innerHTML = ''
+  
+  const provider = getProvider('160x600')
+  if (!provider) return
+  
+  const uniqueVar = `atOptions_${side}_${Date.now()}`
+  
+  const inline = document.createElement('script')
+  inline.textContent = `
+    window.${uniqueVar} = {
+      'key': '${provider.key}',
+      'format': 'iframe',
+      'height': ${provider.height},
+      'width': ${provider.width},
+      'params': {}
+    };
+    window.atOptions = window.${uniqueVar};
+  `
+  el.appendChild(inline)
+  
+  const invoke = document.createElement('script')
+  invoke.async = true
+  invoke.src = provider.src
+  el.appendChild(invoke)
+}
 
 export default function StickySkyscraper() {
   const leftRef   = useRef<HTMLDivElement>(null)
   const rightRef  = useRef<HTMLDivElement>(null)
-  const leftLoaded  = useRef(false)
-  const rightLoaded = useRef(false)
+  const [leftIndex, setLeftIndex] = useState(0)
+  const [rightIndex, setRightIndex] = useState(0)
 
+  // Fast-cycling for both ads (every 3 seconds)
   useEffect(() => {
-    const SHOULD_LOAD_ADS = isAdsEnabled()
-
-    const inject = (
-      el: HTMLDivElement | null,
-      loadedRef: React.MutableRefObject<boolean>,
-      side: 'left' | 'right'
-    ) => {
-      if (!SHOULD_LOAD_ADS) return
-      if (!el || loadedRef.current) return
-      loadedRef.current = true
-
-      // Use the components from AdSlots to avoid conflicts
-      const provider = getProvider('160x600')
-      if (!provider) return
-
-      // Create a unique namespace for each ad to avoid conflicts
-      const uniqueVar = `atOptions_${side}`
-      
-      const inline = document.createElement('script')
-      inline.textContent = `
-        window.${uniqueVar} = {
-          'key': '${provider.key}',
-          'format': 'iframe',
-          'height': ${provider.height},
-          'width': ${provider.width},
-          'params': {}
-        };
-        // Temporarily set window.atOptions for the script load
-        window.atOptions = window.${uniqueVar};
-      `
-      el.appendChild(inline)
-
-      const invoke = document.createElement('script')
-      invoke.async = true
-      invoke.src = provider.src
-      el.appendChild(invoke)
+    const leftInterval = setInterval(() => {
+      setLeftIndex(prev => (prev + 1) % 10)
+    }, 3000)
+    
+    const rightInterval = setInterval(() => {
+      setRightIndex(prev => (prev + 1) % 10)
+    }, 3000)
+    
+    return () => {
+      clearInterval(leftInterval)
+      clearInterval(rightInterval)
     }
+  }, [])
 
-    if (!SHOULD_LOAD_ADS) return
+  // Re-inject ad when index changes
+  useEffect(() => {
+    if (leftRef.current && isAdsEnabled()) {
+      injectFreshSkyscraperAd(leftRef.current, 'left')
+    }
+  }, [leftIndex])
+  
+  useEffect(() => {
+    if (rightRef.current && isAdsEnabled()) {
+      injectFreshSkyscraperAd(rightRef.current, 'right')
+    }
+  }, [rightIndex])
 
-    // Position wrappers near centered content using computed offset
+  // Positioning logic (unchanged)
+  useEffect(() => {
     const updatePosition = () => {
       const leftWrap = (leftRef.current && leftRef.current.parentElement)
       const rightWrap = (rightRef.current && rightRef.current.parentElement)
@@ -61,15 +80,7 @@ export default function StickySkyscraper() {
 
     updatePosition()
     window.addEventListener('resize', updatePosition)
-
-    // Small delay so page layout is settled before injecting
-    const t = setTimeout(() => {
-      inject(leftRef.current,  leftLoaded,  'left')
-      // Inject right ad with a longer delay to ensure left is fully loaded first
-      setTimeout(() => inject(rightRef.current, rightLoaded, 'right'), 1000)
-    }, 500)
-
-    return () => { clearTimeout(t); window.removeEventListener('resize', updatePosition) }
+    return () => window.removeEventListener('resize', updatePosition)
   }, [])
 
   return (
