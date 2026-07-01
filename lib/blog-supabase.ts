@@ -101,7 +101,7 @@ export interface NotFoundLog {
   count?: number
 }
 
-export async function log404ToSupabase(log: Omit<NotFoundLog>): Promise<{ success: boolean; error?: string }> {
+export async function log404ToSupabase(log: Omit<NotFoundLog, 'id' | 'created_at'>): Promise<{ success: boolean; error?: string }> {
   if (!supabaseUrl || !supabaseKey) return { success: false, error: 'Supabase not configured' }
   try {
     const supabase = getClient()
