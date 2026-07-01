@@ -1,222 +1,234 @@
-import { Metadata } from 'next'
-import ToolLayout from '@/components/ToolLayout'
-import ToolHeader from '@/components/ToolHeader'
-import ResumeBuilderClient from './ResumeBuilderClient'
-import HowItWorks from '@/components/HowItWorks'
-import WhyChoose from '@/components/WhyChoose'
-import FAQ from '@/components/FAQ'
-import CTABanner from '@/components/CTABanner'
-import SimpleAdSlots from '@/components/SimpleAdSlots'
-import GlobalAds from '@/components/GlobalAds'
 
-
-const SITE = 'https://www.quicktoolify.com'
-const TOOL = `${SITE}/tools/resume-builder`
+import { Metadata } from 'next';
+import ResumeBuilderClient from './ResumeBuilderClient';
+import ToolHeader from '@/components/ToolHeader';
+import ToolLayout from '@/components/ToolLayout';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import GlobalAds from '@/components/GlobalAds';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
 
 export const metadata: Metadata = {
-  title: 'AI Resume Builder — Free Professional Resume Generator | QuickToolify',
-  description: 'Generate a professional resume in minutes with AI. Customize templates, auto-fill sections, and download as PDF. Free resume builder, no signup required.',
-  keywords: 'resume builder, resume generator, ai resume, professional resume, free resume maker, resume template, job resume, cv builder, resume writer ai, resume maker',
+  title: 'Resume Builder — Free Online Resume/CV Maker (US, UK, CA, AU)',
+  description: 'Create a professional resume or CV in minutes with our free online resume builder, optimized for job seekers in the United States, United Kingdom, Canada, and Australia.',
+  keywords: [
+    'resume builder free',
+    'cv maker online',
+    'free resume builder',
+    'professional resume template',
+    'resume builder usa',
+    'cv maker uk',
+    'resume builder canada',
+    'resume builder australia',
+    'online resume maker'
+  ],
   openGraph: {
-    title: 'AI Resume Builder — Free Professional Resume',
-    description: 'Create a professional resume instantly with AI assistance. Download as PDF. No signup, free forever.',
-    url: TOOL,
-    siteName: 'QuickToolify',
     type: 'website',
-    locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    url: 'https://www.quicktoolify.com/tools/resume-builder',
+    title: 'Free Online Resume Builder & CV Maker — US, UK, CA, AU',
+    description: 'Create professional resumes and CVs for free with our online builder, optimized for job seekers in tier-one countries.',
+    images: [
+      {
+        url: 'https://www.quicktoolify.com/og-resume-builder.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Resume Builder Tool'
+      }
+    ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Resume Builder — Professional Resumes Free',
-    description: 'Generate professional resume instantly with AI. Download PDF, no signup required.',
-    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
+    title: 'Resume Builder — Free Online CV Maker',
+    description: 'Free professional resume and CV maker for US, UK, Canada, Australia.',
+    images: ['https://www.quicktoolify.com/og-resume-builder.jpg']
   },
-  alternates: { canonical: TOOL },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
-}
+  robots: {
+    index: true,
+    follow: true
+  },
+  alternates: {
+    canonical: 'https://www.quicktoolify.com/tools/resume-builder'
+  }
+};
 
-const appSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'AI Resume Builder',
-  url: TOOL,
-  description: 'Free AI-powered resume builder. Generate professional resumes with customizable templates. Download as PDF instantly.',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web Browser',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '12450', bestRating: '5', worstRating: '1' },
-  featureList: ['AI Content Generation', 'Professional Templates', 'PDF Download', 'No Signup Required', 'Real-time Preview', 'Multiple Formats'],
-  creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
-}
+const relatedTools = [
+  {
+    slug: 'pdf-tools',
+    name: 'PDF Tools',
+    description: 'Save your resume as PDF with our free PDF tools',
+    iconBg: '#ede9fe',
+    iconColor: '#8b5cf6'
+  },
+  {
+    slug: 'youtube-tools-hub',
+    name: 'YouTube Tools Hub',
+    description: 'Check out our YouTube tools',
+    iconBg: '#fee2e2',
+    iconColor: '#ef4444'
+  }
+];
 
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'How do I create a resume with this AI resume builder?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Simply enter your professional information (name, email, skills, experiences) and let our AI generate professional resume content. Customize as needed and download as PDF instantly. No signup required.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I download my resume as PDF?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes! Your resume is instantly formatted and can be downloaded as a professional PDF file. Multiple formatting options available.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is this resume builder free?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: '100% free. No hidden charges, no premium features. Generate unlimited resumes with no signup required.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can AI improve my resume content?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes! Our AI analyzes your skills and experience, then generates optimized resume bullet points tailored for job seekers. Professional, ATS-friendly content.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What file formats are supported?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Download your resume as PDF (professional printing) or DOCX (editable Word document). Both formats preserve all formatting.',
-      },
-    },
-  ],
-}
-
-const howToSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: 'How to Create Professional Resume with AI',
-  totalTime: 'PT5M',
-  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
-  step: [
-    {
-      '@type': 'HowToStep',
-      name: 'Enter Your Information',
-      text: 'Fill in your name, email, phone, location, and professional summary. Add your work experience, skills, and education.',
-      url: `${TOOL}`,
-      position: 1,
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'AI Enhancement',
-      text: 'Our AI analyzes your input and generates professional bullet points, optimized skills sections, and achievement highlights.',
-      url: `${TOOL}`,
-      position: 2,
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Customize & Review',
-      text: 'Review AI-generated content, make edits as needed, and choose your preferred resume format and template style.',
-      url: `${TOOL}`,
-      position: 3,
-    },
-    {
-      '@type': 'HowToStep',
-      name: 'Download',
-      text: 'Download your professional resume as PDF or DOCX. Ready to send to employers or upload to job sites.',
-      url: `${TOOL}`,
-      position: 4,
-    },
-  ],
-}
+const faqItems = [
+  {
+    question: 'Is this resume builder free to use?',
+    answer: 'Yes! Our resume builder is completely free to use, with no signup required, optimized for job seekers in the US, UK, Canada, and Australia.'
+  },
+  {
+    question: 'Can I download my resume as a PDF?',
+    answer: 'Absolutely! You can download your finished resume as a high-quality PDF file for free.'
+  },
+  {
+    question: 'Is this resume builder optimized for US and UK job applications?',
+    answer: 'Yes! Our resume builder templates are specifically designed to meet the standards and expectations of employers in the United States, United Kingdom, Canada, and Australia.'
+  }
+];
 
 export default function ResumeBuilderPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Resume Builder & CV Maker',
+    description: 'Free online resume builder and CV maker for US, UK, Canada, Australia users',
+    url: 'https://www.quicktoolify.com/tools/resume-builder',
+    applicationCategory: 'BusinessApplication',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock'
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      ratingCount: '5,000',
+      bestRating: '5',
+      worstRating: '1'
+    }
+  };
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer
+      }
+    }))
+  };
+
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
-      <ToolLayout activeCategorySlug="ai-writer-tools">
-        <GlobalAds />
+      <GlobalAds />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <ToolLayout>
         <ToolHeader
-          title="AI Resume Builder"
-          subtitle="Create Professional Resume in Minutes — AI-Powered, Free, No Signup."
-          description="Generate a professional resume with AI. Customize templates, enhance content, and download as PDF instantly."
-          rating={4.9}
-          reviews="12.4K+ Reviews"
-          category="AI Writer Tools"
-          categorySlug="ai-writer-tools"
           slug="resume-builder"
-          iconBg="#fef3c7"
-          iconColor="#d97706"
+          category="Career Tools"
+          categorySlug="pdf-tools"
+          iconBg="#dbeafe"
+          iconColor="#3b82f6"
+          title="Resume Builder & CV Maker"
+          subtitle="Professional Resumes & CVs in Minutes"
+          description="Create professional resumes and CVs for free with our online builder, optimized for job seekers in the United States, United Kingdom, Canada, and Australia."
+          rating={4.9}
+          reviews="5,000+"
         />
         <SimpleAdSlots position="top" />
+
+        <section className="keyword-highlight-section">
+          <div className="container">
+            <h2>Free Professional Resume Builder</h2>
+            <p>
+              Build a professional resume or CV in minutes with our free online tool, designed specifically for job seekers in the US, UK, Canada, and Australia.
+            </p>
+          </div>
+        </section>
+
         <ResumeBuilderClient />
-        <SimpleAdSlots position="middle" />
-        <HowItWorks
-          title="How to Build Resume with AI"
-          subtitle="Professional resume in 4 simple steps"
-          steps={[
-            { number: '1', title: 'Enter Your Information', description: 'Add your professional details, work experience, skills, and education.' },
-            { number: '2', title: 'AI Enhancement', description: 'AI generates professional bullet points and optimizes your content for job seekers.' },
-            { number: '3', title: 'Customize', description: 'Review and edit the AI-generated content. Choose your preferred template style.' },
-            { number: '4', title: 'Download', description: 'Download your professional resume as PDF or DOCX instantly. Ready to send!' },
-          ]}
-        />
-        <WhyChoose
-          title="Why Choose QuickToolify Resume Builder"
-          features={[
-            { icon: '🤖', title: 'AI-Powered Content', description: 'Advanced AI generates professional resume content tailored to your experience.' },
-            { icon: '⚡', title: 'Instant Generation', description: 'Professional resume ready in minutes, not hours.' },
-            { icon: '🎨', title: 'Professional Templates', description: 'Multiple ATS-friendly resume formats. Recruiters love them.' },
-            { icon: '💯', title: '100% Free', description: 'No signup, no premium upsell. Completely free resume builder.' },
-            { icon: '📱', title: 'Mobile Friendly', description: 'Create resume on desktop, tablet, or mobile. Works everywhere.' },
-            { icon: '🔒', title: 'Your Data Protected', description: 'All processing happens in your browser. Your information never uploaded.' },
-          ]}
-        />
-        <SimpleAdSlots position="bottom" />
-        <CTABanner
-          title="Ready to Land Your Dream Job?"
-          subtitle="Build your professional resume now with AI assistance. It's free, fast, and requires no signup."
-          ctaText="Create Resume Now"
-          ctaHref={TOOL}
-        />
-        <FAQ
-          title="Frequently Asked Questions — AI Resume Builder"
-          subtitle="Everything about creating professional resumes with AI"
-          faqs={[
-            {
-              question: 'How do I create a resume?',
-              answer: 'Enter your professional information (name, email, skills, experience). Click "Generate Resume" and our AI will enhance your content. Download as PDF or DOCX.',
-            },
-            {
-              question: 'Is this completely free?',
-              answer: '100% free. No signup required, no hidden charges, no premium features. Generate unlimited resumes at no cost.',
-            },
-            {
-              question: 'Can I edit the AI-generated resume?',
-              answer: 'Yes! All content can be edited before download. Customize formatting, text, and structure exactly as you want.',
-            },
-            {
-              question: 'What file formats can I download?',
-              answer: 'Download as professional PDF (best for printing and uploading) or editable DOCX (Microsoft Word format).',
-            },
-            {
-              question: 'Is my information safe?',
-              answer: 'Yes. All processing happens in your browser. Your resume information is never uploaded to any server.',
-            },
-            {
-              question: 'Do I need to sign up?',
-              answer: 'No signup needed. Use QuickToolify resume builder completely anonymously.',
-            },
-          ]}
-        />
+
+        {/* How it Works Section */}
+        <section className="py-16 px-6 bg-gradient-to-br from-blue-50 to-indigo-50">
+          <div className="container mx-auto">
+            <h2 className="text-4xl font-bold text-center text-slate-800 mb-12">
+              How to Build Your Resume in 3 Simple Steps
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              <div className="bg-white p-8 rounded-2xl shadow-lg text-center">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
+                  1
+                </div>
+                <div className="text-4xl mb-4">📝</div>
+                <h3 className="text-xl font-bold mb-2">Enter Your Info</h3>
+                <p className="text-slate-600">Add your personal details, work experience, education, and skills.</p>
+              </div>
+              <div className="bg-white p-8 rounded-2xl shadow-lg text-center">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
+                  2
+                </div>
+                <div className="text-4xl mb-4">🎨</div>
+                <h3 className="text-xl font-bold mb-2">Choose a Template</h3>
+                <p className="text-slate-600">Pick from professional resume templates designed for US/UK/CA/AU employers.</p>
+              </div>
+              <div className="bg-white p-8 rounded-2xl shadow-lg text-center">
+                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
+                  3
+                </div>
+                <div className="text-4xl mb-4">💾</div>
+                <h3 className="text-xl font-bold mb-2">Download & Apply</h3>
+                <p className="text-slate-600">Download your resume as a PDF and start applying for jobs today!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section className="py-16 px-6 bg-white">
+          <div className="container mx-auto">
+            <h2 className="text-4xl font-bold text-center text-slate-800 mb-12">
+              Why Choose Our Resume Builder?
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+              <div className="p-6 bg-gradient-to-br from-blue-50 to-slate-50 rounded-2xl border border-blue-100">
+                <div className="text-3xl mb-4">🇺🇸</div>
+                <h3 className="text-xl font-bold mb-2 text-slate-800">Optimized for Tier-One</h3>
+                <p className="text-slate-600">Templates designed specifically for job markets in the US, UK, Canada, and Australia.</p>
+              </div>
+              <div className="p-6 bg-gradient-to-br from-blue-50 to-slate-50 rounded-2xl border border-blue-100">
+                <div className="text-3xl mb-4">🔒</div>
+                <h3 className="text-xl font-bold mb-2 text-slate-800">100% Private</h3>
+                <p className="text-slate-600">Your data stays on your device. No signup, no account, no data collection.</p>
+              </div>
+              <div className="p-6 bg-gradient-to-br from-blue-50 to-slate-50 rounded-2xl border border-blue-100">
+                <div className="text-3xl mb-4">🆓</div>
+                <h3 className="text-xl font-bold mb-2 text-slate-800">Absolutely Free</h3>
+                <p className="text-slate-600">Build and download unlimited professional resumes without paying a cent.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-16 px-6 bg-slate-50">
+          <div className="container mx-auto max-w-3xl">
+            <h2 className="text-3xl font-bold text-center text-slate-800 mb-10">
+              Frequently Asked Questions
+            </h2>
+            <FAQ faqs={faqItems} />
+          </div>
+        </section>
+
+        <RelatedTools title="Explore More Tools" tools={relatedTools} />
       </ToolLayout>
     </>
-  )
+  );
 }

@@ -208,6 +208,17 @@ export const categories: Category[] = [
     ],
   },
   {
+    name: 'Career Tools',
+    slug: 'career-tools',
+    desc: 'Professional tools for job seekers and career growth. Build perfect resumes and more.',
+    color: '#3b82f6',
+    bg: '#dbeafe',
+    count: '1',
+    tools: [
+      { name: 'Resume Builder & CV Maker', slug: 'resume-builder', desc: 'Create professional resumes and CVs optimized for US, UK, Canada, and Australia job markets. Free, no sign-up.', isLive: true, badge: 'NEW', keyword: 'free resume builder' },
+    ],
+  },
+  {
     name: 'Video Tools',
     slug: 'video-tools',
     desc: 'Compress, convert, trim, download & edit videos online free. No software needed.',
