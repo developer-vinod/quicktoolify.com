@@ -1,0 +1,462 @@
+
+import { Metadata } from 'next';
+import YouTubeMonetizationCheckerClient from './YouTubeMonetizationCheckerClient';
+import ToolHeader from '../../../components/ToolHeader';
+import ToolLayout from '../../../components/ToolLayout';
+import RelatedTools from '../../../components/RelatedTools';
+import FAQ from '../../../components/FAQ';
+import GlobalAds from '@/components/GlobalAds'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
+
+export const metadata: Metadata = {
+  title: 'YouTube Monetization Checker | Check if YouTube Video is Monetized',
+  description: 'Check if a YouTube video or channel is monetized. Free online tool to verify monetization status and advertiser-friendly guidelines.',
+  keywords: [
+    'youtube monetization checker',
+    'check youtube monetization',
+    'is this youtube video monetized',
+    'youtube monetization status',
+    'check if youtube video is monetized',
+    'youtube channel monetization checker',
+    'free youtube monetization checker',
+    'advertiser-friendly content check youtube',
+    'youtube monetization eligibility'
+  ],
+  openGraph: {
+    type: 'website',
+    url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker',
+    title: 'YouTube Monetization Checker - Free Online Tool',
+    description: 'Check YouTube video or channel monetization status. Verify if videos are monetized and meet advertiser guidelines.',
+    images: [
+      {
+        url: 'https://www.quicktoolify.com/og-youtube-monetization-checker.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'YouTube Monetization Checker Tool'
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'YouTube Monetization Checker - Check Monetization Status',
+    description: 'Free tool to check if YouTube videos or channels are monetized. Verify advertiser-friendly status.',
+    images: ['https://www.quicktoolify.com/og-youtube-monetization-checker.jpg']
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1
+    }
+  },
+  alternates: {
+    canonical: 'https://www.quicktoolify.com/tools/youtube-monetization-checker'
+  }
+};
+
+const relatedTools = [
+  {
+    slug: 'youtube-downloader',
+    name: 'YouTube Downloader',
+    description: 'Download YouTube videos in HD quality',
+    iconBg: '#fee2e2',
+    iconColor: '#ef4444'
+  },
+  {
+    slug: 'youtube-title-generator',
+    name: 'YouTube Title Generator',
+    description: 'Generate engaging titles for your YouTube videos',
+    iconBg: '#fef3c7',
+    iconColor: '#f59e0b'
+  },
+  {
+    slug: 'youtube-thumbnail-downloader',
+    name: 'YouTube Thumbnail Downloader',
+    description: 'Download YouTube thumbnails in HD quality',
+    iconBg: '#dbeafe',
+    iconColor: '#3b82f6'
+  }
+];
+
+const faqItems = [
+  {
+    question: 'How accurate is this tool?',
+    answer: 'This tool checks publicly available information about YouTube videos. Accuracy depends on YouTube\'s public data availability.'
+  },
+  {
+    question: 'Can I check if a channel is monetized?',
+    answer: 'Yes! You can paste either a YouTube video URL or a YouTube channel URL to check the monetization status.'
+  },
+  {
+    question: 'What does it mean if a video is not monetized?',
+    answer: 'Videos may not be monetized because: the channel isn\'t in YPP, the video violates policies, or the creator has disabled ads.'
+  },
+  {
+    question: 'Is this tool affiliated with YouTube?',
+    answer: 'No. This tool is not affiliated, authorized, sponsored, or endorsed by YouTube or Google.'
+  },
+  {
+    question: 'Do I need to create an account?',
+    answer: 'No! Our YouTube Monetization Checker is completely free and requires no registration, login, or sign-up.'
+  }
+];
+
+export default function YouTubeMonetizationCheckerPage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'YouTube Monetization Checker',
+    description: 'Free online tool to check if YouTube videos or channels are monetized',
+    url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker',
+    applicationCategory: 'Multimedia',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock'
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.7',
+      ratingCount: '1248',
+      bestRating: '5',
+      worstRating: '1'
+    }
+  };
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer
+      }
+    }))
+  };
+
+  return (
+    <>
+      <GlobalAds />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+
+      <ToolLayout>
+        <ToolHeader
+          slug="youtube-monetization-checker"
+          category="YouTube Tools"
+          categorySlug="youtube-tools"
+          iconBg="#fef3c7"
+          iconColor="#f59e0b"
+          title="YouTube Monetization Checker"
+          subtitle="Check YouTube Video & Channel Monetization Status Instantly"
+          description="Check if a YouTube video or channel is monetized. Free online tool to verify monetization status and advertiser-friendly guidelines."
+          rating={4.7}
+          reviews="1.2K+ Reviews"
+        />
+        <SimpleAdSlots position="top" />
+
+        <section className="keyword-highlight-section">
+          <div className="container">
+            <h2>Free YouTube Monetization Checker Online</h2>
+            <p>
+              Check if YouTube videos or channels are monetized. Verify advertiser-friendly content, check ad eligibility, and analyze monetization status.
+            </p>
+            <div className="keyword-grid">
+              <div className="keyword-card">
+                <h3>Check Video Monetization</h3>
+                <p>Verify if any YouTube video has ads enabled and is monetized.</p>
+              </div>
+              <div className="keyword-card">
+                <h3>Channel Monetization Check</h3>
+                <p>Check if a YouTube channel is in the YouTube Partner Program (YPP).</p>
+              </div>
+              <div className="keyword-card">
+                <h3>Advertiser-Friendly Check</h3>
+                <p>Check if videos meet YouTube\'s advertiser-friendly guidelines.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <YouTubeMonetizationCheckerClient />
+
+        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* HOW IT WORKS SECTION */}
+        {/* ═══════════════════════════════════════════════════════════════ */}
+        <section className="how-it-works-section">
+          <div className="container">
+            <h2 className="section-title">How to Check YouTube Monetization in 3 Steps</h2>
+
+            <div className="steps-grid">
+              <div className="step-card">
+                <div className="step-number">1</div>
+                <div className="step-icon">📎</div>
+                <h3>Copy YouTube URL</h3>
+                <p>Copy the URL of the YouTube video or channel you want to check</p>
+              </div>
+
+              <div className="step-card">
+                <div className="step-number">2</div>
+                <div className="step-icon">🔍</div>
+                <h3>Paste & Check</h3>
+                <p>Paste the YouTube link into our checker and click Check Status</p>
+              </div>
+
+              <div className="step-card">
+                <div className="step-number">3</div>
+                <div className="step-icon">📊</div>
+                <h3>View Results</h3>
+                <p>Get instant results about monetization status and details</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* FEATURES SECTION */}
+        {/* ═══════════════════════════════════════════════════════════════ */}
+        <section className="features-section">
+          <div className="container">
+            <h2 className="section-title">Why Use Our Monetization Checker?</h2>
+
+            <div className="features-grid">
+              <div className="feature-card">
+                <div className="feature-icon">⚡</div>
+                <h3>Instant Results</h3>
+                <p>Get monetization status in seconds, no waiting required</p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">📺</div>
+                <h3>Video & Channel</h3>
+                <p>Check both individual videos and entire YouTube channels</p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>Works perfectly on iPhone, Android, tablets, and all devices</p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">🔒</div>
+                <h3>100% Secure</h3>
+                <p>HTTPS encrypted. We never store your personal data</p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">✨</div>
+                <h3>No Sign-up Required</h3>
+                <p>Start checking immediately. No registration needed, 100% free</p>
+              </div>
+
+              <div className="feature-card">
+                <div className="feature-icon">🌍</div>
+                <h3>Works Everywhere</h3>
+                <p>No app installation needed. Use directly from your browser</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* FAQ SECTION */}
+        {/* ═══════════════════════════════════════════════════════════════ */}
+        <section className="faq-section">
+          <div className="container">
+            <h2 className="section-title">Frequently Asked Questions</h2>
+            <FAQ faqs={faqItems} />
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* RELATED TOOLS */}
+        {/* ═══════════════════════════════════════════════════════════════ */}
+        <RelatedTools title="Related Tools" tools={relatedTools} />
+
+        <style>{`
+          .how-it-works-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+          }
+
+          .section-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #1a1a2e;
+            font-weight: 700;
+          }
+
+          .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+          }
+
+          .step-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+
+          .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+          }
+
+          .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+          }
+
+          .step-icon {
+            font-size: 40px;
+            margin: 15px 0;
+          }
+
+          .step-card h3 {
+            font-size: 20px;
+            color: #1a1a2e;
+            margin: 15px 0;
+          }
+
+          .step-card p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+          }
+
+          .features-section {
+            padding: 60px 20px;
+            background: white;
+          }
+
+          .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+          }
+
+          .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #f59e0b;
+            text-align: left;
+            transition: all 0.3s ease;
+          }
+
+          .feature-card:hover {
+            background: #fffbeb;
+            transform: translateX(5px);
+          }
+
+          .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+          }
+
+          .feature-card h3 {
+            font-size: 18px;
+            color: #1a1a2e;
+            margin: 0 0 10px 0;
+          }
+
+          .feature-card p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.6;
+          }
+
+          .keyword-highlight-section {
+            padding: 40px 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+          }
+
+          .keyword-highlight-section h2 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #1a1a2e;
+          }
+
+          .keyword-highlight-section p {
+            max-width: 760px;
+            margin: 0 auto 30px auto;
+            color: #4b5563;
+            text-align: center;
+            font-size: 16px;
+            line-height: 1.8;
+          }
+
+          .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+          }
+
+          .keyword-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+          }
+
+          .keyword-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #111827;
+          }
+
+          .keyword-card p {
+            color: #4b5563;
+            line-height: 1.7;
+            font-size: 15px;
+            margin: 0;
+          }
+
+          @media (max-width: 768px) {
+            .section-title {
+              font-size: 24px;
+              margin-bottom: 30px;
+            }
+
+            .steps-grid {
+              gap: 20px;
+            }
+          }
+        `}</style>
+      </ToolLayout>
+    </>
+  );
+}

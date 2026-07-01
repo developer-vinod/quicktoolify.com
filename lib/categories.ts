@@ -213,9 +213,10 @@ export const categories: Category[] = [
     desc: 'Compress, convert, trim, download & edit videos online free. No software needed.',
     color: '#06b6d4',
     bg: '#cffafe',
-    count: '13',
+    count: '14',
     tools: [
       { name: 'YouTube Video Downloader', slug: 'youtube-downloader',     desc: 'Download YouTube videos in HD (1080p, 720p) as MP4. Free, fast, no signup.',      isLive: true, badge: 'LIVE', keyword: 'download youtube videos free online' },
+      { name: 'YouTube Monetization Checker', slug: 'youtube-monetization-checker', desc: 'Check if YouTube videos or channels are monetized. Verify advertiser-friendly guidelines.', isLive: true, badge: 'NEW', keyword: 'youtube monetization checker free' },
       { name: 'Video Compressor',       slug: 'video-compressor',   desc: 'Compress video file size. Reduce quality for smaller size.',               isLive: true, keyword: 'compress video online free' },
       { name: 'Video to GIF Converter', slug: 'video-to-gif',       desc: 'Convert video to animated GIF. Trim & set frame rate.',                    isLive: true, keyword: 'convert video to gif free' },
       { name: 'Video Trimmer',          slug: 'video-trimmer',      desc: 'Trim video to desired length. Cut start & end points.',                    isLive: true, keyword: 'trim video online free' },
