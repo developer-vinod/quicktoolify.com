@@ -8,35 +8,27 @@ import GlobalAds from '@/components/GlobalAds'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
-  title: 'YouTube Video Downloader | Free HD Download MP4, 1080p, 720p',
-  description:
-    'Download YouTube videos in HD quality (1080p, 720p, 480p) as MP4, WebM, or MP3 audio. Free online downloader. No sign-up required. Works on all devices.',
+  title: 'YouTube Video Downloader Free — Fast HD Download (1080p, 720p)',
+  description: 'Download YouTube videos in HD 1080p, 720p as MP4, or MP3 audio for free. Fast, secure, no signup, optimized for users in the US, UK, Canada, Australia, Germany, and France.',
   keywords: [
-    'youtube video downloader',
-    'download youtube videos free',
-    'youtube downloader hd',
-    'download youtube video mp4',
-    'free video downloader',
-    'online youtube downloader',
-    'youtube downloader 1080p',
-    'youtube to mp4 converter',
-    'best youtube downloader',
-    'youtube video download online',
-    'download youtube videos without sign up',
-    'youtube downloader no watermark',
-    'youtube video downloader mp3',
-    'youtube downloader chrome extension',
+    'free youtube downloader',
+    'youtube downloader hd 1080p',
+    'youtube to mp3 converter free',
+    'download youtube videos online',
     'fast youtube downloader',
-    'safe youtube downloader',
-    'youtube downloader android',
-    'youtube downloader ios',
-    'youtube video downloader 2024'
+    'youtube downloader without signup',
+    'youtube video downloader united states',
+    'youtube downloader uk',
+    'youtube downloader canada',
+    'youtube downloader australia',
+    'youtube downloader deutschland',
+    'téléchargeur youtube gratuit'
   ],
   openGraph: {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/youtube-downloader',
-    title: 'YouTube Video Downloader - Download HD Videos Free',
-    description: 'Download YouTube videos in HD (1080p, 720p) as MP4 or MP3. Fast, secure, no sign-up required.',
+    title: 'YouTube Video Downloader — Free HD Downloads (US, UK, CA, AU)',
+    description: 'Download YouTube videos in HD for free. Optimized for users in the United States, United Kingdom, Canada, Australia, Germany, and France.',
     images: [
       {
         url: 'https://www.quicktoolify.com/og-youtube-downloader.jpg',
@@ -48,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Video Downloader - Free HD Download',
-    description: 'Download YouTube videos in HD (1080p, 720p) as MP4 or MP3. No sign-up needed.',
+    title: 'YouTube Downloader — Free HD Videos (1080p)',
+    description: 'Free online YouTube downloader for US, UK, CA, AU users. Download MP4 or MP3 in HD quality.',
     images: ['https://www.quicktoolify.com/og-youtube-downloader.jpg']
   },
   robots: {
@@ -67,7 +59,9 @@ export const metadata: Metadata = {
     canonical: 'https://www.quicktoolify.com/tools/youtube-downloader',
     languages: {
       'en-US': 'https://www.quicktoolify.com/tools/youtube-downloader',
-      'hi-IN': 'https://www.quicktoolify.com/hi/tools/youtube-downloader'
+      'en-GB': 'https://www.quicktoolify.com/en-GB/tools/youtube-downloader',
+      'de-DE': 'https://www.quicktoolify.com/de/tools/youtube-downloader',
+      'fr-FR': 'https://www.quicktoolify.com/fr/tools/youtube-downloader'
     }
   }
 };
@@ -203,6 +197,11 @@ export default function YoutubeDownloaderPage() {
 
         <section className="keyword-highlight-section">
           <div className="container">
+            <div className="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6 mb-8 text-center">
+              <p className="text-lg text-yellow-900 mb-2">
+                🎉 Check out our new <Link href="/youtube-tools-hub" className="font-bold text-yellow-700 underline hover:text-yellow-800">YouTube Tools Hub</Link> to access all YouTube tools in one place!
+              </p>
+            </div>
             <h2>Free YouTube Video Downloader Online</h2>
             <p>
               Save YouTube videos as MP4, WebM, 3GP or MP3 instantly. No app, no signup, no watermark. Works on desktop, mobile, tablets, Android and iPhone.

@@ -9,24 +9,26 @@ import GlobalAds from '@/components/GlobalAds'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
-  title: 'YouTube Monetization Checker | Check if YouTube Video is Monetized',
-  description: 'Check if a YouTube video or channel is monetized. Free online tool to verify monetization status and advertiser-friendly guidelines.',
+  title: 'YouTube Monetization Checker — Verify YouTube Video Monetization (Free)',
+  description: 'Check if YouTube videos or channels are monetized. Free tool optimized for users in the US, UK, Canada, Australia, Germany, and France to verify advertiser-friendly guidelines.',
   keywords: [
     'youtube monetization checker',
     'check youtube monetization',
+    'youtube monetization eligibility',
     'is this youtube video monetized',
+    'youtube partner program checker',
     'youtube monetization status',
-    'check if youtube video is monetized',
-    'youtube channel monetization checker',
-    'free youtube monetization checker',
-    'advertiser-friendly content check youtube',
-    'youtube monetization eligibility'
+    'youtube monetization checker usa',
+    'youtube monetization checker uk',
+    'youtube monetization checker canada',
+    'youtube monetization prüfer deutsch',
+    'vérificateur monétisation youtube'
   ],
   openGraph: {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker',
-    title: 'YouTube Monetization Checker - Free Online Tool',
-    description: 'Check YouTube video or channel monetization status. Verify if videos are monetized and meet advertiser guidelines.',
+    title: 'YouTube Monetization Checker — Free for US, UK, CA, AU, DE, FR',
+    description: 'Check YouTube video and channel monetization status for free. Optimized for tier-one countries: United States, United Kingdom, Canada, Australia, Germany, France.',
     images: [
       {
         url: 'https://www.quicktoolify.com/og-youtube-monetization-checker.jpg',
@@ -38,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Monetization Checker - Check Monetization Status',
-    description: 'Free tool to check if YouTube videos or channels are monetized. Verify advertiser-friendly status.',
+    title: 'YouTube Monetization Checker — Free Tool',
+    description: 'Check if YouTube videos are monetized for free. Optimized for users in tier-one countries.',
     images: ['https://www.quicktoolify.com/og-youtube-monetization-checker.jpg']
   },
   robots: {
@@ -54,7 +56,13 @@ export const metadata: Metadata = {
     }
   },
   alternates: {
-    canonical: 'https://www.quicktoolify.com/tools/youtube-monetization-checker'
+    canonical: 'https://www.quicktoolify.com/tools/youtube-monetization-checker',
+    languages: {
+      'en-US': 'https://www.quicktoolify.com/tools/youtube-monetization-checker',
+      'en-GB': 'https://www.quicktoolify.com/en-GB/tools/youtube-monetization-checker',
+      'de-DE': 'https://www.quicktoolify.com/de/tools/youtube-monetization-checker',
+      'fr-FR': 'https://www.quicktoolify.com/fr/tools/youtube-monetization-checker'
+    }
   }
 };
 
@@ -170,6 +178,11 @@ export default function YouTubeMonetizationCheckerPage() {
 
         <section className="keyword-highlight-section">
           <div className="container">
+            <div className="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6 mb-8 text-center">
+              <p className="text-lg text-yellow-900 mb-2">
+                🎉 Check out our new <Link href="/youtube-tools-hub" className="font-bold text-yellow-700 underline hover:text-yellow-800">YouTube Tools Hub</Link> to access all YouTube tools in one place!
+              </p>
+            </div>
             <h2>Free YouTube Monetization Checker Online</h2>
             <p>
               Check if YouTube videos or channels are monetized. Verify advertiser-friendly content, check ad eligibility, and analyze monetization status.
