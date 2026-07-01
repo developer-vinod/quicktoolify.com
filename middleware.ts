@@ -137,6 +137,11 @@ export function middleware(request: NextRequest) {
   const host = request.headers.get('host')?.toLowerCase() || '';
   const pathname = request.nextUrl.pathname;
 
+  // Log incoming URLs to Vercel Logs (for debugging 404s)
+  if (!pathname.startsWith('/_next') && !pathname.startsWith('/api')) {
+    console.log(`[Incoming Request]: ${request.method} ${request.url} from ${request.headers.get('user-agent') || 'unknown'}`);
+  }
+
   if (host === 'quicktoolify.com') {
     const canonicalUrl = request.nextUrl.clone();
     canonicalUrl.hostname = 'www.quicktoolify.com';
