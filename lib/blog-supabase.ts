@@ -84,8 +84,64 @@ export async function getAllBlogSlugs(): Promise<string[]> {
   if (!supabaseUrl || !supabaseKey) return []
   try {
     const supabase = getClient()
-    const { data, error } = await supabase.from('qt_blogs').select('slug')
+    const { data, error } = await supabase.from('blog_posts').select('slug')
     if (error) return []
     return data?.map((b: { slug: string }) => b.slug) || []
   } catch { return [] }
+}
+
+// 404 Logs
+export interface NotFoundLog {
+  id?: string
+  created_at?: string
+  path: string
+  user_agent?: string
+  referer?: string
+  ip?: string
+  count?: number
+}
+
+export async function log404ToSupabase(log: Omit<NotFoundLog>): Promise<{ success: boolean; error?: string }> {
+  if (!supabaseUrl || !supabaseKey) return { success: false, error: 'Supabase not configured' }
+  try {
+    const supabase = getClient()
+    
+    // First check if this path was already exists
+    const { data: existing } = await supabase
+      .from('not_found_logs')
+      .select('id, count')
+      .eq('path', log.path)
+      .maybeSingle()
+    
+    if (existing) {
+      // Update count
+      await supabase
+        .from('not_found_logs')
+        .update({ count: (existing.count || 1) + 1 })
+        .eq('id', existing.id)
+    } else {
+      // Insert new
+      await supabase
+        .from('not_found_logs')
+        .insert([{ path: log.path, user_agent: log.user_agent, referer: log.referer, ip: log.ip, count: 1 }])
+    }
+    return { success: true }
+  } catch (err: any) {
+    return { success: false, error: err.message }
+  }
+}
+
+export async function getAll404Logs(): Promise<NotFoundLog[]> {
+  if (!supabaseUrl || !supabaseKey) return []
+  try {
+    const supabase = getClient()
+    const { data, error } = await supabase
+      .from('not_found_logs')
+      .select('*')
+      .order('count', { ascending: false })
+    if (error) return []
+    return data || []
+  } catch {
+    return []
+  }
 }

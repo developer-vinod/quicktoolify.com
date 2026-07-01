@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -8,6 +8,7 @@ import { categories } from '@/lib/categories'
 
 export default function NotFound() {
   const router = useRouter()
+  const pathname = usePathname()
 
   // Auto redirect to home after 3 seconds
   useEffect(() => {
@@ -15,8 +16,15 @@ export default function NotFound() {
       router.push('/')
     }, 3000) // 3 seconds delay
 
+    // Log 404 to API
+    fetch('/api/log-404', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path: pathname })
+    }).catch(() => {})
+
     return () => clearTimeout(timer) // Cleanup timer
-  }, [router])
+  }, [router, pathname])
 
   // Get unique categories
   const seen = new Set<string>()
