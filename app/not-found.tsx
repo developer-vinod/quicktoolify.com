@@ -1,18 +1,23 @@
+'use client'
 import Link from 'next/link'
-import { Metadata } from 'next'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { categories } from '@/lib/categories'
 
-const SITE = 'https://www.quicktoolify.com'
-
-export const metadata: Metadata = {
-  title: '404 - Page Not Found | QuickToolify',
-  description: 'Oops! The page you are looking for doesn\'t exist. Explore our 240+ free online tools instead.',
-  alternates: { canonical: SITE },
-}
-
 export default function NotFound() {
+  const router = useRouter()
+
+  // Auto redirect to home after 3 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      router.push('/')
+    }, 3000) // 3 seconds delay
+
+    return () => clearTimeout(timer) // Cleanup timer
+  }, [router])
+
   // Get unique categories
   const seen = new Set<string>()
   const uniqueCats = categories.filter(c => {
@@ -30,8 +35,11 @@ export default function NotFound() {
           <h1 style={{ fontSize: '3rem', marginBottom: '1rem', color: '#1e293b' }}>
             404 - Page Not Found
           </h1>
-          <p style={{ fontSize: '1.25rem', marginBottom: '2rem', color: '#64748b' }}>
+          <p style={{ fontSize: '1.25rem', marginBottom: '1rem', color: '#64748b' }}>
             Oops! The page you are looking for doesn&apos;t exist or has been moved.
+          </p>
+          <p style={{ fontSize: '1rem', marginBottom: '2rem', color: '#ef4444', fontWeight: 'bold' }}>
+            ⏰ Redirecting to homepage in 3 seconds...
           </p>
 
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginBottom: '3rem' }}>
@@ -46,7 +54,7 @@ export default function NotFound() {
                 fontWeight: 'bold' 
               }}
             >
-              Go to Homepage
+              Go to Homepage Now
             </Link>
             <Link 
               href="/category/image-tools" 
