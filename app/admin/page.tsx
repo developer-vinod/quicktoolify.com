@@ -1,7 +1,8 @@
 'use client';
 import { useState, useEffect } from 'react';
+import Toast from '@/components/Toast';
 
-type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404-logs';
+type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs';
 
 type GenerateMode = 'auto' | 'custom';
 
@@ -15,7 +16,6 @@ const TABS: [Tab, string][] = [
   ['catchup', '🔄 Catch-up'],
   ['schedule', '📅 Schedule'],
   ['blogs', '📝 All Blogs'],
-  ['404-logs', '🔍 404 Logs'],
   ['logs', '📋 Logs'],
 ];
 
@@ -31,6 +31,9 @@ export default function AdminPage() {
   const [generating, setGenerating] = useState(false);
   const [genResult, setGenResult] = useState<any>(null);
   const [genError, setGenError] = useState('');
+  // Toast
+  const [toastMessage, setToastMessage] = useState('');
+  const [showToast, setShowToast] = useState(false);
 
   // Catch-up tab
   const [catchupLoading, setCatchupLoading] = useState(false);
@@ -46,31 +49,35 @@ export default function AdminPage() {
   // Logs tab
   const [logs, setLogs] = useState<any[]>([]);
   const [logsLoading, setLogsLoading] = useState(false);
-  
-  // 404 Logs tab
-  const [notFoundLogs, setNotFoundLogs] = useState<any[]>([]);
-  const [notFoundLogsLoading, setNotFoundLogsLoading] = useState(false);
 
   async function login() {
-    const trimmedToken = token.trim();
-    if (trimmedToken === '1947') { // Default password
-      setAuthed(true);
-      setAuthError('');
-      localStorage.setItem('qt_admin_token', trimmedToken);
-      loadBlogs();
-    } else {
-      setAuthError('Wrong code. Try again.');
-    }
+    const res = await fetch('/api/admin/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: token }),
+    });
+    const data = await res.json();
+    if (data.success) { setAuthed(true); setAuthError(''); try { localStorage.setItem('qt_admin_token', token); } catch {} }
+    else setAuthError('Wrong code. Try again.');
   }
 
   // Persist admin token in localStorage for convenience
   useEffect(() => {
     const saved = typeof window !== 'undefined' ? localStorage.getItem('qt_admin_token') : null;
     if (saved) {
-      if (saved === '1947') {
-        setToken(saved);
-        setAuthed(true);
-      }
+      (async () => {
+        try {
+          const res = await fetch('/api/admin/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: saved }),
+          });
+          const d = await res.json();
+          if (d.success) { setToken(saved); setAuthed(true); }
+        } catch {
+          // ignore
+        }
+      })();
     }
   }, []);
 
@@ -85,12 +92,15 @@ export default function AdminPage() {
     try {
       const res = await fetch('/api/admin/generate', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
         body: JSON.stringify({ topic: topic.trim() || undefined, mode }),
       });
       const data = await res.json();
       if (data.success) {
         setGenResult(data); setTopic('');
+        setToastMessage(`Blog generated: ${data.post?.title || data.post?.slug || 'Untitled'}`);
+        setShowToast(true);
+        // refresh blogs list so admin sees new post count
         loadBlogs();
       } else setGenError(data.message || 'Generation failed');
     } catch (e: any) { setGenError(e.message); }
@@ -102,7 +112,7 @@ export default function AdminPage() {
     try {
       const res = await fetch('/api/admin/catchup', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
         body: JSON.stringify({ count }),
       });
       const data = await res.json();
@@ -113,14 +123,14 @@ export default function AdminPage() {
   }
 
   async function loadSchedule() {
-    const res = await fetch('/api/admin/schedule');
+    const res = await fetch('/api/admin/schedule', { headers: { 'x-admin-token': token } });
     const data = await res.json();
     if (data.success) setScheduleData(data);
   }
 
   async function loadBlogs() {
     setBlogsLoading(true);
-    const res = await fetch('/api/admin/blogs');
+    const res = await fetch('/api/admin/blogs', { headers: { 'x-admin-token': token } });
     const data = await res.json();
     if (data.blogs) setBlogs(data.blogs);
     setBlogsLoading(false);
@@ -130,7 +140,7 @@ export default function AdminPage() {
     if (!confirm('Delete this blog?')) return;
     await fetch('/api/admin/blogs', {
       method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
       body: JSON.stringify({ id }),
     });
     loadBlogs();
@@ -138,18 +148,10 @@ export default function AdminPage() {
 
   async function loadLogs() {
     setLogsLoading(true);
-    const res = await fetch('/api/admin/logs');
+    const res = await fetch('/api/admin/logs', { headers: { 'x-admin-token': token } });
     const data = await res.json();
     if (data.logs) setLogs(data.logs);
     setLogsLoading(false);
-  }
-  
-  async function load404Logs() {
-    setNotFoundLogsLoading(true);
-    const res = await fetch('/api/admin/404-logs');
-    const data = await res.json();
-    if (data.logs) setNotFoundLogs(data.logs);
-    setNotFoundLogsLoading(false);
   }
 
   useEffect(() => {
@@ -157,7 +159,6 @@ export default function AdminPage() {
     if (blogs.length === 0) loadBlogs();
     if (activeTab === 'blogs') loadBlogs();
     if (activeTab === 'logs') loadLogs();
-    if (activeTab === '404-logs') load404Logs();
     if (activeTab === 'schedule') loadSchedule();
     if (activeTab === 'catchup') setCatchupResult([]);
   }, [activeTab, authed]);
@@ -354,6 +355,9 @@ export default function AdminPage() {
                   <p className="text-gray-700"><strong>Topic:</strong> {scheduleData.today?.topic}</p>
                   <p className="text-gray-600 text-sm mt-1"><strong>Platforms:</strong> {scheduleData.today?.platforms?.join(', ')}</p>
                   <p className="text-green-700 text-sm mt-2">⏰ Auto-post: {scheduleData.today?.nextCron}</p>
+                  {scheduleData.today?.linkedinPost && (
+                    <p className="text-blue-700 text-sm">💼 LinkedIn: {scheduleData.today.linkedinPost}</p>
+                  )}
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                   <table className="w-full text-sm">
@@ -443,41 +447,9 @@ export default function AdminPage() {
             </div>
           </div>
         )}
-        
-        {/* ── 404 LOGS TAB ────────────────────────────────────────────────── */}
-        {activeTab === '404-logs' && (
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-xl font-bold text-gray-900">404 Logs</h2>
-              <button onClick={load404Logs} className="text-orange-600 text-sm hover:underline">Refresh</button>
-            </div>
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-              <div className="max-h-96 overflow-y-auto p-4">
-                {notFoundLogsLoading && <p className="text-gray-400 text-center py-4">Loading 404 logs...</p>}
-                {!notFoundLogsLoading && notFoundLogs.length === 0 && <p className="text-gray-400 text-center py-4">No 404 logs yet!</p>}
-                {notFoundLogs.map((log, i) => (
-                  <div key={i} className="p-4 border-b border-gray-100 last:border-b-0">
-                    <div className="flex items-center justify-between">
-                      <div className="font-mono text-sm text-indigo-600">{log.path}</div>
-                      <div className="flex items-center gap-3">
-                        <span className="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-bold">
-                          {log.count}x
-                        </span>
-                        {log.created_at && <span className="text-xs text-gray-400">
-                          {new Date(log.created_at).toLocaleString('en-IN')}
-                        </span>}
-                      </div>
-                    </div>
-                    {log.user_agent && <div className="text-xs text-gray-500 mt-1 truncate">{log.user_agent}</div>}
-                    {log.referer && <div className="text-xs text-gray-500 truncate">{log.referer}</div>}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
 
       </div>
+      <Toast message={toastMessage} visible={showToast} onClose={() => setShowToast(false)} />
     </div>
   );
 }
