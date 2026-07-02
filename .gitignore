@@ -60,3 +60,27 @@ remove-redundant-tools.js
 apply-eeat-schemas.js
 build_check.txt
 free_providers.*
+
+.vercel
+.env*
+
+# ── Sensitive key/credential files (NEVER commit) ──
+api-keys-list.txt
+all-vercel-env-vars-with-values.txt
+add-vercel-env.js
+add-vercel-env.ps1
+add-vercel-keys.ps1
+fetch-env.js
+simple-keys.js
+check-git.js
+restore-admin.js
+write-admin.js
+"New quicktoolify*"
+
+# ── Temp/scratch scripts ──
+temp-*.js
+temp_*.js
+
+# ── Private analytics & business data ──
+"website analysis"/
+website analysis/

@@ -1,6 +1,5 @@
 'use client';
 import { useState, useEffect } from 'react';
-import Toast from '@/components/Toast';
 
 type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs';
 
@@ -20,9 +19,6 @@ const TABS: [Tab, string][] = [
 ];
 
 export default function AdminPage() {
-  const [token, setToken] = useState('');
-  const [authed, setAuthed] = useState(false);
-  const [authError, setAuthError] = useState('');
   const [activeTab, setActiveTab] = useState<Tab>('generate');
 
   // Generate tab
@@ -31,9 +27,6 @@ export default function AdminPage() {
   const [generating, setGenerating] = useState(false);
   const [genResult, setGenResult] = useState<any>(null);
   const [genError, setGenError] = useState('');
-  // Toast
-  const [toastMessage, setToastMessage] = useState('');
-  const [showToast, setShowToast] = useState(false);
 
   // Catch-up tab
   const [catchupLoading, setCatchupLoading] = useState(false);
@@ -50,37 +43,6 @@ export default function AdminPage() {
   const [logs, setLogs] = useState<any[]>([]);
   const [logsLoading, setLogsLoading] = useState(false);
 
-  async function login() {
-    const res = await fetch('/api/admin/verify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code: token }),
-    });
-    const data = await res.json();
-    if (data.success) { setAuthed(true); setAuthError(''); try { localStorage.setItem('qt_admin_token', token); } catch {} }
-    else setAuthError('Wrong code. Try again.');
-  }
-
-  // Persist admin token in localStorage for convenience
-  useEffect(() => {
-    const saved = typeof window !== 'undefined' ? localStorage.getItem('qt_admin_token') : null;
-    if (saved) {
-      (async () => {
-        try {
-          const res = await fetch('/api/admin/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ code: saved }),
-          });
-          const d = await res.json();
-          if (d.success) { setToken(saved); setAuthed(true); }
-        } catch {
-          // ignore
-        }
-      })();
-    }
-  }, []);
-
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
     if (mode === 'custom' && !topic.trim()) {
@@ -92,15 +54,12 @@ export default function AdminPage() {
     try {
       const res = await fetch('/api/admin/generate', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic: topic.trim() || undefined, mode }),
       });
       const data = await res.json();
       if (data.success) {
         setGenResult(data); setTopic('');
-        setToastMessage(`Blog generated: ${data.post?.title || data.post?.slug || 'Untitled'}`);
-        setShowToast(true);
-        // refresh blogs list so admin sees new post count
         loadBlogs();
       } else setGenError(data.message || 'Generation failed');
     } catch (e: any) { setGenError(e.message); }
@@ -112,7 +71,7 @@ export default function AdminPage() {
     try {
       const res = await fetch('/api/admin/catchup', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ count }),
       });
       const data = await res.json();
@@ -123,14 +82,14 @@ export default function AdminPage() {
   }
 
   async function loadSchedule() {
-    const res = await fetch('/api/admin/schedule', { headers: { 'x-admin-token': token } });
+    const res = await fetch('/api/admin/schedule');
     const data = await res.json();
     if (data.success) setScheduleData(data);
   }
 
   async function loadBlogs() {
     setBlogsLoading(true);
-    const res = await fetch('/api/admin/blogs', { headers: { 'x-admin-token': token } });
+    const res = await fetch('/api/admin/blogs');
     const data = await res.json();
     if (data.blogs) setBlogs(data.blogs);
     setBlogsLoading(false);
@@ -140,7 +99,7 @@ export default function AdminPage() {
     if (!confirm('Delete this blog?')) return;
     await fetch('/api/admin/blogs', {
       method: 'DELETE',
-      headers: { 'Content-Type': 'application/json', 'x-admin-token': token },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id }),
     });
     loadBlogs();
@@ -148,45 +107,19 @@ export default function AdminPage() {
 
   async function loadLogs() {
     setLogsLoading(true);
-    const res = await fetch('/api/admin/logs', { headers: { 'x-admin-token': token } });
+    const res = await fetch('/api/admin/logs');
     const data = await res.json();
     if (data.logs) setLogs(data.logs);
     setLogsLoading(false);
   }
 
   useEffect(() => {
-    if (!authed) return;
     if (blogs.length === 0) loadBlogs();
     if (activeTab === 'blogs') loadBlogs();
     if (activeTab === 'logs') loadLogs();
     if (activeTab === 'schedule') loadSchedule();
     if (activeTab === 'catchup') setCatchupResult([]);
-  }, [activeTab, authed]);
-
-  // ── Login screen ────────────────────────────────────────────────────────────
-  if (!authed) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-sm border border-gray-100">
-          <div className="text-center mb-6">
-            <div className="text-4xl mb-2">🔐</div>
-            <h1 className="text-2xl font-bold text-gray-900">QuickToolify Admin</h1>
-            <p className="text-gray-500 text-sm mt-1">Enter your 4-digit access PIN to manage blog publishing.</p>
-          </div>
-          <input
-            type="password" placeholder="Enter 4-digit PIN"
-            value={token} onChange={e => setToken(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
-            onKeyDown={e => e.key === 'Enter' && login()}
-            className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-center text-2xl tracking-widest mb-3 focus:outline-none focus:border-orange-400"
-          />
-          {authError && <p className="text-red-500 text-sm text-center mb-3">{authError}</p>}
-          <button onClick={login} className="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 rounded-xl">
-            Unlock Dashboard
-          </button>
-        </div>
-      </div>
-    );
-  }
+  }, [activeTab]);
 
   // ── Main admin ──────────────────────────────────────────────────────────────
   return (
@@ -197,9 +130,6 @@ export default function AdminPage() {
           <h1 className="text-xl font-bold text-gray-900">QuickToolify Admin Dashboard</h1>
           <p className="text-gray-500 text-sm">QuickToolify blog publishing and site management</p>
         </div>
-        <button onClick={() => { try { localStorage.removeItem('qt_admin_token'); } catch {} setAuthed(false); setToken(''); }} className="bg-red-500 hover:bg-red-400 text-white px-4 py-2 rounded-lg text-sm font-medium">
-          Logout
-        </button>
       </div>
 
       {/* Tabs */}
@@ -355,9 +285,6 @@ export default function AdminPage() {
                   <p className="text-gray-700"><strong>Topic:</strong> {scheduleData.today?.topic}</p>
                   <p className="text-gray-600 text-sm mt-1"><strong>Platforms:</strong> {scheduleData.today?.platforms?.join(', ')}</p>
                   <p className="text-green-700 text-sm mt-2">⏰ Auto-post: {scheduleData.today?.nextCron}</p>
-                  {scheduleData.today?.linkedinPost && (
-                    <p className="text-blue-700 text-sm">💼 LinkedIn: {scheduleData.today.linkedinPost}</p>
-                  )}
                 </div>
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                   <table className="w-full text-sm">
@@ -449,7 +376,6 @@ export default function AdminPage() {
         )}
 
       </div>
-      <Toast message={toastMessage} visible={showToast} onClose={() => setShowToast(false)} />
     </div>
   );
 }
