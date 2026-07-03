@@ -46,6 +46,9 @@ export function SmartAdSlot({
     // Clear existing content
     container.innerHTML = '';
 
+    // Cache busting parameter to force reload on every refresh
+    const cacheBust = `cb=${Date.now()}`;
+
     // Inject scripts manually for proper execution
     if (type === 'native') {
       const adContainerDiv = document.createElement('div');
@@ -55,7 +58,7 @@ export function SmartAdSlot({
       const script = document.createElement('script');
       script.async = true;
       script.setAttribute('data-cfasync', 'false');
-      script.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
+      script.src = `https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js?${cacheBust}`;
       container.appendChild(script);
     } else if (type === '728x90') {
       const inlineScript = document.createElement('script');
@@ -64,7 +67,7 @@ export function SmartAdSlot({
 
       const invokeScript = document.createElement('script');
       invokeScript.async = true;
-      invokeScript.src = 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
+      invokeScript.src = `https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js?${cacheBust}`;
       container.appendChild(invokeScript);
     } else if (type === '300x250') {
       const inlineScript = document.createElement('script');
@@ -73,7 +76,7 @@ export function SmartAdSlot({
 
       const invokeScript = document.createElement('script');
       invokeScript.async = true;
-      invokeScript.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js';
+      invokeScript.src = `https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js?${cacheBust}`;
       container.appendChild(invokeScript);
     } else if (type === '160x600') {
       const inlineScript = document.createElement('script');
@@ -82,12 +85,12 @@ export function SmartAdSlot({
 
       const invokeScript = document.createElement('script');
       invokeScript.async = true;
-      invokeScript.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
+      invokeScript.src = `https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js?${cacheBust}`;
       container.appendChild(invokeScript);
     } else if (type === 'socialbar') {
       const script = document.createElement('script');
       script.async = true;
-      script.src = 'https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js';
+      script.src = `https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js?${cacheBust}`;
       container.appendChild(script);
     }
   }, [cycleKey, type]);
