@@ -15,8 +15,13 @@ import {
 import { saveBlogToSupabase } from './blog-supabase';
 
 // Simple logger replacement to avoid missing import
-function writeLog(level: 'INFO' | 'WARN' | 'ERROR' | 'SUCCESS', module: string, message: string) {
-  console.log(`[${new Date().toISOString()}] [${level}] [${module}] ${message}`);
+function writeLog(level: 'INFO' | 'WARN' | 'ERROR' | 'SUCCESS', module: string, message: string, extra?: unknown) {
+  const prefix = `[${new Date().toISOString()}] [${level}] [${module}] ${message}`;
+  if (extra !== undefined) {
+    console.log(prefix, extra);
+  } else {
+    console.log(prefix);
+  }
 }
 
 // Lazy init — only created when actually called, not at build time
