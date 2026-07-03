@@ -111,15 +111,19 @@ export function SmartAdSlot({
   }
 
   return (
-    <div className={`ad-strip ${className}`}>
-      <div className="ad-label" style={{ fontSize: '10px', color: '#94a3b8', marginBottom: '4px' }}>Advertisement</div>
+    <div className={`ad-strip ${className}`} style={{ margin: '24px 0', width: '100%' }}>
+      <div className="ad-label" style={{ fontSize: '10px', color: '#94a3b8', marginBottom: '8px' }}>Advertisement</div>
       <div
         ref={wrapRef}
         key={cycleKey}
         style={{
           width: '100%',
-          minHeight: type === '160x600' ? '600px' : type === '300x250' ? '250px' : '100px',
-          display: 'block'
+          minHeight: type === '160x600' ? '600px' : type === '300x250' ? '250px' : type === '728x90' ? '90px' : '120px',
+          display: 'block',
+          background: 'linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%)',
+          borderRadius: '8px',
+          padding: '16px',
+          boxSizing: 'border-box'
         }}
       />
     </div>
