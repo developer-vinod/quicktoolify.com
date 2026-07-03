@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { isAdsEnabled } from '@/components/adHelpers';
-import { AD_PROVIDERS, getProvider } from '@/components/adProviders';
 
 type AdType = 'native' | '728x90' | '300x250' | '160x600' | 'socialbar';
 
@@ -24,7 +23,6 @@ export function SmartAdSlot({
   className = '',
   refreshInterval = 1,
 }: SmartAdSlotProps) {
-  const wrapRef = useRef<HTMLDivElement>(null);
   const [cycleKey, setCycleKey] = useState(0);
 
   // Refresh ad EVERY [refreshInterval] seconds - MAX SPEED!
@@ -38,60 +36,6 @@ export function SmartAdSlot({
 
     return () => clearInterval(interval);
   }, [refreshInterval]);
-
-  // Inject ad when cycleKey changes
-  useEffect(() => {
-    if (!isAdsEnabled() || !wrapRef.current) return;
-
-    const wrap = wrapRef.current;
-    wrap.innerHTML = '';
-
-    let provider;
-    if (type === 'socialbar') {
-      // Special case for social bar ad
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js';
-      wrap.appendChild(script);
-      return;
-    } else {
-      provider = getProvider(type);
-    }
-    
-    if (!provider) return;
-
-    // Create container div with unique key for each cycle
-    const container = document.createElement('div');
-    container.id = `smart-ad-${type}-${cycleKey}`;
-    container.style.width = '100%';
-    container.style.minHeight = provider.height ? `${provider.height}px` : '100px';
-    wrap.appendChild(container);
-
-    if (provider.isNative) {
-      // Native ad script
-      const script = document.createElement('script');
-      script.async = true;
-      script.setAttribute('data-cfasync', 'false');
-      script.src = provider.src;
-      wrap.appendChild(script);
-    } else {
-      // Banner ad with atOptions
-      const inlineScript = document.createElement('script');
-      inlineScript.textContent = `window.atOptions = {
-        key: '${provider.key || ''}',
-        format: 'iframe',
-        height: ${provider.height || 0},
-        width: ${provider.width || 0},
-        params: {}
-      };`;
-      wrap.appendChild(inlineScript);
-
-      const invokeScript = document.createElement('script');
-      invokeScript.async = true;
-      invokeScript.src = provider.src;
-      wrap.appendChild(invokeScript);
-    }
-  }, [cycleKey, type]);
 
   if (!isAdsEnabled()) {
     return (
@@ -110,12 +54,57 @@ export function SmartAdSlot({
     );
   }
 
+  // Get the correct ad script based on type
+  let adScript = '';
+  if (type === 'native') {
+    adScript = `<script async data-cfasync="false" src="https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js"></script>`;
+  } else if (type === '728x90') {
+    adScript = `
+      <script>
+        window.atOptions = {
+          key: '4f22110b23539aa8545bdc4af62dbe47',
+          format: 'iframe',
+          height: 90,
+          width: 728,
+          params: {}
+        };
+      </script>
+      <script async src="https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js"></script>
+    `;
+  } else if (type === '300x250') {
+    adScript = `
+      <script>
+        window.atOptions = {
+          key: 'e47928d3c730444390ade2bdbbd2ba07',
+          format: 'iframe',
+          height: 250,
+          width: 300,
+          params: {}
+        };
+      </script>
+      <script async src="https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js"></script>
+    `;
+  } else if (type === '160x600') {
+    adScript = `
+      <script>
+        window.atOptions = {
+          key: 'a3ca3f48e5849a4068fb64286f5619be',
+          format: 'iframe',
+          height: 600,
+          width: 160,
+          params: {}
+        };
+      </script>
+      <script async src="https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js"></script>
+    `;
+  } else if (type === 'socialbar') {
+    adScript = `<script async src="https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js"></script>`;
+  }
+
   return (
-    <div className={`ad-strip ${className}`} style={{ margin: '24px 0', width: '100%' }}>
+    <div className={`ad-strip ${className}`} style={{ margin: '24px 0', width: '100%' }} key={cycleKey}>
       <div className="ad-label" style={{ fontSize: '10px', color: '#94a3b8', marginBottom: '8px' }}>Advertisement</div>
       <div
-        ref={wrapRef}
-        key={cycleKey}
         style={{
           width: '100%',
           minHeight: type === '160x600' ? '600px' : type === '300x250' ? '250px' : type === '728x90' ? '90px' : '120px',
@@ -125,6 +114,7 @@ export function SmartAdSlot({
           padding: '16px',
           boxSizing: 'border-box'
         }}
+        dangerouslySetInnerHTML={{ __html: adScript }}
       />
     </div>
   );
