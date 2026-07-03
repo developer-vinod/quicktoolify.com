@@ -2,29 +2,19 @@
 import { useEffect } from 'react'
 import { isAdsEnabled } from './adHelpers'
 import { AD_PROVIDERS } from './adProviders'
+import { SmartSocialBar } from './SmartAdSlots'
 
 /**
- * GlobalAds — loads overlay/push ads with a delay after user interaction.
+ * GlobalAds — loads overlay/push ads with a delay after user interaction, and fast-refresh social bar.
  *
  * Strategy:
- * - Social Bar: loads after 3s (non-intrusive, bottom bar)
+ * - Social Bar: uses SmartSocialBar (2s refresh)
  * - Vignette: loads after first user scroll (less jarring UX)
- * - In-Page Push: loads after 5s (gives page time to fully render first)
- *
- * This prevents the popup storm on page load that blocks content.
+ * - In-Page Push: loads after 3s (gives page time to fully render first)
  */
 export default function GlobalAds() {
   useEffect(() => {
     if (!isAdsEnabled()) return
-
-    // ── Social Bar — load after 1s (reduced from 3s for 1s-engagement users) ──
-    const socialTimer = setTimeout(() => {
-      if ((window as any).__socialBarLoaded) return
-      ;(window as any).__socialBarLoaded = true
-      const s = document.createElement('script')
-      s.src = AD_PROVIDERS['social'].src
-      document.head.appendChild(s)
-    }, 1000)
 
     // ── Vignette — load after 2s OR first scroll (whichever comes first) ──
     let vignetteLoaded = false
@@ -53,12 +43,14 @@ export default function GlobalAds() {
     }, 3000)
 
     return () => {
-      clearTimeout(socialTimer)
       clearTimeout(vignetteTimer)
       clearTimeout(pushTimer)
       window.removeEventListener('scroll', loadVignette)
     }
   }, [])
 
-  return null
+  if (!isAdsEnabled()) return null
+  
+  // Render SmartSocialBar for fast refresh!
+  return <SmartSocialBar label="global-social-bar" />
 }

@@ -33,7 +33,7 @@ export default function StickySkyscraper() {
         <SmartAdSlot 
           type="160x600" 
           label="left-skyscraper" 
-          refreshInterval={30} 
+          refreshInterval={1.4} 
         />
       </div>
       <div 
@@ -44,7 +44,7 @@ export default function StickySkyscraper() {
         <SmartAdSlot 
           type="160x600" 
           label="right-skyscraper" 
-          refreshInterval={30} 
+          refreshInterval={1.4} 
         />
       </div>
     </>
