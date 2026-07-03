@@ -1,5 +1,5 @@
 "use client";
-import { NativeBanner } from './AdSlots';
+import { SmartNativeBanner } from './SmartAdSlots';
 import Image from 'next/image';
 import { categories } from '@/lib/categories';
 import Link from 'next/link';
@@ -16,7 +16,7 @@ export default function Sections() {
       {/* ═══════════════════════════════════════
           NATIVE AD BEFORE SECTION 1
       ═══════════════════════════════════════ */}
-      <NativeBanner label="before-s1" />
+      <SmartNativeBanner label="before-s1" />
 
       {/* ═══════════════════════════════════════
           SECTION 1 — COMPARISON TABLE
@@ -144,7 +144,7 @@ export default function Sections() {
       {/* ═══════════════════════════════════════
           NATIVE AD AFTER SECTION 1
       ═══════════════════════════════════════ */}
-      <NativeBanner label="after-s1" />
+      <SmartNativeBanner label="after-s1" />
 
       {/* ═══════════════════════════════════════
           SECTION 2 — HOW IT WORKS
@@ -223,7 +223,7 @@ export default function Sections() {
       {/* ═══════════════════════════════════════
           NATIVE AD AFTER SECTION 2
       ═══════════════════════════════════════ */}
-      <NativeBanner label="after-s2" />
+      <SmartNativeBanner label="after-s2" />
 
       {/* ═══════════════════════════════════════
           SECTION 3 — WHY QUICKTOOLIFY
@@ -314,7 +314,7 @@ export default function Sections() {
       {/* ═══════════════════════════════════════
           NATIVE AD AFTER SECTION 3
       ═══════════════════════════════════════ */}
-      <NativeBanner label="after-s3" />
+      <SmartNativeBanner label="after-s3" />
 
       {/* ═══════════════════════════════════════
           SECTION 4 — ALL IN ONE PLATFORM
@@ -394,7 +394,7 @@ export default function Sections() {
       {/* ═══════════════════════════════════════
           NATIVE AD AFTER SECTION 4
       ═══════════════════════════════════════ */}
-      <NativeBanner label="after-s4" />
+      <SmartNativeBanner label="after-s4" />
 
       {/* Featured Blogs Section */}
       <section className="py-16 bg-gradient-to-b from-white to-gray-50">
