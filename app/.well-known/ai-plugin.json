@@ -1,0 +1,18 @@
+{
+  "schema_version": "v1",
+  "name_for_model": "quicktoolify",
+  "name_for_human": "QuickToolify",
+  "description_for_model": "QuickToolify provides 240+ free online tools including AI writing, PDF tools, image tools, SEO tools, and developer tools. No signup required.",
+  "description_for_human": "240+ free online tools for AI writing, PDFs, images, SEO, and more. No signup, no watermark.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://www.quicktoolify.com/openapi.json",
+    "is_user_authenticated": false
+  },
+  "logo_url": "https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png",
+  "contact_email": "contact@quicktoolify.com",
+  "legal_info_url": "https://www.quicktoolify.com/terms"
+}
