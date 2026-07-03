@@ -179,14 +179,26 @@ export default function HomePage() {
         {/* After Hero   –   Vignette Banner (Best CPM) */}
         <VignetteBanner label="after-hero" />
 
+        {/* Native Banner 2 */}
+        <SmartNativeBanner label="native-2" />
+
         {/* 2. Sections (comparison, how it works, why, all-in-one) */}
         <Sections />
+
+        {/* Native Banner 3 */}
+        <SmartNativeBanner label="native-3" />
 
         {/* Between Sections   –   Native Banner */}
         <SmartNativeBanner label="mid-1" />
 
+        {/* Native Banner 4 */}
+        <SmartNativeBanner label="native-4" />
+
         {/* 3. Sections2 (pricing, categories, what can you do, faq, cta) */}
         <Sections2 />
+
+        {/* Native Banner 5 */}
+        <SmartNativeBanner label="native-5" />
 
         {/* Bottom   –   Vignette Banner (Best CPM) */}
         <VignetteBanner label="bottom" />
