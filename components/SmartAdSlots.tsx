@@ -3,32 +3,31 @@ import { useEffect, useRef, useState } from 'react';
 import { isAdsEnabled } from '@/components/adHelpers';
 import { AD_PROVIDERS, getProvider } from '@/components/adProviders';
 
-type AdType = 'native' | '728x90' | '300x250' | '160x600';
+type AdType = 'native' | '728x90' | '300x250' | '160x600' | 'socialbar';
 
 interface SmartAdSlotProps {
   type: AdType;
   label?: string;
   className?: string;
-  refreshInterval?: number; // in seconds, default 20
+  refreshInterval?: number; // in seconds, default 1 for MAX impressions
 }
 
 /**
- * SmartAdSlot: Optimized ad component that refreshes at safe intervals
- * - 20 second default refresh (ad-network safe)
- * - Prevents invalid impressions
- * - Tracks loading state for better UX
+ * SmartAdSlot: ULTRA FAST REFRESH for maximum impression count
+ * - 1 second default refresh
+ * - Keeps ads in same box, no external effects
+ * - Rapid cycling for maximum ad network impressions
  */
 export function SmartAdSlot({
   type,
   label = '',
   className = '',
-  refreshInterval = 20,
+  refreshInterval = 1,
 }: SmartAdSlotProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [cycleKey, setCycleKey] = useState(0);
-  const [adVisible, setAdVisible] = useState(true);
 
-  // Refresh ad every [refreshInterval] seconds
+  // Refresh ad EVERY [refreshInterval] seconds - MAX SPEED!
   useEffect(() => {
     if (!isAdsEnabled()) return;
 
@@ -47,7 +46,18 @@ export function SmartAdSlot({
     const wrap = wrapRef.current;
     wrap.innerHTML = '';
 
-    const provider = getProvider(type);
+    let provider;
+    if (type === 'socialbar') {
+      // Special case for social bar ad
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js';
+      wrap.appendChild(script);
+      return;
+    } else {
+      provider = getProvider(type);
+    }
+    
     if (!provider) return;
 
     // Create container div with unique key for each cycle
@@ -117,24 +127,38 @@ export function SmartAdSlot({
 }
 
 /**
- * SmartNativeBanner: Pre-configured smart ad for native banners (most common)
+ * SmartNativeBanner: ULTRA FAST native banner (1 sec refresh)
  */
 export function SmartNativeBanner({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="native" label={label} className={className} refreshInterval={20} />;
+  return <SmartAdSlot type="native" label={label} className={className} refreshInterval={1} />;
 }
 
 /**
- * Smart300x250: Pre-configured smart ad for 300x250 banners (sidebar)
+ * Smart300x250: Fast sidebar banner (1 sec refresh)
  */
 export function Smart300x250({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="300x250" label={label} className={className} refreshInterval={25} />;
+  return <SmartAdSlot type="300x250" label={label} className={className} refreshInterval={1} />;
 }
 
 /**
- * Smart728x90: Pre-configured smart ad for 728x90 banners (top/bottom)
+ * Smart728x90: Fast top/bottom banner (1 sec refresh)
  */
 export function Smart728x90({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="728x90" label={label} className={className} refreshInterval={30} />;
+  return <SmartAdSlot type="728x90" label={label} className={className} refreshInterval={1} />;
+}
+
+/**
+ * Smart160x600: Fast sticky sidebar banner (1.4 sec refresh for ~7 impressions in 10 sec)
+ */
+export function Smart160x600({ label = '', className = '' }: { label?: string, className?: string }) {
+  return <SmartAdSlot type="160x600" label={label} className={className} refreshInterval={1.4} />;
+}
+
+/**
+ * SmartSocialBar: ULTRA FAST social bar (2 sec refresh)
+ */
+export function SmartSocialBar({ label = '', className = '' }: { label?: string, className?: string }) {
+  return <SmartAdSlot type="socialbar" label={label} className={className} refreshInterval={2} />;
 }
 
 export default SmartAdSlot;
