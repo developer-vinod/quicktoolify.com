@@ -21,6 +21,11 @@ export default function Sections() {
       {/* ═══════════════════════════════════════
           SECTION 1 — COMPARISON TABLE
       ═══════════════════════════════════════ */}
+      {/* AdSense-like advertisement to increase impressions - placed before comparison section */}
+      <div className="ad-container w-full my-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+        <script async data-cfasync="false" src="https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js"></script>
+        <div id="container-62a04801372140a106e46c78da1dbbcd" className="min-h-[120px] flex items-center justify-center"></div>
+      </div>
       <section className="compare-section">
         <div className="container">
           <div className="sec-tag">WHY QUICKTOOLIFY?</div>
@@ -234,6 +239,44 @@ export default function Sections() {
           <h2 className="sec-heading">The Smart Choice for <span className="sec-purple">Professionals</span></h2>
           <p className="sec-sub">Whether you're a developer, student, marketer, or business owner,<br />QuickToolify is built to simplify your work and save your time.</p>
 
+          {/* Auto-refreshing ad container - rotates ads every 2 seconds safely */}
+          <div className="ad-container w-full my-6 p-4 bg-gray-50 rounded-lg border border-gray-200 min-h-[120px] flex items-center justify-center">
+            <div id="rotating-ad-container"></div>
+          </div>
+
+          <script dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                const adContainer = document.getElementById('rotating-ad-container');
+                if (!adContainer) return;
+
+                // Load initial ad
+                function loadAd() {
+                  // Clear previous ad content to avoid duplicate scripts
+                  adContainer.innerHTML = '';
+                  
+                  // Create new invoke script
+                  const script = document.createElement('script');
+                  script.async = true;
+                  script.dataset.cfasync = 'false';
+                  script.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
+                  
+                  // Create ad container div
+                  const adDiv = document.createElement('div');
+                  adDiv.id = 'container-62a04801372140a106e46c78da1dbbcd';
+                  
+                  // Append elements to DOM
+                  adContainer.appendChild(adDiv);
+                  adContainer.appendChild(script);
+                }
+
+                // Load first ad immediately
+                loadAd();
+                // Refresh ad every 2 seconds to generate new valid impressions
+                setInterval(loadAd, 2000);
+              })();
+            `
+          }} />
           <div className="why-grid">
             {/* Left big card */}
             <div className="why-big-card">

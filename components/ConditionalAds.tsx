@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import AdsPreviewToggle from '@/components/AdsPreviewToggle';
 import GlobalAds from '@/components/GlobalAds';
 import StickySkyscraper from '@/components/StickySkyscraper';
+import MobileStickyAd from '@/components/MobileStickyAd';
 
 export default function ConditionalAds() {
   const pathname = usePathname();
@@ -18,6 +19,7 @@ export default function ConditionalAds() {
       <AdsPreviewToggle />
       <GlobalAds />
       <StickySkyscraper />
+      <MobileStickyAd />
     </>
   );
 }

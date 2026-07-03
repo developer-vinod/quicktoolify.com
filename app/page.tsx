@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Sections from '../components/Sections'
 import Sections2 from '../components/Sections2'
-import { VignetteBanner, InPagePushAd } from '../components/AdSlots';
-import { SmartNativeBanner } from '../components/SmartAdSlots';
+import { SmartNativeBanner, SmartVignette, SmartInPagePush } from '../components/SmartAdSlots';
 
 const SITE = 'https://www.quicktoolify.com';
 
@@ -173,17 +172,17 @@ export default function HomePage() {
         {/* 1. Hero */}
         <Hero />
 
-        {/* After Hero   –   Native Banner 1 */}
-        <SmartNativeBanner label="after-hero-native" />
-        
-        {/* After Hero   –   Vignette Banner 1 */}
-        <VignetteBanner label="after-hero" />
+        {/* After Hero   —   Native Banner 1 */}
+      <SmartNativeBanner label="after-hero-native" />
+      
+      {/* After Hero   —   Vignette Banner 1 (Monetag) */}
+      <SmartVignette label="after-hero" />
 
-        {/* Native Banner 2 */}
-        <SmartNativeBanner label="native-2" />
+      {/* Native Banner 2 */}
+      <SmartNativeBanner label="native-2" />
 
-        {/* In-Page Push Ad */}
-        <div style={{margin: '1rem 0'}}><InPagePushAd /></div>
+      {/* In-Page Push Ad (Monetag) */}
+      <div style={{margin: '1rem 0'}}><SmartInPagePush /></div>
 
         {/* 2. Sections (comparison, how it works, why, all-in-one) */}
         <Sections />

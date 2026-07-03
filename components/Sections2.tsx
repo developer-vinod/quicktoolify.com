@@ -115,7 +115,11 @@ export default function Sections2() {
             240+ Free Forever Tools Across <span className="sec-purple">14 Categories</span>
           </h2>
           <p className="cats-sub">Powerful AI tools for every need. All 100% free forever — no signup, no watermark.</p>
-
+          
+          {/* Auto-refreshing ad container - refreshes every 2 seconds for impression tracking */}
+          <div className="ad-refresh-wrapper" style={{ width: '100%', margin: '2rem 0', padding: '1rem', border: '1px solid #e5e7eb', borderRadius: '0.5rem' }}>
+            <div id="container-62a04801372140a106e46c78da1dbbcd"></div>
+          </div>
           <div className="cats-grid">
             {categories.map((cat, i) => (
               <>
