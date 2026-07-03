@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import { categories, getCategoryBySlug } from '../../../lib/categories'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { NativeBanner } from '@/components/AdSlots'
+import { SmartNativeBanner } from '@/components/SmartAdSlots'
 import CategoryFeatures from '@/components/CategoryFeatures'
 import CategoryComparison from '@/components/CategoryComparison'
 import CategoryFAQ from '@/components/CategoryFAQ'
@@ -327,7 +327,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         </section>
 
         {/* ── NATIVE BANNER (HERO) – below hero section ── */}
-        <NativeBanner label="cat-hero" />
+        <SmartNativeBanner label="cat-hero" />
 
         {/* ── LIVE TOOLS ── */}
         {liveTools.length > 0 && (
@@ -366,7 +366,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                     {/* Insert Native Banner after every 4 tools (high engagement spot!) */}
                     {(i + 1) % 4 === 0 && i !== liveTools.length - 1 && (
                       <div style={{ gridColumn: '1 / -1', width: '100%', marginTop: '1rem', marginBottom: '1rem' }}>
-                        <NativeBanner label={`cat-tools-after-${i + 1}`} />
+                        <SmartNativeBanner label={`cat-tools-after-${i + 1}`} />
                       </div>
                     )}
                   </>
@@ -377,7 +377,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         )}
 
         {/* ── NATIVE BANNER – after live tools section ── */}
-        <NativeBanner label="cat-after-live-tools" />
+        <SmartNativeBanner label="cat-after-live-tools" />
 
         {/* ── COMING SOON TOOLS ── */}
         {comingTools.length > 0 && (
@@ -413,19 +413,19 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         )}
 
         {/* ── NATIVE BANNER – after coming soon section ── */}
-        <NativeBanner label="cat-after-coming-soon" />
+        <SmartNativeBanner label="cat-after-coming-soon" />
 
         {/* ── FEATURE HIGHLIGHTS (NEW) ── */}
         <CategoryFeatures categoryColor={cat.color} />
 
         {/* ── NATIVE BANNER – after features section ── */}
-        <NativeBanner label="cat-after-features" />
+        <SmartNativeBanner label="cat-after-features" />
 
         {/* ── COMPARISON TABLE (NEW) ── */}
         <CategoryComparison categoryName={cat.name} categoryColor={cat.color} />
 
         {/* ── NATIVE BANNER – after comparison table ── */}
-        <NativeBanner label="cat-after-comparison" />
+        <SmartNativeBanner label="cat-after-comparison" />
 
         {/* ── HOW-TO GUIDE (NEW) ── */}
         <CategoryGuide 
@@ -435,13 +435,13 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         />
 
         {/* ── NATIVE BANNER – after how-to guide ── */}
-        <NativeBanner label="cat-after-guide" />
+        <SmartNativeBanner label="cat-after-guide" />
 
         {/* ── TESTIMONIALS/REVIEWS (NEW) ── */}
         <CategoryTestimonials testimonials={getTestimonials()} categoryColor={cat.color} />
 
         {/* ── NATIVE BANNER – after testimonials ── */}
-        <NativeBanner label="cat-after-testimonials" />
+        <SmartNativeBanner label="cat-after-testimonials" />
 
         {/* ── FAQ SECTION (NEW) ── */}
         <CategoryFAQ 
@@ -451,7 +451,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         />
 
         {/* ── NATIVE BANNER – after FAQ ── */}
-        <NativeBanner label="cat-after-faq" />
+        <SmartNativeBanner label="cat-after-faq" />
 
         {/* ── WHY USE THIS CATEGORY (LEGACY - OPTIONAL) ── */}
         <section className="cp-why-section">
@@ -475,7 +475,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         </section>
 
         {/* ── NATIVE BANNER – after why section ── */}
-        <NativeBanner label="cat-after-why" />
+        <SmartNativeBanner label="cat-after-why" />
 
         {/* ── RELATED CATEGORY CLUSTERS (SEO INTERNAL LINKING) ── */}
         <CategoryRelatedClusters 
@@ -485,7 +485,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         />
 
         {/* ── NATIVE BANNER – after related clusters ── */}
-        <NativeBanner label="cat-after-clusters" />
+        <SmartNativeBanner label="cat-after-clusters" />
 
         {/* ── OTHER CATEGORIES ── */}
         <section className="cp-other-cats">
@@ -512,7 +512,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         </section>
 
         {/* ── NATIVE BANNER – after other categories ── */}
-        <NativeBanner label="cat-after-other-cats" />
+        <SmartNativeBanner label="cat-after-other-cats" />
 
         {/* ── BOTTOM CTA ── */}
         <section className="cp-cta-section">
