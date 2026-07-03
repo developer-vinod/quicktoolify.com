@@ -1,15 +1,15 @@
 "use client";
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { isAdsEnabled } from '@/components/adHelpers';
 import { AD_PROVIDERS } from '@/components/adProviders';
 
-/* Helper to inject script with unique ID to force fresh ad loads */
-function injectFreshScript(el: HTMLDivElement, src: string, options?: Record<string, any>, containerId?: string) {
+/* Helper to inject ad script once per page load */
+function injectAdScript(el: HTMLDivElement, src: string, options?: Record<string, any>, containerId?: string) {
   if (!el) return;
-  // Clear previous ad
+  // Clear previous content
   el.innerHTML = '';
   
-  // Create unique container for this load
+  // Create container for the ad
   const containerDiv = document.createElement('div');
   if (containerId) containerDiv.id = containerId;
   el.appendChild(containerDiv);
@@ -27,8 +27,8 @@ function injectFreshScript(el: HTMLDivElement, src: string, options?: Record<str
   containerDiv.appendChild(s);
 }
 
-/* Fast-cycling base wrapper (reused by all ads!) */
-function FastCyclingAd({
+/* Static ad wrapper - loads once per page load */
+function StaticAd({
   label,
   src,
   options,
@@ -45,23 +45,16 @@ function FastCyclingAd({
   maxWidth?: string;
   className?: string;
 }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const loadedRef = useRef(false);
 
-  // Cycle every 2.5 seconds for fresh impressions!
+  // Inject ad once when component mounts
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex(prev => (prev + 1) % 10); // 10 cycles for extra freshness
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Re-inject ad every time index changes
-  useEffect(() => {
-    if (wrapRef.current && isAdsEnabled()) {
-      injectFreshScript(wrapRef.current, src, options, containerId);
+    if (wrapRef.current && isAdsEnabled() && !loadedRef.current) {
+      loadedRef.current = true;
+      injectAdScript(wrapRef.current, src, options, containerId);
     }
-  }, [currentIndex, src, options, containerId]);
+  }, [src, options, containerId]);
 
   if (!isAdsEnabled()) return null;
 
@@ -80,11 +73,11 @@ function FastCyclingAd({
   );
 }
 
-/* BANNER 728x90 (fast cycling!) */
+/* BANNER 728x90 */
 export function Banner728({ label = '' }: { label?: string }) {
-  const provider = AD_PROVIDERS['native']; // Use native (higher CPM!)
+  const provider = AD_PROVIDERS['native'];
   return (
-    <FastCyclingAd
+    <StaticAd
       label={label}
       src={provider.src}
       minHeight={100}
@@ -95,11 +88,11 @@ export function Banner728({ label = '' }: { label?: string }) {
   );
 }
 
-/* BANNER 300x250 (fast cycling!) */
+/* BANNER 300x250 */
 export function Banner300({ label = '' }: { label?: string }) {
   const provider = AD_PROVIDERS['300x250'];
   return (
-    <FastCyclingAd
+    <StaticAd
       label={label}
       src={provider.src}
       options={{
@@ -116,11 +109,11 @@ export function Banner300({ label = '' }: { label?: string }) {
   );
 }
 
-/* NATIVE BANNER (fast cycling!) */
+/* NATIVE BANNER */
 export function NativeBanner({ label = '' }: { label?: string }) {
   const provider = AD_PROVIDERS['native'];
   return (
-    <FastCyclingAd
+    <StaticAd
       label={label}
       src={provider.src}
       minHeight={100}
@@ -131,12 +124,12 @@ export function NativeBanner({ label = '' }: { label?: string }) {
   );
 }
 
-/* STICKY LEFT 160x600 (fast cycling!) */
+/* STICKY LEFT 160x600 */
 export function StickyLeftAd() {
   const provider = AD_PROVIDERS['160x600'];
   return (
     <div className="sticky-side-ad sticky-left-ad">
-      <FastCyclingAd
+      <StaticAd
         label="sticky-left"
         src={provider.src}
         options={{
@@ -153,12 +146,12 @@ export function StickyLeftAd() {
   );
 }
 
-/* STICKY RIGHT 160x600 (fast cycling!) */
+/* STICKY RIGHT 160x600 */
 export function StickyRightAd() {
   const provider = AD_PROVIDERS['160x600'];
   return (
     <div className="sticky-side-ad sticky-right-ad">
-      <FastCyclingAd
+      <StaticAd
         label="sticky-right"
         src={provider.src}
         options={{
@@ -175,7 +168,7 @@ export function StickyRightAd() {
   );
 }
 
-/* VIGNETTE BANNER (Best CPM - keep as-is, no cycling) */
+/* VIGNETTE BANNER (Best CPM) */
 export function VignetteBanner({ label = '' }: { label?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
@@ -200,7 +193,7 @@ export function VignetteBanner({ label = '' }: { label?: string }) {
   return <div ref={wrapRef} style={{ minHeight: 50 }} />;
 }
 
-/* IN-PAGE PUSH (keep as-is, no cycling) */
+/* IN-PAGE PUSH */
 export function InPagePushAd({ label = '' }: { label?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);
@@ -225,7 +218,7 @@ export function InPagePushAd({ label = '' }: { label?: string }) {
   return <div ref={wrapRef} style={{ minHeight: 50 }} />;
 }
 
-/* SOCIAL BAR (keep as-is, no cycling) */
+/* SOCIAL BAR */
 export function SocialBarAd({ label = '' }: { label?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const loaded = useRef(false);

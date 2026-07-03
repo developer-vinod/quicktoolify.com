@@ -4,6 +4,7 @@ import { useRouter, usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import { NativeBanner } from '@/components/AdSlots'
 import { categories } from '@/lib/categories'
 
 export default function NotFound() {
@@ -53,31 +54,20 @@ export default function NotFound() {
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginBottom: '3rem' }}>
             <Link 
               href="/" 
-              style={{ 
-                padding: '0.75rem 2rem', 
-                background: '#4f46e5', 
-                color: 'white', 
-                borderRadius: '0.5rem', 
-                textDecoration: 'none', 
-                fontWeight: 'bold' 
-              }}
+              style={{ padding: '0.75rem 2rem', background: '#4f46e5', color: 'white', borderRadius: '0.5rem', textDecoration: 'none', fontWeight: 'bold' }}
             >
               Go to Homepage Now
             </Link>
             <Link 
               href="/category/image-tools" 
-              style={{ 
-                padding: '0.75rem 2rem', 
-                background: '#f1f5f9', 
-                color: '#1e293b', 
-                borderRadius: '0.5rem', 
-                textDecoration: 'none', 
-                fontWeight: 'bold' 
-              }}
+              style={{ padding: '0.75rem 2rem', background: '#f1f5f9', color: '#1e293b', borderRadius: '0.5rem', textDecoration: 'none', fontWeight: 'bold' }}
             >
               Explore Tools
             </Link>
           </div>
+
+          {/* ── AD after buttons ── */}
+          <NativeBanner label="404-after-buttons" />
 
           <div>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem', color: '#1e293b' }}>
@@ -103,6 +93,10 @@ export default function NotFound() {
               ))}
             </div>
           </div>
+
+          {/* ── AD after categories ── */}
+          <NativeBanner label="404-after-categories" />
+
         </section>
       </main>
       <Footer />

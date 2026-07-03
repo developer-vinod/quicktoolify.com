@@ -17,16 +17,16 @@ export default function GlobalAds() {
   useEffect(() => {
     if (!isAdsEnabled()) return
 
-    // ── Social Bar — load after 3s (bottom bar, least intrusive) ──
+    // ── Social Bar — load after 1s (reduced from 3s for 1s-engagement users) ──
     const socialTimer = setTimeout(() => {
       if ((window as any).__socialBarLoaded) return
       ;(window as any).__socialBarLoaded = true
       const s = document.createElement('script')
       s.src = AD_PROVIDERS['social'].src
       document.head.appendChild(s)
-    }, 3000)
+    }, 1000)
 
-    // ── Vignette — load after first scroll (user is engaged) ──────
+    // ── Vignette — load after 2s OR first scroll (whichever comes first) ──
     let vignetteLoaded = false
     const loadVignette = () => {
       if (vignetteLoaded || (window as any).__vignetteLoaded) return
@@ -38,11 +38,11 @@ export default function GlobalAds() {
       document.body.appendChild(s)
       window.removeEventListener('scroll', loadVignette)
     }
-    // Fallback: load after 8s even if no scroll
-    const vignetteTimer = setTimeout(loadVignette, 8000)
+    // Reduced fallback from 8s → 2s to catch short-session users
+    const vignetteTimer = setTimeout(loadVignette, 2000)
     window.addEventListener('scroll', loadVignette, { passive: true, once: true })
 
-    // ── In-Page Push — load after 5s ──────────────────────────────
+    // ── In-Page Push — load after 3s (reduced from 5s) ────────────
     const pushTimer = setTimeout(() => {
       if ((window as any).__inpagePushLoaded) return
       ;(window as any).__inpagePushLoaded = true
@@ -50,7 +50,7 @@ export default function GlobalAds() {
       s.dataset.zone = AD_PROVIDERS['inpage-push'].zone
       s.src = AD_PROVIDERS['inpage-push'].src
       document.body.appendChild(s)
-    }, 5000)
+    }, 3000)
 
     return () => {
       clearTimeout(socialTimer)

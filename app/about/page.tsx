@@ -1,7 +1,9 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { NativeBanner } from '@/components/AdSlots'
 
 const SITE = 'https://www.quicktoolify.com'
+
 
 export const metadata: Metadata = {
   title: 'About QuickToolify — Free AI Tools Platform Made in India',
@@ -183,11 +185,13 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* ── AD: After Hero ── */}
+        <NativeBanner label="about-after-hero" />
+
         {/* ── Our Story ── */}
         <section className="about-section about-story">
           <div className="about-container">
-            <h2 className="about-section-title">Our Story</h2>
-            <div className="about-story-card">
+            <h2 className="about-section-title">Our Story</h2>            <div className="about-story-card">
               <p>
                 QuickToolify was created with one simple goal — to give everyone access to powerful online tools for free.
                 I saw how people struggled with expensive software subscriptions just to do basic tasks like converting a PDF,
@@ -205,9 +209,11 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* ── AD: After Story ── */}
+        <NativeBanner label="about-after-story" />
+
         {/* ── Meet the Founder ── */}
-        <section className="about-section about-founder">
-          <div className="about-container">
+        <section className="about-section about-founder">          <div className="about-container">
             <h2 className="about-section-title">Meet the Founder</h2>
             <div className="about-founder-card">
               <div className="about-founder-avatar">V</div>
@@ -241,6 +247,9 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* ── AD: After Founder ── */}
+        <NativeBanner label="about-after-founder" />
+
         {/* ── What We Stand For ── */}
         <section className="about-section about-principles">
           <div className="about-container">
@@ -259,6 +268,9 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* ── AD: After Principles ── */}
+        <NativeBanner label="about-after-principles" />
+
         {/* ── Why People Love QuickToolify ── */}
         <section className="about-section about-why">
           <div className="about-container">
@@ -275,6 +287,9 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        {/* ── AD: After Why ── */}
+        <NativeBanner label="about-after-why" />
 
         {/* ── Use Cases ── */}
         <section className="about-section about-usecases">
@@ -308,6 +323,9 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* ── AD: After Use Cases ── */}
+        <NativeBanner label="about-after-usecases" />
+
         {/* ── Explore Categories ── */}
         <section className="about-section about-categories">
           <div className="about-container">
@@ -324,6 +342,9 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        {/* ── AD: After Categories ── */}
+        <NativeBanner label="about-after-categories" />
 
         {/* ── CTA ── */}
         <section className="about-cta">

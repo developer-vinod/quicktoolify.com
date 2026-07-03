@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Sections from '../components/Sections'
 import Sections2 from '../components/Sections2'
-import { NativeBanner, VignetteBanner } from '../components/AdSlots';
+import { VignetteBanner } from '../components/AdSlots';
+import { SmartNativeBanner } from '../components/SmartAdSlots';
 
 const SITE = 'https://www.quicktoolify.com';
 
@@ -173,7 +174,7 @@ export default function HomePage() {
         <Hero />
 
         {/* After Hero   –   Native Banner (Above the Fold - Prime Spot!) */}
-        <NativeBanner label="after-hero-native" />
+        <SmartNativeBanner label="after-hero-native" />
         
         {/* After Hero   –   Vignette Banner (Best CPM) */}
         <VignetteBanner label="after-hero" />
@@ -182,7 +183,7 @@ export default function HomePage() {
         <Sections />
 
         {/* Between Sections   –   Native Banner */}
-        <NativeBanner label="mid-1" />
+        <SmartNativeBanner label="mid-1" />
 
         {/* 3. Sections2 (pricing, categories, what can you do, faq, cta) */}
         <Sections2 />

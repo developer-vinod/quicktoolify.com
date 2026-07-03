@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { NativeBanner } from '@/components/AdSlots'
 
 const SITE = 'https://www.quicktoolify.com'
 
@@ -158,6 +159,9 @@ export default function ContactPage() {
           </div>
         </section>
 
+        {/* ── AD: After Hero ── */}
+        <NativeBanner label="contact-after-hero" />
+
         {/* ── Contact Channels ── */}
         <section className="contact-channels-section">
           <div className="contact-container">
@@ -189,6 +193,9 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
+
+        {/* ── AD: After Channels ── */}
+        <NativeBanner label="contact-after-channels" />
 
         {/* ── Founder card ── */}
         <section className="contact-founder-section">
@@ -229,6 +236,9 @@ export default function ContactPage() {
           </div>
         </section>
 
+        {/* ── AD: After Founder ── */}
+        <NativeBanner label="contact-after-founder" />
+
         {/* ── Response time info ── */}
         <section className="contact-info-section">
           <div className="contact-container">
@@ -252,6 +262,9 @@ export default function ContactPage() {
           </div>
         </section>
 
+        {/* ── AD: After Info ── */}
+        <NativeBanner label="contact-after-info" />
+
         {/* ── FAQ ── */}
         <section className="contact-faq-section">
           <div className="contact-container">
@@ -266,6 +279,9 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
+
+        {/* ── AD: After FAQ ── */}
+        <NativeBanner label="contact-after-faq" />
 
         {/* ── Bottom CTA ── */}
         <section className="contact-bottom-cta">

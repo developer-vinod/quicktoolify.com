@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs';
+type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404';
 
 type GenerateMode = 'auto' | 'custom';
 
@@ -16,6 +16,7 @@ const TABS: [Tab, string][] = [
   ['schedule', '📅 Schedule'],
   ['blogs', '📝 All Blogs'],
   ['logs', '📋 Logs'],
+  ['404', '🔍 404 Errors'],
 ];
 
 export default function AdminPage() {
@@ -42,6 +43,9 @@ export default function AdminPage() {
   // Logs tab
   const [logs, setLogs] = useState<any[]>([]);
   const [logsLoading, setLogsLoading] = useState(false);
+  // 404 tab
+  const [notFoundLogs, setNotFoundLogs] = useState<any[]>([]);
+  const [notFoundLoading, setNotFoundLoading] = useState(false);
 
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
@@ -112,11 +116,19 @@ export default function AdminPage() {
     if (data.logs) setLogs(data.logs);
     setLogsLoading(false);
   }
+  async function load404Logs() {
+    setNotFoundLoading(true);
+    const res = await fetch('/api/admin/404-logs');
+    const data = await res.json();
+    if (data.logs) setNotFoundLogs(data.logs);
+    setNotFoundLoading(false);
+  }
 
   useEffect(() => {
     if (blogs.length === 0) loadBlogs();
     if (activeTab === 'blogs') loadBlogs();
     if (activeTab === 'logs') loadLogs();
+    if (activeTab === '404') load404Logs();
     if (activeTab === 'schedule') loadSchedule();
     if (activeTab === 'catchup') setCatchupResult([]);
   }, [activeTab]);
@@ -370,6 +382,41 @@ export default function AdminPage() {
                     <span className="break-all">{log.message}</span>
                   </div>
                 ))}
+              </div>
+            </div>
+          </div>
+        )}
+        {/* ── 404 TAB ────────────────────────────────────────────────── */}
+        {activeTab === '404' && (
+          <div>
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-xl font-bold text-gray-900">404 Error Logs</h2>
+              <button onClick={load404Logs} className="text-orange-600 text-sm hover:underline">Refresh</button>
+            </div>
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+              <div className="max-h-96 overflow-y-auto">
+                {notFoundLoading && <p className="text-gray-400 text-center py-4">Loading 404 logs...</p>}
+                {!notFoundLoading && notFoundLogs.length === 0 && <p className="text-gray-400 text-center py-4">No 404 errors logged yet.</p>}
+                {!notFoundLoading && notFoundLogs.length > 0 && (
+                  <table className="w-full text-sm">
+                    <thead className="bg-gray-50">
+                      <tr>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Path</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Referer</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Timestamp</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {notFoundLogs.map((log, i) => (
+                        <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                          <td className="px-4 py-3 font-mono text-xs text-gray-800">{log.path}</td>
+                          <td className="px-4 py-3 font-mono text-xs text-gray-600">{log.referer || '-'}</td>
+                          <td className="px-4 py-3 text-xs text-gray-500">{new Date(log.created_at).toLocaleString()}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
               </div>
             </div>
           </div>

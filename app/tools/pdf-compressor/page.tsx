@@ -257,6 +257,7 @@ export default function PdfCompressorPage() {
           ]}
         />
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
+        <SimpleAdSlots position="bottom" />
       </ToolLayout>
     </>
   )
