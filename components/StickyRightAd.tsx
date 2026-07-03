@@ -30,13 +30,13 @@ export default function StickyRightAd() {
     script.async = true;
     script.setAttribute('data-cfasync', 'false');
     // Using different zone ID for right sidebar (separates inventory)
-    script.src = `https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js?${cacheBust}`;
+    script.src = `https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js?${cacheBust}`;
     
     // Create atOptions script with RIGHT SIDE specific key
     const atOptionsScript = document.createElement('script');
     atOptionsScript.innerHTML = `
       window.atOptions = {
-        'key' : '62a04801372140a106e46c78da1dbbcd',
+        'key' : 'e47928d3c730444390ade2bdbbd2ba07',
         'format' : 'iframe',
         'height' : 600,
         'width' : 160,
