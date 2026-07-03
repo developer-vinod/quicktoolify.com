@@ -1614,13 +1614,13 @@ button, input { font: inherit; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem 0;
+  padding: 0;
   background: transparent;
-  gap: 0.25rem;
+  gap: 0;
   overflow: hidden;
 }
-/* Only show background/border when an ad iframe actually loads inside */
-.ad-strip:has(iframe) {
+/* Only show background/border when an ad iframe actually loads inside (except native ads) */
+.ad-strip:not(:has(#container-62a04801372140a106e46c78da1dbbcd)):has(iframe) {
   background: #f8f9fc;
   border-top: 1px solid rgba(99,102,241,0.07);
   border-bottom: 1px solid rgba(99,102,241,0.07);
@@ -1632,19 +1632,11 @@ button, input { font: inherit; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 500;
-  /* Hide label when no ad content is present */
   display: none;
 }
 .ad-strip:has(iframe) .ad-label {
   display: block;
 }
-/* Remove fixed min-heights so empty strips take no space */
-.ad-728-strip    { min-height: 0; }
-.ad-300-strip    { min-height: 0; }
-.ad-native-strip { min-height: 0; padding: 0; }
-.ad-728-strip:has(iframe)    { min-height: 106px; }
-.ad-300-strip:has(iframe)    { min-height: 266px; }
-.ad-native-strip:has(iframe) { min-height: 120px; padding: 1rem 0; }
 
 /* ═══════════════════════════════════════
    RESPONSIVE
