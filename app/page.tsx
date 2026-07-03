@@ -194,7 +194,7 @@ export default function HomePage() {
         <SmartNativeBanner label="mid-1" />
 
         {/* Vignette Banner 2 */}
-        <VignetteBanner label="mid-vignette" />
+        <SmartVignette label="mid-vignette" />
 
         {/* Native Banner 4 */}
         <SmartNativeBanner label="native-4" />
@@ -209,7 +209,7 @@ export default function HomePage() {
         <SmartNativeBanner label="native-6" />
 
         {/* Bottom   –   Vignette Banner 3 */}
-        <VignetteBanner label="bottom" />
+        <SmartVignette label="bottom" />
 
         {/* Native Banner 7 (Bottom of Page) */}
         <SmartNativeBanner label="native-bottom" />
