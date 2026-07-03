@@ -1577,32 +1577,32 @@ button, input { font: inherit; }
 }
 
 /* ═══════════════════════════════════════
-   STICKY SIDE ADS — LEFT & RIGHT 160×600
+   STICKY SIDE ADS — LEFT & RIGHT 120×500 (smaller width to not hide content)
 ═══════════════════════════════════════ */
 .sticky-side-ad {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
   z-index: 9999;
-  width: 160px;
-  height: 600px;
-  overflow: visible;
+  width: 120px; /* Reduced width from 160px to 120px */
+  height: 500px; /* Reduced height from 600px to 500px */
+  overflow: hidden;
   background: transparent;
-  border-radius: 8px;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Pin to screen edges — ads float beside content */
-.sticky-left-ad  { left: 0 !important; }
-.sticky-right-ad { right: 0 !important; }
+/* Pin to screen edges — ads float beside content, 10px margin from edge */
+.sticky-left-ad  { left: 10px !important; }
+.sticky-right-ad { right: 10px !important; }
 
-/* Show on all screens ≥768px, hide only on very small screens */
-@media (min-width: 768px) {
+/* Show on all screens ≥1200px (large screens only) so content isn't hidden */
+@media (min-width: 1200px) {
   .sticky-side-ad { display: flex !important; }
 }
-@media (max-width: 767px) {
+@media (max-width: 1199px) {
   .sticky-side-ad { display: none; }
 }
 /* ═══════════════════════════════════════

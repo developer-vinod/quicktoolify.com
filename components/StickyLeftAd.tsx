@@ -36,8 +36,8 @@ export default function StickyLeftAd() {
       window.atOptions = {
         'key' : 'a3ca3f48e5849a4068fb64286f5619be',
         'format' : 'iframe',
-        'height' : 600,
-        'width' : 160,
+        'height' : 500,
+        'width' : 120,
         'params' : {}
       };
     `;

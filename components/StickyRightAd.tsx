@@ -38,8 +38,8 @@ export default function StickyRightAd() {
       window.atOptions = {
         'key' : 'e47928d3c730444390ade2bdbbd2ba07',
         'format' : 'iframe',
-        'height' : 600,
-        'width' : 160,
+        'height' : 500,
+        'width' : 120,
         'params' : {}
       };
     `;
