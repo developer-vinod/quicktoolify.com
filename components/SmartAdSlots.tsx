@@ -105,6 +105,25 @@ export function SmartAdSlot({
     );
   }
 
+  // Special styling for 160x600 skyscraper ads (no margin, fixed size)
+  if (type === '160x600') {
+    return (
+      <div className={className} style={{ width: '160px', height: '600px' }}>
+        <div
+          ref={adContainerRef}
+          style={{
+            width: '160px',
+            height: '600px',
+            display: 'block',
+            background: 'linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%)',
+            borderRadius: '8px'
+          }}
+        />
+      </div>
+    );
+  }
+
+  // Default styling for other ad types
   return (
     <div className={`ad-strip ${className}`} style={{ margin: '24px 0', width: '100%' }}>
       <div className="ad-label" style={{ fontSize: '10px', color: '#94a3b8', marginBottom: '8px' }}>Advertisement</div>
@@ -112,7 +131,7 @@ export function SmartAdSlot({
         ref={adContainerRef}
         style={{
           width: '100%',
-          minHeight: type === '160x600' ? '600px' : type === '300x250' ? '250px' : type === '728x90' ? '90px' : '120px',
+          minHeight: type === '300x250' ? '250px' : type === '728x90' ? '90px' : '120px',
           display: 'block',
           background: 'linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%)',
           borderRadius: '8px',
