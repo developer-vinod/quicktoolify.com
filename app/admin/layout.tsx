@@ -4,86 +4,51 @@
     import { usePathname, useRouter } from 'next/navigation';
 
     const ALLOWED_EMAIL = 'vinodgoswami3063@gmail.com'; // UPDATE THIS EMAIL
-    const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ''; // ENSURE THIS IS SET IN .env
-
-    declare global {
-      interface Window {
-        google: any;
-        handleGoogleSignIn: (response: any) => void;
-      }
-    }
-
-    function parseJwt(token: string) {
-      try {
-        return JSON.parse(atob(token.split('.')[1]));
-      } catch {
-        return null;
-      }
-    }
 
     export default function AdminLayout({ children }: { children: React.ReactNode }) {
       const [authed, setAuthed] = useState(false);
       const [checking, setChecking] = useState(true);
+      const [accessCode, setAccessCode] = useState('');
       const [error, setError] = useState('');
+      const [loading, setLoading] = useState(false);
       const router = useRouter();
 
       useEffect(() => {
         const stored = sessionStorage.getItem('admin_authed');
-        const storedEmail = sessionStorage.getItem('admin_email');
-        if (stored === '1' && storedEmail === ALLOWED_EMAIL) {
+        if (stored === '1') {
           setAuthed(true);
-          setChecking(false);
-          return;
         }
         setChecking(false);
-
-        const script = document.createElement('script');
-        script.src = 'https://accounts.google.com/gsi/client';
-        script.async = true;
-        script.defer = true;
-        script.onload = () => {
-          if (!window.google) return;
-          window.google.accounts.id.initialize({
-            client_id: GOOGLE_CLIENT_ID,
-            callback: (response: any) => {
-              const payload = parseJwt(response.credential);
-              if (!payload) {
-                setError('Invalid token');
-                return;
-              }
-              if (payload.email !== ALLOWED_EMAIL) {
-                setError(`Access denied. Only ${ALLOWED_EMAIL} is allowed.`);
-                return;
-              }
-              sessionStorage.setItem('admin_authed', '1');
-              sessionStorage.setItem('admin_email', payload.email);
-              setAuthed(true);
-              setError('');
-            },
-            auto_select: false,
-            cancel_on_tap_outside: false,
-          });
-          window.google.accounts.id.renderButton(
-            document.getElementById('google-signin-btn'),
-            {
-              theme: 'filled_blue',
-              size: 'large',
-              text: 'signin_with',
-              shape: 'rectangular',
-              width: 280,
-            },
-          );
-        };
-        document.head.appendChild(script);
       }, []);
+
+      async function handleLogin(e: React.FormEvent) {
+        e.preventDefault();
+        setError('');
+        setLoading(true);
+
+        try {
+          const res = await fetch('/api/admin/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: accessCode }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            sessionStorage.setItem('admin_authed', '1');
+            setAuthed(true);
+          } else {
+            setError('Invalid access code');
+          }
+        } catch (err) {
+          setError('Something went wrong');
+        } finally {
+          setLoading(false);
+        }
+      }
 
       function handleLogout() {
         sessionStorage.removeItem('admin_authed');
-        sessionStorage.removeItem('admin_email');
         setAuthed(false);
-        if (window.google) {
-          window.google.accounts.id.disableAutoSelect();
-        }
       }
 
       if (checking) {
@@ -111,10 +76,28 @@
                   <p className="text-gray-500 text-sm">Quicktoolify Dashboard</p>
                 </div>
 
-                {/* Google Sign In Button */}
-                <div className="flex justify-center mb-4">
-                  <div id="google-signin-btn" />
-                </div>
+                {/* Access Code Form */}
+                <form onSubmit={handleLogin} className="space-y-4">
+                  <div>
+                    <label htmlFor="access-code" className="block text-sm font-medium text-gray-400 mb-1">Access Code</label>
+                    <input
+                      id="access-code"
+                      type="password"
+                      value={accessCode}
+                      onChange={(e) => setAccessCode(e.target.value)}
+                      className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-colors"
+                      placeholder="Enter your access code"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={loading || !accessCode.trim()}
+                    className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-blue-900 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition-colors"
+                  >
+                    {loading ? 'Logging in...' : 'Login'}
+                  </button>
+                </form>
 
                 {/* Error */}
                 {error && (
