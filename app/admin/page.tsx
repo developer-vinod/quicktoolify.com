@@ -483,8 +483,8 @@ export default function AdminPage() {
                   <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
                     <h3 className="font-semibold text-gray-800 mb-4">👀 Most Visited Pages</h3>
                     <div className="space-y-2 max-h-60 overflow-y-auto">
-                      {Object.entries(trafficStats.byPath)
-                        .sort(([,a], [,b]) => b - a)
+                      {Object.entries(trafficStats.byPath as Record<string, number>)
+                        .sort(([,a], [,b]) => (b as number) - (a as number))
                         .slice(0, 10)
                         .map(([path, count]) => (
                           <div key={path} className="flex items-center justify-between text-sm">
@@ -499,8 +499,8 @@ export default function AdminPage() {
                   <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
                     <h3 className="font-semibold text-gray-800 mb-4">🌍 Countries</h3>
                     <div className="space-y-2 max-h-60 overflow-y-auto">
-                      {Object.entries(trafficStats.byCountry)
-                        .sort(([,a], [,b]) => b - a)
+                      {Object.entries(trafficStats.byCountry as Record<string, number>)
+                        .sort(([,a], [,b]) => (b as number) - (a as number))
                         .map(([country, count]) => (
                           <div key={country} className="flex items-center justify-between text-sm">
                             <span className="text-gray-700">{country}</span>
@@ -514,8 +514,8 @@ export default function AdminPage() {
                   <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
                     <h3 className="font-semibold text-gray-800 mb-4">🔗 Traffic Sources (Referers)</h3>
                     <div className="space-y-2 max-h-60 overflow-y-auto">
-                      {Object.entries(trafficStats.byReferer)
-                        .sort(([,a], [,b]) => b - a)
+                      {Object.entries(trafficStats.byReferer as Record<string, number>)
+                        .sort(([,a], [,b]) => (b as number) - (a as number))
                         .map(([referer, count]) => (
                           <div key={referer} className="flex items-center justify-between text-sm">
                             <span className="text-gray-700 truncate max-w-[70%]">{referer}</span>
@@ -529,8 +529,8 @@ export default function AdminPage() {
                   <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
                     <h3 className="font-semibold text-gray-800 mb-4">📱 Device Types</h3>
                     <div className="space-y-2">
-                      {Object.entries(trafficStats.byDevice)
-                        .sort(([,a], [,b]) => b - a)
+                      {Object.entries(trafficStats.byDevice as Record<string, number>)
+                        .sort(([,a], [,b]) => (b as number) - (a as number))
                         .map(([device, count]) => (
                           <div key={device} className="flex items-center justify-between text-sm">
                             <span className="text-gray-700 capitalize">{device}</span>
@@ -541,12 +541,12 @@ export default function AdminPage() {
                   </div>
                   
                   {/* By UTM Source */}
-                  {Object.keys(trafficStats.byUtmSource).length > 0 && (
+                  {Object.keys(trafficStats.byUtmSource as Record<string, number>).length > 0 && (
                     <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm md:col-span-2">
                       <h3 className="font-semibold text-gray-800 mb-4">📈 UTM Sources</h3>
                       <div className="space-y-2">
-                        {Object.entries(trafficStats.byUtmSource)
-                          .sort(([,a], [,b]) => b - a)
+                        {Object.entries(trafficStats.byUtmSource as Record<string, number>)
+                          .sort(([,a], [,b]) => (b as number) - (a as number))
                           .map(([source, count]) => (
                             <div key={source} className="flex items-center justify-between text-sm">
                               <span className="text-gray-700">{source}</span>
