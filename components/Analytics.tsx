@@ -2,6 +2,7 @@
 
 import Script from 'next/script';
 import { useEffect } from 'react';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { onCLS, onFID, onFCP, onLCP, onTTFB } from 'web-vitals';
 
 // GA4 Measurement ID from environment variable
@@ -11,8 +12,38 @@ const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || 'G-YOUR_GA4_ID';
  * Client-side analytics component:
  * - GA4 + GTM via Google Tag Manager
  * - Web Vitals monitoring (CLS, FID, FCP, LCP, TTFB)
+ * - Custom traffic tracking to Supabase
  */
 export default function Analytics() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  // Track traffic to Supabase on page load
+  useEffect(() => {
+    if (pathname) {
+      // Log traffic to our custom API
+      const logTraffic = async () => {
+        try {
+          await fetch('/api/traffic', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              path: pathname,
+              referer: document.referrer,
+              utm_source: searchParams.get('utm_source'),
+              utm_medium: searchParams.get('utm_medium'),
+              utm_campaign: searchParams.get('utm_campaign')
+            })
+          });
+        } catch (e) {
+          // Silently fail - don't break user experience
+        }
+      };
+      
+      logTraffic();
+    }
+  }, [pathname, searchParams]);
+
   // Track Web Vitals
   useEffect(() => {
     const vitals = {

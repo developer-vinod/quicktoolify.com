@@ -145,3 +145,89 @@ export async function getAll404Logs(): Promise<NotFoundLog[]> {
     return []
   }
 }
+
+// Traffic Logs
+export interface TrafficLog {
+  id?: string
+  created_at?: string
+  path: string
+  referer?: string
+  utm_source?: string
+  utm_medium?: string
+  utm_campaign?: string
+  user_agent?: string
+  ip?: string
+  country?: string
+  device_type?: string
+}
+
+export async function logTrafficToSupabase(log: Omit<TrafficLog, 'id' | 'created_at'>): Promise<{ success: boolean; error?: string }> {
+  if (!supabaseUrl || !supabaseKey) return { success: false, error: 'Supabase not configured' }
+  try {
+    const supabase = getClient()
+    await supabase.from('traffic_logs').insert([log])
+    return { success: true }
+  } catch (err: any) {
+    return { success: false, error: err.message }
+  }
+}
+
+export async function getAllTrafficLogs(limit: number = 100): Promise<TrafficLog[]> {
+  if (!supabaseUrl || !supabaseKey) return []
+  try {
+    const supabase = getClient()
+    const { data, error } = await supabase
+      .from('traffic_logs')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(limit)
+    if (error) return []
+    return data || []
+  } catch {
+    return []
+  }
+}
+
+export async function getTrafficStats(days: number = 7): Promise<any> {
+  if (!supabaseUrl || !supabaseKey) return null
+  try {
+    const supabase = getClient()
+    const since = new Date()
+    since.setDate(since.getDate() - days)
+    
+    const { data, error } = await supabase
+      .from('traffic_logs')
+      .select('*')
+      .gte('created_at', since.toISOString())
+    
+    if (error) return null
+    
+    // Calculate stats
+    const stats = {
+      totalVisits: data?.length || 0,
+      byPath: {} as Record<string, number>,
+      byCountry: {} as Record<string, number>,
+      byReferer: {} as Record<string, number>,
+      byDevice: {} as Record<string, number>,
+      byUtmSource: {} as Record<string, number>,
+      rawLogs: data || []
+    }
+    
+    data?.forEach(log => {
+      // By path
+      stats.byPath[log.path] = (stats.byPath[log.path] || 0) + 1
+      // By country
+      if (log.country) stats.byCountry[log.country] = (stats.byCountry[log.country] || 0) + 1
+      // By referer
+      if (log.referer) stats.byReferer[log.referer] = (stats.byReferer[log.referer] || 0) + 1
+      // By device
+      if (log.device_type) stats.byDevice[log.device_type] = (stats.byDevice[log.device_type] || 0) + 1
+      // By UTM source
+      if (log.utm_source) stats.byUtmSource[log.utm_source] = (stats.byUtmSource[log.utm_source] || 0) + 1
+    })
+    
+    return stats
+  } catch {
+    return null
+  }
+}

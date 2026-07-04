@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404';
+type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic';
 
 type GenerateMode = 'auto' | 'custom';
 
@@ -15,6 +15,7 @@ const TABS: [Tab, string][] = [
   ['catchup', '🔄 Catch-up'],
   ['schedule', '📅 Schedule'],
   ['blogs', '📝 All Blogs'],
+  ['traffic', '📊 Traffic Stats'],
   ['logs', '📋 Logs'],
   ['404', '🔍 404 Errors'],
 ];
@@ -46,6 +47,12 @@ export default function AdminPage() {
   // 404 tab
   const [notFoundLogs, setNotFoundLogs] = useState<any[]>([]);
   const [notFoundLoading, setNotFoundLoading] = useState(false);
+  
+  // Traffic tab
+  const [trafficStats, setTrafficStats] = useState<any>(null);
+  const [trafficLogs, setTrafficLogs] = useState<any[]>([]);
+  const [trafficLoading, setTrafficLoading] = useState(false);
+  const [trafficDays, setTrafficDays] = useState(7);
 
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
@@ -123,15 +130,25 @@ export default function AdminPage() {
     if (data.logs) setNotFoundLogs(data.logs);
     setNotFoundLoading(false);
   }
+  
+  async function loadTraffic() {
+    setTrafficLoading(true);
+    const res = await fetch(`/api/admin/traffic?days=${trafficDays}`);
+    const data = await res.json();
+    if (data.stats) setTrafficStats(data.stats);
+    if (data.logs) setTrafficLogs(data.logs);
+    setTrafficLoading(false);
+  }
 
   useEffect(() => {
     if (blogs.length === 0) loadBlogs();
     if (activeTab === 'blogs') loadBlogs();
     if (activeTab === 'logs') loadLogs();
     if (activeTab === '404') load404Logs();
+    if (activeTab === 'traffic') loadTraffic();
     if (activeTab === 'schedule') loadSchedule();
     if (activeTab === 'catchup') setCatchupResult([]);
-  }, [activeTab]);
+  }, [activeTab, trafficDays]);
 
   // ── Main admin ──────────────────────────────────────────────────────────────
   return (
@@ -419,6 +436,158 @@ export default function AdminPage() {
                 )}
               </div>
             </div>
+          </div>
+        )}
+        
+        {/* ── TRAFFIC TAB ────────────────────────────────────────────────── */}
+        {activeTab === 'traffic' && (
+          <div>
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="text-xl font-bold text-gray-900">📊 Traffic Statistics</h2>
+              <div className="flex items-center gap-3">
+                <select 
+                  value={trafficDays}
+                  onChange={(e) => setTrafficDays(parseInt(e.target.value))}
+                  className="px-3 py-2 rounded-lg border border-gray-300 text-sm"
+                >
+                  <option value={1}>Last 24 Hours</option>
+                  <option value={7}>Last 7 Days</option>
+                  <option value={30}>Last 30 Days</option>
+                </select>
+                <button onClick={loadTraffic} className="text-orange-600 text-sm hover:underline">Refresh</button>
+              </div>
+            </div>
+            
+            {trafficLoading && <p className="text-gray-400 text-center py-10">Loading traffic data...</p>}
+            
+            {!trafficLoading && trafficStats && (
+              <div className="space-y-5">
+                {/* Total Visits */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-5 border border-blue-200">
+                    <p className="text-xs text-blue-600 uppercase tracking-wider mb-2">Total Visits</p>
+                    <p className="text-4xl font-bold text-blue-900">{trafficStats.totalVisits}</p>
+                  </div>
+                  <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-5 border border-purple-200">
+                    <p className="text-xs text-purple-600 uppercase tracking-wider mb-2">Unique Pages</p>
+                    <p className="text-4xl font-bold text-purple-900">{Object.keys(trafficStats.byPath).length}</p>
+                  </div>
+                  <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
+                    <p className="text-xs text-green-600 uppercase tracking-wider mb-2">Countries</p>
+                    <p className="text-4xl font-bold text-green-900">{Object.keys(trafficStats.byCountry).length}</p>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* By Path */}
+                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+                    <h3 className="font-semibold text-gray-800 mb-4">👀 Most Visited Pages</h3>
+                    <div className="space-y-2 max-h-60 overflow-y-auto">
+                      {Object.entries(trafficStats.byPath)
+                        .sort(([,a], [,b]) => b - a)
+                        .slice(0, 10)
+                        .map(([path, count]) => (
+                          <div key={path} className="flex items-center justify-between text-sm">
+                            <span className="font-mono text-gray-700 truncate max-w-[70%]">{path}</span>
+                            <span className="font-bold text-orange-600">{count}</span>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                  
+                  {/* By Country */}
+                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+                    <h3 className="font-semibold text-gray-800 mb-4">🌍 Countries</h3>
+                    <div className="space-y-2 max-h-60 overflow-y-auto">
+                      {Object.entries(trafficStats.byCountry)
+                        .sort(([,a], [,b]) => b - a)
+                        .map(([country, count]) => (
+                          <div key={country} className="flex items-center justify-between text-sm">
+                            <span className="text-gray-700">{country}</span>
+                            <span className="font-bold text-blue-600">{count}</span>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                  
+                  {/* By Referer */}
+                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+                    <h3 className="font-semibold text-gray-800 mb-4">🔗 Traffic Sources (Referers)</h3>
+                    <div className="space-y-2 max-h-60 overflow-y-auto">
+                      {Object.entries(trafficStats.byReferer)
+                        .sort(([,a], [,b]) => b - a)
+                        .map(([referer, count]) => (
+                          <div key={referer} className="flex items-center justify-between text-sm">
+                            <span className="text-gray-700 truncate max-w-[70%]">{referer}</span>
+                            <span className="font-bold text-purple-600">{count}</span>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                  
+                  {/* By Device Type */}
+                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+                    <h3 className="font-semibold text-gray-800 mb-4">📱 Device Types</h3>
+                    <div className="space-y-2">
+                      {Object.entries(trafficStats.byDevice)
+                        .sort(([,a], [,b]) => b - a)
+                        .map(([device, count]) => (
+                          <div key={device} className="flex items-center justify-between text-sm">
+                            <span className="text-gray-700 capitalize">{device}</span>
+                            <span className="font-bold text-green-600">{count}</span>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                  
+                  {/* By UTM Source */}
+                  {Object.keys(trafficStats.byUtmSource).length > 0 && (
+                    <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm md:col-span-2">
+                      <h3 className="font-semibold text-gray-800 mb-4">📈 UTM Sources</h3>
+                      <div className="space-y-2">
+                        {Object.entries(trafficStats.byUtmSource)
+                          .sort(([,a], [,b]) => b - a)
+                          .map(([source, count]) => (
+                            <div key={source} className="flex items-center justify-between text-sm">
+                              <span className="text-gray-700">{source}</span>
+                              <span className="font-bold text-red-600">{count}</span>
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                
+                {/* Raw Logs */}
+                <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                  <h3 className="font-semibold text-gray-800 p-5 border-b border-gray-100">📋 Recent Visits (Last 200)</h3>
+                  <div className="max-h-96 overflow-y-auto">
+                    <table className="w-full text-xs">
+                      <thead className="bg-gray-50 sticky top-0">
+                        <tr>
+                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Path</th>
+                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Country</th>
+                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Device</th>
+                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Referer</th>
+                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Time</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {trafficLogs.map((log, i) => (
+                          <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                            <td className="px-4 py-3 font-mono text-gray-800 truncate max-w-[200px]">{log.path}</td>
+                            <td className="px-4 py-3 text-gray-600">{log.country || '-'}</td>
+                            <td className="px-4 py-3 capitalize text-gray-600">{log.device_type || '-'}</td>
+                            <td className="px-4 py-3 text-gray-500 truncate max-w-[200px]">{log.referer || '-'}</td>
+                            <td className="px-4 py-3 text-gray-500">{new Date(log.created_at).toLocaleString()}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
