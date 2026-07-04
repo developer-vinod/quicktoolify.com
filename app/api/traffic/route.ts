@@ -32,18 +32,22 @@ export async function POST(request: Request) {
     const utmMedium = body.utm_medium || url.searchParams.get('utm_medium')
     const utmCampaign = body.utm_campaign || url.searchParams.get('utm_campaign')
     
-    // Log to Supabase
-    await logTrafficToSupabase({
-      path: body.path || '/',
-      referer: body.referer || request.headers.get('referer') || 'direct',
-      utm_source: utmSource,
-      utm_medium: utmMedium,
-      utm_campaign: utmCampaign,
-      user_agent: userAgent,
-      ip: ip,
-      country: country,
-      device_type: deviceType
-    })
+    // Log to Supabase - don't fail the request even if logging fails
+    try {
+      await logTrafficToSupabase({
+        path: body.path || '/',
+        referer: body.referer || request.headers.get('referer') || 'direct',
+        utm_source: utmSource,
+        utm_medium: utmMedium,
+        utm_campaign: utmCampaign,
+        user_agent: userAgent,
+        ip: ip,
+        country: country,
+        device_type: deviceType
+      })
+    } catch (logError) {
+      console.error('Traffic logging failed:', logError)
+    }
     
     return NextResponse.json({ success: true })
   } catch (err: any) {
