@@ -24,15 +24,58 @@ export default function Analytics() {
       const logTraffic = async () => {
         try {
           const url = new URL(window.location.href);
+          
+          // Get more detailed referrer info
+          let refererSource = 'direct';
+          let refererMedium = 'direct';
+          const referrer = document.referrer;
+          
+          if (referrer) {
+            try {
+              const referrerUrl = new URL(referrer);
+              const referrerHost = referrerUrl.hostname.replace('www.', '');
+              
+              // Classify referral sources
+              const socialDomains = [
+                'facebook.com', 'fb.com', 'instagram.com', 'twitter.com', 'x.com',
+                'linkedin.com', 'reddit.com', 'pinterest.com', 'youtube.com',
+                'tiktok.com', 'whatsapp.com', 'telegram.org'
+              ];
+              
+              const searchDomains = [
+                'google.com', 'bing.com', 'yahoo.com', 'duckduckgo.com',
+                'baidu.com', 'yandex.com', 'ask.com', 'aol.com'
+              ];
+              
+              if (socialDomains.some(domain => referrerHost.includes(domain))) {
+                refererSource = referrerHost;
+                refererMedium = 'social';
+              } else if (searchDomains.some(domain => referrerHost.includes(domain))) {
+                refererSource = referrerHost;
+                refererMedium = 'organic';
+              } else {
+                refererSource = referrerHost;
+                refererMedium = 'referral';
+              }
+            } catch (e) {
+              // Invalid referrer URL, default to direct
+            }
+          }
+          
           await fetch('/api/traffic', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               path: pathname,
               referer: document.referrer,
-              utm_source: url.searchParams.get('utm_source'),
-              utm_medium: url.searchParams.get('utm_medium'),
-              utm_campaign: url.searchParams.get('utm_campaign')
+              utm_source: url.searchParams.get('utm_source') || refererSource,
+              utm_medium: url.searchParams.get('utm_medium') || refererMedium,
+              utm_campaign: url.searchParams.get('utm_campaign'),
+              utm_term: url.searchParams.get('utm_term'),
+              utm_content: url.searchParams.get('utm_content'),
+              user_agent: window.navigator.userAgent,
+              screen_width: window.screen.width,
+              screen_height: window.screen.height
             })
           });
         } catch (e) {

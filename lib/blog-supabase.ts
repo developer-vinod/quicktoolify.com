@@ -155,10 +155,14 @@ export interface TrafficLog {
   utm_source?: string
   utm_medium?: string
   utm_campaign?: string
+  utm_term?: string
+  utm_content?: string
   user_agent?: string
   ip?: string
   country?: string
   device_type?: string
+  screen_width?: number
+  screen_height?: number
 }
 
 export async function logTrafficToSupabase(log: Omit<TrafficLog, 'id' | 'created_at'>): Promise<{ success: boolean; error?: string }> {
@@ -210,6 +214,9 @@ export async function getTrafficStats(days: number = 7): Promise<any> {
       byReferer: {} as Record<string, number>,
       byDevice: {} as Record<string, number>,
       byUtmSource: {} as Record<string, number>,
+      byUtmMedium: {} as Record<string, number>,
+      byUtmCampaign: {} as Record<string, number>,
+      bySourceMedium: {} as Record<string, number>,
       rawLogs: data || []
     }
     
@@ -224,6 +231,13 @@ export async function getTrafficStats(days: number = 7): Promise<any> {
       if (log.device_type) stats.byDevice[log.device_type] = (stats.byDevice[log.device_type] || 0) + 1
       // By UTM source
       if (log.utm_source) stats.byUtmSource[log.utm_source] = (stats.byUtmSource[log.utm_source] || 0) + 1
+      // By UTM medium
+      if (log.utm_medium) stats.byUtmMedium[log.utm_medium] = (stats.byUtmMedium[log.utm_medium] || 0) + 1
+      // By UTM campaign
+      if (log.utm_campaign) stats.byUtmCampaign[log.utm_campaign] = (stats.byUtmCampaign[log.utm_campaign] || 0) + 1
+      // By source/medium (combined for better clarity)
+      const sourceMedium = `${log.utm_source || 'unknown'} / ${log.utm_medium || 'unknown'}`
+      stats.bySourceMedium[sourceMedium] = (stats.bySourceMedium[sourceMedium] || 0) + 1
     })
     
     return stats

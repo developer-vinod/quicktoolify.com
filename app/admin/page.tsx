@@ -524,20 +524,69 @@ export default function AdminPage() {
                     </div>
                   </div>
                   
-                  {/* By Referer */}
+                  {/* By Source/Medium (Detailed) */}
                   <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
-                    <h3 className="font-semibold text-gray-800 mb-4">🔗 Traffic Sources (Referers)</h3>
+                    <h3 className="font-semibold text-gray-800 mb-4">📊 Source / Medium</h3>
                     <div className="space-y-2 max-h-60 overflow-y-auto">
-                      {Object.entries(trafficStats.byReferer as Record<string, number>)
+                      {Object.entries(trafficStats.bySourceMedium as Record<string, number>)
                         .sort(([,a], [,b]) => (b as number) - (a as number))
-                        .map(([referer, count]) => (
-                          <div key={referer} className="flex items-center justify-between text-sm">
-                            <span className="text-gray-700 truncate max-w-[70%]">{referer}</span>
+                        .map(([sourceMedium, count]) => (
+                          <div key={sourceMedium} className="flex items-center justify-between text-sm">
+                            <span className="text-gray-700 truncate max-w-[70%]">{sourceMedium}</span>
                             <span className="font-bold text-purple-600">{count}</span>
                           </div>
                         ))}
                     </div>
                   </div>
+                  
+                  {/* By UTM Source */}
+                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+                    <h3 className="font-semibold text-gray-800 mb-4">🎯 UTM Source</h3>
+                    <div className="space-y-2 max-h-60 overflow-y-auto">
+                      {Object.entries(trafficStats.byUtmSource as Record<string, number>)
+                        .sort(([,a], [,b]) => (b as number) - (a as number))
+                        .map(([source, count]) => (
+                          <div key={source} className="flex items-center justify-between text-sm">
+                            <span className="text-gray-700">{source}</span>
+                            <span className="font-bold text-orange-600">{count}</span>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                  
+                  {/* By UTM Medium */}
+                  {Object.keys(trafficStats.byUtmMedium as Record<string, number>).length > 0 && (
+                    <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+                      <h3 className="font-semibold text-gray-800 mb-4">📣 UTM Medium</h3>
+                      <div className="space-y-2 max-h-60 overflow-y-auto">
+                        {Object.entries(trafficStats.byUtmMedium as Record<string, number>)
+                          .sort(([,a], [,b]) => (b as number) - (a as number))
+                          .map(([medium, count]) => (
+                            <div key={medium} className="flex items-center justify-between text-sm">
+                              <span className="text-gray-700">{medium}</span>
+                              <span className="font-bold text-blue-600">{count}</span>
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* By UTM Campaign */}
+                  {Object.keys(trafficStats.byUtmCampaign as Record<string, number>).length > 0 && (
+                    <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
+                      <h3 className="font-semibold text-gray-800 mb-4">📢 UTM Campaign</h3>
+                      <div className="space-y-2 max-h-60 overflow-y-auto">
+                        {Object.entries(trafficStats.byUtmCampaign as Record<string, number>)
+                          .sort(([,a], [,b]) => (b as number) - (a as number))
+                          .map(([campaign, count]) => (
+                            <div key={campaign} className="flex items-center justify-between text-sm">
+                              <span className="text-gray-700">{campaign}</span>
+                              <span className="font-bold text-green-600">{count}</span>
+                            </div>
+                          ))}
+                      </div>
+                    </div>
+                  )}
                   
                   {/* By Device Type */}
                   <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
@@ -548,28 +597,11 @@ export default function AdminPage() {
                         .map(([device, count]) => (
                           <div key={device} className="flex items-center justify-between text-sm">
                             <span className="text-gray-700 capitalize">{device}</span>
-                            <span className="font-bold text-green-600">{count}</span>
+                            <span className="font-bold text-pink-600">{count}</span>
                           </div>
                         ))}
                     </div>
                   </div>
-                  
-                  {/* By UTM Source */}
-                  {Object.keys(trafficStats.byUtmSource as Record<string, number>).length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm md:col-span-2">
-                      <h3 className="font-semibold text-gray-800 mb-4">📈 UTM Sources</h3>
-                      <div className="space-y-2">
-                        {Object.entries(trafficStats.byUtmSource as Record<string, number>)
-                          .sort(([,a], [,b]) => (b as number) - (a as number))
-                          .map(([source, count]) => (
-                            <div key={source} className="flex items-center justify-between text-sm">
-                              <span className="text-gray-700">{source}</span>
-                              <span className="font-bold text-red-600">{count}</span>
-                            </div>
-                          ))}
-                      </div>
-                    </div>
-                  )}
                 </div>
                 
                 {/* Raw Logs */}
