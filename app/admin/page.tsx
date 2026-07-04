@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic';
+type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access';
 
 type GenerateMode = 'auto' | 'custom';
 
@@ -16,6 +16,7 @@ const TABS: [Tab, string][] = [
   ['schedule', '📅 Schedule'],
   ['blogs', '📝 All Blogs'],
   ['traffic', '📊 Traffic Stats'],
+  ['admin-access', '🔐 Admin Access Logs'],
   ['logs', '📋 Logs'],
   ['404', '🔍 404 Errors'],
 ];
@@ -53,6 +54,10 @@ export default function AdminPage() {
   const [trafficLogs, setTrafficLogs] = useState<any[]>([]);
   const [trafficLoading, setTrafficLoading] = useState(false);
   const [trafficDays, setTrafficDays] = useState(7);
+  
+  // Admin Access Logs tab
+  const [adminAccessLogs, setAdminAccessLogs] = useState<any[]>([]);
+  const [adminAccessLoading, setAdminAccessLoading] = useState(false);
 
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
@@ -139,6 +144,14 @@ export default function AdminPage() {
     if (data.logs) setTrafficLogs(data.logs);
     setTrafficLoading(false);
   }
+  
+  async function loadAdminAccessLogs() {
+    setAdminAccessLoading(true);
+    const res = await fetch('/api/admin/access-logs');
+    const data = await res.json();
+    if (data.logs) setAdminAccessLogs(data.logs);
+    setAdminAccessLoading(false);
+  }
 
   useEffect(() => {
     if (blogs.length === 0) loadBlogs();
@@ -147,6 +160,7 @@ export default function AdminPage() {
     if (activeTab === '404') load404Logs();
     if (activeTab === 'traffic') loadTraffic();
     if (activeTab === 'schedule') loadSchedule();
+    if (activeTab === 'admin-access') loadAdminAccessLogs();
     if (activeTab === 'catchup') setCatchupResult([]);
   }, [activeTab, trafficDays]);
 
@@ -585,6 +599,65 @@ export default function AdminPage() {
                       </tbody>
                     </table>
                   </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+        
+        {/* Admin Access Logs Tab */}
+        {activeTab === 'admin-access' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold text-gray-800">🔐 Admin Access Logs</h2>
+              <button 
+                onClick={loadAdminAccessLogs}
+                className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-sm font-medium transition">
+                Refresh
+              </button>
+            </div>
+            
+            {adminAccessLoading ? (
+              <div className="text-center py-12 text-gray-500">Loading...</div>
+            ) : (
+              <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                <div className="max-h-[500px] overflow-y-auto">
+                  <table className="w-full text-xs">
+                    <thead className="bg-gray-50 sticky top-0">
+                      <tr>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Time</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">IP</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Country</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Device</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Referer</th>
+                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Success</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {adminAccessLogs.length === 0 ? (
+                        <tr>
+                          <td colSpan={6} className="px-4 py-12 text-center text-gray-500">No admin access attempts yet</td>
+                        </tr>
+                      ) : (
+                        adminAccessLogs.map((log, i) => (
+                          <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                            <td className="px-4 py-3 text-gray-600">{new Date(log.created_at).toLocaleString()}</td>
+                            <td className="px-4 py-3 font-mono text-gray-700">{log.ip || '-'}</td>
+                            <td className="px-4 py-3 text-gray-600">{log.country || '-'}</td>
+                            <td className="px-4 py-3 text-gray-500 truncate max-w-[150px]" title={log.user_agent}>
+                              {log.user_agent?.slice(0, 50) || '-'}{log.user_agent?.length > 50 ? '...' : ''}
+                            </td>
+                            <td className="px-4 py-3 text-gray-500 truncate max-w-[200px]">{log.referer || '-'}</td>
+                            <td className="px-4 py-3">
+                              <span className={`px-2 py-1 rounded-full text-xs font-bold ${log.success ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                {log.success ? '✅ Yes' : '❌ No'}
+                              </span>
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
                 </div>
               </div>
             )}

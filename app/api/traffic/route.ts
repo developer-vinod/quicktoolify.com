@@ -4,6 +4,12 @@ import { logTrafficToSupabase } from '@/lib/blog-supabase'
 export async function POST(request: Request) {
   try {
     const body = await request.json()
+    const path = body.path || '/'
+
+    // Skip logging admin pages
+    if (path.startsWith('/admin')) {
+      return NextResponse.json({ success: true, skipped: 'admin path' })
+    }
     
     // Get client IP from headers
     const ip = request.headers.get('x-forwarded-for')?.split(',')[0] || 
@@ -35,11 +41,11 @@ export async function POST(request: Request) {
     // Log to Supabase - don't fail the request even if logging fails
     try {
       await logTrafficToSupabase({
-        path: body.path || '/',
+        path: path,
         referer: body.referer || request.headers.get('referer') || 'direct',
         utm_source: utmSource,
-        utm_medium: utmMedium,
-        utm_campaign: utmCampaign,
+        utm_medium: utmCampaign,
+        utm_campaign: utmMedium,
         user_agent: userAgent,
         ip: ip,
         country: country,
