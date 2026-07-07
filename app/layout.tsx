@@ -294,12 +294,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />
 
-        {/* Monetag Multitag - Automatic Ad Placement (Pretty tag zone 257119) */}
+        {/* ── Monetag Multitag — inline bootstrap (required for installation verification) ── */}
+        {/* Step 1: inline self-invoking loader (must be in <head>) */}
         <script
-          async
-          data-cfasync="false"
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="257119"
+          dangerouslySetInnerHTML={{
+            __html: `(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('quge5.com',257119,document.createElement('script'))`,
+          }}
         />
       </head>
       <body>
