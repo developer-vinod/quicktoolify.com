@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import { SmartNativeBanner } from './SmartAdSlots';
 
 const categories = [
   { name: 'AI Writer Tools',    sub: 'Write, rewrite & generate content with AI.',          count: '15+', color: '#ef4444', bg: '#fee2e2', slug: 'ai-writer-tools',    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
@@ -40,11 +39,6 @@ export default function Sections2() {
 
   return (
     <>
-      {/* ═══════════════════════════════════════
-          NATIVE BANNER BEFORE PRICING
-      ═══════════════════════════════════════ */}
-      <SmartNativeBanner label="before-pricing" />
-
       {/* ═══════════════════════════════════════
           PRICING DARK BANNER
       ═══════════════════════════════════════ */}
@@ -102,11 +96,6 @@ export default function Sections2() {
       </section>
 
       {/* ═══════════════════════════════════════
-          NATIVE BANNER AFTER PRICING
-      ═══════════════════════════════════════ */}
-      <SmartNativeBanner label="after-pricing" />
-
-      {/* ═══════════════════════════════════════
           CATEGORIES GRID
       ═══════════════════════════════════════ */}
       <section className="cats-section">
@@ -116,10 +105,6 @@ export default function Sections2() {
           </h2>
           <p className="cats-sub">Powerful AI tools for every need. All 100% free forever — no signup, no watermark.</p>
           
-          {/* Auto-refreshing ad container - refreshes every 2 seconds for impression tracking */}
-          <div className="ad-refresh-wrapper" style={{ width: '100%', margin: '2rem 0', padding: '1rem', border: '1px solid #e5e7eb', borderRadius: '0.5rem' }}>
-            <div id="container-62a04801372140a106e46c78da1dbbcd"></div>
-          </div>
           <div className="cats-grid">
             {categories.map((cat, i) => (
               <>
@@ -136,11 +121,8 @@ export default function Sections2() {
                     Explore Tools →
                   </a>
                 </div>
-                {/* Insert Native Banner after every 6 categories (high engagement spot!) */}
                 {(i + 1) % 6 === 0 && i !== categories.length - 1 && (
-                  <div className="cat-grid-ad-wrapper" style={{ gridColumn: '1 / -1', width: '100%' }}>
-                    <SmartNativeBanner label={`cat-grid-after-${i + 1}`} />
-                  </div>
+                  <div key={`gap-${i}`} style={{ gridColumn: '1 / -1' }} />
                 )}
               </>
             ))}
@@ -166,11 +148,6 @@ export default function Sections2() {
           </div>
         </div>
       </section>
-
-      {/* ═══════════════════════════════════════
-          NATIVE BANNER AFTER CATEGORIES
-      ═══════════════════════════════════════ */}
-      <SmartNativeBanner label="after-categories" />
 
       {/* ═══════════════════════════════════════
           WHAT CAN YOU DO
@@ -222,11 +199,6 @@ export default function Sections2() {
       </section>
 
       {/* ═══════════════════════════════════════
-          NATIVE BANNER AFTER WCD
-      ═══════════════════════════════════════ */}
-      <SmartNativeBanner label="after-wcd" />
-
-      {/* ═══════════════════════════════════════
           FAQ
       ═══════════════════════════════════════ */}
       <section className="faq-section">
@@ -255,16 +227,6 @@ export default function Sections2() {
           </div>
         </div>
       </section>
-
-      {/* ═══════════════════════════════════════
-          NATIVE BANNER AFTER FAQ
-      ═══════════════════════════════════════ */}
-      <SmartNativeBanner label="after-faq" />
-
-      {/* ═══════════════════════════════════════
-          NATIVE BANNER BEFORE CTA
-      ═══════════════════════════════════════ */}
-      <SmartNativeBanner label="before-cta" />
 
       {/* ═══════════════════════════════════════
           CTA DARK BANNER

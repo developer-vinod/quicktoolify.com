@@ -219,15 +219,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304369/apple-touch-icon_chwywa.png" />
         <link rel="manifest" href="/manifest.json" />
 
-        {/* ── Performance: preconnect to ad servers ── */}
-        <link rel="preconnect" href="https://verticallysaturate.com" />
-        <link rel="preconnect" href="https://n6wxm.com" />
-        <link rel="preconnect" href="https://nap5k.com" />
+        {/* ── Performance: preconnect to key servers ── */}
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://api.cloudinary.com" />
-        <link rel="dns-prefetch" href="https://verticallysaturate.com" />
-        <link rel="dns-prefetch" href="https://n6wxm.com" />
-        <link rel="dns-prefetch" href="https://nap5k.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         {/* Search engine crawl hints */}
         <link rel="dns-prefetch" href="https://www.google.com" />
@@ -299,6 +293,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />
+
+        {/* Monetag Multitag - Automatic Ad Placement */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('5gvci.com',11250903,document.createElement('script'))
+            `.trim()
+          }}
+        />
       </head>
       <body>
         <Analytics />

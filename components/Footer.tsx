@@ -1,16 +1,12 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import PreFooterAd from '@/components/PreFooterAd';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
 
   return (
     <>
-      {/* ── PRE-FOOTER AD ── */}
-      <PreFooterAd />
-
       {/* ── CTA BANNER ── */}
       <div className="ft-cta-wrap">
         <div className="container ft-cta-inner">

@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Sections from '../components/Sections'
 import Sections2 from '../components/Sections2'
-import { SmartNativeBanner, SmartVignette, SmartInPagePush } from '../components/SmartAdSlots';
 
 const SITE = 'https://www.quicktoolify.com';
 
@@ -172,47 +171,11 @@ export default function HomePage() {
         {/* 1. Hero */}
         <Hero />
 
-        {/* After Hero   —   Native Banner 1 */}
-      <SmartNativeBanner label="after-hero-native" />
-      
-      {/* After Hero   —   Vignette Banner 1 (Monetag) */}
-      <SmartVignette label="after-hero" />
-
-      {/* Native Banner 2 */}
-      <SmartNativeBanner label="native-2" />
-
-      {/* In-Page Push Ad (Monetag) */}
-      <div style={{margin: '1rem 0'}}><SmartInPagePush /></div>
-
         {/* 2. Sections (comparison, how it works, why, all-in-one) */}
         <Sections />
 
-        {/* Native Banner 3 */}
-        <SmartNativeBanner label="native-3" />
-
-        {/* Between Sections   –   Native Banner 4 */}
-        <SmartNativeBanner label="mid-1" />
-
-        {/* Vignette Banner 2 */}
-        <SmartVignette label="mid-vignette" />
-
-        {/* Native Banner 4 */}
-        <SmartNativeBanner label="native-4" />
-
         {/* 3. Sections2 (pricing, categories, what can you do, faq, cta) */}
         <Sections2 />
-
-        {/* Native Banner 5 */}
-        <SmartNativeBanner label="native-5" />
-
-        {/* Native Banner 6 */}
-        <SmartNativeBanner label="native-6" />
-
-        {/* Bottom   –   Vignette Banner 3 */}
-        <SmartVignette label="bottom" />
-
-        {/* Native Banner 7 (Bottom of Page) */}
-        <SmartNativeBanner label="native-bottom" />
       </main>
     </>
   );

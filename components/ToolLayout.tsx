@@ -1,8 +1,6 @@
 import Link from 'next/link'
 import { categories } from '@/lib/categories'
 import ToolTrustBar from '@/components/ToolTrustBar'
-import StickySkyscraper from '@/components/StickySkyscraper'
-import SidebarFixedAd from '@/components/SidebarFixedAd'
 
 interface ToolLayoutProps {
   children: React.ReactNode
@@ -119,15 +117,10 @@ const catIcons: Record<string, React.ReactNode> = {
 export default function ToolLayout({ children, activeCategorySlug }: ToolLayoutProps) {
   return (
     <div className="tool-page-wrapper">
-      {/* Sticky 160×600 skyscraper — right side, only on wide screens */}
-      <StickySkyscraper />
       <div className="container tool-page-container">
 
         {/* ── LEFT SIDEBAR ── */}
         <aside className="tool-sidebar">
-
-          {/* Fixed 300x250 Ad — above category list */}
-          <SidebarFixedAd />
 
           {/* Category list */}
           <div className="sidebar-section">

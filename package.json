@@ -19,6 +19,7 @@
     "publish-blog": "node scripts/publish-blog-to-main.mjs"
   },
   "dependencies": {
+    "@google/generative-ai": "^0.21.0",
     "@imgly/background-removal": "^1.7.0",
     "@next/bundle-analyzer": "^14.2.5",
     "@sentry/nextjs": "^7.108.0",
@@ -26,9 +27,9 @@
     "@vercel/analytics": "^1.2.2",
     "cloudinary": "^2.10.0",
     "docx": "^9.7.1",
+    "google-trends-api": "^4.9.2",
     "gray-matter": "^4.0.3",
     "groq-sdk": "^1.2.1",
-    "@google/generative-ai": "^0.21.0",
     "lucide-react": "^1.20.0",
     "next": "^14.2.5",
     "next-seo": "^6.6.0",

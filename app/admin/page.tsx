@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access';
+type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access' | 'trending-content';
 
 type GenerateMode = 'auto' | 'custom';
 
@@ -16,6 +16,7 @@ const TABS: [Tab, string][] = [
   ['schedule', '📅 Schedule'],
   ['blogs', '📝 All Blogs'],
   ['traffic', '📊 Traffic Stats'],
+  ['trending-content', '📈 Trending Content'],
   ['admin-access', '🔐 Admin Access Logs'],
   ['logs', '📋 Logs'],
   ['404', '🔍 404 Errors'],
@@ -58,6 +59,12 @@ export default function AdminPage() {
   // Admin Access Logs tab
   const [adminAccessLogs, setAdminAccessLogs] = useState<any[]>([]);
   const [adminAccessLoading, setAdminAccessLoading] = useState(false);
+
+  // Trending Content tab
+  const [trendingQueries, setTrendingQueries] = useState<any[]>([]);
+  const [trendingLoading, setTrendingLoading] = useState(false);
+  const [trendingCountry, setTrendingCountry] = useState('US');
+  const [trendingDays, setTrendingDays] = useState(7);
 
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
@@ -153,6 +160,34 @@ export default function AdminPage() {
     setAdminAccessLoading(false);
   }
 
+  async function loadTrendingQueries() {
+    setTrendingLoading(true);
+    try {
+      const res = await fetch(`/api/admin/trending?days=${trendingDays}&country=${trendingCountry}`);
+      const data = await res.json();
+      if (data.success) setTrendingQueries(data.trends || []);
+    } catch (error) {
+      console.error('Error loading trends:', error);
+    }
+    setTrendingLoading(false);
+  }
+
+  async function refreshTrendingQueries() {
+    setTrendingLoading(true);
+    try {
+      const res = await fetch('/api/admin/trending', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ country: trendingCountry, autoGenerate: false })
+      });
+      const data = await res.json();
+      if (data.success) setTrendingQueries(data.trends || []);
+    } catch (error) {
+      console.error('Error refreshing trends:', error);
+    }
+    setTrendingLoading(false);
+  }
+
   useEffect(() => {
     if (blogs.length === 0) loadBlogs();
     if (activeTab === 'blogs') loadBlogs();
@@ -161,8 +196,9 @@ export default function AdminPage() {
     if (activeTab === 'traffic') loadTraffic();
     if (activeTab === 'schedule') loadSchedule();
     if (activeTab === 'admin-access') loadAdminAccessLogs();
+    if (activeTab === 'trending-content') loadTrendingQueries();
     if (activeTab === 'catchup') setCatchupResult([]);
-  }, [activeTab, trafficDays]);
+  }, [activeTab, trafficDays, trendingCountry, trendingDays]);
 
   // ── Main admin ──────────────────────────────────────────────────────────────
   return (
@@ -684,6 +720,119 @@ export default function AdminPage() {
                               <span className={`px-2 py-1 rounded-full text-xs font-bold ${log.success ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
                                 {log.success ? '✅ Yes' : '❌ No'}
                               </span>
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Trending Content Tab */}
+        {activeTab === 'trending-content' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between gap-4 flex-wrap">
+              <h2 className="text-lg font-bold text-gray-800">📈 Trending Content & Queries</h2>
+              <div className="flex items-center gap-3">
+                <select 
+                  value={trendingCountry} 
+                  onChange={(e) => setTrendingCountry(e.target.value)}
+                  className="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                  <option value="US">United States (US)</option>
+                  <option value="GB">United Kingdom (UK)</option>
+                  <option value="CA">Canada (CA)</option>
+                  <option value="AU">Australia (AU)</option>
+                  <option value="IN">India (IN)</option>
+                </select>
+                <select 
+                  value={trendingDays} 
+                  onChange={(e) => setTrendingDays(parseInt(e.target.value))}
+                  className="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                  <option value={1}>Last 24 Hours</option>
+                  <option value={7}>Last 7 Days</option>
+                  <option value={30}>Last 30 Days</option>
+                </select>
+                <button 
+                  onClick={refreshTrendingQueries}
+                  className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm font-medium transition flex items-center gap-2">
+                  {trendingLoading && (
+                    <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                  )}
+                  Refresh Trends
+                </button>
+              </div>
+            </div>
+            
+            {trendingLoading ? (
+              <div className="text-center py-12 text-gray-500">Loading trending queries...</div>
+            ) : (
+              <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+                <div className="max-h-[600px] overflow-y-auto">
+                  <table className="w-full text-sm">
+                    <thead className="bg-gray-50 sticky top-0">
+                      <tr>
+                        <th className="text-left px-6 py-4 font-semibold text-gray-800">#</th>
+                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Query</th>
+                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Score</th>
+                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Category</th>
+                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Trend Type</th>
+                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {trendingQueries.length === 0 ? (
+                        <tr>
+                          <td colSpan={6} className="px-6 py-16 text-center text-gray-500">
+                            <p className="text-lg mb-4">No trending queries yet</p>
+                            <button 
+                              onClick={refreshTrendingQueries}
+                              className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-medium transition">
+                              Fetch Trending Queries Now
+                            </button>
+                          </td>
+                        </tr>
+                      ) : (
+                        trendingQueries.map((trend, i) => (
+                          <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                            <td className="px-6 py-4 font-bold text-gray-600">{i + 1}</td>
+                            <td className="px-6 py-4 font-semibold text-gray-800">{trend.query}</td>
+                            <td className="px-6 py-4">
+                              <div className="flex items-center gap-2">
+                                <span className="font-bold text-orange-600">{trend.score}</span>
+                                <div className="w-32 bg-gray-200 rounded-full h-2">
+                                  <div 
+                                    className="bg-gradient-to-r from-orange-400 to-orange-600 h-2 rounded-full" 
+                                    style={{ width: `${Math.min(trend.score, 100)}%` }}
+                                  ></div>
+                                </div>
+                              </div>
+                            </td>
+                            <td className="px-6 py-4">
+                              <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
+                                {trend.category}
+                              </span>
+                            </td>
+                            <td className="px-6 py-4">
+                              <span className={`px-3 py-1 rounded-full text-xs font-bold ${trend.trendType === 'rising' ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700'}`}>
+                                {trend.trendType === 'rising' ? '📈 Rising' : '⭐ Top'}
+                              </span>
+                            </td>
+                            <td className="px-6 py-4">
+                              <div className="flex items-center gap-2">
+                                <button className="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded text-xs font-semibold transition">
+                                  Generate Meta
+                                </button>
+                                <button className="px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded text-xs font-semibold transition">
+                                  Create Page
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         ))
