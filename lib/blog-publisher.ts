@@ -310,6 +310,56 @@ export async function publishToTwitter(post: BlogPost): Promise<PublishResult> {
   }
 }
 
+// ─── Vocal.media ────────────────────────────────────────────────────────────
+// NOTE: vocal.media does not have a public API — auto-posting not supported.
+// Marked as skipped with a clear message.
+export async function publishToVocal(post: BlogPost): Promise<PublishResult> {
+  const platform = 'Vocal.media'
+  // vocal.media has no public REST API for programmatic posting
+  return { platform, success: false, error: 'No public API — manual post required at vocal.media/new' }
+}
+
+// ─── Substack ────────────────────────────────────────────────────────────────
+
+export async function publishToSubstack(post: BlogPost): Promise<PublishResult> {
+  const platform = 'Substack'
+  if (!process.env.SUBSTACK_PUBLICATION_URL || !process.env.SUBSTACK_API_KEY) {
+    return { platform, success: false, error: 'Not configured' }
+  }
+  try {
+    // Substack Draft API (undocumented but functional)
+    const subdomain = process.env.SUBSTACK_PUBLICATION_URL.replace(/https?:\/\//, '').replace(/\.substack\.com.*/, '')
+    const htmlContent = mdToHtml(
+      `${post.content}\n\n---\n📖 [Full article on QuickToolify Blog](${SITE}/blog/${post.slug})\n🛠️ [Try 240+ Free Tools — No Signup](${SITE}/tools)`
+    )
+    const res = await fetch(`https://${subdomain}.substack.com/api/v1/posts`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Cookie: `substack.sid=${process.env.SUBSTACK_API_KEY}`,
+      },
+      body: JSON.stringify({
+        draft_title: post.title,
+        draft_body: JSON.stringify({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: htmlContent }] }] }),
+        draft_subtitle: post.excerpt,
+        section_chosen: false,
+        audience: 'everyone',
+      }),
+    })
+    if (!res.ok) throw new Error(`Substack: ${res.status}`)
+    return { platform, success: true, url: `https://${subdomain}.substack.com` }
+  } catch (err) {
+    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
+  }
+}
+
+// ─── HubPages ────────────────────────────────────────────────────────────────
+// NOTE: hubpages.com does not provide a public API for programmatic posting.
+export async function publishToHubPages(post: BlogPost): Promise<PublishResult> {
+  const platform = 'HubPages'
+  return { platform, success: false, error: 'No public API — manual post required at hubpages.com/hub/new' }
+}
+
 // ─── Medium ─────────────────────────────────────────────────────────────────
 
 export async function publishToMedium(post: BlogPost): Promise<PublishResult> {
@@ -356,11 +406,14 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     publishToBlogger(post),
     publishToWordPress(post),
     publishToLinkedIn(post),
-    publishToTelegram(post),
     publishToDevTo(post),
     publishToHashnode(post),
     publishToTwitter(post),
     publishToMedium(post),
+    publishToSubstack(post),
+    // vocal.media & HubPages: no public API — listed for awareness only
+    publishToVocal(post),
+    publishToHubPages(post),
   ])
   return settled.map(r =>
     r.status === 'fulfilled' ? r.value : { platform: 'Unknown', success: false, error: String(r.reason) }
