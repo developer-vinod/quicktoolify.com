@@ -16,7 +16,8 @@
     "test-groq": "node scripts/test-groq.mjs",
     "daily-blog": "node scripts/schedule-daily-blog-qt.mjs",
     "list-topics": "node scripts/list-blog-topics.mjs",
-    "publish-blog": "node scripts/publish-blog-to-main.mjs"
+    "publish-blog": "node scripts/publish-blog-to-main.mjs",
+    "auto-optimize": "node scripts/auto-optimize-cron.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
