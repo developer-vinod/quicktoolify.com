@@ -1,4 +1,3 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
 import { saveBlogToSupabase } from './blog-supabase';
 
 function writeLog(level: 'INFO' | 'WARN' | 'ERROR' | 'SUCCESS', module: string, message: string, extra?: unknown) {
@@ -7,22 +6,81 @@ function writeLog(level: 'INFO' | 'WARN' | 'ERROR' | 'SUCCESS', module: string, 
   else console.log(prefix);
 }
 
-function getGeminiClient() {
-  // Rotate through all 30 Google API keys to avoid rate limits
-  const keys: string[] = [];
-  for (let i = 1; i <= 30; i++) {
-    const key = process.env[`GOOGLE_API_KEY_${i}`];
-    if (key) keys.push(key);
+async function callAI(prompt: string): Promise<string> {
+  // Priority 1: Groq (fastest, free)
+  const groqKey = process.env.GROQ_API_KEY || process.env.NEXT_PUBLIC_GROQ_API_KEY
+  if (groqKey) {
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${groqKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'llama-3.3-70b-versatile',
+          messages: [
+            { role: 'system', content: 'You are an expert SEO content writer for QuickToolify.com. Always respond with valid JSON only.' },
+            { role: 'user', content: prompt },
+          ],
+          temperature: 0.7,
+          max_tokens: 4096,
+          response_format: { type: 'json_object' },
+        }),
+      })
+      if (res.ok) {
+        const data = await res.json() as { choices?: Array<{ message?: { content?: string } }> }
+        const content = data.choices?.[0]?.message?.content
+        if (content) { writeLog('SUCCESS', 'BlogGenerator', 'Generated via Groq'); return content }
+      }
+    } catch (e) { writeLog('WARN', 'BlogGenerator', `Groq failed: ${e}`) }
   }
-  // Also check dedicated Gemini key
-  const geminiKey = process.env.GOOGLE_GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
-  if (geminiKey) keys.unshift(geminiKey);
 
-  if (keys.length === 0) throw new Error('No Google API keys configured');
+  // Priority 2: Google Gemini via AI SDK
+  const geminiKey = process.env.GOOGLE_GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY
+  if (geminiKey) {
+    try {
+      const { GoogleGenerativeAI } = await import('@google/generative-ai')
+      const genAI = new GoogleGenerativeAI(geminiKey)
+      const model = genAI.getGenerativeModel({
+        model: 'gemini-1.5-flash',
+        generationConfig: { temperature: 0.7, maxOutputTokens: 4096, responseMimeType: 'application/json' },
+      })
+      const result = await model.generateContent(prompt)
+      const content = result.response.text()
+      if (content) { writeLog('SUCCESS', 'BlogGenerator', 'Generated via Gemini'); return content }
+    } catch (e) { writeLog('WARN', 'BlogGenerator', `Gemini failed: ${e}`) }
+  }
 
-  // Pick a random key to distribute load
-  const apiKey = keys[Math.floor(Math.random() * keys.length)];
-  return new GoogleGenerativeAI(apiKey);
+  // Priority 3: OpenRouter (Gemini Flash via proxy)
+  const orKey = process.env.OPENROUTER_API_KEY
+  if (orKey) {
+    try {
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${orKey}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://www.quicktoolify.com',
+          'X-Title': 'QuickToolify Blog Generator',
+        },
+        body: JSON.stringify({
+          model: 'google/gemini-flash-1.5',
+          messages: [
+            { role: 'system', content: 'You are an expert SEO content writer for QuickToolify.com. Always respond with valid JSON only.' },
+            { role: 'user', content: prompt },
+          ],
+          temperature: 0.7,
+          max_tokens: 4096,
+          response_format: { type: 'json_object' },
+        }),
+      })
+      if (res.ok) {
+        const data = await res.json() as { choices?: Array<{ message?: { content?: string } }> }
+        const content = data.choices?.[0]?.message?.content
+        if (content) { writeLog('SUCCESS', 'BlogGenerator', 'Generated via OpenRouter'); return content }
+      }
+    } catch (e) { writeLog('WARN', 'BlogGenerator', `OpenRouter failed: ${e}`) }
+  }
+
+  throw new Error('All AI providers failed — check API keys in Vercel env vars')
 }
 
 export interface BlogPost {
@@ -180,18 +238,7 @@ OUTPUT FORMAT — OUTPUT ONLY VALID JSON, NO OTHER TEXT:
 The "content" field = full markdown blog post (1500+ words).
 The "excerpt" = 2 engaging sentences about the topic (under 160 chars total).`;
 
-  const genAI = getGeminiClient();
-  const model = genAI.getGenerativeModel({
-    model: 'gemini-1.5-flash',
-    generationConfig: {
-      temperature: 0.7,
-      maxOutputTokens: 4096,
-      responseMimeType: 'application/json',
-    },
-  });
-
-  const result = await model.generateContent(prompt);
-  const raw = result.response.text();
+  const raw = await callAI(prompt)
 
   writeLog('INFO', 'BlogGenerator', 'Gemini response received', { length: raw.length });
 
