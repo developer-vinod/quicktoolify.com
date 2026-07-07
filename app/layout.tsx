@@ -294,13 +294,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />
 
-        {/* Monetag Multitag - Automatic Ad Placement */}
+        {/* Monetag Multitag - Automatic Ad Placement (Pretty tag zone 257119) */}
         <script
-          dangerouslySetInnerHTML={{
-            __html: `
-(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('5gvci.com',11250903,document.createElement('script'))
-            `.trim()
-          }}
+          async
+          data-cfasync="false"
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="257119"
         />
       </head>
       <body>
