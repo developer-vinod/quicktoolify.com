@@ -8,7 +8,20 @@ function writeLog(level: 'INFO' | 'WARN' | 'ERROR' | 'SUCCESS', module: string, 
 }
 
 function getGeminiClient() {
-  const apiKey = process.env.GOOGLE_GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY || '';
+  // Rotate through all 30 Google API keys to avoid rate limits
+  const keys: string[] = [];
+  for (let i = 1; i <= 30; i++) {
+    const key = process.env[`GOOGLE_API_KEY_${i}`];
+    if (key) keys.push(key);
+  }
+  // Also check dedicated Gemini key
+  const geminiKey = process.env.GOOGLE_GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
+  if (geminiKey) keys.unshift(geminiKey);
+
+  if (keys.length === 0) throw new Error('No Google API keys configured');
+
+  // Pick a random key to distribute load
+  const apiKey = keys[Math.floor(Math.random() * keys.length)];
   return new GoogleGenerativeAI(apiKey);
 }
 
