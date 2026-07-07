@@ -30,9 +30,9 @@ async function getBloggerToken(): Promise<string> {
 function mdToHtml(md: string): string {
   return md
     .replace(/\|(.+)\|\n\|[-| :]+\|\n((?:\|.+\|\n?)*)/gm, (_: string, header: string, rows: string) => {
-      const ths = header.split('|').filter((c: string) => c.trim()).map((c: string) => `<th style="padding:8px 12px;border:1px solid #ddd;background:#f0f4ff;font-weight:bold;">${c.trim()}</th>`).join('')
+      const ths = header.split('|').filter((col: string) => col.trim()).map((col: string) => `<th style="padding:8px 12px;border:1px solid #ddd;background:#f0f4ff;font-weight:bold;">${col.trim()}</th>`).join('')
       const trs = rows.trim().split('\n').map((row: string) => {
-        const tds = row.split('|').filter((c: string) => c.trim()).map((c: string) => `<td style="padding:8px 12px;border:1px solid #ddd;">${c.trim()}</td>`).join('')
+        const tds = row.split('|').filter((col: string) => col.trim()).map((col: string) => `<td style="padding:8px 12px;border:1px solid #ddd;">${col.trim()}</td>`).join('')
         return `<tr>${tds}</tr>`
       }).join('')
       return `<table style="width:100%;border-collapse:collapse;margin:16px 0;"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`
