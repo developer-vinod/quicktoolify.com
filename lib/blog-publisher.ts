@@ -178,6 +178,101 @@ export async function publishToLinkedIn(post: BlogPost): Promise<PublishResult> 
 // ─── Telegram — REMOVED (not in publishToAll) ───────────────────────────────
 // ─── Medium — REMOVED (API now requires paid plan) ───────────────────────────
 
+// ─── Telegram ────────────────────────────────────────────────────────────────
+
+export async function publishToTelegram(post: BlogPost): Promise<PublishResult> {
+  const platform = 'Telegram'
+  if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHANNEL_ID) {
+    return { platform, success: false, error: 'Not configured' }
+  }
+  try {
+    const text = `🛠️ *${post.title}*\n\n${post.excerpt}\n\n${(post.tags || []).slice(0, 5).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')}\n\n📖 [Read Article](${SITE}/blog/${post.slug})\n🚀 [Try Free Tools](${SITE})`
+    const res = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: process.env.TELEGRAM_CHANNEL_ID,
+        text, parse_mode: 'Markdown', disable_web_page_preview: false,
+      }),
+    })
+    const data = await res.json() as { ok: boolean; description?: string }
+    if (!data.ok) throw new Error(data.description || 'Telegram error')
+    return { platform, success: true }
+  } catch (err) {
+    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
+  }
+}
+
+// ─── Mastodon ────────────────────────────────────────────────────────────────
+
+export async function publishToMastodon(post: BlogPost): Promise<PublishResult> {
+  const platform = 'Mastodon'
+  if (!process.env.MASTODON_ACCESS_TOKEN || !process.env.MASTODON_INSTANCE) {
+    return { platform, success: false, error: 'Not configured' }
+  }
+  try {
+    const hashtags = (post.tags || []).slice(0, 4).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')
+    const status = `🛠️ ${post.title}\n\n${post.excerpt.slice(0, 200)}...\n\n${hashtags}\n\n🔗 ${SITE}/blog/${post.slug}`
+    const res = await fetch(`${process.env.MASTODON_INSTANCE}/api/v1/statuses`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.MASTODON_ACCESS_TOKEN}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ status, visibility: 'public' }),
+    })
+    const data = await res.json() as { url?: string; error?: string }
+    if (!res.ok) throw new Error(data.error || 'Mastodon error')
+    return { platform, success: true, url: data.url }
+  } catch (err) {
+    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
+  }
+}
+
+// ─── Bluesky ────────────────────────────────────────────────────────────────
+
+export async function publishToBluesky(post: BlogPost): Promise<PublishResult> {
+  const platform = 'Bluesky'
+  if (!process.env.BLUESKY_IDENTIFIER || !process.env.BLUESKY_APP_PASSWORD) {
+    return { platform, success: false, error: 'Not configured' }
+  }
+  try {
+    // Get auth session
+    const authRes = await fetch('https://bsky.social/xrpc/com.atproto.server.createSession', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        identifier: process.env.BLUESKY_IDENTIFIER,
+        password: process.env.BLUESKY_APP_PASSWORD,
+      }),
+    })
+    const auth = await authRes.json() as { accessJwt?: string; did?: string; error?: string }
+    if (!auth.accessJwt) throw new Error(auth.error || 'Bluesky auth failed')
+
+    const text = `🛠️ ${post.title}\n\n${post.excerpt.slice(0, 180)}...\n\n${SITE}/blog/${post.slug}`
+    const postRes = await fetch('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${auth.accessJwt}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        repo: auth.did,
+        collection: 'app.bsky.feed.post',
+        record: {
+          text,
+          $type: 'app.bsky.feed.post',
+          createdAt: new Date().toISOString(),
+        },
+      }),
+    })
+    if (!postRes.ok) throw new Error(`Bluesky post failed: ${postRes.status}`)
+    return { platform, success: true, url: `https://bsky.app` }
+  } catch (err) {
+    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
+  }
+}
+
 // ─── Dev.to ──────────────────────────────────────────────────────────────────
 
 export async function publishToDevTo(post: BlogPost): Promise<PublishResult> {
@@ -387,6 +482,9 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     publishToTwitter(post),
     publishToSubstack(post),
     publishToTumblr(post),
+    publishToTelegram(post),
+    publishToMastodon(post),
+    publishToBluesky(post),
     publishToVocal(post),
     publishToHubPages(post),
   ])
