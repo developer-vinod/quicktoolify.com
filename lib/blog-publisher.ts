@@ -229,40 +229,76 @@ export async function publishToDevTo(post: BlogPost): Promise<PublishResult> {
   }
 }
 
-// ─── Hashnode ───────────────────────────────────────────────────────────────
+// ─── Tumblr ──────────────────────────────────────────────────────────────────
 
-export async function publishToHashnode(post: BlogPost): Promise<PublishResult> {
-  const platform = 'Hashnode'
-  if (!process.env.HASHNODE_API_KEY || !process.env.HASHNODE_PUBLICATION_ID) {
+export async function publishToTumblr(post: BlogPost): Promise<PublishResult> {
+  const platform = 'Tumblr'
+  const consumerKey = process.env.TUMBLR_CONSUMER_KEY
+  const consumerSecret = process.env.TUMBLR_CONSUMER_SECRET
+  const accessToken = process.env.TUMBLR_ACCESS_TOKEN
+  const accessSecret = process.env.TUMBLR_ACCESS_SECRET
+  const blogName = process.env.TUMBLR_BLOG_NAME
+
+  if (!consumerKey || !consumerSecret || !accessToken || !accessSecret || !blogName) {
     return { platform, success: false, error: 'Not configured' }
   }
+
   try {
-    const mutation = `
-      mutation PublishPost($input: PublishPostInput!) {
-        publishPost(input: $input) {
-          post { url }
-        }
-      }`
-    const res = await fetch('https://gql.hashnode.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: process.env.HASHNODE_API_KEY },
-      body: JSON.stringify({
-        query: mutation,
-        variables: {
-          input: {
-            title: post.title,
-            subtitle: post.excerpt,
-            publicationId: process.env.HASHNODE_PUBLICATION_ID,
-            contentMarkdown: `${post.content}\n\n---\n📖 [Full article](${SITE}/blog/${post.slug}) | 🛠️ [QuickToolify — 240+ Free Tools](${SITE})`,
-            tags: (post.tags || []).slice(0, 5).map(t => ({ name: t, slug: t.toLowerCase().replace(/\s+/g, '-') })),
-            canonicalUrl: `${SITE}/blog/${post.slug}`,
-          },
-        },
-      }),
+    const crypto = await import('crypto')
+
+    const url = `https://api.tumblr.com/v2/blog/${blogName}/post`
+    const ts = Math.floor(Date.now() / 1000).toString()
+    const nonce = crypto.randomBytes(16).toString('hex')
+
+    const body = JSON.stringify({
+      type: 'text',
+      title: post.title,
+      body: `${post.content}\n\n---\n📖 <a href="${SITE}/blog/${post.slug}">Full article on QuickToolify Blog</a> | 🛠️ <a href="${SITE}/tools">Try 240+ Free Tools — No Signup</a>`,
+      tags: (post.tags || []).slice(0, 10).join(','),
+      native_inline_images: true,
     })
-    const data = await res.json() as { data?: { publishPost?: { post?: { url: string } } }; errors?: Array<{ message: string }> }
-    if (data.errors?.[0]) throw new Error(data.errors[0].message)
-    return { platform, success: true, url: data.data?.publishPost?.post?.url }
+
+    // OAuth 1.0a signing
+    const oauthParams: Record<string, string> = {
+      oauth_consumer_key: consumerKey,
+      oauth_nonce: nonce,
+      oauth_signature_method: 'HMAC-SHA1',
+      oauth_timestamp: ts,
+      oauth_token: accessToken,
+      oauth_version: '1.0',
+    }
+
+    const paramStr = Object.keys(oauthParams)
+      .sort()
+      .map(k => `${encodeURIComponent(k)}=${encodeURIComponent(oauthParams[k])}`)
+      .join('&')
+
+    const base = `POST&${encodeURIComponent(url)}&${encodeURIComponent(paramStr)}`
+    const sigKey = `${encodeURIComponent(consumerSecret)}&${encodeURIComponent(accessSecret)}`
+    oauthParams['oauth_signature'] = crypto.createHmac('sha1', sigKey).update(base).digest('base64')
+
+    const authHeader = 'OAuth ' + Object.keys(oauthParams)
+      .map(k => `${encodeURIComponent(k)}="${encodeURIComponent(oauthParams[k])}"`)
+      .join(', ')
+
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        Authorization: authHeader,
+        'Content-Type': 'application/json',
+      },
+      body,
+    })
+
+    const data = await res.json() as { meta?: { status: number }; response?: { id: number }; errors?: Array<{ detail: string }> }
+    if (!res.ok || (data.meta && data.meta.status !== 201)) {
+      throw new Error(data.errors?.[0]?.detail || `Tumblr error ${res.status}`)
+    }
+    return {
+      platform,
+      success: true,
+      url: `https://${blogName}.tumblr.com`,
+    }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
   }
@@ -407,11 +443,9 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     publishToWordPress(post),
     publishToLinkedIn(post),
     publishToDevTo(post),
-    publishToHashnode(post),
     publishToTwitter(post),
-    publishToMedium(post),
     publishToSubstack(post),
-    // vocal.media & HubPages: no public API — listed for awareness only
+    publishToTumblr(post),
     publishToVocal(post),
     publishToHubPages(post),
   ])
