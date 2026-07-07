@@ -175,30 +175,8 @@ export async function publishToLinkedIn(post: BlogPost): Promise<PublishResult> 
   }
 }
 
-// ─── Telegram ───────────────────────────────────────────────────────────────
-
-export async function publishToTelegram(post: BlogPost): Promise<PublishResult> {
-  const platform = 'Telegram'
-  if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHANNEL_ID) {
-    return { platform, success: false, error: 'Not configured' }
-  }
-  try {
-    const text = `🛠️ *${post.title}*\n\n${post.excerpt}\n\n${(post.tags || []).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')}\n\n[Read Full Article](${SITE}/blog/${post.slug})\n[Try Free Tools](${SITE}/tools)`
-    const res = await fetch(
-      `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: process.env.TELEGRAM_CHANNEL_ID, text, parse_mode: 'Markdown', disable_web_page_preview: false }),
-      }
-    )
-    const data = await res.json() as { ok: boolean; description?: string }
-    if (!data.ok) throw new Error(data.description || 'Telegram error')
-    return { platform, success: true }
-  } catch (err) {
-    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
-  }
-}
+// ─── Telegram — REMOVED (not in publishToAll) ───────────────────────────────
+// ─── Medium — REMOVED (API now requires paid plan) ───────────────────────────
 
 // ─── Dev.to ──────────────────────────────────────────────────────────────────
 
@@ -396,44 +374,7 @@ export async function publishToHubPages(post: BlogPost): Promise<PublishResult> 
   return { platform, success: false, error: 'No public API — manual post required at hubpages.com/hub/new' }
 }
 
-// ─── Medium ─────────────────────────────────────────────────────────────────
-
-export async function publishToMedium(post: BlogPost): Promise<PublishResult> {
-  const platform = 'Medium'
-  if (!process.env.MEDIUM_INTEGRATION_TOKEN) return { platform, success: false, error: 'Not configured' }
-  try {
-    // Get user ID
-    const userRes = await fetch('https://api.medium.com/v1/me', {
-      headers: { Authorization: `Bearer ${process.env.MEDIUM_INTEGRATION_TOKEN}` },
-    })
-    const userData = await userRes.json() as { data?: { id: string } }
-    const userId = userData.data?.id
-    if (!userId) throw new Error('Cannot get Medium user ID')
-
-    const content = `${post.content}\n\n---\n📖 [Full article on QuickToolify Blog](${SITE}/blog/${post.slug})\n🛠️ [Try 240+ Free Tools — No Signup Required](${SITE}/tools)`
-
-    const res = await fetch(`https://api.medium.com/v1/users/${userId}/posts`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.MEDIUM_INTEGRATION_TOKEN}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        title: post.title,
-        contentFormat: 'markdown',
-        content,
-        tags: (post.tags || []).slice(0, 5),
-        publishStatus: 'public',
-        canonicalUrl: `${SITE}/blog/${post.slug}`,
-      }),
-    })
-    const data = await res.json() as { data?: { url: string }; errors?: Array<{ message: string }> }
-    if (!res.ok || data.errors) throw new Error(data.errors?.[0]?.message || 'Medium error')
-    return { platform, success: true, url: data.data?.url }
-  } catch (err) {
-    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
-  }
-}
+// Medium removed — API now requires paid plan (2026)
 
 // ─── Publish to All Platforms ────────────────────────────────────────────────
 
