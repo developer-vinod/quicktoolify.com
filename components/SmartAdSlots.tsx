@@ -28,7 +28,7 @@ export function SmartAdSlot({
 
   // Load ads ONCE, on mount only (SAFE & LEGAL)
   useEffect(() => {
-    if (!adContainerRef.current || !isMounted) return;
+    if (!isAdsEnabled() || !adContainerRef.current || !isMounted) return;
 
     const container = adContainerRef.current;
     // Clear existing content
