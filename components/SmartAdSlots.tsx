@@ -145,20 +145,7 @@ export function SmartAdSlot({
   }, [cycleKey, type]);
 
   if (!isAdsEnabled()) {
-    return (
-      <div className={`simple-ad-wrap ${className}`} style={{
-        width: '100%',
-        minHeight: '90px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: '#f8f9fc',
-        borderRadius: '8px',
-        margin: '8px 0'
-      }}>
-        <span style={{ color: '#94a3b8', fontSize: '12px' }}>Ad Preview — {type}</span>
-      </div>
-    );
+    return null; // No preview when ads disabled
   }
 
   // Special styling for 160x600 skyscraper ads (no margin, fixed size)
@@ -170,16 +157,14 @@ export function SmartAdSlot({
           style={{
             width: '160px',
             height: '600px',
-            display: 'block',
-            background: 'linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%)',
-            borderRadius: '8px'
+            display: 'block'
           }}
         />
       </div>
     );
   }
 
-  // Default styling for other ad types
+  // Default styling for other ad types - NO background/placeholder!
   return (
     <div className={`ad-strip ${className}`} style={{ margin: type === 'native' ? '0' : '24px 0', width: '100%' }}>
       {type !== 'native' && (
@@ -189,12 +174,7 @@ export function SmartAdSlot({
         ref={adContainerRef}
         style={{
           width: '100%',
-          minHeight: type === '300x250' ? '250px' : type === '250x300' ? '300px' : type === '728x90' ? '90px' : type === '468x60' ? '60px' : type === '320x50' ? '50px' : type === 'native' ? 'auto' : '120px',
-          display: 'block',
-          background: type === 'native' ? 'transparent' : 'linear-gradient(135deg, #f8f9fc 0%, #e9ecef 100%)',
-          borderRadius: type === 'native' ? '0' : '8px',
-          padding: type === 'native' ? '0' : '16px',
-          boxSizing: 'border-box'
+          display: 'block'
         }}
       />
     </div>
