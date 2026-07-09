@@ -12,7 +12,7 @@ export default function ConditionalAds() {
   const pathname = usePathname();
 
   // Never show ads on admin area
-  if (pathname?.startsWith('/qt-controller')) return null;
+  if (pathname?.startsWith('/qt-controller') || pathname === '/') return null;
 
   return (
     <>

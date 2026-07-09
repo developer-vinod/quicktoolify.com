@@ -1,5 +1,6 @@
 'use client'
 import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import { isAdsEnabled } from './adHelpers'
 import { AD_PROVIDERS } from './adProviders'
 import { SmartSocialBar } from './SmartAdSlots'
@@ -13,8 +14,11 @@ import { SmartSocialBar } from './SmartAdSlots'
  * - In-Page Push: loads after 3s (gives page time to fully render first)
  */
 export default function GlobalAds() {
+  const pathname = usePathname()
+  
   useEffect(() => {
     if (!isAdsEnabled()) return
+    if (pathname?.startsWith('/qt-controller') || pathname === '/') return
 
     // ── Vignette — load after 2s OR first scroll (whichever comes first) ──
     let vignetteLoaded = false
@@ -32,7 +36,7 @@ export default function GlobalAds() {
     const vignetteTimer = setTimeout(loadVignette, 2000)
     window.addEventListener('scroll', loadVignette, { passive: true, once: true })
 
-    // ── In-Page Push — load after 3s (reduced from 5s) ────────────
+    // ── In-Page Push — load after 3s (reduced from 5s) ────────────────────
     const pushTimer = setTimeout(() => {
       if ((window as any).__inpagePushLoaded) return
       ;(window as any).__inpagePushLoaded = true
@@ -47,9 +51,10 @@ export default function GlobalAds() {
       clearTimeout(pushTimer)
       window.removeEventListener('scroll', loadVignette)
     }
-  }, [])
+  }, [pathname])
 
   if (!isAdsEnabled()) return null
+  if (pathname?.startsWith('/qt-controller') || pathname === '/') return null
   
   // Render SmartSocialBar for fast refresh!
   return <SmartSocialBar label="global-social-bar" />

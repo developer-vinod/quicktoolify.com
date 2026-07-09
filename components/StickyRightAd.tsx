@@ -1,23 +1,27 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { isAdsEnabled } from '@/components/adHelpers';
 
 export default function StickyRightAd() {
   const [cycleKey, setCycleKey] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!isAdsEnabled()) return;
+    if (pathname?.startsWith('/qt-controller') || pathname === '/') return;
     // Refresh every 1.4 seconds
     const interval = setInterval(() => {
       setCycleKey(prev => prev + 1);
     }, 1400);
     return () => clearInterval(interval);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isAdsEnabled() || !containerRef.current) return;
+    if (pathname?.startsWith('/qt-controller') || pathname === '/') return;
 
     const container = containerRef.current;
     container.innerHTML = '';
@@ -45,9 +49,10 @@ export default function StickyRightAd() {
     `;
     container.appendChild(atOptionsScript);
     container.appendChild(script);
-  }, [cycleKey]);
+  }, [cycleKey, pathname]);
 
   if (!isAdsEnabled()) return null;
+  if (pathname?.startsWith('/qt-controller') || pathname === '/') return null;
 
   return (
     <div
