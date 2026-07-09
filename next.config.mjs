@@ -589,6 +589,124 @@ const nextConfig = {
         destination: '/tools/youtube-downloader',
         permanent: true,
       },
+
+      // Redirect old non-.html tool URLs (no extension)
+      {
+        source: '/instagram-photo-downloader',
+        destination: '/tools/instagram-downloader',
+        permanent: true,
+      },
+      {
+        source: '/merge-videos-online-free',
+        destination: '/tools/merge-videos',
+        permanent: true,
+      },
+      {
+        source: '/remove-background-online-free',
+        destination: '/tools/image-background-remover',
+        permanent: true,
+      },
+      {
+        source: '/binary-to-text-converter',
+        destination: '/tools/binary-to-text',
+        permanent: true,
+      },
+
+      // Redirect old .html files from GSC 404 list
+      {
+        source: '/convert-excel-to-powerpoint-online-free.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/edit-powerpoint-online-free.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/content-summarizer-online-free.html',
+        destination: '/tools/text-summarizer',
+        permanent: true,
+      },
+      {
+        source: '/seo-checker-online-free.html',
+        destination: '/tools/seo-analyzer',
+        permanent: true,
+      },
+      {
+        source: '/keyword-research-tool-online-free.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/ja/pdf-online-shomei-muryou.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/text-to-speech.html',
+        destination: '/tools/text-to-speech',
+        permanent: true,
+      },
+      {
+        source: '/google-rank-checker-online-free.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/convert-webp-to-',
+        destination: '/tools/webp-converter',
+        permanent: true,
+      },
+      {
+        source: '/file-shredder-online-free.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/converter-tools.html',
+        destination: '/category/converter-tools',
+        permanent: true,
+      },
+      {
+        source: '/audio-equalizer.html',
+        destination: '/tools/audio-equalizer',
+        permanent: true,
+      },
+      {
+        source: '/remove-background-online-free',
+        destination: '/tools/image-background-remover',
+        permanent: true,
+      },
+
+      // Redirect language prefixes (de/, es/, ar/, ja/) to homepage
+      {
+        source: '/de/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/es/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/ar/:path*',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/ja/:path*',
+        destination: '/',
+        permanent: true,
+      },
+
+      // Redirect video tutorial pages (video/) to homepage
+      {
+        source: '/video/:path*',
+        destination: '/',
+        permanent: true,
+      },
       // Redirect old subdomains (blog.quicktoolify.com, tools.quicktoolify.com, freetools.quicktoolify.com)
       {
         source: '/:path*',
