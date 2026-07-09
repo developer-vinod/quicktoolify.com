@@ -139,22 +139,21 @@ export async function publishToWordPress(post: BlogPost): Promise<PublishResult>
 export async function publishToLinkedIn(post: BlogPost): Promise<PublishResult> {
   const platform = 'LinkedIn'
   if (!process.env.LINKEDIN_ACCESS_TOKEN) return { platform, success: false, error: 'Not configured' }
+  if (!process.env.LINKEDIN_PERSON_ID) return { platform, success: false, error: 'LINKEDIN_PERSON_ID not set' }
+
   try {
     const token = process.env.LINKEDIN_ACCESS_TOKEN
-    const meRes = await fetch('https://api.linkedin.com/v2/userinfo', {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-    const me = await meRes.json() as { sub?: string }
-    if (!me.sub) throw new Error('Cannot get LinkedIn person ID')
-    const authorUrn = process.env.LINKEDIN_PERSON_ID
-      ? `urn:li:person:${process.env.LINKEDIN_PERSON_ID}`
-      : `urn:li:person:${me.sub}`
+    const authorUrn = `urn:li:person:${process.env.LINKEDIN_PERSON_ID}`
 
     const text = `🛠️ ${post.title}\n\n${post.excerpt}\n\n${(post.tags || []).slice(0, 5).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')}\n\n🌐 QuickToolify: 240+ free tools — no signup, no watermark\n📖 Full article: ${SITE}/blog/${post.slug}`
 
     const res = await fetch('https://api.linkedin.com/v2/ugcPosts', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Restli-Protocol-Version': '2.0.0' },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        'X-Restli-Protocol-Version': '2.0.0',
+      },
       body: JSON.stringify({
         author: authorUrn,
         lifecycleState: 'PUBLISHED',
@@ -162,13 +161,21 @@ export async function publishToLinkedIn(post: BlogPost): Promise<PublishResult> 
           'com.linkedin.ugc.ShareContent': {
             shareCommentary: { text },
             shareMediaCategory: 'ARTICLE',
-            media: [{ status: 'READY', description: { text: post.excerpt }, originalUrl: `${SITE}/blog/${post.slug}`, title: { text: post.title } }],
+            media: [{
+              status: 'READY',
+              description: { text: post.excerpt },
+              originalUrl: `${SITE}/blog/${post.slug}`,
+              title: { text: post.title },
+            }],
           },
         },
         visibility: { 'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC' },
       }),
     })
-    if (!res.ok) throw new Error(`LinkedIn: ${res.status}`)
+
+    const responseText = await res.text()
+    if (!res.ok) throw new Error(`LinkedIn ${res.status}: ${responseText.slice(0, 200)}`)
+
     return { platform, success: true, url: `${SITE}/blog/${post.slug}` }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
