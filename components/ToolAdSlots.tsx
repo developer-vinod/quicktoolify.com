@@ -13,13 +13,10 @@ interface ToolAdSlotsProps {
  * ToolAdSlots: Smart ad slots for tool pages
  */
 export default function ToolAdSlots({ type, className = '' }: ToolAdSlotsProps) {
-  const refreshInterval = type === '300x250' ? 25 : type === '160x600' ? 30 : 20;
-  
   return (
     <SmartAdSlot 
       type={type} 
       className={className} 
-      refreshInterval={refreshInterval} 
     />
   );
 }
