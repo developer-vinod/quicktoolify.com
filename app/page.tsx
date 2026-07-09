@@ -167,7 +167,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <main>
+      <main className="homepage-main">
         {/* 1. Hero */}
         <Hero />
 
