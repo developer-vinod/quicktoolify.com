@@ -3,7 +3,7 @@
 
 User-agent: *
 Allow: /
-Disallow: /admin/
+Disallow: /qt-controller/
 Disallow: /api/
 Disallow: /*.json$
 Disallow: /*?*sort=

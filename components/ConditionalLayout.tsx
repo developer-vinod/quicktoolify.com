@@ -8,7 +8,7 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
   const pathname = usePathname();
 
   // Don't show main Header/Footer on admin pages
-  if (pathname?.startsWith('/admin')) {
+  if (pathname?.startsWith('/qt-controller')) {
     return <>{children}</>;
   }
 

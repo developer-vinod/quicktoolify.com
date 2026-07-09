@@ -7,7 +7,7 @@ export async function POST(request: Request) {
     const path = body.path || '/'
 
     // Skip logging admin pages
-    if (path.startsWith('/admin')) {
+    if (path.startsWith('/qt-controller')) {
       return NextResponse.json({ success: true, skipped: 'admin path' })
     }
     
