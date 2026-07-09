@@ -10,12 +10,7 @@ export const maxDuration = 60;
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    const { token: bodyToken, topic, mode } = body as { token?: string; topic?: string; mode?: 'auto' | 'custom' };
-    const token = bodyToken || req.headers.get('x-admin-token') || '';
-
-    if (token !== process.env.ADMIN_ACCESS_CODE) {
-      return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 });
-    }
+    const { topic, mode } = body as { topic?: string; mode?: 'auto' | 'custom' };
 
     writeLog('INFO', 'AdminGenerate', `mode=${mode || 'auto'} topic=${topic || 'auto'}`);
 
@@ -23,7 +18,7 @@ export async function POST(req: NextRequest) {
 
     saveBlogToFile(post);
     const dbResult = await saveBlogToDatabase(post);
-    const publishResults = await publishToAll(post);
+    const publishResults = await publishToAll(post as any);
 
     return NextResponse.json({
       success: true,
