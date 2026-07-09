@@ -129,8 +129,9 @@ export function SmartAdSlot({
     }
   }, [type, isMounted]);
 
-  if (!isAdsEnabled() || !isMounted) {
-    return null; // No preview when ads disabled or not yet mounted
+  // Always show ads for testing
+  if (!isMounted) {
+    return null; // No preview when not yet mounted
   }
 
   // Exact dimensions for each ad type
@@ -158,7 +159,7 @@ export function SmartAdSlot({
   // Special styling for 160x600 skyscraper ads
   if (type === '160x600') {
     return (
-      <div className={className} style={{ ...adStyles }}>
+      <div className={className} style={{ ...adStyles, backgroundColor: '#f0f0f0', border: '1px solid #ccc' }}>
         <div
           ref={adContainerRef}
           style={{ ...adStyles, display: 'block' }}
@@ -172,7 +173,7 @@ export function SmartAdSlot({
     <div className={`ad-strip ${className}`} style={{ margin: type === 'native' ? '0' : '0', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <div
         ref={adContainerRef}
-        style={{ ...adStyles, display: 'block' }}
+        style={{ ...adStyles, display: 'block', backgroundColor: '#f0f0f0', border: '1px solid #ccc' }}
       />
     </div>
   );
