@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { isAdsEnabled } from '@/components/adHelpers';
 
 type AdType = 'native' | '728x90' | '300x250' | '160x600' | 'socialbar' | 'inpagepush' | 'vignette' | '468x60' | '320x50' | '250x300';
@@ -8,37 +8,19 @@ interface SmartAdSlotProps {
   type: AdType;
   label?: string;
   className?: string;
-  refreshInterval?: number; // in seconds, default 1 for MAX impressions
 }
 
 /**
- * SmartAdSlot: ULTRA FAST REFRESH for maximum impression count
- * - 1 second default refresh
- * - Keeps ads in same box, no external effects
- * - Rapid cycling for maximum ad network impressions
+ * SmartAdSlot: LEGAL AND SAFE - loads ads ONCE only!
  */
 export function SmartAdSlot({
   type,
   label = '',
   className = '',
-  refreshInterval = 1,
 }: SmartAdSlotProps) {
-  const [cycleKey, setCycleKey] = useState(0);
   const adContainerRef = useRef<HTMLDivElement>(null);
 
-  // Refresh ad EVERY [refreshInterval] seconds - MAX SPEED!
-  useEffect(() => {
-    if (!isAdsEnabled() || refreshInterval <= 0) return;
-
-    const intervalMs = refreshInterval * 1000;
-    const interval = setInterval(() => {
-      setCycleKey((prev) => prev + 1);
-    }, intervalMs);
-
-    return () => clearInterval(interval);
-  }, [refreshInterval]);
-
-  // Re-inject ads when cycleKey changes
+  // Load ads ONCE, on mount only (SAFE & LEGAL)
   useEffect(() => {
     if (!isAdsEnabled() || !adContainerRef.current) return;
 
@@ -46,17 +28,14 @@ export function SmartAdSlot({
     // Clear existing content
     container.innerHTML = '';
 
-    // Cache busting parameter to force reload on every refresh
-    const cacheBust = `cb=${Date.now()}`;
-
     // Inject scripts manually for proper execution
     const adsterraNativeKey = process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_KEY || '62a04801372140a106e46c78da1dbbcd';
-    const adsterra728x90Key = process.env.NEXT_PUBLIC_ADSTERRA_728x90_KEY || '4f22110b23539aa8545bdc4af62dbe47';
-    const adsterra300x250Key = process.env.NEXT_PUBLIC_ADSTERRA_300x250_KEY || 'e47928d3c730444390ade2bdbbd2ba07';
-    const adsterra160x600Key = process.env.NEXT_PUBLIC_ADSTERRA_160x600_KEY || 'a3ca3f48e5849a4068fb64286f5619be';
-    const adsterra468x60Key = process.env.NEXT_PUBLIC_ADSTERRA_468x60_KEY || 'd22f45e1e6e7f910e37e1864d9a1590b';
-    const adsterra320x50Key = process.env.NEXT_PUBLIC_ADSTERRA_320x50_KEY || 'c58ef0fd279e9400f9a596e69bc83225';
-    const adsterra250x300Key = process.env.NEXT_PUBLIC_ADSTERRA_250x300_KEY || 'e47928d3c730444390ade2bdbbd2ba07'; // reusing 300x250 key for 250x300
+    const adsterra728x90Key = process.env.NEXT_PUBLIC_ADSTERRA_728X90_KEY || '4f22110b23539aa8545bdc4af62dbe47';
+    const adsterra300x250Key = process.env.NEXT_PUBLIC_ADSTERRA_300X250_KEY || 'e47928d3c730444390ade2bdbbd2ba07';
+    const adsterra160x600Key = process.env.NEXT_PUBLIC_ADSTERRA_160X600_KEY || 'a3ca3f48e5849a4068fb64286f5619be';
+    const adsterra468x60Key = process.env.NEXT_PUBLIC_ADSTERRA_468X60_KEY || 'd22f45e1e6e7f910e37e1864d9a1590b';
+    const adsterra320x50Key = process.env.NEXT_PUBLIC_ADSTERRA_320X50_KEY || 'c58ef0fd279e9400f9a596e69bc83225';
+    const adsterra250x300Key = process.env.NEXT_PUBLIC_ADSTERRA_250X300_KEY || 'e47928d3c730444390ade2bdbbd2ba07';
     const monetagInpagepushZone = process.env.NEXT_PUBLIC_MONETAG_INPAGEPUSH_ZONE || '9221959';
     const monetagVignetteZone = process.env.NEXT_PUBLIC_MONETAG_VIGNETTE_ZONE || '9221950';
 
@@ -68,7 +47,7 @@ export function SmartAdSlot({
       const script = document.createElement('script');
       script.async = true;
       script.setAttribute('data-cfasync', 'false');
-      script.src = `https://verticallysaturate.com/${adsterraNativeKey}/invoke.js?${cacheBust}`;
+      script.src = `https://verticallysaturate.com/${adsterraNativeKey}/invoke.js`;
       container.appendChild(script);
     } else if (type === '728x90') {
       const inlineScript = document.createElement('script');
@@ -77,7 +56,7 @@ export function SmartAdSlot({
 
       const invokeScript = document.createElement('script');
       invokeScript.async = true;
-      invokeScript.src = `https://verticallysaturate.com/${adsterra728x90Key}/invoke.js?${cacheBust}`;
+      invokeScript.src = `https://verticallysaturate.com/${adsterra728x90Key}/invoke.js`;
       container.appendChild(invokeScript);
     } else if (type === '300x250') {
       const inlineScript = document.createElement('script');
@@ -86,7 +65,7 @@ export function SmartAdSlot({
 
       const invokeScript = document.createElement('script');
       invokeScript.async = true;
-      invokeScript.src = `https://verticallysaturate.com/${adsterra300x250Key}/invoke.js?${cacheBust}`;
+      invokeScript.src = `https://verticallysaturate.com/${adsterra300x250Key}/invoke.js`;
       container.appendChild(invokeScript);
     } else if (type === '160x600') {
       const inlineScript = document.createElement('script');
@@ -95,24 +74,24 @@ export function SmartAdSlot({
 
       const invokeScript = document.createElement('script');
       invokeScript.async = true;
-      invokeScript.src = `https://verticallysaturate.com/${adsterra160x600Key}/invoke.js?${cacheBust}`;
+      invokeScript.src = `https://verticallysaturate.com/${adsterra160x600Key}/invoke.js`;
       container.appendChild(invokeScript);
     } else if (type === 'socialbar') {
       const script = document.createElement('script');
       script.async = true;
-      script.src = `https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js?${cacheBust}`;
+      script.src = `https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js`;
       container.appendChild(script);
     } else if (type === 'inpagepush') {
       // Monetag In-Page Push
       const script = document.createElement('script');
       script.dataset.zone = monetagInpagepushZone;
-      script.src = `https://nap5k.com/tag.min.js?${cacheBust}`;
+      script.src = `https://nap5k.com/tag.min.js`;
       container.appendChild(script);
     } else if (type === 'vignette') {
       // Monetag Vignette Banner
       const script = document.createElement('script');
       script.dataset.zone = monetagVignetteZone;
-      script.src = `https://n6wxm.com/vignette.min.js?${cacheBust}`;
+      script.src = `https://n6wxm.com/vignette.min.js`;
       container.appendChild(script);
     } else if (type === '468x60') {
       const inlineScript = document.createElement('script');
@@ -121,7 +100,7 @@ export function SmartAdSlot({
 
       const invokeScript = document.createElement('script');
       invokeScript.async = true;
-      invokeScript.src = `https://verticallysaturate.com/${adsterra468x60Key}/invoke.js?${cacheBust}`;
+      invokeScript.src = `https://verticallysaturate.com/${adsterra468x60Key}/invoke.js`;
       container.appendChild(invokeScript);
     } else if (type === '320x50') {
       const inlineScript = document.createElement('script');
@@ -130,7 +109,7 @@ export function SmartAdSlot({
 
       const invokeScript = document.createElement('script');
       invokeScript.async = true;
-      invokeScript.src = `https://verticallysaturate.com/${adsterra320x50Key}/invoke.js?${cacheBust}`;
+      invokeScript.src = `https://verticallysaturate.com/${adsterra320x50Key}/invoke.js`;
       container.appendChild(invokeScript);
     } else if (type === '250x300') {
       const inlineScript = document.createElement('script');
@@ -139,16 +118,16 @@ export function SmartAdSlot({
 
       const invokeScript = document.createElement('script');
       invokeScript.async = true;
-      invokeScript.src = `https://verticallysaturate.com/${adsterra250x300Key}/invoke.js?${cacheBust}`;
+      invokeScript.src = `https://verticallysaturate.com/${adsterra250x300Key}/invoke.js`;
       container.appendChild(invokeScript);
     }
-  }, [cycleKey, type]);
+  }, [type]);
 
   if (!isAdsEnabled()) {
     return null; // No preview when ads disabled
   }
 
-  // Special styling for 160x600 skyscraper ads (no margin, fixed size)
+  // Special styling for 160x600 skyscraper ads
   if (type === '160x600') {
     return (
       <div className={className} style={{ width: '160px', height: '600px' }}>
@@ -164,7 +143,7 @@ export function SmartAdSlot({
     );
   }
 
-  // Default styling for other ad types - NO background/placeholder!
+  // Default styling for other ad types
   return (
     <div className={`ad-strip ${className}`} style={{ margin: type === 'native' ? '0' : '24px 0', width: '100%' }}>
       {type !== 'native' && (
@@ -182,73 +161,73 @@ export function SmartAdSlot({
 }
 
 /**
- * SmartNativeBanner: ULTRA FAST native banner (1 sec refresh)
+ * SmartNativeBanner: Loads ONCE only
  */
 export function SmartNativeBanner({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="native" label={label} className={className} refreshInterval={1} />;
+  return <SmartAdSlot type="native" label={label} className={className} />;
 }
 
 /**
- * Smart300x250: Fast sidebar banner (1 sec refresh)
+ * Smart300x250: Loads ONCE only
  */
 export function Smart300x250({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="300x250" label={label} className={className} refreshInterval={1} />;
+  return <SmartAdSlot type="300x250" label={label} className={className} />;
 }
 
 /**
- * Smart728x90: Fast top/bottom banner (1 sec refresh)
+ * Smart728x90: Loads ONCE only
  */
 export function Smart728x90({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="728x90" label={label} className={className} refreshInterval={1} />;
+  return <SmartAdSlot type="728x90" label={label} className={className} />;
 }
 
 /**
- * Smart160x600: Fast sticky sidebar banner (1.4 sec refresh for ~7 impressions in 10 sec)
+ * Smart160x600: Loads ONCE only
  */
 export function Smart160x600({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="160x600" label={label} className={className} refreshInterval={1.4} />;
+  return <SmartAdSlot type="160x600" label={label} className={className} />;
 }
 
 /**
- * SmartSocialBar: ULTRA FAST social bar (2 sec refresh)
+ * SmartSocialBar: Loads ONCE only
  */
 export function SmartSocialBar({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="socialbar" label={label} className={className} refreshInterval={2} />;
+  return <SmartAdSlot type="socialbar" label={label} className={className} />;
 }
 
 /**
- * SmartInPagePush: Monetag In-Page Push ad (no refresh, managed by Monetag)
+ * SmartInPagePush: Loads ONCE only
  */
 export function SmartInPagePush({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="inpagepush" label={label} className={className} refreshInterval={0} />;
+  return <SmartAdSlot type="inpagepush" label={label} className={className} />;
 }
 
 /**
- * SmartVignette: Monetag Vignette Banner (no refresh, managed by Monetag)
+ * SmartVignette: Loads ONCE only
  */
 export function SmartVignette({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="vignette" label={label} className={className} refreshInterval={0} />;
+  return <SmartAdSlot type="vignette" label={label} className={className} />;
 }
 
 /**
- * Smart468x60: Fast 468x60 banner (1 sec refresh)
+ * Smart468x60: Loads ONCE only
  */
 export function Smart468x60({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="468x60" label={label} className={className} refreshInterval={1} />;
+  return <SmartAdSlot type="468x60" label={label} className={className} />;
 }
 
 /**
- * Smart320x50: Fast 320x50 mobile banner (1 sec refresh)
+ * Smart320x50: Loads ONCE only
  */
 export function Smart320x50({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="320x50" label={label} className={className} refreshInterval={1} />;
+  return <SmartAdSlot type="320x50" label={label} className={className} />;
 }
 
 /**
- * Smart250x300: Fast 250x300 banner (1 sec refresh)
+ * Smart250x300: Loads ONCE only
  */
 export function Smart250x300({ label = '', className = '' }: { label?: string, className?: string }) {
-  return <SmartAdSlot type="250x300" label={label} className={className} refreshInterval={1} />;
+  return <SmartAdSlot type="250x300" label={label} className={className} />;
 }
 
 export default SmartAdSlot;
