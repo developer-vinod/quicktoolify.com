@@ -183,16 +183,16 @@ export default function HomePage() {
       <SmartInPagePush />
 
       {/* Sticky Left Side Ad (Desktop only ≥1200px) */}
-      <div className="fixed left-4 top-1/2 -translate-y-1/2 hidden xl:block z-50 w-[160px]">
+      <div className="fixed left-2 top-1/2 -translate-y-1/2 hidden xl:block z-40 w-[160px]">
         <Smart160x600 label="home-sticky-left" />
       </div>
 
       {/* Sticky Right Side Ad (Desktop only ≥1200px) */}
-      <div className="fixed right-4 top-1/2 -translate-y-1/2 hidden xl:block z-50 w-[160px]">
+      <div className="fixed right-2 top-1/2 -translate-y-1/2 hidden xl:block z-40 w-[160px]">
         <Smart160x600 label="home-sticky-right" />
       </div>
 
-      <main className="homepage-main max-w-[1400px] mx-auto px-4">
+      <main className="homepage-main max-w-[1120px] xl:max-w-[1400px] mx-auto px-4 xl:px-[176px]">
         {/* Above Hero: Desktop 728x90 + Mobile 320x50 */}
         <div className="py-4 flex flex-col items-center">
           <div className="hidden md:block">

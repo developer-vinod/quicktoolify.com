@@ -46,7 +46,7 @@ export function SmartAdSlot({
       container.appendChild(script);
     } else if (type === '728x90') {
       const inlineScript = document.createElement('script');
-      inlineScript.textContent = "atOptions = {'key': '4f22110b23539aa8545bdc4af62dbe47','format': 'iframe','height': 90,'width': 728,'params': {}};";
+      inlineScript.textContent = "window.atOptions = {'key': '4f22110b23539aa8545bdc4af62dbe47','format': 'iframe','height': 90,'width': 728,'params': {}};";
       container.appendChild(inlineScript);
 
       const invokeScript = document.createElement('script');
@@ -62,7 +62,7 @@ export function SmartAdSlot({
       container.appendChild(invokeScript);
     } else if (type === '160x600') {
       const inlineScript = document.createElement('script');
-      inlineScript.textContent = "atOptions = {'key': 'a3ca3f48e5849a4068fb64286f5619be','format': 'iframe','height': 600,'width': 160,'params': {}};";
+      inlineScript.textContent = "window.atOptions = {'key': 'a3ca3f48e5849a4068fb64286f5619be','format': 'iframe','height': 600,'width': 160,'params': {}};";
       container.appendChild(inlineScript);
 
       const invokeScript = document.createElement('script');
@@ -94,7 +94,7 @@ export function SmartAdSlot({
       container.appendChild(invokeScript);
     } else if (type === '320x50') {
       const inlineScript = document.createElement('script');
-      inlineScript.textContent = "atOptions = {'key': 'c58ef0fd279e9400f9a596e69bc83225','format': 'iframe','height': 50,'width': 320,'params': {}};";
+      inlineScript.textContent = "window.atOptions = {'key': 'c58ef0fd279e9400f9a596e69bc83225','format': 'iframe','height': 50,'width': 320,'params': {}};";
       container.appendChild(inlineScript);
 
       const invokeScript = document.createElement('script');
