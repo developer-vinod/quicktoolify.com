@@ -28,7 +28,7 @@ export function SmartAdSlot({
 
   // Load ads ONCE, on mount only (SAFE & LEGAL)
   useEffect(() => {
-    if (!isAdsEnabled() || !adContainerRef.current || !isMounted) return;
+    if (!adContainerRef.current || !isMounted) return;
 
     const container = adContainerRef.current;
     // Clear existing content
@@ -45,73 +45,90 @@ export function SmartAdSlot({
       script.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
       container.appendChild(script);
     } else if (type === '728x90') {
-      const inlineScript = document.createElement('script');
-      inlineScript.textContent = "window.atOptions = {'key': '4f22110b23539aa8545bdc4af62dbe47','format': 'iframe','height': 90,'width': 728,'params': {}};";
-      container.appendChild(inlineScript);
-
+      // First set window.atOptions
+      (window as any).atOptions = {
+        'key': '4f22110b23539aa8545bdc4af62dbe47',
+        'format': 'iframe',
+        'height': 90,
+        'width': 728,
+        'params': {}
+      };
       const invokeScript = document.createElement('script');
       invokeScript.src = 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
       container.appendChild(invokeScript);
     } else if (type === '300x250') {
-      const inlineScript = document.createElement('script');
-      inlineScript.textContent = "window.atOptions = { key: 'e47928d3c730444390ade2bdbbd2ba07', format: 'iframe', height: 250, width: 300, params: {} };";
-      container.appendChild(inlineScript);
-
+      (window as any).atOptions = {
+        key: 'e47928d3c730444390ade2bdbbd2ba07',
+        format: 'iframe',
+        height: 250,
+        width: 300,
+        params: {}
+      };
       const invokeScript = document.createElement('script');
       invokeScript.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js';
       container.appendChild(invokeScript);
     } else if (type === '160x600') {
-      const inlineScript = document.createElement('script');
-      inlineScript.textContent = "window.atOptions = {'key': 'a3ca3f48e5849a4068fb64286f5619be','format': 'iframe','height': 600,'width': 160,'params': {}};";
-      container.appendChild(inlineScript);
-
+      (window as any).atOptions = {
+        'key': 'a3ca3f48e5849a4068fb64286f5619be',
+        'format': 'iframe',
+        'height': 600,
+        'width': 160,
+        'params': {}
+      };
       const invokeScript = document.createElement('script');
       invokeScript.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
       container.appendChild(invokeScript);
     } else if (type === 'socialbar') {
       const script = document.createElement('script');
       script.src = 'https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js';
-      container.appendChild(script);
+      document.body.appendChild(script);
     } else if (type === 'inpagepush') {
       const s = document.createElement('script');
       s.dataset.zone = '9221959';
       s.src = 'https://nap5k.com/tag.min.js';
-      const parent = [document.documentElement, document.body].filter(Boolean).pop();
-      if (parent) parent.appendChild(s);
+      document.body.appendChild(s);
     } else if (type === 'vignette') {
       const s = document.createElement('script');
       s.dataset.zone = '9221950';
       s.src = 'https://n6wxm.com/vignette.min.js';
-      const parent = [document.documentElement, document.body].filter(Boolean).pop();
-      if (parent) parent.appendChild(s);
+      document.body.appendChild(s);
     } else if (type === '468x60') {
-      const inlineScript = document.createElement('script');
-      inlineScript.textContent = "window.atOptions = { key: 'd22f45e1e6e7f910e37e1864d9a1590b', format: 'iframe', height: 60, width: 468, params: {} };";
-      container.appendChild(inlineScript);
-
+      (window as any).atOptions = {
+        key: 'd22f45e1e6e7f910e37e1864d9a1590b',
+        format: 'iframe',
+        height: 60,
+        width: 468,
+        params: {}
+      };
       const invokeScript = document.createElement('script');
       invokeScript.src = 'https://verticallysaturate.com/d22f45e1e6e7f910e37e1864d9a1590b/invoke.js';
       container.appendChild(invokeScript);
     } else if (type === '320x50') {
-      const inlineScript = document.createElement('script');
-      inlineScript.textContent = "window.atOptions = {'key': 'c58ef0fd279e9400f9a596e69bc83225','format': 'iframe','height': 50,'width': 320,'params': {}};";
-      container.appendChild(inlineScript);
-
+      (window as any).atOptions = {
+        'key': 'c58ef0fd279e9400f9a596e69bc83225',
+        'format': 'iframe',
+        'height': 50,
+        'width': 320,
+        'params': {}
+      };
       const invokeScript = document.createElement('script');
       invokeScript.src = 'https://verticallysaturate.com/c58ef0fd279e9400f9a596e69bc83225/invoke.js';
       container.appendChild(invokeScript);
     } else if (type === '250x300') {
-      const inlineScript = document.createElement('script');
-      inlineScript.textContent = "window.atOptions = { key: 'e47928d3c730444390ade2bdbbd2ba07', format: 'iframe', height: 300, width: 250, params: {} };";
-      container.appendChild(inlineScript);
-
+      (window as any).atOptions = {
+        key: 'e47928d3c730444390ade2bdbbd2ba07',
+        format: 'iframe',
+        height: 300,
+        width: 250,
+        params: {}
+      };
       const invokeScript = document.createElement('script');
       invokeScript.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js';
       container.appendChild(invokeScript);
     } else if (type === 'popunder') {
       const script = document.createElement('script');
       script.src = 'https://verticallysaturate.com/1c/0a/bd/1c0abda07f934dd231e21613cdbe9113.js';
-      container.appendChild(script);
+      document.body.appendChild(script);
     }
   }, [type, isMounted]);
 
