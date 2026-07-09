@@ -287,7 +287,14 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(newUrl, { status: 301 });
   }
 
-  // 2. Handle category redirects (e.g., /image-tools → /category/image-tools)
+  // 2. Handle old blog paths: /blog/[slug] → redirect to home or category
+  if (pathname.startsWith('/blog/')) {
+    const newUrl = new URL('/', request.url);
+    newUrl.search = request.nextUrl.search;
+    return NextResponse.redirect(newUrl, { status: 301 });
+  }
+
+  // 3. Handle category redirects (e.g., /image-tools → /category/image-tools)
   const categorySlug = pathname.split('/')[1];
   if (CATEGORY_REDIRECT_MAP[categorySlug]) {
     const newPath = `/category/${CATEGORY_REDIRECT_MAP[categorySlug]}`;
@@ -296,7 +303,29 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(newUrl, { status: 301 });
   }
 
-  // 3. Handle non-/tools/ URLs that are existing tools
+  // 4. Handle tool paths with categories: /[category-slug]/[tool-slug] → /tools/[tool-slug]
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length === 2) {
+    const [cat, tool] = parts;
+    // Check if second part is a valid tool slug
+    if (EXISTING_TOOL_SLUGS.has(tool)) {
+      const newUrl = new URL(`/tools/${tool}`, request.url);
+      newUrl.search = request.nextUrl.search;
+      return NextResponse.redirect(newUrl, { status: 301 });
+    }
+    // Check if tool is in redirect maps
+    const redirectTarget = SEO_REDIRECT_MAP[tool] || REDIRECT_MAP[tool];
+    if (redirectTarget) {
+      const newUrl = new URL(
+        redirectTarget.startsWith('/') ? redirectTarget : `/tools/${redirectTarget}`,
+        request.url
+      );
+      newUrl.search = request.nextUrl.search;
+      return NextResponse.redirect(newUrl, { status: 301 });
+    }
+  }
+
+  // 5. Handle non-/tools/ URLs that are existing tools
   if (
     !pathname.startsWith('/tools/') &&
     !pathname.startsWith('/category/') &&
