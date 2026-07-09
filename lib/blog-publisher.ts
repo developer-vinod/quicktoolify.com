@@ -474,21 +474,29 @@ export async function publishToHubPages(post: BlogPost): Promise<PublishResult> 
 // ─── Publish to All Platforms ────────────────────────────────────────────────
 
 export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
+  // ── Active platforms — only LinkedIn for now ──────────────────────────────
   const settled = await Promise.allSettled([
-    publishToBlogger(post),
-    publishToWordPress(post),
     publishToLinkedIn(post),
-    publishToDevTo(post),
-    publishToTwitter(post),
-    publishToSubstack(post),
-    publishToTumblr(post),
-    publishToTelegram(post),
-    publishToMastodon(post),
-    publishToBluesky(post),
-    publishToVocal(post),
-    publishToHubPages(post),
   ])
-  return settled.map(r =>
-    r.status === 'fulfilled' ? r.value : { platform: 'Unknown', success: false, error: String(r.reason) }
+
+  // ── Skipped platforms — not configured / disabled ─────────────────────────
+  const skipped: PublishResult[] = [
+    { platform: 'Blogger',     success: false, error: 'Disabled — not configured' },
+    { platform: 'WordPress',   success: false, error: 'Disabled — not configured' },
+    { platform: 'Dev.to',      success: false, error: 'Disabled — not configured' },
+    { platform: 'Twitter/X',   success: false, error: 'Disabled — not configured' },
+    { platform: 'Substack',    success: false, error: 'Disabled — not configured' },
+    { platform: 'Tumblr',      success: false, error: 'Disabled — not configured' },
+    { platform: 'Telegram',    success: false, error: 'Disabled — not configured' },
+    { platform: 'Mastodon',    success: false, error: 'Disabled — not configured' },
+    { platform: 'Bluesky',     success: false, error: 'Disabled — not configured' },
+    { platform: 'Vocal.media', success: false, error: 'No public API available'   },
+    { platform: 'HubPages',    success: false, error: 'No public API available'   },
+  ]
+
+  const active = settled.map(r =>
+    r.status === 'fulfilled' ? r.value : { platform: 'LinkedIn', success: false, error: String(r.reason) }
   )
+
+  return [...active, ...skipped]
 }
