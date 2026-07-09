@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { isAdsEnabled } from '@/components/adHelpers';
 
 type AdType = 'native' | '728x90' | '300x250' | '160x600' | 'socialbar' | 'inpagepush' | 'vignette' | '468x60' | '320x50' | '250x300';
@@ -19,10 +19,16 @@ export function SmartAdSlot({
   className = '',
 }: SmartAdSlotProps) {
   const adContainerRef = useRef<HTMLDivElement>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  // Set isMounted to true after component mounts (client-side only)
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   // Load ads ONCE, on mount only (SAFE & LEGAL)
   useEffect(() => {
-    if (!isAdsEnabled() || !adContainerRef.current) return;
+    if (!isAdsEnabled() || !adContainerRef.current || !isMounted) return;
 
     const container = adContainerRef.current;
     // Clear existing content
@@ -121,10 +127,10 @@ export function SmartAdSlot({
       invokeScript.src = `https://verticallysaturate.com/${adsterra250x300Key}/invoke.js`;
       container.appendChild(invokeScript);
     }
-  }, [type]);
+  }, [type, isMounted]);
 
-  if (!isAdsEnabled()) {
-    return null; // No preview when ads disabled
+  if (!isAdsEnabled() || !isMounted) {
+    return null; // No preview when ads disabled or not yet mounted
   }
 
   // Exact dimensions for each ad type
