@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateBlogPost, saveBlogToFile, saveBlogToDatabase } from '@/lib/blog-generator-qt';
-import { publishToAll } from '@/lib/publisher';
+import { publishToAll } from '@/lib/blog-publisher';
 import { writeLog } from '@/lib/logger';
 
 export const dynamic = 'force-dynamic';
