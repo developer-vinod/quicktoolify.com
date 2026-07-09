@@ -8,7 +8,8 @@ import {
   Smart320x50,
   SmartSocialBar,
   SmartInPagePush,
-  SmartVignette
+  SmartVignette,
+  Smart160x600
 } from '../components/SmartAdSlots'
 
 const SITE = 'https://www.quicktoolify.com';
@@ -181,7 +182,17 @@ export default function HomePage() {
       <SmartVignette />
       <SmartInPagePush />
 
-      <main className="homepage-main">
+      {/* Sticky Left Side Ad (Desktop only ≥1440px) */}
+      <div className="fixed left-4 top-1/2 -translate-y-1/2 hidden 2xl:block z-50 w-[160px]">
+        <Smart160x600 label="home-sticky-left" />
+      </div>
+
+      {/* Sticky Right Side Ad (Desktop only ≥1440px) */}
+      <div className="fixed right-4 top-1/2 -translate-y-1/2 hidden 2xl:block z-50 w-[160px]">
+        <Smart160x600 label="home-sticky-right" />
+      </div>
+
+      <main className="homepage-main max-w-[1400px] mx-auto px-4">
         {/* Hero */}
         <Hero />
 
