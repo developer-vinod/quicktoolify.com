@@ -2,16 +2,14 @@ import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Sections from '../components/Sections'
 import Sections2 from '../components/Sections2'
-import MonetagInPagePush from '../components/MonetagInPagePush'
 import {
-  AdsterraSocialBar,
-  AdsterraVignetteBanner,
-  AdsterraNativeBanner,
-  AdsterraBanner728x90,
-  AdsterraBanner320x50,
-  AdsterraBanner160x600,
-  AdsterraOnclickPopunder
-} from '../components/AdsterraComponents'
+  SmartNativeBanner,
+  Smart728x90,
+  Smart320x50,
+  SmartSocialBar,
+  SmartInPagePush,
+  SmartVignette
+} from '../components/SmartAdSlots'
 
 const SITE = 'https://www.quicktoolify.com';
 
@@ -178,41 +176,36 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
-      {/* Global Ad Scripts */}
-      <AdsterraSocialBar />
-      <AdsterraVignetteBanner />
-      <AdsterraOnclickPopunder />
-      <MonetagInPagePush />
+      {/* Global High CPM Ads */}
+      <SmartSocialBar />
+      <SmartVignette />
+      <SmartInPagePush />
 
       <main className="homepage-main">
-        {/* 1. Hero */}
+        {/* Hero */}
         <Hero />
 
-        {/* Ad 1: Below Hero */}
-        <div className="container py-10 flex justify-center">
-          <AdsterraBanner728x90 />
-          <AdsterraBanner320x50 />
+        {/* Below Hero: Desktop 728x90 + Mobile 320x50 */}
+        <div className="container py-10 flex flex-col items-center">
+          <div className="hidden md:block">
+            <Smart728x90 label="home-below-hero" />
+          </div>
+          <div className="md:hidden">
+            <Smart320x50 label="home-below-hero-mobile" />
+          </div>
         </div>
 
-        {/* 2. Sections (comparison, how it works, why, all in one) */}
+        {/* Sections */}
         <Sections />
 
-        {/* Ad 2: Between Sections & Sections2 (Native Banner) */}
-        <div className="container py-10 flex justify-center">
-          <AdsterraNativeBanner />
+        {/* Between Sections: Native Banner */}
+        <div className="container py-10">
+          <SmartNativeBanner label="home-between-sections" />
         </div>
 
-        {/* 3. Sections2 (pricing, categories, what can you do, faq, cta) */}
+        {/* Sections 2 */}
         <Sections2 />
       </main>
-
-      {/* Sticky Sidebar Ads (Desktop Only) */}
-      <div className="fixed left-4 top-1/2 -translate-y-1/2 hidden lg:block z-50">
-        <AdsterraBanner160x600 side="left" />
-      </div>
-      <div className="fixed right-4 top-1/2 -translate-y-1/2 hidden lg:block z-50">
-        <AdsterraBanner160x600 side="right" />
-      </div>
     </>
   );
 }
