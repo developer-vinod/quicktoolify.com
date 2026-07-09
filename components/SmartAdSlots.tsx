@@ -127,17 +127,35 @@ export function SmartAdSlot({
     return null; // No preview when ads disabled
   }
 
+  // Exact dimensions for each ad type
+  const getAdStyles = () => {
+    switch (type) {
+      case '728x90':
+        return { width: '728px', height: '90px', maxWidth: '100%' };
+      case '320x50':
+        return { width: '320px', height: '50px', maxWidth: '100%' };
+      case '160x600':
+        return { width: '160px', height: '600px' };
+      case '300x250':
+        return { width: '300px', height: '250px' };
+      case '468x60':
+        return { width: '468px', height: '60px' };
+      case '250x300':
+        return { width: '250px', height: '300px' };
+      default:
+        return { width: '100%', height: 'auto' };
+    }
+  };
+
+  const adStyles = getAdStyles();
+
   // Special styling for 160x600 skyscraper ads
   if (type === '160x600') {
     return (
-      <div className={className} style={{ width: '160px', height: '600px' }}>
+      <div className={className} style={{ ...adStyles }}>
         <div
           ref={adContainerRef}
-          style={{
-            width: '160px',
-            height: '600px',
-            display: 'block'
-          }}
+          style={{ ...adStyles, display: 'block' }}
         />
       </div>
     );
@@ -145,16 +163,10 @@ export function SmartAdSlot({
 
   // Default styling for other ad types
   return (
-    <div className={`ad-strip ${className}`} style={{ margin: type === 'native' ? '0' : '24px 0', width: '100%' }}>
-      {type !== 'native' && (
-        <div className="ad-label" style={{ fontSize: '10px', color: '#94a3b8', marginBottom: '8px' }}>Advertisement</div>
-      )}
+    <div className={`ad-strip ${className}`} style={{ margin: type === 'native' ? '0' : '0', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <div
         ref={adContainerRef}
-        style={{
-          width: '100%',
-          display: 'block'
-        }}
+        style={{ ...adStyles, display: 'block' }}
       />
     </div>
   );

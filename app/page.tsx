@@ -194,7 +194,7 @@ export default function HomePage() {
 
       <main className="homepage-main max-w-[1400px] mx-auto px-4">
         {/* Above Hero: Desktop 728x90 + Mobile 320x50 */}
-        <div className="py-10 flex flex-col items-center">
+        <div className="py-4 flex flex-col items-center">
           <div className="hidden md:block">
             <Smart728x90 label="home-above-hero" />
           </div>
@@ -207,7 +207,7 @@ export default function HomePage() {
         <Hero />
 
         {/* Below Hero: Desktop 728x90 + Mobile 320x50 */}
-        <div className="py-10 flex flex-col items-center">
+        <div className="py-4 flex flex-col items-center">
           <div className="hidden md:block">
             <Smart728x90 label="home-below-hero" />
           </div>
@@ -220,7 +220,7 @@ export default function HomePage() {
         <Sections />
 
         {/* Between Sections: Native Banner */}
-        <div className="py-10">
+        <div className="py-4">
           <SmartNativeBanner label="home-between-sections" />
         </div>
 
@@ -228,7 +228,7 @@ export default function HomePage() {
         <Sections2 />
 
         {/* Bottom: Desktop 728x90 + Mobile 320x50 */}
-        <div className="py-10 flex flex-col items-center">
+        <div className="py-4 flex flex-col items-center">
           <div className="hidden md:block">
             <Smart728x90 label="home-bottom" />
           </div>
