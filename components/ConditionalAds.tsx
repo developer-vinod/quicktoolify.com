@@ -2,21 +2,28 @@
 
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
+import MonetagInPagePush from './MonetagInPagePush';
+import {
+  AdsterraSocialBar,
+  AdsterraVignetteBanner,
+  AdsterraBanner728x90,
+  AdsterraBanner320x50,
+  AdsterraBanner160x600,
+  AdsterraOnclickPopunder,
+  AdsterraNativeBanner
+} from './AdsterraComponents';
 
-// Monetag Multitag — skip on admin pages entirely
-// Installation requires:
-//   1. Inline self-invoking script in <head>  → done in app/layout.tsx
-//   2. The tag.min.js file served from root   → public/tag.min.js
-//   3. This async <script> tag loaded on page → below
+// Ad configuration — skip on admin pages
 export default function ConditionalAds() {
   const pathname = usePathname();
 
   // Never show ads on admin area
-  if (pathname?.startsWith('/qt-controller') || pathname === '/') return null;
+  if (pathname?.startsWith('/qt-controller')) return null;
 
+  // For all other pages (including homepage), show ads
   return (
     <>
-      {/* Monetag Multitag — async loader (step 2 of installation) */}
+      {/* Monetag Multitag (existing) */}
       <Script
         src="https://quge5.com/88/tag.min.js"
         data-zone="257119"

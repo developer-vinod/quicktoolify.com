@@ -2,6 +2,16 @@ import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Sections from '../components/Sections'
 import Sections2 from '../components/Sections2'
+import MonetagInPagePush from '../components/MonetagInPagePush'
+import {
+  AdsterraSocialBar,
+  AdsterraVignetteBanner,
+  AdsterraNativeBanner,
+  AdsterraBanner728x90,
+  AdsterraBanner320x50,
+  AdsterraBanner160x600,
+  AdsterraOnclickPopunder
+} from '../components/AdsterraComponents'
 
 const SITE = 'https://www.quicktoolify.com';
 
@@ -167,16 +177,42 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      
+      {/* Global Ad Scripts */}
+      <AdsterraSocialBar />
+      <AdsterraVignetteBanner />
+      <AdsterraOnclickPopunder />
+      <MonetagInPagePush />
+
       <main className="homepage-main">
         {/* 1. Hero */}
         <Hero />
 
-        {/* 2. Sections (comparison, how it works, why, all-in-one) */}
+        {/* Ad 1: Below Hero */}
+        <div className="container py-10 flex justify-center">
+          <AdsterraBanner728x90 />
+          <AdsterraBanner320x50 />
+        </div>
+
+        {/* 2. Sections (comparison, how it works, why, all in one) */}
         <Sections />
+
+        {/* Ad 2: Between Sections & Sections2 (Native Banner) */}
+        <div className="container py-10 flex justify-center">
+          <AdsterraNativeBanner />
+        </div>
 
         {/* 3. Sections2 (pricing, categories, what can you do, faq, cta) */}
         <Sections2 />
       </main>
+
+      {/* Sticky Sidebar Ads (Desktop Only) */}
+      <div className="fixed left-4 top-1/2 -translate-y-1/2 hidden lg:block z-50">
+        <AdsterraBanner160x600 side="left" />
+      </div>
+      <div className="fixed right-4 top-1/2 -translate-y-1/2 hidden lg:block z-50">
+        <AdsterraBanner160x600 side="right" />
+      </div>
     </>
   );
 }
