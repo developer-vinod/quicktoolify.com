@@ -182,22 +182,32 @@ export default function HomePage() {
       <SmartVignette />
       <SmartInPagePush />
 
-      {/* Sticky Left Side Ad (Desktop only ≥1440px) */}
-      <div className="fixed left-4 top-1/2 -translate-y-1/2 hidden 2xl:block z-50 w-[160px]">
+      {/* Sticky Left Side Ad (Desktop only ≥1200px) */}
+      <div className="fixed left-4 top-1/2 -translate-y-1/2 hidden xl:block z-50 w-[160px]">
         <Smart160x600 label="home-sticky-left" />
       </div>
 
-      {/* Sticky Right Side Ad (Desktop only ≥1440px) */}
-      <div className="fixed right-4 top-1/2 -translate-y-1/2 hidden 2xl:block z-50 w-[160px]">
+      {/* Sticky Right Side Ad (Desktop only ≥1200px) */}
+      <div className="fixed right-4 top-1/2 -translate-y-1/2 hidden xl:block z-50 w-[160px]">
         <Smart160x600 label="home-sticky-right" />
       </div>
 
       <main className="homepage-main max-w-[1400px] mx-auto px-4">
+        {/* Above Hero: Desktop 728x90 + Mobile 320x50 */}
+        <div className="py-10 flex flex-col items-center">
+          <div className="hidden md:block">
+            <Smart728x90 label="home-above-hero" />
+          </div>
+          <div className="md:hidden">
+            <Smart320x50 label="home-above-hero-mobile" />
+          </div>
+        </div>
+
         {/* Hero */}
         <Hero />
 
         {/* Below Hero: Desktop 728x90 + Mobile 320x50 */}
-        <div className="container py-10 flex flex-col items-center">
+        <div className="py-10 flex flex-col items-center">
           <div className="hidden md:block">
             <Smart728x90 label="home-below-hero" />
           </div>
@@ -210,12 +220,22 @@ export default function HomePage() {
         <Sections />
 
         {/* Between Sections: Native Banner */}
-        <div className="container py-10">
+        <div className="py-10">
           <SmartNativeBanner label="home-between-sections" />
         </div>
 
         {/* Sections 2 */}
         <Sections2 />
+
+        {/* Bottom: Desktop 728x90 + Mobile 320x50 */}
+        <div className="py-10 flex flex-col items-center">
+          <div className="hidden md:block">
+            <Smart728x90 label="home-bottom" />
+          </div>
+          <div className="md:hidden">
+            <Smart320x50 label="home-bottom-mobile" />
+          </div>
+        </div>
       </main>
     </>
   );
