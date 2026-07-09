@@ -641,6 +641,16 @@ const nextConfig = {
         destination: 'https://www.quicktoolify.com/:path*',
         permanent: true,
       },
+      // Catch-all redirect for any unknown old URLs to homepage
+      {
+        source: '/:path*',
+        missing: [
+          { type: 'file' },
+          { type: 'directory' },
+        ],
+        destination: '/',
+        permanent: true,
+      },
     ];
   },
 
