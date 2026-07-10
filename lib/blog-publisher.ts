@@ -485,13 +485,12 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
   const settled = await Promise.allSettled([
     publishToLinkedIn(post),
     publishToBlogger(post),
+    publishToDevTo(post),
   ])
 
   // ── Skipped platforms — not configured / disabled ─────────────────────────
   const skipped: PublishResult[] = [
-    { platform: 'Blogger',     success: false, error: 'Disabled — not configured' },
     { platform: 'WordPress',   success: false, error: 'Disabled — not configured' },
-    { platform: 'Dev.to',      success: false, error: 'Disabled — not configured' },
     { platform: 'Twitter/X',   success: false, error: 'Disabled — not configured' },
     { platform: 'Substack',    success: false, error: 'Disabled — not configured' },
     { platform: 'Tumblr',      success: false, error: 'Disabled — not configured' },
@@ -502,10 +501,10 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     { platform: 'HubPages',    success: false, error: 'No public API available'   },
   ]
 
-  const active = settled.map((r, i) => {
-    const platform = i === 0 ? 'LinkedIn' : 'Blogger'
-    return r.status === 'fulfilled' ? r.value : { platform, success: false, error: String(r.reason) }
-  })
+  const platforms = ['LinkedIn', 'Blogger', 'Dev.to']
+  const active = settled.map((r, i) =>
+    r.status === 'fulfilled' ? r.value : { platform: platforms[i], success: false, error: String(r.reason) }
+  )
 
   return [...active, ...skipped]
 }
