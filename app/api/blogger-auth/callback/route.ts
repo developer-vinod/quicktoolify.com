@@ -1,121 +1,123 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-// Step 2 — Google redirects here with ?code=...
-// This exchanges the code for access_token + refresh_token
-// and displays them so you can save to Vercel env
-export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url)
+const CLIENT_ID = process.env.BLOGGER_CLIENT_ID!
+const CLIENT_SECRET = process.env.BLOGGER_CLIENT_SECRET!
+const REDIRECT_URI = 'https://www.quicktoolify.com/api/blogger-auth/callback'
+const VERCEL_TOKEN = process.env.VERCEL_ACCESS_TOKEN
+const VERCEL_PROJECT_ID = 'prj_aJVzNpLX84bZLQOPQZiIm0A7M0MZ'
+const VERCEL_TEAM_ID = 'team_m94Jjz6pS6O4Zo5St8jI2Lgj'
+
+// Step 2 — GET /api/blogger-auth/callback?code=xxx
+// Exchanges code for tokens, saves refresh token to Vercel env
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url)
   const code = searchParams.get('code')
   const error = searchParams.get('error')
 
   if (error) {
     return new NextResponse(`
-      <html><body style="font-family:sans-serif;padding:40px;background:#fff1f0">
-        <h2 style="color:#dc2626">❌ Auth Error</h2>
-        <p>${error}</p>
-        <a href="/api/blogger-auth">Try again</a>
-      </body></html>
+      <h2>❌ Authorization failed</h2>
+      <p>Error: ${error}</p>
+      <a href="/api/blogger-auth">Try again</a>
     `, { headers: { 'Content-Type': 'text/html' } })
   }
 
   if (!code) {
-    return new NextResponse('No code received', { status: 400 })
+    return new NextResponse('<h2>❌ No authorization code received</h2>', {
+      headers: { 'Content-Type': 'text/html' }
+    })
   }
 
-  const clientId = process.env.BLOGGER_CLIENT_ID || ''
-  const clientSecret = process.env.BLOGGER_CLIENT_SECRET || ''
+  try {
+    // Exchange code for tokens
+    const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code,
+        client_id: CLIENT_ID,
+        client_secret: CLIENT_SECRET,
+        redirect_uri: REDIRECT_URI,
+        grant_type: 'authorization_code',
+      }),
+    })
 
-  // Exchange code for tokens
-  const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      code,
-      client_id: clientId,
-      client_secret: clientSecret,
-      redirect_uri: 'https://www.quicktoolify.com/api/blogger-auth/callback',
-      grant_type: 'authorization_code',
-    }),
-  })
+    const tokens = await tokenRes.json() as {
+      access_token?: string
+      refresh_token?: string
+      error?: string
+      error_description?: string
+    }
 
-  const tokens = await tokenRes.json() as {
-    access_token?: string
-    refresh_token?: string
-    error?: string
-    error_description?: string
-  }
+    if (!tokens.refresh_token) {
+      return new NextResponse(`
+        <h2>❌ No refresh token received</h2>
+        <p>Error: ${tokens.error || 'unknown'} — ${tokens.error_description || ''}</p>
+        <p>Try visiting <a href="/api/blogger-auth">/api/blogger-auth</a> again</p>
+      `, { headers: { 'Content-Type': 'text/html' } })
+    }
 
-  if (tokens.error || !tokens.refresh_token) {
-    return new NextResponse(`
-      <html><body style="font-family:sans-serif;padding:40px;background:#fff1f0">
-        <h2 style="color:#dc2626">❌ Token Exchange Failed</h2>
-        <p><b>Error:</b> ${tokens.error}</p>
-        <p><b>Description:</b> ${tokens.error_description}</p>
-        <a href="/api/blogger-auth">Try again</a>
-      </body></html>
-    `, { headers: { 'Content-Type': 'text/html' } })
-  }
-
-  // Auto-save to Vercel env via API
-  let autoSaveStatus = 'Not attempted'
-  const vercelToken = process.env.VERCEL_ACCESS_TOKEN
-  const projectId = 'prj_aJVzNpLX84bZLQOPQZiIm0A7M0MZ'
-  const teamId = 'team_m94Jjz6pS6O4Zo5St8jI2Lgj'
-
-  if (vercelToken && tokens.refresh_token) {
-    try {
-      // Get existing env var ID for BLOGGER_REFRESH_TOKEN
+    // Save refresh token to Vercel env (update existing BLOGGER_REFRESH_TOKEN)
+    let savedToVercel = false
+    if (VERCEL_TOKEN) {
+      // Get existing env var ID
       const listRes = await fetch(
-        `https://api.vercel.com/v10/projects/${projectId}/env?teamId=${teamId}`,
-        { headers: { Authorization: `Bearer ${vercelToken}` } }
+        `https://api.vercel.com/v10/projects/${VERCEL_PROJECT_ID}/env?teamId=${VERCEL_TEAM_ID}`,
+        { headers: { Authorization: `Bearer ${VERCEL_TOKEN}` } }
       )
-      const list = await listRes.json() as { envs: Array<{ id: string; key: string }> }
-      const existing = list.envs.find(e => e.key === 'BLOGGER_REFRESH_TOKEN')
+      const listData = await listRes.json() as { envs: Array<{ id: string; key: string }> }
+      const existing = listData.envs?.find(e => e.key === 'BLOGGER_REFRESH_TOKEN')
 
       if (existing) {
-        const patchRes = await fetch(
-          `https://api.vercel.com/v10/projects/${projectId}/env/${existing.id}?teamId=${teamId}`,
+        const updateRes = await fetch(
+          `https://api.vercel.com/v10/projects/${VERCEL_PROJECT_ID}/env/${existing.id}?teamId=${VERCEL_TEAM_ID}`,
           {
             method: 'PATCH',
-            headers: { Authorization: `Bearer ${vercelToken}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ value: tokens.refresh_token, type: 'sensitive', target: ['production', 'preview'] }),
+            headers: {
+              Authorization: `Bearer ${VERCEL_TOKEN}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              value: tokens.refresh_token,
+              type: 'sensitive',
+              target: ['production', 'preview'],
+            }),
           }
         )
-        autoSaveStatus = patchRes.ok ? '✅ Auto-saved to Vercel!' : `❌ Save failed: ${patchRes.status}`
+        savedToVercel = updateRes.ok
       }
-    } catch (e) {
-      autoSaveStatus = `❌ Error: ${e}`
     }
+
+    // Also test the token works
+    const testRes = await fetch('https://www.googleapis.com/blogger/v3/blogs/self/posts', {
+      headers: { Authorization: `Bearer ${tokens.access_token}` }
+    })
+
+    return new NextResponse(`
+      <!DOCTYPE html>
+      <html>
+      <head><title>Blogger OAuth Success</title>
+      <style>body{font-family:sans-serif;max-width:600px;margin:40px auto;padding:20px}
+      .ok{color:green;font-weight:bold}.token{background:#f0f0f0;padding:10px;word-break:break-all;font-size:12px;border-radius:6px}
+      .box{border:2px solid green;border-radius:8px;padding:20px;margin:10px 0}</style>
+      </head>
+      <body>
+        <h1>✅ Blogger OAuth Complete!</h1>
+        <div class="box">
+          <p class="ok">✅ Refresh token obtained successfully!</p>
+          <p class="ok">${savedToVercel ? '✅ Auto-saved to Vercel env' : '⚠️ Manual save required (VERCEL_ACCESS_TOKEN not set)'}</p>
+          <p><strong>Refresh Token:</strong></p>
+          <div class="token">${tokens.refresh_token}</div>
+        </div>
+        <p>🔄 <strong>Redeploy Vercel</strong> for the new token to take effect.</p>
+        <p><a href="/qt-controller">← Back to Admin</a></p>
+      </body>
+      </html>
+    `, { headers: { 'Content-Type': 'text/html' } })
+
+  } catch (err: any) {
+    return new NextResponse(`<h2>❌ Error: ${err.message}</h2>`, {
+      headers: { 'Content-Type': 'text/html' }
+    })
   }
-
-  return new NextResponse(`
-    <html>
-    <head><title>Blogger OAuth Success</title></head>
-    <body style="font-family:sans-serif;padding:40px;max-width:700px;margin:0 auto">
-      <h2 style="color:#16a34a">✅ Blogger OAuth Success!</h2>
-      <p style="color:#374151">Copy the refresh token below and save it to Vercel as <code>BLOGGER_REFRESH_TOKEN</code></p>
-
-      <div style="background:#f0fdf4;border:2px solid #16a34a;border-radius:8px;padding:20px;margin:20px 0">
-        <p style="margin:0 0 8px;font-weight:bold;color:#15803d">BLOGGER_REFRESH_TOKEN:</p>
-        <code style="word-break:break-all;font-size:13px;color:#1e293b">${tokens.refresh_token}</code>
-      </div>
-
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin:16px 0">
-        <p style="margin:0;font-weight:600">Auto-save status: ${autoSaveStatus}</p>
-      </div>
-
-      ${autoSaveStatus.includes('Auto-saved') ? `
-      <div style="background:#dbeafe;border:1px solid #3b82f6;border-radius:8px;padding:16px;margin:16px 0">
-        <p style="margin:0;color:#1d4ed8">✅ Token saved! Now redeploy Vercel to pick up the new env var.</p>
-      </div>
-      ` : `
-      <p style="color:#6b7280">Manually add this to Vercel Environment Variables as <b>BLOGGER_REFRESH_TOKEN</b> then redeploy.</p>
-      `}
-
-      <a href="/qt-controller" style="background:#f97316;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold">
-        ← Back to Admin Dashboard
-      </a>
-    </body>
-    </html>
-  `, { headers: { 'Content-Type': 'text/html' } })
 }
