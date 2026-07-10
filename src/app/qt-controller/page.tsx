@@ -439,7 +439,9 @@ export default function AdminPage() {
                                 <p className="text-xs text-green-600 font-medium">✅ Posted successfully</p>
                               ) : (
                                 <p className="text-xs text-gray-500 truncate" title={r.error}>
-                                  {r.error?.includes('Not configured')
+                                  {r.error?.includes('Pending')
+                                    ? '🕐 Pending — setup in progress'
+                                    : r.error?.includes('Not configured')
                                     ? '⚙️ Not configured'
                                     : r.error?.includes('No public API')
                                     ? '🚫 No API available'
