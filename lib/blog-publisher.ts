@@ -443,27 +443,47 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
     return { platform, success: false, error: 'Not configured' }
   }
   try {
-    // Substack Draft API (undocumented but functional)
-    const subdomain = process.env.SUBSTACK_PUBLICATION_URL.replace(/https?:\/\//, '').replace(/\.substack\.com.*/, '')
-    const htmlContent = mdToHtml(
-      `${post.content}\n\n---\n📖 [Full article on QuickToolify Blog](${SITE}/blog/${post.slug})\n🛠️ [Try 240+ Free Tools — No Signup](${SITE}/tools)`
-    )
+    // Extract subdomain from URL
+    const subdomain = process.env.SUBSTACK_PUBLICATION_URL
+      .replace(/https?:\/\//, '')
+      .replace(/\.substack\.com.*/, '')
+      .replace(/\/$/, '')
+
+    const cookie = decodeURIComponent(process.env.SUBSTACK_API_KEY)
+
+    const bodyText = `${post.excerpt}\n\n${post.content.slice(0, 2000)}\n\n---\n📖 Full article: ${SITE}/blog/${post.slug}\n🛠️ Free Tools: ${SITE}/tools`
+
     const res = await fetch(`https://${subdomain}.substack.com/api/v1/posts`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Cookie: `substack.sid=${process.env.SUBSTACK_API_KEY}`,
+        'Cookie': `substack.sid=${cookie}`,
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
       },
       body: JSON.stringify({
         draft_title: post.title,
-        draft_body: JSON.stringify({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: htmlContent }] }] }),
         draft_subtitle: post.excerpt,
+        draft_body: JSON.stringify({
+          type: 'doc',
+          content: [{
+            type: 'paragraph',
+            content: [{ type: 'text', text: bodyText }]
+          }]
+        }),
         section_chosen: false,
         audience: 'everyone',
       }),
     })
-    if (!res.ok) throw new Error(`Substack: ${res.status}`)
-    return { platform, success: true, url: `https://${subdomain}.substack.com` }
+
+    const responseText = await res.text()
+    if (!res.ok) throw new Error(`Substack ${res.status}: ${responseText.slice(0, 150)}`)
+
+    const data = JSON.parse(responseText) as { id?: number; slug?: string }
+    const postUrl = data.slug
+      ? `https://${subdomain}.substack.com/p/${data.slug}`
+      : `https://${subdomain}.substack.com`
+
+    return { platform, success: true, url: postUrl }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
   }
