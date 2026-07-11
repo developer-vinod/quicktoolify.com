@@ -6,6 +6,27 @@ import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 
 const SITE = 'https://www.quicktoolify.com'
 
+// Tools that are redirected by middleware — exclude from sitemap
+// (having these in sitemap causes "redirect" errors in GSC)
+const REDIRECTED_TOOLS = new Set([
+  'pdf-to-image', 'favicon-generator', 'image-color-extractor',
+  'ai-image-generator', 'ai-photo-enhancer', 'robots-txt-generator',
+  'generate-sitemap-online', 'h1-tag-analyzer', 'internal-link-analyzer',
+  'qr-code-generator', 'mp3-cutter-trimmer-online', 'random-name-picker',
+  'pdf-to-word-converter', 'pdf-to-excel-converter', 'video-to-mp3-converter',
+  'video-to-mp3-advanced', 'grammar-checker-pro', 'plagiarism-detector-pro',
+  'text-summarizer-pro', 'summary-generator', 'countdown-timer-online',
+  'number-base-converter', 'random-team-generator', 'random-string-generator',
+  'epoch-converter', 'audio-fade-effects', 'ip-whois-lookup-advanced',
+  'random-address-generator', 'random-color-generator-palette',
+  'file-metadata-extractor', 'canonical-url-checker', 'link-extractor',
+  'schema-validator', 'graphql-tester', 'jwt-decoder', 'schema-generator',
+  'ai-cold-email-writer-free', 'convert-heic-to-jpg-online-free',
+  'css-validator', 'check-youtube-monetization-eligibility',
+  'change-audio-speed-online-free', 'png-to-svg-converter',
+  'crop-pdf-pages-online-free', 'ai-art-generator',
+])
+
 // Deduplicate categories by slug
 function uniqueCategories() {
   const seen = new Set<string>()
@@ -16,14 +37,15 @@ function uniqueCategories() {
   })
 }
 
-// All live tool slugs
+// All live tool slugs — excludes redirected tools
 function liveTools() {
   const seen = new Set<string>()
   const tools: { slug: string; categorySlug: string }[] = []
   categories.forEach(cat => {
     cat.tools.forEach(tool => {
       const hasPage = existsSync(join(process.cwd(), 'app', 'tools', tool.slug, 'page.tsx'))
-      if (tool.isLive && hasPage && !seen.has(tool.slug)) {
+      // Skip if tool is redirected by middleware (would cause GSC redirect errors)
+      if (tool.isLive && hasPage && !seen.has(tool.slug) && !REDIRECTED_TOOLS.has(tool.slug)) {
         seen.add(tool.slug)
         tools.push({ slug: tool.slug, categorySlug: cat.slug })
       }
