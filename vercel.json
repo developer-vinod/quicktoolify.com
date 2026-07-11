@@ -8,12 +8,27 @@
     },
     "app/api/blog-cron/route.ts": {
       "maxDuration": 60
+    },
+    "app/api/admin/auto-index/route.ts": {
+      "maxDuration": 60
     }
   },
   "crons": [
     {
       "path": "/api/blog-cron",
       "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/blog-cron",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/blog-cron",
+      "schedule": "0 17 * * *"
+    },
+    {
+      "path": "/api/admin/auto-index",
+      "schedule": "0 6 * * 1"
     }
   ]
 }

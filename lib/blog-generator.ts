@@ -1,312 +1,414 @@
-import { saveBlogToSupabase } from './blog-supabase';
+/**
+ * blog-generator.ts
+ *
+ * Main blog generation engine for QuickToolify.
+ * Features:
+ * - 30 Gemini API key auto-rotation (GOOGLE_GEMINI_API_KEY + GOOGLE_API_KEY_1..30)
+ * - 429 quota handling: auto-jumps to next key
+ * - Pexels image fetch with attribution
+ * - Smart internal linking from blog-topics.ts relatedSlugs
+ * - Round-robin topic selection (skips already-published)
+ * - Saves to Supabase via blog-supabase.ts
+ */
 
-function writeLog(level: 'INFO' | 'WARN' | 'ERROR' | 'SUCCESS', module: string, message: string, extra?: unknown) {
-  const prefix = `[${new Date().toISOString()}] [${level}] [${module}] ${message}`;
-  if (extra !== undefined) console.log(prefix, extra);
-  else console.log(prefix);
+import { saveBlogToSupabase, getAllBlogSlugs, type BlogPost } from './blog-supabase'
+import { fetchPexelsImage, buildPexelsAttribution } from './pexels'
+import { getNextTopic, getTopicByKeyword, type BlogTopic } from './blog-topics'
+
+const SITE = 'https://www.quicktoolify.com'
+
+// ─── Gemini Key Rotation ─────────────────────────────────────────────────────
+
+/**
+ * Returns all available Gemini keys in order:
+ * GOOGLE_GEMINI_API_KEY first (primary), then GOOGLE_API_KEY_1..30
+ */
+function getGeminiKeys(): string[] {
+  const keys: string[] = []
+
+  // Primary key
+  const primary = process.env.GOOGLE_GEMINI_API_KEY
+  if (primary) keys.push(primary)
+
+  // Keys 1–30
+  for (let i = 1; i <= 30; i++) {
+    const key = process.env[`GOOGLE_API_KEY_${i}`]
+    if (key) keys.push(key)
+  }
+
+  return keys
 }
 
-async function callAI(prompt: string): Promise<string> {
-  // Priority 1: Groq (fastest, free)
-  const groqKey = process.env.GROQ_API_KEY || process.env.NEXT_PUBLIC_GROQ_API_KEY
-  if (groqKey) {
+/**
+ * Calls Gemini REST API directly (no SDK dependency).
+ * Auto-rotates through all 30 keys on 429.
+ * Throws if all keys are exhausted.
+ */
+async function callGeminiWithRotation(prompt: string): Promise<string> {
+  const keys = getGeminiKeys()
+  if (keys.length === 0) {
+    throw new Error('No Gemini API keys configured (GOOGLE_GEMINI_API_KEY or GOOGLE_API_KEY_1..30)')
+  }
+
+  const endpoint = (key: string) =>
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`
+
+  const body = JSON.stringify({
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: 0.75,
+      maxOutputTokens: 8192,
+    },
+  })
+
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i]
+    console.log(`[BlogGen] Using Gemini key #${i + 1}/${keys.length}`)
+
     try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      const res = await fetch(endpoint(key), {
         method: 'POST',
-        headers: { 'Authorization': `Bearer ${groqKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          messages: [
-            { role: 'system', content: 'You are an expert SEO content writer for QuickToolify.com. Always respond with valid JSON only.' },
-            { role: 'user', content: prompt },
-          ],
-          temperature: 0.7,
-          max_tokens: 4096,
-          response_format: { type: 'json_object' },
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body,
+        signal: AbortSignal.timeout(55000), // 55s — stay within Vercel 60s limit
       })
-      if (res.ok) {
-        const data = await res.json() as { choices?: Array<{ message?: { content?: string } }> }
-        const content = data.choices?.[0]?.message?.content
-        if (content) { writeLog('SUCCESS', 'BlogGenerator', 'Generated via Groq'); return content }
+
+      if (res.status === 429) {
+        console.warn(`[BlogGen] Key #${i + 1} quota exhausted (429) — trying next key`)
+        continue
       }
-    } catch (e) { writeLog('WARN', 'BlogGenerator', `Groq failed: ${e}`) }
-  }
 
-  // Priority 2: Google Gemini via AI SDK
-  const geminiKey = process.env.GOOGLE_GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY
-  if (geminiKey) {
-    try {
-      const { GoogleGenerativeAI } = await import('@google/generative-ai')
-      const genAI = new GoogleGenerativeAI(geminiKey)
-      const model = genAI.getGenerativeModel({
-        model: 'gemini-1.5-flash',
-        generationConfig: { temperature: 0.7, maxOutputTokens: 4096, responseMimeType: 'application/json' },
-      })
-      const result = await model.generateContent(prompt)
-      const content = result.response.text()
-      if (content) { writeLog('SUCCESS', 'BlogGenerator', 'Generated via Gemini'); return content }
-    } catch (e) { writeLog('WARN', 'BlogGenerator', `Gemini failed: ${e}`) }
-  }
-
-  // Priority 3: OpenRouter (Gemini Flash via proxy)
-  const orKey = process.env.OPENROUTER_API_KEY
-  if (orKey) {
-    try {
-      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${orKey}`,
-          'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://www.quicktoolify.com',
-          'X-Title': 'QuickToolify Blog Generator',
-        },
-        body: JSON.stringify({
-          model: 'google/gemini-flash-1.5',
-          messages: [
-            { role: 'system', content: 'You are an expert SEO content writer for QuickToolify.com. Always respond with valid JSON only.' },
-            { role: 'user', content: prompt },
-          ],
-          temperature: 0.7,
-          max_tokens: 4096,
-          response_format: { type: 'json_object' },
-        }),
-      })
-      if (res.ok) {
-        const data = await res.json() as { choices?: Array<{ message?: { content?: string } }> }
-        const content = data.choices?.[0]?.message?.content
-        if (content) { writeLog('SUCCESS', 'BlogGenerator', 'Generated via OpenRouter'); return content }
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '')
+        console.error(`[BlogGen] Key #${i + 1} error ${res.status}: ${errText.slice(0, 200)}`)
+        // For non-quota errors (400, 500), skip to next key anyway
+        continue
       }
-    } catch (e) { writeLog('WARN', 'BlogGenerator', `OpenRouter failed: ${e}`) }
+
+      const data = await res.json() as {
+        candidates?: Array<{
+          content?: { parts?: Array<{ text?: string }> }
+        }>
+        error?: { message: string }
+      }
+
+      if (data.error) {
+        console.error(`[BlogGen] Key #${i + 1} API error: ${data.error.message}`)
+        continue
+      }
+
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text
+      if (!text) {
+        console.error(`[BlogGen] Key #${i + 1} returned empty content`)
+        continue
+      }
+
+      console.log(`[BlogGen] Key #${i + 1} succeeded`)
+      return text
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err)
+      console.error(`[BlogGen] Key #${i + 1} fetch error: ${message}`)
+      continue
+    }
   }
 
-  throw new Error('All AI providers failed — check API keys in Vercel env vars')
+  throw new Error(`All ${keys.length} Gemini keys failed or quota exhausted`)
 }
 
-export interface BlogPost {
-  title: string;
-  slug: string;
-  excerpt: string;
-  content: string;
-  tags: string[];
-  category: string;
-  readingTime: string;
-  publishedAt: string;
-  seoTitle: string;
-  seoDescription: string;
-  featuredImage?: string;
-  viralKeywords?: string[];
-  reading_time: string;
-  published_at?: string;
-  seo_title?: string;
-  seo_description?: string;
-  featured_image?: string;
-  viral_keywords?: string[];
+// ─── Internal Link Builder ────────────────────────────────────────────────────
+
+/**
+ * Builds markdown internal links for the tool page and its related slugs.
+ * These are injected naturally into the blog prompt so the AI uses them.
+ */
+function buildInternalLinks(topic: BlogTopic): string {
+  const lines: string[] = []
+
+  // Primary tool link
+  lines.push(`- **Primary tool**: [Try it free →](${SITE}/tools/${topic.toolSlug})`)
+
+  // Related tool links (3–5)
+  topic.relatedSlugs.slice(0, 5).forEach(slug => {
+    const label = slug
+      .split('-')
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ')
+    lines.push(`- **${label}**: [Use free →](${SITE}/tools/${slug})`)
+  })
+
+  // Category link
+  const categorySlug = topic.cluster.replace(/-tools$/, '') + '-tools'
+  lines.push(`- **All ${topic.category}**: [Browse free →](${SITE}/category/${categorySlug})`)
+
+  return lines.join('\n')
 }
 
-const QUICKTOOLIFY_TOPICS = [
-  // Image Tools
-  'How to Compress Images Online Free Without Losing Quality — Complete Guide',
-  'Best Free Background Remover Tools Online — No Signup Required',
-  'How to Resize Images Online Free — Step by Step Guide 2026',
-  'JPG to PNG Converter Free Online — Why and When to Convert',
-  'AI Image Upscaler Free — How to Enhance Low Quality Photos',
-  'Best Free Image Compressor Tools vs TinyPNG Comparison 2026',
-  // PDF Tools
-  'How to Compress PDF Online Free — Reduce PDF Size Without Quality Loss',
-  'Merge PDF Files Online Free — Best Tools and How to Use',
-  'PDF to Word Converter Free Online — Complete Guide 2026',
-  'How to Split PDF Pages Online Free — Quick and Easy Method',
-  // SEO Tools
-  'Best Free SEO Tools for Beginners — No Signup Required 2026',
-  'How to Check Website Speed Online Free — PageSpeed Guide',
-  'Meta Tag Generator Free — How to Write Perfect SEO Meta Tags',
-  'Free Keyword Density Checker — How to Optimize Your Content',
-  // Developer Tools
-  'JSON Formatter Online Free — Best Tools for Developers 2026',
-  'How to Use Regex Tester Online Free — Complete Beginners Guide',
-  'Base64 Encoder Decoder Free Online — What It Is and How to Use',
-  'SQL Formatter Online Free — Clean and Beautify Your SQL Queries',
-  // Text Tools
-  'Best Free Word Counter Tools Online — Features Comparison 2026',
-  'How to Use Grammar Checker Free Online — Improve Your Writing',
-  'Free Plagiarism Checker Online — How Accurate Are They?',
-  'Text to Speech Free Online — Best Tools for 2026',
-  // AI Tools
-  'Best Free AI Writing Tools Online — No Signup No Watermark 2026',
-  'How to Use AI Article Generator Free — Tips and Tricks',
-  'Free AI Content Generator vs Paid Tools — Which is Better?',
-  // Video/Audio Tools  
-  'How to Convert Video to MP3 Online Free — Quick Guide',
-  'Free Video Compressor Online — Reduce Video Size Without Quality Loss',
-  'Audio Converter Free Online — Best Formats and Tools 2026',
-  // Productivity
-  'Best Free Online Tools for Students — No Signup Required',
-  'Top 10 Free Online Tools for Marketers and Content Creators',
-  'Best Free Tools for Developers — No Registration Needed 2026',
-  'How QuickToolify Replaces 10 Paid Tools for Free',
-  'Free Online Tools vs Paid Software — What You Really Need',
-];
+// ─── Prompt Builder ───────────────────────────────────────────────────────────
 
-const FEATURED_IMAGES: Record<string, string> = {
-  'image':    'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png',
-  'pdf':      'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png',
-  'seo':      'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png',
-  'default':  'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png',
-};
+function buildPrompt(topic: BlogTopic, titleVariant: string): string {
+  const internalLinks = buildInternalLinks(topic)
 
-function getFeaturedImage(topic: string): string {
-  const lower = topic.toLowerCase();
-  if (lower.includes('image') || lower.includes('photo') || lower.includes('jpg') || lower.includes('png')) return FEATURED_IMAGES['image'];
-  if (lower.includes('pdf')) return FEATURED_IMAGES['pdf'];
-  if (lower.includes('seo') || lower.includes('keyword')) return FEATURED_IMAGES['seo'];
-  return FEATURED_IMAGES['default'];
-}
+  return `You are an expert SEO content writer for QuickToolify — a 100% free online tools platform with 240+ tools. No signup, no watermark, completely free forever.
 
-export async function generateBlogPost(topic?: string): Promise<BlogPost> {
-  const selectedTopic = topic || QUICKTOOLIFY_TOPICS[Math.floor(Math.random() * QUICKTOOLIFY_TOPICS.length)];
-  writeLog('INFO', 'BlogGenerator', `Generating blog post with Gemini for: ${selectedTopic}`);
+Write a COMPREHENSIVE, HIGH-RANKING blog post about: "${titleVariant}"
+Primary keyword: "${topic.keyword}"
 
-  const prompt = `You are an expert SEO content writer for QuickToolify.com — a free online tools platform with 240+ AI-powered tools. No signup, no watermark, 100% free forever.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ABOUT QUICKTOOLIFY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- 240+ free online tools: Image, PDF, Video, Audio, SEO, Developer, AI tools
+- Zero signup, zero watermark, zero cost — forever free
+- Files never leave the browser on most tools (privacy first)
+- Website: ${SITE}
 
-Write a COMPREHENSIVE, HIGH-QUALITY SEO blog post about: "${selectedTopic}"
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INTERNAL LINKS TO USE NATURALLY IN CONTENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+You MUST include at least 3–5 of these links naturally in the blog body:
+${internalLinks}
 
-ABOUT QUICKTOOLIFY:
-- 240+ free online tools: image tools, PDF tools, SEO tools, developer tools, text tools, video/audio tools, AI writer tools
-- 100% free forever, no signup required, no watermark
-- Browser-based — files never uploaded to servers
-- URL: https://www.quicktoolify.com
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONTENT STRUCTURE (TARGET: 1800–2200 WORDS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-TONE & STYLE:
-- Professional but friendly and helpful
-- Clear, simple English that's easy to understand
-- Target audience: students, freelancers, marketers, developers, small business owners
-- Include real tips, comparisons, and actionable advice
+## [Engaging Title — use the given title]
 
-CONTENT STRUCTURE (TARGET: 1500-2000 WORDS):
+### Introduction (150–200 words)
+- Start with a relatable real-world problem
+- State what this guide covers  
+- Mention QuickToolify's free tool as the solution
+- Include primary keyword naturally in first 100 words
 
-## [SEO-Optimized Title with Main Keyword]
+### What Is [Topic]? (150–200 words)
+- Clear explanation
+- Who needs this and why
+- Real-world use cases
 
-### Introduction (120-150 words)
-- Hook the reader with a relatable problem
-- State what they'll learn
-- Mention the main keyword naturally
+### How to Use QuickToolify's Free Tool — Step by Step (250–300 words)
+- Step 1: Go to [tool URL from internal links above]
+- Step 2 through Step 5: Detailed numbered steps
+- Include 1–2 inline links from the internal links list
 
-### What is [Topic]? (200-250 words)
-- Clear explanation with practical examples
-- Why people need this
-- 4-5 key facts/benefits in bullet points
+### Key Features — Why QuickToolify Beats the Rest (150–200 words)
+✅ 100% Free — no hidden charges ever
+✅ No Signup — use instantly, no account needed
+✅ No Watermark — clean, professional output
+✅ Browser-Based — files never leave your device
+✅ Auto-Delete — complete privacy guaranteed
 
-### How to [Do Topic] — Step by Step Guide (250-300 words)
-- Clear numbered steps
-- Include link to QuickToolify relevant tool
-- Practical tips for best results
+### Comparison Table (150–200 words)
+Compare QuickToolify vs 2–3 real competitors (like ilovepdf, smallpdf, remove.bg, tinypng based on topic).
+| Feature | QuickToolify | [Competitor 1] | [Competitor 2] |
+|---------|-------------|----------------|----------------|
+Show QuickToolify winning on: price (free), no signup, no watermark, privacy, speed.
 
-### Best Free Tools Comparison Table (150-200 words)
-| Feature | QuickToolify ⭐ | Tool 2 | Tool 3 |
-|---------|---------------|--------|--------|
-- Show QuickToolify advantages: 100% free, no signup, no watermark, unlimited use
+### Pro Tips & Advanced Usage (150–200 words)
+- 3–4 practical tips
+- Include 1–2 more internal links from the list above naturally
 
-### Pro Tips & Best Practices (200-250 words)
-- 5-6 expert tips
-- Common mistakes to avoid
-- When to use which format/approach
+### Use Cases — Who Uses This? (150–200 words)
+5 specific user types with real scenarios (students, freelancers, developers, small businesses, content creators)
 
-### Why QuickToolify is the Best Free Option (150-200 words)
-- ✅ 100% Free Forever — no hidden fees
-- ✅ No Signup Required — instant access
-- ✅ No Watermark — professional output
-- ✅ Browser-Based — files stay private
-- ✅ 240+ Tools — one platform for everything
-- Include call-to-action: [Try it free at QuickToolify](https://www.quicktoolify.com)
-
-### FAQ (200-250 words)
-5 FAQs covering common questions users search on Google.
+### ❓ FAQ — 8 Frequently Asked Questions (300–350 words)
+Format EXACTLY as:
 **Q: [Question]**
-A: [2-3 sentence answer]
+A: [Answer, 2–3 sentences]
 
-SEO REQUIREMENTS:
-- seoTitle: Under 60 chars, include main keyword
-- seoDescription: 150-160 chars, include keyword + free + CTA
-- slug: lowercase, hyphens only (e.g., "compress-images-online-free-guide")
-- tags: 5-7 relevant tags
-- category: Pick one: Image Tools / PDF Tools / SEO Tools / Developer Tools / Text Tools / AI Tools / Video Tools / Productivity
+Cover: is it free, signup required, file safety/privacy, quality, formats, limits, mobile support, comparison with paid tools
 
-OUTPUT FORMAT — OUTPUT ONLY VALID JSON, NO OTHER TEXT:
-{"title":"...","slug":"...","excerpt":"...","content":"...","tags":["..."],"category":"...","seoTitle":"...","seoDescription":"..."}
+### Conclusion (100–150 words)
+- Summarize key benefits
+- Clear CTA: [Try ${topic.keyword} free →](${SITE}/tools/${topic.toolSlug})
+- Mention 240+ tools, all free, no signup
 
-The "content" field = full markdown blog post (1500+ words).
-The "excerpt" = 2 engaging sentences about the topic (under 160 chars total).`;
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SEO REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Primary keyword "${topic.keyword}" — use 5–7 times
+- Secondary keywords: "free online", "no signup", "no watermark", "browser-based" — use 2–3x each
+- seoTitle: 50–60 chars, primary keyword first
+- seoDescription: 150–160 chars, includes keyword + "free" + call to action
+- slug: lowercase, hyphens only, 40–60 chars (e.g., "compress-pdf-free-online-2026")
+- tags: 6–8 relevant tags (strings, no special chars)
+- category: "${topic.category}"
 
-  const raw = await callAI(prompt)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT FORMAT — CRITICAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Return ONLY valid JSON — no text before or after the JSON object.
+{
+  "title": "...",
+  "slug": "...",
+  "excerpt": "2 engaging sentences, under 160 chars total",
+  "content": "full markdown blog (1800+ words with all internal links)",
+  "tags": ["tag1", "tag2"],
+  "category": "${topic.category}",
+  "seoTitle": "...",
+  "seoDescription": "..."
+}
 
-  writeLog('INFO', 'BlogGenerator', 'Gemini response received', { length: raw.length });
+IMPORTANT: Escape all quotes inside strings. content must be 1800+ words of markdown.`
+}
 
-  let parsed: any;
+// ─── JSON Parser ──────────────────────────────────────────────────────────────
+
+function parseGeminiResponse(raw: string): {
+  title: string
+  slug: string
+  excerpt: string
+  content: string
+  tags: string[]
+  category: string
+  seoTitle: string
+  seoDescription: string
+} {
+  // Strip markdown code fences if present (Gemini sometimes wraps JSON in ```json)
+  const stripped = raw
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```\s*$/i, '')
+    .trim()
+
+  let parsed: Record<string, unknown>
+
   try {
-    parsed = JSON.parse(raw);
+    parsed = JSON.parse(stripped)
   } catch {
-    const jsonMatch = raw.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) throw new Error('No valid JSON in Gemini response');
-    parsed = JSON.parse(jsonMatch[0]);
+    // Try to extract JSON object from surrounding text
+    const match = stripped.match(/\{[\s\S]*\}/)
+    if (!match) throw new Error('No valid JSON found in Gemini response')
+    parsed = JSON.parse(match[0])
   }
 
   if (!parsed.title || !parsed.content || !parsed.slug) {
-    throw new Error('Missing required fields in Gemini response');
+    throw new Error('Gemini response missing required fields: title, content, or slug')
   }
 
-  const wordCount = parsed.content.split(' ').length;
-  const readingTime = `${Math.ceil(wordCount / 200)} min read`;
-  const featuredImage = getFeaturedImage(selectedTopic);
-
-  const post: BlogPost = {
-    ...parsed,
-    readingTime,
-    publishedAt: new Date().toISOString(),
-    featuredImage,
-    viralKeywords: [],
-    reading_time: readingTime,
-    published_at: new Date().toISOString(),
-    seo_title: parsed.seoTitle || parsed.title,
-    seo_description: parsed.seoDescription || parsed.excerpt,
-    featured_image: featuredImage,
-    viral_keywords: [],
-  };
-
-  writeLog('SUCCESS', 'BlogGenerator', `Blog generated via Gemini: ${post.title}`, { wordCount });
-  return post;
-}
-
-export async function saveBlogToDatabase(post: BlogPost): Promise<{ success: boolean; error?: string }> {
-  try {
-    const result = await saveBlogToSupabase({
-      title: post.title,
-      slug: post.slug,
-      excerpt: post.excerpt,
-      content: post.content,
-      tags: post.tags,
-      category: post.category,
-      reading_time: post.readingTime,
-      seo_title: post.seoTitle,
-      seo_description: post.seoDescription,
-      featured_image: post.featuredImage,
-      viral_keywords: post.viralKeywords,
-    });
-    if (result.success) writeLog('SUCCESS', 'BlogGenerator', `Saved to Supabase: ${post.slug}`);
-    else writeLog('ERROR', 'BlogGenerator', `Supabase save failed: ${result.error}`);
-    return result;
-  } catch (error: any) {
-    writeLog('ERROR', 'BlogGenerator', `Exception: ${error.message}`);
-    return { success: false, error: error.message };
+  return {
+    title: String(parsed.title),
+    slug: String(parsed.slug).toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''),
+    excerpt: String(parsed.excerpt || ''),
+    content: String(parsed.content),
+    tags: Array.isArray(parsed.tags) ? parsed.tags.map(String) : [],
+    category: String(parsed.category || 'Tools & Guides'),
+    seoTitle: String(parsed.seoTitle || parsed.title),
+    seoDescription: String(parsed.seoDescription || parsed.excerpt || ''),
   }
 }
 
-export async function generateAndSave(topic?: string) {
+// ─── Image Injection ──────────────────────────────────────────────────────────
+
+/**
+ * Injects the Pexels image + attribution right after the first heading in content.
+ * Falls back gracefully if no image is available.
+ */
+function injectImageIntoContent(content: string, imageMarkdown: string): string {
+  // Insert after the first ## heading (title line)
+  const headingMatch = content.match(/^(##[^\n]+\n)/m)
+  if (headingMatch && headingMatch.index !== undefined) {
+    const insertAt = headingMatch.index + headingMatch[0].length
+    return (
+      content.slice(0, insertAt) +
+      '\n' + imageMarkdown + '\n\n' +
+      content.slice(insertAt)
+    )
+  }
+  // Fallback: prepend to content
+  return imageMarkdown + '\n\n' + content
+}
+
+// ─── Reading Time ─────────────────────────────────────────────────────────────
+
+function calcReadingTime(content: string): string {
+  const words = content.trim().split(/\s+/).length
+  const minutes = Math.max(1, Math.ceil(words / 200))
+  return `${minutes} min read`
+}
+
+// ─── Main Export ──────────────────────────────────────────────────────────────
+
+/**
+ * Generates a blog post and saves it to Supabase.
+ *
+ * @param topic  Optional keyword string (must match a BlogTopic.keyword).
+ *               If omitted, picks the next unpublished topic automatically.
+ * @returns      { success, post } on success or { success: false, error } on failure.
+ */
+export async function generateAndSave(
+  topic?: string
+): Promise<{ success: boolean; post?: BlogPost; error?: string }> {
   try {
-    const post = await generateBlogPost(topic);
-    await saveBlogToDatabase(post);
-    return { success: true, post };
-  } catch (error: any) {
-    return { success: false, error: error.message };
+    // 1. Resolve topic
+    let selectedTopic: BlogTopic
+
+    if (topic) {
+      const found = getTopicByKeyword(topic)
+      if (!found) {
+        return { success: false, error: `Topic not found for keyword: "${topic}"` }
+      }
+      selectedTopic = found
+    } else {
+      // Fetch already-published keywords from Supabase to avoid repeats
+      const usedSlugs = await getAllBlogSlugs().catch(() => [] as string[])
+      selectedTopic = getNextTopic(usedSlugs)
+    }
+
+    // 2. Pick a random title variant from the topic's titles array
+    const titleVariant =
+      selectedTopic.titles[Math.floor(Math.random() * selectedTopic.titles.length)]
+
+    console.log(`[BlogGen] Topic: "${selectedTopic.keyword}" | Title: "${titleVariant}"`)
+
+    // 3. Build prompt and call Gemini (with 30-key rotation)
+    const prompt = buildPrompt(selectedTopic, titleVariant)
+    const rawResponse = await callGeminiWithRotation(prompt)
+
+    // 4. Parse JSON response
+    const parsed = parseGeminiResponse(rawResponse)
+
+    // 5. Fetch Pexels image
+    const pexelsImage = await fetchPexelsImage(selectedTopic.keyword, selectedTopic.category)
+    let finalContent = parsed.content
+
+    if (pexelsImage) {
+      const attribution = buildPexelsAttribution(pexelsImage)
+      const imageMarkdown = `![${pexelsImage.alt}](${pexelsImage.url})\n${attribution}`
+      finalContent = injectImageIntoContent(finalContent, imageMarkdown)
+      console.log(`[BlogGen] Pexels image injected: ${pexelsImage.url.slice(0, 60)}...`)
+    } else {
+      console.warn('[BlogGen] No Pexels image — using logo fallback')
+    }
+
+    // 6. Build final BlogPost object
+    const post: BlogPost = {
+      title: parsed.title,
+      slug: parsed.slug,
+      excerpt: parsed.excerpt,
+      content: finalContent,
+      tags: parsed.tags,
+      category: parsed.category,
+      reading_time: calcReadingTime(finalContent),
+      published_at: new Date().toISOString(),
+      seo_title: parsed.seoTitle,
+      seo_description: parsed.seoDescription,
+      featured_image: pexelsImage
+        ? pexelsImage.urlLarge
+        : `${SITE}/logo/quicktoolify-logo.png`,
+      viral_keywords: [selectedTopic.keyword, ...selectedTopic.relatedSlugs.slice(0, 4)],
+    }
+
+    console.log(`[BlogGen] Saving: "${post.title}" (${calcReadingTime(finalContent)})`)
+
+    // 7. Save to Supabase
+    const saveResult = await saveBlogToSupabase(post)
+    if (!saveResult.success) {
+      return { success: false, error: `Supabase save failed: ${saveResult.error}` }
+    }
+
+    console.log(`[BlogGen] ✅ Published: /blog/${post.slug}`)
+    return { success: true, post }
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err)
+    console.error(`[BlogGen] ❌ Error: ${message}`)
+    return { success: false, error: message }
   }
 }
