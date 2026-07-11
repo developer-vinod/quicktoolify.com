@@ -301,8 +301,9 @@ export function middleware(request: NextRequest) {
   }
 
   // 4. Handle tool paths with categories: /[category-slug]/[tool-slug] → /tools/[tool-slug]
+  // IMPORTANT: Skip if already under /tools/ to avoid redirect loops
   const parts = pathname.split('/').filter(Boolean);
-  if (parts.length === 2) {
+  if (parts.length === 2 && parts[0] !== 'tools' && parts[0] !== 'category' && parts[0] !== 'blog' && parts[0] !== 'api') {
     const [cat, tool] = parts;
     // Check if second part is a valid tool slug
     if (EXISTING_TOOL_SLUGS.has(tool)) {
