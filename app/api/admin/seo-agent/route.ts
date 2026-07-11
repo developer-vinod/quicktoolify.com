@@ -77,13 +77,13 @@ async function generateSeoReport(data: {
   issues404: string[]
   issuesRedirect: string[]
 }): Promise<string> {
-  // Build keys array — primary + GOOGLE_API_KEY_1..5
+  // Build keys array — try all available Gemini keys
   const keys: string[] = []
   if (process.env.GOOGLE_GEMINI_API_KEY) keys.push(process.env.GOOGLE_GEMINI_API_KEY)
-  for (let i = 1; i <= 5; i++) {
-    const k = process.env[`GOOGLE_API_KEY_${i}`]
-    if (k) keys.push(k)
-  }
+  if (process.env.GOOGLE_AI_API_KEY) keys.push(process.env.GOOGLE_AI_API_KEY)
+  if (process.env.GOOGLE_API_KEY_1) keys.push(process.env.GOOGLE_API_KEY_1)
+  if (process.env.GOOGLE_API_KEY_2) keys.push(process.env.GOOGLE_API_KEY_2)
+  if (process.env.GOOGLE_API_KEY_3) keys.push(process.env.GOOGLE_API_KEY_3)
   if (keys.length === 0) return 'Gemini not configured — add GOOGLE_GEMINI_API_KEY'
 
   const prompt = `You are an SEO expert. Analyze this indexing report for quicktoolify.com and provide 3 specific actionable recommendations in 100 words:
@@ -111,16 +111,18 @@ Be concise and specific. Focus on what needs immediate attention.`
           signal: AbortSignal.timeout(15000),
         }
       )
-      if (res.status === 429) continue
-      if (!res.ok) continue
+      if (res.status === 429) { console.warn('[SEOAgent] Gemini 429 quota'); continue }
+      if (!res.ok) { console.warn(`[SEOAgent] Gemini ${res.status}`); continue }
       const data_r = await res.json() as {
         candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>
+        error?: { message: string }
       }
+      if (data_r.error) { console.warn('[SEOAgent] Gemini error:', data_r.error.message); continue }
       const text = data_r.candidates?.[0]?.content?.parts?.[0]?.text
-      if (text) return text
-    } catch { continue }
+      if (text) return text.trim()
+    } catch (e) { console.warn('[SEOAgent] Gemini fetch error:', e); continue }
   }
-  return 'Report generation skipped'
+  return 'Gemini report unavailable — all keys tried'
 }
 
 // ── Main Handler ──────────────────────────────────────────────────────────────
