@@ -17,6 +17,9 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 
+// Force dynamic — never cache this route
+export const dynamic = 'force-dynamic'
+
 const SITE_URL = 'sc-domain:quicktoolify.com' // Search Console property
 const SITE = 'https://www.quicktoolify.com'
 
@@ -291,7 +294,10 @@ export async function GET(req: NextRequest) {
     // Single URL inspection
     if (mode === 'inspect' && url) {
       const result = await inspectUrl(url)
-      return NextResponse.json({ mode: 'inspect', url, result, duration_ms: Date.now() - startTime })
+      return NextResponse.json(
+        { mode: 'inspect', url, result, duration_ms: Date.now() - startTime },
+        { headers: { 'Cache-Control': 'no-store, no-cache' } }
+      )
     }
 
     // Batch inspect key tool pages
@@ -309,22 +315,18 @@ export async function GET(req: NextRequest) {
         '/tools/json-formatter',
       ]
       const results = await batchInspectPages(keyPages)
-      return NextResponse.json({
-        mode: 'batch-inspect',
-        pages_checked: results.length,
-        results,
-        duration_ms: Date.now() - startTime,
-      })
+      return NextResponse.json(
+        { mode: 'batch-inspect', pages_checked: results.length, results, duration_ms: Date.now() - startTime },
+        { headers: { 'Cache-Control': 'no-store, no-cache' } }
+      )
     }
 
     // Default: performance report
     const performance = await getSearchPerformance(days)
-    return NextResponse.json({
-      mode: 'performance',
-      source: 'Google Search Console API',
-      duration_ms: Date.now() - startTime,
-      data: performance,
-    })
+    return NextResponse.json(
+      { mode: 'performance', source: 'Google Search Console API', duration_ms: Date.now() - startTime, data: performance },
+      { headers: { 'Cache-Control': 'no-store, no-cache' } }
+    )
 
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err)
