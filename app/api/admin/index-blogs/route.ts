@@ -1,17 +1,15 @@
 /**
  * GET /api/admin/index-blogs
- * 
- * Submits all unindexed blog posts to:
- *   - IndexNow (Bing + Yandex + Seznam — one call)
- *   - Google Indexing API (200/day quota)
- * 
- * Then marks them as indexed in Supabase (indexed_at = now).
- * 
+ *
+ * Submits all blog posts to search engines:
+ *   - IndexNow  → Bing + Yandex + Seznam (one batch call)
+ *   - Google Indexing API → 50 URLs (200/day quota limit)
+ *
+ * Also marks indexed_at in Supabase if column exists.
+ *
  * Usage:
- *   curl https://www.quicktoolify.com/api/admin/index-blogs \
- *     -H "Authorization: Bearer quicktoolify2024autoindex"
- * 
- * Safe to run multiple times — skips already-indexed posts.
+ *   https://www.quicktoolify.com/api/admin/index-blogs?secret=quicktoolify2024autoindex
+ *   Add ?force=true to resubmit already-indexed posts
  */
 
 import { NextRequest, NextResponse } from 'next/server'
@@ -21,122 +19,120 @@ import { submitToIndexNow, submitToGoogle } from '@/lib/auto-indexer'
 const SITE = 'https://www.quicktoolify.com'
 
 function isAuthorized(req: NextRequest): boolean {
-  const auth = req.headers.get('authorization')
   const secret = process.env.CRON_SECRET
-  const query = req.nextUrl.searchParams.get('secret')
   if (!secret) return false
+  const auth = req.headers.get('authorization')
+  const query = req.nextUrl.searchParams.get('secret')
   return auth === `Bearer ${secret}` || query === secret
-}
-
-function getSupabase() {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
-  )
 }
 
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    return NextResponse.json({ error: 'Unauthorized — add ?secret=CRON_SECRET' }, { status: 401 })
   }
 
   const startTime = Date.now()
-  const forceAll = req.nextUrl.searchParams.get('force') === 'true'
 
-  const supabase = getSupabase()
+  // ── 1. Fetch all blog slugs from Supabase ──────────────────────────────────
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  )
 
-  // 1. Fetch unindexed blog posts
-  let query = supabase
+  const { data: posts, error } = await supabase
     .from('blog_posts')
-    .select('id, slug, title')
-    .eq('status', 'published')
-    .order('publish_date', { ascending: false })
+    .select('id, slug, title, indexed_at')
+    .order('created_at', { ascending: false })
     .limit(200)
 
-  if (!forceAll) {
-    query = query.is('indexed_at', null)
-  }
-
-  const { data: posts, error } = await query
-
   if (error) {
-    return NextResponse.json({ error: `Supabase error: ${error.message}` }, { status: 500 })
+    console.error('[IndexBlogs] Supabase error:', error.message)
+    return NextResponse.json({
+      error: `Supabase error: ${error.message}`,
+      hint: 'Check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY env vars',
+    }, { status: 500 })
   }
 
   if (!posts || posts.length === 0) {
+    return NextResponse.json({ success: true, message: 'No blog posts found in database', total: 0 })
+  }
+
+  const forceAll = req.nextUrl.searchParams.get('force') === 'true'
+
+  // Filter unindexed only (unless force=true)
+  const toIndex = forceAll
+    ? posts
+    : posts.filter((p: Record<string, unknown>) => !p.indexed_at)
+
+  if (toIndex.length === 0) {
     return NextResponse.json({
       success: true,
-      message: '✅ All blogs already indexed! Use ?force=true to resubmit all.',
-      indexed: 0,
+      message: `All ${posts.length} blogs already indexed! Use ?force=true to resubmit.`,
+      total_in_db: posts.length,
+      already_indexed: posts.length,
       duration_ms: Date.now() - startTime,
     })
   }
 
-  // 2. Build URLs
-  const urls = posts.map((p: { slug: string }) => `${SITE}/blog/${p.slug}`)
-  console.log(`[IndexBlogs] Submitting ${urls.length} URLs...`)
+  const urls = toIndex.map((p: Record<string, unknown>) => `${SITE}/blog/${p.slug}`)
+  console.log(`[IndexBlogs] Submitting ${urls.length} URLs to search engines...`)
 
-  // 3. Submit to IndexNow (Bing/Yandex) — batch, very fast
-  const indexNowResults = await submitToIndexNow(urls).catch(err => [{
-    success: false, engine: 'IndexNow', submitted: 0,
-    error: err instanceof Error ? err.message : String(err)
+  // ── 2. IndexNow — submit all (Bing + Yandex + Seznam) ─────────────────────
+  const indexNowResults = await submitToIndexNow(urls).catch((err: Error) => [{
+    success: false, engine: 'IndexNow', submitted: 0, error: err.message,
   }])
 
-  // 4. Submit to Google Indexing API — 200/day limit, submit in batches
-  // Split into chunks of 50 to stay safe within daily quota
-  const googleBatch = urls.slice(0, 50) // First 50 today, rest tomorrow via cron
-  const googleResult = await submitToGoogle(googleBatch).catch(err => ({
+  // ── 3. Google Indexing API — max 50 at a time (200/day quota) ──────────────
+  const googleBatch = urls.slice(0, 50)
+  const googleResult = await submitToGoogle(googleBatch).catch((err: Error) => ({
     success: false, engine: 'Google Indexing API',
-    submitted: 0, failed: googleBatch.length,
-    errors: [err instanceof Error ? err.message : String(err)]
+    submitted: 0, failed: googleBatch.length, errors: [err.message],
   }))
 
-  // 5. Mark as indexed in Supabase
-  const now = new Date().toISOString()
+  // ── 4. Mark indexed_at in Supabase ─────────────────────────────────────────
   let markedCount = 0
+  const indexNowOk = indexNowResults.some((r: { success: boolean }) => r.success)
 
-  // Mark all IndexNow-submitted as indexed (IndexNow covers Bing/Yandex)
-  if (indexNowResults.some(r => r.success)) {
-    const ids = posts.map((p: { id: string }) => p.id)
-    // Batch update in chunks of 20
+  if (indexNowOk) {
+    const now = new Date().toISOString()
+    const ids = toIndex.map((p: Record<string, unknown>) => p.id)
+
+    // Batch update 20 at a time
     for (let i = 0; i < ids.length; i += 20) {
       const chunk = ids.slice(i, i + 20)
-      const { error: updateErr } = await supabase
+      const { error: upErr } = await supabase
         .from('blog_posts')
         .update({ indexed_at: now })
         .in('id', chunk)
-      if (!updateErr) markedCount += chunk.length
+
+      if (!upErr) markedCount += chunk.length
+      // If indexed_at column doesn't exist, it fails silently — that's OK
     }
   }
 
-  const duration = Date.now() - startTime
-
   return NextResponse.json({
     success: true,
-    duration_ms: duration,
-    total_submitted: urls.length,
+    duration_ms: Date.now() - startTime,
+    total_in_db: posts.length,
+    submitted_this_run: urls.length,
     indexed_at_marked: markedCount,
     engines: {
-      indexnow: indexNowResults.map(r => ({
+      indexnow: indexNowResults.map((r: { engine: string; success: boolean; submitted: number; error?: string }) => ({
         engine: r.engine,
         success: r.success,
         submitted: r.submitted,
-        error: r.error,
+        error: r.error || null,
       })),
       google: {
-        engine: googleResult.engine,
         success: googleResult.success,
         submitted: googleResult.submitted,
         failed: googleResult.failed,
         note: urls.length > 50
-          ? `Only first 50 submitted to Google (200/day quota). Run again tomorrow for remaining ${urls.length - 50}.`
-          : 'All submitted to Google',
-        errors: googleResult.errors?.slice(0, 3),
+          ? `⚠️ Only first 50 sent to Google (200/day limit). ${urls.length - 50} remaining — run again tomorrow.`
+          : '✅ All URLs sent to Google',
+        errors: googleResult.errors?.slice(0, 3) || [],
       },
     },
-    posts_submitted: posts.map((p: { title: string; slug: string }) => ({
-      title: p.title,
-      url: `${SITE}/blog/${p.slug}`,
-    })),
+    urls_submitted: urls,
   })
 }
