@@ -33,18 +33,24 @@ function liveTools() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date().toISOString()
+  const now = new Date().toISOString().split('T')[0] // "2026-07-11" format — clean date
 
   // Fetch blog posts from Supabase
   let blogPages: MetadataRoute.Sitemap = []
   try {
     const posts = await getAllBlogsFromSupabase()
-    blogPages = posts.map(post => ({
-      url: `${SITE}/blog/${post.slug}`,
-      lastModified: post.published_at || post.publish_date || now,
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    }))
+    blogPages = posts.map(post => {
+      // Fix date format — Google sitemap requires ISO 8601 without milliseconds
+      // Convert "2026-07-08T08:48:10.811" → "2026-07-08"
+      const rawDate = post.published_at || post.publish_date || now
+      const cleanDate = rawDate ? rawDate.split('T')[0] : now.split('T')[0]
+      return {
+        url: `${SITE}/blog/${post.slug}`,
+        lastModified: cleanDate,
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+      }
+    })
   } catch {
     // If Supabase fails, sitemap still works without blog posts
   }
