@@ -9,7 +9,64 @@ export interface PublishResult {
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.quicktoolify.com'
 
-// ─── Blogger ────────────────────────────────────────────────────────────────
+// ─── Pinterest ────────────────────────────────────────────────────────────────
+
+export async function publishToPinterest(post: BlogPost): Promise<PublishResult> {
+  const platform = 'Pinterest'
+  if (!process.env.PINTEREST_ACCESS_TOKEN) {
+    return { platform, success: false, error: 'Not configured' }
+  }
+
+  try {
+    const token = process.env.PINTEREST_ACCESS_TOKEN
+    const boardId = process.env.PINTEREST_BOARD_ID
+
+    // Build pin description
+    const description = `${post.title}\n\n${post.excerpt}\n\n🛠️ ${SITE}/blog/${post.slug}\n\n${(post.tags || []).slice(0, 5).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')}`
+
+    // Use featured image or fallback to logo
+    const imageUrl = (post as any).featured_image ||
+      'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'
+
+    const pinBody: Record<string, any> = {
+      title: post.title.slice(0, 100),
+      description: description.slice(0, 500),
+      link: `${SITE}/blog/${post.slug}`,
+      media_source: {
+        source_type: 'image_url',
+        url: imageUrl,
+      },
+    }
+
+    // Add board if configured
+    if (boardId) {
+      pinBody.board_id = boardId
+    }
+
+    const res = await fetch('https://api.pinterest.com/v5/pins', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(pinBody),
+    })
+
+    const data = await res.json() as { id?: string; link?: string; error_message?: string; code?: number; message?: string }
+
+    if (!res.ok) {
+      throw new Error(`Pinterest ${res.status}: ${data.message || data.error_message || 'Unknown error'}`)
+    }
+
+    return {
+      platform,
+      success: true,
+      url: `https://www.pinterest.com/pin/${data.id}`,
+    }
+  } catch (err) {
+    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
+  }
+}
 
 async function getBloggerToken(): Promise<string> {
   const res = await fetch('https://oauth2.googleapis.com/token', {
@@ -508,6 +565,7 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     publishToBluesky(post),
     publishToTumblr(post),
     publishToSubstack(post),
+    publishToPinterest(post),
   ])
 
   // ── Skipped platforms — not configured / disabled ─────────────────────────
@@ -521,7 +579,7 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     { platform: 'HubPages',    success: false, error: 'No public API available'     },
   ]
 
-  const platforms = ['LinkedIn', 'Blogger', 'Bluesky', 'Tumblr', 'Substack']
+  const platforms = ['LinkedIn', 'Blogger', 'Bluesky', 'Tumblr', 'Substack', 'Pinterest']
   const active = settled.map((r, i) =>
     r.status === 'fulfilled' ? r.value : { platform: platforms[i], success: false, error: String(r.reason) }
   )
