@@ -14,6 +14,9 @@
     },
     "app/api/admin/index-blogs/route.ts": {
       "maxDuration": 60
+    },
+    "app/api/admin/seo-agent/route.ts": {
+      "maxDuration": 60
     }
   },
   "crons": [
@@ -28,6 +31,10 @@
     {
       "path": "/api/blog-cron",
       "schedule": "0 17 * * *"
+    },
+    {
+      "path": "/api/admin/seo-agent",
+      "schedule": "0 6 * * *"
     },
     {
       "path": "/api/admin/auto-index",
