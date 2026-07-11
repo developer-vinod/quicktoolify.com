@@ -11,6 +11,9 @@
     },
     "app/api/admin/auto-index/route.ts": {
       "maxDuration": 60
+    },
+    "app/api/admin/index-blogs/route.ts": {
+      "maxDuration": 60
     }
   },
   "crons": [
@@ -29,6 +32,10 @@
     {
       "path": "/api/admin/auto-index",
       "schedule": "0 6 * * 1"
+    },
+    {
+      "path": "/api/admin/index-blogs",
+      "schedule": "0 7 * * *"
     }
   ]
 }
