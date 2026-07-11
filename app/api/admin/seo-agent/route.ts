@@ -54,12 +54,16 @@ async function getSitemapUrls(): Promise<string[]> {
 // ── Check URL status ──────────────────────────────────────────────────────────
 async function checkUrlStatus(url: string): Promise<{ url: string; status: number; ok: boolean }> {
   try {
+    // Use GET (not HEAD) — some Next.js pages return 301 on HEAD requests
     const res = await fetch(url, {
-      method: 'HEAD',
+      method: 'GET',
       redirect: 'manual',
       signal: AbortSignal.timeout(8000),
+      headers: { 'User-Agent': 'QuickToolify-SEOBot/1.0' },
     })
-    return { url, status: res.status, ok: res.status === 200 }
+    // 200 = ok, 3xx = redirect issue, 4xx = error
+    const ok = res.status === 200
+    return { url, status: res.status, ok }
   } catch {
     return { url, status: 0, ok: false }
   }
@@ -73,12 +77,14 @@ async function generateSeoReport(data: {
   issues404: string[]
   issuesRedirect: string[]
 }): Promise<string> {
-  const keys = [
-    process.env.GOOGLE_GEMINI_API_KEY,
-    ...Array.from({ length: 10 }, (_, i) => process.env[`GOOGLE_API_KEY_${i + 1}`])
-  ].filter(Boolean) as string[]
-
-  if (keys.length === 0) return 'Gemini not configured'
+  // Build keys array — primary + GOOGLE_API_KEY_1..5
+  const keys: string[] = []
+  if (process.env.GOOGLE_GEMINI_API_KEY) keys.push(process.env.GOOGLE_GEMINI_API_KEY)
+  for (let i = 1; i <= 5; i++) {
+    const k = process.env[`GOOGLE_API_KEY_${i}`]
+    if (k) keys.push(k)
+  }
+  if (keys.length === 0) return 'Gemini not configured — add GOOGLE_GEMINI_API_KEY'
 
   const prompt = `You are an SEO expert. Analyze this indexing report for quicktoolify.com and provide 3 specific actionable recommendations in 100 words:
 
