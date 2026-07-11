@@ -287,12 +287,9 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(newUrl, { status: 301 });
   }
 
-  // 2. Handle old blog paths: /blog/[slug] → redirect to home or category
-  if (pathname.startsWith('/blog/')) {
-    const newUrl = new URL('/', request.url);
-    newUrl.search = request.nextUrl.search;
-    return NextResponse.redirect(newUrl, { status: 301 });
-  }
+  // 2. Allow blog paths through — /blog and /blog/[slug] are valid pages
+  // NOTE: Old rule that redirected /blog/* to homepage has been removed.
+  // Blog pages are now properly served at /blog/[slug]
 
   // 3. Handle category redirects (e.g., /image-tools → /category/image-tools)
   const categorySlug = pathname.split('/')[1];
@@ -329,9 +326,13 @@ export function middleware(request: NextRequest) {
   if (
     !pathname.startsWith('/tools/') &&
     !pathname.startsWith('/category/') &&
-    !pathname.startsWith('/blog/') &&
+    !pathname.startsWith('/blog') &&   // covers /blog AND /blog/[slug]
     !pathname.startsWith('/api/') &&
     !pathname.startsWith('/_next/') &&
+    !pathname.startsWith('/cookie-policy') &&
+    !pathname.startsWith('/youtube-tools-hub') &&
+    !pathname.startsWith('/sitemap') &&
+    !pathname.startsWith('/rss') &&
     pathname !== '/' &&
     pathname !== '/about' &&
     pathname !== '/contact' &&

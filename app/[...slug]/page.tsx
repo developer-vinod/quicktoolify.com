@@ -1,28 +1,16 @@
-'use client';
+/**
+ * Catch-all route — handles any URL that doesn't match existing pages.
+ *
+ * Previously this was 'use client' with router.replace('/') which caused:
+ * - Google to see HTTP 200 + "Redirecting..." text
+ * - Soft 404 — Google penalizes pages that show redirect text but return 200
+ *
+ * Fixed: server-side notFound() returns proper HTTP 404 to Googlebot.
+ * This makes "Crawled - currently not indexed" pages properly 404 instead.
+ */
 
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { notFound } from 'next/navigation'
 
 export default function CatchAllPage() {
-  const router = useRouter();
-
-  useEffect(() => {
-    // Redirect to homepage
-    router.replace('/');
-  }, [router]);
-
-  return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: '60vh',
-      textAlign: 'center',
-      padding: '2rem',
-    }}>
-      <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}>Redirecting...</h1>
-      <p style={{ fontSize: '1.2rem' }}>You are being redirected to the homepage.</p>
-    </div>
-  );
+  notFound()
 }
