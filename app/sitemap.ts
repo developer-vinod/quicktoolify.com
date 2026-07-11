@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { categories } from '@/lib/categories'
 import { existsSync } from 'fs'
 import { join } from 'path'
+import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 
 const SITE = 'https://www.quicktoolify.com'
 
@@ -31,8 +32,22 @@ function liveTools() {
   return tools
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date().toISOString()
+
+  // Fetch blog posts from Supabase
+  let blogPages: MetadataRoute.Sitemap = []
+  try {
+    const posts = await getAllBlogsFromSupabase()
+    blogPages = posts.map(post => ({
+      url: `${SITE}/blog/${post.slug}`,
+      lastModified: post.published_at || post.publish_date || now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    }))
+  } catch {
+    // If Supabase fails, sitemap still works without blog posts
+  }
 
   // Static top-level pages
   const staticPages: MetadataRoute.Sitemap = [
@@ -96,5 +111,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
-  return [...staticPages, ...categoryPages, ...toolPages]
+  return [...staticPages, ...categoryPages, ...toolPages, ...blogPages]
 }
