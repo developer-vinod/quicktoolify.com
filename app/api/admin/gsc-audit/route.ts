@@ -139,21 +139,22 @@ export async function GET(req: NextRequest) {
       rows?: Array<{ keys: string[]; clicks: number; impressions: number; ctr: number; position: number }>
     }
 
-    // 3. Inspect key pages
+    // 3. Inspect key pages — run in parallel with concurrency limit
     const keyPages = [
       '/', '/tools/image-compressor', '/tools/pdf-compressor',
-      '/tools/merge-pdf', '/tools/qr-code-generator', '/tools/grammar-checker',
-      '/tools/image-background-remover', '/tools/text-summarizer',
-      '/blog', '/tools/video-compressor',
+      '/tools/merge-pdf', '/tools/qr-code-generator',
+      '/blog', '/tools/image-background-remover',
+      '/tools/text-summarizer', '/tools/video-compressor', '/tools/grammar-checker',
     ]
-    const inspections: Array<ReturnType<typeof inspectUrl> extends Promise<infer T> ? T : never> = []
-    for (const page of keyPages) {
-      try {
-        const result = await inspectUrl(token, page)
-        inspections.push(result)
-        await new Promise(r => setTimeout(r, 300))
-      } catch (e) {
-        inspections.push({ url: page, verdict: 'ERROR', coverage: String(e), last_crawled: '', in_sitemap: false, indexing: '', robots: '', mobile: '', canonical: '' })
+
+    // Inspect 5 at a time to stay within timeout
+    const inspections: Awaited<ReturnType<typeof inspectUrl>>[] = []
+    for (let i = 0; i < keyPages.length; i += 5) {
+      const batch = keyPages.slice(i, i + 5)
+      const batchResults = await Promise.allSettled(batch.map(p => inspectUrl(token, p)))
+      for (const r of batchResults) {
+        if (r.status === 'fulfilled') inspections.push(r.value)
+        else inspections.push({ url: '', verdict: 'ERROR', coverage: String(r.reason), last_crawled: '', in_sitemap: false, indexing: '', robots: '', mobile: '', canonical: '' })
       }
     }
 

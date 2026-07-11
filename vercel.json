@@ -17,6 +17,12 @@
     },
     "app/api/admin/seo-agent/route.ts": {
       "maxDuration": 60
+    },
+    "app/api/admin/gsc-audit/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/admin/gsc-report/route.ts": {
+      "maxDuration": 60
     }
   },
   "crons": [
