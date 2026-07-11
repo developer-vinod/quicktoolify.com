@@ -6,7 +6,6 @@ import { getBlogBySlug, getAllBlogSlugs } from '@/lib/blog-supabase'
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
 import remarkHtml from 'remark-html'
-import rehypeSanitize from 'rehype-sanitize'
 
 const SITE = 'https://www.quicktoolify.com'
 
@@ -47,7 +46,12 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getBlogBySlug(params.slug)
   if (!post) notFound()
 
-  const processed = await remark().use(remarkGfm).use(rehypeSanitize).use(remarkHtml).process(post.content)
+  // Process markdown → HTML
+  // remarkHtml with sanitize:false allows Pexels <img> tags from markdown content
+  const processed = await remark()
+    .use(remarkGfm)
+    .use(remarkHtml, { sanitize: false })
+    .process(post.content)
   const html = processed.toString()
   const postUrl = `${SITE}/blog/${post.slug}`
   const img = post.featured_image || `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`

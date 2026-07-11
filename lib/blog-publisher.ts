@@ -483,7 +483,134 @@ export async function publishToTwitter(post: BlogPost): Promise<PublishResult> {
   }
 }
 
-// ─── Vocal.media ────────────────────────────────────────────────────────────
+// ─── LiveJournal ─────────────────────────────────────────────────────────────
+// Uses XML-RPC API — no OAuth needed, just username + password
+// Docs: https://www.livejournal.com/doc/server/ljp.csp.xml-rpc.protocol.html
+
+export async function publishToLiveJournal(post: BlogPost): Promise<PublishResult> {
+  const platform = 'LiveJournal'
+  const username = process.env.LIVEJOURNAL_USERNAME
+  const password = process.env.LIVEJOURNAL_PASSWORD
+
+  if (!username || !password) {
+    return { platform, success: false, error: 'LIVEJOURNAL_USERNAME or LIVEJOURNAL_PASSWORD not set' }
+  }
+
+  try {
+    const crypto = await import('crypto')
+
+    // LiveJournal requires MD5 challenge-response auth
+    // Step 1: Get challenge
+    const challengeXml = `<?xml version="1.0"?>
+<methodCall>
+  <methodName>LJ.XMLRPC.getchallenge</methodName>
+  <params></params>
+</methodCall>`
+
+    const challengeRes = await fetch('https://www.livejournal.com/interface/xmlrpc', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/xml' },
+      body: challengeXml,
+      signal: AbortSignal.timeout(20000),
+    })
+
+    const challengeText = await challengeRes.text()
+
+    // Extract the challenge value — format: c0:timestamp:...:...:...:hexhash
+    // It appears as the <string> value for the "challenge" member
+    const challengeMatch = challengeText.match(/<name>challenge<\/name>\s*<value><string>([^<]+)<\/string><\/value>/)
+
+    if (!challengeMatch) {
+      console.error('[LJ] Challenge response:', challengeText.slice(0, 500))
+      throw new Error('Failed to get LJ challenge — check username/password')
+    }
+
+    const challenge = challengeMatch[1]
+    const md5Pass = crypto.createHash('md5').update(password).digest('hex')
+    const authResponse = crypto.createHash('md5').update(challenge + md5Pass).digest('hex')
+
+    // Build post HTML
+    const postHtml = `<div style="font-family:Arial,sans-serif;max-width:800px;color:#333;line-height:1.8;">
+<p style="font-style:italic;color:#666;border-left:3px solid #4f46e5;padding-left:12px;">${post.excerpt}</p>
+${post.content.slice(0, 3000)}
+<hr style="border:1px solid #eee;margin:24px 0;" />
+<div style="background:#f0f4ff;padding:16px;border-radius:8px;text-align:center;">
+<p><strong>🛠️ Try 240+ Free Online Tools — No Signup!</strong></p>
+<p>100% free forever. No watermark. Browser-based.</p>
+<p><a href="${SITE}/blog/${post.slug}" style="color:#4f46e5;">📖 Read Full Article</a> | <a href="${SITE}/tools" style="color:#4f46e5;">🚀 Try Free Tools</a></p>
+</div>
+<p style="font-size:0.85em;color:#999;">Tags: ${(post.tags || []).join(', ')}</p>
+</div>`
+
+    const tags = (post.tags || []).slice(0, 10).join(', ')
+
+    // Step 2: Post entry
+    const postXml = `<?xml version="1.0"?>
+<methodCall>
+  <methodName>LJ.XMLRPC.postevent</methodName>
+  <params>
+    <param>
+      <value>
+        <struct>
+          <member><name>username</name><value><string>${username}</string></value></member>
+          <member><name>auth_method</name><value><string>challenge</string></value></member>
+          <member><name>auth_challenge</name><value><string>${challenge}</string></value></member>
+          <member><name>auth_response</name><value><string>${authResponse}</string></value></member>
+          <member><name>ver</name><value><int>1</int></value></member>
+          <member><name>subject</name><value><string>${post.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</string></value></member>
+          <member><name>event</name><value><string>${postHtml.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</string></value></member>
+          <member><name>year</name><value><int>${new Date().getFullYear()}</int></value></member>
+          <member><name>mon</name><value><int>${new Date().getMonth() + 1}</int></value></member>
+          <member><name>day</name><value><int>${new Date().getDate()}</int></value></member>
+          <member><name>hour</name><value><int>${new Date().getHours()}</int></value></member>
+          <member><name>min</name><value><int>${new Date().getMinutes()}</int></value></member>
+          <member><name>props</name>
+            <value>
+              <struct>
+                <member><name>taglist</name><value><string>${tags}</string></value></member>
+                <member><name>opt_preformatted</name><value><int>1</int></value></member>
+              </struct>
+            </value>
+          </member>
+          <member><name>security</name><value><string>public</string></value></member>
+        </struct>
+      </value>
+    </param>
+  </params>
+</methodCall>`
+
+    const postRes = await fetch('https://www.livejournal.com/interface/xmlrpc', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/xml' },
+      body: postXml,
+      signal: AbortSignal.timeout(30000),
+    })
+
+    const postText = await postRes.text()
+
+    // Check for errors in response
+    if (postText.includes('<fault>')) {
+      const errMatch = postText.match(/<name>faultString<\/name>[\s\S]*?<value><string>([^<]+)<\/string>/)
+      throw new Error(errMatch ? errMatch[1] : 'LiveJournal post failed')
+    }
+
+    // Extract item ID from response
+    const itemIdMatch = postText.match(/<name>itemid<\/name>[\s\S]*?<value><int>(\d+)<\/int>/)
+    const itemId = itemIdMatch ? itemIdMatch[1] : null
+
+    return {
+      platform,
+      success: true,
+      url: itemId
+        ? `https://${username.toLowerCase()}.livejournal.com/${parseInt(itemId).toString(16)}.html`
+        : `https://${username.toLowerCase()}.livejournal.com`,
+    }
+  } catch (err) {
+    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
+  }
+}
+
+
 // NOTE: vocal.media does not have a public API — auto-posting not supported.
 // Marked as skipped with a clear message.
 export async function publishToVocal(post: BlogPost): Promise<PublishResult> {
@@ -565,21 +692,22 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     publishToBluesky(post),
     publishToTumblr(post),
     publishToSubstack(post),
-    publishToPinterest(post),
+    publishToPinterest(post),   // ✅ ENABLED — token via /api/pinterest-auth
+    publishToLiveJournal(post), // ✅ ENABLED — username + password
   ])
 
   // ── Skipped platforms — not configured / disabled ─────────────────────────
   const skipped: PublishResult[] = [
-    { platform: 'WordPress',   success: false, error: 'Pending — setup in progress' },
-    { platform: 'Dev.to',      success: false, error: 'Pending — API key needed'    },
-    { platform: 'Twitter/X',   success: false, error: 'Disabled — not configured'   },
-    { platform: 'Telegram',    success: false, error: 'Disabled — not configured'   },
-    { platform: 'Mastodon',    success: false, error: 'Disabled — not configured'   },
-    { platform: 'Vocal.media', success: false, error: 'No public API available'     },
-    { platform: 'HubPages',    success: false, error: 'No public API available'     },
+    { platform: 'WordPress',   success: false, error: 'Pending — setup in progress'          },
+    { platform: 'Dev.to',      success: false, error: 'Pending — API key needed'             },
+    { platform: 'Twitter/X',   success: false, error: 'Disabled — not configured'            },
+    { platform: 'Telegram',    success: false, error: 'Disabled — not configured'            },
+    { platform: 'Mastodon',    success: false, error: 'Disabled — not configured'            },
+    { platform: 'Vocal.media', success: false, error: 'No public API available'              },
+    { platform: 'HubPages',    success: false, error: 'No public API available'              },
   ]
 
-  const platforms = ['LinkedIn', 'Blogger', 'Bluesky', 'Tumblr', 'Substack', 'Pinterest']
+  const platforms = ['LinkedIn', 'Blogger', 'Bluesky', 'Tumblr', 'Substack', 'Pinterest', 'LiveJournal']
   const active = settled.map((r, i) =>
     r.status === 'fulfilled' ? r.value : { platform: platforms[i], success: false, error: String(r.reason) }
   )
