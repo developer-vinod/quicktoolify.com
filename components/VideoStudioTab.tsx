@@ -1789,6 +1789,426 @@ function ToolCard({
   );
 }
 
+      </button>
+    </div>
+  );
+}
+
+// ─── Export & Publish Panel ───────────────────────────────────────────────────
+function ExportPublishPanel({
+  script, selectedTool, toolSlug,
+}: {
+  script: VideoScript;
+  selectedTool: ToolEntry | null;
+  toolSlug: string;
+}) {
+  // States
+  const [recording, setRecording]     = useState(false);
+  const [recordProgress, setRecordProgress] = useState(0);
+  const [videoBlob, setVideoBlob]     = useState<Blob | null>(null);
+  const [videoUrl, setVideoUrl]       = useState<string | null>(null);     // local preview
+  const [cloudVideoUrl, setCloudVideoUrl]   = useState<string | null>(null);
+  const [cloudThumbUrl, setCloudThumbUrl]   = useState<string | null>(null);
+  const [metaUrl, setMetaUrl]         = useState<string | null>(null);
+  const [exporting, setExporting]     = useState(false);
+  const [exportDone, setExportDone]   = useState(false);
+  const [publishing, setPublishing]   = useState(false);
+  const [publishResult, setPublishResult] = useState<{ videoId: string; videoUrl: string } | null>(null);
+  const [statusMsg, setStatusMsg]     = useState('');
+  const [errorMsg, setErrorMsg]       = useState('');
+  const mediaRecRef = useRef<MediaRecorder | null>(null);
+  const chunksRef   = useRef<Blob[]>([]);
+
+  // ── Record canvas to webm/mp4 using MediaRecorder ──────────────────────
+  async function startRecording() {
+    // Find the video player canvas in the DOM
+    const canvas = document.querySelector('canvas[width="800"], canvas[width="450"]') as HTMLCanvasElement | null;
+    if (!canvas) {
+      setErrorMsg('Canvas not found — play the video first to make sure it is rendered');
+      return;
+    }
+
+    setRecording(true);
+    setErrorMsg('');
+    setVideoBlob(null);
+    setVideoUrl(null);
+    setExportDone(false);
+    chunksRef.current = [];
+
+    const totalDuration = script.scenes?.reduce((s, sc) => s + sc.duration, 0) || 60;
+
+    try {
+      // Capture canvas stream at 30fps
+      const stream = (canvas as any).captureStream?.(30) as MediaStream | undefined;
+      if (!stream) {
+        setErrorMsg('captureStream not supported in this browser. Try Chrome or Edge.');
+        setRecording(false);
+        return;
+      }
+
+      // Pick best supported format
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : MediaRecorder.isTypeSupported('video/webm')
+          ? 'video/webm'
+          : 'video/mp4';
+
+      const rec = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 2_500_000 });
+      mediaRecRef.current = rec;
+
+      rec.ondataavailable = (e) => { if (e.data.size > 0) chunksRef.current.push(e.data); };
+
+      rec.onstop = () => {
+        const blob = new Blob(chunksRef.current, { type: mimeType });
+        const url  = URL.createObjectURL(blob);
+        setVideoBlob(blob);
+        setVideoUrl(url);
+        setRecording(false);
+        setRecordProgress(100);
+        setStatusMsg(`✅ Recording done! ${(blob.size / 1024 / 1024).toFixed(1)}MB`);
+      };
+
+      rec.start(1000); // collect data every 1 second
+
+      // Track progress
+      const interval = setInterval(() => {
+        setRecordProgress(p => Math.min(p + (100 / totalDuration), 99));
+      }, 1000);
+
+      // Auto-stop after video duration
+      setTimeout(() => {
+        clearInterval(interval);
+        if (rec.state === 'recording') rec.stop();
+      }, (totalDuration + 1) * 1000);
+
+    } catch (err) {
+      setErrorMsg(`Recording failed: ${err instanceof Error ? err.message : String(err)}`);
+      setRecording(false);
+    }
+  }
+
+  function stopRecording() {
+    if (mediaRecRef.current?.state === 'recording') {
+      mediaRecRef.current.stop();
+    }
+  }
+
+  // ── Convert blob to base64 ─────────────────────────────────────────────
+  function blobToBase64(blob: Blob): Promise<string> {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result as string);
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  // ── Get thumbnail base64 from canvas ──────────────────────────────────
+  function getThumbnailBase64(width: number): string | null {
+    const canvas = document.querySelector(`canvas[width="${width}"]`) as HTMLCanvasElement | null;
+    return canvas ? canvas.toDataURL('image/jpeg', 0.92) : null;
+  }
+
+  // ── Export to Cloudinary ───────────────────────────────────────────────
+  async function exportToCloudinary() {
+    if (!videoBlob) { setErrorMsg('Record the video first'); return; }
+    setExporting(true);
+    setErrorMsg('');
+    setStatusMsg('📤 Uploading to Cloudinary...');
+
+    try {
+      const videoBase64 = await blobToBase64(videoBlob);
+      const thumbBase64     = getThumbnailBase64(1280) || getThumbnailBase64(800) || '';
+      const thumbVertBase64 = getThumbnailBase64(1080) || '';
+
+      const meta = {
+        title:           script.videoTitle || `${selectedTool?.name} — Free Tool`,
+        description:     buildDescription(script, selectedTool),
+        tags:            script.hashtags?.map((h: string) => h.replace('#', '')) || [],
+        pinnedComment:   buildPinnedComment(selectedTool, toolSlug),
+        hashtags:        script.hashtags || [],
+        toolName:        selectedTool?.name || '',
+        toolSlug:        toolSlug,
+        voiceoverScript: script.voiceoverScript || '',
+        timestamps:      script.scenes?.map((s: VideoScene, i: number) => {
+          let t = script.scenes.slice(0, i).reduce((a: number, sc: VideoScene) => a + sc.duration, 0);
+          const mm = String(Math.floor(t / 60)).padStart(2,'0');
+          const ss = String(t % 60).padStart(2,'0');
+          return `${mm}:${ss} — ${s.headline}`;
+        }) || [],
+      };
+
+      const res = await fetch('/api/admin/video-export', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ videoBase64, thumbnailBase64: thumbBase64, thumbnailVertBase64: thumbVertBase64, meta }),
+      });
+
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || 'Export failed');
+
+      setCloudVideoUrl(data.assets.videoUrl);
+      setCloudThumbUrl(data.assets.thumbnailUrl);
+      setMetaUrl(data.assets.metaUrl);
+      setExportDone(true);
+      setStatusMsg('✅ Saved to Cloudinary! Ready to publish to YouTube.');
+    } catch (err) {
+      setErrorMsg(`Export failed: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setExporting(false);
+    }
+  }
+
+  // ── Publish to YouTube ─────────────────────────────────────────────────
+  async function publishToYouTube() {
+    if (!cloudVideoUrl) { setErrorMsg('Export to Cloudinary first'); return; }
+    setPublishing(true);
+    setErrorMsg('');
+    setStatusMsg('🚀 Publishing to YouTube...');
+
+    try {
+      const res = await fetch('/api/admin/youtube-publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          videoUrl:      cloudVideoUrl,
+          thumbnailUrl:  cloudThumbUrl,
+          title:         script.videoTitle || `${selectedTool?.name} — 100% Free Tool`,
+          description:   buildDescription(script, selectedTool),
+          tags:          [...(script.hashtags?.map((h: string) => h.replace('#','')) || []), selectedTool?.name || '', 'quicktoolify', 'free online tools', 'india'],
+          categoryId:    '28',
+          privacyStatus: 'public',
+          pinnedComment: buildPinnedComment(selectedTool, toolSlug),
+          madeForKids:   false,
+        }),
+      });
+
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || 'Publish failed');
+
+      setPublishResult({ videoId: data.videoId, videoUrl: data.videoUrl });
+      setStatusMsg(`🎉 Published! youtube.com/watch?v=${data.videoId}`);
+    } catch (err) {
+      setErrorMsg(`Publish failed: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setPublishing(false);
+    }
+  }
+
+  // ── Download local video ───────────────────────────────────────────────
+  function downloadVideo() {
+    if (!videoUrl) return;
+    const a = document.createElement('a');
+    a.href = videoUrl;
+    a.download = `${toolSlug || 'video'}-quicktoolify.webm`;
+    a.click();
+  }
+
+  return (
+    <div style={{
+      marginTop: 20,
+      background: 'linear-gradient(135deg, #0f0628 0%, #0d1b4b 100%)',
+      borderRadius: 16, border: '1px solid rgba(168,85,247,0.25)',
+      padding: 20, color: '#fff',
+    }}>
+      <h3 style={{ margin: '0 0 16px', fontWeight: 800, fontSize: 16, color: '#fff', display: 'flex', alignItems: 'center', gap: 8 }}>
+        <span>🚀</span> Export &amp; Publish
+      </h3>
+
+      {/* Step indicators */}
+      <div style={{ display: 'flex', gap: 4, marginBottom: 18, flexWrap: 'wrap' }}>
+        {[
+          { n: 1, label: 'Record', done: !!videoBlob },
+          { n: 2, label: 'Export', done: exportDone },
+          { n: 3, label: 'Publish', done: !!publishResult },
+        ].map(({ n, label, done }) => (
+          <div key={n} style={{
+            display: 'flex', alignItems: 'center', gap: 6,
+            background: done ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.06)',
+            border: `1px solid ${done ? '#10b981' : 'rgba(255,255,255,0.12)'}`,
+            borderRadius: 999, padding: '4px 12px', fontSize: 12, fontWeight: 700,
+          }}>
+            <span style={{
+              width: 18, height: 18, borderRadius: '50%',
+              background: done ? '#10b981' : 'rgba(168,85,247,0.4)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: 10, fontWeight: 800,
+            }}>
+              {done ? '✓' : n}
+            </span>
+            {label}
+          </div>
+        ))}
+      </div>
+
+      {/* STEP 1: Record */}
+      <div style={{ marginBottom: 14, background: 'rgba(255,255,255,0.04)', borderRadius: 10, padding: 14 }}>
+        <p style={{ margin: '0 0 10px', fontSize: 13, color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>
+          Step 1: Record video from canvas
+        </p>
+        <p style={{ margin: '0 0 10px', fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>
+          Press Play on the video first, then click Record. The canvas will be captured in real-time.
+        </p>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {!recording ? (
+            <button onClick={startRecording} disabled={recording} style={{
+              background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+              border: 'none', borderRadius: 8, padding: '9px 18px',
+              color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer',
+              boxShadow: '0 4px 14px rgba(239,68,68,0.35)',
+            }}>
+              🔴 Start Recording
+            </button>
+          ) : (
+            <button onClick={stopRecording} style={{
+              background: '#374151', border: 'none', borderRadius: 8,
+              padding: '9px 18px', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer',
+            }}>
+              ⏹ Stop Recording
+            </button>
+          )}
+          {videoBlob && (
+            <button onClick={downloadVideo} style={{
+              background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)',
+              borderRadius: 8, padding: '9px 14px', color: '#fff', fontWeight: 600, fontSize: 13, cursor: 'pointer',
+            }}>
+              ⬇️ Download WebM
+            </button>
+          )}
+        </div>
+        {recording && (
+          <div style={{ marginTop: 10 }}>
+            <div style={{ background: 'rgba(255,255,255,0.1)', borderRadius: 999, height: 6, overflow: 'hidden' }}>
+              <div style={{
+                background: 'linear-gradient(90deg, #ef4444, #f97316)',
+                height: '100%', width: `${recordProgress}%`, transition: 'width 1s linear',
+                borderRadius: 999,
+              }} />
+            </div>
+            <p style={{ margin: '6px 0 0', fontSize: 11, color: '#f87171' }}>
+              🔴 Recording... {recordProgress.toFixed(0)}% — Auto-stops when video ends
+            </p>
+          </div>
+        )}
+        {videoBlob && (
+          <video src={videoUrl || ''} controls style={{ width: '100%', marginTop: 10, borderRadius: 8, maxHeight: 200 }} />
+        )}
+      </div>
+
+      {/* STEP 2: Export to Cloudinary */}
+      <div style={{ marginBottom: 14, background: 'rgba(255,255,255,0.04)', borderRadius: 10, padding: 14 }}>
+        <p style={{ margin: '0 0 10px', fontSize: 13, color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>
+          Step 2: Save to Cloudinary + Generate Meta File
+        </p>
+        <button onClick={exportToCloudinary} disabled={!videoBlob || exporting} style={{
+          background: !videoBlob || exporting
+            ? 'rgba(255,255,255,0.1)'
+            : 'linear-gradient(135deg, #f97316, #fb923c)',
+          border: 'none', borderRadius: 8, padding: '9px 18px',
+          color: !videoBlob ? 'rgba(255,255,255,0.35)' : '#fff',
+          fontWeight: 700, fontSize: 13,
+          cursor: !videoBlob || exporting ? 'not-allowed' : 'pointer',
+          boxShadow: videoBlob && !exporting ? '0 4px 14px rgba(249,115,22,0.35)' : 'none',
+        }}>
+          {exporting ? '⏳ Uploading...' : '☁️ Export to Cloudinary'}
+        </button>
+        {exportDone && (
+          <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {cloudVideoUrl && (
+              <a href={cloudVideoUrl} target="_blank" style={{ color: '#10b981', fontSize: 12, wordBreak: 'break-all' }}>
+                🎬 Video: {cloudVideoUrl.slice(0, 60)}...
+              </a>
+            )}
+            {cloudThumbUrl && (
+              <a href={cloudThumbUrl} target="_blank" style={{ color: '#60a5fa', fontSize: 12, wordBreak: 'break-all' }}>
+                🖼️ Thumbnail: {cloudThumbUrl.slice(0, 60)}...
+              </a>
+            )}
+            {metaUrl && (
+              <a href={metaUrl} target="_blank" style={{ color: '#a78bfa', fontSize: 12, wordBreak: 'break-all' }}>
+                📄 Meta JSON: {metaUrl.slice(0, 60)}...
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* STEP 3: Publish to YouTube */}
+      <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 10, padding: 14 }}>
+        <p style={{ margin: '0 0 10px', fontSize: 13, color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>
+          Step 3: Publish to YouTube @QuickToolify
+        </p>
+
+        {!process.env.NEXT_PUBLIC_YOUTUBE_CONFIGURED && (
+          <div style={{
+            background: 'rgba(234,179,8,0.1)', border: '1px solid rgba(234,179,8,0.3)',
+            borderRadius: 8, padding: '10px 12px', marginBottom: 12, fontSize: 12, color: '#fbbf24',
+          }}>
+            ⚙️ YouTube not configured yet.{' '}
+            <a href="/api/admin/youtube-auth" target="_blank" style={{ color: '#fde68a', fontWeight: 700 }}>
+              Click here to connect YouTube →
+            </a>
+            <br />After connecting, add <code>YOUTUBE_CLIENT_ID</code>, <code>YOUTUBE_CLIENT_SECRET</code>,{' '}
+            <code>YOUTUBE_REFRESH_TOKEN</code>, <code>YOUTUBE_CHANNEL_ID</code> to Vercel env.
+          </div>
+        )}
+
+        <button onClick={publishToYouTube} disabled={!exportDone || publishing} style={{
+          background: !exportDone || publishing
+            ? 'rgba(255,255,255,0.1)'
+            : 'linear-gradient(135deg, #ff0000, #cc0000)',
+          border: 'none', borderRadius: 8, padding: '10px 20px',
+          color: !exportDone ? 'rgba(255,255,255,0.35)' : '#fff',
+          fontWeight: 800, fontSize: 14,
+          cursor: !exportDone || publishing ? 'not-allowed' : 'pointer',
+          boxShadow: exportDone && !publishing ? '0 4px 20px rgba(255,0,0,0.4)' : 'none',
+          display: 'flex', alignItems: 'center', gap: 10,
+        }}>
+          {publishing
+            ? <><span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>🔄</span> Publishing...</>
+            : <>▶ Publish to YouTube</>
+          }
+        </button>
+
+        {publishResult && (
+          <div style={{
+            marginTop: 14, background: 'rgba(16,185,129,0.15)',
+            border: '1px solid rgba(16,185,129,0.3)', borderRadius: 10, padding: 14,
+          }}>
+            <p style={{ margin: '0 0 8px', fontWeight: 800, fontSize: 15, color: '#10b981' }}>
+              🎉 Published to YouTube!
+            </p>
+            <a href={publishResult.videoUrl} target="_blank" style={{
+              color: '#34d399', fontWeight: 700, fontSize: 14,
+              textDecoration: 'none', display: 'block', marginBottom: 6,
+            }}>
+              ▶ {publishResult.videoUrl}
+            </a>
+            <p style={{ margin: 0, fontSize: 12, color: 'rgba(255,255,255,0.5)' }}>
+              Video ID: {publishResult.videoId} · Thumbnail + Pinned comment auto-set
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Status / Error */}
+      {statusMsg && !errorMsg && (
+        <p style={{ margin: '12px 0 0', fontSize: 13, color: '#10b981', fontWeight: 600 }}>{statusMsg}</p>
+      )}
+      {errorMsg && (
+        <div style={{
+          marginTop: 12, background: 'rgba(239,68,68,0.1)',
+          border: '1px solid rgba(239,68,68,0.3)', borderRadius: 8, padding: '10px 12px',
+          fontSize: 12, color: '#f87171',
+        }}>
+          ❌ {errorMsg}
+        </div>
+      )}
+
+      <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    </div>
+  );
+}
+
 // ─── Main export ──────────────────────────────────────────────────────────────
 export default function VideoStudioTab({
   topic, setTopic, toolName, setToolName, toolSlug, setToolSlug,
@@ -2075,6 +2495,13 @@ export default function VideoStudioTab({
                 multiline
               />
             </div>
+
+            {/* ── Export & Publish Panel ── */}
+            <ExportPublishPanel
+              script={script}
+              selectedTool={selectedTool}
+              toolSlug={toolSlug}
+            />
           </div>
 
           {/* Script sidebar */}
