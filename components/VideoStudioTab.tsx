@@ -1098,18 +1098,16 @@ function VideoPlayer({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Auto-play if requested — use ref to avoid stale closure
-  const playRef = useRef(play);
-  useEffect(() => { playRef.current = play; }, [play]);
+  // Auto-play ref — defined AFTER play useCallback below
+  const playRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     if (autoPlay) {
-      // Wait for canvas to render, then start playing
-      const timer = setTimeout(() => playRef.current(), 1000);
+      const timer = setTimeout(() => playRef.current?.(), 1000);
       return () => clearTimeout(timer);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // run once on mount
+  }, []);
 
   const stop = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
@@ -1149,6 +1147,9 @@ function VideoPlayer({
     }
     rafRef.current = requestAnimationFrame(loop);
   }, [playing, script.musicMood, totalDuration, draw, getSceneAt, stop, onVideoEnd]);
+
+  // Keep playRef in sync — must be AFTER play is declared
+  useEffect(() => { playRef.current = play; }, [play]);
 
   const pause = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
