@@ -487,107 +487,234 @@ function getCounterValue(target: number, elapsed: number, duration: number): num
   return Math.floor(eased * target);
 }
 
-// ─── Thumbnail frame (drawn before play, looks like YouTube thumbnail) ────────
+// ─── Professional YouTube Thumbnail (landscape 1280×720) ─────────────────────
 function drawThumbnailFrame(
   ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement,
-  tool: { name: string; emoji: string; categoryName: string } | null,
+  tool: { name: string; emoji: string; categoryName: string; slug?: string } | null,
   theme: ReturnType<typeof getTheme>
 ) {
   const W = canvas.width, H = canvas.height;
+  const toolName = tool?.name || 'QuickToolify Tool';
+  const accent   = theme.accent;
 
-  // Background gradient
-  const grad = ctx.createLinearGradient(0, 0, W, H);
-  grad.addColorStop(0, theme.bg[0]);
-  grad.addColorStop(1, theme.bg[1]);
-  ctx.fillStyle = grad;
+  // ── 1. Rich background: radial spotlight + dark vignette ──────────────────
+  ctx.fillStyle = '#070010';
   ctx.fillRect(0, 0, W, H);
 
-  // Grid
-  drawGrid(ctx, W, H, theme.accent, 0);
+  // Diagonal split — left side bright, right dark
+  const diagGrad = ctx.createLinearGradient(0, 0, W * 0.65, H);
+  diagGrad.addColorStop(0, '#1a0040');
+  diagGrad.addColorStop(0.5, '#0a001f');
+  diagGrad.addColorStop(1, '#000008');
+  ctx.fillStyle = diagGrad;
+  ctx.fillRect(0, 0, W, H);
 
-  // Glow orbs
-  drawGlowCircle(ctx, W * 0.2, H * 0.25, 90, theme.glow, 0);
-  drawGlowCircle(ctx, W * 0.8, H * 0.75, 70, theme.glow, 1);
+  // Big spotlight glow from top-left
+  const spot1 = ctx.createRadialGradient(W * 0.3, H * 0.2, 0, W * 0.3, H * 0.2, W * 0.7);
+  spot1.addColorStop(0, hexToRgba(accent, 0.22));
+  spot1.addColorStop(0.4, hexToRgba(accent, 0.06));
+  spot1.addColorStop(1, 'transparent');
+  ctx.fillStyle = spot1;
+  ctx.fillRect(0, 0, W, H);
 
-  // Logo strip
-  drawLogoStrip(ctx, W);
+  // Secondary warm glow bottom-right
+  const spot2 = ctx.createRadialGradient(W * 0.85, H * 0.85, 0, W * 0.85, H * 0.85, W * 0.5);
+  spot2.addColorStop(0, 'rgba(255,140,0,0.18)');
+  spot2.addColorStop(1, 'transparent');
+  ctx.fillStyle = spot2;
+  ctx.fillRect(0, 0, W, H);
 
-  // Neon border
-  drawNeonBorder(ctx, W, H, theme.accent, 0.5);
-
-  // "FREE" badge in top-right
+  // ── 2. Diagonal accent stripe across middle ───────────────────────────────
   ctx.save();
-  ctx.font = 'bold 20px "Arial Black", sans-serif';
-  ctx.textAlign = 'center';
-  const freeW = 90, freeH = 36;
-  const freeX = W - freeW - 16, freeY = 40;
-  const freeGrad = ctx.createLinearGradient(freeX, freeY, freeX + freeW, freeY + freeH);
-  freeGrad.addColorStop(0, '#f59e0b');
-  freeGrad.addColorStop(1, '#ef4444');
-  ctx.fillStyle = freeGrad;
+  ctx.globalAlpha = 0.12;
+  ctx.fillStyle = accent;
   ctx.beginPath();
-  if (typeof ctx.roundRect === 'function') ctx.roundRect(freeX, freeY, freeW, freeH, 8);
-  else ctx.rect(freeX, freeY, freeW, freeH);
+  ctx.moveTo(0, H * 0.35);
+  ctx.lineTo(W, H * 0.15);
+  ctx.lineTo(W, H * 0.62);
+  ctx.lineTo(0, H * 0.82);
+  ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.shadowColor = 'rgba(0,0,0,0.5)';
-  ctx.shadowBlur = 4;
-  ctx.fillText('FREE', freeX + freeW / 2, freeY + 25);
+  ctx.globalAlpha = 1;
   ctx.restore();
 
-  // Emoji accent
-  if (tool?.emoji) {
-    ctx.font = `${60 + Math.sin(0) * 3}px serif`;
-    ctx.textAlign = 'center';
-    ctx.fillText(tool.emoji, W / 2, H * 0.3);
+  // ── 3. Fine grid texture ───────────────────────────────────────────────────
+  ctx.save();
+  ctx.globalAlpha = 0.06;
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 0.5;
+  for (let x = 0; x < W; x += 50) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
   }
+  for (let y = 0; y < H; y += 50) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
 
-  // Tool name (big bold)
-  const toolDisplayName = tool?.name || 'QuickToolify';
-  const nameSize = toolDisplayName.length > 20 ? 38 : toolDisplayName.length > 13 ? 46 : 56;
-  ctx.font = `bold ${nameSize}px "Arial Black", "Arial", sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#ffffff';
-  ctx.shadowColor = theme.accent;
-  ctx.shadowBlur = 20;
-  wrapText(ctx, toolDisplayName, W / 2, H * 0.48, W * 0.85, nameSize * 1.25);
+  // ── 4. LEFT column — SHOCKING price badge + rupee visual ──────────────────
+  // Big "₹0" in huge yellow — the money hook
+  ctx.save();
+  ctx.font = 'bold 110px "Arial Black", "Impact", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ffd700';
+  ctx.shadowColor = 'rgba(255,215,0,0.6)';
+  ctx.shadowBlur = 30;
+  ctx.fillText('₹0', W * 0.04, H * 0.58);
   ctx.shadowBlur = 0;
+  ctx.restore();
 
-  // Category badge
-  if (tool?.categoryName) {
-    ctx.font = 'bold 14px "Arial", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = hexToRgba(theme.accent, 0.9);
-    ctx.fillText(tool.categoryName.toUpperCase(), W / 2, H * 0.63);
+  // Strikethrough "₹999" above
+  ctx.save();
+  ctx.font = 'bold 38px "Arial Black", sans-serif';
+  ctx.fillStyle = '#ff4444';
+  ctx.textAlign = 'left';
+  ctx.fillText('₹999/mo', W * 0.04, H * 0.34);
+  // Red strikethrough line
+  const stWidth = ctx.measureText('₹999/mo').width;
+  ctx.strokeStyle = '#ff4444';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(W * 0.04, H * 0.34 - 14);
+  ctx.lineTo(W * 0.04 + stWidth, H * 0.34 - 14);
+  ctx.stroke();
+  ctx.restore();
+
+  // "vs FREE" below the ₹0
+  ctx.save();
+  ctx.font = 'bold 22px "Arial Black", sans-serif';
+  ctx.fillStyle = '#10b981';
+  ctx.textAlign = 'left';
+  ctx.fillText('→  COMPLETELY FREE', W * 0.04, H * 0.7);
+  ctx.restore();
+
+  // ── 5. RIGHT column — Tool name (HUGE, takes up 60% width) ────────────────
+  const maxW    = W * 0.58;
+  const nameLen = toolName.length;
+  const nameSize = nameLen > 25 ? 58 : nameLen > 18 ? 70 : nameLen > 12 ? 82 : 96;
+
+  // Shadow / outline layers
+  ctx.save();
+  ctx.font      = `bold ${nameSize}px "Arial Black", "Impact", sans-serif`;
+  ctx.textAlign = 'right';
+
+  // Black outline (thick)
+  ctx.strokeStyle  = 'rgba(0,0,0,0.95)';
+  ctx.lineWidth    = 14;
+  ctx.lineJoin     = 'round';
+  ctx.strokeText(toolName, W * 0.97, H * 0.5, maxW);
+
+  // Gold/white gradient fill
+  const nameGrad = ctx.createLinearGradient(W * 0.38, H * 0.25, W * 0.38, H * 0.65);
+  nameGrad.addColorStop(0, '#ffffff');
+  nameGrad.addColorStop(0.45, '#ffe066');
+  nameGrad.addColorStop(1, '#ff9800');
+  ctx.fillStyle   = nameGrad;
+  ctx.shadowColor = '#ff9800';
+  ctx.shadowBlur  = 22;
+  ctx.fillText(toolName, W * 0.97, H * 0.5, maxW);
+  ctx.shadowBlur  = 0;
+  ctx.restore();
+
+  // ── 6. Top-left — "FREE FOREVER" pill (hot pink, bold) ───────────────────
+  ctx.save();
+  const pill1W = 220, pill1H = 48, pill1X = 18, pill1Y = 18;
+  const p1g = ctx.createLinearGradient(pill1X, pill1Y, pill1X + pill1W, pill1Y);
+  p1g.addColorStop(0, '#ff0080');
+  p1g.addColorStop(1, '#ff4500');
+  ctx.fillStyle = p1g;
+  ctx.shadowColor = '#ff0080';
+  ctx.shadowBlur  = 16;
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(pill1X, pill1Y, pill1W, pill1H, 24);
+  else ctx.rect(pill1X, pill1Y, pill1W, pill1H);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.font      = 'bold 22px "Arial Black", sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.fillText('🔥 FREE FOREVER', pill1X + pill1W / 2, pill1Y + 32);
+  ctx.restore();
+
+  // ── 7. Top-right — "NO SIGNUP" pill (green, trustworthy) ─────────────────
+  ctx.save();
+  const pill2W = 190, pill2H = 48, pill2X = W - 208, pill2Y = 18;
+  ctx.fillStyle = '#00c853';
+  ctx.shadowColor = '#00c853';
+  ctx.shadowBlur  = 14;
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(pill2X, pill2Y, pill2W, pill2H, 24);
+  else ctx.rect(pill2X, pill2Y, pill2W, pill2H);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.font      = 'bold 20px "Arial Black", sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.fillText('✅ NO SIGNUP', pill2X + pill2W / 2, pill2Y + 32);
+  ctx.restore();
+
+  // ── 8. Middle left — Emoji (big, animated feel with shadow) ──────────────
+  if (tool?.emoji) {
+    ctx.save();
+    ctx.font         = '88px serif';
+    ctx.textAlign    = 'left';
+    ctx.shadowColor  = accent;
+    ctx.shadowBlur   = 24;
+    ctx.fillText(tool.emoji, W * 0.04, H * 0.92);
+    ctx.shadowBlur   = 0;
+    ctx.restore();
   }
 
-  // "NO SIGNUP" pill
-  const ns = 'NO SIGNUP NEEDED';
-  ctx.font = 'bold 13px "Arial", sans-serif';
-  ctx.textAlign = 'center';
-  const nsW = ctx.measureText(ns).width + 28;
-  const nsX = W / 2 - nsW / 2, nsY = H * 0.7;
-  ctx.fillStyle = '#10b981';
+  // ── 9. Bottom bar — quicktoolify branding ────────────────────────────────
+  const barH = 52, barY = H - barH;
+  const barGrad = ctx.createLinearGradient(0, barY, W, barY);
+  barGrad.addColorStop(0, '#4f0090');
+  barGrad.addColorStop(0.5, '#7c3aed');
+  barGrad.addColorStop(1, '#4f0090');
+  ctx.fillStyle = barGrad;
+  ctx.fillRect(0, barY, W, barH);
+
+  // Glowing top edge on bar
+  ctx.save();
+  ctx.strokeStyle = accent;
+  ctx.lineWidth   = 2;
+  ctx.shadowColor = accent;
+  ctx.shadowBlur  = 8;
   ctx.beginPath();
-  if (typeof ctx.roundRect === 'function') ctx.roundRect(nsX, nsY, nsW, 26, 13);
-  else ctx.rect(nsX, nsY, nsW, 26);
-  ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.fillText(ns, W / 2, nsY + 18);
+  ctx.moveTo(0, barY); ctx.lineTo(W, barY);
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.restore();
 
-  // Stats strip
-  ctx.font = 'bold 12px "Arial", sans-serif';
+  ctx.font      = 'bold 22px "Arial Black", sans-serif';
+  ctx.fillStyle = '#ffffff';
   ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(255,255,255,0.45)';
-  ctx.fillText('240+ Tools  •  100% Free  •  No Watermark  •  Instant Results', W / 2, H * 0.85);
+  ctx.fillText('⚡ quicktoolify.com  —  240+ Free AI Tools  —  India\'s #1 Free Tool Platform', W / 2, barY + 34);
 
-  // Bottom branding
-  ctx.font = '12px "Arial", sans-serif';
-  ctx.fillStyle = 'rgba(255,255,255,0.25)';
-  ctx.fillText('quicktoolify.com', W / 2, H * 0.93);
+  // ── 10. Star rating bottom-right corner ──────────────────────────────────
+  ctx.save();
+  ctx.font      = '20px serif';
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#ffd700';
+  ctx.fillText('★★★★★', W - 20, H - barH - 14);
+  ctx.font      = 'bold 14px "Arial", sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  ctx.fillText('4.9 • 12K+ reviews', W - 20, H - barH - 34);
+  ctx.restore();
 
-  // Progress bar (zero)
-  ctx.fillStyle = theme.accent + '55';
+  // ── 11. "WATCH NOW →" arrow CTA ───────────────────────────────────────────
+  ctx.save();
+  ctx.font      = 'bold 18px "Arial Black", sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#fffde7';
+  ctx.shadowColor = '#000';
+  ctx.shadowBlur  = 4;
+  ctx.fillText('▶  WATCH NOW', W * 0.97, H - barH - 60);
+  ctx.shadowBlur  = 0;
+  ctx.restore();
+
+  // Progress bar at 0
+  ctx.fillStyle = accent + '55';
   ctx.fillRect(0, H - 4, W, 4);
 }
 
@@ -1054,157 +1181,393 @@ function VideoPlayer({
   );
 }
 
-// ─── YouTube Thumbnail Canvas (1280×720) ──────────────────────────────────────
+// ─── YouTube Thumbnail Canvas (1280×720) — Professional Design ───────────────
 function ThumbnailCanvas({ tool, theme }: {
   tool: ToolEntry | null;
   theme: ReturnType<typeof getTheme>;
 }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const hzRef  = useRef<HTMLCanvasElement>(null); // 1280×720 landscape
+  const vtRef  = useRef<HTMLCanvasElement>(null); // 1080×1920 vertical (Shorts/Reels)
+  const [mode, setMode] = useState<'landscape' | 'vertical'>('landscape');
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+  // ── Draw landscape thumbnail ──────────────────────────────────────────────
+  function drawLandscape(canvas: HTMLCanvasElement) {
+    const ctx = canvas.getContext('2d'); if (!ctx) return;
     const W = 1280, H = 720;
+    const toolName = tool?.name || 'QuickToolify Tool';
 
-    // Dark gradient bg
-    const grad = ctx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, '#0f0618');
-    grad.addColorStop(0.4, '#1a0533');
-    grad.addColorStop(1, '#0d1b4b');
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    // ── BG: dark purple with diagonal light leak ──────────────────────────
+    ctx.fillStyle = '#060010'; ctx.fillRect(0, 0, W, H);
 
-    // Grid
-    drawGrid(ctx, W, H, theme.accent, 0.2);
+    // Diagonal warm gradient (left bright, right dark)
+    const diagGrad = ctx.createLinearGradient(0, 0, W * 0.7, H);
+    diagGrad.addColorStop(0, '#1e004a');
+    diagGrad.addColorStop(0.55, '#0c001e');
+    diagGrad.addColorStop(1, '#00000f');
+    ctx.fillStyle = diagGrad; ctx.fillRect(0, 0, W, H);
 
-    // Glow orbs
-    drawGlowCircle(ctx, W * 0.15, H * 0.2, 150, theme.glow, 0);
-    drawGlowCircle(ctx, W * 0.85, H * 0.75, 120, theme.glow, 1);
+    // Top-left spotlight
+    const s1 = ctx.createRadialGradient(W*0.28, H*0.18, 0, W*0.28, H*0.18, W*0.65);
+    s1.addColorStop(0, hexToRgba(theme.accent, 0.25));
+    s1.addColorStop(0.5, hexToRgba(theme.accent, 0.06));
+    s1.addColorStop(1, 'transparent');
+    ctx.fillStyle = s1; ctx.fillRect(0, 0, W, H);
 
-    // Neon border
-    ctx.save();
-    ctx.strokeStyle = theme.accent;
-    ctx.lineWidth = 6;
-    ctx.shadowColor = theme.accent;
-    ctx.shadowBlur = 30;
-    ctx.globalAlpha = 0.8;
-    ctx.strokeRect(6, 6, W - 12, H - 12);
-    ctx.restore();
+    // Bottom-right warm orange glow
+    const s2 = ctx.createRadialGradient(W*0.88, H*0.88, 0, W*0.88, H*0.88, W*0.45);
+    s2.addColorStop(0, 'rgba(255,120,0,0.2)');
+    s2.addColorStop(1, 'transparent');
+    ctx.fillStyle = s2; ctx.fillRect(0, 0, W, H);
 
-    // "FREE" badge top-left
-    ctx.save();
-    const freeGrad = ctx.createLinearGradient(30, 30, 200, 90);
-    freeGrad.addColorStop(0, '#f59e0b');
-    freeGrad.addColorStop(1, '#ef4444');
-    ctx.fillStyle = freeGrad;
+    // Diagonal accent band
+    ctx.save(); ctx.globalAlpha = 0.1; ctx.fillStyle = theme.accent;
     ctx.beginPath();
-    if (typeof ctx.roundRect === 'function') ctx.roundRect(30, 30, 170, 62, 14);
-    else ctx.rect(30, 30, 170, 62);
-    ctx.fill();
-    ctx.font = 'bold 42px "Arial Black", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#fff';
-    ctx.shadowColor = 'rgba(0,0,0,0.6)';
-    ctx.shadowBlur = 8;
-    ctx.fillText('FREE', 115, 75);
-    ctx.restore();
+    ctx.moveTo(0, H*0.3); ctx.lineTo(W, H*0.1);
+    ctx.lineTo(W, H*0.65); ctx.lineTo(0, H*0.85);
+    ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1; ctx.restore();
 
-    // "NO SIGNUP" badge top-right
+    // Fine grid
+    ctx.save(); ctx.globalAlpha = 0.055; ctx.strokeStyle = theme.accent; ctx.lineWidth = 0.5;
+    for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    ctx.globalAlpha = 1; ctx.restore();
+
+    // ── LEFT SIDE: Money hook ─────────────────────────────────────────────
+    // Strikethrough price
     ctx.save();
-    ctx.fillStyle = '#10b981';
-    ctx.beginPath();
-    if (typeof ctx.roundRect === 'function') ctx.roundRect(W - 260, 30, 230, 62, 14);
-    else ctx.rect(W - 260, 30, 230, 62);
-    ctx.fill();
-    ctx.font = 'bold 26px "Arial Black", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#fff';
-    ctx.fillText('NO SIGNUP', W - 145, 69);
+    ctx.font = 'bold 58px "Arial Black", Impact, sans-serif';
+    ctx.fillStyle = '#ff4444'; ctx.textAlign = 'left';
+    const priceTxt = '₹999/mo'; ctx.fillText(priceTxt, 60, H*0.33);
+    const pW = ctx.measureText(priceTxt).width;
+    ctx.strokeStyle = '#ff2222'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(60, H*0.33-20); ctx.lineTo(60+pW, H*0.33-20); ctx.stroke();
     ctx.restore();
 
-    // Large emoji
-    const emoji = tool?.emoji || '⚡';
-    ctx.font = '130px serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(emoji, W * 0.18, H * 0.58);
+    // Big ₹0 — the hero element
+    ctx.save();
+    ctx.font = 'bold 180px "Arial Black", Impact, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffd700'; ctx.shadowColor = 'rgba(255,215,0,0.7)'; ctx.shadowBlur = 40;
+    ctx.fillText('₹0', 50, H*0.78);
+    ctx.shadowBlur = 0; ctx.restore();
 
-    // Tool name — big bold yellow
-    const toolName = tool?.name || 'QuickToolify Tools';
-    const nameSize = toolName.length > 24 ? 68 : toolName.length > 16 ? 80 : 96;
-    ctx.font = `bold ${nameSize}px "Arial Black", "Arial", sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#facc15';
-    ctx.shadowColor = '#f59e0b';
-    ctx.shadowBlur = 28;
-    wrapText(ctx, toolName, W / 2, H * 0.42, W * 0.85, nameSize * 1.2);
-    ctx.shadowBlur = 0;
+    // "FOREVER FREE" below
+    ctx.save();
+    ctx.font = 'bold 28px "Arial Black", sans-serif';
+    ctx.fillStyle = '#10b981'; ctx.textAlign = 'left';
+    ctx.fillText('✓ FOREVER FREE', 60, H*0.88);
+    ctx.restore();
 
-    // Benefit subline
-    ctx.font = 'bold 36px "Arial", sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.textAlign = 'center';
-    ctx.fillText('100% Free • Instant Results • No Upload', W / 2, H * 0.7);
+    // Vertical divider line
+    ctx.save();
+    const divX = W * 0.38;
+    const divGrad = ctx.createLinearGradient(divX, H*0.1, divX, H*0.9);
+    divGrad.addColorStop(0, 'transparent');
+    divGrad.addColorStop(0.3, hexToRgba(theme.accent, 0.8));
+    divGrad.addColorStop(0.7, hexToRgba(theme.accent, 0.8));
+    divGrad.addColorStop(1, 'transparent');
+    ctx.strokeStyle = divGrad; ctx.lineWidth = 3;
+    ctx.shadowColor = theme.accent; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(divX, H*0.1); ctx.lineTo(divX, H*0.9); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.restore();
 
-    // Category pill
+    // ── RIGHT SIDE: Tool name — THE STAR ─────────────────────────────────
+    const rX = W * 0.42, rW = W * 0.55;
+    const nLen = toolName.length;
+    const nSize = nLen > 28 ? 72 : nLen > 20 ? 86 : nLen > 14 ? 100 : 118;
+
+    // Multi-pass text for depth: drop-shadow → outline → gradient fill
+    ctx.save();
+    ctx.font = `bold ${nSize}px "Arial Black", Impact, sans-serif`;
+    ctx.textAlign = 'left';
+
+    // Pass 1: deep shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.9)';
+    ctx.fillText(toolName, rX + 8, H*0.54 + 8, rW);
+
+    // Pass 2: thick black outline
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 16; ctx.lineJoin = 'round';
+    ctx.strokeText(toolName, rX, H*0.54, rW);
+
+    // Pass 3: gradient fill (white → gold → orange)
+    const tg = ctx.createLinearGradient(rX, H*0.28, rX, H*0.58);
+    tg.addColorStop(0, '#ffffff');
+    tg.addColorStop(0.4, '#ffe44d');
+    tg.addColorStop(1, '#ff8c00');
+    ctx.fillStyle = tg;
+    ctx.shadowColor = '#ff8c00'; ctx.shadowBlur = 30;
+    ctx.fillText(toolName, rX, H*0.54, rW);
+    ctx.shadowBlur = 0; ctx.restore();
+
+    // Tool category pill
     if (tool?.categoryName) {
-      const catText = tool.categoryName;
-      ctx.font = 'bold 28px "Arial", sans-serif';
-      ctx.textAlign = 'center';
-      const catW = ctx.measureText(catText).width + 48;
-      const catX = W / 2 - catW / 2;
-      ctx.fillStyle = hexToRgba(theme.accent, 0.3);
-      ctx.strokeStyle = hexToRgba(theme.accent, 0.8);
-      ctx.lineWidth = 2;
+      ctx.save();
+      ctx.font = 'bold 24px "Arial", sans-serif'; ctx.textAlign = 'left';
+      const catPW = ctx.measureText(tool.categoryName).width + 36;
+      const catGrad = ctx.createLinearGradient(rX, H*0.6, rX+catPW, H*0.6);
+      catGrad.addColorStop(0, hexToRgba(theme.accent, 0.3));
+      catGrad.addColorStop(1, hexToRgba(theme.accent, 0.15));
+      ctx.fillStyle = catGrad;
       ctx.beginPath();
-      if (typeof ctx.roundRect === 'function') ctx.roundRect(catX, H * 0.76, catW, 46, 23);
-      else ctx.rect(catX, H * 0.76, catW, 46);
-      ctx.fill(); ctx.stroke();
+      if (typeof ctx.roundRect === 'function') ctx.roundRect(rX, H*0.61, catPW, 38, 19);
+      else ctx.rect(rX, H*0.61, catPW, 38);
+      ctx.fill();
+      ctx.strokeStyle = hexToRgba(theme.accent, 0.7); ctx.lineWidth = 1.5;
+      ctx.stroke();
       ctx.fillStyle = '#fff';
-      ctx.fillText(catText, W / 2, H * 0.76 + 32);
+      ctx.fillText(tool.categoryName, rX + 18, H*0.61 + 26);
+      ctx.restore();
     }
 
-    // Branding strip at bottom
-    const stripGrad = ctx.createLinearGradient(0, H - 60, W, H);
-    stripGrad.addColorStop(0, '#4c1d95');
-    stripGrad.addColorStop(1, '#6d28d9');
-    ctx.fillStyle = stripGrad;
-    ctx.fillRect(0, H - 60, W, 60);
-    ctx.font = 'bold 28px "Arial", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#fff';
-    ctx.fillText('⚡ quicktoolify.com  —  240+ Free AI Tools', W / 2, H - 22);
+    // Benefit line
+    ctx.save();
+    ctx.font = 'bold 30px "Arial", sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(255,255,255,0.82)';
+    ctx.fillText('No Signup  •  No Watermark  •  Instant', rX, H*0.75);
+    ctx.restore();
 
-    // Scanlines
+    // ── TOP BADGES ────────────────────────────────────────────────────────
+    // "🔥 FREE FOREVER" — hot pink pill
+    ctx.save();
+    const fp1g = ctx.createLinearGradient(30, 28, 260, 28);
+    fp1g.addColorStop(0, '#ff0080'); fp1g.addColorStop(1, '#ff4500');
+    ctx.fillStyle = fp1g; ctx.shadowColor = '#ff0080'; ctx.shadowBlur = 18;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') ctx.roundRect(28, 26, 230, 56, 28);
+    else ctx.rect(28, 26, 230, 56);
+    ctx.fill(); ctx.shadowBlur = 0;
+    ctx.font = 'bold 26px "Arial Black", sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.fillText('🔥 FREE FOREVER', 143, 62);
+    ctx.restore();
+
+    // "✅ NO SIGNUP" — green pill
+    ctx.save();
+    ctx.fillStyle = '#00b341'; ctx.shadowColor = '#00e05a'; ctx.shadowBlur = 14;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') ctx.roundRect(W-268, 26, 240, 56, 28);
+    else ctx.rect(W-268, 26, 240, 56);
+    ctx.fill(); ctx.shadowBlur = 0;
+    ctx.font = 'bold 26px "Arial Black", sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.fillText('✅ NO SIGNUP', W-148, 62);
+    ctx.restore();
+
+    // Emoji (large, bottom-left area)
+    if (tool?.emoji) {
+      ctx.font = '110px serif';
+      ctx.textAlign = 'left';
+      ctx.shadowColor = theme.accent; ctx.shadowBlur = 30;
+      ctx.fillText(tool.emoji, 60, H*0.68);
+      ctx.shadowBlur = 0;
+    }
+
+    // ── BOTTOM BAR ────────────────────────────────────────────────────────
+    const bBarY = H - 62;
+    const bBarGrad = ctx.createLinearGradient(0, bBarY, W, bBarY);
+    bBarGrad.addColorStop(0, '#3b0082'); bBarGrad.addColorStop(0.5, '#6d28d9'); bBarGrad.addColorStop(1, '#3b0082');
+    ctx.fillStyle = bBarGrad; ctx.fillRect(0, bBarY, W, 62);
+    // glow edge
+    ctx.save(); ctx.strokeStyle = theme.accent; ctx.lineWidth = 2;
+    ctx.shadowColor = theme.accent; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.moveTo(0,bBarY); ctx.lineTo(W,bBarY); ctx.stroke();
+    ctx.shadowBlur = 0; ctx.restore();
+
+    ctx.font = 'bold 27px "Arial Black", sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.fillText('⚡ quicktoolify.com  —  240+ Free AI-Powered Tools  —  India\'s #1 Platform', W/2, bBarY + 40);
+
+    // Star rating
+    ctx.font = '22px serif'; ctx.fillStyle = '#ffd700'; ctx.textAlign = 'right';
+    ctx.fillText('★★★★★', W-28, bBarY - 14);
+    ctx.font = 'bold 16px Arial'; ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.fillText('4.9  •  12,000+ reviews', W-28, bBarY - 34);
+
+    // WATCH NOW arrow
+    ctx.font = 'bold 20px "Arial Black", sans-serif'; ctx.fillStyle = '#fffde7';
+    ctx.shadowColor = '#000'; ctx.shadowBlur = 5;
+    ctx.fillText('▶ WATCH NOW', W-28, bBarY - 60);
+    ctx.shadowBlur = 0;
+
     drawScanlines(ctx, W, H);
+  }
+
+  // ── Draw vertical thumbnail (1080×1920) for Shorts/Reels ─────────────────
+  function drawVertical(canvas: HTMLCanvasElement) {
+    const ctx = canvas.getContext('2d'); if (!ctx) return;
+    const W = 1080, H = 1920;
+    const toolName = tool?.name || 'QuickToolify Tool';
+
+    // BG
+    ctx.fillStyle = '#060010'; ctx.fillRect(0, 0, W, H);
+    const vGrad = ctx.createLinearGradient(0, 0, W, H);
+    vGrad.addColorStop(0, '#1e004a');
+    vGrad.addColorStop(0.5, '#0c001e');
+    vGrad.addColorStop(1, '#001020');
+    ctx.fillStyle = vGrad; ctx.fillRect(0, 0, W, H);
+
+    // Spotlight
+    const sp = ctx.createRadialGradient(W*0.5, H*0.3, 0, W*0.5, H*0.3, W*0.9);
+    sp.addColorStop(0, hexToRgba(theme.accent, 0.3));
+    sp.addColorStop(0.5, hexToRgba(theme.accent, 0.07));
+    sp.addColorStop(1, 'transparent');
+    ctx.fillStyle = sp; ctx.fillRect(0, 0, W, H);
+
+    // Grid
+    ctx.save(); ctx.globalAlpha = 0.05; ctx.strokeStyle = theme.accent; ctx.lineWidth = 0.5;
+    for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+    ctx.globalAlpha = 1; ctx.restore();
+
+    // Neon border
+    ctx.save(); ctx.strokeStyle = theme.accent; ctx.lineWidth = 8;
+    ctx.shadowColor = theme.accent; ctx.shadowBlur = 22; ctx.globalAlpha = 0.7;
+    ctx.strokeRect(10, 10, W-20, H-20);
+    ctx.shadowBlur = 0; ctx.globalAlpha = 1; ctx.restore();
+
+    // ── Content: stacked vertically ──────────────────────────────────────
+    // "🔥 FREE FOREVER" top pill
+    ctx.save();
+    const pfg = ctx.createLinearGradient(W*0.15, H*0.06, W*0.85, H*0.06);
+    pfg.addColorStop(0, '#ff0080'); pfg.addColorStop(1, '#ff4500');
+    ctx.fillStyle = pfg; ctx.shadowColor = '#ff0080'; ctx.shadowBlur = 22;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') ctx.roundRect(W*0.15, H*0.06, W*0.7, 90, 45);
+    else ctx.rect(W*0.15, H*0.06, W*0.7, 90);
+    ctx.fill(); ctx.shadowBlur = 0;
+    ctx.font = 'bold 46px "Arial Black", sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.fillText('🔥 FREE FOREVER', W/2, H*0.06 + 60);
+    ctx.restore();
+
+    // Emoji (huge)
+    ctx.font = '220px serif'; ctx.textAlign = 'center';
+    ctx.shadowColor = theme.accent; ctx.shadowBlur = 40;
+    ctx.fillText(tool?.emoji || '⚡', W/2, H*0.32);
+    ctx.shadowBlur = 0;
+
+    // Strikethrough price
+    ctx.save();
+    ctx.font = 'bold 72px "Arial Black", sans-serif'; ctx.fillStyle = '#ff4444'; ctx.textAlign = 'center';
+    ctx.fillText('₹999/month', W/2, H*0.41);
+    const spW = ctx.measureText('₹999/month').width;
+    ctx.strokeStyle = '#ff2222'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(W/2 - spW/2, H*0.41-26); ctx.lineTo(W/2 + spW/2, H*0.41-26); ctx.stroke();
+    ctx.restore();
+
+    // "VS" divider
+    ctx.font = 'bold 52px "Arial Black", sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.textAlign = 'center';
+    ctx.fillText('VS', W/2, H*0.47);
+
+    // ₹0 — massive
+    ctx.save();
+    ctx.font = 'bold 260px "Arial Black", Impact, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffd700'; ctx.shadowColor = 'rgba(255,215,0,0.8)'; ctx.shadowBlur = 50;
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 20; ctx.lineJoin = 'round';
+    ctx.strokeText('₹0', W/2, H*0.59);
+    ctx.fillText('₹0', W/2, H*0.59);
+    ctx.shadowBlur = 0; ctx.restore();
+
+    // Tool name
+    const vtNameSize = toolName.length > 24 ? 76 : toolName.length > 16 ? 90 : 106;
+    ctx.save();
+    ctx.font = `bold ${vtNameSize}px "Arial Black", sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 14; ctx.lineJoin = 'round';
+    ctx.strokeText(toolName, W/2, H*0.69, W*0.9);
+    const tg2 = ctx.createLinearGradient(0, H*0.6, 0, H*0.72);
+    tg2.addColorStop(0, '#ffffff'); tg2.addColorStop(0.5, '#ffe44d'); tg2.addColorStop(1, '#ff8c00');
+    ctx.fillStyle = tg2; ctx.shadowColor = '#ff8c00'; ctx.shadowBlur = 28;
+    ctx.fillText(toolName, W/2, H*0.69, W*0.9);
+    ctx.shadowBlur = 0; ctx.restore();
+
+    // Benefits list
+    ['✅ No Signup Required', '✅ No Watermark', '✅ Instant Results', '✅ 100% Private & Safe'].forEach((line, i) => {
+      ctx.font = 'bold 42px "Arial", sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.textAlign = 'center';
+      ctx.fillText(line, W/2, H*0.75 + i*56);
+    });
+
+    // "NO SIGNUP" green pill
+    ctx.save();
+    ctx.fillStyle = '#00b341'; ctx.shadowColor = '#00e05a'; ctx.shadowBlur = 18;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') ctx.roundRect(W*0.2, H*0.88, W*0.6, 80, 40);
+    else ctx.rect(W*0.2, H*0.88, W*0.6, 80);
+    ctx.fill(); ctx.shadowBlur = 0;
+    ctx.font = 'bold 40px "Arial Black", sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.fillText('✅ NO SIGNUP NEEDED', W/2, H*0.88 + 52);
+    ctx.restore();
+
+    // Stars
+    ctx.font = '44px serif'; ctx.fillStyle = '#ffd700'; ctx.textAlign = 'center';
+    ctx.fillText('★★★★★', W/2, H*0.928);
+    ctx.font = 'bold 30px Arial'; ctx.fillStyle = 'rgba(255,255,255,0.65)';
+    ctx.fillText('4.9 out of 5  •  12,000+ Reviews', W/2, H*0.96);
+
+    // Bottom bar
+    const vBarY = H - 90;
+    const vBarG = ctx.createLinearGradient(0, vBarY, W, vBarY);
+    vBarG.addColorStop(0, '#3b0082'); vBarG.addColorStop(0.5, '#6d28d9'); vBarG.addColorStop(1, '#3b0082');
+    ctx.fillStyle = vBarG; ctx.fillRect(0, vBarY, W, 90);
+    ctx.font = 'bold 34px "Arial Black", sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.fillText('⚡ quicktoolify.com  —  240+ Free AI Tools', W/2, vBarY + 56);
+
+    drawScanlines(ctx, W, H);
+  }
+
+  useEffect(() => {
+    if (hzRef.current) drawLandscape(hzRef.current);
+    if (vtRef.current) drawVertical(vtRef.current);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tool, theme]);
 
-  function downloadThumbnail() {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+  function downloadCanvas(ref: React.RefObject<HTMLCanvasElement>, suffix: string) {
+    const canvas = ref.current; if (!canvas) return;
     const link = document.createElement('a');
-    link.download = `thumbnail-${tool?.slug || 'quicktoolify'}.png`;
+    link.download = `thumbnail-${tool?.slug || 'quicktoolify'}-${suffix}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
   }
 
+  const activeRef = mode === 'landscape' ? hzRef : vtRef;
+  const activeSuffix = mode === 'landscape' ? '1280x720' : '1080x1920';
+
   return (
     <div style={{ marginTop: 24 }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
+      {/* Header row */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12, flexWrap: 'wrap', gap: 10 }}>
         <h3 style={{ margin: 0, fontWeight: 800, fontSize: 16, color: '#111' }}>🖼️ YouTube Thumbnail Preview</h3>
-        <button onClick={downloadThumbnail} style={{
-          background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
-          border: 'none', borderRadius: 8, padding: '9px 18px',
-          color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer',
-          boxShadow: '0 4px 14px rgba(168,85,247,0.35)',
-        }}>
-          ⬇️ Download Thumbnail
-        </button>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          {/* Format toggle */}
+          <div style={{ display: 'flex', background: '#f3f4f6', borderRadius: 8, padding: 3 }}>
+            {(['landscape','vertical'] as const).map(m => (
+              <button key={m} onClick={() => setMode(m)} style={{
+                background: mode === m ? '#7c3aed' : 'transparent',
+                border: 'none', borderRadius: 6, padding: '5px 14px',
+                color: mode === m ? '#fff' : '#374151', fontWeight: 700,
+                fontSize: 12, cursor: 'pointer', transition: 'all 0.15s',
+              }}>
+                {m === 'landscape' ? '📺 16:9' : '📱 9:16'}
+              </button>
+            ))}
+          </div>
+          <button onClick={() => downloadCanvas(activeRef, activeSuffix)} style={{
+            background: 'linear-gradient(135deg, #7c3aed, #a855f7)',
+            border: 'none', borderRadius: 8, padding: '9px 18px',
+            color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer',
+            boxShadow: '0 4px 14px rgba(168,85,247,0.35)',
+          }}>⬇️ Download Thumbnail</button>
+        </div>
       </div>
-      <div style={{ borderRadius: 12, overflow: 'hidden', boxShadow: `0 0 40px ${theme.glow}` }}>
-        <canvas ref={canvasRef} width={1280} height={720} style={{ width: '100%', display: 'block', aspectRatio: '16/9' }} />
+
+      {/* Canvas previews */}
+      <div style={{ borderRadius: 14, overflow: 'hidden', boxShadow: '0 0 40px rgba(168,85,247,0.35)', border: '2px solid rgba(168,85,247,0.3)' }}>
+        <canvas ref={hzRef} width={1280} height={720}
+          style={{ width: '100%', display: mode === 'landscape' ? 'block' : 'none', aspectRatio: '16/9' }} />
+        <canvas ref={vtRef} width={1080} height={1920}
+          style={{ width: '100%', display: mode === 'vertical' ? 'block' : 'none', aspectRatio: '9/16', maxHeight: 500, objectFit: 'contain' }} />
       </div>
-      <p style={{ fontSize: 12, color: '#9ca3af', margin: '8px 0 0' }}>1280×720px • Ready for YouTube upload</p>
+
+      <p style={{ fontSize: 12, color: '#9ca3af', margin: '8px 0 0' }}>
+        {mode === 'landscape' ? '📺 YouTube Thumbnail — 1280×720px (16:9)' : '📱 Shorts/Reels Cover — 1080×1920px (9:16)'}
+        {' '}• Professional clickbait design • Download PNG
+      </p>
     </div>
   );
 }
