@@ -861,7 +861,8 @@ function renderScene(
   globalTime: number,
   floatingEmojis: string[],
   toolSlug = '',
-  toolName = ''
+  toolName = '',
+  format: '16:9' | '9:16' = '16:9'
 ) {
   const W = canvas.width, H = canvas.height;
   const bgVariantFn = BG_VARIANTS[scene.bgVariant] || BG_VARIANTS['dark'];
@@ -876,10 +877,16 @@ function renderScene(
   // Grid
   if (isDark) drawGrid(ctx, W, H, theme.accent, globalTime);
 
-  // Floating emoji particles
+  // Light bg: add subtle white overlay for readability
+  if (!isDark) {
+    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Floating emoji particles (skip on light scenes)
   if (isDark) drawFloatingEmojis(ctx, W, H, floatingEmojis, globalTime);
 
-  // Dot particles
+  // Dot particles (skip on light scenes)
   if (isDark) drawParticles(ctx, W, H, theme.accent, globalTime, 18);
 
   // Glow orbs
@@ -904,7 +911,7 @@ function renderScene(
     drawWebsiteMockup(ctx, W, H, toolSlug, toolName || scene.headline, theme.accent, globalTime, progress);
     // Draw a dark overlay so text still reads well
     ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
     ctx.fillRect(0, 0, W, H);
     ctx.restore();
   }
@@ -941,8 +948,11 @@ function renderScene(
 
   // Emoji accent (bouncing)
   if (scene.emojiAccent) {
-    const emojiY = H * 0.22 + Math.sin(globalTime * 2) * 5;
-    ctx.font = `${54 + Math.sin(globalTime * 1.5) * 3}px serif`;
+    const emojiY = format === '9:16'
+      ? H * 0.28 + Math.sin(globalTime * 2) * 5
+      : H * 0.22 + Math.sin(globalTime * 2) * 5;
+    const emojiSize = format === '9:16' ? 80 : 54;
+    ctx.font = `${emojiSize + Math.sin(globalTime * 1.5) * 3}px serif`;
     ctx.textAlign = 'center';
     ctx.fillText(scene.emojiAccent, W / 2, emojiY);
   }
@@ -955,26 +965,32 @@ function renderScene(
   ctx.fillText(badge, W / 2, H * 0.3);
 
   // Headline
-  const hSize = scene.headline.length > 22 ? 36 : scene.headline.length > 14 ? 44 : 52;
+  const hSize = format === '9:16'
+    ? (scene.headline.length > 22 ? 44 : scene.headline.length > 14 ? 52 : 60)
+    : (scene.headline.length > 22 ? 36 : scene.headline.length > 14 ? 44 : 52);
+  const hMaxWidth = format === '9:16' ? W * 0.9 : W * 0.88;
+  const hY = format === '9:16' ? H * 0.40 : H * 0.36;
   ctx.font = `bold ${hSize}px "Arial Black", "Arial", sans-serif`;
   ctx.textAlign = 'center';
   ctx.fillStyle = textColor;
   if (isDark) { ctx.shadowColor = theme.accent; ctx.shadowBlur = 18; }
-  wrapText(ctx, scene.headline, W / 2, H * 0.4, W * 0.85, hSize * 1.2);
+  wrapText(ctx, scene.headline, W / 2, hY, hMaxWidth, hSize * 1.2);
   ctx.shadowBlur = 0;
 
   // Subtext
   if (scene.subtext) {
-    ctx.font = `22px "Arial", sans-serif`;
+    const subtextY = format === '9:16' ? H * 0.58 : H * 0.56;
+    ctx.font = `${format === '9:16' ? 26 : 22}px "Arial", sans-serif`;
     ctx.fillStyle = subColor;
-    wrapText(ctx, scene.subtext, W / 2, H * 0.56, W * 0.8, 33);
+    wrapText(ctx, scene.subtext, W / 2, subtextY, W * 0.85, format === '9:16' ? 38 : 33);
   }
 
   // Body text with counter animation
   if (scene.bodyText) {
     const lines = scene.bodyText.split('\n');
-    ctx.font = '17px "Arial", sans-serif';
+    ctx.font = `${format === '9:16' ? 20 : 17}px "Arial", sans-serif`;
     ctx.fillStyle = isDark ? 'rgba(255,255,255,0.65)' : 'rgba(26,26,46,0.6)';
+    const bodyStartY = format === '9:16' ? H * 0.68 : H * 0.65;
     lines.forEach((line, i) => {
       // Animate any number followed by + (e.g. "240+")
       const animLine = line.replace(/(\d+)\+/g, (_m, n) => {
@@ -982,13 +998,16 @@ function renderScene(
         const counted = getCounterValue(target, globalTime, 1.5);
         return `${counted}+`;
       });
-      ctx.fillText(animLine.trim(), W / 2, H * 0.65 + i * 26);
+      ctx.fillText(animLine.trim(), W / 2, bodyStartY + i * 28);
     });
   }
 
   // CTA button
   if (scene.cta) {
-    const btnW = 280, btnH = 52, btnX = W / 2 - 140, btnY = H * 0.76;
+    const btnW = format === '9:16' ? 320 : 280;
+    const btnH = 52;
+    const btnX = W / 2 - btnW / 2;
+    const btnY = format === '9:16' ? H * 0.80 : H * 0.76;
     const pulse = 1 + Math.sin(globalTime * 3) * 0.04;
     ctx.save();
     ctx.translate(W / 2, btnY + btnH / 2);
@@ -1035,6 +1054,7 @@ function VideoPlayer({
   const [playing, setPlaying] = useState(false);
   const [currentScene, setCurrentScene] = useState(0);
   const [elapsed, setElapsed] = useState(0);
+  const [format, setFormat] = useState<'16:9' | '9:16'>('16:9');
   const pauseOffsetRef = useRef<number>(0);
   const theme = getTheme(script.backgroundTheme || 'purple-blue');
 
@@ -1063,8 +1083,8 @@ function VideoPlayer({
     if (!ctx) return;
     const { scene, sceneIdx, sceneProgress } = getSceneAt(Math.min(elapsedSec, totalDuration));
     setCurrentScene(sceneIdx);
-    renderScene(ctx, canvas, scene, theme, sceneProgress, elapsedSec, floatingEmojis, selectedTool?.slug || '', selectedTool?.name || '');
-  }, [getSceneAt, theme, totalDuration, floatingEmojis]);
+    renderScene(ctx, canvas, scene, theme, sceneProgress, elapsedSec, floatingEmojis, selectedTool?.slug || '', selectedTool?.name || '', format);
+  }, [getSceneAt, theme, totalDuration, floatingEmojis, format]);
 
   // Draw thumbnail on mount
   useEffect(() => {
@@ -1138,23 +1158,36 @@ function VideoPlayer({
       background: '#0a0a12', borderRadius: 16, overflow: 'hidden',
       boxShadow: `0 0 60px ${theme.glow}, 0 0 0 2px ${theme.accent}44`,
     }}>
+      {/* Format toggle */}
+      <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '8px 12px 0', background: '#0a0a12' }}>
+        <button
+          onClick={() => setFormat(f => f === '16:9' ? '9:16' : '16:9')}
+          style={{
+            background: '#1f2937', border: `1px solid ${theme.accent}66`, borderRadius: 8,
+            padding: '5px 12px', color: '#e5e7eb', cursor: 'pointer', fontSize: 13, fontWeight: 600,
+          }}
+        >
+          {format === '16:9' ? '📺 16:9' : '📱 9:16'}
+        </button>
+      </div>
       <div style={{ position: 'relative' }}>
         <canvas
-          ref={canvasRef} width={800} height={450}
-          style={{ width: '100%', display: 'block', aspectRatio: '16/9' }}
+          ref={canvasRef}
+          width={format === '16:9' ? 800 : 450}
+          height={format === '16:9' ? 450 : 800}
+          style={{ width: '100%', display: 'block', aspectRatio: format === '16:9' ? '16/9' : '9/16' }}
         />
         {!playing && (
           <button onClick={play} style={{
-            position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.3)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            border: 'none', cursor: 'pointer',
+            position: 'absolute', bottom: 12, right: 12, background: 'transparent',
+            border: 'none', cursor: 'pointer', padding: 0,
           }}>
             <div style={{
-              width: 72, height: 72, borderRadius: '50%', background: theme.accent,
+              width: 52, height: 52, borderRadius: '50%', background: theme.accent,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              boxShadow: `0 0 30px ${theme.glow}`,
+              boxShadow: `0 0 20px ${theme.glow}`,
             }}>
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </button>
         )}
