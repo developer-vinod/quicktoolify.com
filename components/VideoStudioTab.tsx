@@ -182,56 +182,109 @@ function playBass(ctx: AudioContext, freq: number, startTime: number, duration: 
   playTone(ctx, freq / 2, startTime, duration * 0.8, 0.07, 'sine');
 }
 
-/** High-energy synth music with drums, bass, and melody */
-function generateMusicTrack(ctx: AudioContext, mood: string, durationSec: number) {
+/** High-energy synth music with drums, bass, and melody — UNIQUE PER CATEGORY */
+function generateMusicTrack(ctx: AudioContext, mood: string, durationSec: number, categorySlug = '') {
   const now = ctx.currentTime;
-  const patterns: Record<string, number[]> = {
-    upbeat:       [261, 329, 392, 523, 659, 784],
-    motivational: [220, 277, 330, 440, 554, 659],
-    energetic:    [330, 392, 494, 587, 698, 880],
-    calm:         [196, 247, 294, 370, 440, 494],
-    corporate:    [262, 330, 392, 494, 587, 740],
+
+  // ── Per-category unique scales + BPM + instruments ─────────────────────────
+  const categoryProfiles: Record<string, {
+    scale: number[]; bpm: number; waveform: OscillatorType;
+    hasDrums: boolean; hasHiHat: boolean; hasBass: boolean; melodyVol: number;
+  }> = {
+    'image-tools':     { scale: [261,311,370,440,523,622,740], bpm: 120, waveform: 'triangle', hasDrums: true,  hasHiHat: true,  hasBass: true,  melodyVol: 0.055 },
+    'seo-tools':       { scale: [220,262,330,392,440,523,659], bpm: 108, waveform: 'sine',     hasDrums: true,  hasHiHat: false, hasBass: true,  melodyVol: 0.045 },
+    'pdf-tools':       { scale: [196,247,294,370,494,587,740], bpm: 96,  waveform: 'triangle', hasDrums: false, hasHiHat: false, hasBass: true,  melodyVol: 0.05  },
+    'developer-tools': { scale: [330,392,494,587,659,784,880], bpm: 140, waveform: 'sawtooth', hasDrums: true,  hasHiHat: true,  hasBass: true,  melodyVol: 0.04  },
+    'text-tools':      { scale: [262,294,349,392,440,494,587], bpm: 100, waveform: 'sine',     hasDrums: false, hasHiHat: false, hasBass: false, melodyVol: 0.05  },
+    'video-tools':     { scale: [293,370,440,554,659,784,932], bpm: 128, waveform: 'sawtooth', hasDrums: true,  hasHiHat: true,  hasBass: true,  melodyVol: 0.05  },
+    'audio-tools':     { scale: [220,262,330,415,494,622,740], bpm: 110, waveform: 'sine',     hasDrums: true,  hasHiHat: true,  hasBass: true,  melodyVol: 0.06  },
+    'color-tools':     { scale: [261,329,392,494,659,784,987], bpm: 115, waveform: 'triangle', hasDrums: false, hasHiHat: true,  hasBass: false, melodyVol: 0.055 },
+    'converter-tools': { scale: [246,294,370,440,587,698,880], bpm: 118, waveform: 'triangle', hasDrums: true,  hasHiHat: false, hasBass: true,  melodyVol: 0.05  },
+    'ai-tools':        { scale: [277,370,494,587,740,880,1109],bpm: 130, waveform: 'sawtooth', hasDrums: true,  hasHiHat: true,  hasBass: true,  melodyVol: 0.045 },
+    'random-tools':    { scale: [262,330,415,523,659,831,1047],bpm: 135, waveform: 'sawtooth', hasDrums: true,  hasHiHat: true,  hasBass: true,  melodyVol: 0.05  },
   };
-  const scale = patterns[mood] || patterns['upbeat'];
-  const bpm = (mood === 'energetic' || mood === 'upbeat') ? 128 : 100;
-  const beat = 60 / bpm; // seconds per beat
 
-  // Melody (triangle synth)
-  for (let t = 0; t < durationSec; t += beat) {
-    const idx = Math.floor(t / beat) % scale.length;
-    const note = scale[idx];
-    playTone(ctx, note, now + t, beat * 0.75, 0.05, 'triangle');
+  // mood overrides
+  const moodScales: Record<string, number[]> = {
+    upbeat:       [261,329,392,523,659,784],
+    motivational: [220,277,330,440,554,659],
+    energetic:    [330,392,494,587,698,880],
+    calm:         [196,247,294,370,440,494],
+    corporate:    [262,330,392,494,587,740],
+  };
+
+  const profile = categoryProfiles[categorySlug];
+  const scale   = profile?.scale ?? moodScales[mood] ?? moodScales['upbeat'];
+  const bpm     = profile?.bpm ?? ((mood === 'energetic' || mood === 'upbeat') ? 128 : 100);
+  const wave    = profile?.waveform ?? 'triangle';
+  const beat    = 60 / bpm;
+
+  // ── Melody ────────────────────────────────────────────────────────────────
+  const mVol = profile?.melodyVol ?? 0.05;
+  // Use a more interesting melodic pattern (not just sequential)
+  const melodicPattern = [0,2,4,3,2,0,1,4,2,0,4,2]; // index into scale
+  for (let i = 0; i * beat < durationSec; i++) {
+    const idx = melodicPattern[i % melodicPattern.length];
+    const note = scale[idx % scale.length];
+    // Vary octave occasionally for interest
+    const octave = (i % 8 === 0) ? 2 : 1;
+    playTone(ctx, note * octave, now + i * beat, beat * 0.7, mVol, wave);
   }
 
-  // Pad chords every 2 beats
-  for (let t = 0; t < durationSec; t += beat * 2) {
+  // ── Arpeggiated chords (unique to each category via timing) ──────────────
+  const arpInterval = beat * (profile?.bpm && profile.bpm > 120 ? 0.25 : 0.5);
+  const arpChord = [scale[0], scale[2], scale[4], scale[2]];
+  for (let t = 0; t < durationSec; t += arpInterval) {
+    const idx = Math.floor(t / arpInterval) % arpChord.length;
+    playTone(ctx, arpChord[idx], now + t, arpInterval * 0.8, 0.025, 'sine');
+  }
+
+  // ── Pad chords ────────────────────────────────────────────────────────────
+  for (let t = 0; t < durationSec; t += beat * 4) {
     const chord = [scale[0], scale[2], scale[4]];
-    chord.forEach(f => playTone(ctx, f, now + t, beat * 1.8, 0.02, 'sine'));
+    chord.forEach(f => playTone(ctx, f, now + t, beat * 3.5, 0.018, 'sine'));
   }
 
-  // High-energy synth stabs every beat (sawtooth, quieter)
-  for (let t = 0; t < durationSec; t += beat * 0.5) {
-    const idx = Math.floor(t / (beat * 0.5)) % scale.length;
-    if (Math.floor(t / (beat * 0.5)) % 3 === 0) {
-      playTone(ctx, scale[idx] * 2, now + t, beat * 0.2, 0.025, 'sawtooth');
+  // ── Drums + hi-hat (only for categories that have them) ──────────────────
+  if (profile?.hasDrums ?? true) {
+    for (let t = 0; t < durationSec; t += beat) {
+      playKick(ctx, now + t);
+      // Snare on 2 & 4
+      if (Math.round(t / beat) % 2 === 1) {
+        playHiHat(ctx, now + t + beat * 0.5, 0.12);
+      }
+    }
+  }
+  if (profile?.hasHiHat ?? true) {
+    for (let t = 0; t < durationSec; t += beat * 0.5) {
+      playHiHat(ctx, now + t, 0.04);
     }
   }
 
-  // Drum kick on every beat
-  for (let t = 0; t < durationSec; t += beat) {
-    playKick(ctx, now + t);
+  // ── Bass ──────────────────────────────────────────────────────────────────
+  if (profile?.hasBass ?? true) {
+    // Walking bass pattern (unique per category via scale)
+    const bassPattern = [0, 4, 2, 5, 1, 3, 4, 0];
+    for (let i = 0; i * beat * 2 < durationSec; i++) {
+      const bIdx = bassPattern[i % bassPattern.length];
+      const bassNote = scale[bIdx % scale.length] / 2;
+      playBass(ctx, bassNote, now + i * beat * 2, beat * 1.7);
+    }
   }
 
-  // Hi-hat on every half-beat
-  for (let t = 0; t < durationSec; t += beat * 0.5) {
-    playHiHat(ctx, now + t, 0.05);
-  }
-
-  // Bass line (root note, alternating pattern)
-  const bassScale = [scale[0] / 2, scale[2] / 2, scale[4] / 2, scale[1] / 2];
-  for (let t = 0; t < durationSec; t += beat * 2) {
-    const bassIdx = Math.floor(t / (beat * 2)) % bassScale.length;
-    playBass(ctx, bassScale[bassIdx], now + t, beat * 1.6);
+  // ── Unique riser every 8 bars (frequency sweep up) ───────────────────────
+  for (let t = beat * 8; t < durationSec; t += beat * 16) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(200, now + t - beat * 2);
+    osc.frequency.linearRampToValueAtTime(800, now + t);
+    gain.gain.setValueAtTime(0, now + t - beat * 2);
+    gain.gain.linearRampToValueAtTime(0.04, now + t - beat * 0.5);
+    gain.gain.linearRampToValueAtTime(0, now + t);
+    osc.start(now + t - beat * 2);
+    osc.stop(now + t + 0.1);
   }
 }
 
@@ -538,13 +591,150 @@ function drawThumbnailFrame(
   ctx.fillRect(0, H - 4, W, 4);
 }
 
+// ─── Website mockup drawer — shows fake browser with quicktoolify.com ─────────
+function drawWebsiteMockup(
+  ctx: CanvasRenderingContext2D, W: number, H: number,
+  toolSlug: string, toolName: string, accent: string, t: number, progress: number
+) {
+  const mW = W * 0.78, mH = H * 0.55;
+  const mX = (W - mW) / 2, mY = H * 0.24;
+  const rounding = 12;
+
+  // Shadow
+  ctx.save();
+  ctx.shadowColor = accent;
+  ctx.shadowBlur = 24 + Math.sin(t * 2) * 6;
+
+  // Browser chrome bg
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(mX, mY, mW, mH, rounding);
+  else ctx.rect(mX, mY, mW, mH);
+  ctx.fillStyle = '#1e1e2e';
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Browser toolbar
+  const tbH = 32;
+  ctx.fillStyle = '#2d2d3f';
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(mX, mY, mW, tbH, [rounding, rounding, 0, 0]);
+  else ctx.rect(mX, mY, mW, tbH);
+  ctx.fill();
+
+  // Traffic-light dots
+  [[mX+12,'#ff5f57'],[mX+26,'#febc2e'],[mX+40,'#28c840']].forEach(([x, c]) => {
+    ctx.beginPath(); ctx.arc(x as number, mY + tbH/2, 6, 0, Math.PI*2);
+    ctx.fillStyle = c as string; ctx.fill();
+  });
+
+  // URL bar
+  const urlBarW = mW * 0.55, urlBarX = mX + mW/2 - urlBarW/2, urlBarY = mY + 6, urlBarH = 20;
+  ctx.fillStyle = '#3a3a52';
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(urlBarX, urlBarY, urlBarW, urlBarH, 4);
+  else ctx.rect(urlBarX, urlBarY, urlBarW, urlBarH);
+  ctx.fill();
+  ctx.font = '11px monospace';
+  ctx.fillStyle = '#a0a0c0';
+  ctx.textAlign = 'center';
+  ctx.fillText(`quicktoolify.com/tools/${toolSlug}`, mX + mW/2, urlBarY + 14);
+
+  // Website content area
+  const cX = mX, cY = mY + tbH, cW = mW, cH = mH - tbH;
+
+  // Site header bar
+  ctx.fillStyle = '#7c3aed';
+  ctx.fillRect(cX, cY, cW, 36);
+  ctx.font = 'bold 14px "Arial", sans-serif';
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'left';
+  ctx.fillText('⚡ QuickToolify', cX + 14, cY + 23);
+  ctx.font = '11px "Arial", sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  const navItems = ['Tools', 'Categories', 'Blog', 'Free'];
+  navItems.forEach((item, i) => ctx.fillText(item, cX + mW - 180 + i * 44, cY + 23));
+
+  // Hero section
+  ctx.fillStyle = 'linear-gradient(#0d1117,#1a0533)';
+  ctx.fillStyle = '#0d1117';
+  ctx.fillRect(cX, cY + 36, cW, cH - 36);
+
+  // Breadcrumb
+  ctx.font = '10px "Arial", sans-serif';
+  ctx.fillStyle = accent + '99';
+  ctx.textAlign = 'left';
+  ctx.fillText(`Home > Tools > ${toolName}`, cX + 14, cY + 56);
+
+  // Tool title on page
+  const titleSize = toolName.length > 20 ? 18 : 22;
+  ctx.font = `bold ${titleSize}px "Arial Black", "Arial", sans-serif`;
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = accent; ctx.shadowBlur = 8;
+  ctx.fillText(toolName, cX + 14, cY + 80);
+  ctx.shadowBlur = 0;
+
+  // Free badge
+  const bX = cX + 14, bY = cY + 88, bW = 90, bH = 20;
+  ctx.fillStyle = '#10b981';
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(bX, bY, bW, bH, 10);
+  else ctx.rect(bX, bY, bW, bH);
+  ctx.fill();
+  ctx.font = 'bold 11px "Arial", sans-serif';
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+  ctx.fillText('✅ 100% FREE', bX + bW/2, bY + 13);
+
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(bX + 96, bY, 80, bH, 10);
+  else ctx.rect(bX + 96, bY, 80, bH);
+  ctx.fill();
+  ctx.font = 'bold 11px "Arial", sans-serif';
+  ctx.fillStyle = '#000'; ctx.textAlign = 'center';
+  ctx.fillText('NO SIGNUP', bX + 136, bY + 13);
+
+  // Upload / tool area
+  const uploadY = cY + 118, uploadH = cH - 130;
+  const uploadX = cX + 14, uploadW = cW - 28;
+  ctx.strokeStyle = accent + '55';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6,4]);
+  ctx.strokeRect(uploadX, uploadY, uploadW, Math.min(uploadH, 60));
+  ctx.setLineDash([]);
+
+  // Animated "loading" bar inside upload area
+  const loadW = uploadW * Math.min(1, progress * 1.2);
+  ctx.fillStyle = accent + '33';
+  ctx.fillRect(uploadX, uploadY, uploadW, Math.min(uploadH, 60));
+  ctx.fillStyle = accent + '99';
+  ctx.fillRect(uploadX, uploadY, loadW, Math.min(uploadH, 60));
+
+  ctx.font = '12px "Arial", sans-serif';
+  ctx.fillStyle = '#ffffff88'; ctx.textAlign = 'center';
+  const loadPct = Math.min(100, Math.floor(progress * 120));
+  ctx.fillText(
+    loadPct < 100 ? `📁 Drop file here or click to upload (${loadPct}%)` : '✅ Done! Click Download',
+    cX + mW/2, uploadY + 34
+  );
+
+  // Stars rating
+  ctx.font = '12px serif'; ctx.fillStyle = '#f59e0b'; ctx.textAlign = 'left';
+  ctx.fillText('★★★★★', cX + 14, cY + cH - 12);
+  ctx.font = '11px "Arial"'; ctx.fillStyle = '#ffffff66';
+  ctx.fillText(' 4.9  (12,847 reviews)', cX + 75, cY + cH - 12);
+
+  ctx.restore();
+}
+
 // ─── Scene renderer ────────────────────────────────────────────────────────────
 function renderScene(
   ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement,
   scene: VideoScene, theme: ReturnType<typeof getTheme>,
   progress: number,
   globalTime: number,
-  floatingEmojis: string[]
+  floatingEmojis: string[],
+  toolSlug = '',
+  toolName = ''
 ) {
   const W = canvas.width, H = canvas.height;
   const bgVariantFn = BG_VARIANTS[scene.bgVariant] || BG_VARIANTS['dark'];
@@ -581,6 +771,16 @@ function renderScene(
 
   // Logo strip at top
   drawLogoStrip(ctx, W);
+
+  // ── For DEMO scenes: show website mockup ────────────────────────────────
+  if ((scene.type === 'demo' || scene.type === 'social-proof') && toolSlug) {
+    drawWebsiteMockup(ctx, W, H, toolSlug, toolName || scene.headline, theme.accent, globalTime, progress);
+    // Draw a dark overlay so text still reads well
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
 
   // Animation offset
   let tx = 0, ty = 0, scale = 1, opacity = 1;
@@ -736,7 +936,7 @@ function VideoPlayer({
     if (!ctx) return;
     const { scene, sceneIdx, sceneProgress } = getSceneAt(Math.min(elapsedSec, totalDuration));
     setCurrentScene(sceneIdx);
-    renderScene(ctx, canvas, scene, theme, sceneProgress, elapsedSec, floatingEmojis);
+    renderScene(ctx, canvas, scene, theme, sceneProgress, elapsedSec, floatingEmojis, selectedTool?.slug || '', selectedTool?.name || '');
   }, [getSceneAt, theme, totalDuration, floatingEmojis]);
 
   // Draw thumbnail on mount
@@ -769,7 +969,7 @@ function VideoPlayer({
     if (playing) return;
     const audioCtx = createAudioContext();
     audioCtxRef.current = audioCtx;
-    if (audioCtx) generateMusicTrack(audioCtx, script.musicMood || 'upbeat', totalDuration);
+    if (audioCtx) generateMusicTrack(audioCtx, script.musicMood || 'upbeat', totalDuration, selectedTool?.categoryName?.toLowerCase().replace(/\s+/g, '-') || '');
     setPlaying(true);
     const wallStart = performance.now() - pauseOffsetRef.current * 1000;
     let prevSceneIdx = -1;
@@ -1202,6 +1402,12 @@ export default function VideoStudioTab({
   const [selectedTool, setSelectedTool] = useState<ToolEntry | null>(null);
   const [showToolPicker, setShowToolPicker] = useState(false);
   const [toolSearch, setToolSearch] = useState('');
+  
+  // TTS state
+  const [ttsLoading, setTtsLoading] = useState(false);
+  const [ttsAudioUrl, setTtsAudioUrl] = useState<string | null>(null);
+  const [ttsError, setTtsError] = useState<string | null>(null);
+  const [selectedVoice, setSelectedVoice] = useState<'indian-male' | 'indian-female'>('indian-male');
 
   // Auto-pick a random tool on mount
   useEffect(() => {
@@ -1209,6 +1415,67 @@ export default function VideoStudioTab({
     applyTool(random);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // TTS generation handler
+  async function handleGenerateTTS() {
+    if (!script?.voiceoverScript) return;
+    setTtsLoading(true);
+    setTtsError(null);
+    setTtsAudioUrl(null);
+    try {
+      const res = await fetch('/api/admin/video-tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: script.voiceoverScript, voice: selectedVoice }),
+      });
+      const data = await res.json();
+      if (data.fallback === 'browser') {
+        // Web Speech API fallback
+        const utter = new window.SpeechSynthesisUtterance(script.voiceoverScript);
+        utter.lang = 'en-IN';
+        utter.pitch = 0.9;
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+        setTtsError('🔊 Using browser voice (no server TTS available). Playing now...');
+      } else if (data.audioDataUrl) {
+        setTtsAudioUrl(data.audioDataUrl);
+      } else {
+        setTtsError(data.error || 'TTS generation failed');
+      }
+    } catch {
+      setTtsError('Failed to connect to TTS server. Trying browser voice...');
+      if (script?.voiceoverScript) {
+        const utter = new window.SpeechSynthesisUtterance(script.voiceoverScript);
+        utter.lang = 'en-IN';
+        utter.pitch = 0.9;
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      }
+    } finally {
+      setTtsLoading(false);
+    }
+  }
+
+  // Script quality score calculator
+  function calcQualityScore(s: VideoScript): { total: number; hook: number; emotion: number; cta: number; social: number } {
+    const v = s.voiceoverScript || '';
+    const allText = [v, ...s.scenes.map(sc => sc.headline + ' ' + sc.subtext + ' ' + sc.bodyText)].join(' ').toLowerCase();
+    // Hook (25pts): has question mark + price indicator
+    const hookQ = (allText.includes('?') ? 12 : 0) + (allText.includes('₹') || allText.includes('rs.') || allText.includes('rupee') ? 13 : 0);
+    // Emotion (25pts): trigger words
+    const emoWords = ['free', 'trust', 'save', 'easy', 'fast', 'instant', 'simple', 'bilkul', 'ekdum', 'zaroor'];
+    const emoCount = emoWords.filter(w => allText.includes(w)).length;
+    const emoScore = Math.min(25, emoCount * 5);
+    // CTA (25pts): clear call-to-action
+    const ctaWords = ['try', 'click', 'visit', 'download', 'start', 'get', 'join', 'subscribe'];
+    const ctaCount = ctaWords.filter(w => allText.includes(w)).length;
+    const ctaScore = Math.min(25, ctaCount * 6);
+    // Social proof (25pts)
+    const socialWords = ['users', 'people', 'thousand', 'lakh', 'million', 'rating', 'trusted', 'verified', '240+', 'free'];
+    const socialCount = socialWords.filter(w => allText.includes(w)).length;
+    const socialScore = Math.min(25, socialCount * 5);
+    return { hook: hookQ, emotion: emoScore, cta: ctaScore, social: socialScore, total: hookQ + emoScore + ctaScore + socialScore };
+  }
 
   function applyTool(t: ToolEntry) {
     setSelectedTool(t);
