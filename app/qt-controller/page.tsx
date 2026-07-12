@@ -1,7 +1,8 @@
 'use client';
 import { useState, useEffect } from 'react';
+import VideoStudioTab from '@/components/VideoStudioTab';
 
-type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access' | 'trending-content';
+type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access' | 'trending-content' | 'video-studio';
 
 type GenerateMode = 'auto' | 'custom';
 
@@ -17,6 +18,7 @@ const TABS: [Tab, string][] = [
   ['blogs', '📝 All Blogs'],
   ['traffic', '📊 Traffic Stats'],
   ['trending-content', '📈 Trending Content'],
+  ['video-studio', '🎬 Video Studio'],
   ['admin-access', '🔐 Admin Access Logs'],
   ['logs', '📋 Logs'],
   ['404', '🔍 404 Errors'],
@@ -65,6 +67,15 @@ export default function AdminPage() {
   const [trendingLoading, setTrendingLoading] = useState(false);
   const [trendingCountry, setTrendingCountry] = useState('US');
   const [trendingDays, setTrendingDays] = useState(7);
+
+  // Video Studio tab — state only (rendering done in VideoStudio component)
+  const [videoStudioTopic, setVideoStudioTopic] = useState('');
+  const [videoStudioToolName, setVideoStudioToolName] = useState('');
+  const [videoStudioToolSlug, setVideoStudioToolSlug] = useState('');
+  const [videoStudioLoading, setVideoStudioLoading] = useState(false);
+  const [videoStudioScript, setVideoStudioScript] = useState<any>(null);
+  const [videoStudioClips, setVideoStudioClips] = useState<string[]>([]);
+  const [videoStudioError, setVideoStudioError] = useState('');
 
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
@@ -209,6 +220,30 @@ export default function AdminPage() {
       alert('❌ Error running optimization');
     }
     setTrendingLoading(false);
+  }
+
+  async function generateVideo() {
+    if (!videoStudioTopic.trim()) { setVideoStudioError('Please enter a topic or tool name.'); return; }
+    setVideoStudioLoading(true); setVideoStudioScript(null); setVideoStudioError('');
+    try {
+      const res = await fetch('/api/admin/video-generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          topic: videoStudioTopic.trim(),
+          toolName: videoStudioToolName.trim() || undefined,
+          toolSlug: videoStudioToolSlug.trim() || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setVideoStudioScript(data.script);
+        setVideoStudioClips(data.videoClips || []);
+      } else {
+        setVideoStudioError(data.message || 'Video generation failed');
+      }
+    } catch (e: any) { setVideoStudioError(e.message); }
+    setVideoStudioLoading(false);
   }
 
   useEffect(() => {
@@ -887,6 +922,23 @@ export default function AdminPage() {
               </div>
             )}
           </div>
+        )}
+
+        {/* ── VIDEO STUDIO TAB ─────────────────────────────────────────────── */}
+        {activeTab === 'video-studio' && (
+          <VideoStudioTab
+            topic={videoStudioTopic}
+            setTopic={setVideoStudioTopic}
+            toolName={videoStudioToolName}
+            setToolName={setVideoStudioToolName}
+            toolSlug={videoStudioToolSlug}
+            setToolSlug={setVideoStudioToolSlug}
+            loading={videoStudioLoading}
+            script={videoStudioScript}
+            clips={videoStudioClips}
+            error={videoStudioError}
+            onGenerate={generateVideo}
+          />
         )}
 
       </div>
