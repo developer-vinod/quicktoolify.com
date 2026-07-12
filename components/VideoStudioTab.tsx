@@ -1042,11 +1042,13 @@ function renderScene(
 
 // ─── VideoPlayer component ────────────────────────────────────────────────────
 function VideoPlayer({
-  script, clips, selectedTool,
+  script, clips, selectedTool, autoPlay = false, onVideoEnd,
 }: {
   script: VideoScript;
   clips: string[];
   selectedTool: ToolEntry | null;
+  autoPlay?: boolean;
+  onVideoEnd?: () => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef = useRef<number>(0);
@@ -1054,7 +1056,7 @@ function VideoPlayer({
   const [playing, setPlaying] = useState(false);
   const [currentScene, setCurrentScene] = useState(0);
   const [elapsed, setElapsed] = useState(0);
-  const [format, setFormat] = useState<'16:9' | '9:16'>('16:9');
+  const [format, setFormat] = useState<'16:9' | '9:16'>('9:16'); // Default: vertical for Shorts
   const pauseOffsetRef = useRef<number>(0);
   const theme = getTheme(script.backgroundTheme || 'purple-blue');
 
@@ -1096,6 +1098,15 @@ function VideoPlayer({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Auto-play if requested (used when script first generates)
+  useEffect(() => {
+    if (autoPlay) {
+      const timer = setTimeout(() => play(), 800); // small delay so canvas renders first
+      return () => clearTimeout(timer);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlay]);
+
   const stop = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
     audioCtxRef.current?.close().catch(() => {});
@@ -1129,11 +1140,11 @@ function VideoPlayer({
       if (sceneIdx !== prevSceneIdx && audioCtx) {
         playWhoosh(audioCtx); prevSceneIdx = sceneIdx;
       }
-      if (el >= totalDuration) { stop(); return; }
+      if (el >= totalDuration) { stop(); onVideoEnd?.(); return; }
       rafRef.current = requestAnimationFrame(loop);
     }
     rafRef.current = requestAnimationFrame(loop);
-  }, [playing, script.musicMood, totalDuration, draw, getSceneAt, stop]);
+  }, [playing, script.musicMood, totalDuration, draw, getSceneAt, stop, onVideoEnd]);
 
   const pause = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
@@ -1158,16 +1169,22 @@ function VideoPlayer({
       background: '#0a0a12', borderRadius: 16, overflow: 'hidden',
       boxShadow: `0 0 60px ${theme.glow}, 0 0 0 2px ${theme.accent}44`,
     }}>
-      {/* Format toggle */}
-      <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '8px 12px 0', background: '#0a0a12' }}>
+      {/* Format toggle — 9:16 default, 16:9 optional */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px 0', background: '#0a0a12' }}>
+        <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', fontWeight: 600 }}>
+          {format === '9:16' ? '📱 SHORTS / REELS (Default)' : '📺 LANDSCAPE (Optional)'}
+        </span>
         <button
           onClick={() => setFormat(f => f === '16:9' ? '9:16' : '16:9')}
           style={{
-            background: '#1f2937', border: `1px solid ${theme.accent}66`, borderRadius: 8,
-            padding: '5px 12px', color: '#e5e7eb', cursor: 'pointer', fontSize: 13, fontWeight: 600,
+            background: format === '9:16' ? 'rgba(168,85,247,0.2)' : 'rgba(255,255,255,0.08)',
+            border: `1px solid ${format === '9:16' ? theme.accent : 'rgba(255,255,255,0.15)'}`,
+            borderRadius: 8, padding: '5px 12px', color: '#e5e7eb',
+            cursor: 'pointer', fontSize: 12, fontWeight: 700,
           }}
         >
-          {format === '16:9' ? '📺 16:9' : '📱 9:16'}
+          {format === '9:16' ? '📱 9:16 Vertical' : '📺 16:9 Horizontal'}
+          <span style={{ marginLeft: 6, opacity: 0.5, fontSize: 10 }}>Switch</span>
         </button>
       </div>
       <div style={{ position: 'relative' }}>
@@ -1801,9 +1818,8 @@ function ExportPublishPanel({
   const [recording, setRecording]     = useState(false);
   const [recordProgress, setRecordProgress] = useState(0);
   const [videoBlob, setVideoBlob]     = useState<Blob | null>(null);
-  const [videoUrl, setVideoUrl]       = useState<string | null>(null);     // local preview
+  const [videoUrl, setVideoUrl]       = useState<string | null>(null);
   const [cloudVideoUrl, setCloudVideoUrl]   = useState<string | null>(null);
-  const [cloudThumbUrl, setCloudThumbUrl]   = useState<string | null>(null);
   const [metaUrl, setMetaUrl]         = useState<string | null>(null);
   const [exporting, setExporting]     = useState(false);
   const [exportDone, setExportDone]   = useState(false);
@@ -1813,6 +1829,14 @@ function ExportPublishPanel({
   const [errorMsg, setErrorMsg]       = useState('');
   const mediaRecRef = useRef<MediaRecorder | null>(null);
   const chunksRef   = useRef<Blob[]>([]);
+
+  // ── Auto-start recording when component mounts (triggered by parent) ───
+  useEffect(() => {
+    // Small delay to let canvas render first frame
+    const timer = setTimeout(() => startRecording(), 1200);
+    return () => clearTimeout(timer);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // ── Record canvas to webm/mp4 using MediaRecorder ──────────────────────
   async function startRecording() {
@@ -1860,7 +1884,9 @@ function ExportPublishPanel({
         setVideoUrl(url);
         setRecording(false);
         setRecordProgress(100);
-        setStatusMsg(`✅ Recording done! ${(blob.size / 1024 / 1024).toFixed(1)}MB`);
+        setStatusMsg(`✅ Recording done! ${(blob.size / 1024 / 1024).toFixed(1)}MB — Auto-exporting to Cloudinary...`);
+        // Auto-export after recording
+        setTimeout(() => autoExport(blob), 500);
       };
 
       rec.start(1000); // collect data every 1 second
@@ -1903,15 +1929,24 @@ function ExportPublishPanel({
     return canvas ? canvas.toDataURL('image/jpeg', 0.92) : null;
   }
 
+  // ── Auto export + publish chain ───────────────────────────────────────
+  async function autoExport(blob: Blob) {
+    await exportToCloudinaryWithBlob(blob);
+  }
+
   // ── Export to Cloudinary ───────────────────────────────────────────────
   async function exportToCloudinary() {
     if (!videoBlob) { setErrorMsg('Record the video first'); return; }
+    await exportToCloudinaryWithBlob(videoBlob);
+  }
+
+  async function exportToCloudinaryWithBlob(blob: Blob) {
     setExporting(true);
     setErrorMsg('');
     setStatusMsg('📤 Uploading to Cloudinary...');
 
     try {
-      const videoBase64 = await blobToBase64(videoBlob);
+      const videoBase64 = await blobToBase64(blob);
       const thumbBase64     = getThumbnailBase64(1280) || getThumbnailBase64(800) || '';
       const thumbVertBase64 = getThumbnailBase64(1080) || '';
 
@@ -1942,10 +1977,11 @@ function ExportPublishPanel({
       if (!data.success) throw new Error(data.message || 'Export failed');
 
       setCloudVideoUrl(data.assets.videoUrl);
-      setCloudThumbUrl(data.assets.thumbnailUrl);
       setMetaUrl(data.assets.metaUrl);
       setExportDone(true);
-      setStatusMsg('✅ Saved to Cloudinary! Ready to publish to YouTube.');
+      setStatusMsg('✅ Saved to Cloudinary! Auto-publishing to YouTube...');
+      // Auto-publish immediately after export
+      await autoPublish(data.assets.videoUrl);
     } catch (err) {
       setErrorMsg(`Export failed: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
@@ -1953,23 +1989,32 @@ function ExportPublishPanel({
     }
   }
 
+  // ── Auto-publish after export ─────────────────────────────────────────
+  async function autoPublish(videoUrl: string) {
+    await publishToYouTubeWithUrl(videoUrl);
+  }
+
   // ── Publish to YouTube ─────────────────────────────────────────────────
   async function publishToYouTube() {
     if (!cloudVideoUrl) { setErrorMsg('Export to Cloudinary first'); return; }
+    await publishToYouTubeWithUrl(cloudVideoUrl);
+  }
+
+  async function publishToYouTubeWithUrl(videoUrl: string) {
     setPublishing(true);
     setErrorMsg('');
-    setStatusMsg('🚀 Publishing to YouTube...');
+    setStatusMsg('🚀 Publishing to YouTube @QuickToolify...');
 
     try {
       const res = await fetch('/api/admin/youtube-publish', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          videoUrl:      cloudVideoUrl,
-          thumbnailUrl:  cloudThumbUrl,
-          title:         script.videoTitle || `${selectedTool?.name} — 100% Free Tool`,
+          videoUrl,
+          // No thumbnail — removed as requested
+          title:         script.videoTitle || `${selectedTool?.name} — 100% Free Tool | QuickToolify`,
           description:   buildDescription(script, selectedTool),
-          tags:          [...(script.hashtags?.map((h: string) => h.replace('#','')) || []), selectedTool?.name || '', 'quicktoolify', 'free online tools', 'india'],
+          tags:          [...(script.hashtags?.map((h: string) => h.replace('#','')) || []), selectedTool?.name || '', 'quicktoolify', 'free online tools', 'india', 'no signup', 'free forever'],
           categoryId:    '28',
           privacyStatus: 'public',
           pinnedComment: buildPinnedComment(selectedTool, toolSlug),
@@ -2111,11 +2156,6 @@ function ExportPublishPanel({
             {cloudVideoUrl && (
               <a href={cloudVideoUrl} target="_blank" style={{ color: '#10b981', fontSize: 12, wordBreak: 'break-all' }}>
                 🎬 Video: {cloudVideoUrl.slice(0, 60)}...
-              </a>
-            )}
-            {cloudThumbUrl && (
-              <a href={cloudThumbUrl} target="_blank" style={{ color: '#60a5fa', fontSize: 12, wordBreak: 'break-all' }}>
-                🖼️ Thumbnail: {cloudThumbUrl.slice(0, 60)}...
               </a>
             )}
             {metaUrl && (
@@ -2466,7 +2506,17 @@ export default function VideoStudioTab({
                 For: {script.targetAudience} · {script.totalDuration}s · {script.scenes?.length} scenes
               </p>
             </div>
-            <VideoPlayer script={script} clips={clips} selectedTool={selectedTool} />
+            <VideoPlayer 
+              script={script} 
+              clips={clips} 
+              selectedTool={selectedTool}
+              autoPlay={true}
+              onVideoEnd={() => {
+                // Auto-trigger recording start signal — ExportPublishPanel handles it
+                const btn = document.getElementById('auto-record-trigger');
+                if (btn) btn.click();
+              }}
+            />
 
             {/* Thumbnail preview */}
             <ThumbnailCanvas tool={selectedTool} theme={theme} />

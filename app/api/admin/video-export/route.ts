@@ -112,17 +112,12 @@ export async function POST(req: NextRequest) {
 
     console.log(`[VideoExport] Uploading for tool: ${slug}`);
 
-    // Upload in parallel
-    const [videoResult, thumbResult, thumbVertResult] = await Promise.all([
+    // Upload only video + meta (no thumbnail)
+    const [videoResult, metaJsonResult] = await Promise.all([
       videoBase64
         ? uploadToCloudinary(videoBase64, 'video', folder, vidId, 'mp4')
         : Promise.resolve(null),
-      thumbnailBase64
-        ? uploadToCloudinary(thumbnailBase64, 'image', folder, `${vidId}-thumb`, 'jpg')
-        : Promise.resolve(null),
-      thumbnailVertBase64
-        ? uploadToCloudinary(thumbnailVertBase64, 'image', folder, `${vidId}-thumb-vertical`, 'jpg')
-        : Promise.resolve(null),
+      Promise.resolve(null), // placeholder
     ]);
 
     // Build meta JSON
@@ -134,7 +129,7 @@ export async function POST(req: NextRequest) {
         title: meta.title,
         description: meta.description,
         tags: meta.tags,
-        category: '28', // Science & Technology
+        category: '28',
         defaultLanguage: 'en',
         defaultAudioLanguage: 'en',
         privacyStatus: 'public',
@@ -145,9 +140,7 @@ export async function POST(req: NextRequest) {
         hashtags: meta.hashtags,
       },
       assets: {
-        videoUrl:          videoResult?.secureUrl   || null,
-        thumbnailUrl:      thumbResult?.secureUrl   || null,
-        thumbnailVertUrl:  thumbVertResult?.secureUrl || null,
+        videoUrl: videoResult?.secureUrl || null,
       },
       voiceover: {
         script: meta.voiceoverScript,
@@ -155,25 +148,18 @@ export async function POST(req: NextRequest) {
       },
     };
 
-    // Upload meta JSON to Cloudinary as raw
+    // Upload meta JSON
     const metaBase64 = Buffer.from(JSON.stringify(metaJson, null, 2)).toString('base64');
     const metaResult = await uploadToCloudinary(
       `data:application/json;base64,${metaBase64}`,
-      'raw',
-      folder,
-      `${vidId}-meta`,
-      'json'
+      'raw', folder, `${vidId}-meta`, 'json'
     );
-
-    console.log(`[VideoExport] ✅ Done — video=${!!videoResult} thumb=${!!thumbResult} meta=${!!metaResult}`);
 
     return NextResponse.json({
       success: true,
       assets: {
-        videoUrl:         videoResult?.secureUrl   || null,
-        thumbnailUrl:     thumbResult?.secureUrl   || null,
-        thumbnailVertUrl: thumbVertResult?.secureUrl || null,
-        metaUrl:          metaResult?.secureUrl    || null,
+        videoUrl:  videoResult?.secureUrl || null,
+        metaUrl:   metaResult?.secureUrl  || null,
       },
       meta: metaJson,
       cloudinary: {
