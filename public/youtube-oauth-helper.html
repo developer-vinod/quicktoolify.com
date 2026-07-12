@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>YouTube OAuth Token Generator</title>
+<style>
+  body { font-family: sans-serif; background: #0d0d1a; color: #fff; padding: 2rem; max-width: 700px; margin: 0 auto; }
+  input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #1e1e2e; color: #fff; margin-bottom: 12px; box-sizing: border-box; }
+  button { background: linear-gradient(135deg,#7c3aed,#a855f7); border: none; border-radius: 8px; padding: 12px 24px; color: #fff; font-weight: 700; cursor: pointer; width: 100%; font-size: 15px; }
+  .result { background: #1e1e2e; border-radius: 8px; padding: 14px; margin-top: 16px; word-break: break-all; border: 1px solid #a855f7; font-family: monospace; font-size: 13px; }
+  .step { background: rgba(168,85,247,0.1); border-left: 3px solid #a855f7; padding: 12px 14px; border-radius: 0 8px 8px 0; margin-bottom: 12px; }
+  code { background: #2d2d3f; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  a { color: #a855f7; }
+  .success { background: rgba(16,185,129,0.15); border: 1px solid #10b981; border-radius: 8px; padding: 14px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h2>🔑 YouTube OAuth Token Generator</h2>
+<p style="color:#9ca3af">Generate YouTube refresh token for QuickToolify auto-publishing</p>
+
+<div class="step">
+  <strong>Step 1:</strong> Enter your Client ID from Google Cloud Console
+</div>
+
+<input id="clientId" placeholder="664366166196-xxxx.apps.googleusercontent.com" />
+
+<div class="step">
+  <strong>Step 2:</strong> Client Secret
+</div>
+<input id="clientSecret" value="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" />
+
+<div class="step">
+  <strong>Step 3:</strong> Redirect URI — must match what's in Google Console
+</div>
+<input id="redirectUri" value="https://www.quicktoolify.com/api/admin/youtube-auth" />
+
+<button onclick="startOAuth()">🚀 Start YouTube OAuth Flow</button>
+
+<div id="result" style="display:none" class="result"></div>
+
+<hr style="border-color:#333;margin:24px 0">
+<h3>If redirected with a code — paste it here:</h3>
+<input id="authCode" placeholder="Paste the ?code= value from the redirect URL here" />
+<input id="clientId2" placeholder="Same Client ID as above" />
+<input id="clientSecret2" placeholder="Same Client Secret as above" value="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" />
+<input id="redirectUri2" value="https://www.quicktoolify.com/api/admin/youtube-auth" />
+<button onclick="exchangeCode()" style="background:linear-gradient(135deg,#059669,#10b981)">🔄 Exchange Code for Refresh Token</button>
+<div id="tokenResult" style="display:none"></div>
+
+<script>
+function startOAuth() {
+  const clientId = document.getElementById('clientId').value.trim();
+  const redirectUri = document.getElementById('redirectUri').value.trim();
+  if (!clientId) { alert('Enter Client ID first!'); return; }
+  
+  const params = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    response_type: 'code',
+    scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube',
+    access_type: 'offline',
+    prompt: 'consent'
+  });
+  
+  const url = 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString();
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').innerHTML = '✅ Opening Google OAuth...<br><br><a href="' + url + '" target="_blank">Click here if it doesnt open automatically</a><br><br>After approving, copy the <code>code=</code> value from the redirect URL and paste below ↓';
+  window.open(url, '_blank');
+  
+  document.getElementById('clientId2').value = clientId;
+}
+
+async function exchangeCode() {
+  const code = document.getElementById('authCode').value.trim();
+  const clientId = document.getElementById('clientId2').value.trim();
+  const clientSecret = document.getElementById('clientSecret2').value.trim();
+  const redirectUri = document.getElementById('redirectUri2').value.trim();
+  
+  if (!code || !clientId || !clientSecret) { alert('Fill all fields!'); return; }
+  
+  const res = await fetch('/api/admin/youtube-token-exchange', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code, clientId, clientSecret, redirectUri })
+  });
+  const data = await res.json();
+  
+  const el = document.getElementById('tokenResult');
+  el.style.display = 'block';
+  if (data.refreshToken) {
+    el.innerHTML = '<div class="success"><h3>✅ SUCCESS! Refresh Token:</h3><code style="color:#10b981;display:block;padding:10px;font-size:14px">' + data.refreshToken + '</code><p>This has been automatically saved to Vercel env as YOUTUBE_REFRESH_TOKEN!</p></div>';
+  } else {
+    el.innerHTML = '<div style="color:#f87171;background:rgba(239,68,68,0.1);padding:12px;border-radius:8px">❌ Error: ' + (data.error || JSON.stringify(data)) + '</div>';
+  }
+}
+</script>
+</body>
+</html>
