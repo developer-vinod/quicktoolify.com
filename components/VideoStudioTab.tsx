@@ -1789,11 +1789,6 @@ function ToolCard({
   );
 }
 
-      </button>
-    </div>
-  );
-}
-
 // ─── Export & Publish Panel ───────────────────────────────────────────────────
 function ExportPublishPanel({
   script, selectedTool, toolSlug,
