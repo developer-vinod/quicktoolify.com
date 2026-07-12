@@ -1098,14 +1098,18 @@ function VideoPlayer({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Auto-play if requested (used when script first generates)
+  // Auto-play if requested — use ref to avoid stale closure
+  const playRef = useRef(play);
+  useEffect(() => { playRef.current = play; }, [play]);
+
   useEffect(() => {
     if (autoPlay) {
-      const timer = setTimeout(() => play(), 800); // small delay so canvas renders first
+      // Wait for canvas to render, then start playing
+      const timer = setTimeout(() => playRef.current(), 1000);
       return () => clearTimeout(timer);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoPlay]);
+  }, []); // run once on mount
 
   const stop = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
@@ -1169,6 +1173,8 @@ function VideoPlayer({
       background: '#0a0a12', borderRadius: 16, overflow: 'hidden',
       boxShadow: `0 0 60px ${theme.glow}, 0 0 0 2px ${theme.accent}44`,
     }}>
+      {/* Hidden trigger — fires when video ends, starts recording in ExportPanel */}
+      <button id="auto-record-trigger" style={{ display: 'none' }} aria-hidden="true" />
       {/* Format toggle — 9:16 default, 16:9 optional */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px 0', background: '#0a0a12' }}>
         <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.35)', fontWeight: 600 }}>
@@ -1830,17 +1836,18 @@ function ExportPublishPanel({
   const mediaRecRef = useRef<MediaRecorder | null>(null);
   const chunksRef   = useRef<Blob[]>([]);
 
-  // ── Auto-start recording when component mounts (triggered by parent) ───
+  // ── Auto-start recording AFTER video finishes (triggered by onVideoEnd) ─
   useEffect(() => {
-    // Small delay to let canvas render first frame
-    const timer = setTimeout(() => startRecording(), 1200);
-    return () => clearTimeout(timer);
+    const btn = document.getElementById('auto-record-trigger');
+    if (!btn) return;
+    const handler = () => { setTimeout(() => startRecording(), 500); };
+    btn.addEventListener('click', handler);
+    return () => btn.removeEventListener('click', handler);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ── Record canvas to webm/mp4 using MediaRecorder ──────────────────────
+  // Find the video player canvas — supports both 16:9 and 9:16
   async function startRecording() {
-    // Find the video player canvas in the DOM
     const canvas = document.querySelector('canvas[width="800"], canvas[width="450"]') as HTMLCanvasElement | null;
     if (!canvas) {
       setErrorMsg('Canvas not found — play the video first to make sure it is rendered');
