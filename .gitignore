@@ -65,6 +65,8 @@ free_providers.*
 .env*
 
 # ── Sensitive key/credential files (NEVER commit) ──
+scripts/push-gemini-keys.js
+scripts/add-gemini-keys.ps1
 api-keys-list.txt
 all-vercel-env-vars-with-values.txt
 add-vercel-env.js
