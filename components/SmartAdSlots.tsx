@@ -68,15 +68,14 @@ export function SmartAdSlot({
       invokeScript.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js';
       container.appendChild(invokeScript);
     } else if (type === '160x600') {
-      (window as any).atOptions = {
-        'key': 'a3ca3f48e5849a4068fb64286f5619be',
-        'format': 'iframe',
-        'height': 600,
-        'width': 160,
-        'params': {}
-      };
+      // Direct inline approach for 160x600 - most reliable
+      container.innerHTML = '';
+      const optScript = document.createElement('script');
+      optScript.text = `window.atOptions = {'key':'a3ca3f48e5849a4068fb64286f5619be','format':'iframe','height':600,'width':160,'params':{}};`;
+      container.appendChild(optScript);
       const invokeScript = document.createElement('script');
       invokeScript.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
+      invokeScript.async = false;
       container.appendChild(invokeScript);
     } else if (type === 'socialbar') {
       const script = document.createElement('script');
