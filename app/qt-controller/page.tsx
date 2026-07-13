@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import VideoStudioTab from '@/components/VideoStudioTab';
 
 type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access' | 'trending-content' | 'video-studio' | 'social';
-
 type GenerateMode = 'auto' | 'custom';
 
 interface BlogMeta {
@@ -11,22 +10,30 @@ interface BlogMeta {
   category: string; reading_time: string; published_at: string; featured_image?: string;
 }
 
-const TABS: [Tab, string][] = [
-  ['generate', '⚡ Generate'],
-  ['catchup', '🔄 Catch-up'],
-  ['schedule', '📅 Schedule'],
-  ['blogs', '📝 All Blogs'],
-  ['traffic', '📊 Traffic Stats'],
-  ['trending-content', '📈 Trending Content'],
-  ['video-studio', '🎬 Video Studio'],
-  ['admin-access', '🔐 Admin Access Logs'],
-  ['social', '🔗 Social Media'],
-  ['logs', '📋 Logs'],
-  ['404', '🔍 404 Errors'],
+const NAV_ITEMS: { id: Tab; label: string; icon: string; group: string }[] = [
+  { id: 'generate',        label: 'Generate',        icon: '⚡', group: 'Content' },
+  { id: 'catchup',         label: 'Catch-up',         icon: '🔄', group: 'Content' },
+  { id: 'schedule',        label: 'Schedule',         icon: '📅', group: 'Content' },
+  { id: 'blogs',           label: 'All Blogs',        icon: '📝', group: 'Content' },
+  { id: 'traffic',         label: 'Traffic',          icon: '📊', group: 'Analytics' },
+  { id: 'trending-content',label: 'Trending',         icon: '📈', group: 'Analytics' },
+  { id: 'video-studio',    label: 'Video Studio',     icon: '🎬', group: 'Tools' },
+  { id: 'social',          label: 'Social Media',     icon: '🔗', group: 'Tools' },
+  { id: 'admin-access',    label: 'Access Logs',      icon: '🔐', group: 'System' },
+  { id: 'logs',            label: 'System Logs',      icon: '📋', group: 'System' },
+  { id: '404',             label: '404 Errors',       icon: '🔍', group: 'System' },
 ];
+
+const TAB_TITLES: Record<Tab, string> = {
+  generate: 'Generate Blog', catchup: 'Catch-up Blogs', schedule: 'Post Schedule',
+  blogs: 'All Blogs', traffic: 'Traffic Stats', 'trending-content': 'Trending Content',
+  'video-studio': 'Video Studio', social: 'Social Media', 'admin-access': 'Access Logs',
+  logs: 'System Logs', '404': '404 Errors',
+};
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<Tab>('generate');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   // Generate tab
   const [topic, setTopic] = useState('');
@@ -49,27 +56,28 @@ export default function AdminPage() {
   // Logs tab
   const [logs, setLogs] = useState<any[]>([]);
   const [logsLoading, setLogsLoading] = useState(false);
+
   // 404 tab
   const [notFoundLogs, setNotFoundLogs] = useState<any[]>([]);
   const [notFoundLoading, setNotFoundLoading] = useState(false);
-  
+
   // Traffic tab
   const [trafficStats, setTrafficStats] = useState<any>(null);
   const [trafficLogs, setTrafficLogs] = useState<any[]>([]);
   const [trafficLoading, setTrafficLoading] = useState(false);
   const [trafficDays, setTrafficDays] = useState(7);
-  
-  // Admin Access Logs tab
+
+  // Admin Access Logs
   const [adminAccessLogs, setAdminAccessLogs] = useState<any[]>([]);
   const [adminAccessLoading, setAdminAccessLoading] = useState(false);
 
-  // Trending Content tab
+  // Trending
   const [trendingQueries, setTrendingQueries] = useState<any[]>([]);
   const [trendingLoading, setTrendingLoading] = useState(false);
   const [trendingCountry, setTrendingCountry] = useState('US');
   const [trendingDays, setTrendingDays] = useState(7);
 
-  // Video Studio tab — state only (rendering done in VideoStudio component)
+  // Video Studio
   const [videoStudioTopic, setVideoStudioTopic] = useState('');
   const [videoStudioToolName, setVideoStudioToolName] = useState('');
   const [videoStudioToolSlug, setVideoStudioToolSlug] = useState('');
@@ -78,7 +86,7 @@ export default function AdminPage() {
   const [videoStudioClips, setVideoStudioClips] = useState<string[]>([]);
   const [videoStudioError, setVideoStudioError] = useState('');
 
-  // Social Media tab — LinkedIn
+  // Social / LinkedIn
   const [linkedinStatus, setLinkedinStatus] = useState<any>(null);
   const [linkedinLoading, setLinkedinLoading] = useState(false);
   const [linkedinTestResult, setLinkedinTestResult] = useState<any>(null);
@@ -86,217 +94,74 @@ export default function AdminPage() {
 
   async function checkLinkedinStatus() {
     setLinkedinLoading(true);
-    try {
-      const res = await fetch('/api/admin/linkedin-test');
-      const data = await res.json();
-      setLinkedinStatus(data);
-    } catch (e: any) {
-      setLinkedinStatus({ configured: false, error: e.message });
-    }
+    try { const r = await fetch('/api/admin/linkedin-test'); setLinkedinStatus(await r.json()); }
+    catch (e: any) { setLinkedinStatus({ configured: false, error: e.message }); }
     setLinkedinLoading(false);
   }
-
   async function testLinkedinDryRun() {
-    setLinkedinTestLoading(true);
-    setLinkedinTestResult(null);
-    try {
-      const res = await fetch('/api/admin/linkedin-test', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ dry_run: true }),
-      });
-      const data = await res.json();
-      setLinkedinTestResult(data);
-    } catch (e: any) {
-      setLinkedinTestResult({ success: false, error: e.message });
-    }
+    setLinkedinTestLoading(true); setLinkedinTestResult(null);
+    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: true }) }); setLinkedinTestResult(await r.json()); }
+    catch (e: any) { setLinkedinTestResult({ success: false, error: e.message }); }
     setLinkedinTestLoading(false);
   }
-
   async function testLinkedinRealPost() {
     if (!confirm('This will publish a real TEST post on your LinkedIn. Continue?')) return;
-    setLinkedinTestLoading(true);
-    setLinkedinTestResult(null);
-    try {
-      const res = await fetch('/api/admin/linkedin-test', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ dry_run: false }),
-      });
-      const data = await res.json();
-      setLinkedinTestResult(data);
-    } catch (e: any) {
-      setLinkedinTestResult({ success: false, error: e.message });
-    }
+    setLinkedinTestLoading(true); setLinkedinTestResult(null);
+    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: false }) }); setLinkedinTestResult(await r.json()); }
+    catch (e: any) { setLinkedinTestResult({ success: false, error: e.message }); }
     setLinkedinTestLoading(false);
   }
-
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
-    if (mode === 'custom' && !topic.trim()) {
-      setGenError('Please enter a custom topic or switch to AI mode.');
-      setGenerating(false);
-      return;
-    }
-
+    if (mode === 'custom' && !topic.trim()) { setGenError('Please enter a custom topic or switch to AI mode.'); setGenerating(false); return; }
     try {
-      const res = await fetch('/api/admin/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic: topic.trim() || undefined, mode }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setGenResult(data); setTopic('');
-        loadBlogs();
-      } else setGenError(data.message || 'Generation failed');
+      const r = await fetch('/api/admin/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: topic.trim() || undefined, mode }) });
+      const d = await r.json();
+      if (d.success) { setGenResult(d); setTopic(''); loadBlogs(); } else setGenError(d.message || 'Generation failed');
     } catch (e: any) { setGenError(e.message); }
     setGenerating(false);
   }
-
   async function runCatchup(count: number) {
     setCatchupLoading(true); setCatchupResult([]);
-    try {
-      const res = await fetch('/api/admin/catchup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ count }),
-      });
-      const data = await res.json();
-      if (data.success) setCatchupResult(data.results || []);
-      else setCatchupResult([{ error: data.message }]);
-    } catch (e: any) { setCatchupResult([{ error: e.message }]); }
+    try { const r = await fetch('/api/admin/catchup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ count }) }); const d = await r.json(); setCatchupResult(d.success ? d.results || [] : [{ error: d.message }]); }
+    catch (e: any) { setCatchupResult([{ error: e.message }]); }
     setCatchupLoading(false);
   }
-
-  async function loadSchedule() {
-    const res = await fetch('/api/admin/schedule');
-    const data = await res.json();
-    if (data.success) setScheduleData(data);
-  }
-
+  async function loadSchedule() { const r = await fetch('/api/admin/schedule'); const d = await r.json(); if (d.success) setScheduleData(d); }
   async function loadBlogs() {
     setBlogsLoading(true);
-    const res = await fetch('/api/admin/blogs');
-    const data = await res.json();
-    if (data.blogs) setBlogs(data.blogs);
-    setBlogsLoading(false);
+    const r = await fetch('/api/admin/blogs'); const d = await r.json();
+    if (d.blogs) setBlogs(d.blogs); setBlogsLoading(false);
   }
-
   async function deleteBlog(id: string) {
     if (!confirm('Delete this blog?')) return;
-    await fetch('/api/admin/blogs', {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id }),
-    });
+    await fetch('/api/admin/blogs', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
     loadBlogs();
   }
-
-  async function loadLogs() {
-    setLogsLoading(true);
-    const res = await fetch('/api/admin/logs');
-    const data = await res.json();
-    if (data.logs) setLogs(data.logs);
-    setLogsLoading(false);
-  }
-  async function load404Logs() {
-    setNotFoundLoading(true);
-    const res = await fetch('/api/admin/404-logs');
-    const data = await res.json();
-    if (data.logs) setNotFoundLogs(data.logs);
-    setNotFoundLoading(false);
-  }
-  
-  async function loadTraffic() {
-    setTrafficLoading(true);
-    const res = await fetch(`/api/admin/traffic?days=${trafficDays}`);
-    const data = await res.json();
-    if (data.stats) setTrafficStats(data.stats);
-    if (data.logs) setTrafficLogs(data.logs);
-    setTrafficLoading(false);
-  }
-  
-  async function loadAdminAccessLogs() {
-    setAdminAccessLoading(true);
-    const res = await fetch('/api/admin/access-logs');
-    const data = await res.json();
-    if (data.logs) setAdminAccessLogs(data.logs);
-    setAdminAccessLoading(false);
-  }
-
+  async function loadLogs() { setLogsLoading(true); const r = await fetch('/api/admin/logs'); const d = await r.json(); if (d.logs) setLogs(d.logs); setLogsLoading(false); }
+  async function load404Logs() { setNotFoundLoading(true); const r = await fetch('/api/admin/404-logs'); const d = await r.json(); if (d.logs) setNotFoundLogs(d.logs); setNotFoundLoading(false); }
+  async function loadTraffic() { setTrafficLoading(true); const r = await fetch(`/api/admin/traffic?days=${trafficDays}`); const d = await r.json(); if (d.stats) setTrafficStats(d.stats); if (d.logs) setTrafficLogs(d.logs); setTrafficLoading(false); }
+  async function loadAdminAccessLogs() { setAdminAccessLoading(true); const r = await fetch('/api/admin/access-logs'); const d = await r.json(); if (d.logs) setAdminAccessLogs(d.logs); setAdminAccessLoading(false); }
   async function loadTrendingQueries() {
     setTrendingLoading(true);
-    try {
-      const res = await fetch(`/api/admin/trending?days=${trendingDays}&country=${trendingCountry}`);
-      const data = await res.json();
-      if (data.success) setTrendingQueries(data.trends || []);
-    } catch (error) {
-      console.error('Error loading trends:', error);
-    }
+    try { const r = await fetch(`/api/admin/trending?days=${trendingDays}&country=${trendingCountry}`); const d = await r.json(); if (d.success) setTrendingQueries(d.trends || []); } catch {}
     setTrendingLoading(false);
   }
-
   async function refreshTrendingQueries() {
     setTrendingLoading(true);
-    try {
-      const res = await fetch('/api/admin/trending', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ country: trendingCountry, autoGenerate: false })
-      });
-      const data = await res.json();
-      if (data.success) setTrendingQueries(data.trends || []);
-    } catch (error) {
-      console.error('Error refreshing trends:', error);
-    }
+    try { const r = await fetch('/api/admin/trending', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: trendingCountry, autoGenerate: false }) }); const d = await r.json(); if (d.success) setTrendingQueries(d.trends || []); } catch {}
     setTrendingLoading(false);
   }
-
   async function runAutoOptimization() {
     if (!confirm(`Run automatic SEO optimization for ${trendingCountry}?`)) return;
     setTrendingLoading(true);
-    try {
-      const res = await fetch('/api/admin/auto-optimize', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ country: trendingCountry })
-      });
-      const data = await res.json();
-      if (data.success) {
-        alert(`✅ Optimization complete! Fetched ${data.trendsCount} trends and optimized ${data.optimizedPagesCount} pages.`);
-        loadTrendingQueries();
-      } else {
-        alert('❌ Optimization failed: ' + data.message);
-      }
-    } catch (error) {
-      console.error('Error auto-optimizing:', error);
-      alert('❌ Error running optimization');
-    }
+    try { const r = await fetch('/api/admin/auto-optimize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: trendingCountry }) }); const d = await r.json(); if (d.success) { alert(`✅ Optimization complete! Fetched ${d.trendsCount} trends and optimized ${d.optimizedPagesCount} pages.`); loadTrendingQueries(); } else alert('❌ ' + d.message); } catch { alert('❌ Error'); }
     setTrendingLoading(false);
   }
-
   async function generateVideo() {
-    if (!videoStudioTopic.trim()) { setVideoStudioError('Please enter a topic or tool name.'); return; }
+    if (!videoStudioTopic.trim()) { setVideoStudioError('Please enter a topic.'); return; }
     setVideoStudioLoading(true); setVideoStudioScript(null); setVideoStudioError('');
-    try {
-      const res = await fetch('/api/admin/video-generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          topic: videoStudioTopic.trim(),
-          toolName: videoStudioToolName.trim() || undefined,
-          toolSlug: videoStudioToolSlug.trim() || undefined,
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setVideoStudioScript(data.script);
-        setVideoStudioClips(data.videoClips || []);
-      } else {
-        setVideoStudioError(data.message || 'Video generation failed');
-      }
-    } catch (e: any) { setVideoStudioError(e.message); }
+    try { const r = await fetch('/api/admin/video-generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: videoStudioTopic.trim(), toolName: videoStudioToolName.trim() || undefined, toolSlug: videoStudioToolSlug.trim() || undefined }) }); const d = await r.json(); if (d.success) { setVideoStudioScript(d.script); setVideoStudioClips(d.videoClips || []); } else setVideoStudioError(d.message || 'Failed'); } catch (e: any) { setVideoStudioError(e.message); }
     setVideoStudioLoading(false);
   }
 
@@ -313,941 +178,614 @@ export default function AdminPage() {
     if (activeTab === 'social') checkLinkedinStatus();
   }, [activeTab, trafficDays, trendingCountry, trendingDays]);
 
-  // ── Main admin ──────────────────────────────────────────────────────────────
+  // ── Sidebar groups ──────────────────────────────────────────────────────────
+  const groups = ['Content', 'Analytics', 'Tools', 'System'];
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">QuickToolify Admin Dashboard</h1>
-          <p className="text-gray-500 text-sm">QuickToolify blog publishing and site management</p>
-        </div>
-      </div>
+    <div style={{ display: 'flex', minHeight: '100vh', background: '#f4f6fb', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
 
-      {/* Tabs */}
-      <div className="bg-white border-b border-gray-200 px-6">
-        <div className="flex gap-1 overflow-x-auto">
-          {TABS.map(([id, label]) => (
-            <button key={id} onClick={() => setActiveTab(id)} data-tab={id}
-              className={`px-5 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition ${
-                activeTab === id ? 'border-orange-500 text-orange-600' : 'border-transparent text-gray-500 hover:text-gray-800'
-              }`}>
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-4 py-8">
-        <div className="grid gap-4 mb-8 md:grid-cols-[1.8fr_auto]">
-          <div className="bg-white rounded-3xl border border-gray-100 p-6 shadow-sm">
-            <p className="text-sm text-gray-500 uppercase tracking-[0.2em] mb-3">Website Blog Page</p>
-            <div className="flex items-end gap-4">
-              <div>
-                <p className="text-4xl font-bold text-gray-900">{blogsLoading ? '...' : blogs.length}</p>
-                <p className="text-sm text-gray-500 mt-1">Published posts visible on / and /blog</p>
-              </div>
-              <div className="rounded-full bg-orange-50 text-orange-700 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em]">Live</div>
-            </div>
-            {blogs[0] && (
-              <p className="mt-4 text-sm text-gray-600">
-                Latest: <span className="font-semibold">{blogs[0].title}</span>
-              </p>
-            )}
+      {/* ── SIDEBAR ─────────────────────────────────────────────────────────── */}
+      <aside style={{
+        width: sidebarOpen ? 220 : 64,
+        minHeight: '100vh',
+        background: 'linear-gradient(180deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%)',
+        display: 'flex', flexDirection: 'column',
+        transition: 'width 0.25s cubic-bezier(.4,0,.2,1)',
+        flexShrink: 0, zIndex: 10,
+        boxShadow: '2px 0 20px rgba(0,0,0,0.15)',
+        overflow: 'hidden',
+      }}>
+        {/* Sidebar header */}
+        <div style={{ padding: '20px 16px 16px', display: 'flex', alignItems: 'center', gap: 10, borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+          <div style={{ width: 36, height: 36, borderRadius: 10, background: 'linear-gradient(135deg,#f97316,#ea580c)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: '0 4px 12px rgba(249,115,22,0.4)' }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
-          <div className="flex items-center justify-end">
-            <a href="/blog" target="_blank" rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-2xl bg-orange-600 px-6 py-3 text-sm font-semibold text-white hover:bg-orange-500 transition">
-              View Blog Page
-            </a>
-          </div>
+          {sidebarOpen && (
+            <div style={{ overflow: 'hidden' }}>
+              <div style={{ color: '#fff', fontSize: '0.88rem', fontWeight: 700, whiteSpace: 'nowrap' }}>QuickToolify</div>
+              <div style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.68rem', whiteSpace: 'nowrap', marginTop: 1 }}>Admin Panel</div>
+            </div>
+          )}
+          <button onClick={() => setSidebarOpen(!sidebarOpen)} style={{ marginLeft: 'auto', background: 'rgba(255,255,255,0.08)', border: 'none', borderRadius: 7, width: 28, height: 28, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.5)', flexShrink: 0 }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              {sidebarOpen ? <path d="M15 18l-6-6 6-6"/> : <path d="M9 18l6-6-6-6"/>}
+            </svg>
+          </button>
         </div>
 
-        {/* ── GENERATE TAB ────────────────────────────────────────────── */}
-        {activeTab === 'generate' && (
-          <div className="space-y-5">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-5">Generate QuickToolify Blog</h2>
-              <p className="text-sm text-gray-500 mb-4">Publish a new AI-written blog directly to the website blog page.</p>
-
-              {/* Mode selector */}
-              <div className="flex gap-3 mb-4">
-                {(['auto', 'custom'] as const).map(m => (
-                  <button key={m} onClick={() => setMode(m)}
-                    className={`flex-1 py-2.5 rounded-xl font-medium text-sm border-2 transition ${
-                      mode === m ? 'bg-orange-600 border-orange-600 text-white' : 'border-gray-200 text-gray-600 hover:border-orange-300'
-                    }`}>
-                    {m === 'auto' ? '🤖 AI Topic' : '✍️ Custom Topic'}
-                  </button>
-                ))}
-              </div>
-
-              {/* Topic input */}
-              <input
-                type="text" placeholder="Enter custom blog topic when in Custom Topic mode"
-                value={topic} onChange={e => setTopic(e.target.value)}
-                className="w-full border-2 border-gray-200 rounded-xl px-4 py-3 mb-4 focus:outline-none focus:border-orange-400"
-              />
-
-              <button onClick={generateBlog} disabled={generating}
-                className="w-full bg-orange-600 hover:bg-orange-500 disabled:bg-orange-300 text-white font-bold py-4 rounded-xl text-lg transition">
-                {generating ? '🔄 Generating... hold on' : '🚀 Generate Blog'}
-              </button>
-              <p className="text-xs text-gray-400 mt-3">Generated posts are saved to the website blog page automatically.</p>
-            </div>
-
-            {/* Error */}
-            {genError && (
-              <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-red-700">
-                ❌ {genError}
-              </div>
-            )}
-
-            {/* Success */}
-            {genResult?.success && (() => {
-              const results: any[] = genResult.publishResults || [];
-              const succeeded = results.filter((r: any) => r.success);
-              const failed = results.filter((r: any) => !r.success);
-
-              const platformMeta: Record<string, { icon: string; color: string; bg: string; border: string }> = {
-                'Blogger':      { icon: 'B',  color: 'text-orange-700', bg: 'bg-orange-50',  border: 'border-orange-200' },
-                'WordPress':    { icon: 'W',  color: 'text-blue-700',   bg: 'bg-blue-50',    border: 'border-blue-200'   },
-                'LinkedIn':     { icon: 'in', color: 'text-white',      bg: 'bg-[#0077b5]',  border: 'border-[#0077b5]'  },
-                'Dev.to':       { icon: 'D',  color: 'text-gray-900',   bg: 'bg-gray-100',   border: 'border-gray-300'   },
-                'Twitter/X':    { icon: '𝕏',  color: 'text-white',      bg: 'bg-black',      border: 'border-gray-700'   },
-                'Substack':     { icon: 'S',  color: 'text-orange-900', bg: 'bg-orange-50',  border: 'border-orange-300' },
-                'Tumblr':       { icon: 't',  color: 'text-white',      bg: 'bg-[#35465c]',  border: 'border-[#35465c]'  },
-                'Telegram':     { icon: '✈',  color: 'text-white',      bg: 'bg-[#2CA5E0]',  border: 'border-[#2CA5E0]'  },
-                'Mastodon':     { icon: 'M',  color: 'text-white',      bg: 'bg-[#6364FF]',  border: 'border-[#6364FF]'  },
-                'Bluesky':      { icon: '🦋', color: 'text-blue-900',   bg: 'bg-blue-50',    border: 'border-blue-300'   },
-                'Vocal.media':  { icon: 'V',  color: 'text-gray-600',   bg: 'bg-gray-100',   border: 'border-gray-300'   },
-                'HubPages':     { icon: 'H',  color: 'text-red-700',    bg: 'bg-red-50',     border: 'border-red-200'    },
-              };
-
-              return (
-                <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
-                  {/* Top bar */}
-                  <div className="bg-green-600 px-6 py-4 flex items-center justify-between">
-                    <div>
-                      <h3 className="text-white font-bold text-lg">✅ Blog Generated & Published!</h3>
-                      <p className="text-green-100 text-sm mt-0.5">
-                        {succeeded.length} of {results.length} platforms succeeded
-                        {failed.length > 0 && ` · ${failed.length} failed`}
-                      </p>
-                    </div>
-                    <a href={`/blog/${genResult.post?.slug}`} target="_blank"
-                      className="bg-white text-green-700 font-semibold text-sm px-4 py-2 rounded-lg hover:bg-green-50 transition whitespace-nowrap">
-                      View Blog →
-                    </a>
-                  </div>
-
-                  {/* Blog meta */}
-                  <div className="px-6 py-4 border-b border-gray-100 bg-gray-50">
-                    <p className="font-semibold text-gray-900">{genResult.post?.title}</p>
-                    <p className="text-gray-500 text-sm mt-1">{genResult.post?.excerpt?.slice(0, 130)}...</p>
-                  </div>
-
-                  {/* Platform results grid */}
-                  <div className="p-5">
-                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-                      Cross-posting results
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {results.map((r: any) => {
-                        const meta = platformMeta[r.platform] || { icon: '•', color: 'text-gray-700', bg: 'bg-gray-100', border: 'border-gray-200' };
-                        return (
-                          <div key={r.platform}
-                            className={`flex items-center gap-3 px-4 py-3 rounded-xl border ${
-                              r.success
-                                ? 'bg-green-50 border-green-200'
-                                : 'bg-gray-50 border-gray-200'
-                            }`}>
-                            {/* Platform icon */}
-                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${meta.bg} ${meta.color} ${meta.border} border`}>
-                              {meta.icon}
-                            </div>
-
-                            {/* Name + status */}
-                            <div className="flex-1 min-w-0">
-                              <p className="text-sm font-semibold text-gray-800">{r.platform}</p>
-                              {r.success ? (
-                                <p className="text-xs text-green-600 font-medium">✅ Posted successfully</p>
-                              ) : (
-                                <p className="text-xs text-gray-500 truncate" title={r.error}>
-                                  {r.error?.includes('Not configured')
-                                    ? '⚙️ Not configured'
-                                    : r.error?.includes('No public API')
-                                    ? '🚫 No API available'
-                                    : r.error?.includes('expired') || r.error?.includes('401')
-                                    ? '🔑 Token expired'
-                                    : `❌ ${r.error?.slice(0, 45) || 'Failed'}`}
-                                </p>
-                              )}
-                            </div>
-
-                            {/* Link if available */}
-                            {r.success && r.url && (
-                              <a href={r.url} target="_blank" rel="noreferrer"
-                                className="text-xs text-blue-600 hover:underline shrink-0">
-                                View →
-                              </a>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {/* Summary footer */}
-                    {failed.length > 0 && (
-                      <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-xl text-xs text-yellow-800">
-                        <strong>💡 Tip:</strong> Platforms showing "Not configured" need their API keys set in <code className="bg-yellow-100 px-1 rounded">.env</code>.
-                        Go to the <button
-                          onClick={() => {
-                            // Switch to social tab
-                            const el = document.querySelector('[data-tab="social"]') as HTMLElement;
-                            el?.click();
-                          }}
-                          className="underline font-semibold">🔗 Social Media</button> tab to configure them.
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })()}
+        {/* Blog count pill */}
+        {sidebarOpen && (
+          <div style={{ margin: '12px 14px 4px', background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.2)', borderRadius: 10, padding: '8px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.72rem' }}>Published Blogs</span>
+            <span style={{ color: '#fb923c', fontWeight: 800, fontSize: '1rem' }}>{blogsLoading ? '…' : blogs.length}</span>
           </div>
         )}
 
-        {/* ── CATCH-UP TAB ────────────────────────────────────────────── */}
-        {activeTab === 'catchup' && (
-          <div className="space-y-5">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-2">🔄 Generate Missed Blogs</h2>
-              <p className="text-gray-500 text-sm mb-5">
-                Last post was 2 Jun. Generate catch-up blogs for June 3–8 (6 missed days).
-              </p>
-              <div className="grid grid-cols-3 gap-3">
-                {[1, 3, 6].map(n => (
-                  <button key={n} onClick={() => runCatchup(n)} disabled={catchupLoading}
-                    className="bg-orange-600 hover:bg-orange-500 disabled:opacity-50 text-white py-4 rounded-xl font-bold">
-                    {catchupLoading ? '...' : `Generate ${n} Blog${n > 1 ? 's' : ''}`}
-                  </button>
+        {/* Nav items */}
+        <nav style={{ flex: 1, padding: '8px 10px', overflowY: 'auto' }}>
+          {groups.map(group => {
+            const items = NAV_ITEMS.filter(i => i.group === group);
+            return (
+              <div key={group} style={{ marginBottom: 4 }}>
+                {sidebarOpen && (
+                  <div style={{ color: 'rgba(255,255,255,0.22)', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '10px 8px 4px' }}>{group}</div>
+                )}
+                {items.map(item => {
+                  const active = activeTab === item.id;
+                  return (
+                    <button key={item.id} onClick={() => setActiveTab(item.id)} title={!sidebarOpen ? item.label : ''} style={{
+                      width: '100%', display: 'flex', alignItems: 'center', gap: 10,
+                      padding: sidebarOpen ? '9px 10px' : '9px 0', justifyContent: sidebarOpen ? 'flex-start' : 'center',
+                      background: active ? 'rgba(249,115,22,0.18)' : 'transparent',
+                      border: active ? '1px solid rgba(249,115,22,0.3)' : '1px solid transparent',
+                      borderRadius: 9, cursor: 'pointer', transition: 'all 0.15s',
+                      color: active ? '#fb923c' : 'rgba(255,255,255,0.55)',
+                    }}
+                    onMouseEnter={e => { if (!active) { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.06)'; (e.currentTarget as HTMLButtonElement).style.color = 'rgba(255,255,255,0.85)'; } }}
+                    onMouseLeave={e => { if (!active) { (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; (e.currentTarget as HTMLButtonElement).style.color = 'rgba(255,255,255,0.55)'; } }}
+                    >
+                      <span style={{ fontSize: '1rem', flexShrink: 0 }}>{item.icon}</span>
+                      {sidebarOpen && <span style={{ fontSize: '0.83rem', fontWeight: active ? 700 : 500, whiteSpace: 'nowrap' }}>{item.label}</span>}
+                      {sidebarOpen && active && <span style={{ marginLeft: 'auto', width: 6, height: 6, borderRadius: '50%', background: '#f97316', boxShadow: '0 0 8px #f97316', flexShrink: 0 }} />}
+                    </button>
+                  );
+                })}
+                {!sidebarOpen && group !== 'System' && <div style={{ height: 1, background: 'rgba(255,255,255,0.06)', margin: '6px 8px' }} />}
+              </div>
+            );
+          })}
+        </nav>
+
+        {/* Sidebar footer */}
+        {sidebarOpen && (
+          <div style={{ padding: '12px 14px', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 6px #22c55e', flexShrink: 0 }} />
+              <span style={{ color: 'rgba(255,255,255,0.35)', fontSize: '0.7rem' }}>quicktoolify.com</span>
+            </div>
+          </div>
+        )}
+      </aside>
+
+      {/* ── MAIN CONTENT ─────────────────────────────────────────────────────── */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+        {/* Top bar */}
+        <header style={{ background: '#fff', borderBottom: '1px solid #e8ecf4', padding: '0 28px', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0, boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ fontSize: '1.1rem', fontWeight: 700, color: '#111827' }}>{TAB_TITLES[activeTab]}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 999, padding: '2px 9px', fontSize: '0.68rem', fontWeight: 700, color: '#16a34a', letterSpacing: '0.05em' }}>
+              <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#22c55e', display: 'inline-block' }} /> LIVE
+            </span>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <a href="/blog" target="_blank" style={{ color: '#6b7280', fontSize: '0.8rem', textDecoration: 'none', padding: '6px 12px', borderRadius: 8, border: '1px solid #e5e7eb', background: '#f9fafb', fontWeight: 500, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              View Blog
+            </a>
+            <a href="/" target="_blank" style={{ color: '#6b7280', fontSize: '0.8rem', textDecoration: 'none', padding: '6px 12px', borderRadius: 8, border: '1px solid #e5e7eb', background: '#f9fafb', fontWeight: 500, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              View Site
+            </a>
+          </div>
+        </header>
+
+        {/* Page content */}
+        <main style={{ flex: 1, padding: '28px', overflowY: 'auto' }}>
+
+          {/* ── GENERATE TAB ────────────────────────────────────────────── */}
+          {activeTab === 'generate' && (
+            <div style={{ maxWidth: 680 }}>
+              {/* Stats row */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14, marginBottom: 24 }}>
+                {[
+                  { label: 'Published', value: blogsLoading ? '…' : blogs.length, color: '#f97316', bg: '#fff7ed', border: '#fed7aa' },
+                  { label: 'Latest Post', value: blogs[0] ? blogs[0].category : '—', color: '#6366f1', bg: '#eef2ff', border: '#c7d2fe' },
+                  { label: 'Status', value: 'Active', color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' },
+                ].map(s => (
+                  <div key={s.label} style={{ background: s.bg, border: `1px solid ${s.border}`, borderRadius: 14, padding: '16px 18px' }}>
+                    <div style={{ color: s.color, fontSize: '1.5rem', fontWeight: 800 }}>{s.value}</div>
+                    <div style={{ color: '#9ca3af', fontSize: '0.72rem', marginTop: 4, textTransform: 'uppercase', letterSpacing: '0.07em' }}>{s.label}</div>
+                  </div>
                 ))}
               </div>
-            </div>
 
-            {catchupResult.length > 0 && (
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                <h3 className="font-bold text-gray-900 mb-3">Results ({catchupResult.length})</h3>
-                <div className="space-y-2">
-                  {catchupResult.map((r, i) => (
-                    <div key={i} className={`p-3 rounded-xl text-sm ${r.error ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>
-                      {r.error ? `❌ ${r.error}` : `✅ ${r.title} — ${r.published} platforms`}
+              {/* Generate card */}
+              <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#111827', marginBottom: 6 }}>Generate AI Blog</h2>
+                <p style={{ color: '#9ca3af', fontSize: '0.83rem', marginBottom: 22 }}>Publish a new AI-written blog directly to the website.</p>
+
+                <div style={{ display: 'flex', gap: 10, marginBottom: 18 }}>
+                  {(['auto', 'custom'] as const).map(m => (
+                    <button key={m} onClick={() => setMode(m)} style={{
+                      flex: 1, padding: '10px', borderRadius: 12, fontSize: '0.85rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.15s',
+                      background: mode === m ? '#f97316' : '#f9fafb',
+                      color: mode === m ? '#fff' : '#6b7280',
+                      border: mode === m ? '2px solid #f97316' : '2px solid #e5e7eb',
+                    }}>
+                      {m === 'auto' ? '🤖 AI Topic' : '✍️ Custom Topic'}
+                    </button>
+                  ))}
+                </div>
+
+                <input type="text" placeholder="Enter custom topic (leave empty for AI auto-select)"
+                  value={topic} onChange={e => setTopic(e.target.value)}
+                  style={{ width: '100%', border: '2px solid #e5e7eb', borderRadius: 12, padding: '12px 16px', fontSize: '0.88rem', outline: 'none', marginBottom: 16, boxSizing: 'border-box', color: '#111827', background: '#fafafa' }}
+                  onFocus={e => e.target.style.borderColor = '#f97316'}
+                  onBlur={e => e.target.style.borderColor = '#e5e7eb'}
+                />
+
+                <button onClick={generateBlog} disabled={generating} style={{
+                  width: '100%', padding: '14px', borderRadius: 14, border: 'none', cursor: generating ? 'not-allowed' : 'pointer',
+                  background: generating ? '#fed7aa' : 'linear-gradient(135deg,#f97316,#ea580c)',
+                  color: '#fff', fontSize: '1rem', fontWeight: 700, transition: 'all 0.2s',
+                  boxShadow: generating ? 'none' : '0 4px 16px rgba(249,115,22,0.35)',
+                }}>
+                  {generating ? '⏳ Generating… please wait' : '🚀 Generate & Publish Blog'}
+                </button>
+                <p style={{ color: '#d1d5db', fontSize: '0.72rem', marginTop: 10, textAlign: 'center' }}>Posts are auto-saved and published to the website immediately.</p>
+              </div>
+
+              {genError && (
+                <div style={{ marginTop: 16, background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 12, padding: '14px 18px', color: '#dc2626', fontSize: '0.85rem' }}>❌ {genError}</div>
+              )}
+
+              {genResult?.success && (() => {
+                const results: any[] = genResult.publishResults || [];
+                const succeeded = results.filter((r: any) => r.success);
+                return (
+                  <div style={{ marginTop: 16, background: '#fff', border: '1px solid #e8ecf4', borderRadius: 18, overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                    <div style={{ background: 'linear-gradient(135deg,#16a34a,#15803d)', padding: '16px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <div>
+                        <div style={{ color: '#fff', fontWeight: 700, fontSize: '1rem' }}>✅ Blog Published!</div>
+                        <div style={{ color: '#bbf7d0', fontSize: '0.8rem', marginTop: 2 }}>{succeeded.length}/{results.length} platforms succeeded</div>
+                      </div>
+                      <a href={`/blog/${genResult.post?.slug}`} target="_blank" style={{ background: '#fff', color: '#16a34a', fontWeight: 700, fontSize: '0.82rem', padding: '7px 14px', borderRadius: 9, textDecoration: 'none' }}>View Post →</a>
                     </div>
+                    <div style={{ padding: '16px 22px' }}>
+                      <p style={{ fontWeight: 600, color: '#111827', marginBottom: 4 }}>{genResult.post?.title}</p>
+                      <p style={{ color: '#9ca3af', fontSize: '0.8rem' }}>{genResult.post?.excerpt?.slice(0, 120)}…</p>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 14 }}>
+                        {results.map((r: any) => (
+                          <div key={r.platform} style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '9px 12px', borderRadius: 10, background: r.success ? '#f0fdf4' : '#f9fafb', border: `1px solid ${r.success ? '#bbf7d0' : '#e5e7eb'}` }}>
+                            <span style={{ fontSize: '0.85rem' }}>{r.success ? '✅' : '⬜'}</span>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#374151' }}>{r.platform}</div>
+                              <div style={{ fontSize: '0.7rem', color: r.success ? '#16a34a' : '#9ca3af', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                {r.success ? 'Posted' : (r.error?.slice(0, 30) || 'Skipped')}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
+          {/* ── CATCH-UP TAB ────────────────────────────────────────────── */}
+          {activeTab === 'catchup' && (
+            <div style={{ maxWidth: 600 }}>
+              <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#111827', marginBottom: 6 }}>🔄 Catch-up Blogs</h2>
+                <p style={{ color: '#9ca3af', fontSize: '0.83rem', marginBottom: 24 }}>Generate blogs for missed days to keep publishing schedule consistent.</p>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
+                  {[1, 3, 6].map(n => (
+                    <button key={n} onClick={() => runCatchup(n)} disabled={catchupLoading} style={{
+                      padding: '16px', borderRadius: 14, border: '2px solid #fed7aa', background: catchupLoading ? '#f9fafb' : '#fff7ed',
+                      color: catchupLoading ? '#d1d5db' : '#ea580c', fontWeight: 700, fontSize: '0.9rem', cursor: catchupLoading ? 'not-allowed' : 'pointer', transition: 'all 0.15s',
+                    }}>
+                      {catchupLoading ? '…' : `${n} Blog${n > 1 ? 's' : ''}`}
+                    </button>
                   ))}
                 </div>
               </div>
-            )}
-          </div>
-        )}
-
-        {/* ── SCHEDULE TAB ────────────────────────────────────────────── */}
-        {activeTab === 'schedule' && (
-          <div className="space-y-5">
-            {!scheduleData ? (
-              <div className="bg-white rounded-2xl p-6 text-center">
-                <button onClick={loadSchedule} className="bg-orange-600 text-white px-8 py-3 rounded-xl font-bold">
-                  Load Schedule
-                </button>
-              </div>
-            ) : (
-              <>
-                <div className="bg-orange-50 border border-orange-200 rounded-2xl p-6">
-                  <h2 className="text-xl font-bold text-orange-800 mb-1">📅 Today: {scheduleData.today?.dayName}</h2>
-                  <p className="text-gray-700"><strong>Content:</strong> {scheduleData.today?.contentType} blog</p>
-                  <p className="text-gray-700"><strong>Topic:</strong> {scheduleData.today?.topic}</p>
-                  <p className="text-gray-600 text-sm mt-1"><strong>Platforms:</strong> {scheduleData.today?.platforms?.join(', ')}</p>
-                  <p className="text-green-700 text-sm mt-2">⏰ Auto-post: {scheduleData.today?.nextCron}</p>
-                </div>
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                  <table className="w-full text-sm">
-                    <thead className="bg-gray-50">
-                      <tr>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Day</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Content Type</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Platforms</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Priority</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {scheduleData.weeklySchedule?.map((s: any, i: number) => (
-                        <tr key={s.day} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                          <td className="px-4 py-3 font-medium">{s.day}</td>
-                          <td className="px-4 py-3 capitalize text-orange-700">{s.contentType}</td>
-                          <td className="px-4 py-3 text-gray-500 text-xs">{s.platforms?.join(', ')}</td>
-                          <td className="px-4 py-3">
-                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${s.priority === 'high' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600'}`}>
-                              {s.priority}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </>
-            )}
-          </div>
-        )}
-
-        {/* ── BLOGS TAB ───────────────────────────────────────────────── */}
-        {activeTab === 'blogs' && (
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-xl font-bold text-gray-900">All Blogs ({blogs.length})</h2>
-              <button onClick={loadBlogs} className="text-orange-600 text-sm hover:underline">Refresh</button>
-            </div>
-            {blogsLoading ? (
-              <p className="text-center text-gray-400 py-10">Loading...</p>
-            ) : blogs.length === 0 ? (
-              <p className="text-center text-gray-400 py-10">No blogs yet. Generate one!</p>
-            ) : (
-              <div className="space-y-3">
-                {blogs.map(blog => (
-                  <div key={blog.id} className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 flex items-center gap-4">
-                    {blog.featured_image && (
-                      <img src={blog.featured_image} alt="" className="w-16 h-12 object-cover rounded-lg" />
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-gray-900 truncate">{blog.title}</p>
-                      <p className="text-gray-400 text-xs mt-0.5">{blog.category} · {blog.reading_time} · {new Date(blog.published_at).toLocaleDateString('en-IN')}</p>
-                    </div>
-                    <div className="flex gap-2">
-                      <a href={`/blog/${blog.slug}`} target="_blank"
-                        className="bg-orange-600 text-white text-xs px-3 py-2 rounded-lg hover:bg-orange-500">View</a>
-                      <button onClick={() => deleteBlog(blog.id)}
-                        className="bg-red-50 text-red-600 text-xs px-3 py-2 rounded-lg hover:bg-red-100 border border-red-100">Del</button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* ── LOGS TAB ────────────────────────────────────────────────── */}
-        {activeTab === 'logs' && (
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-xl font-bold text-gray-900">System Logs</h2>
-              <button onClick={loadLogs} className="text-orange-600 text-sm hover:underline">Refresh</button>
-            </div>
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-              <div className="max-h-96 overflow-y-auto p-4 font-mono text-xs space-y-1">
-                {logsLoading && <p className="text-gray-400 text-center py-4">Loading logs...</p>}
-                {!logsLoading && logs.length === 0 && <p className="text-gray-400 text-center py-4">No logs today yet.</p>}
-                {logs.map((log, i) => (
-                  <div key={i} className={`flex gap-2 ${log.level === 'ERROR' ? 'text-red-600' : log.level === 'SUCCESS' ? 'text-green-600' : log.level === 'WARN' ? 'text-yellow-600' : 'text-gray-500'}`}>
-                    <span className="text-gray-400 shrink-0">{log.timestamp?.slice(11, 19)}</span>
-                    <span className="shrink-0 font-bold">[{log.module}]</span>
-                    <span className="break-all">{log.message}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-        {/* ── 404 TAB ────────────────────────────────────────────────── */}
-        {activeTab === '404' && (
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-xl font-bold text-gray-900">404 Error Logs</h2>
-              <button onClick={load404Logs} className="text-orange-600 text-sm hover:underline">Refresh</button>
-            </div>
-            <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-              <div className="max-h-96 overflow-y-auto">
-                {notFoundLoading && <p className="text-gray-400 text-center py-4">Loading 404 logs...</p>}
-                {!notFoundLoading && notFoundLogs.length === 0 && <p className="text-gray-400 text-center py-4">No 404 errors logged yet.</p>}
-                {!notFoundLoading && notFoundLogs.length > 0 && (
-                  <table className="w-full text-sm">
-                    <thead className="bg-gray-50">
-                      <tr>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Path</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Referer</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Timestamp</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {notFoundLogs.map((log, i) => (
-                        <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                          <td className="px-4 py-3 font-mono text-xs text-gray-800">{log.path}</td>
-                          <td className="px-4 py-3 font-mono text-xs text-gray-600">{log.referer || '-'}</td>
-                          <td className="px-4 py-3 text-xs text-gray-500">{new Date(log.created_at).toLocaleString()}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-        
-        {/* ── TRAFFIC TAB ────────────────────────────────────────────────── */}
-        {activeTab === 'traffic' && (
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-xl font-bold text-gray-900">📊 Traffic Statistics</h2>
-              <div className="flex items-center gap-3">
-                <select 
-                  value={trafficDays}
-                  onChange={(e) => setTrafficDays(parseInt(e.target.value))}
-                  className="px-3 py-2 rounded-lg border border-gray-300 text-sm"
-                >
-                  <option value={1}>Last 24 Hours</option>
-                  <option value={7}>Last 7 Days</option>
-                  <option value={30}>Last 30 Days</option>
-                </select>
-                <button onClick={loadTraffic} className="text-orange-600 text-sm hover:underline">Refresh</button>
-              </div>
-            </div>
-            
-            {trafficLoading && <p className="text-gray-400 text-center py-10">Loading traffic data...</p>}
-            
-            {!trafficLoading && trafficStats && (
-              <div className="space-y-5">
-                {/* Total Visits */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-5 border border-blue-200">
-                    <p className="text-xs text-blue-600 uppercase tracking-wider mb-2">Total Visits</p>
-                    <p className="text-4xl font-bold text-blue-900">{trafficStats.totalVisits}</p>
-                  </div>
-                  <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-5 border border-purple-200">
-                    <p className="text-xs text-purple-600 uppercase tracking-wider mb-2">Unique Pages</p>
-                    <p className="text-4xl font-bold text-purple-900">{Object.keys(trafficStats.byPath).length}</p>
-                  </div>
-                  <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 border border-green-200">
-                    <p className="text-xs text-green-600 uppercase tracking-wider mb-2">Countries</p>
-                    <p className="text-4xl font-bold text-green-900">{Object.keys(trafficStats.byCountry).length}</p>
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* By Path */}
-                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
-                    <h3 className="font-semibold text-gray-800 mb-4">👀 Most Visited Pages</h3>
-                    <div className="space-y-2 max-h-60 overflow-y-auto">
-                      {Object.entries(trafficStats.byPath as Record<string, number>)
-                        .sort(([,a], [,b]) => (b as number) - (a as number))
-                        .slice(0, 10)
-                        .map(([path, count]) => (
-                          <div key={path} className="flex items-center justify-between text-sm">
-                            <span className="font-mono text-gray-700 truncate max-w-[70%]">{path}</span>
-                            <span className="font-bold text-orange-600">{count}</span>
-                          </div>
-                        ))}
-                    </div>
-                  </div>
-                  
-                  {/* By Country */}
-                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
-                    <h3 className="font-semibold text-gray-800 mb-4">🌍 Countries</h3>
-                    <div className="space-y-2 max-h-60 overflow-y-auto">
-                      {Object.entries(trafficStats.byCountry as Record<string, number>)
-                        .sort(([,a], [,b]) => (b as number) - (a as number))
-                        .map(([country, count]) => (
-                          <div key={country} className="flex items-center justify-between text-sm">
-                            <span className="text-gray-700">{country}</span>
-                            <span className="font-bold text-blue-600">{count}</span>
-                          </div>
-                        ))}
-                    </div>
-                  </div>
-                  
-                  {/* By Source/Medium (Detailed) */}
-                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
-                    <h3 className="font-semibold text-gray-800 mb-4">📊 Source / Medium</h3>
-                    <div className="space-y-2 max-h-60 overflow-y-auto">
-                      {Object.entries(trafficStats.bySourceMedium as Record<string, number>)
-                        .sort(([,a], [,b]) => (b as number) - (a as number))
-                        .map(([sourceMedium, count]) => (
-                          <div key={sourceMedium} className="flex items-center justify-between text-sm">
-                            <span className="text-gray-700 truncate max-w-[70%]">{sourceMedium}</span>
-                            <span className="font-bold text-purple-600">{count}</span>
-                          </div>
-                        ))}
-                    </div>
-                  </div>
-                  
-                  {/* By UTM Source */}
-                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
-                    <h3 className="font-semibold text-gray-800 mb-4">🎯 UTM Source</h3>
-                    <div className="space-y-2 max-h-60 overflow-y-auto">
-                      {Object.entries(trafficStats.byUtmSource as Record<string, number>)
-                        .sort(([,a], [,b]) => (b as number) - (a as number))
-                        .map(([source, count]) => (
-                          <div key={source} className="flex items-center justify-between text-sm">
-                            <span className="text-gray-700">{source}</span>
-                            <span className="font-bold text-orange-600">{count}</span>
-                          </div>
-                        ))}
-                    </div>
-                  </div>
-                  
-                  {/* By UTM Medium */}
-                  {Object.keys(trafficStats.byUtmMedium as Record<string, number>).length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
-                      <h3 className="font-semibold text-gray-800 mb-4">📣 UTM Medium</h3>
-                      <div className="space-y-2 max-h-60 overflow-y-auto">
-                        {Object.entries(trafficStats.byUtmMedium as Record<string, number>)
-                          .sort(([,a], [,b]) => (b as number) - (a as number))
-                          .map(([medium, count]) => (
-                            <div key={medium} className="flex items-center justify-between text-sm">
-                              <span className="text-gray-700">{medium}</span>
-                              <span className="font-bold text-blue-600">{count}</span>
-                            </div>
-                          ))}
+              {catchupResult.length > 0 && (
+                <div style={{ marginTop: 16, background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', padding: '22px', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                  <h3 style={{ fontWeight: 700, color: '#111827', marginBottom: 12 }}>Results ({catchupResult.length})</h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {catchupResult.map((r, i) => (
+                      <div key={i} style={{ padding: '12px 16px', borderRadius: 10, background: r.error ? '#fef2f2' : '#f0fdf4', color: r.error ? '#dc2626' : '#15803d', fontSize: '0.85rem', border: `1px solid ${r.error ? '#fecaca' : '#bbf7d0'}` }}>
+                        {r.error ? `❌ ${r.error}` : `✅ ${r.title} — ${r.published} platforms`}
                       </div>
-                    </div>
-                  )}
-                  
-                  {/* By UTM Campaign */}
-                  {Object.keys(trafficStats.byUtmCampaign as Record<string, number>).length > 0 && (
-                    <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
-                      <h3 className="font-semibold text-gray-800 mb-4">📢 UTM Campaign</h3>
-                      <div className="space-y-2 max-h-60 overflow-y-auto">
-                        {Object.entries(trafficStats.byUtmCampaign as Record<string, number>)
-                          .sort(([,a], [,b]) => (b as number) - (a as number))
-                          .map(([campaign, count]) => (
-                            <div key={campaign} className="flex items-center justify-between text-sm">
-                              <span className="text-gray-700">{campaign}</span>
-                              <span className="font-bold text-green-600">{count}</span>
-                            </div>
-                          ))}
-                      </div>
-                    </div>
-                  )}
-                  
-                  {/* By Device Type */}
-                  <div className="bg-white rounded-xl border border-gray-100 p-5 shadow-sm">
-                    <h3 className="font-semibold text-gray-800 mb-4">📱 Device Types</h3>
-                    <div className="space-y-2">
-                      {Object.entries(trafficStats.byDevice as Record<string, number>)
-                        .sort(([,a], [,b]) => (b as number) - (a as number))
-                        .map(([device, count]) => (
-                          <div key={device} className="flex items-center justify-between text-sm">
-                            <span className="text-gray-700 capitalize">{device}</span>
-                            <span className="font-bold text-pink-600">{count}</span>
-                          </div>
-                        ))}
-                    </div>
+                    ))}
                   </div>
                 </div>
-                
-                {/* Raw Logs */}
-                <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-                  <h3 className="font-semibold text-gray-800 p-5 border-b border-gray-100">📋 Recent Visits (Last 200)</h3>
-                  <div className="max-h-96 overflow-y-auto">
-                    <table className="w-full text-xs">
-                      <thead className="bg-gray-50 sticky top-0">
-                        <tr>
-                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Path</th>
-                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Country</th>
-                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Device</th>
-                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Referer</th>
-                          <th className="text-left px-4 py-3 font-semibold text-gray-700">Time</th>
-                        </tr>
-                      </thead>
+              )}
+            </div>
+          )}
+
+          {/* ── SCHEDULE TAB ────────────────────────────────────────────── */}
+          {activeTab === 'schedule' && (
+            <div style={{ maxWidth: 800 }}>
+              {!scheduleData ? (
+                <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', padding: '40px', textAlign: 'center', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                  <button onClick={loadSchedule} style={{ background: '#f97316', color: '#fff', border: 'none', borderRadius: 12, padding: '12px 28px', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer' }}>Load Schedule</button>
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  <div style={{ background: 'linear-gradient(135deg,#fff7ed,#ffedd5)', borderRadius: 18, border: '1px solid #fed7aa', padding: '22px 26px' }}>
+                    <h2 style={{ fontWeight: 800, color: '#c2410c', marginBottom: 10, fontSize: '1.05rem' }}>📅 Today: {scheduleData.today?.dayName}</h2>
+                    <p style={{ color: '#374151', marginBottom: 4, fontSize: '0.88rem' }}><strong>Content:</strong> {scheduleData.today?.contentType} blog</p>
+                    <p style={{ color: '#374151', marginBottom: 4, fontSize: '0.88rem' }}><strong>Topic:</strong> {scheduleData.today?.topic}</p>
+                    <p style={{ color: '#16a34a', fontSize: '0.82rem', marginTop: 6 }}>⏰ Auto-post: {scheduleData.today?.nextCron}</p>
+                  </div>
+                  <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                      <thead><tr style={{ background: '#f9fafb' }}>
+                        {['Day','Content Type','Platforms','Priority'].map(h => <th key={h} style={{ textAlign: 'left', padding: '12px 18px', fontWeight: 600, color: '#374151', borderBottom: '1px solid #e8ecf4' }}>{h}</th>)}
+                      </tr></thead>
                       <tbody>
-                        {trafficLogs.map((log, i) => (
-                          <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                            <td className="px-4 py-3 font-mono text-gray-800 truncate max-w-[200px]">{log.path}</td>
-                            <td className="px-4 py-3 text-gray-600">{log.country || '-'}</td>
-                            <td className="px-4 py-3 capitalize text-gray-600">{log.device_type || '-'}</td>
-                            <td className="px-4 py-3 text-gray-500 truncate max-w-[200px]">{log.referer || '-'}</td>
-                            <td className="px-4 py-3 text-gray-500">{new Date(log.created_at).toLocaleString()}</td>
+                        {scheduleData.weeklySchedule?.map((s: any, i: number) => (
+                          <tr key={s.day} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                            <td style={{ padding: '11px 18px', fontWeight: 600, color: '#111827' }}>{s.day}</td>
+                            <td style={{ padding: '11px 18px', color: '#f97316', textTransform: 'capitalize' }}>{s.contentType}</td>
+                            <td style={{ padding: '11px 18px', color: '#9ca3af', fontSize: '0.78rem' }}>{s.platforms?.join(', ')}</td>
+                            <td style={{ padding: '11px 18px' }}>
+                              <span style={{ padding: '3px 10px', borderRadius: 999, fontSize: '0.72rem', fontWeight: 700, background: s.priority === 'high' ? '#fef2f2' : '#f3f4f6', color: s.priority === 'high' ? '#dc2626' : '#6b7280' }}>{s.priority}</span>
+                            </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-        )}
-        
-        {/* Admin Access Logs Tab */}
-        {activeTab === 'admin-access' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-gray-800">🔐 Admin Access Logs</h2>
-              <button 
-                onClick={loadAdminAccessLogs}
-                className="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 text-sm font-medium transition">
-                Refresh
-              </button>
+              )}
             </div>
-            
-            {adminAccessLoading ? (
-              <div className="text-center py-12 text-gray-500">Loading...</div>
-            ) : (
-              <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-                <div className="max-h-[500px] overflow-y-auto">
-                  <table className="w-full text-xs">
-                    <thead className="bg-gray-50 sticky top-0">
-                      <tr>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Time</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">IP</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Country</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Device</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Referer</th>
-                        <th className="text-left px-4 py-3 font-semibold text-gray-700">Success</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {adminAccessLogs.length === 0 ? (
-                        <tr>
-                          <td colSpan={6} className="px-4 py-12 text-center text-gray-500">No admin access attempts yet</td>
-                        </tr>
-                      ) : (
-                        adminAccessLogs.map((log, i) => (
-                          <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                            <td className="px-4 py-3 text-gray-600">{new Date(log.created_at).toLocaleString()}</td>
-                            <td className="px-4 py-3 font-mono text-gray-700">{log.ip || '-'}</td>
-                            <td className="px-4 py-3 text-gray-600">{log.country || '-'}</td>
-                            <td className="px-4 py-3 text-gray-500 truncate max-w-[150px]" title={log.user_agent}>
-                              {log.user_agent?.slice(0, 50) || '-'}{log.user_agent?.length > 50 ? '...' : ''}
-                            </td>
-                            <td className="px-4 py-3 text-gray-500 truncate max-w-[200px]">{log.referer || '-'}</td>
-                            <td className="px-4 py-3">
-                              <span className={`px-2 py-1 rounded-full text-xs font-bold ${log.success ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                                {log.success ? '✅ Yes' : '❌ No'}
-                              </span>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+          )}
 
-        {/* Trending Content Tab */}
-        {activeTab === 'trending-content' && (
-          <div className="space-y-6">
-            <div className="bg-gradient-to-r from-orange-50 to-pink-50 rounded-2xl border border-orange-200 p-6">
-              <h3 className="text-xl font-bold text-orange-800 mb-3">🚀 Automatic SEO Optimization System</h3>
-              <p className="text-gray-700 mb-4">
-                Automatically fetch trending Google searches, analyze them, and generate optimized SEO metadata for your tool pages!
-              </p>
-              <div className="flex items-center gap-3 flex-wrap">
-                <button 
-                  onClick={runAutoOptimization}
-                  disabled={trendingLoading}
-                  className="px-6 py-3 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-xl font-bold hover:from-orange-600 hover:to-pink-600 transition flex items-center gap-2 shadow-lg">
-                  {trendingLoading && (
-                    <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                  )}
-                  🚀 Run Auto Optimization
-                </button>
+          {/* ── BLOGS TAB ───────────────────────────────────────────────── */}
+          {activeTab === 'blogs' && (
+            <div style={{ maxWidth: 900 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+                <h2 style={{ fontWeight: 700, color: '#111827', fontSize: '1.05rem' }}>All Blogs <span style={{ color: '#9ca3af', fontWeight: 500 }}>({blogs.length})</span></h2>
+                <button onClick={loadBlogs} style={{ color: '#f97316', background: 'none', border: '1px solid #fed7aa', borderRadius: 8, padding: '6px 14px', fontSize: '0.8rem', cursor: 'pointer', fontWeight: 600 }}>↻ Refresh</button>
               </div>
-            </div>
-            
-            <div className="flex items-center justify-between gap-4 flex-wrap">
-              <h2 className="text-lg font-bold text-gray-800">📈 Trending Content & Queries</h2>
-              <div className="flex items-center gap-3">
-                <select 
-                  value={trendingCountry} 
-                  onChange={(e) => setTrendingCountry(e.target.value)}
-                  className="px-3 py-2 border border-gray-300 rounded-lg text-sm">
-                  <option value="US">United States (US)</option>
-                  <option value="GB">United Kingdom (UK)</option>
-                  <option value="CA">Canada (CA)</option>
-                  <option value="AU">Australia (AU)</option>
-                  <option value="IN">India (IN)</option>
-                </select>
-                <select 
-                  value={trendingDays} 
-                  onChange={(e) => setTrendingDays(parseInt(e.target.value))}
-                  className="px-3 py-2 border border-gray-300 rounded-lg text-sm">
-                  <option value={1}>Last 24 Hours</option>
-                  <option value={7}>Last 7 Days</option>
-                  <option value={30}>Last 30 Days</option>
-                </select>
-                <button 
-                  onClick={refreshTrendingQueries}
-                  className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm font-medium transition flex items-center gap-2">
-                  {trendingLoading && (
-                    <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                  )}
-                  Refresh Trends
-                </button>
-              </div>
-            </div>
-            
-            {trendingLoading ? (
-              <div className="text-center py-12 text-gray-500">Loading trending queries...</div>
-            ) : (
-              <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
-                <div className="max-h-[600px] overflow-y-auto">
-                  <table className="w-full text-sm">
-                    <thead className="bg-gray-50 sticky top-0">
-                      <tr>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-800">#</th>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Query</th>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Score</th>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Category</th>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Trend Type</th>
-                        <th className="text-left px-6 py-4 font-semibold text-gray-800">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {trendingQueries.length === 0 ? (
-                        <tr>
-                          <td colSpan={6} className="px-6 py-16 text-center text-gray-500">
-                            <p className="text-lg mb-4">No trending queries yet</p>
-                            <button 
-                              onClick={refreshTrendingQueries}
-                              className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 font-medium transition">
-                              Fetch Trending Queries Now
-                            </button>
-                          </td>
-                        </tr>
-                      ) : (
-                        trendingQueries.map((trend, i) => (
-                          <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                            <td className="px-6 py-4 font-bold text-gray-600">{i + 1}</td>
-                            <td className="px-6 py-4 font-semibold text-gray-800">{trend.query}</td>
-                            <td className="px-6 py-4">
-                              <div className="flex items-center gap-2">
-                                <span className="font-bold text-orange-600">{trend.score}</span>
-                                <div className="w-32 bg-gray-200 rounded-full h-2">
-                                  <div 
-                                    className="bg-gradient-to-r from-orange-400 to-orange-600 h-2 rounded-full" 
-                                    style={{ width: `${Math.min(trend.score, 100)}%` }}
-                                  ></div>
-                                </div>
-                              </div>
-                            </td>
-                            <td className="px-6 py-4">
-                              <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
-                                {trend.category}
-                              </span>
-                            </td>
-                            <td className="px-6 py-4">
-                              <span className={`px-3 py-1 rounded-full text-xs font-bold ${trend.trendType === 'rising' ? 'bg-green-100 text-green-700' : 'bg-purple-100 text-purple-700'}`}>
-                                {trend.trendType === 'rising' ? '📈 Rising' : '⭐ Top'}
-                              </span>
-                            </td>
-                            <td className="px-6 py-4">
-                              <div className="flex items-center gap-2">
-                                <button className="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded text-xs font-semibold transition">
-                                  Generate Meta
-                                </button>
-                                <button className="px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded text-xs font-semibold transition">
-                                  Create Page
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))
-                      )}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* ── VIDEO STUDIO TAB ─────────────────────────────────────────────── */}
-        {activeTab === 'video-studio' && (
-          <VideoStudioTab
-            topic={videoStudioTopic}
-            setTopic={setVideoStudioTopic}
-            toolName={videoStudioToolName}
-            setToolName={setVideoStudioToolName}
-            toolSlug={videoStudioToolSlug}
-            setToolSlug={setVideoStudioToolSlug}
-            loading={videoStudioLoading}
-            script={videoStudioScript}
-            clips={videoStudioClips}
-            error={videoStudioError}
-            onGenerate={generateVideo}
-          />
-        )}
-
-        {/* ── SOCIAL MEDIA TAB ─────────────────────────────────────────── */}
-        {activeTab === 'social' && (
-          <div className="space-y-6">
-            <h2 className="text-xl font-bold text-gray-900">🔗 Social Media Integration</h2>
-
-            {/* ── LinkedIn Section ─── */}
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-              {/* Header */}
-              <div className="flex items-center gap-4 p-6 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-blue-100">
-                <div className="w-12 h-12 rounded-xl bg-[#0077b5] flex items-center justify-center text-white text-2xl font-bold shadow">in</div>
-                <div className="flex-1">
-                  <h3 className="text-lg font-bold text-gray-900">LinkedIn Auto-Posting</h3>
-                  <p className="text-sm text-gray-500">Posts automatically when a blog is generated via Generate tab or cron</p>
-                </div>
-                <button
-                  onClick={checkLinkedinStatus}
-                  disabled={linkedinLoading}
-                  className="px-4 py-2 rounded-lg bg-white border border-blue-200 text-blue-700 text-sm font-medium hover:bg-blue-50 transition disabled:opacity-50"
-                >
-                  {linkedinLoading ? '🔄 Checking...' : '🔍 Check Status'}
-                </button>
-              </div>
-
-              <div className="p-6 space-y-5">
-                {/* Status badge */}
-                {linkedinStatus && (
-                  <div className={`flex items-start gap-3 p-4 rounded-xl border ${
-                    linkedinStatus.token_valid
-                      ? 'bg-green-50 border-green-200'
-                      : linkedinStatus.configured
-                      ? 'bg-red-50 border-red-200'
-                      : 'bg-yellow-50 border-yellow-200'
-                  }`}>
-                    <span className="text-2xl">
-                      {linkedinStatus.token_valid ? '✅' : linkedinStatus.configured ? '❌' : '⚠️'}
-                    </span>
-                    <div>
-                      {linkedinStatus.token_valid ? (
-                        <>
-                          <p className="font-semibold text-green-800">Token valid — Connected!</p>
-                          {linkedinStatus.profile && (
-                            <p className="text-sm text-green-700 mt-1">
-                              Posting as: <strong>{linkedinStatus.profile.name}</strong>
-                              {linkedinStatus.profile.email && ` (${linkedinStatus.profile.email})`}
-                            </p>
-                          )}
-                        </>
-                      ) : linkedinStatus.configured ? (
-                        <>
-                          <p className="font-semibold text-red-800">Token expired or invalid (HTTP {linkedinStatus.status})</p>
-                          <p className="text-sm text-red-700 mt-1">{linkedinStatus.error}</p>
-                        </>
-                      ) : (
-                        <>
-                          <p className="font-semibold text-yellow-800">Not configured</p>
-                          <p className="text-sm text-yellow-700 mt-1">Set LINKEDIN_ACCESS_TOKEN in your .env</p>
-                        </>
-                      )}
+              {blogsLoading ? (
+                <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>Loading…</div>
+              ) : blogs.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af', background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4' }}>No blogs yet. Generate one!</div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {blogs.map(blog => (
+                    <div key={blog.id} style={{ background: '#fff', borderRadius: 14, border: '1px solid #e8ecf4', padding: '14px 18px', display: 'flex', alignItems: 'center', gap: 14, boxShadow: '0 1px 6px rgba(0,0,0,0.03)' }}>
+                      {blog.featured_image && <img src={blog.featured_image} alt="" style={{ width: 60, height: 46, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }} />}
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <p style={{ fontWeight: 600, color: '#111827', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '0.9rem' }}>{blog.title}</p>
+                        <p style={{ color: '#9ca3af', fontSize: '0.72rem', marginTop: 3 }}>{blog.category} · {blog.reading_time} · {new Date(blog.published_at).toLocaleDateString('en-IN')}</p>
+                      </div>
+                      <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
+                        <a href={`/blog/${blog.slug}`} target="_blank" style={{ background: '#f97316', color: '#fff', fontSize: '0.75rem', padding: '6px 14px', borderRadius: 8, textDecoration: 'none', fontWeight: 600 }}>View</a>
+                        <button onClick={() => deleteBlog(blog.id)} style={{ background: '#fef2f2', color: '#dc2626', fontSize: '0.75rem', padding: '6px 12px', borderRadius: 8, border: '1px solid #fecaca', cursor: 'pointer', fontWeight: 600 }}>Delete</button>
+                      </div>
                     </div>
-                  </div>
-                )}
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
-                {/* Setup Guide */}
-                <details className="group">
-                  <summary className="cursor-pointer text-sm font-semibold text-blue-700 hover:text-blue-900 list-none flex items-center gap-2">
-                    <span className="group-open:rotate-90 transition-transform inline-block">▶</span>
-                    📋 How to get LinkedIn Access Token (step-by-step)
-                  </summary>
-                  <div className="mt-3 p-4 bg-gray-50 rounded-xl text-sm text-gray-700 space-y-2 border border-gray-200">
-                    <p className="font-semibold text-gray-900">One-time setup (token lasts ~60 days):</p>
-                    <ol className="list-decimal list-inside space-y-2 ml-2">
-                      <li>Go to <a href="https://www.linkedin.com/developers/apps" target="_blank" className="text-blue-600 underline">linkedin.com/developers/apps</a> → Create app</li>
-                      <li>App name: <strong>QuickToolify</strong>, attach your LinkedIn Page</li>
-                      <li>Products tab → Request access for <strong>"Share on LinkedIn"</strong> + <strong>"Sign In with LinkedIn using OpenID Connect"</strong></li>
-                      <li>Auth tab → Add redirect URL: <code className="bg-gray-200 px-1 rounded">https://www.quicktoolify.com/api/auth/linkedin/callback</code></li>
-                      <li>Use <a href="https://www.linkedin.com/developers/tools/oauth/token-generator" target="_blank" className="text-blue-600 underline">OAuth Token Generator</a> → select scopes: <code className="bg-gray-200 px-1 rounded">openid profile email w_member_social</code></li>
-                      <li>Copy the <strong>Access Token</strong> → paste in <code className="bg-gray-200 px-1 rounded">.env</code> as <code className="bg-gray-200 px-1 rounded">LINKEDIN_ACCESS_TOKEN=</code></li>
-                      <li>Redeploy on Vercel (or restart local server)</li>
-                      <li>Click <strong>"Check Status"</strong> above to verify ✅</li>
-                    </ol>
-                    <p className="text-xs text-gray-500 mt-2">⚠️ Token expires in ~60 days — set a reminder to refresh it</p>
-                  </div>
-                </details>
-
-                {/* Env variables checklist */}
-                <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-                  <p className="text-sm font-semibold text-gray-700 mb-3">Required .env variables:</p>
-                  <div className="space-y-2 font-mono text-xs">
+          {/* ── TRAFFIC TAB ─────────────────────────────────────────────── */}
+          {activeTab === 'traffic' && (
+            <div style={{ maxWidth: 1000 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+                <h2 style={{ fontWeight: 700, color: '#111827', fontSize: '1.05rem' }}>Traffic Statistics</h2>
+                <div style={{ display: 'flex', gap: 10 }}>
+                  <select value={trafficDays} onChange={e => setTrafficDays(parseInt(e.target.value))} style={{ padding: '7px 12px', borderRadius: 9, border: '1px solid #e5e7eb', fontSize: '0.82rem', color: '#374151', background: '#fff' }}>
+                    <option value={1}>Last 24h</option><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option>
+                  </select>
+                  <button onClick={loadTraffic} style={{ background: '#f97316', color: '#fff', border: 'none', borderRadius: 9, padding: '7px 16px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}>Refresh</button>
+                </div>
+              </div>
+              {trafficLoading && <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>Loading…</div>}
+              {!trafficLoading && trafficStats && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14 }}>
                     {[
-                      ['LINKEDIN_ACCESS_TOKEN', 'OAuth 2.0 access token from Developer portal'],
-                      ['LINKEDIN_PERSON_ID', 'Your LinkedIn member ID (optional — auto-detected)'],
-                    ].map(([key, desc]) => (
-                      <div key={key} className="flex items-start gap-3">
-                        <code className="bg-white border border-gray-300 px-2 py-1 rounded text-blue-700 shrink-0">{key}</code>
-                        <span className="text-gray-500 pt-1">{desc}</span>
+                      { label: 'Total Visits', value: trafficStats.totalVisits, color: '#3b82f6', bg: '#eff6ff', border: '#bfdbfe' },
+                      { label: 'Unique Pages', value: Object.keys(trafficStats.byPath).length, color: '#8b5cf6', bg: '#f5f3ff', border: '#ddd6fe' },
+                      { label: 'Countries', value: Object.keys(trafficStats.byCountry).length, color: '#16a34a', bg: '#f0fdf4', border: '#bbf7d0' },
+                    ].map(s => (
+                      <div key={s.label} style={{ background: s.bg, border: `1px solid ${s.border}`, borderRadius: 14, padding: '18px 20px' }}>
+                        <div style={{ color: '#9ca3af', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 8 }}>{s.label}</div>
+                        <div style={{ color: s.color, fontSize: '2rem', fontWeight: 800 }}>{s.value}</div>
                       </div>
                     ))}
                   </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+                    {[
+                      { title: '👀 Top Pages', data: trafficStats.byPath, color: '#f97316' },
+                      { title: '🌍 Countries', data: trafficStats.byCountry, color: '#3b82f6' },
+                      { title: '📊 Source / Medium', data: trafficStats.bySourceMedium, color: '#8b5cf6' },
+                      { title: '📱 Device Types', data: trafficStats.byDevice, color: '#ec4899' },
+                    ].map(panel => (
+                      <div key={panel.title} style={{ background: '#fff', borderRadius: 14, border: '1px solid #e8ecf4', padding: '18px 20px', boxShadow: '0 1px 6px rgba(0,0,0,0.03)' }}>
+                        <h3 style={{ fontWeight: 600, color: '#374151', marginBottom: 14, fontSize: '0.88rem' }}>{panel.title}</h3>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 7, maxHeight: 220, overflowY: 'auto' }}>
+                          {Object.entries(panel.data as Record<string, number>).sort(([,a],[,b]) => b-a).slice(0,10).map(([key, count]) => (
+                            <div key={key} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem' }}>
+                              <span style={{ color: '#374151', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '75%' }}>{key}</span>
+                              <span style={{ fontWeight: 700, color: panel.color, flexShrink: 0 }}>{count}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ background: '#fff', borderRadius: 14, border: '1px solid #e8ecf4', overflow: 'hidden', boxShadow: '0 1px 6px rgba(0,0,0,0.03)' }}>
+                    <div style={{ padding: '16px 20px', borderBottom: '1px solid #e8ecf4', fontWeight: 600, color: '#374151', fontSize: '0.88rem' }}>📋 Recent Visits</div>
+                    <div style={{ maxHeight: 360, overflowY: 'auto' }}>
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
+                        <thead><tr style={{ background: '#f9fafb', position: 'sticky', top: 0 }}>
+                          {['Path','Country','Device','Referer','Time'].map(h => <th key={h} style={{ textAlign: 'left', padding: '10px 16px', fontWeight: 600, color: '#6b7280', borderBottom: '1px solid #e8ecf4' }}>{h}</th>)}
+                        </tr></thead>
+                        <tbody>
+                          {trafficLogs.map((log, i) => (
+                            <tr key={i} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                              <td style={{ padding: '9px 16px', fontFamily: 'monospace', color: '#374151', maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.path}</td>
+                              <td style={{ padding: '9px 16px', color: '#6b7280' }}>{log.country || '—'}</td>
+                              <td style={{ padding: '9px 16px', color: '#6b7280', textTransform: 'capitalize' }}>{log.device_type || '—'}</td>
+                              <td style={{ padding: '9px 16px', color: '#9ca3af', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.referer || '—'}</td>
+                              <td style={{ padding: '9px 16px', color: '#9ca3af', whiteSpace: 'nowrap' }}>{new Date(log.created_at).toLocaleString()}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
                 </div>
+              )}
+            </div>
+          )}
 
-                {/* Test buttons */}
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <button
-                    onClick={testLinkedinDryRun}
-                    disabled={linkedinTestLoading}
-                    className="flex-1 py-3 rounded-xl bg-blue-50 border-2 border-blue-200 text-blue-800 font-semibold text-sm hover:bg-blue-100 transition disabled:opacity-50"
-                  >
-                    {linkedinTestLoading ? '🔄 Testing...' : '🔍 Verify Token Only (no post)'}
+          {/* ── TRENDING TAB ─────────────────────────────────────────────── */}
+          {activeTab === 'trending-content' && (
+            <div style={{ maxWidth: 1000 }}>
+              <div style={{ background: 'linear-gradient(135deg,#fff7ed,#ffedd5)', borderRadius: 18, border: '1px solid #fed7aa', padding: '22px 26px', marginBottom: 20 }}>
+                <h3 style={{ fontWeight: 800, color: '#c2410c', marginBottom: 8, fontSize: '1.05rem' }}>🚀 Auto SEO Optimization</h3>
+                <p style={{ color: '#92400e', fontSize: '0.85rem', marginBottom: 14 }}>Fetch trending Google searches and auto-optimize your tool pages.</p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                  <select value={trendingCountry} onChange={e => setTrendingCountry(e.target.value)} style={{ padding: '8px 12px', borderRadius: 9, border: '1px solid #fed7aa', fontSize: '0.82rem', background: '#fff' }}>
+                    <option value="US">🇺🇸 United States</option><option value="GB">🇬🇧 United Kingdom</option>
+                    <option value="CA">🇨🇦 Canada</option><option value="AU">🇦🇺 Australia</option><option value="IN">🇮🇳 India</option>
+                  </select>
+                  <button onClick={runAutoOptimization} disabled={trendingLoading} style={{ padding: '9px 22px', background: trendingLoading ? '#fed7aa' : 'linear-gradient(135deg,#f97316,#ea580c)', color: '#fff', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: '0.88rem', cursor: trendingLoading ? 'not-allowed' : 'pointer' }}>
+                    {trendingLoading ? '⏳ Running…' : '🚀 Run Auto Optimization'}
                   </button>
-                  <button
-                    onClick={testLinkedinRealPost}
-                    disabled={linkedinTestLoading}
-                    className="flex-1 py-3 rounded-xl bg-[#0077b5] text-white font-semibold text-sm hover:bg-[#005e8e] transition disabled:opacity-50"
-                  >
-                    {linkedinTestLoading ? '🔄 Posting...' : '🚀 Send Test Post to LinkedIn'}
-                  </button>
+                  <button onClick={refreshTrendingQueries} disabled={trendingLoading} style={{ padding: '9px 18px', background: '#fff', color: '#3b82f6', border: '1px solid #bfdbfe', borderRadius: 10, fontWeight: 600, fontSize: '0.88rem', cursor: trendingLoading ? 'not-allowed' : 'pointer' }}>Refresh Trends</button>
                 </div>
-
-                {/* Test result */}
-                {linkedinTestResult && (
-                  <div className={`p-4 rounded-xl border text-sm ${
-                    linkedinTestResult.success ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'
-                  }`}>
-                    <p className="font-semibold text-base mb-2">{linkedinTestResult.message || (linkedinTestResult.success ? '✅ Success' : '❌ Failed')}</p>
-                    {linkedinTestResult.profile && (
-                      <p className="text-sm">Profile: <strong>{linkedinTestResult.profile.name}</strong> (ID: {linkedinTestResult.profile.id})</p>
-                    )}
-                    {linkedinTestResult.error && !linkedinTestResult.message && (
-                      <p className="text-red-700 mt-1">Error: {linkedinTestResult.error}</p>
-                    )}
-                    {linkedinTestResult.help && (
-                      <p className="text-yellow-700 mt-2 text-xs">💡 {linkedinTestResult.help}</p>
-                    )}
+              </div>
+              <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                {trendingLoading ? <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>Loading…</div> : (
+                  <div style={{ maxHeight: 560, overflowY: 'auto' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                      <thead><tr style={{ background: '#f9fafb', position: 'sticky', top: 0 }}>
+                        {['#','Query','Score','Category','Type'].map(h => <th key={h} style={{ textAlign: 'left', padding: '12px 18px', fontWeight: 600, color: '#374151', borderBottom: '1px solid #e8ecf4' }}>{h}</th>)}
+                      </tr></thead>
+                      <tbody>
+                        {trendingQueries.length === 0 ? (
+                          <tr><td colSpan={5} style={{ padding: '60px', textAlign: 'center', color: '#9ca3af' }}>No data yet — click Refresh Trends</td></tr>
+                        ) : trendingQueries.map((t, i) => (
+                          <tr key={i} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                            <td style={{ padding: '11px 18px', color: '#9ca3af', fontWeight: 600 }}>{i+1}</td>
+                            <td style={{ padding: '11px 18px', fontWeight: 600, color: '#111827' }}>{t.query}</td>
+                            <td style={{ padding: '11px 18px' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                                <span style={{ fontWeight: 700, color: '#f97316' }}>{t.score}</span>
+                                <div style={{ width: 80, height: 5, background: '#f3f4f6', borderRadius: 999 }}>
+                                  <div style={{ width: `${Math.min(t.score,100)}%`, height: '100%', background: '#f97316', borderRadius: 999 }} />
+                                </div>
+                              </div>
+                            </td>
+                            <td style={{ padding: '11px 18px' }}><span style={{ padding: '3px 10px', background: '#eff6ff', color: '#3b82f6', borderRadius: 999, fontSize: '0.75rem', fontWeight: 600 }}>{t.category}</span></td>
+                            <td style={{ padding: '11px 18px' }}><span style={{ padding: '3px 10px', borderRadius: 999, fontSize: '0.75rem', fontWeight: 700, background: t.trendType === 'rising' ? '#f0fdf4' : '#f5f3ff', color: t.trendType === 'rising' ? '#16a34a' : '#7c3aed' }}>{t.trendType === 'rising' ? '📈 Rising' : '⭐ Top'}</span></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
                   </div>
                 )}
+              </div>
+            </div>
+          )}
 
-                {/* Auto-post info */}
-                <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-800">
-                  <p className="font-semibold mb-1">ℹ️ Auto-posting is already wired in</p>
-                  <p className="text-blue-700">Every time you click <strong>"Generate Blog"</strong> or the cron runs, LinkedIn is automatically included in <code className="bg-blue-100 px-1 rounded">publishToAll()</code>. Just set the token and it starts working immediately — no other changes needed.</p>
+          {/* ── VIDEO STUDIO TAB ─────────────────────────────────────────── */}
+          {activeTab === 'video-studio' && (
+            <VideoStudioTab
+              topic={videoStudioTopic} setTopic={setVideoStudioTopic}
+              toolName={videoStudioToolName} setToolName={setVideoStudioToolName}
+              toolSlug={videoStudioToolSlug} setToolSlug={setVideoStudioToolSlug}
+              loading={videoStudioLoading} script={videoStudioScript} clips={videoStudioClips}
+              error={videoStudioError} onGenerate={generateVideo}
+            />
+          )}
+
+          {/* ── SOCIAL MEDIA TAB ─────────────────────────────────────────── */}
+          {activeTab === 'social' && (
+            <div style={{ maxWidth: 720 }}>
+              <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)', marginBottom: 16 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '20px 24px', borderBottom: '1px solid #e8ecf4', background: 'linear-gradient(135deg,#eff6ff,#dbeafe)' }}>
+                  <div style={{ width: 44, height: 44, borderRadius: 12, background: '#0077b5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, fontSize: '1rem' }}>in</div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontWeight: 700, color: '#111827', fontSize: '0.95rem' }}>LinkedIn Auto-Posting</div>
+                    <div style={{ color: '#6b7280', fontSize: '0.78rem' }}>Posts automatically when a blog is generated</div>
+                  </div>
+                  <button onClick={checkLinkedinStatus} disabled={linkedinLoading} style={{ padding: '8px 16px', background: '#fff', border: '1px solid #bfdbfe', borderRadius: 9, color: '#3b82f6', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer' }}>
+                    {linkedinLoading ? '🔄 Checking…' : '🔍 Check Status'}
+                  </button>
+                </div>
+                <div style={{ padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+                  {linkedinStatus && (
+                    <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px 18px', borderRadius: 12, background: linkedinStatus.token_valid ? '#f0fdf4' : linkedinStatus.configured ? '#fef2f2' : '#fffbeb', border: `1px solid ${linkedinStatus.token_valid ? '#bbf7d0' : linkedinStatus.configured ? '#fecaca' : '#fde68a'}` }}>
+                      <span style={{ fontSize: '1.4rem' }}>{linkedinStatus.token_valid ? '✅' : linkedinStatus.configured ? '❌' : '⚠️'}</span>
+                      <div>
+                        <p style={{ fontWeight: 700, color: linkedinStatus.token_valid ? '#15803d' : linkedinStatus.configured ? '#dc2626' : '#92400e', fontSize: '0.88rem' }}>
+                          {linkedinStatus.token_valid ? 'Token valid — Connected!' : linkedinStatus.configured ? `Token expired (HTTP ${linkedinStatus.status})` : 'Not configured'}
+                        </p>
+                        {linkedinStatus.profile && <p style={{ color: '#16a34a', fontSize: '0.8rem', marginTop: 4 }}>Posting as: <strong>{linkedinStatus.profile.name}</strong></p>}
+                        {!linkedinStatus.token_valid && linkedinStatus.configured && <p style={{ color: '#dc2626', fontSize: '0.8rem', marginTop: 4 }}>{linkedinStatus.error}</p>}
+                        {!linkedinStatus.configured && <p style={{ color: '#92400e', fontSize: '0.8rem', marginTop: 4 }}>Set LINKEDIN_ACCESS_TOKEN in your .env</p>}
+                      </div>
+                    </div>
+                  )}
+                  <div style={{ display: 'flex', gap: 10 }}>
+                    <button onClick={testLinkedinDryRun} disabled={linkedinTestLoading} style={{ flex: 1, padding: '11px', borderRadius: 12, background: '#eff6ff', border: '2px solid #bfdbfe', color: '#1d4ed8', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer' }}>
+                      {linkedinTestLoading ? '🔄 Testing…' : '🔍 Verify Token Only'}
+                    </button>
+                    <button onClick={testLinkedinRealPost} disabled={linkedinTestLoading} style={{ flex: 1, padding: '11px', borderRadius: 12, background: '#0077b5', border: 'none', color: '#fff', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer' }}>
+                      {linkedinTestLoading ? '🔄 Posting…' : '🚀 Send Test Post'}
+                    </button>
+                  </div>
+                  {linkedinTestResult && (
+                    <div style={{ padding: '14px 18px', borderRadius: 12, background: linkedinTestResult.success ? '#f0fdf4' : '#fef2f2', border: `1px solid ${linkedinTestResult.success ? '#bbf7d0' : '#fecaca'}`, color: linkedinTestResult.success ? '#15803d' : '#dc2626', fontSize: '0.85rem' }}>
+                      <p style={{ fontWeight: 700 }}>{linkedinTestResult.message || (linkedinTestResult.success ? '✅ Success' : '❌ Failed')}</p>
+                      {linkedinTestResult.profile && <p style={{ marginTop: 6 }}>Profile: <strong>{linkedinTestResult.profile.name}</strong></p>}
+                      {linkedinTestResult.error && <p style={{ marginTop: 6 }}>{linkedinTestResult.error}</p>}
+                    </div>
+                  )}
+                  <div style={{ background: '#eff6ff', borderRadius: 12, padding: '14px 18px', fontSize: '0.82rem', color: '#1e40af', border: '1px solid #bfdbfe' }}>
+                    <p style={{ fontWeight: 700, marginBottom: 4 }}>ℹ️ Auto-posting is already wired in</p>
+                    <p style={{ color: '#3b82f6', lineHeight: 1.5 }}>Every time you click <strong>Generate Blog</strong> or the cron runs, LinkedIn is automatically included. Just set the token and it starts working.</p>
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                {[
+                  { name: 'Twitter / X', icon: '🐦', env: 'TWITTER_API_KEY' },
+                  { name: 'Telegram', icon: '✈️', env: 'TELEGRAM_BOT_TOKEN' },
+                  { name: 'Bluesky', icon: '🦋', env: 'BLUESKY_APP_PASSWORD' },
+                  { name: 'Dev.to', icon: '👩‍💻', env: 'DEVTO_API_KEY' },
+                ].map(p => (
+                  <div key={p.name} style={{ background: '#fff', border: '1px solid #e8ecf4', borderRadius: 14, padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <span style={{ fontSize: '1.5rem' }}>{p.icon}</span>
+                    <div>
+                      <p style={{ fontWeight: 600, color: '#111827', fontSize: '0.88rem' }}>{p.name}</p>
+                      <p style={{ color: '#9ca3af', fontSize: '0.72rem', marginTop: 2 }}>via <code style={{ background: '#f3f4f6', padding: '1px 5px', borderRadius: 4 }}>{p.env}</code></p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ── ADMIN ACCESS LOGS TAB ────────────────────────────────────── */}
+          {activeTab === 'admin-access' && (
+            <div style={{ maxWidth: 1000 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+                <h2 style={{ fontWeight: 700, color: '#111827', fontSize: '1.05rem' }}>Access Logs</h2>
+                <button onClick={loadAdminAccessLogs} style={{ background: '#f97316', color: '#fff', border: 'none', borderRadius: 9, padding: '7px 16px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}>Refresh</button>
+              </div>
+              {adminAccessLoading ? <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>Loading…</div> : (
+                <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                  <div style={{ maxHeight: 500, overflowY: 'auto' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
+                      <thead><tr style={{ background: '#f9fafb', position: 'sticky', top: 0 }}>
+                        {['Time','IP','Country','Device','Referer','Result'].map(h => <th key={h} style={{ textAlign: 'left', padding: '11px 16px', fontWeight: 600, color: '#374151', borderBottom: '1px solid #e8ecf4' }}>{h}</th>)}
+                      </tr></thead>
+                      <tbody>
+                        {adminAccessLogs.length === 0 ? (
+                          <tr><td colSpan={6} style={{ padding: '60px', textAlign: 'center', color: '#9ca3af' }}>No access attempts yet</td></tr>
+                        ) : adminAccessLogs.map((log, i) => (
+                          <tr key={i} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                            <td style={{ padding: '9px 16px', color: '#6b7280', whiteSpace: 'nowrap' }}>{new Date(log.created_at).toLocaleString()}</td>
+                            <td style={{ padding: '9px 16px', fontFamily: 'monospace', color: '#374151' }}>{log.ip || '—'}</td>
+                            <td style={{ padding: '9px 16px', color: '#6b7280' }}>{log.country || '—'}</td>
+                            <td style={{ padding: '9px 16px', color: '#9ca3af', maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.user_agent?.slice(0, 40) || '—'}</td>
+                            <td style={{ padding: '9px 16px', color: '#9ca3af', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.referer || '—'}</td>
+                            <td style={{ padding: '9px 16px' }}><span style={{ padding: '3px 10px', borderRadius: 999, fontSize: '0.72rem', fontWeight: 700, background: log.success ? '#f0fdf4' : '#fef2f2', color: log.success ? '#16a34a' : '#dc2626' }}>{log.success ? '✅ Yes' : '❌ No'}</span></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ── SYSTEM LOGS TAB ─────────────────────────────────────────── */}
+          {activeTab === 'logs' && (
+            <div style={{ maxWidth: 900 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+                <h2 style={{ fontWeight: 700, color: '#111827', fontSize: '1.05rem' }}>System Logs</h2>
+                <button onClick={loadLogs} style={{ background: '#f97316', color: '#fff', border: 'none', borderRadius: 9, padding: '7px 16px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}>Refresh</button>
+              </div>
+              <div style={{ background: '#111827', borderRadius: 18, border: '1px solid #374151', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.1)' }}>
+                <div style={{ padding: '10px 16px', borderBottom: '1px solid #374151', display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#ef4444' }} />
+                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#f59e0b' }} />
+                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#22c55e' }} />
+                  <span style={{ color: '#6b7280', fontSize: '0.72rem', marginLeft: 8 }}>system.log</span>
+                </div>
+                <div style={{ maxHeight: 480, overflowY: 'auto', padding: '16px', fontFamily: 'monospace', fontSize: '0.78rem', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  {logsLoading && <p style={{ color: '#6b7280', textAlign: 'center', padding: '20px' }}>Loading logs…</p>}
+                  {!logsLoading && logs.length === 0 && <p style={{ color: '#6b7280', textAlign: 'center', padding: '20px' }}>No logs today yet.</p>}
+                  {logs.map((log, i) => (
+                    <div key={i} style={{ display: 'flex', gap: 10, color: log.level === 'ERROR' ? '#f87171' : log.level === 'SUCCESS' ? '#4ade80' : log.level === 'WARN' ? '#fbbf24' : '#9ca3af' }}>
+                      <span style={{ color: '#4b5563', flexShrink: 0 }}>{log.timestamp?.slice(11, 19)}</span>
+                      <span style={{ flexShrink: 0, fontWeight: 700 }}>[{log.module}]</span>
+                      <span style={{ wordBreak: 'break-all' }}>{log.message}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
+          )}
 
-            {/* Placeholder for future platforms */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {[
-                { name: 'Twitter / X', icon: '🐦', color: 'bg-gray-50', border: 'border-gray-200', status: 'Configured via TWITTER_API_KEY' },
-                { name: 'Telegram', icon: '✈️', color: 'bg-sky-50', border: 'border-sky-200', status: 'Configured via TELEGRAM_BOT_TOKEN' },
-                { name: 'Bluesky', icon: '🦋', color: 'bg-indigo-50', border: 'border-indigo-200', status: 'Configured via BLUESKY_APP_PASSWORD' },
-                { name: 'Dev.to', icon: '👩‍💻', color: 'bg-gray-50', border: 'border-gray-200', status: 'Configured via DEVTO_API_KEY' },
-              ].map(p => (
-                <div key={p.name} className={`${p.color} border ${p.border} rounded-xl p-4 text-center`}>
-                  <div className="text-2xl mb-2">{p.icon}</div>
-                  <p className="font-semibold text-gray-800 text-sm">{p.name}</p>
-                  <p className="text-xs text-gray-500 mt-1">{p.status}</p>
+          {/* ── 404 ERRORS TAB ──────────────────────────────────────────── */}
+          {activeTab === '404' && (
+            <div style={{ maxWidth: 900 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
+                <h2 style={{ fontWeight: 700, color: '#111827', fontSize: '1.05rem' }}>404 Error Logs</h2>
+                <button onClick={load404Logs} style={{ background: '#f97316', color: '#fff', border: 'none', borderRadius: 9, padding: '7px 16px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}>Refresh</button>
+              </div>
+              <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                <div style={{ maxHeight: 500, overflowY: 'auto' }}>
+                  {notFoundLoading ? <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>Loading…</div> : notFoundLogs.length === 0 ? (
+                    <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>No 404 errors logged yet.</div>
+                  ) : (
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+                      <thead><tr style={{ background: '#f9fafb', position: 'sticky', top: 0 }}>
+                        {['Path','Referer','Timestamp'].map(h => <th key={h} style={{ textAlign: 'left', padding: '11px 18px', fontWeight: 600, color: '#374151', borderBottom: '1px solid #e8ecf4' }}>{h}</th>)}
+                      </tr></thead>
+                      <tbody>
+                        {notFoundLogs.map((log, i) => (
+                          <tr key={i} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
+                            <td style={{ padding: '10px 18px', fontFamily: 'monospace', color: '#dc2626', fontSize: '0.78rem' }}>{log.path}</td>
+                            <td style={{ padding: '10px 18px', color: '#6b7280', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '0.78rem' }}>{log.referer || '—'}</td>
+                            <td style={{ padding: '10px 18px', color: '#9ca3af', whiteSpace: 'nowrap', fontSize: '0.78rem' }}>{new Date(log.created_at).toLocaleString()}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
+        </main>
       </div>
     </div>
   );

@@ -353,63 +353,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <>
       <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
-      <div style={{
-        background: '#0f0f15',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
-        padding: '10px 20px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{
-            width: 30, height: 30, borderRadius: 8,
-            background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-          }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-            </svg>
-          </div>
-          <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.88rem', fontWeight: 700 }}>QuickToolify Admin</span>
-          <span style={{ color: 'rgba(255,255,255,0.15)', fontSize: '0.75rem' }}>|</span>
-          <span style={{
-            display: 'inline-flex', alignItems: 'center', gap: 5,
-            background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.2)',
-            borderRadius: 999, padding: '2px 9px',
-            color: '#4ade80', fontSize: '0.68rem', fontWeight: 600, letterSpacing: '0.05em',
-          }}>
-            <span style={{ width: 5, height: 5, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 5px #22c55e', display: 'inline-block' }} />
-            LIVE
-          </span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <a href="/" target="_blank" style={{
-            color: 'rgba(255,255,255,0.4)', fontSize: '0.78rem',
-            textDecoration: 'none', padding: '5px 10px',
-            borderRadius: 7, transition: 'all 0.15s',
+      <div style={{ position: 'relative' }}>
+        {/* Logout button — fixed top-right, overlays the page header */}
+        <button
+          onClick={handleLogout}
+          style={{
+            position: 'fixed', top: 13, right: 16, zIndex: 100,
+            fontSize: '0.75rem',
+            background: 'rgba(239,68,68,0.08)',
+            border: '1px solid rgba(239,68,68,0.2)',
+            color: '#ef4444', padding: '5px 12px',
+            borderRadius: 7, cursor: 'pointer', fontWeight: 600,
           }}
-          onMouseEnter={e => (e.target as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.8)'}
-          onMouseLeave={e => (e.target as HTMLAnchorElement).style.color = 'rgba(255,255,255,0.4)'}
-          >
-            ↗ View Site
-          </a>
-          <button
-            onClick={handleLogout}
-            style={{
-              fontSize: '0.78rem',
-              background: 'rgba(239,68,68,0.1)',
-              border: '1px solid rgba(239,68,68,0.2)',
-              color: '#f87171', padding: '5px 12px',
-              borderRadius: 7, cursor: 'pointer', transition: 'all 0.15s',
-            }}
-            onMouseEnter={e => { (e.target as HTMLButtonElement).style.background = 'rgba(239,68,68,0.2)'; }}
-            onMouseLeave={e => { (e.target as HTMLButtonElement).style.background = 'rgba(239,68,68,0.1)'; }}
-          >
-            Logout
-          </button>
-        </div>
+        >
+          Logout
+        </button>
+        {children}
       </div>
-      {children}
     </>
   );
 }
