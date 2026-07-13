@@ -311,6 +311,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* ── Sticky Right Ad: 300x250 ── */}
         <div id="sticky-right-ad" className="sticky-side-ad sticky-right-ad" />
 
+        {/* ── 728x90 Header Banner div ── injected by script below */}
+        <div id="header-banner-728" style={{ display:'flex', justifyContent:'center', width:'100%', overflow:'hidden' }}>
+          <div id="header-banner-728-inner" style={{ width:'728px', height:'90px', maxWidth:'100%' }} />
+        </div>
+
         <ConditionalLayout>{children}</ConditionalLayout>
         <ConditionalAds />
 
@@ -326,7 +331,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* ── Adsterra: Popunder ── */}
         <Script src="https://verticallysaturate.com/1c/0a/bd/1c0abda07f934dd231e21613cdbe9113.js" strategy="lazyOnload" />
 
-        {/* ── Adsterra: 160x600 Sticky Left — inject into #sticky-left-ad ── */}
+        {/* ── Adsterra: 728x90 Header Banner ── */}
+        <Script id="adsterra-728x90" strategy="afterInteractive">{`
+          (function(){
+            var c=document.getElementById('header-banner-728-inner');
+            if(!c)return;
+            window.atOptions={'key':'4f22110b23539aa8545bdc4af62dbe47','format':'iframe','height':90,'width':728,'params':{}};
+            var s=document.createElement('script');
+            s.src='https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
+            c.appendChild(s);
+          })();
+        `}</Script>
+
+        {/* ── Adsterra: 160x600 Sticky Left ── */}
         <Script id="adsterra-sticky-left" strategy="afterInteractive">{`
           (function(){
             var c=document.getElementById('sticky-left-ad');
