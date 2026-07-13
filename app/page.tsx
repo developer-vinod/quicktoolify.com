@@ -185,13 +185,13 @@ export default function HomePage() {
       <SmartInPagePush />
       <SmartAdSlot type="popunder" />
 
-      {/* Sticky Left Side Ad (Desktop only ≥1200px) */}
-      <div className="fixed left-2 top-1/2 -translate-y-1/2 hidden xl:block z-40 w-[160px]">
+      {/* Sticky Left Side Ad (Desktop only ≥1024px) */}
+      <div className="fixed left-0 top-1/2 -translate-y-1/2 hidden lg:block z-40 w-[160px]">
         <Smart160x600 label="home-sticky-left" />
       </div>
 
-      {/* Sticky Right Side Ad (Desktop only ≥1200px) */}
-      <div className="fixed right-2 top-1/2 -translate-y-1/2 hidden xl:block z-40 w-[160px]">
+      {/* Sticky Right Side Ad (Desktop only ≥1024px) */}
+      <div className="fixed right-0 top-1/2 -translate-y-1/2 hidden lg:block z-40 w-[160px]">
         <Smart160x600 label="home-sticky-right" />
       </div>
 
