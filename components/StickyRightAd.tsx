@@ -18,16 +18,16 @@ export default function StickyRightAd() {
     const container = containerRef.current;
     container.innerHTML = '';
 
+    // Use 300x250 key for right side (different unit = both load simultaneously)
     const atOptionsScript = document.createElement('script');
-    atOptionsScript.text = `window.atOptions = {'key':'a3ca3f48e5849a4068fb64286f5619be','format':'iframe','height':600,'width':160,'params':{}};`;
+    atOptionsScript.text = `window.atOptions = {'key':'e47928d3c730444390ade2bdbbd2ba07','format':'iframe','height':250,'width':300,'params':{}};`;
     container.appendChild(atOptionsScript);
 
     const invokeScript = document.createElement('script');
-    invokeScript.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
+    invokeScript.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js';
     container.appendChild(invokeScript);
   }, [mounted, pathname]);
 
-  // Always render the div — hide via CSS on small screens
   return (
     <div
       ref={containerRef}

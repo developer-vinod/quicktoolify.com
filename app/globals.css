@@ -1598,8 +1598,8 @@ button, input { font: inherit; }
 }
 
 /* Pin to screen edges */
-.sticky-left-ad  { left: 0px !important; }
-.sticky-right-ad { right: 0px !important; }
+.sticky-left-ad  { left: 0px !important; width: 160px !important; height: 600px !important; }
+.sticky-right-ad { right: 0px !important; width: 300px !important; height: 250px !important; top: 60% !important; }
 
 /* Show on all screens ≥1024px */
 @media (min-width: 1024px) {
