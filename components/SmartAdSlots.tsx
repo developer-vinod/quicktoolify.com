@@ -162,11 +162,8 @@ export function SmartAdSlot({
   // Special styling for 160x600 skyscraper ads
   if (type === '160x600') {
     return (
-      <div className={className} style={{ ...adStyles, backgroundColor: '#f0f0f0', border: '1px solid #ccc' }}>
-        <div
-          ref={adContainerRef}
-          style={{ ...adStyles, display: 'block' }}
-        />
+      <div className={className} style={{ ...adStyles }}>
+        <div ref={adContainerRef} style={{ ...adStyles, display: 'block' }} />
       </div>
     );
   }
@@ -176,12 +173,12 @@ export function SmartAdSlot({
     return <div ref={adContainerRef} />;
   }
 
-  // Default styling for other ad types
+  // Default styling for other ad types — no grey box, transparent until filled
   return (
-    <div className={`ad-strip ${className}`} style={{ margin: type === 'native' ? '0' : '0', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+    <div className={`ad-strip ${className}`} style={{ margin: '0', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', minHeight: type === '728x90' ? '90px' : type === '320x50' ? '50px' : 'auto' }}>
       <div
         ref={adContainerRef}
-        style={{ ...adStyles, display: 'block', backgroundColor: '#f0f0f0', border: '1px solid #ccc' }}
+        style={{ ...adStyles, display: 'block' }}
       />
     </div>
   );
