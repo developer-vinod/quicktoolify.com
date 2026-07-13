@@ -6,13 +6,17 @@ export default function StickyRightAd() {
 
   useEffect(() => {
     if (!ref.current) return;
+    (window as any).atOptions = {
+      key: 'e47928d3c730444390ade2bdbbd2ba07',
+      format: 'iframe',
+      height: 250,
+      width: 300,
+      params: {},
+    };
     ref.current.innerHTML = '';
-    const s1 = document.createElement('script');
-    s1.text = `window.atOptions={'key':'e47928d3c730444390ade2bdbbd2ba07','format':'iframe','height':250,'width':300,'params':{}};`;
-    ref.current.appendChild(s1);
-    const s2 = document.createElement('script');
-    s2.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js';
-    ref.current.appendChild(s2);
+    const s = document.createElement('script');
+    s.src = 'https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js';
+    ref.current.appendChild(s);
   }, []);
 
   return <div ref={ref} className="sticky-side-ad sticky-right-ad" />;
