@@ -2106,6 +2106,10 @@ function ExportPublishPanel({
       <h3 style={{ margin: '0 0 16px', fontWeight: 800, fontSize: 16, color: '#fff', display: 'flex', alignItems: 'center', gap: 8 }}>
         <span>🚀</span> Publish to YouTube
       </h3>
+
+      {/* Steps indicator */}
+      <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
+        {[
           { n: 1, label: 'Record', done: !!videoBlob },
           { n: 2, label: 'Export', done: exportDone },
           { n: 3, label: 'Publish', done: !!publishResult },
@@ -2128,17 +2132,6 @@ function ExportPublishPanel({
           </div>
         ))}
       </div>
-
-  return (
-    <div style={{
-      marginTop: 20,
-      background: 'linear-gradient(135deg, #0f0628 0%, #0d1b4b 100%)',
-      borderRadius: 16, border: '1px solid rgba(168,85,247,0.25)',
-      padding: 20, color: '#fff',
-    }}>
-      <h3 style={{ margin: '0 0 16px', fontWeight: 800, fontSize: 16, color: '#fff', display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span>🚀</span> Publish to YouTube
-      </h3>
 
       {/* Single publish button — auto-generates video from script and uploads */}
       <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 12, padding: 16, marginBottom: 14 }}>

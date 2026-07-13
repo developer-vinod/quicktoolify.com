@@ -1,9 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server'
 
+// Allowed IPs for the admin panel (/qt-controller)
+const ADMIN_ALLOWED_IPS = ['103.58.152.43']
+
 // Redirect non-www to www and old .html/.php URLs to homepage
 export function middleware(request: NextRequest) {
   const host = request.headers.get('host')
   const { pathname } = new URL(request.url)
+
+  // 0. IP whitelist for admin panel — block all other IPs with 404
+  if (pathname.startsWith('/qt-controller')) {
+    const ip =
+      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      request.headers.get('x-real-ip') ||
+      '0.0.0.0'
+
+    if (!ADMIN_ALLOWED_IPS.includes(ip)) {
+      return new NextResponse(null, { status: 404 })
+    }
+  }
 
   // 1. Non-www → www redirect
   if (host === 'quicktoolify.com') {

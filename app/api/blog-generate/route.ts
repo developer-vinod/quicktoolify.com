@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateAndSave } from '@/lib/blog-generator'
 import { publishToAll, type PublishResult } from '@/lib/blog-publisher'
+import { indexSingleUrl } from '@/lib/auto-indexer'
 
 // Secure this endpoint with CRON_SECRET
 function isAuthorized(req: NextRequest): boolean {
@@ -34,6 +35,10 @@ export async function POST(req: NextRequest) {
 
     const published = publishResults.filter(r => r.success).length
 
+    // Auto-index the new blog post
+    const blogUrl = `https://www.quicktoolify.com/blog/${result.post.slug}`
+    const indexResult = await indexSingleUrl(blogUrl).catch(() => null)
+
     return NextResponse.json({
       success: true,
       post: {
@@ -41,13 +46,16 @@ export async function POST(req: NextRequest) {
         slug: result.post.slug,
         category: result.post.category,
         reading_time: result.post.reading_time,
-        url: `https://www.quicktoolify.com/blog/${result.post.slug}`,
+        url: blogUrl,
       },
       platforms: {
         attempted: publishResults.length,
         succeeded: published,
         results: publishResults,
       },
+      indexing: indexResult ? {
+        engines: indexResult.results.map(r => ({ engine: r.engine, success: r.success, submitted: r.submitted })),
+      } : null,
     })
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 })

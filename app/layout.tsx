@@ -6,7 +6,7 @@ import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
 
 const SITE = 'https://www.quicktoolify.com';
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE;
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE || process.env.GOOGLE_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION;
 
 export const metadata: Metadata = {

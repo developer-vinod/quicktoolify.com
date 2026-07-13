@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import VideoStudioTab from '@/components/VideoStudioTab';
 
-type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access' | 'trending-content' | 'video-studio';
+type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access' | 'trending-content' | 'video-studio' | 'social';
 
 type GenerateMode = 'auto' | 'custom';
 
@@ -20,6 +20,7 @@ const TABS: [Tab, string][] = [
   ['trending-content', '📈 Trending Content'],
   ['video-studio', '🎬 Video Studio'],
   ['admin-access', '🔐 Admin Access Logs'],
+  ['social', '🔗 Social Media'],
   ['logs', '📋 Logs'],
   ['404', '🔍 404 Errors'],
 ];
@@ -76,6 +77,60 @@ export default function AdminPage() {
   const [videoStudioScript, setVideoStudioScript] = useState<any>(null);
   const [videoStudioClips, setVideoStudioClips] = useState<string[]>([]);
   const [videoStudioError, setVideoStudioError] = useState('');
+
+  // Social Media tab — LinkedIn
+  const [linkedinStatus, setLinkedinStatus] = useState<any>(null);
+  const [linkedinLoading, setLinkedinLoading] = useState(false);
+  const [linkedinTestResult, setLinkedinTestResult] = useState<any>(null);
+  const [linkedinTestLoading, setLinkedinTestLoading] = useState(false);
+
+  async function checkLinkedinStatus() {
+    setLinkedinLoading(true);
+    try {
+      const res = await fetch('/api/admin/linkedin-test');
+      const data = await res.json();
+      setLinkedinStatus(data);
+    } catch (e: any) {
+      setLinkedinStatus({ configured: false, error: e.message });
+    }
+    setLinkedinLoading(false);
+  }
+
+  async function testLinkedinDryRun() {
+    setLinkedinTestLoading(true);
+    setLinkedinTestResult(null);
+    try {
+      const res = await fetch('/api/admin/linkedin-test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dry_run: true }),
+      });
+      const data = await res.json();
+      setLinkedinTestResult(data);
+    } catch (e: any) {
+      setLinkedinTestResult({ success: false, error: e.message });
+    }
+    setLinkedinTestLoading(false);
+  }
+
+  async function testLinkedinRealPost() {
+    if (!confirm('This will publish a real TEST post on your LinkedIn. Continue?')) return;
+    setLinkedinTestLoading(true);
+    setLinkedinTestResult(null);
+    try {
+      const res = await fetch('/api/admin/linkedin-test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dry_run: false }),
+      });
+      const data = await res.json();
+      setLinkedinTestResult(data);
+    } catch (e: any) {
+      setLinkedinTestResult({ success: false, error: e.message });
+    }
+    setLinkedinTestLoading(false);
+  }
+>>>>>>> Stashed changes
 
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
@@ -256,6 +311,7 @@ export default function AdminPage() {
     if (activeTab === 'admin-access') loadAdminAccessLogs();
     if (activeTab === 'trending-content') loadTrendingQueries();
     if (activeTab === 'catchup') setCatchupResult([]);
+    if (activeTab === 'social') checkLinkedinStatus();
   }, [activeTab, trafficDays, trendingCountry, trendingDays]);
 
   // ── Main admin ──────────────────────────────────────────────────────────────
@@ -273,7 +329,7 @@ export default function AdminPage() {
       <div className="bg-white border-b border-gray-200 px-6">
         <div className="flex gap-1 overflow-x-auto">
           {TABS.map(([id, label]) => (
-            <button key={id} onClick={() => setActiveTab(id)}
+            <button key={id} onClick={() => setActiveTab(id)} data-tab={id}
               className={`px-5 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition ${
                 activeTab === id ? 'border-orange-500 text-orange-600' : 'border-transparent text-gray-500 hover:text-gray-800'
               }`}>
@@ -349,26 +405,116 @@ export default function AdminPage() {
             )}
 
             {/* Success */}
-            {genResult?.success && (
-              <div className="bg-green-50 border border-green-200 rounded-2xl p-6">
-                <h3 className="text-green-700 font-bold text-lg mb-3">✅ Blog Generated!</h3>
-                <p className="text-gray-800 font-semibold">{genResult.post?.title}</p>
-                <p className="text-gray-500 text-sm mt-1">{genResult.post?.excerpt?.slice(0,120)}...</p>
-                <div className="mt-4 flex gap-3 flex-wrap">
-                  <a href={`/blog/${genResult.post?.slug}`} target="_blank"
-                    className="bg-orange-600 text-white px-5 py-2 rounded-lg text-sm font-medium">
-                    View Blog →
-                  </a>
-                </div>
-                <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2">
-                  {genResult.publishResults?.map((r: any) => (
-                    <div key={r.platform} className={`text-xs p-2 rounded-lg text-center ${r.success ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
-                      {r.success ? '✅' : '⚠️'} {r.platform}
+            {genResult?.success && (() => {
+              const results: any[] = genResult.publishResults || [];
+              const succeeded = results.filter((r: any) => r.success);
+              const failed = results.filter((r: any) => !r.success);
+
+              const platformMeta: Record<string, { icon: string; color: string; bg: string; border: string }> = {
+                'Blogger':      { icon: 'B',  color: 'text-orange-700', bg: 'bg-orange-50',  border: 'border-orange-200' },
+                'WordPress':    { icon: 'W',  color: 'text-blue-700',   bg: 'bg-blue-50',    border: 'border-blue-200'   },
+                'LinkedIn':     { icon: 'in', color: 'text-white',      bg: 'bg-[#0077b5]',  border: 'border-[#0077b5]'  },
+                'Dev.to':       { icon: 'D',  color: 'text-gray-900',   bg: 'bg-gray-100',   border: 'border-gray-300'   },
+                'Twitter/X':    { icon: '𝕏',  color: 'text-white',      bg: 'bg-black',      border: 'border-gray-700'   },
+                'Substack':     { icon: 'S',  color: 'text-orange-900', bg: 'bg-orange-50',  border: 'border-orange-300' },
+                'Tumblr':       { icon: 't',  color: 'text-white',      bg: 'bg-[#35465c]',  border: 'border-[#35465c]'  },
+                'Telegram':     { icon: '✈',  color: 'text-white',      bg: 'bg-[#2CA5E0]',  border: 'border-[#2CA5E0]'  },
+                'Mastodon':     { icon: 'M',  color: 'text-white',      bg: 'bg-[#6364FF]',  border: 'border-[#6364FF]'  },
+                'Bluesky':      { icon: '🦋', color: 'text-blue-900',   bg: 'bg-blue-50',    border: 'border-blue-300'   },
+                'Vocal.media':  { icon: 'V',  color: 'text-gray-600',   bg: 'bg-gray-100',   border: 'border-gray-300'   },
+                'HubPages':     { icon: 'H',  color: 'text-red-700',    bg: 'bg-red-50',     border: 'border-red-200'    },
+              };
+
+              return (
+                <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                  {/* Top bar */}
+                  <div className="bg-green-600 px-6 py-4 flex items-center justify-between">
+                    <div>
+                      <h3 className="text-white font-bold text-lg">✅ Blog Generated & Published!</h3>
+                      <p className="text-green-100 text-sm mt-0.5">
+                        {succeeded.length} of {results.length} platforms succeeded
+                        {failed.length > 0 && ` · ${failed.length} failed`}
+                      </p>
                     </div>
-                  ))}
+                    <a href={`/blog/${genResult.post?.slug}`} target="_blank"
+                      className="bg-white text-green-700 font-semibold text-sm px-4 py-2 rounded-lg hover:bg-green-50 transition whitespace-nowrap">
+                      View Blog →
+                    </a>
+                  </div>
+
+                  {/* Blog meta */}
+                  <div className="px-6 py-4 border-b border-gray-100 bg-gray-50">
+                    <p className="font-semibold text-gray-900">{genResult.post?.title}</p>
+                    <p className="text-gray-500 text-sm mt-1">{genResult.post?.excerpt?.slice(0, 130)}...</p>
+                  </div>
+
+                  {/* Platform results grid */}
+                  <div className="p-5">
+                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
+                      Cross-posting results
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {results.map((r: any) => {
+                        const meta = platformMeta[r.platform] || { icon: '•', color: 'text-gray-700', bg: 'bg-gray-100', border: 'border-gray-200' };
+                        return (
+                          <div key={r.platform}
+                            className={`flex items-center gap-3 px-4 py-3 rounded-xl border ${
+                              r.success
+                                ? 'bg-green-50 border-green-200'
+                                : 'bg-gray-50 border-gray-200'
+                            }`}>
+                            {/* Platform icon */}
+                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${meta.bg} ${meta.color} ${meta.border} border`}>
+                              {meta.icon}
+                            </div>
+
+                            {/* Name + status */}
+                            <div className="flex-1 min-w-0">
+                              <p className="text-sm font-semibold text-gray-800">{r.platform}</p>
+                              {r.success ? (
+                                <p className="text-xs text-green-600 font-medium">✅ Posted successfully</p>
+                              ) : (
+                                <p className="text-xs text-gray-500 truncate" title={r.error}>
+                                  {r.error?.includes('Not configured')
+                                    ? '⚙️ Not configured'
+                                    : r.error?.includes('No public API')
+                                    ? '🚫 No API available'
+                                    : r.error?.includes('expired') || r.error?.includes('401')
+                                    ? '🔑 Token expired'
+                                    : `❌ ${r.error?.slice(0, 45) || 'Failed'}`}
+                                </p>
+                              )}
+                            </div>
+
+                            {/* Link if available */}
+                            {r.success && r.url && (
+                              <a href={r.url} target="_blank" rel="noreferrer"
+                                className="text-xs text-blue-600 hover:underline shrink-0">
+                                View →
+                              </a>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Summary footer */}
+                    {failed.length > 0 && (
+                      <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-xl text-xs text-yellow-800">
+                        <strong>💡 Tip:</strong> Platforms showing "Not configured" need their API keys set in <code className="bg-yellow-100 px-1 rounded">.env</code>.
+                        Go to the <button
+                          onClick={() => {
+                            // Switch to social tab
+                            const el = document.querySelector('[data-tab="social"]') as HTMLElement;
+                            el?.click();
+                          }}
+                          className="underline font-semibold">🔗 Social Media</button> tab to configure them.
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
           </div>
         )}
 
@@ -924,6 +1070,7 @@ export default function AdminPage() {
           </div>
         )}
 
+<<<<<<< Updated upstream
         {/* ── VIDEO STUDIO TAB ─────────────────────────────────────────────── */}
         {activeTab === 'video-studio' && (
           <VideoStudioTab
@@ -939,6 +1086,168 @@ export default function AdminPage() {
             error={videoStudioError}
             onGenerate={generateVideo}
           />
+=======
+        {/* ── SOCIAL MEDIA TAB ─────────────────────────────────────────── */}
+        {activeTab === 'social' && (
+          <div className="space-y-6">
+            <h2 className="text-xl font-bold text-gray-900">🔗 Social Media Integration</h2>
+
+            {/* ── LinkedIn Section ─── */}
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+              {/* Header */}
+              <div className="flex items-center gap-4 p-6 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-blue-100">
+                <div className="w-12 h-12 rounded-xl bg-[#0077b5] flex items-center justify-center text-white text-2xl font-bold shadow">in</div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-gray-900">LinkedIn Auto-Posting</h3>
+                  <p className="text-sm text-gray-500">Posts automatically when a blog is generated via Generate tab or cron</p>
+                </div>
+                <button
+                  onClick={checkLinkedinStatus}
+                  disabled={linkedinLoading}
+                  className="px-4 py-2 rounded-lg bg-white border border-blue-200 text-blue-700 text-sm font-medium hover:bg-blue-50 transition disabled:opacity-50"
+                >
+                  {linkedinLoading ? '🔄 Checking...' : '🔍 Check Status'}
+                </button>
+              </div>
+
+              <div className="p-6 space-y-5">
+                {/* Status badge */}
+                {linkedinStatus && (
+                  <div className={`flex items-start gap-3 p-4 rounded-xl border ${
+                    linkedinStatus.token_valid
+                      ? 'bg-green-50 border-green-200'
+                      : linkedinStatus.configured
+                      ? 'bg-red-50 border-red-200'
+                      : 'bg-yellow-50 border-yellow-200'
+                  }`}>
+                    <span className="text-2xl">
+                      {linkedinStatus.token_valid ? '✅' : linkedinStatus.configured ? '❌' : '⚠️'}
+                    </span>
+                    <div>
+                      {linkedinStatus.token_valid ? (
+                        <>
+                          <p className="font-semibold text-green-800">Token valid — Connected!</p>
+                          {linkedinStatus.profile && (
+                            <p className="text-sm text-green-700 mt-1">
+                              Posting as: <strong>{linkedinStatus.profile.name}</strong>
+                              {linkedinStatus.profile.email && ` (${linkedinStatus.profile.email})`}
+                            </p>
+                          )}
+                        </>
+                      ) : linkedinStatus.configured ? (
+                        <>
+                          <p className="font-semibold text-red-800">Token expired or invalid (HTTP {linkedinStatus.status})</p>
+                          <p className="text-sm text-red-700 mt-1">{linkedinStatus.error}</p>
+                        </>
+                      ) : (
+                        <>
+                          <p className="font-semibold text-yellow-800">Not configured</p>
+                          <p className="text-sm text-yellow-700 mt-1">Set LINKEDIN_ACCESS_TOKEN in your .env</p>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Setup Guide */}
+                <details className="group">
+                  <summary className="cursor-pointer text-sm font-semibold text-blue-700 hover:text-blue-900 list-none flex items-center gap-2">
+                    <span className="group-open:rotate-90 transition-transform inline-block">▶</span>
+                    📋 How to get LinkedIn Access Token (step-by-step)
+                  </summary>
+                  <div className="mt-3 p-4 bg-gray-50 rounded-xl text-sm text-gray-700 space-y-2 border border-gray-200">
+                    <p className="font-semibold text-gray-900">One-time setup (token lasts ~60 days):</p>
+                    <ol className="list-decimal list-inside space-y-2 ml-2">
+                      <li>Go to <a href="https://www.linkedin.com/developers/apps" target="_blank" className="text-blue-600 underline">linkedin.com/developers/apps</a> → Create app</li>
+                      <li>App name: <strong>QuickToolify</strong>, attach your LinkedIn Page</li>
+                      <li>Products tab → Request access for <strong>"Share on LinkedIn"</strong> + <strong>"Sign In with LinkedIn using OpenID Connect"</strong></li>
+                      <li>Auth tab → Add redirect URL: <code className="bg-gray-200 px-1 rounded">https://www.quicktoolify.com/api/auth/linkedin/callback</code></li>
+                      <li>Use <a href="https://www.linkedin.com/developers/tools/oauth/token-generator" target="_blank" className="text-blue-600 underline">OAuth Token Generator</a> → select scopes: <code className="bg-gray-200 px-1 rounded">openid profile email w_member_social</code></li>
+                      <li>Copy the <strong>Access Token</strong> → paste in <code className="bg-gray-200 px-1 rounded">.env</code> as <code className="bg-gray-200 px-1 rounded">LINKEDIN_ACCESS_TOKEN=</code></li>
+                      <li>Redeploy on Vercel (or restart local server)</li>
+                      <li>Click <strong>"Check Status"</strong> above to verify ✅</li>
+                    </ol>
+                    <p className="text-xs text-gray-500 mt-2">⚠️ Token expires in ~60 days — set a reminder to refresh it</p>
+                  </div>
+                </details>
+
+                {/* Env variables checklist */}
+                <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
+                  <p className="text-sm font-semibold text-gray-700 mb-3">Required .env variables:</p>
+                  <div className="space-y-2 font-mono text-xs">
+                    {[
+                      ['LINKEDIN_ACCESS_TOKEN', 'OAuth 2.0 access token from Developer portal'],
+                      ['LINKEDIN_PERSON_ID', 'Your LinkedIn member ID (optional — auto-detected)'],
+                    ].map(([key, desc]) => (
+                      <div key={key} className="flex items-start gap-3">
+                        <code className="bg-white border border-gray-300 px-2 py-1 rounded text-blue-700 shrink-0">{key}</code>
+                        <span className="text-gray-500 pt-1">{desc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Test buttons */}
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button
+                    onClick={testLinkedinDryRun}
+                    disabled={linkedinTestLoading}
+                    className="flex-1 py-3 rounded-xl bg-blue-50 border-2 border-blue-200 text-blue-800 font-semibold text-sm hover:bg-blue-100 transition disabled:opacity-50"
+                  >
+                    {linkedinTestLoading ? '🔄 Testing...' : '🔍 Verify Token Only (no post)'}
+                  </button>
+                  <button
+                    onClick={testLinkedinRealPost}
+                    disabled={linkedinTestLoading}
+                    className="flex-1 py-3 rounded-xl bg-[#0077b5] text-white font-semibold text-sm hover:bg-[#005e8e] transition disabled:opacity-50"
+                  >
+                    {linkedinTestLoading ? '🔄 Posting...' : '🚀 Send Test Post to LinkedIn'}
+                  </button>
+                </div>
+
+                {/* Test result */}
+                {linkedinTestResult && (
+                  <div className={`p-4 rounded-xl border text-sm ${
+                    linkedinTestResult.success ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'
+                  }`}>
+                    <p className="font-semibold text-base mb-2">{linkedinTestResult.message || (linkedinTestResult.success ? '✅ Success' : '❌ Failed')}</p>
+                    {linkedinTestResult.profile && (
+                      <p className="text-sm">Profile: <strong>{linkedinTestResult.profile.name}</strong> (ID: {linkedinTestResult.profile.id})</p>
+                    )}
+                    {linkedinTestResult.error && !linkedinTestResult.message && (
+                      <p className="text-red-700 mt-1">Error: {linkedinTestResult.error}</p>
+                    )}
+                    {linkedinTestResult.help && (
+                      <p className="text-yellow-700 mt-2 text-xs">💡 {linkedinTestResult.help}</p>
+                    )}
+                  </div>
+                )}
+
+                {/* Auto-post info */}
+                <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-800">
+                  <p className="font-semibold mb-1">ℹ️ Auto-posting is already wired in</p>
+                  <p className="text-blue-700">Every time you click <strong>"Generate Blog"</strong> or the cron runs, LinkedIn is automatically included in <code className="bg-blue-100 px-1 rounded">publishToAll()</code>. Just set the token and it starts working immediately — no other changes needed.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Placeholder for future platforms */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {[
+                { name: 'Twitter / X', icon: '🐦', color: 'bg-gray-50', border: 'border-gray-200', status: 'Configured via TWITTER_API_KEY' },
+                { name: 'Telegram', icon: '✈️', color: 'bg-sky-50', border: 'border-sky-200', status: 'Configured via TELEGRAM_BOT_TOKEN' },
+                { name: 'Bluesky', icon: '🦋', color: 'bg-indigo-50', border: 'border-indigo-200', status: 'Configured via BLUESKY_APP_PASSWORD' },
+                { name: 'Dev.to', icon: '👩‍💻', color: 'bg-gray-50', border: 'border-gray-200', status: 'Configured via DEVTO_API_KEY' },
+              ].map(p => (
+                <div key={p.name} className={`${p.color} border ${p.border} rounded-xl p-4 text-center`}>
+                  <div className="text-2xl mb-2">{p.icon}</div>
+                  <p className="font-semibold text-gray-800 text-sm">{p.name}</p>
+                  <p className="text-xs text-gray-500 mt-1">{p.status}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+>>>>>>> Stashed changes
         )}
 
       </div>
