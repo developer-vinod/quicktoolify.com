@@ -11,46 +11,30 @@ export default function StickyLeftAd() {
 
   useEffect(() => {
     if (!isAdsEnabled()) return;
-    if (pathname?.startsWith('/qt-controller') || pathname === '/') return;
-    // Refresh every 1.4 seconds
-    const interval = setInterval(() => {
-      setCycleKey(prev => prev + 1);
-    }, 1400);
-    return () => clearInterval(interval);
+    if (pathname?.startsWith('/qt-controller')) return;
+    // No auto-refresh — Adsterra TOS violation + breaks ad loading
   }, [pathname]);
 
   useEffect(() => {
     if (!isAdsEnabled() || !containerRef.current) return;
-    if (pathname?.startsWith('/qt-controller') || pathname === '/') return;
+    if (pathname?.startsWith('/qt-controller')) return;
 
     const container = containerRef.current;
     container.innerHTML = '';
 
-    const cacheBust = `cb=${Date.now()}`;
-
-    // Inject left sidebar ad
-    const script = document.createElement('script');
-    script.async = true;
-    script.setAttribute('data-cfasync', 'false');
-    script.src = `https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js?${cacheBust}`;
-    
-    // Create atOptions script
+    // Inject atOptions FIRST (must be before invoke.js)
     const atOptionsScript = document.createElement('script');
-    atOptionsScript.innerHTML = `
-      window.atOptions = {
-        'key' : 'a3ca3f48e5849a4068fb64286f5619be',
-        'format' : 'iframe',
-        'height' : 500,
-        'width' : 120,
-        'params' : {}
-      };
-    `;
+    atOptionsScript.text = `window.atOptions = {'key':'a3ca3f48e5849a4068fb64286f5619be','format':'iframe','height':600,'width':160,'params':{}};`;
     container.appendChild(atOptionsScript);
-    container.appendChild(script);
+
+    // Then inject invoke script (no cache bust — breaks ad loading)
+    const invokeScript = document.createElement('script');
+    invokeScript.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
+    container.appendChild(invokeScript);
   }, [cycleKey, pathname]);
 
   if (!isAdsEnabled()) return null;
-  if (pathname?.startsWith('/qt-controller') || pathname === '/') return null;
+  if (pathname?.startsWith('/qt-controller')) return null;
 
   return (
     <div
