@@ -130,7 +130,6 @@ export default function AdminPage() {
     }
     setLinkedinTestLoading(false);
   }
->>>>>>> Stashed changes
 
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
@@ -1070,7 +1069,6 @@ export default function AdminPage() {
           </div>
         )}
 
-<<<<<<< Updated upstream
         {/* ── VIDEO STUDIO TAB ─────────────────────────────────────────────── */}
         {activeTab === 'video-studio' && (
           <VideoStudioTab
@@ -1086,7 +1084,8 @@ export default function AdminPage() {
             error={videoStudioError}
             onGenerate={generateVideo}
           />
-=======
+        )}
+
         {/* ── SOCIAL MEDIA TAB ─────────────────────────────────────────── */}
         {activeTab === 'social' && (
           <div className="space-y-6">
@@ -1247,7 +1246,6 @@ export default function AdminPage() {
               ))}
             </div>
           </div>
->>>>>>> Stashed changes
         )}
 
       </div>
