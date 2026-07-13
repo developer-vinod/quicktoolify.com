@@ -305,17 +305,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Analytics />
 
-        {/* ── Sticky Left Ad: 160x600 ── always visible on laptop+ */}
-        <div id="sticky-left-ad" style={{
-          position:'fixed', left:0, top:'50%', transform:'translateY(-50%)',
-          width:'160px', height:'600px', zIndex:9999, overflow:'hidden'
-        }} className="sticky-side-ad sticky-left-ad" />
+        {/* ── Sticky Left Ad: 160x600 ── */}
+        <div id="sticky-left-ad" className="sticky-side-ad sticky-left-ad" />
 
-        {/* ── Sticky Right Ad: 300x250 ── always visible on laptop+ */}
-        <div id="sticky-right-ad" style={{
-          position:'fixed', right:0, top:'60%', transform:'translateY(-50%)',
-          width:'300px', height:'250px', zIndex:9999, overflow:'hidden'
-        }} className="sticky-side-ad sticky-right-ad" />
+        {/* ── Sticky Right Ad: 300x250 ── */}
+        <div id="sticky-right-ad" className="sticky-side-ad sticky-right-ad" />
 
         <ConditionalLayout>{children}</ConditionalLayout>
         <ConditionalAds />

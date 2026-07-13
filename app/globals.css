@@ -1580,33 +1580,36 @@ button, input { font: inherit; }
 }
 
 /* ═══════════════════════════════════════
-   STICKY SIDE ADS — LEFT & RIGHT 160×600
+   STICKY SIDE ADS — LEFT 160×600 / RIGHT 300×250
 ═══════════════════════════════════════ */
 .sticky-side-ad {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
   z-index: 9999;
-  width: 160px;
-  height: 600px;
   overflow: hidden;
   background: transparent;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: none; /* hidden by default, shown on desktop */
 }
 
-/* Pin to screen edges */
-.sticky-left-ad  { left: 0px !important; width: 160px !important; height: 600px !important; }
-.sticky-right-ad { right: 0px !important; width: 300px !important; height: 250px !important; top: 60% !important; }
+.sticky-left-ad {
+  left: 0;
+  width: 160px;
+  height: 600px;
+}
 
-/* Show on all screens ≥1024px */
+.sticky-right-ad {
+  right: 0;
+  width: 300px;
+  height: 250px;
+  top: 60%;
+}
+
+/* Show on laptop+ (1024px+) */
 @media (min-width: 1024px) {
-  .sticky-side-ad { display: block !important; }
-}
-@media (max-width: 1023px) {
-  .sticky-side-ad { display: none !important; }
+  .sticky-side-ad {
+    display: block !important;
+  }
 }
 /* ═══════════════════════════════════════
    BANNER STRIPS — between sections
