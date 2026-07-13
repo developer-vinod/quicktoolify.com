@@ -759,29 +759,32 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
   // ── Active platforms ──────────────────────────────────────────────────────
   const settled = await Promise.allSettled([
     publishToWordPress(post),   // ✅ ENABLED — blog.quicktoolify.com
-    publishToLinkedIn(post),
-    publishToBlogger(post),
-    publishToBluesky(post),
-    publishToTumblr(post),
-    publishToSubstack(post),
+    publishToLinkedIn(post),    // ✅ ENABLED — OAuth token
+    publishToBlogger(post),     // ✅ ENABLED — OAuth refresh token
+    publishToBluesky(post),     // ✅ ENABLED — app password
+    publishToTumblr(post),      // ✅ ENABLED
+    publishToSubstack(post),    // ✅ ENABLED
     publishToPinterest(post),   // ✅ ENABLED — token via /api/pinterest-auth
     publishToLiveJournal(post), // ✅ ENABLED — username + password
+    publishToTwitter(post),     // ✅ ENABLED — API v2 keys
+    publishToTelegram(post),    // ✅ ENABLED — bot token + channel ID
+    publishToDevTo(post),       // ✅ ENABLED — API key
   ])
 
-  // ── Skipped platforms — not configured / disabled ─────────────────────────
-  const skipped: PublishResult[] = [
-    { platform: 'Dev.to',      success: false, error: 'Pending — API key needed'             },
-    { platform: 'Twitter/X',   success: false, error: 'Disabled — not configured'            },
-    { platform: 'Telegram',    success: false, error: 'Disabled — not configured'            },
-    { platform: 'Mastodon',    success: false, error: 'Disabled — not configured'            },
-    { platform: 'Vocal.media', success: false, error: 'No public API available'              },
-    { platform: 'HubPages',    success: false, error: 'No public API available'              },
+  const platforms = [
+    'WordPress', 'LinkedIn', 'Blogger', 'Bluesky', 'Tumblr',
+    'Substack', 'Pinterest', 'LiveJournal', 'Twitter/X', 'Telegram', 'Dev.to'
   ]
-
-  const platforms = ['WordPress', 'LinkedIn', 'Blogger', 'Bluesky', 'Tumblr', 'Substack', 'Pinterest', 'LiveJournal']
   const active = settled.map((r, i) =>
     r.status === 'fulfilled' ? r.value : { platform: platforms[i], success: false, error: String(r.reason) }
   )
+
+  // ── Skipped platforms — no public API ─────────────────────────────────────
+  const skipped: PublishResult[] = [
+    { platform: 'Mastodon',    success: false, error: 'Not configured — instance URL needed' },
+    { platform: 'Vocal.media', success: false, error: 'No public API available'              },
+    { platform: 'HubPages',    success: false, error: 'No public API available'              },
+  ]
 
   return [...active, ...skipped]
 }

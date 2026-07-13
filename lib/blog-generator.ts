@@ -148,10 +148,31 @@ function buildInternalLinks(topic: BlogTopic): string {
 function buildPrompt(topic: BlogTopic, titleVariant: string): string {
   const internalLinks = buildInternalLinks(topic)
 
+  // Detect if this is a Tier 1 topic (high CPC — USA/UK/Canada professional audience)
+  const tier1Clusters = ['video-tools', 'image-tools', 'pdf-tools', 'seo-tools', 'productivity']
+  const tier1Keywords = ['remote worker', 'professional', 'youtube', 'ai ', 'screen recorder', 'background remover', 'unblur', 'monetization', 'ghibli']
+  const isTier1 = tier1Clusters.includes(topic.cluster) &&
+    tier1Keywords.some(k => topic.keyword.toLowerCase().includes(k) || titleVariant.toLowerCase().includes(k))
+
+  const contentAngle = isTier1
+    ? `TIER 1 CONTENT ANGLE (USA/UK/Canada professional audience — CPC $1–$3):
+- Emphasize: Productivity gains, Professional use cases, Privacy (browser-based, no upload)
+- Emphasize: Works for businesses, freelancers, content creators, remote teams
+- Tone: Professional yet accessible — like a tech-savvy colleague helping
+- Comparisons: vs paid tools (Adobe, ilovepdf, remove.bg, Canva, Loom, OBS)
+- Use cases: E-commerce, Marketing, Law/Finance, Remote work, Content creation
+- CTA language: "Save hours", "Professional results", "Used by 1M+ creators"`
+    : `TIER 2 CONTENT ANGLE (Global audience — volume-driven):
+- Emphasize: 100% Free, Fast, Mobile-friendly, Easy steps, No technical knowledge
+- Tone: Simple, friendly, step-by-step
+- CTA language: "Free", "Instant", "No signup", "Works on any device"`
+
   return `You are an expert SEO content writer for QuickToolify — a 100% free online tools platform with 240+ tools. No signup, no watermark, completely free forever.
 
 Write a COMPREHENSIVE, HIGH-RANKING blog post about: "${titleVariant}"
 Primary keyword: "${topic.keyword}"
+
+${contentAngle}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ABOUT QUICKTOOLIFY
