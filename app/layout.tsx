@@ -305,8 +305,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Analytics />
         <ConditionalLayout>{children}</ConditionalLayout>
-        {/* Conditional ads: don't show on admin pages */}
         <ConditionalAds />
+
+        {/* ── Adsterra: Social Bar ── always loads, bottom floating */}
+        <Script
+          src="https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js"
+          strategy="lazyOnload"
+        />
+
+        {/* ── Adsterra: Vignette Banner ── between page loads */}
+        <Script id="adsterra-vignette" strategy="lazyOnload">{`
+          (function(s){s.dataset.zone='9221950',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))
+        `}</Script>
+
+        {/* ── Adsterra: In-Page Push ── */}
+        <Script id="adsterra-inpagepush" strategy="lazyOnload">{`
+          (function(s){s.dataset.zone='9221959',s.src='https://nap5k.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))
+        `}</Script>
+
+        {/* ── Adsterra: Popunder ── highest CPM */}
+        <Script
+          src="https://verticallysaturate.com/1c/0a/bd/1c0abda07f934dd231e21613cdbe9113.js"
+          strategy="lazyOnload"
+        />
+
       </body>
     </html>
   );
