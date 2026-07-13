@@ -1603,7 +1603,7 @@ button, input { font: inherit; }
 
 /* Show on all screens ≥1024px */
 @media (min-width: 1024px) {
-  .sticky-side-ad { display: flex !important; }
+  .sticky-side-ad { display: block !important; }
 }
 @media (max-width: 1023px) {
   .sticky-side-ad { display: none !important; }
