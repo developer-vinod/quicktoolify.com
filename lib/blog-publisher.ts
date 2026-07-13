@@ -164,7 +164,7 @@ export async function publishToWordPress(post: BlogPost): Promise<PublishResult>
     const creds = Buffer.from(`${process.env.WORDPRESS_USERNAME}:${process.env.WORDPRESS_APP_PASSWORD}`).toString('base64')
     const headers = { Authorization: `Basic ${creds}`, 'Content-Type': 'application/json' }
 
-    // Get/create tag IDs
+    // ── Get/create tag IDs ────────────────────────────────────────────────────
     const tagIds: number[] = []
     for (const tag of (post.tags || [])) {
       try {
@@ -178,13 +178,84 @@ export async function publishToWordPress(post: BlogPost): Promise<PublishResult>
       } catch { /* skip tag */ }
     }
 
+    // ── Get/create category ID ────────────────────────────────────────────────
+    let categoryIds: number[] = []
+    if (post.category) {
+      try {
+        const cSlug = post.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+        const cRes = await fetch(`${wpBase}/categories?slug=${cSlug}`, { headers })
+        const existing = await cRes.json() as Array<{ id: number }>
+        if (existing.length > 0) {
+          categoryIds = [existing[0].id]
+        } else {
+          const createRes = await fetch(`${wpBase}/categories`, {
+            method: 'POST', headers,
+            body: JSON.stringify({ name: post.category, slug: cSlug }),
+          })
+          const created = await createRes.json() as { id?: number }
+          if (created.id) categoryIds = [created.id]
+        }
+      } catch { /* skip category */ }
+    }
+
+    // ── Upload featured image from URL ────────────────────────────────────────
+    let featuredMediaId: number | undefined
+    const imageUrl = post.featured_image
+    if (imageUrl && imageUrl.startsWith('http') && !imageUrl.includes('quicktoolify-logo')) {
+      try {
+        const imgRes = await fetch(imageUrl)
+        if (imgRes.ok) {
+          const imgBuffer = await imgRes.arrayBuffer()
+          const contentType = imgRes.headers.get('content-type') || 'image/jpeg'
+          const ext = contentType.includes('png') ? 'png' : contentType.includes('webp') ? 'webp' : 'jpg'
+          const filename = `${post.slug}-featured.${ext}`
+          const mediaRes = await fetch(`${wpBase}/media`, {
+            method: 'POST',
+            headers: {
+              Authorization: `Basic ${creds}`,
+              'Content-Type': contentType,
+              'Content-Disposition': `attachment; filename="${filename}"`,
+            },
+            body: imgBuffer,
+          })
+          const mediaData = await mediaRes.json() as { id?: number }
+          if (mediaData.id) {
+            featuredMediaId = mediaData.id
+            console.log(`[WP] Featured image uploaded: ID ${mediaData.id}`)
+          }
+        }
+      } catch (imgErr) {
+        console.warn('[WP] Featured image upload failed:', imgErr)
+      }
+    }
+
+    // ── Create post ───────────────────────────────────────────────────────────
     const content = `${post.content}\n\n---\n📖 [Read full article on QuickToolify Blog](${SITE}/blog/${post.slug}) | 🛠️ [Try 240+ Free Tools](${SITE}/tools)`
+    const postBody: Record<string, unknown> = {
+      title: post.title,
+      content,
+      excerpt: post.excerpt,
+      status: 'publish',
+      tags: tagIds,
+      categories: categoryIds,
+      ...(featuredMediaId ? { featured_media: featuredMediaId } : {}),
+      // Rank Math / Yoast SEO meta fields
+      meta: {
+        rank_math_title: post.seo_title || post.title,
+        rank_math_description: post.seo_description || post.excerpt,
+        rank_math_focus_keyword: (post.viral_keywords?.[0] || post.tags?.[0] || ''),
+        _yoast_wpseo_title: post.seo_title || post.title,
+        _yoast_wpseo_metadesc: post.seo_description || post.excerpt,
+      },
+    }
+
     const res = await fetch(`${wpBase}/posts`, {
       method: 'POST', headers,
-      body: JSON.stringify({ title: post.title, content, excerpt: post.excerpt, status: 'publish', tags: tagIds }),
+      body: JSON.stringify(postBody),
     })
-    const data = await res.json() as { link?: string; message?: string }
+    const data = await res.json() as { link?: string; message?: string; id?: number }
     if (!res.ok) throw new Error(data.message || 'WordPress error')
+    console.log(`[WP] ✅ Published: ${data.link} (ID: ${data.id})`)
     return { platform, success: true, url: data.link }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
@@ -687,6 +758,7 @@ export async function publishToHubPages(post: BlogPost): Promise<PublishResult> 
 export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
   // ── Active platforms ──────────────────────────────────────────────────────
   const settled = await Promise.allSettled([
+    publishToWordPress(post),   // ✅ ENABLED — blog.quicktoolify.com
     publishToLinkedIn(post),
     publishToBlogger(post),
     publishToBluesky(post),
@@ -698,7 +770,6 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
 
   // ── Skipped platforms — not configured / disabled ─────────────────────────
   const skipped: PublishResult[] = [
-    { platform: 'WordPress',   success: false, error: 'Pending — setup in progress'          },
     { platform: 'Dev.to',      success: false, error: 'Pending — API key needed'             },
     { platform: 'Twitter/X',   success: false, error: 'Disabled — not configured'            },
     { platform: 'Telegram',    success: false, error: 'Disabled — not configured'            },
@@ -707,7 +778,7 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     { platform: 'HubPages',    success: false, error: 'No public API available'              },
   ]
 
-  const platforms = ['LinkedIn', 'Blogger', 'Bluesky', 'Tumblr', 'Substack', 'Pinterest', 'LiveJournal']
+  const platforms = ['WordPress', 'LinkedIn', 'Blogger', 'Bluesky', 'Tumblr', 'Substack', 'Pinterest', 'LiveJournal']
   const active = settled.map((r, i) =>
     r.status === 'fulfilled' ? r.value : { platform: platforms[i], success: false, error: String(r.reason) }
   )
