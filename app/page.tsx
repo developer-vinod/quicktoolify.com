@@ -179,12 +179,10 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
-      {/* Global High CPM Ads — ALL formats for maximum impressions */}
+      {/* Global High CPM Ads — body-level, no layout impact */}
       <SmartSocialBar />
       <SmartVignette />
       <SmartInPagePush />
-
-      {/* Popunder — high CPM for Tier 1 countries */}
       <SmartAdSlot type="popunder" />
 
       {/* Sticky Left Side Ad (Desktop only ≥1200px) */}
@@ -198,52 +196,46 @@ export default function HomePage() {
       </div>
 
       <main className="homepage-main max-w-[1120px] xl:max-w-[1400px] mx-auto px-4 xl:px-[176px]">
-        {/* Above Hero: Desktop 728x90 + Mobile 320x50 */}
-        <div className="py-4 flex flex-col items-center">
-          <div className="hidden md:block">
-            <Smart728x90 label="home-above-hero" />
-          </div>
-          <div className="md:hidden">
-            <Smart320x50 label="home-above-hero-mobile" />
-          </div>
-        </div>
 
-        {/* Hero */}
+        {/* Hero — no ad above, no gap */}
         <Hero />
 
-        {/* Below Hero: Desktop 728x90 + Mobile 320x50 */}
-        <div className="py-4 flex flex-col items-center">
-          <div className="hidden md:block">
-            <Smart728x90 label="home-below-hero" />
-          </div>
-          <div className="md:hidden">
-            <Smart320x50 label="home-below-hero-mobile" />
-          </div>
+        {/* Below Hero: Native Banner (high fill rate) — Desktop 728x90 + Mobile 320x50 */}
+        <div className="flex flex-col items-center my-3">
+          <SmartNativeBanner label="home-below-hero-native" />
         </div>
 
-        {/* Sections */}
+        {/* Sections 1 */}
         <Sections />
 
-        {/* Between Sections: Native Banner + 300x250 for mobile */}
-        <div className="py-4">
-          <SmartNativeBanner label="home-between-sections" />
-        </div>
-        <div className="py-2 flex justify-center md:hidden">
-          <Smart300x250 label="home-mid-mobile" />
+        {/* Mid page: 728x90 Desktop / 300x250 Mobile — both high fill */}
+        <div className="my-4 flex justify-center">
+          <div className="hidden md:block">
+            <Smart728x90 label="home-mid-desktop" />
+          </div>
+          <div className="md:hidden">
+            <Smart300x250 label="home-mid-mobile" />
+          </div>
         </div>
 
         {/* Sections 2 */}
         <Sections2 />
 
-        {/* Bottom: Desktop 728x90 + Mobile 320x50 */}
-        <div className="py-4 flex flex-col items-center">
+        {/* Bottom Native Banner */}
+        <div className="my-4">
+          <SmartNativeBanner label="home-bottom-native" />
+        </div>
+
+        {/* Bottom Banner: 728x90 Desktop / 320x50 Mobile */}
+        <div className="mb-4 flex justify-center">
           <div className="hidden md:block">
-            <Smart728x90 label="home-bottom" />
+            <Smart728x90 label="home-bottom-desktop" />
           </div>
           <div className="md:hidden">
             <Smart320x50 label="home-bottom-mobile" />
           </div>
         </div>
+
       </main>
     </>
   );
