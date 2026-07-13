@@ -1996,7 +1996,7 @@ function ExportPublishPanel({
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             videoUrl:      data.assets.videoUrl,
-            title:         script.videoTitle || `${selectedTool?.name || topic} — 100% FREE | QuickToolify`,
+            title:         script.videoTitle || `${selectedTool?.name || toolSlug || 'Tool'} — 100% FREE | QuickToolify`,
             description:   `${script.voiceoverScript || ''}\n\n🛠️ Try free: https://www.quicktoolify.com/tools/${toolSlug || ''}`,
             tags:          [...(script.hashtags?.map((h: string) => h.replace('#', '')) || []), 'quicktoolify', 'free tools'],
             categoryId:    '28',
