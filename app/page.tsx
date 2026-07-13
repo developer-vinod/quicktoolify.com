@@ -9,7 +9,9 @@ import {
   SmartSocialBar,
   SmartInPagePush,
   SmartVignette,
-  Smart160x600
+  Smart160x600,
+  Smart300x250,
+  SmartAdSlot,
 } from '../components/SmartAdSlots'
 
 const SITE = 'https://www.quicktoolify.com';
@@ -177,10 +179,13 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
-      {/* Global High CPM Ads */}
+      {/* Global High CPM Ads — ALL formats for maximum impressions */}
       <SmartSocialBar />
       <SmartVignette />
       <SmartInPagePush />
+
+      {/* Popunder — high CPM for Tier 1 countries */}
+      <SmartAdSlot type="popunder" />
 
       {/* Sticky Left Side Ad (Desktop only ≥1200px) */}
       <div className="fixed left-2 top-1/2 -translate-y-1/2 hidden xl:block z-40 w-[160px]">
@@ -219,9 +224,12 @@ export default function HomePage() {
         {/* Sections */}
         <Sections />
 
-        {/* Between Sections: Native Banner */}
+        {/* Between Sections: Native Banner + 300x250 for mobile */}
         <div className="py-4">
           <SmartNativeBanner label="home-between-sections" />
+        </div>
+        <div className="py-2 flex justify-center md:hidden">
+          <Smart300x250 label="home-mid-mobile" />
         </div>
 
         {/* Sections 2 */}
