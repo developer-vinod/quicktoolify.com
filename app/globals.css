@@ -1601,11 +1601,11 @@ button, input { font: inherit; }
 .sticky-left-ad  { left: 0px !important; }
 .sticky-right-ad { right: 0px !important; }
 
-/* Show on all screens ≥1400px so content isn't hidden */
-@media (min-width: 1400px) {
+/* Show on all screens ≥1024px */
+@media (min-width: 1024px) {
   .sticky-side-ad { display: flex !important; }
 }
-@media (max-width: 1399px) {
+@media (max-width: 1023px) {
   .sticky-side-ad { display: none !important; }
 }
 /* ═══════════════════════════════════════
