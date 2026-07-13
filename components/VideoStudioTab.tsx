@@ -1989,7 +1989,31 @@ function ExportPublishPanel({
       setExportDone(true);
       setStatusMsg('✅ Saved to Cloudinary! Auto-publishing to YouTube...');
       // Auto-publish immediately after export
-      await autoPublish(data.assets.videoUrl);
+      setPublishing(true);
+      try {
+        const publishRes = await fetch('/api/admin/youtube-publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            videoUrl:      data.assets.videoUrl,
+            title:         script.videoTitle || `${selectedTool?.name || topic} — 100% FREE | QuickToolify`,
+            description:   `${script.voiceoverScript || ''}\n\n🛠️ Try free: https://www.quicktoolify.com/tools/${toolSlug || ''}`,
+            tags:          [...(script.hashtags?.map((h: string) => h.replace('#', '')) || []), 'quicktoolify', 'free tools'],
+            categoryId:    '28',
+            privacyStatus: 'public',
+            madeForKids:   false,
+          }),
+        });
+        const pubData = await publishRes.json();
+        if (pubData.success) {
+          setPublishResult({ videoId: pubData.videoId, videoUrl: pubData.videoUrl });
+          setStatusMsg(`🎉 Published to YouTube! ${pubData.videoUrl}`);
+        } else {
+          setStatusMsg(`⚠️ Export done but YouTube publish failed: ${pubData.message}`);
+        }
+      } finally {
+        setPublishing(false);
+      }
     } catch (err) {
       setErrorMsg(`Export failed: ${err instanceof Error ? err.message : String(err)}`);
     } finally {
