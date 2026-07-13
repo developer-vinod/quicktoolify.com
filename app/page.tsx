@@ -6,10 +6,6 @@ import {
   SmartNativeBanner,
   Smart728x90,
   Smart320x50,
-  SmartSocialBar,
-  SmartInPagePush,
-  SmartVignette,
-  Smart160x600,
   Smart300x250,
   SmartAdSlot,
 } from '../components/SmartAdSlots'
@@ -180,20 +176,7 @@ export default function HomePage() {
       />
       
       {/* Global High CPM Ads — body-level, no layout impact */}
-      <SmartSocialBar />
-      <SmartVignette />
-      <SmartInPagePush />
-      <SmartAdSlot type="popunder" />
-
-      {/* Sticky Left Side Ad (Desktop only ≥1024px) */}
-      <div className="fixed left-0 top-1/2 -translate-y-1/2 hidden lg:block z-40 w-[160px]">
-        <Smart160x600 label="home-sticky-left" />
-      </div>
-
-      {/* Sticky Right Side Ad (Desktop only ≥1024px) */}
-      <div className="fixed right-0 top-1/2 -translate-y-1/2 hidden lg:block z-40 w-[160px]">
-        <Smart160x600 label="home-sticky-right" />
-      </div>
+      {/* Social Bar, Vignette, InPagePush, Popunder moved to layout.tsx Script tags */}
 
       <main className="homepage-main max-w-[1120px] xl:max-w-[1400px] mx-auto px-4 xl:px-[176px]">
 
