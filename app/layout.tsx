@@ -332,6 +332,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           })({})
         `}</Script>
 
+        {/* ── HilltopAds: MultiTag Banner 300x250 ── */}
+        <Script id="hilltopads-banner" strategy="afterInteractive">{`
+          (function(giee){
+            var d = document,
+                s = d.createElement('script'),
+                l = d.scripts[d.scripts.length - 1];
+            s.settings = giee || {};
+            s.src = "\/\/untimely-hello.com\/buXUVVsWd.GBlP0\/YhWIcS\/ne\/mv9au\/ZWU_lOkxPnTQcHyVMKjEEEytMZDIUntIN\/zoIUySMGTtIpwtO\/QP";
+            s.async = true;
+            s.referrerPolicy = 'no-referrer-when-downgrade';
+            l.parentNode.insertBefore(s, l);
+          })({})
+        `}</Script>
+
+        {/* ── HilltopAds: MultiTag In-page Push Zone #7221221 ── */}
+        <Script id="hilltopads-inpage" strategy="afterInteractive">{`
+          (function(djt){
+            var d = document,
+                s = d.createElement('script'),
+                l = d.scripts[d.scripts.length - 1];
+            s.settings = djt || {};
+            s.src = "\/\/untimely-hello.com\/bVXVV.s\/dHGSlo0aYkWock\/-ecmg9tulZbUelAkhPkTfcqynMljwEFyIM\/jWEitANNzrImyrMFTjIsyENwQV";
+            s.async = true;
+            s.referrerPolicy = 'no-referrer-when-downgrade';
+            l.parentNode.insertBefore(s, l);
+          })({})
+        `}</Script>
+
       </body>
     </html>
   );
