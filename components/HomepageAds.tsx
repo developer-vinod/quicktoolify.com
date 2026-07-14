@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { HilltopBannerResponsive } from './SmartAdSlots';
+import { HilltopBannerResponsive, HilltopBannerBetweenSections } from './SmartAdSlots';
 
 /** AD 1 — After Hero, responsive banner */
 export function AdAfterHero() {
@@ -11,11 +11,11 @@ export function AdAfterHero() {
   );
 }
 
-/** AD 2 — After Section 1, responsive banner */
+/** AD 2 — After Section 1, between sections banner */
 export function AdBetween1and2() {
   return (
     <div style={{ width: '100%', padding: '8px 0' }}>
-      <HilltopBannerResponsive label="between-1-2" />
+      <HilltopBannerBetweenSections label="between-1-2" />
     </div>
   );
 }

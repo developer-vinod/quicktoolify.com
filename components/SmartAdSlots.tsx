@@ -23,30 +23,6 @@ function injectScript(src: string, targetEl: HTMLElement) {
 }
 
 /**
- * HilltopAds 300x250 Banner
- * Zone: MultiTag Banner 300x250 #7221205
- */
-export function HilltopBanner300({ label = '', className = '' }: { label?: string; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const injected = useRef(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => { setMounted(true); }, []);
-
-  useEffect(() => {
-    if (!mounted || !ref.current || injected.current) return;
-    injected.current = true;
-    injectScript(
-      '//untimely-hello.com/buXUVVsWd.GBlP0/YhWIcS/ne/mv9au/ZWU_lOkxPnTQcHyVMKjEEEytMZDIUntIN/zoIUySMGTtIpwtO/QP',
-      ref.current
-    );
-  }, [mounted]);
-
-  if (!mounted) return null;
-  return <div ref={ref} className={className} style={{ width: '300px', height: '250px' }} />;
-}
-
-/**
  * HilltopAds Responsive Banner (728x90 desktop / 320x50 mobile)
  * Zone: MultiTag Banner #6378986
  */
@@ -61,7 +37,7 @@ export function HilltopBannerResponsive({ label = '', className = '' }: { label?
     if (!mounted || !ref.current || injected.current) return;
     injected.current = true;
     injectScript(
-      '//untimely-hello.com/b/X.VXswdGGMlC0yYqW/ch/Pe_mz9sudZMUWllkmPmTNY_zxNtz5gy5tOWDCYatvNljVM/3/OwDEk/4ZNLwT',
+      '//untimely-hello.com/bbX.V/s/ddGClHgYOWPch/veEm/9/uQZBUwlHkuPITOYozwNUzwgM5/OkDpYRtwN/jfMH3_0/Dxkq4NNSwa',
       ref.current
     );
   }, [mounted]);
@@ -71,24 +47,56 @@ export function HilltopBannerResponsive({ label = '', className = '' }: { label?
 }
 
 /**
- * Adsterra Native Banner
- * Script loaded globally in layout.tsx — this just provides the target div.
- * IMPORTANT: Only render ONE instance per page to avoid duplicate-id conflict.
+ * HilltopAds Banner Zone #6380876
+ * For between sections
  */
-export function SmartNativeBanner({ label = '', className = '' }: { label?: string; className?: string }) {
+export function HilltopBannerBetweenSections({ label = '', className = '' }: { label?: string; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const injected = useRef(false);
   const [mounted, setMounted] = useState(false);
+
   useEffect(() => { setMounted(true); }, []);
+
+  useEffect(() => {
+    if (!mounted || !ref.current || injected.current) return;
+    injected.current = true;
+    injectScript(
+      '//untimely-hello.com/b.X-V/szdBG/1D0GYRWIcb/Ce/mE9/urZMU/1_kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmvq',
+      ref.current
+    );
+  }, [mounted]);
+
   if (!mounted) return null;
-  return (
-    <div className={className} style={{ width: '100%' }}>
-      <div id="container-62a04801372140a106e46c78da1dbbcd" />
-    </div>
-  );
+  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '50px' }} />;
+}
+
+/**
+ * HilltopAds Banner Zone #7221221
+ * Additional banner option
+ */
+export function HilltopBanner7221221({ label = '', className = '' }: { label?: string; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const injected = useRef(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => { setMounted(true); }, []);
+
+  useEffect(() => {
+    if (!mounted || !ref.current || injected.current) return;
+    injected.current = true;
+    injectScript(
+      '//untimely-hello.com/bPX.VLs/dIGwln0iYKW/cv/geEm/9/u/Z_U\/l/k/PGTTtcEyQMbj/ETyPMsjrE/tVNGzMiXyWMrTmIOywNZQu',
+      ref.current
+    );
+  }, [mounted]);
+
+  if (!mounted) return null;
+  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '50px' }} />;
 }
 
 // ── Backward-compat shims ────────────────────────────────────────────────────
 export function Smart300x250({ label = '', className = '' }: { label?: string; className?: string }) {
-  return <HilltopBanner300 label={label} className={className} />;
+  return <HilltopBannerResponsive label={label} className={className} />;
 }
 export function Smart728x90({ label = '', className = '' }: { label?: string; className?: string }) {
   return <HilltopBannerResponsive label={label} className={className} />;
@@ -100,12 +108,12 @@ export function Smart320x50({ label = '', className = '' }: { label?: string; cl
   return <HilltopBannerResponsive label={label} className={className} />;
 }
 export function Smart250x300({ label = '', className = '' }: { label?: string; className?: string }) {
-  return <HilltopBanner300 label={label} className={className} />;
+  return <HilltopBannerResponsive label={label} className={className} />;
 }
 export function Smart160x600({ label = '', className = '' }: { label?: string; className?: string }) { return null; }
 export function SmartSocialBar({ label = '', className = '' }: { label?: string; className?: string }) { return null; }
 export function SmartInPagePush({ label = '', className = '' }: { label?: string; className?: string }) { return null; }
 export function SmartVignette({ label = '', className = '' }: { label?: string; className?: string }) { return null; }
 
-export { SmartNativeBanner as SmartAdSlot };
-export default SmartNativeBanner;
+export { HilltopBannerResponsive as SmartAdSlot };
+export default HilltopBannerResponsive;

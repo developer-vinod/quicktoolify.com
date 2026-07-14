@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
+let scriptInjected = false;
+
 export default function StickyLeftAd() {
   const ref = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
@@ -12,24 +14,23 @@ export default function StickyLeftAd() {
   useEffect(() => {
     if (!mounted || !ref.current) return;
 
-    // Check if we already injected to prevent duplicates
-    if (ref.current.dataset.injected) return;
-    ref.current.dataset.injected = 'true';
+    if (!scriptInjected) {
+      scriptInjected = true;
+      // Inject the ad script
+      const atOptions = {
+        key: 'a3ca3f48e5849a4068fb64286f5619be',
+        format: 'iframe',
+        height: 600,
+        width: 160,
+        params: {}
+      };
+      (window as any).atOptions = atOptions;
 
-    // Inject the ad script
-    const atOptions = {
-      key: 'a3ca3f48e5849a4068fb64286f5619be',
-      format: 'iframe',
-      height: 600,
-      width: 160,
-      params: {}
-    };
-    (window as any).atOptions = atOptions;
-
-    const s = document.createElement('script');
-    s.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
-    s.async = true;
-    document.body.appendChild(s);
+      const s = document.createElement('script');
+      s.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
+      s.async = true;
+      document.body.appendChild(s);
+    }
   }, [mounted]);
 
   if (!mounted) return null;
