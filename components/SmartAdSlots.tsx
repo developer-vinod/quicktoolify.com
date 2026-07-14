@@ -1,49 +1,37 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Each ad component injects its OWN script instance.
-// We do NOT use dataset.loaded guard across shared scripts —
-// each container gets its own fresh script tag.
-// ─────────────────────────────────────────────────────────────────────────────
-
-function injectScript(src: string, targetEl: HTMLElement) {
-  const s = document.createElement('script');
-  s.async = true;
-  (s as any).referrerPolicy = 'no-referrer-when-downgrade';
-  s.src = src;
-  // Use HilltopAds recommended pattern: insert before last script
-  const scripts = document.scripts;
-  const last = scripts[scripts.length - 1];
-  if (last && last.parentNode) {
-    last.parentNode.insertBefore(s, last);
-  } else {
-    targetEl.appendChild(s);
-  }
-}
+import Script from 'next/script';
 
 /**
  * HilltopAds Responsive Banner (728x90 desktop / 320x50 mobile)
  * Zone: MultiTag Banner #6378986
  */
 export function HilltopBannerResponsive({ label = '', className = '' }: { label?: string; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const injected = useRef(false);
   const [mounted, setMounted] = useState(false);
-
   useEffect(() => { setMounted(true); }, []);
-
-  useEffect(() => {
-    if (!mounted || !ref.current || injected.current) return;
-    injected.current = true;
-    injectScript(
-      '//untimely-hello.com/bbX.V/s/ddGClHgYOWPch/veEm/9/uQZBUwlHkuPITOYozwNUzwgM5/OkDpYRtwN/jfMH3-0/Dxkq4NNSwa',
-      ref.current
-    );
-  }, [mounted]);
-
+  
   if (!mounted) return null;
-  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '100px', backgroundColor: '#ffe0b2', border: '2px solid #ff9800', display: 'flex', justifyContent: 'center', alignItems: 'center' }} />;
+  return (
+    <>
+      <div id={`hilltop-banner-${label || 'responsive'}`} className={className} style={{ width: '100%', minHeight: '100px', backgroundColor: '#ffe0b2', border: '2px solid #ff9800', display: 'flex', justifyContent: 'center', alignItems: 'center' }} />
+      <Script
+        id={`hilltop-script-${label || 'responsive'}`}
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function(voldlj){
+              var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+              s.settings=voldlj||{};
+              s.src='//untimely-hello.com/bbX.V/s/ddGClHgYOWPch/veEm/9/uQZBUwlHkuPITOYozwNUzwgM5/OkDpYRtwN/jfMH3-0/Dxkq4NNSwa';
+              s.async=true;
+              s.referrerPolicy='no-referrer-when-downgrade';
+              l.parentNode.insertBefore(s,l);
+            })({})
+          `
+        }}
+      />
+    </>
+  );
 }
 
 /**
@@ -51,23 +39,31 @@ export function HilltopBannerResponsive({ label = '', className = '' }: { label?
  * For between sections
  */
 export function HilltopBannerBetweenSections({ label = '', className = '' }: { label?: string; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const injected = useRef(false);
   const [mounted, setMounted] = useState(false);
-
   useEffect(() => { setMounted(true); }, []);
-
-  useEffect(() => {
-    if (!mounted || !ref.current || injected.current) return;
-    injected.current = true;
-    injectScript(
-      '//untimely-hello.com/b.X-V/szdBG/1D0GYRWIcb/Ce/mE9/urZMU/1-kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmwv',
-      ref.current
-    );
-  }, [mounted]);
-
+  
   if (!mounted) return null;
-  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '100px', backgroundColor: '#c8e6c9', border: '2px solid #4caf50', display: 'flex', justifyContent: 'center', alignItems: 'center' }} />;
+  return (
+    <>
+      <div id={`hilltop-banner-${label || 'between'}`} className={className} style={{ width: '100%', minHeight: '100px', backgroundColor: '#c8e6c9', border: '2px solid #4caf50', display: 'flex', justifyContent: 'center', alignItems: 'center' }} />
+      <Script
+        id={`hilltop-script-${label || 'between'}`}
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function(voldlj){
+              var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+              s.settings=voldlj||{};
+              s.src='//untimely-hello.com/b.X-V/szdBG/1D0GYRWIcb/Ce/mE9/urZMU/1-kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmwv';
+              s.async=true;
+              s.referrerPolicy='no-referrer-when-downgrade';
+              l.parentNode.insertBefore(s,l);
+            })({})
+          `
+        }}
+      />
+    </>
+  );
 }
 
 /**
@@ -75,23 +71,31 @@ export function HilltopBannerBetweenSections({ label = '', className = '' }: { l
  * Additional banner option
  */
 export function HilltopBanner7221221({ label = '', className = '' }: { label?: string; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const injected = useRef(false);
   const [mounted, setMounted] = useState(false);
-
   useEffect(() => { setMounted(true); }, []);
-
-  useEffect(() => {
-    if (!mounted || !ref.current || injected.current) return;
-    injected.current = true;
-    injectScript(
-      '//untimely-hello.com/bPX.VLs/dIGwln0iYKW/cv/geEm/9/u/Z-U/l/k/PGTTtcEyQMbj/ETyPMsjrE/tVNGzMiXyWMrTmIOywNZQu',
-      ref.current
-    );
-  }, [mounted]);
-
+  
   if (!mounted) return null;
-  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '100px', backgroundColor: '#bbdefb', border: '2px solid #2196f3', display: 'flex', justifyContent: 'center', alignItems: 'center' }} />;
+  return (
+    <>
+      <div id={`hilltop-banner-${label || '7221221'}`} className={className} style={{ width: '100%', minHeight: '100px', backgroundColor: '#bbdefb', border: '2px solid #2196f3', display: 'flex', justifyContent: 'center', alignItems: 'center' }} />
+      <Script
+        id={`hilltop-script-${label || '7221221'}`}
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function(voldlj){
+              var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+              s.settings=voldlj||{};
+              s.src='//untimely-hello.com/bPX.VLs/dIGwln0iYKW/cv/geEm/9/u/Z-U/l/k/PGTTtcEyQMbj/ETyPMsjrE/tVNGzMiXyWMrTmIOywNZQu';
+              s.async=true;
+              s.referrerPolicy='no-referrer-when-downgrade';
+              l.parentNode.insertBefore(s,l);
+            })({})
+          `
+        }}
+      />
+    </>
+  );
 }
 
 // ─── Backward Compatibility Exports (No-Op Components) ─────────────────────────
