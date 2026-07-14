@@ -374,8 +374,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           })({})
         `}</Script>
 
-        {/* ── HilltopAds: VIDEO #6378996 + banner #6378986 — codes pending ── */}
+        {/* ── HilltopAds: In-page Push #6380876 (updated code) ── */}
+        <Script id="hilltopads-inpage3" strategy="afterInteractive">{`
+          (function(ivarqh){
+            var d = document, s = d.createElement('script'), l = d.scripts[d.scripts.length - 1];
+            s.settings = ivarqh || {};
+            s.src = "\/\/untimely-hello.com\/bsX.VlsTdkGPlC0\/YJWlcn\/nemmZ9guPZqUwlnk-PGTzYozWOMDKAu4\/NkzVYRtjNijOM\/4HM\/DDgJ3lNFwR";
+            s.async = true; s.referrerPolicy = 'no-referrer-when-downgrade';
+            l.parentNode.insertBefore(s, l);
+          })({})
+        `}</Script>
 
+        {/* ── HilltopAds: VIDEO MultiTag VAST #6378996 ── */}
+        <Script id="hilltopads-video" strategy="afterInteractive">{`
+          (function(ivarqh){
+            var d = document, s = d.createElement('script'), l = d.scripts[d.scripts.length - 1];
+            s.settings = ivarqh || {};
+            s.src = "\/\/untimely-hello.com\/b.XMV\/s\/dtG\/lu0GY\/Wxcm\/heEm\/9\/uMZrUQlhkuPNTJYSzaN\/zygz5aOJTwYNtbNsjTMv3sOLDEk_5gNnwk";
+            s.async = true; s.referrerPolicy = 'no-referrer-when-downgrade';
+            l.parentNode.insertBefore(s, l);
+          })({})
+        `}</Script>
+
+        {/* ── HilltopAds: MultiTag Banner #6378986 ── */}
+        <Script id="hilltopads-banner2" strategy="afterInteractive">{`
+          (function(ivarqh){
+            var d = document, s = d.createElement('script'), l = d.scripts[d.scripts.length - 1];
+            s.settings = ivarqh || {};
+            s.src = "\/\/untimely-hello.com\/b\/X.VXswdGGMlC0yYqW\/ch\/Pe_mz9sudZMUWllkmPmTNY_zxNtz5gy5tOWDCYatvNljVM\/3\/OwDEk\/4ZNLwT";
+            s.async = true; s.referrerPolicy = 'no-referrer-when-downgrade';
+            l.parentNode.insertBefore(s, l);
+          })({})
+        `}</Script>
       </body>
     </html>
   );
