@@ -318,8 +318,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data-cfasync="false"
         />
 
-        {/* ── HilltopAds MultiTag — ADD HERE after signup ── */}
-        {/* <Script id="hilltopads-multitag" strategy="afterInteractive">{`YOUR_MULTITAG_CODE`}</Script> */}
+        {/* ── HilltopAds: Popunder Zone #7221197 ── */}
+        <Script id="hilltopads-popunder" strategy="afterInteractive">{`
+          (function(cwg){
+            var d = document,
+                s = d.createElement('script'),
+                l = d.scripts[d.scripts.length - 1];
+            s.settings = cwg || {};
+            s.src = "\\/\\/physicaldad.com\\/cRD.9s6QbK2h5wl-SDWFQM9jNOzNIky\\/M_TjEf5PNkyN0X3DMyjVIIx\\/MajGA\\/xE";
+            s.async = true;
+            s.referrerPolicy = 'no-referrer-when-downgrade';
+            l.parentNode.insertBefore(s, l);
+          })({})
+        `}</Script>
 
       </body>
     </html>
