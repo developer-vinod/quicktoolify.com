@@ -1580,36 +1580,12 @@ button, input { font: inherit; }
 }
 
 /* ═══════════════════════════════════════
-   STICKY SIDE ADS — LEFT 160×600 / RIGHT 300×250
+   STICKY SIDE ADS — disabled (HilltopAds handles via body scripts)
 ═══════════════════════════════════════ */
-.sticky-side-ad {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 9999;
-  overflow: hidden;
-  background: transparent;
-  display: none; /* hidden by default, shown on desktop */
-}
-
-.sticky-left-ad {
-  left: 0;
-  width: 160px;
-  height: 600px;
-}
-
+.sticky-side-ad,
+.sticky-left-ad,
 .sticky-right-ad {
-  right: 0;
-  width: 300px;
-  height: 250px;
-  top: 60%;
-}
-
-/* Show on laptop+ (1024px+) */
-@media (min-width: 1024px) {
-  .sticky-side-ad {
-    display: block !important;
-  }
+  display: none !important;
 }
 /* ═══════════════════════════════════════
    BANNER STRIPS — between sections
