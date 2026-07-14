@@ -1,12 +1,6 @@
 'use client';
-import StickyLeftAd from '@/components/StickyLeftAd';
-import StickyRightAd from '@/components/StickyRightAd';
-
+// Sticky ads are now handled globally via layout.tsx
+// This component is kept for backward compatibility
 export default function StickySkyscraper() {
-  return (
-    <>
-      <StickyLeftAd />
-      <StickyRightAd />
-    </>
-  );
+  return null;
 }
