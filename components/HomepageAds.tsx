@@ -130,7 +130,7 @@ function FixedTopRightPush() {
 /** AD 1 — After Hero */
 export function AdAfterHero() {
   return (
-    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '12px 0' }}>
+    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '4px 0' }}>
       <div className="hidden md:block">
         <HilltopBanner300 label="after-hero" />
       </div>
@@ -144,7 +144,7 @@ export function AdAfterHero() {
 /** AD 2 — Between Section 1 and Section 2 */
 export function AdBetween1and2() {
   return (
-    <div style={{ width: '100%', margin: '16px 0' }}>
+    <div style={{ width: '100%', margin: '4px 0' }}>
       <HilltopBannerResponsive label="between-1-2" />
     </div>
   );
@@ -153,7 +153,7 @@ export function AdBetween1and2() {
 /** AD 3 — After Section 2 */
 export function AdBetween2and3() {
   return (
-    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '16px 0' }}>
+    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '4px 0' }}>
       <div className="hidden md:block">
         <HilltopBanner300 label="between-2-3" />
       </div>

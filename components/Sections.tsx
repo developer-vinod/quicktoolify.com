@@ -371,7 +371,7 @@ export default function Sections() {
       </section>
 
       {/* Featured Blogs Section */}
-      <section className="py-16 bg-gradient-to-b from-white to-gray-50">
+      <section className="py-8 bg-gradient-to-b from-white to-gray-50">
         <div className="container">
           <div className="flex items-center justify-between mb-10">
             <div>

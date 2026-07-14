@@ -176,7 +176,7 @@ export default function HomePage() {
       {/* Fixed floating: Video (right-bottom) + In-page Push (right-top) */}
       <HomepageAds />
 
-      <main className="homepage-main max-w-[1120px] xl:max-w-[1400px] mx-auto px-4 xl:px-[176px]">
+      <main className="homepage-main w-full max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8">
 
         {/* Hero */}
         <Hero />

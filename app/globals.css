@@ -1014,7 +1014,7 @@ button, input { font: inherit; }
 ═══════════════════════════════════════ */
 .pricing-dark {
   background: linear-gradient(135deg, #0f0c29 0%, #1a1040 50%, #0f0c29 100%);
-  padding: 4rem 0; text-align: center; position: relative; overflow: hidden;
+  padding: 2.5rem 0; text-align: center; position: relative; overflow: hidden;
 }
 .pricing-dark::before {
   content: ''; position: absolute; inset: 0;
@@ -1083,7 +1083,7 @@ button, input { font: inherit; }
    CATEGORIES GRID
 ═══════════════════════════════════════ */
 .cats-section {
-  padding: 5rem 0 3rem; background: #fafafa; text-align: center;
+  padding: 2.5rem 0 2rem; background: #fafafa; text-align: center;
 }
 .cats-heading {
   font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 900;
@@ -1146,7 +1146,7 @@ button, input { font: inherit; }
    WHAT CAN YOU DO
 ═══════════════════════════════════════ */
 .wcd-section {
-  padding: 5rem 0 4rem; background: white; text-align: center;
+  padding: 2.5rem 0 2rem; background: white; text-align: center;
 }
 .wcd-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem;
@@ -1165,7 +1165,7 @@ button, input { font: inherit; }
    FAQ
 ═══════════════════════════════════════ */
 .faq-section {
-  padding: 5rem 0 4rem;
+  padding: 2.5rem 0 2rem;
   background: linear-gradient(160deg, #f4f4fb 0%, #ede8f8 100%);
 }
 .faq-layout {

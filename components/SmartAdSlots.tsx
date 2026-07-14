@@ -49,7 +49,7 @@ export function HilltopBanner300({ label = '', className = '' }: { label?: strin
     <div
       ref={ref}
       className={className}
-      style={{ width: '300px', minHeight: '250px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+      style={{ width: '300px', minHeight: '0', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
     />
   );
 }
@@ -82,7 +82,7 @@ export function HilltopBannerResponsive({ label = '', className = '' }: { label?
     <div
       ref={ref}
       className={className}
-      style={{ width: '100%', minHeight: '60px' }}
+      style={{ width: '100%', minHeight: '0' }}
     />
   );
 }
