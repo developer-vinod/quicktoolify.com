@@ -37,13 +37,13 @@ export function HilltopBannerResponsive({ label = '', className = '' }: { label?
     if (!mounted || !ref.current || injected.current) return;
     injected.current = true;
     injectScript(
-      '//untimely-hello.com/bbX.V/s/ddGClHgYOWPch/veEm/9/uQZBUwlHkuPITOYozwNUzwgM5/OkDpYRtwN/jfMH3_0/Dxkq4NNSwa',
+      '//untimely-hello.com/bbX.V/s/ddGClHgYOWPch/veEm/9/uQZBUwlHkuPITOYozwNUzwgM5/OkDpYRtwN/jfMH3-0/Dxkq4NNSwa',
       ref.current
     );
   }, [mounted]);
 
   if (!mounted) return null;
-  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '50px' }} />;
+  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '100px', backgroundColor: '#ffe0b2', border: '2px solid #ff9800', display: 'flex', justifyContent: 'center', alignItems: 'center' }} />;
 }
 
 /**
@@ -61,13 +61,13 @@ export function HilltopBannerBetweenSections({ label = '', className = '' }: { l
     if (!mounted || !ref.current || injected.current) return;
     injected.current = true;
     injectScript(
-      '//untimely-hello.com/b.X-V/szdBG/lD0GYRWIcb/Ce/mE9/urZMU/l_kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmvq',
+      '//untimely-hello.com/b.X-V/szdBG/1D0GYRWIcb/Ce/mE9/urZMU/1-kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmwv',
       ref.current
     );
   }, [mounted]);
 
   if (!mounted) return null;
-  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '50px' }} />;
+  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '100px', backgroundColor: '#c8e6c9', border: '2px solid #4caf50', display: 'flex', justifyContent: 'center', alignItems: 'center' }} />;
 }
 
 /**
@@ -85,13 +85,13 @@ export function HilltopBanner7221221({ label = '', className = '' }: { label?: s
     if (!mounted || !ref.current || injected.current) return;
     injected.current = true;
     injectScript(
-      '//untimely-hello.com/bPX.VLs/dIGwln0iYKW/cv/geEm/9/u/Z_U\/l/k/PGTTtcEyQMbj/ETyPMsjrE/tVNGzMiXyWMrTmIOywNZQu',
+      '//untimely-hello.com/bPX.VLs/dIGwln0iYKW/cv/geEm/9/u/Z-U/l/k/PGTTtcEyQMbj/ETyPMsjrE/tVNGzMiXyWMrTmIOywNZQu',
       ref.current
     );
   }, [mounted]);
 
   if (!mounted) return null;
-  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '50px' }} />;
+  return <div ref={ref} className={className} style={{ width: '100%', minHeight: '100px', backgroundColor: '#bbdefb', border: '2px solid #2196f3', display: 'flex', justifyContent: 'center', alignItems: 'center' }} />;
 }
 
 // ─── Backward Compatibility Exports (No-Op Components) ─────────────────────────
