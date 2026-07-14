@@ -317,14 +317,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ConditionalLayout>{children}</ConditionalLayout>
         <ConditionalAds />
 
-        {/* ── Adsterra: Native Banner ONLY ── */}
-        <div id="container-62a04801372140a106e46c78da1dbbcd" />
-        <Script
-          src="https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js"
-          strategy="lazyOnload"
-          data-cfasync="false"
-        />
-
         {/* ── HilltopAds: Popunder Zone #7221197 — fires globally on all pages ── */}
         <Script id="hilltopads-popunder" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
 (function(cwg){

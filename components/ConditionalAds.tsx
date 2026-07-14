@@ -1,6 +1,7 @@
 'use client';
 import { usePathname } from 'next/navigation';
-import GlobalAds from './GlobalAds';
+import StickyLeftAd from './StickyLeftAd';
+import StickyRightAd from './StickyRightAd';
 
 // Conditionally show ads (skip admin panel)
 export default function ConditionalAds() {
@@ -8,5 +9,10 @@ export default function ConditionalAds() {
 
   if (pathname?.startsWith('/qt-controller')) return null;
 
-  return <GlobalAds />;
+  return (
+    <>
+      <StickyLeftAd />
+      <StickyRightAd />
+    </>
+  );
 }
