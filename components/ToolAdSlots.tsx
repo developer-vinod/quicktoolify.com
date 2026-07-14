@@ -1,5 +1,5 @@
 'use client';
-import { SmartAdSlot } from '@/components/SmartAdSlots';
+import { SmartNativeBanner, HilltopBanner300 } from '@/components/SmartAdSlots';
 import { isAdsEnabled } from '@/components/adHelpers';
 
 type AdType = '728x90' | '300x250' | 'native' | '160x600';
@@ -13,10 +13,6 @@ interface ToolAdSlotsProps {
  * ToolAdSlots: Smart ad slots for tool pages
  */
 export default function ToolAdSlots({ type, className = '' }: ToolAdSlotsProps) {
-  return (
-    <SmartAdSlot 
-      type={type} 
-      className={className} 
-    />
-  );
+  if (type === '300x250') return <HilltopBanner300 label={`tool-${type}`} className={className} />;
+  return <SmartNativeBanner label={`tool-${type}`} className={className} />;
 }

@@ -227,6 +227,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://www.google.com" />
         <link rel="dns-prefetch" href="https://www.bing.com" />
         <link rel="dns-prefetch" href="https://yandex.com" />
+        {/* ── Ad network preconnects (reduce ad latency → higher viewability → more revenue) ── */}
+        <link rel="preconnect" href="https://untimely-hello.com" />
+        <link rel="preconnect" href="https://physicaldad.com" />
+        <link rel="preconnect" href="https://verticallysaturate.com" />
+        <link rel="dns-prefetch" href="https://untimely-hello.com" />
+        <link rel="dns-prefetch" href="https://physicaldad.com" />
+        <link rel="dns-prefetch" href="https://verticallysaturate.com" />
 
         {/* ── Theme color for mobile browsers ── */}
         <meta name="theme-color" content="#4f46e5" />
@@ -354,20 +361,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 l = d.scripts[d.scripts.length - 1];
             s.settings = djt || {};
             s.src = "\/\/untimely-hello.com\/bVXVV.s\/dHGSlo0aYkWock\/-ecmg9tulZbUelAkhPkTfcqynMljwEFyIM\/jWEitANNzrImyrMFTjIsyENwQV";
-            s.async = true;
-            s.referrerPolicy = 'no-referrer-when-downgrade';
-            l.parentNode.insertBefore(s, l);
-          })({})
-        `}</Script>
-
-        {/* ── HilltopAds: In-page Push Zone #6380876 (older approved zone) ── */}
-        <Script id="hilltopads-inpage2" strategy="afterInteractive">{`
-          (function(rxch){
-            var d = document,
-                s = d.createElement('script'),
-                l = d.scripts[d.scripts.length - 1];
-            s.settings = rxch || {};
-            s.src = "\/\/untimely-hello.com\/bIXyVYs.djG\/1A0\/YZW\/cg\/qe\/mI9RuHZPUT1hkWP_T-YQzq0\/DcAr4\/N\/zyYBt1N0jVMP4zMfDYg\/3YNTww";
             s.async = true;
             s.referrerPolicy = 'no-referrer-when-downgrade';
             l.parentNode.insertBefore(s, l);
