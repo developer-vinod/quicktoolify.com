@@ -1,20 +1,22 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { SmartNativeBanner, HilltopBanner300, HilltopBannerResponsive } from './SmartAdSlots';
+import { useEffect, useState } from 'react';
+import { HilltopBanner300, HilltopBannerResponsive } from './SmartAdSlots';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// HomepageAds — All high-CPM ad placements for the homepage
-// Strategy:
-//  1. Below Hero    → Native Banner (Adsterra, blends with content)
-//  2. Mid Page      → 300×250 Banner (HilltopAds, highest CPM)
-//  3. Between Secs  → Responsive Banner (HilltopAds)
-//  4. Bottom        → Native Banner (Adsterra)
-//  5. Sticky Sidebar→ 300×250 on desktop (highest RPM placement)
+// HomepageAds — Maximum revenue ad placements
+//
+// Layout:
+//  1. Below Hero      → HilltopAds Responsive (728x90 / 320x50)
+//  2. After Section1  → HilltopAds 300x250 (highest CPM, centered)
+//  3. After Section2  → HilltopAds Responsive
+//  4. Sticky Sidebar  → HilltopAds 300x250 fixed right (desktop ≥1280px only)
+//
+// NOTE: Adsterra native is loaded GLOBALLY in layout.tsx body already.
+//       Its container div is in layout.tsx — no duplicate needed here.
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Sticky right-side 300×250 — only on desktop (≥1280px) */
+/** Sticky right 300×250 — only desktop, does NOT cause layout shift */
 function StickySideBanner() {
-  const ref = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -27,79 +29,71 @@ function StickySideBanner() {
   if (!show) return null;
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        right: '8px',
-        top: '50%',
-        transform: 'translateY(-50%)',
-        zIndex: 999,
-        width: '160px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '8px',
-        pointerEvents: 'none',
-      }}
-    >
-      <div style={{ pointerEvents: 'auto' }}>
-        <HilltopBanner300 label="sticky-right" />
-      </div>
+    <div style={{
+      position: 'fixed',
+      right: '6px',
+      top: '50%',
+      transform: 'translateY(-50%)',
+      zIndex: 990,
+      width: '300px',
+    }}>
+      <HilltopBanner300 label="sticky-right" />
     </div>
   );
 }
 
-/** Below-hero ad strip — native banner blends naturally */
+/**
+ * Below Hero — responsive banner, no fixed height so no blank space if ad fails
+ */
 export function BelowHeroAd() {
   return (
-    <div style={{ width: '100%', margin: '12px 0 8px' }}>
-      <SmartNativeBanner label="home-below-hero" />
+    <div style={{ width: '100%', margin: '8px 0' }}>
+      <HilltopBannerResponsive label="below-hero" />
     </div>
   );
 }
 
-/** Mid-page 300×250 — centered, highest CPM */
+/**
+ * Mid page — 300×250 on desktop, responsive on mobile
+ */
 export function MidPageAd() {
   return (
-    <div
-      style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        margin: '24px 0',
-        width: '100%',
-      }}
-    >
-      {/* Desktop: 300×250 */}
+    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '20px 0' }}>
+      {/* 300x250 desktop */}
       <div className="hidden md:block">
-        <HilltopBanner300 label="home-mid-300x250" />
+        <HilltopBanner300 label="mid-300x250" />
       </div>
-      {/* Mobile: responsive banner */}
+      {/* Responsive mobile */}
       <div className="block md:hidden" style={{ width: '100%' }}>
-        <HilltopBannerResponsive label="home-mid-mobile" />
+        <HilltopBannerResponsive label="mid-mobile" />
       </div>
     </div>
   );
 }
 
-/** Between-sections responsive banner */
+/**
+ * Between sections — responsive banner
+ */
 export function BetweenSectionsAd() {
   return (
-    <div style={{ width: '100%', margin: '16px 0' }}>
-      <HilltopBannerResponsive label="home-between" />
+    <div style={{ width: '100%', margin: '12px 0' }}>
+      <HilltopBannerResponsive label="between-sections" />
     </div>
   );
 }
 
-/** Bottom-of-page native banner */
+/**
+ * Bottom of page — responsive banner
+ */
 export function BottomAd() {
   return (
-    <div style={{ width: '100%', margin: '20px 0 8px' }}>
-      <SmartNativeBanner label="home-bottom" />
+    <div style={{ width: '100%', margin: '16px 0' }}>
+      <HilltopBannerResponsive label="bottom" />
     </div>
   );
 }
 
-/** Complete homepage ad suite including sticky sidebar */
+/** Sticky sidebar only — rendered at page root */
 export default function HomepageAds() {
   return <StickySideBanner />;
 }
