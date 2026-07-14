@@ -1,99 +1,145 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Script from 'next/script';
 import { HilltopBanner300, HilltopBannerResponsive } from './SmartAdSlots';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// HomepageAds — Maximum revenue ad placements
-//
-// Layout:
-//  1. Below Hero      → HilltopAds Responsive (728x90 / 320x50)
-//  2. After Section1  → HilltopAds 300x250 (highest CPM, centered)
-//  3. After Section2  → HilltopAds Responsive
-//  4. Sticky Sidebar  → HilltopAds 300x250 fixed right (desktop ≥1280px only)
-//
-// NOTE: Adsterra native is loaded GLOBALLY in layout.tsx body already.
-//       Its container div is in layout.tsx — no duplicate needed here.
+// Ad Layout:
+//  • Fixed Right-Bottom  → HilltopAds VIDEO (always visible, floating)
+//  • Fixed Right-Top     → HilltopAds In-page Push (moved from bottom)
+//  • Between Sections    → 3x HilltopAds Banner (300x250 / responsive)
+//  • Above Footer        → Adsterra Native Banner (in ConditionalLayout)
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Sticky right 300×250 — only desktop, does NOT cause layout shift */
-function StickySideBanner() {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const check = () => setShow(window.innerWidth >= 1280);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
-  if (!show) return null;
+/**
+ * Fixed floating VIDEO ad — always visible, right bottom corner
+ * Uses HilltopAds VIDEO MultiTag VAST zone #6378996
+ */
+function FixedVideoAd() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  if (!mounted) return null;
 
   return (
-    <div style={{
-      position: 'fixed',
-      right: '6px',
-      top: '50%',
-      transform: 'translateY(-50%)',
-      zIndex: 990,
-      width: '300px',
-    }}>
-      <HilltopBanner300 label="sticky-right" />
+    <div
+      id="ht-fixed-video"
+      style={{
+        position: 'fixed',
+        bottom: '16px',
+        right: '16px',
+        zIndex: 9999,
+        width: '320px',
+        background: 'transparent',
+        pointerEvents: 'auto',
+      }}
+    >
+      <Script
+        id="hilltopads-video-fixed"
+        strategy="lazyOnload"
+        dangerouslySetInnerHTML={{
+          __html: `
+(function(ivarqh){
+  var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+  s.settings=ivarqh||{};
+  s.src="//untimely-hello.com/b.XMV/s/dtG/lu0GY/Wxcm/heEm/9/uMZrUQlhkuPNTJYSzaN/zygz5aOJTwYNtbNsjTMv3sOLDEk_5gNnwk";
+  s.async=true;
+  s.referrerPolicy='no-referrer-when-downgrade';
+  l.parentNode.insertBefore(s,l);
+})({})`,
+        }}
+      />
     </div>
   );
 }
 
 /**
- * Below Hero — responsive banner, no fixed height so no blank space if ad fails
+ * Fixed Right-Top In-page Push — moved from bottom to top-right
+ * Uses HilltopAds In-page Push zone #7221221
  */
-export function BelowHeroAd() {
+function FixedTopRightPush() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  if (!mounted) return null;
+
   return (
-    <div style={{ width: '100%', margin: '8px 0' }}>
-      <HilltopBannerResponsive label="below-hero" />
+    <div
+      id="ht-fixed-top-right"
+      style={{
+        position: 'fixed',
+        top: '72px',   /* below navbar */
+        right: '12px',
+        zIndex: 9998,
+        width: '320px',
+        pointerEvents: 'auto',
+      }}
+    >
+      <Script
+        id="hilltopads-inpage-topright"
+        strategy="lazyOnload"
+        dangerouslySetInnerHTML={{
+          __html: `
+(function(djt){
+  var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+  s.settings=djt||{};
+  s.src="//untimely-hello.com/bVXVV.s/dHGSlo0aYkWock/-ecmg9tulZbUelAkhPkTfcqynMljwEFyIM/jWEitANNzrImyrMFTjIsyENwQV";
+  s.async=true;
+  s.referrerPolicy='no-referrer-when-downgrade';
+  l.parentNode.insertBefore(s,l);
+})({})`,
+        }}
+      />
     </div>
   );
 }
 
-/**
- * Mid page — 300×250 on desktop, responsive on mobile
- */
-export function MidPageAd() {
+// ── Inline (between-section) ad components ──────────────────────────────────
+
+/** AD 1 — After Hero, before Section 1 */
+export function AdAfterHero() {
   return (
-    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '20px 0' }}>
-      {/* 300x250 desktop */}
+    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '12px 0' }}>
       <div className="hidden md:block">
-        <HilltopBanner300 label="mid-300x250" />
+        <HilltopBanner300 label="after-hero" />
       </div>
-      {/* Responsive mobile */}
       <div className="block md:hidden" style={{ width: '100%' }}>
-        <HilltopBannerResponsive label="mid-mobile" />
+        <HilltopBannerResponsive label="after-hero-mob" />
       </div>
     </div>
   );
 }
 
-/**
- * Between sections — responsive banner
- */
-export function BetweenSectionsAd() {
-  return (
-    <div style={{ width: '100%', margin: '12px 0' }}>
-      <HilltopBannerResponsive label="between-sections" />
-    </div>
-  );
-}
-
-/**
- * Bottom of page — responsive banner
- */
-export function BottomAd() {
+/** AD 2 — After Section 1, before Section 2 (How It Works) */
+export function AdBetween1and2() {
   return (
     <div style={{ width: '100%', margin: '16px 0' }}>
-      <HilltopBannerResponsive label="bottom" />
+      <HilltopBannerResponsive label="between-1-2" />
     </div>
   );
 }
 
-/** Sticky sidebar only — rendered at page root */
+/** AD 3 — After Section 2 (Pricing dark), before Categories */
+export function AdBetween2and3() {
+  return (
+    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '16px 0' }}>
+      <div className="hidden md:block">
+        <HilltopBanner300 label="between-2-3" />
+      </div>
+      <div className="block md:hidden" style={{ width: '100%' }}>
+        <HilltopBannerResponsive label="between-2-3-mob" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Root component — renders fixed floating ads (video + top-right push)
+ * Place once in page.tsx
+ */
 export default function HomepageAds() {
-  return <StickySideBanner />;
+  return (
+    <>
+      <FixedVideoAd />
+      <FixedTopRightPush />
+    </>
+  );
 }

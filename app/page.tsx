@@ -3,10 +3,9 @@ import Hero from '../components/Hero'
 import Sections from '../components/Sections'
 import Sections2 from '../components/Sections2'
 import HomepageAds, {
-  BelowHeroAd,
-  MidPageAd,
-  BetweenSectionsAd,
-  BottomAd,
+  AdAfterHero,
+  AdBetween1and2,
+  AdBetween2and3,
 } from '../components/HomepageAds'
 
 const SITE = 'https://www.quicktoolify.com';
@@ -174,7 +173,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* Sticky sidebar 300x250 — fixed right, desktop only, highest RPM */}
+      {/* Fixed floating: Video (right-bottom) + In-page Push (right-top) */}
       <HomepageAds />
 
       <main className="homepage-main max-w-[1120px] xl:max-w-[1400px] mx-auto px-4 xl:px-[176px]">
@@ -182,23 +181,20 @@ export default function HomePage() {
         {/* Hero */}
         <Hero />
 
-        {/* ── AD 1: Below Hero — Adsterra Native (blends with content) ── */}
-        <BelowHeroAd />
+        {/* ── AD 1: After Hero — 300x250 desktop / responsive mobile ── */}
+        <AdAfterHero />
 
-        {/* Sections 1 */}
+        {/* Sections 1 — Compare, HowItWorks, WhyChoose, AllInOne, Blogs */}
         <Sections />
 
-        {/* ── AD 2: Mid-page — HilltopAds 300×250 (highest CPM) ── */}
-        <MidPageAd />
+        {/* ── AD 2: After Section1 — Responsive Banner ── */}
+        <AdBetween1and2 />
 
-        {/* ── AD 3: Between sections — HilltopAds Responsive Banner ── */}
-        <BetweenSectionsAd />
-
-        {/* Sections 2 */}
+        {/* Sections 2 — Pricing, Categories, WhatCanYouDo, FAQ, CTA */}
         <Sections2 />
 
-        {/* ── AD 4: Bottom — Adsterra Native Banner ── */}
-        <BottomAd />
+        {/* ── AD 3: After Section2 — 300x250 desktop / responsive mobile ── */}
+        <AdBetween2and3 />
 
       </main>
     </>
