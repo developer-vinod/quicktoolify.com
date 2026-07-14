@@ -305,71 +305,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Analytics />
 
-        {/* ── Sticky Left Ad: 160x600 ── */}
-        <div id="sticky-left-ad" className="sticky-side-ad sticky-left-ad" />
-
-        {/* ── Sticky Right Ad: 300x250 ── */}
-        <div id="sticky-right-ad" className="sticky-side-ad sticky-right-ad" />
-
-        {/* ── 728x90 Header Banner div ── injected by script below */}
-        <div id="header-banner-728" style={{ display:'flex', justifyContent:'center', width:'100%', overflow:'hidden' }}>
-          <div id="header-banner-728-inner" style={{ width:'728px', height:'90px', maxWidth:'100%' }} />
-        </div>
-
         <ConditionalLayout>{children}</ConditionalLayout>
         <ConditionalAds />
 
-        {/* ── Adsterra: Social Bar ── */}
-        <Script src="https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js" strategy="lazyOnload" />
-
-        {/* ── Adsterra: Vignette ── */}
-        <Script id="adsterra-vignette" strategy="lazyOnload">{`(function(s){s.dataset.zone='9221950',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}</Script>
-
-        {/* ── Adsterra: In-Page Push ── */}
-        <Script id="adsterra-inpagepush" strategy="lazyOnload">{`(function(s){s.dataset.zone='9221959',s.src='https://nap5k.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}</Script>
-
-        {/* ── Adsterra: Popunder ── */}
-        <Script src="https://verticallysaturate.com/1c/0a/bd/1c0abda07f934dd231e21613cdbe9113.js" strategy="lazyOnload" />
-
-        {/* ── Adsterra: 728x90 Header Banner ── */}
-        <Script id="adsterra-728x90" strategy="afterInteractive">{`
-          (function(){
-            var c=document.getElementById('header-banner-728-inner');
-            if(!c)return;
-            window.atOptions={'key':'4f22110b23539aa8545bdc4af62dbe47','format':'iframe','height':90,'width':728,'params':{}};
-            var s=document.createElement('script');
-            s.src='https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
-            c.appendChild(s);
-          })();
-        `}</Script>
-
-        {/* ── Adsterra: 160x600 Sticky Left ── */}
-        <Script id="adsterra-sticky-left" strategy="afterInteractive">{`
-          (function(){
-            var c=document.getElementById('sticky-left-ad');
-            if(!c)return;
-            window.atOptions={'key':'a3ca3f48e5849a4068fb64286f5619be','format':'iframe','height':600,'width':160,'params':{}};
-            var s=document.createElement('script');
-            s.src='https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
-            c.appendChild(s);
-          })();
-        `}</Script>
-
-        {/* ── Adsterra: 300x250 Sticky Right — inject into #sticky-right-ad ── */}
-        <Script id="adsterra-sticky-right" strategy="afterInteractive">{`
-          (function(){
-            var c=document.getElementById('sticky-right-ad');
-            if(!c)return;
-            window.atOptions={'key':'e47928d3c730444390ade2bdbbd2ba07','format':'iframe','height':250,'width':300,'params':{}};
-            var s=document.createElement('script');
-            s.src='https://verticallysaturate.com/e47928d3c730444390ade2bdbbd2ba07/invoke.js';
-            c.appendChild(s);
-          })();
-        `}</Script>
-
-        {/* ── Adsterra: Native Banner container ── */}
+        {/* ── Adsterra: Native Banner ONLY ── */}
         <div id="container-62a04801372140a106e46c78da1dbbcd" />
-        <Script src="https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js" strategy="lazyOnload" data-cfasync="false" />
+        <Script
+          src="https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js"
+          strategy="lazyOnload"
+          data-cfasync="false"
+        />
+
+        {/* ── HilltopAds MultiTag — ADD HERE after signup ── */}
+        {/* <Script id="hilltopads-multitag" strategy="afterInteractive">{`YOUR_MULTITAG_CODE`}</Script> */}
 
       </body>
     </html>

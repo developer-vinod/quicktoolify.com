@@ -2,13 +2,7 @@ import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Sections from '../components/Sections'
 import Sections2 from '../components/Sections2'
-import {
-  SmartNativeBanner,
-  Smart728x90,
-  Smart320x50,
-  Smart300x250,
-  SmartAdSlot,
-} from '../components/SmartAdSlots'
+import { SmartNativeBanner } from '../components/SmartAdSlots'
 
 const SITE = 'https://www.quicktoolify.com';
 
@@ -175,8 +169,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
-      {/* Global High CPM Ads — body-level, no layout impact */}
-      {/* Social Bar, Vignette, InPagePush, Popunder moved to layout.tsx Script tags */}
+      {/* Global High CPM Ads — HilltopAds MultiTag will be added here after signup */}
 
       <main className="homepage-main max-w-[1120px] xl:max-w-[1400px] mx-auto px-4 xl:px-[176px]">
 
@@ -191,14 +184,9 @@ export default function HomePage() {
         {/* Sections 1 */}
         <Sections />
 
-        {/* Mid page: 728x90 Desktop / 300x250 Mobile — both high fill */}
-        <div className="my-4 flex justify-center">
-          <div className="hidden md:block">
-            <Smart728x90 label="home-mid-desktop" />
-          </div>
-          <div className="md:hidden">
-            <Smart300x250 label="home-mid-mobile" />
-          </div>
+        {/* Native Banner between sections */}
+        <div className="my-4">
+          <SmartNativeBanner label="home-mid-native" />
         </div>
 
         {/* Sections 2 */}
@@ -207,16 +195,6 @@ export default function HomePage() {
         {/* Bottom Native Banner */}
         <div className="my-4">
           <SmartNativeBanner label="home-bottom-native" />
-        </div>
-
-        {/* Bottom Banner: 728x90 Desktop / 320x50 Mobile */}
-        <div className="mb-4 flex justify-center">
-          <div className="hidden md:block">
-            <Smart728x90 label="home-bottom-desktop" />
-          </div>
-          <div className="md:hidden">
-            <Smart320x50 label="home-bottom-mobile" />
-          </div>
         </div>
 
       </main>
