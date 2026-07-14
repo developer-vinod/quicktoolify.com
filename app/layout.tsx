@@ -232,8 +232,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="theme-color" content="#4f46e5" />
         <meta name="msapplication-TileColor" content="#4f46e5" />
 
-        {/* ── Mobile: viewport already set by Next.js but explicit is safer ── */}
-        <meta name="format-detection" content="telephone=no" />
+        {/* ── HilltopAds: Referrer meta tag for revenue boost ── */}
+        <meta name="referrer" content="no-referrer-when-downgrade" />
+        {/* ── HilltopAds: Site verification meta tag ── */}
+        <meta name="e6a37f5f363a7ff4b2b24e798349450d9c9614f1" content="e6a37f5f363a7ff4b2b24e798349450d9c9614f1" />
 
         {/* ── Global JSON-LD schemas ── */}
         <script
