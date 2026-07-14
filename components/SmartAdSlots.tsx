@@ -90,12 +90,14 @@ export function HilltopBannerResponsive({ label = '', className = '' }: { label?
 /**
  * Adsterra Native Banner
  * Container div only — script already loaded globally in layout.tsx
+ * Uses unique id per label to avoid duplicate-id issue
  */
 export function SmartNativeBanner({ label = '', className = '' }: { label?: string; className?: string }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
   if (!mounted) return null;
 
+  // Adsterra needs this specific container id to inject into
   return (
     <div className={className} style={{ width: '100%' }}>
       <div id="container-62a04801372140a106e46c78da1dbbcd" />

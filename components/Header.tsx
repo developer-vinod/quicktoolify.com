@@ -4,6 +4,33 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { categories } from '../lib/categories';
+import { HilltopBannerResponsive, HilltopBanner300 } from './SmartAdSlots';
+
+// ── Below-header ad bar — shown on all pages ────────────────────────────────
+function BelowHeaderAd() {
+  return (
+    <div style={{
+      width: '100%',
+      background: '#f8f9fa',
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: '4px 0',
+      borderBottom: '1px solid rgba(0,0,0,0.05)',
+      minHeight: '0',
+    }}>
+      {/* Desktop: responsive 728x90 leaderboard */}
+      <div className="hidden md:block" style={{ width: '100%', maxWidth: '728px' }}>
+        <HilltopBannerResponsive label="below-header-desktop" />
+      </div>
+      {/* Mobile: 300x100 / responsive */}
+      <div className="block md:hidden" style={{ width: '100%' }}>
+        <HilltopBannerResponsive label="below-header-mobile" />
+      </div>
+    </div>
+  );
+}
+// ────────────────────────────────────────────────────────────────────────────
 
 // Pick top categories for mega menu
 const megaCategories = [
@@ -268,6 +295,9 @@ export default function Header() {
       {mobileOpen && (
         <div className="nav-mobile-overlay" onClick={() => setMobileOpen(false)} aria-hidden="true" />
       )}
+
+      {/* ── Below-Header Ad Bar — 728x90 leaderboard, every page ── */}
+      <BelowHeaderAd />
     </>
   );
 }
