@@ -360,6 +360,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           })({})
         `}</Script>
 
+        {/* ── HilltopAds: In-page Push Zone #6380876 (older approved zone) ── */}
+        <Script id="hilltopads-inpage2" strategy="afterInteractive">{`
+          (function(rxch){
+            var d = document,
+                s = d.createElement('script'),
+                l = d.scripts[d.scripts.length - 1];
+            s.settings = rxch || {};
+            s.src = "\/\/untimely-hello.com\/bIXyVYs.djG\/1A0\/YZW\/cg\/qe\/mI9RuHZPUT1hkWP_T-YQzq0\/DcAr4\/N\/zyYBt1N0jVMP4zMfDYg\/3YNTww";
+            s.async = true;
+            s.referrerPolicy = 'no-referrer-when-downgrade';
+            l.parentNode.insertBefore(s, l);
+          })({})
+        `}</Script>
+
+        {/* ── HilltopAds: VIDEO #6378996 + banner #6378986 — codes pending ── */}
+
       </body>
     </html>
   );
