@@ -17,7 +17,23 @@ export default function StickyRightAd() {
 
     if (!scriptInjected) {
       scriptInjected = true;
-      // Inject the ad script
+      // ──────────────────────────────────────────────────────
+      // 📌 RIGHT SIDE STICKY AD: Paste your ad code BELOW this line!
+      // Example:
+      // const atOptions = {
+      //   key: 'YOUR_KEY_HERE',
+      //   format: 'iframe',
+      //   height: 600,
+      //   width: 160,
+      //   params: {}
+      // };
+      // (window as any).atOptions = atOptions;
+      // const s = document.createElement('script');
+      // s.src = 'YOUR_SCRIPT_URL_HERE';
+      // s.async = true;
+      // document.body.appendChild(s);
+      // ──────────────────────────────────────────────────────
+      // Default ad code (replace with your own):
       const atOptions = {
         key: 'a3ca3f48e5849a4068fb64286f5619be',
         format: 'iframe',
@@ -48,7 +64,14 @@ export default function StickyRightAd() {
       }}
       className="xl:block"
     >
+      {/* ──────────────────────────────────────────────────────
+          📌 RIGHT SIDE STICKY AD: Paste your ad HTML BELOW this line!
+          Replace this div with your ad container:
+      ────────────────────────────────────────────────────── */}
       <div ref={ref} style={{ width: '160px', height: '600px' }} />
+      {/* ──────────────────────────────────────────────────────
+          END of right ad HTML
+      ────────────────────────────────────────────────────── */}
     </div>
   );
 }
