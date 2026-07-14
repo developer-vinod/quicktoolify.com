@@ -61,7 +61,7 @@ export function HilltopBannerBetweenSections({ label = '', className = '' }: { l
     if (!mounted || !ref.current || injected.current) return;
     injected.current = true;
     injectScript(
-      '//untimely-hello.com/b.X-V/szdBG/1D0GYRWIcb/Ce/mE9/urZMU/1_kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmvq',
+      '//untimely-hello.com/b.X-V/szdBG/lD0GYRWIcb/Ce/mE9/urZMU/l_kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmvq',
       ref.current
     );
   }, [mounted]);
@@ -94,7 +94,19 @@ export function HilltopBanner7221221({ label = '', className = '' }: { label?: s
   return <div ref={ref} className={className} style={{ width: '100%', minHeight: '50px' }} />;
 }
 
-// ── Backward-compat shims ────────────────────────────────────────────────────
+// ─── Backward Compatibility Exports (No-Op Components) ─────────────────────────
+
+// Fallback for old SmartNativeBanner imports (no longer in use)
+export function SmartNativeBanner({ label = '', className = '' }: { label?: string; className?: string }) {
+  return null;
+}
+
+// Fallback for old HilltopBanner300 imports
+export function HilltopBanner300({ label = '', className = '' }: { label?: string; className?: string }) {
+  return null;
+}
+
+// ─── Backward-compatible Shims ──────────────────────────────────────────────────
 export function Smart300x250({ label = '', className = '' }: { label?: string; className?: string }) {
   return <HilltopBannerResponsive label={label} className={className} />;
 }
