@@ -2,7 +2,12 @@ import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Sections from '../components/Sections'
 import Sections2 from '../components/Sections2'
-import { SmartNativeBanner } from '../components/SmartAdSlots'
+import HomepageAds, {
+  BelowHeroAd,
+  MidPageAd,
+  BetweenSectionsAd,
+  BottomAd,
+} from '../components/HomepageAds'
 
 const SITE = 'https://www.quicktoolify.com';
 
@@ -168,34 +173,32 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      
-      {/* Global High CPM Ads — HilltopAds MultiTag will be added here after signup */}
+
+      {/* Sticky sidebar 300x250 — fixed right, desktop only, highest RPM */}
+      <HomepageAds />
 
       <main className="homepage-main max-w-[1120px] xl:max-w-[1400px] mx-auto px-4 xl:px-[176px]">
 
-        {/* Hero — no ad above, no gap */}
+        {/* Hero */}
         <Hero />
 
-        {/* Below Hero: Native Banner (high fill rate) — Desktop 728x90 + Mobile 320x50 */}
-        <div className="flex flex-col items-center my-3">
-          <SmartNativeBanner label="home-below-hero-native" />
-        </div>
+        {/* ── AD 1: Below Hero — Adsterra Native (blends with content) ── */}
+        <BelowHeroAd />
 
         {/* Sections 1 */}
         <Sections />
 
-        {/* Native Banner between sections */}
-        <div className="my-4">
-          <SmartNativeBanner label="home-mid-native" />
-        </div>
+        {/* ── AD 2: Mid-page — HilltopAds 300×250 (highest CPM) ── */}
+        <MidPageAd />
+
+        {/* ── AD 3: Between sections — HilltopAds Responsive Banner ── */}
+        <BetweenSectionsAd />
 
         {/* Sections 2 */}
         <Sections2 />
 
-        {/* Bottom Native Banner */}
-        <div className="my-4">
-          <SmartNativeBanner label="home-bottom-native" />
-        </div>
+        {/* ── AD 4: Bottom — Adsterra Native Banner ── */}
+        <BottomAd />
 
       </main>
     </>

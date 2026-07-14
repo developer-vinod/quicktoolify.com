@@ -1,5 +1,5 @@
 "use client";
-import { SmartAdSlot, SmartNativeBanner, Smart300x250, Smart160x600, SmartSocialBar } from './SmartAdSlots';
+import { SmartNativeBanner, Smart300x250, Smart160x600, SmartSocialBar } from './SmartAdSlots';
 import { isAdsEnabled } from '@/components/adHelpers';
 
 /* BANNER 728x90 - FAST REFRESH */
