@@ -329,12 +329,36 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 })({})
         `}} />
 
+        {/* ── HilltopAds: In-Page Push Zone #6380876 ── */}
+        <Script id="hilltopads-inpagepush" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
+(function(voldlj){
+  var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+  s.settings=voldlj||{};
+  s.src="//untimely-hello.com/b.X-V/szdBG/1D0GYRWIcb/Ce/mE9/urZMU/1-kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmwv";
+  s.async=true;
+  s.referrerPolicy='no-referrer-when-downgrade';
+  l.parentNode.insertBefore(s,l);
+})({})
+        `}} />
+
+        {/* ── HilltopAds: Banner Zone #7221221 ── */}
+        <Script id="hilltopads-banner7221221" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
+(function(voldlj){
+  var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+  s.settings=voldlj||{};
+  s.src="//untimely-hello.com/bPX.VLs/dIGwln0iYKW/cv/geEm/9/u/Z-U/l/k/PGTTtcEyQMbj/ETyPMsjrE/tVNGzMiXyWMrTmIOywNZQu";
+  s.async=true;
+  s.referrerPolicy='no-referrer-when-downgrade';
+  l.parentNode.insertBefore(s,l);
+})({})
+        `}} />
+
         {/* ── HilltopAds: MultiTag Banner #6378986 — responsive display ── */}
         <Script id="hilltopads-banner2" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
 (function(ivarqh){
   var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
   s.settings=ivarqh||{};
-  s.src="//untimely-hello.com/b/X.VXswdGGMlC0yYqW/ch/Pe_mz9sudZMUWllkmPmTNY_zxNtz5gy5tOWDCYatvNljVM/3/OwDEk/4ZNLwT";
+  s.src="//untimely-hello.com/bbX.V/s/ddGClHgYOWPch/veEm/9/uQZBUwlHkuPITOYozwNUzwgM5/OkDpYRtwN/jfMH3-0/Dxkq4NNSwa";
   s.async=true;
   s.referrerPolicy='no-referrer-when-downgrade';
   l.parentNode.insertBefore(s,l);

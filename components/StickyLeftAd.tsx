@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 let scriptInjected = false;
 
@@ -17,7 +18,7 @@ export default function StickyLeftAd() {
     if (!scriptInjected) {
       scriptInjected = true;
       const atOptions = {
-        key: 'a3ca3f48e5849a4068fb64286f5619be',
+        key: 'a3ca3f48e5849aa8545bdc4af62dbe47',
         format: 'iframe',
         height: 600,
         width: 160,
@@ -26,7 +27,7 @@ export default function StickyLeftAd() {
       (window as any).atOptions = atOptions;
 
       const s = document.createElement('script');
-      s.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
+      s.src = 'https://verticallysaturate.com/a3ca3f48e5849aa8545bdc4af62dbe47/invoke.js';
       s.async = true;
       document.body.appendChild(s);
     }
@@ -34,7 +35,7 @@ export default function StickyLeftAd() {
 
   if (!mounted) return null;
 
-  return (
+  return createPortal(
     <div
       style={{
         position: 'fixed',
@@ -50,6 +51,7 @@ export default function StickyLeftAd() {
       className="xl:block"
     >
       <div ref={ref} style={{ width: '160px', height: '600px' }} />
-    </div>
+    </div>,
+    document.body
   );
 }
