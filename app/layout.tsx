@@ -383,9 +383,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="ad-banner-mobile-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `atOptions = { 'key': '${AD_PLACEMENTS.bannerMobile.key}', 'format': '${AD_PLACEMENTS.bannerMobile.format}', 'height': ${AD_PLACEMENTS.bannerMobile.height}, 'width': ${AD_PLACEMENTS.bannerMobile.width}, 'params': {} };` }} />
         <Script id="ad-banner-mobile-script" strategy="afterInteractive" src={AD_PLACEMENTS.bannerMobile.script} />
 
-        {/* ── Sticky Sidebar (160x600) — left sticky uses same script (also handled in StickyLeftAd) */}
-        <Script id="ad-sticky-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `atOptions = { 'key': '${AD_PLACEMENTS.stickySidebar.key}', 'format': '${AD_PLACEMENTS.stickySidebar.format}', 'height': ${AD_PLACEMENTS.stickySidebar.height}, 'width': ${AD_PLACEMENTS.stickySidebar.width}, 'params': {} };` }} />
-        <Script id="ad-sticky-script" strategy="afterInteractive" src={AD_PLACEMENTS.stickySidebar.script} />
+        {/* ── Sticky Sidebar: handled by `StickyLeftAd` component to ensure overlay placement */}
 
         {/* ── Onclick Popunder (invoke script) ── */}
         <Script id="ad-onclick-popunder" strategy="afterInteractive" src={AD_PLACEMENTS.onclickPopunder.script} />

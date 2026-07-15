@@ -1334,6 +1334,25 @@ button, input { font: inherit; }
   margin-top: 0;
 }
 
+/* Ensure provider-created sticky wrappers/iframes render as a fixed left overlay (160x300) */
+iframe[src*="verticallysaturate.com"],
+div[id^="adstera-"],
+.tad-wrap, .tad-container {
+  position: fixed !important;
+  left: 12px !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  z-index: 2147483647 !important;
+  width: 160px !important;
+  height: 300px !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 1024px) {
+  iframe[src*="verticallysaturate.com"], div[id^="adstera-"], .tad-wrap, .tad-container { display: none !important; }
+}
+
 /* Top grid */
 .footer-grid {
   display: grid;
