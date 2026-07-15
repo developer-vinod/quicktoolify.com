@@ -42,13 +42,16 @@ export default function StickyLeftAd() {
             if (!(node instanceof HTMLElement)) continue;
 
             // direct iframe (provider script may create an iframe)
-            if (node.tagName === 'IFRAME' && node.src && node.src.includes('verticallysaturate.com')) {
-              // move iframe into our container
-              ref.current!.appendChild(node);
-              node.style.width = AD_PLACEMENTS.stickySidebar.width + 'px';
-              node.style.height = AD_PLACEMENTS.stickySidebar.height + 'px';
-              node.style.position = 'relative';
-              continue;
+            if (node.tagName === 'IFRAME') {
+              const iframe = node as HTMLIFrameElement;
+              if (iframe.src && iframe.src.includes('verticallysaturate.com')) {
+                // move iframe into our container
+                ref.current!.appendChild(iframe);
+                iframe.style.width = AD_PLACEMENTS.stickySidebar.width + 'px';
+                iframe.style.height = AD_PLACEMENTS.stickySidebar.height + 'px';
+                iframe.style.position = 'relative';
+                continue;
+              }
             }
 
             // provider wrappers which may contain the iframe
