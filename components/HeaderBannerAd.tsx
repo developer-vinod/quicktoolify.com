@@ -9,40 +9,39 @@ export default function HeaderBannerAd() {
     if (!ref.current) return;
     console.debug('HeaderBannerAd mounting');
 
-    ref.current.innerHTML = '';
-    const iframe = document.createElement('iframe');
-    iframe.width = '728';
-    iframe.height = '90';
-    iframe.frameBorder = '0';
-    iframe.scrolling = 'no';
-    iframe.style.border = '0';
-    iframe.style.overflow = 'hidden';
-    iframe.style.maxWidth = '100%';
-    iframe.sandbox.add('allow-scripts');
-    iframe.sandbox.add('allow-same-origin');
-    iframe.dataset.ad = 'header-728x90-iframe';
+    try {
+      ref.current.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.width = '728';
+      iframe.height = '90';
+      iframe.frameBorder = '0';
+      iframe.scrolling = 'no';
+      iframe.style.border = '0';
+      iframe.style.overflow = 'hidden';
+      iframe.style.maxWidth = '100%';
+      // Safer sandbox: allow-scripts but do NOT allow-same-origin to prevent escapes
+      iframe.sandbox.add('allow-scripts');
+      iframe.dataset.ad = 'header-728x90-iframe';
 
-    const onLoad = () => {
-      console.debug('HeaderBannerAd iframe loaded');
-      setFilled(true);
-    };
-    iframe.addEventListener('load', onLoad);
+      const onLoad = () => {
+        console.debug('HeaderBannerAd iframe loaded');
+        setFilled(true);
+      };
+      iframe.addEventListener('load', onLoad);
 
-    ref.current.appendChild(iframe);
+      const inner = `<!DOCTYPE html><html><head><base target="_blank"></head><body style="margin:0;padding:0;overflow:hidden;">
+      <script>window.atOptions = { key: '4f22110b23539aa8545bdc4af62dbe47', format: 'iframe', height: 90, width: 728, params: {} };</script>
+      <script src="https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js"></script>
+    </body></html>`;
 
-    const doc = iframe.contentDocument || iframe.contentWindow?.document;
-    if (!doc) {
-      console.error('HeaderBannerAd iframe document unavailable');
+      // Use srcdoc to avoid accessing contentDocument (prevents cross-origin issues)
+      iframe.srcdoc = inner;
+      ref.current.appendChild(iframe);
+    } catch (err) {
+      console.error('HeaderBannerAd failed to create iframe safely', err);
       setFilled(false);
       return;
     }
-
-    doc.open();
-    doc.write(`<!DOCTYPE html><html><head><base target="_blank"></head><body style="margin:0;padding:0;overflow:hidden;">
-      <script>window.atOptions = { key: '4f22110b23539aa8545bdc4af62dbe47', format: 'iframe', height: 90, width: 728, params: {} };</script>
-      <script src="https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js"></script>
-    </body></html>`);
-    doc.close();
 
     return () => {
       iframe.removeEventListener('load', onLoad);

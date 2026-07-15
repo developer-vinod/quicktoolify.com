@@ -16,22 +16,26 @@ export default function StickyLeftAd() {
   useEffect(() => {
     if (!mounted || !ref.current) return;
 
-    if (!scriptInjected) {
-      scriptInjected = true;
-      const atOptions = {
-        key: AD_PLACEMENTS.stickySidebar.key,
-        format: AD_PLACEMENTS.stickySidebar.format,
-        height: AD_PLACEMENTS.stickySidebar.height,
-        width: AD_PLACEMENTS.stickySidebar.width,
-        params: {}
-      };
-      (window as any).atOptions = atOptions;
+    try {
+      if (!scriptInjected) {
+        scriptInjected = true;
+        const atOptions = {
+          key: AD_PLACEMENTS.stickySidebar.key,
+          format: AD_PLACEMENTS.stickySidebar.format,
+          height: AD_PLACEMENTS.stickySidebar.height,
+          width: AD_PLACEMENTS.stickySidebar.width,
+          params: {}
+        };
+        (window as any).atOptions = atOptions;
 
-      const s = document.createElement('script');
-      s.src = AD_PLACEMENTS.stickySidebar.script;
-      s.async = true;
-      s.referrerPolicy = 'no-referrer-when-downgrade';
-      document.body.appendChild(s);
+        const s = document.createElement('script');
+        s.src = AD_PLACEMENTS.stickySidebar.script;
+        s.async = true;
+        s.referrerPolicy = 'no-referrer-when-downgrade';
+        document.body.appendChild(s);
+      }
+    } catch (e) {
+      console.error('StickyLeftAd: failed to inject provider script', e);
     }
 
     const moveNodeIntoContainer = (node: HTMLElement) => {
@@ -72,8 +76,14 @@ export default function StickyLeftAd() {
     };
 
     const scanExisting = () => {
-      const nodes = Array.from(document.body.querySelectorAll<HTMLElement>('iframe[src*="verticallysaturate.com"], div[id^="adstera-"], .tad-wrap, .tad-container'));
-      nodes.forEach(moveNodeIntoContainer);
+      try {
+        const nodes = Array.from(document.body.querySelectorAll<HTMLElement>('iframe[src*="verticallysaturate.com"], div[id^="adstera-"], .tad-wrap, .tad-container'));
+        nodes.forEach((n) => {
+          try { moveNodeIntoContainer(n); } catch (e) { /* ignore individual node errors */ }
+        });
+      } catch (e) {
+        console.error('StickyLeftAd: scanExisting failed', e);
+      }
     };
 
     const observer = new MutationObserver((mutations) => {
