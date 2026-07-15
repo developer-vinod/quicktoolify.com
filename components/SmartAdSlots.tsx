@@ -161,3 +161,56 @@ export function SmartVignette({ label = '', className = '' }: { label?: string; 
 
 export { HilltopBannerResponsive as SmartAdSlot };
 export default HilltopBannerResponsive;
+
+/**
+ * Adstera / third-party iframe ad (160x600)
+ * Injects the inline `atOptions` then loads the external invoke script.
+ */
+import { ADSTERA } from '@/lib/hilltopZones';
+
+export function Adstera160x600({ label = '', className = '' }: { label?: string; className?: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => { setMounted(true); }, []);
+
+  useEffect(() => {
+    if (!mounted || typeof window === 'undefined' || !containerRef.current) return;
+
+    // Avoid duplicate external script
+    if (document.querySelector(`script[src="${ADSTERA.scriptSrc}"]`)) return;
+
+    // Inline atOptions setup
+    const inline = document.createElement('script');
+    inline.type = 'text/javascript';
+    inline.text = `atOptions = { key: '${ADSTERA.key}', format: '${ADSTERA.format}', height: ${ADSTERA.height}, width: ${ADSTERA.width}, params: {} };`;
+    containerRef.current.appendChild(inline);
+
+    // External invoke script
+    const ext = document.createElement('script');
+    ext.src = ADSTERA.scriptSrc;
+    ext.async = true;
+    ext.referrerPolicy = 'no-referrer-when-downgrade';
+    containerRef.current.appendChild(ext);
+
+    return () => {
+      try { if (inline.parentNode) inline.parentNode.removeChild(inline); } catch (e) {}
+      try { if (ext.parentNode) ext.parentNode.removeChild(ext); } catch (e) {}
+    };
+  }, [mounted]);
+
+  if (!mounted) return null;
+  return (
+    <div
+      ref={containerRef}
+      id={`adstera-160x600-${label || 'default'}`}
+      className={className}
+      style={{ width: `${ADSTERA.width}px`, height: `${ADSTERA.height}px`, minHeight: '100px' }}
+    />
+  );
+}
+
+// wire Smart160x600 to the new Adstera slot by default
+export function Smart160x600({ label = '', className = '' }: { label?: string; className?: string }) {
+  return <Adstera160x600 label={label} className={className} />;
+}

@@ -16,3 +16,12 @@ export const HILLTOP_ZONES = {
 };
 
 export default HILLTOP_ZONES;
+
+// Example Adstera/third-party snippet configuration
+export const ADSTERA = {
+  key: 'a3ca3f48e5849a4068fb64286f5619be',
+  format: 'iframe',
+  width: 160,
+  height: 600,
+  scriptSrc: 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js'
+};
