@@ -4,6 +4,7 @@ import Script from 'next/script';
 import ConditionalLayout from '@/components/ConditionalLayout';
 import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
+import HILLTOP_ZONES from '@/lib/hilltopZones';
 
 const SITE = 'https://www.quicktoolify.com';
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE || process.env.GOOGLE_SITE_VERIFICATION;
@@ -303,13 +304,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />
 
-        {/* ── Monetag Multitag — inline bootstrap (required for installation verification) ── */}
-        {/* Step 1: inline self-invoking loader (must be in <head>) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(d,z,s){s.src='https://'+d+'/401/'+z;try{(document.body||document.documentElement).appendChild(s)}catch(e){}})('quge5.com',257119,document.createElement('script'))`,
-          }}
-        />
+        {/* Monetag Multitag loader removed — using HilltopAds zone scripts below */}
       </head>
       <body>
         <Analytics />
@@ -319,50 +314,50 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* ── HilltopAds: Popunder Zone #7221197 — fires globally on all pages ── */}
         <Script id="hilltopads-popunder" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
-(function(cwg){
-  var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
-  s.settings=cwg||{};
-  s.src="//physicaldad.com/cRD.9s6QbK2h5wl-SDWFQM9jNOzNIky/M_TjEf5PNkyN0X3DMyjVIIx/MajGA/xE";
-  s.async=true;
-  s.referrerPolicy='no-referrer-when-downgrade';
-  l.parentNode.insertBefore(s,l);
-})({})
+      (function(cwg){
+        var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+        s.settings=cwg||{};
+        s.src="${HILLTOP_ZONES.popunderSrc}";
+        s.async=true;
+        s.referrerPolicy='no-referrer-when-downgrade';
+        l.parentNode.insertBefore(s,l);
+      })({})
         `}} />
 
         {/* ── HilltopAds: In-Page Push Zone #6380876 ── */}
         <Script id="hilltopads-inpagepush" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
-(function(voldlj){
-  var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
-  s.settings=voldlj||{};
-  s.src="//untimely-hello.com/b.X-V/szdBG/1D0GYRWIcb/Ce/mE9/urZMU/1-kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmwv";
-  s.async=true;
-  s.referrerPolicy='no-referrer-when-downgrade';
-  l.parentNode.insertBefore(s,l);
-})({})
+      (function(voldlj){
+        var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+        s.settings=voldlj||{};
+        s.src="${HILLTOP_ZONES.inpagePushSrc}";
+        s.async=true;
+        s.referrerPolicy='no-referrer-when-downgrade';
+        l.parentNode.insertBefore(s,l);
+      })({})
         `}} />
 
         {/* ── HilltopAds: Banner Zone #7221221 ── */}
         <Script id="hilltopads-banner7221221" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
-(function(voldlj){
-  var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
-  s.settings=voldlj||{};
-  s.src="//untimely-hello.com/bPX.VLs/dIGwln0iYKW/cv/geEm/9/u/Z-U/l/k/PGTTtcEyQMbj/ETyPMsjrE/tVNGzMiXyWMrTmIOywNZQu";
-  s.async=true;
-  s.referrerPolicy='no-referrer-when-downgrade';
-  l.parentNode.insertBefore(s,l);
-})({})
+      (function(voldlj){
+        var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+        s.settings=voldlj||{};
+        s.src="${HILLTOP_ZONES.banner7221221Src}";
+        s.async=true;
+        s.referrerPolicy='no-referrer-when-downgrade';
+        l.parentNode.insertBefore(s,l);
+      })({})
         `}} />
 
         {/* ── HilltopAds: MultiTag Banner #6378986 — responsive display ── */}
         <Script id="hilltopads-banner2" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
-(function(ivarqh){
-  var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
-  s.settings=ivarqh||{};
-  s.src="//untimely-hello.com/bbX.V/s/ddGClHgYOWPch/veEm/9/uQZBUwlHkuPITOYozwNUzwgM5/OkDpYRtwN/jfMH3-0/Dxkq4NNSwa";
-  s.async=true;
-  s.referrerPolicy='no-referrer-when-downgrade';
-  l.parentNode.insertBefore(s,l);
-})({})
+      (function(ivarqh){
+        var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
+        s.settings=ivarqh||{};
+        s.src="${HILLTOP_ZONES.bannerMultiSrc}";
+        s.async=true;
+        s.referrerPolicy='no-referrer-when-downgrade';
+        l.parentNode.insertBefore(s,l);
+      })({})
         `}} />
       </body>
     </html>

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import HILLTOP_ZONES from '@/lib/hilltopZones';
 
 function injectHilltopScript(scriptSrc: string, containerRef: React.RefObject<HTMLDivElement>) {
   if (typeof window === 'undefined' || !containerRef.current) return;
@@ -32,10 +33,7 @@ export function HilltopBannerResponsive({ label = '', className = '' }: { label?
 
   useEffect(() => {
     if (mounted) {
-      injectHilltopScript(
-        '//untimely-hello.com/bbX.V/s/ddGClHgYOWPch/veEm/9/uQZBUwlHkuPITOYozwNUzwgM5/OkDpYRtwN/jfMH3-0/Dxkq4NNSwa',
-        containerRef
-      );
+      injectHilltopScript(HILLTOP_ZONES.bannerMultiSrc, containerRef);
     }
   }, [mounted]);
 
@@ -70,10 +68,7 @@ export function HilltopBannerBetweenSections({ label = '', className = '' }: { l
 
   useEffect(() => {
     if (mounted) {
-      injectHilltopScript(
-        '//untimely-hello.com/b.X-V/szdBG/1D0GYRWIcb/Ce/mE9/urZMU/1-kcPnTiYpzkODDAg4uNbGYstpNDjkMU4SMgD/g/3HNmwv',
-        containerRef
-      );
+      injectHilltopScript(HILLTOP_ZONES.inpagePushSrc, containerRef);
     }
   }, [mounted]);
 
@@ -108,10 +103,7 @@ export function HilltopBanner7221221({ label = '', className = '' }: { label?: s
 
   useEffect(() => {
     if (mounted) {
-      injectHilltopScript(
-        '//untimely-hello.com/bPX.VLs/dIGwln0iYKW/cv/geEm/9/u/Z-U/l/k/PGTTtcEyQMbj/ETyPMsjrE/tVNGzMiXyWMrTmIOywNZQu',
-        containerRef
-      );
+      injectHilltopScript(HILLTOP_ZONES.banner7221221Src, containerRef);
     }
   }, [mounted]);
 

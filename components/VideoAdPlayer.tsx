@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import HILLTOP_ZONES from '@/lib/hilltopZones';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // VideoAdPlayer — Floating VAST 3.0 Video Ad
@@ -14,7 +15,7 @@ import { useEffect, useRef, useState } from 'react';
 //   • Mobile friendly — smaller size on mobile
 // ─────────────────────────────────────────────────────────────────────────────
 
-const VAST_URL = 'https://physicaldad.com/d.m/FGzwd-G/NMvHZYGBUw/ne-mL9IueZWUdlqkwPzTZcGyEM/j/IZyvOvTxcKt-NKz/IwyxMHj/M/w/M/Qh';
+const VAST_URL = HILLTOP_ZONES.vastUrl;
 const SKIP_AFTER_SECONDS = 5;
 const REOPEN_DELAY_MS = 60 * 1000; // 60 seconds
 
@@ -223,7 +224,7 @@ function DirectVideoFallback() {
     const l = d.scripts[d.scripts.length - 1];
     s.async = true;
     (s as any).referrerPolicy = 'no-referrer-when-downgrade';
-    s.src = '//untimely-hello.com/b.XMV/s/dtG/lu0GY/Wxcm/heEm/9/uMZrUQlhkuPNTJYSzaN/zygz5aOJTwYNtbNsjTMv3sOLDEk_5gNnwk';
+    s.src = HILLTOP_ZONES.videoDirectSrc;
     if (l && l.parentNode) {
       l.parentNode.insertBefore(s, l);
     } else {
