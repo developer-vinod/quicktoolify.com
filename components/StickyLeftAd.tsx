@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { ADSTERA } from '@/lib/hilltopZones';
 
 let scriptInjected = false;
 
@@ -18,16 +19,16 @@ export default function StickyLeftAd() {
     if (!scriptInjected) {
       scriptInjected = true;
       const atOptions = {
-        key: 'a3ca3f48e5849aa8545bdc4af62dbe47',
-        format: 'iframe',
-        height: 600,
-        width: 160,
+        key: ADSTERA.key,
+        format: ADSTERA.format,
+        height: ADSTERA.height,
+        width: ADSTERA.width,
         params: {}
       };
       (window as any).atOptions = atOptions;
 
       const s = document.createElement('script');
-      s.src = 'https://verticallysaturate.com/a3ca3f48e5849aa8545bdc4af62dbe47/invoke.js';
+      s.src = ADSTERA.scriptSrc;
       s.async = true;
       document.body.appendChild(s);
     }
