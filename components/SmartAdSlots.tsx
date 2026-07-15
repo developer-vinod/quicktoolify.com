@@ -166,7 +166,7 @@ export default HilltopBannerResponsive;
  * Adstera / third-party iframe ad (160x600)
  * Injects the inline `atOptions` then loads the external invoke script.
  */
-import { ADSTERA } from '@/lib/hilltopZones';
+import { AD_PLACEMENTS } from '@/lib/hilltopZones';
 
 export function Adstera160x600({ label = '', className = '' }: { label?: string; className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -178,17 +178,17 @@ export function Adstera160x600({ label = '', className = '' }: { label?: string;
     if (!mounted || typeof window === 'undefined' || !containerRef.current) return;
 
     // Avoid duplicate external script
-    if (document.querySelector(`script[src="${ADSTERA.scriptSrc}"]`)) return;
+    if (document.querySelector(`script[src="${AD_PLACEMENTS.stickySidebar.script}"]`)) return;
 
-    // Inline atOptions setup
+    // Inline atOptions setup (use stickySidebar placement by default)
     const inline = document.createElement('script');
     inline.type = 'text/javascript';
-    inline.text = `atOptions = { key: '${ADSTERA.key}', format: '${ADSTERA.format}', height: ${ADSTERA.height}, width: ${ADSTERA.width}, params: {} };`;
+    inline.text = `atOptions = { key: '${AD_PLACEMENTS.stickySidebar.key}', format: '${AD_PLACEMENTS.stickySidebar.format}', height: ${AD_PLACEMENTS.stickySidebar.height}, width: ${AD_PLACEMENTS.stickySidebar.width}, params: {} };`;
     containerRef.current.appendChild(inline);
 
     // External invoke script
     const ext = document.createElement('script');
-    ext.src = ADSTERA.scriptSrc;
+    ext.src = AD_PLACEMENTS.stickySidebar.script;
     ext.async = true;
     ext.referrerPolicy = 'no-referrer-when-downgrade';
     containerRef.current.appendChild(ext);

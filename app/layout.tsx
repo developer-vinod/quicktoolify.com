@@ -320,7 +320,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         s.src="${HILLTOP_ZONES.popunderSrc}";
         s.async=true;
         s.referrerPolicy='no-referrer-when-downgrade';
-        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${ADSTERA.scriptSrc}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
+        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${AD_PLACEMENTS.stickySidebar.script}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
         l.parentNode.insertBefore(s,l);
       })({})
         `}} />
@@ -333,7 +333,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         s.src="${HILLTOP_ZONES.inpagePushSrc}";
         s.async=true;
         s.referrerPolicy='no-referrer-when-downgrade';
-        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${ADSTERA.scriptSrc}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
+        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${AD_PLACEMENTS.stickySidebar.script}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
         l.parentNode.insertBefore(s,l);
       })({})
         `}} />
@@ -346,7 +346,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         s.src="${HILLTOP_ZONES.banner7221221Src}";
         s.async=true;
         s.referrerPolicy='no-referrer-when-downgrade';
-        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${ADSTERA.scriptSrc}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
+        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${AD_PLACEMENTS.stickySidebar.script}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
         l.parentNode.insertBefore(s,l);
       })({})
         `}} />
@@ -359,7 +359,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         s.src="${HILLTOP_ZONES.bannerMultiSrc}";
         s.async=true;
         s.referrerPolicy='no-referrer-when-downgrade';
-        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${ADSTERA.scriptSrc}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
+        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${AD_PLACEMENTS.stickySidebar.script}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
         l.parentNode.insertBefore(s,l);
       })({})
         `}} />
