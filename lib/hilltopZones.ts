@@ -18,10 +18,46 @@ export const HILLTOP_ZONES = {
 export default HILLTOP_ZONES;
 
 // Example Adstera/third-party snippet configuration
-export const ADSTERA = {
-  key: 'a3ca3f48e5849a4068fb64286f5619be',
-  format: 'iframe',
-  width: 160,
-  height: 600,
-  scriptSrc: 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js'
+// Centralized ad placements (Adstera / Monetag / other snippets)
+export const AD_PLACEMENTS = {
+  socialBar: {
+    // Social Bar (floating)
+    inline: "",
+    script: 'https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js'
+  },
+  vignette: {
+    // Vignette Banner — provided snippet creates and appends script
+    inline: "(function(s){s.dataset.zone='9221950',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))"
+  },
+  inpagePush: {
+    inline: "(function(s){s.dataset.zone='9221959',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))"
+  },
+  nativeBanner: {
+    script: 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js',
+    containerId: 'container-62a04801372140a106e46c78da1dbbcd'
+  },
+  bannerDesktop: {
+    key: '4f22110b23539aa8545bdc4af62dbe47',
+    format: 'iframe',
+    width: 728,
+    height: 90,
+    script: 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js'
+  },
+  bannerMobile: {
+    key: 'c58ef0fd279e9400f9a596e69bc83225',
+    format: 'iframe',
+    width: 320,
+    height: 50,
+    script: 'https://verticallysaturate.com/c58ef0fd279e9400f9a596e69bc83225/invoke.js'
+  },
+  stickySidebar: {
+    key: 'a3ca3f48e5849a4068fb64286f5619be',
+    format: 'iframe',
+    width: 160,
+    height: 600,
+    script: 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js'
+  },
+  onclickPopunder: {
+    script: 'https://verticallysaturate.com/1c/0a/bd/1c0abda07f934dd231e21613cdbe9113.js'
+  }
 };

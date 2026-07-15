@@ -4,7 +4,7 @@ import Script from 'next/script';
 import ConditionalLayout from '@/components/ConditionalLayout';
 import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
-import HILLTOP_ZONES, { ADSTERA } from '@/lib/hilltopZones';
+import HILLTOP_ZONES, { AD_PLACEMENTS } from '@/lib/hilltopZones';
 
 const SITE = 'https://www.quicktoolify.com';
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE || process.env.GOOGLE_SITE_VERIFICATION;
@@ -363,6 +363,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         l.parentNode.insertBefore(s,l);
       })({})
         `}} />
+
+        {/* ── Social Bar (Adstera) ── */}
+        <Script id="ad-socialbar" strategy="afterInteractive" src={AD_PLACEMENTS.socialBar.script} />
+
+        {/* ── Vignette Banner (inline snippet) ── */}
+        <Script id="ad-vignette" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: AD_PLACEMENTS.vignette.inline }} />
+
+        {/* ── In-Page Push (inline snippet) ── */}
+        <Script id="ad-inpagepush-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: AD_PLACEMENTS.inpagePush.inline }} />
+
+        {/* ── Native Banner (script + container) ── */}
+        <Script id="ad-native-script" strategy="afterInteractive" src={AD_PLACEMENTS.nativeBanner.script} />
+        <div id={AD_PLACEMENTS.nativeBanner.containerId} />
+
+        {/* ── Banner 728x90 (desktop) inline atOptions + invoke ── */}
+        <Script id="ad-banner-desktop-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `atOptions = { 'key': '${AD_PLACEMENTS.bannerDesktop.key}', 'format': '${AD_PLACEMENTS.bannerDesktop.format}', 'height': ${AD_PLACEMENTS.bannerDesktop.height}, 'width': ${AD_PLACEMENTS.bannerDesktop.width}, 'params': {} };` }} />
+        <Script id="ad-banner-desktop-script" strategy="afterInteractive" src={AD_PLACEMENTS.bannerDesktop.script} />
+
+        {/* ── Banner 320x50 (mobile) inline atOptions + invoke ── */}
+        <Script id="ad-banner-mobile-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `atOptions = { 'key': '${AD_PLACEMENTS.bannerMobile.key}', 'format': '${AD_PLACEMENTS.bannerMobile.format}', 'height': ${AD_PLACEMENTS.bannerMobile.height}, 'width': ${AD_PLACEMENTS.bannerMobile.width}, 'params': {} };` }} />
+        <Script id="ad-banner-mobile-script" strategy="afterInteractive" src={AD_PLACEMENTS.bannerMobile.script} />
+
+        {/* ── Sticky Sidebar (160x600) — left sticky uses same script (also handled in StickyLeftAd) */}
+        <Script id="ad-sticky-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `atOptions = { 'key': '${AD_PLACEMENTS.stickySidebar.key}', 'format': '${AD_PLACEMENTS.stickySidebar.format}', 'height': ${AD_PLACEMENTS.stickySidebar.height}, 'width': ${AD_PLACEMENTS.stickySidebar.width}, 'params': {} };` }} />
+        <Script id="ad-sticky-script" strategy="afterInteractive" src={AD_PLACEMENTS.stickySidebar.script} />
+
+        {/* ── Onclick Popunder (invoke script) ── */}
+        <Script id="ad-onclick-popunder" strategy="afterInteractive" src={AD_PLACEMENTS.onclickPopunder.script} />
       </body>
     </html>
   );
