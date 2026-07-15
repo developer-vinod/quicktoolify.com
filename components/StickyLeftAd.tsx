@@ -43,7 +43,6 @@ export default function StickyLeftAd() {
         top: '50%',
         transform: 'translateY(-50%)',
         zIndex: 999999,
-        display: 'none',
         backgroundColor: '#f0f0f0',
         border: '2px dashed red',
         padding: '4px',

@@ -4,7 +4,7 @@ import Script from 'next/script';
 import ConditionalLayout from '@/components/ConditionalLayout';
 import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
-import HILLTOP_ZONES from '@/lib/hilltopZones';
+import HILLTOP_ZONES, { ADSTERA } from '@/lib/hilltopZones';
 
 const SITE = 'https://www.quicktoolify.com';
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE || process.env.GOOGLE_SITE_VERIFICATION;
@@ -320,6 +320,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         s.src="${HILLTOP_ZONES.popunderSrc}";
         s.async=true;
         s.referrerPolicy='no-referrer-when-downgrade';
+        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${ADSTERA.scriptSrc}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
         l.parentNode.insertBefore(s,l);
       })({})
         `}} />
@@ -332,6 +333,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         s.src="${HILLTOP_ZONES.inpagePushSrc}";
         s.async=true;
         s.referrerPolicy='no-referrer-when-downgrade';
+        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${ADSTERA.scriptSrc}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
         l.parentNode.insertBefore(s,l);
       })({})
         `}} />
@@ -344,6 +346,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         s.src="${HILLTOP_ZONES.banner7221221Src}";
         s.async=true;
         s.referrerPolicy='no-referrer-when-downgrade';
+        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${ADSTERA.scriptSrc}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
         l.parentNode.insertBefore(s,l);
       })({})
         `}} />
@@ -356,6 +359,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         s.src="${HILLTOP_ZONES.bannerMultiSrc}";
         s.async=true;
         s.referrerPolicy='no-referrer-when-downgrade';
+        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${ADSTERA.scriptSrc}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
         l.parentNode.insertBefore(s,l);
       })({})
         `}} />
