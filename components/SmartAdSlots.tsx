@@ -205,7 +205,7 @@ export function Adstera160x600({ label = '', className = '' }: { label?: string;
       ref={containerRef}
       id={`adstera-160x600-${label || 'default'}`}
       className={className}
-      style={{ width: `${ADSTERA.width}px`, height: `${ADSTERA.height}px`, minHeight: '100px' }}
+      style={{ width: `${AD_PLACEMENTS.stickySidebar.width}px`, height: `${AD_PLACEMENTS.stickySidebar.height}px`, minHeight: '100px' }}
     />
   );
 }

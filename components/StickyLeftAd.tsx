@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ADSTERA } from '@/lib/hilltopZones';
+import { AD_PLACEMENTS } from '@/lib/hilltopZones';
 
 let scriptInjected = false;
 
@@ -19,16 +19,16 @@ export default function StickyLeftAd() {
     if (!scriptInjected) {
       scriptInjected = true;
       const atOptions = {
-        key: ADSTERA.key,
-        format: ADSTERA.format,
-        height: ADSTERA.height,
-        width: ADSTERA.width,
+        key: AD_PLACEMENTS.stickySidebar.key,
+        format: AD_PLACEMENTS.stickySidebar.format,
+        height: AD_PLACEMENTS.stickySidebar.height,
+        width: AD_PLACEMENTS.stickySidebar.width,
         params: {}
       };
       (window as any).atOptions = atOptions;
 
       const s = document.createElement('script');
-      s.src = ADSTERA.scriptSrc;
+      s.src = AD_PLACEMENTS.stickySidebar.script;
       s.async = true;
       document.body.appendChild(s);
     }
