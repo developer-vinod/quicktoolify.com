@@ -375,14 +375,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* ── Native Banner moved into Footer (rendered above the footer) ── */}
 
-        {/* ── Banner 728x90 (desktop) inline atOptions + invoke ── */}
-        <Script id="ad-banner-desktop-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `atOptions = { 'key': '${AD_PLACEMENTS.bannerDesktop.key}', 'format': '${AD_PLACEMENTS.bannerDesktop.format}', 'height': ${AD_PLACEMENTS.bannerDesktop.height}, 'width': ${AD_PLACEMENTS.bannerDesktop.width}, 'params': {} };` }} />
-        <Script id="ad-banner-desktop-script" strategy="afterInteractive" src={AD_PLACEMENTS.bannerDesktop.script} />
-
-        {/* ── Banner 320x50 (mobile) inline atOptions + invoke ── */}
-        <Script id="ad-banner-mobile-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `atOptions = { 'key': '${AD_PLACEMENTS.bannerMobile.key}', 'format': '${AD_PLACEMENTS.bannerMobile.format}', 'height': ${AD_PLACEMENTS.bannerMobile.height}, 'width': ${AD_PLACEMENTS.bannerMobile.width}, 'params': {} };` }} />
-        <Script id="ad-banner-mobile-script" strategy="afterInteractive" src={AD_PLACEMENTS.bannerMobile.script} />
-
         {/* ── Sticky Sidebar: handled by `StickyLeftAd` component to ensure overlay placement */}
 
         {/* ── Onclick Popunder (invoke script) ── */}
