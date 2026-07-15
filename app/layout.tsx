@@ -373,9 +373,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* ── In-Page Push (inline snippet) ── */}
         <Script id="ad-inpagepush-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: AD_PLACEMENTS.inpagePush.inline }} />
 
-        {/* ── Native Banner (script + container) ── */}
-        <Script id="ad-native-script" strategy="afterInteractive" src={AD_PLACEMENTS.nativeBanner.script} />
-        <div id={AD_PLACEMENTS.nativeBanner.containerId} />
+        {/* ── Native Banner moved into Footer (rendered above the footer) ── */}
 
         {/* ── Banner 728x90 (desktop) inline atOptions + invoke ── */}
         <Script id="ad-banner-desktop-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `atOptions = { 'key': '${AD_PLACEMENTS.bannerDesktop.key}', 'format': '${AD_PLACEMENTS.bannerDesktop.format}', 'height': ${AD_PLACEMENTS.bannerDesktop.height}, 'width': ${AD_PLACEMENTS.bannerDesktop.width}, 'params': {} };` }} />

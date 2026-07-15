@@ -30,6 +30,7 @@ export default function StickyLeftAd() {
       const s = document.createElement('script');
       s.src = AD_PLACEMENTS.stickySidebar.script;
       s.async = true;
+      s.referrerPolicy = 'no-referrer-when-downgrade';
       document.body.appendChild(s);
     }
   }, [mounted]);
@@ -43,14 +44,15 @@ export default function StickyLeftAd() {
         left: '8px',
         top: '50%',
         transform: 'translateY(-50%)',
-        zIndex: 999999,
-        backgroundColor: '#f0f0f0',
-        border: '2px dashed red',
+        zIndex: 2147483647,
+        backgroundColor: 'transparent',
         padding: '4px',
+        pointerEvents: 'auto',
+        display: 'block',
       }}
-      className="xl:block"
+      className="lg:block"
     >
-      <div ref={ref} style={{ width: '160px', height: '600px' }} />
+      <div ref={ref} style={{ width: `${AD_PLACEMENTS.stickySidebar.width}px`, height: `${AD_PLACEMENTS.stickySidebar.height}px` }} />
     </div>,
     document.body
   );

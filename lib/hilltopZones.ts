@@ -54,7 +54,7 @@ export const AD_PLACEMENTS = {
     key: 'a3ca3f48e5849a4068fb64286f5619be',
     format: 'iframe',
     width: 160,
-    height: 600,
+    height: 300,
     script: 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js'
   },
   onclickPopunder: {

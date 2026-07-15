@@ -1,9 +1,48 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { AD_PLACEMENTS } from '@/lib/hilltopZones';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
+
+  useEffect(() => {
+    // Inject native banner script and ensure container exists above footer
+    try {
+      const id = AD_PLACEMENTS.nativeBanner.containerId;
+      if (!document.getElementById(id)) {
+        const wrapper = document.createElement('div');
+        wrapper.id = id + '-wrapper';
+        wrapper.style.width = '100%';
+        wrapper.style.display = 'flex';
+        wrapper.style.justifyContent = 'center';
+        wrapper.style.margin = '0.8rem 0';
+        const container = document.createElement('div');
+        container.id = id;
+        wrapper.appendChild(container);
+        // Insert wrapper just before the footer element
+        const footerEl = document.querySelector('.footer-main');
+        if (footerEl && footerEl.parentNode) {
+          footerEl.parentNode.insertBefore(wrapper, footerEl);
+        }
+      }
+
+      // Inject script if not present
+      if (AD_PLACEMENTS.nativeBanner && AD_PLACEMENTS.nativeBanner.script) {
+        const existing = document.querySelector('script[data-native-banner]');
+        if (!existing) {
+          const s = document.createElement('script');
+          s.src = AD_PLACEMENTS.nativeBanner.script;
+          s.async = true;
+          s.setAttribute('data-native-banner', '1');
+          s.referrerPolicy = 'no-referrer-when-downgrade';
+          document.body.appendChild(s);
+        }
+      }
+    } catch (e) {
+      // silently fail; ad scripts are best-effort
+    }
+  }, []);
 
   return (
     <>
