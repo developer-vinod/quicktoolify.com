@@ -33,6 +33,47 @@ export default function StickyLeftAd() {
       s.referrerPolicy = 'no-referrer-when-downgrade';
       document.body.appendChild(s);
     }
+
+    // Observe the DOM for provider-inserted ad wrappers / iframes and move them
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        for (const node of Array.from(m.addedNodes)) {
+          try {
+            if (!(node instanceof HTMLElement)) continue;
+
+            // direct iframe (provider script may create an iframe)
+            if (node.tagName === 'IFRAME' && node.src && node.src.includes('verticallysaturate.com')) {
+              // move iframe into our container
+              ref.current!.appendChild(node);
+              node.style.width = AD_PLACEMENTS.stickySidebar.width + 'px';
+              node.style.height = AD_PLACEMENTS.stickySidebar.height + 'px';
+              node.style.position = 'relative';
+              continue;
+            }
+
+            // provider wrappers which may contain the iframe
+            if (node.querySelector) {
+              const childIframe = node.querySelector('iframe[src*="verticallysaturate.com"]') as HTMLIFrameElement | null;
+              if (childIframe) {
+                ref.current!.appendChild(node);
+                node.style.width = AD_PLACEMENTS.stickySidebar.width + 'px';
+                node.style.height = AD_PLACEMENTS.stickySidebar.height + 'px';
+                node.style.position = 'relative';
+                continue;
+              }
+            }
+          } catch (e) {
+            // ignore
+          }
+        }
+      }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+    };
   }, [mounted]);
 
   if (!mounted) return null;
