@@ -154,7 +154,7 @@ export function Smart320x50({ label = '', className = '' }: { label?: string; cl
 export function Smart250x300({ label = '', className = '' }: { label?: string; className?: string }) {
   return <HilltopBannerResponsive label={label} className={className} />;
 }
-export function Smart160x600({ label = '', className = '' }: { label?: string; className?: string }) { return null; }
+// `Smart160x600` implemented below to render Adstera slot
 export function SmartSocialBar({ label = '', className = '' }: { label?: string; className?: string }) { return null; }
 export function SmartInPagePush({ label = '', className = '' }: { label?: string; className?: string }) { return null; }
 export function SmartVignette({ label = '', className = '' }: { label?: string; className?: string }) { return null; }
