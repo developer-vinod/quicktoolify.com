@@ -9,9 +9,15 @@ export default function HeaderBannerAd() {
     if (!ref.current) return;
     console.debug('HeaderBannerAd mounting');
 
+    let iframe: HTMLIFrameElement | null = null;
+    const onLoad = () => {
+      console.debug('HeaderBannerAd iframe loaded');
+      setFilled(true);
+    };
+
     try {
       ref.current.innerHTML = '';
-      const iframe = document.createElement('iframe');
+      iframe = document.createElement('iframe');
       iframe.width = '728';
       iframe.height = '90';
       iframe.frameBorder = '0';
@@ -23,10 +29,6 @@ export default function HeaderBannerAd() {
       iframe.sandbox.add('allow-scripts');
       iframe.dataset.ad = 'header-728x90-iframe';
 
-      const onLoad = () => {
-        console.debug('HeaderBannerAd iframe loaded');
-        setFilled(true);
-      };
       iframe.addEventListener('load', onLoad);
 
       const inner = `<!DOCTYPE html><html><head><base target="_blank"></head><body style="margin:0;padding:0;overflow:hidden;">
@@ -48,7 +50,7 @@ export default function HeaderBannerAd() {
     };
   }, []);
 
-  return (
+    return (
     <div style={{
       display: 'flex',
       justifyContent: 'center',
@@ -68,3 +70,4 @@ export default function HeaderBannerAd() {
     </div>
   );
 }
+
