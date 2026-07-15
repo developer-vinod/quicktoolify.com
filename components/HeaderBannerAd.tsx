@@ -8,31 +8,45 @@ export default function HeaderBannerAd() {
   useEffect(() => {
     if (!ref.current) return;
     console.debug('HeaderBannerAd mounting');
-    (window as any).atOptions = {
-      key: '4f22110b23539aa8545bdc4af62dbe47',
-      format: 'iframe',
-      height: 90,
-      width: 728,
-      params: {},
-    };
-    ref.current.innerHTML = '';
 
-    const s = document.createElement('script');
-    s.type = 'text/javascript';
-    s.async = true;
-    s.referrerPolicy = 'no-referrer-when-downgrade';
-    s.dataset.ad = 'header-728x90';
-    s.src = 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
-    s.onload = () => {
-      console.debug('HeaderBannerAd script loaded');
+    ref.current.innerHTML = '';
+    const iframe = document.createElement('iframe');
+    iframe.width = '728';
+    iframe.height = '90';
+    iframe.frameBorder = '0';
+    iframe.scrolling = 'no';
+    iframe.style.border = '0';
+    iframe.style.overflow = 'hidden';
+    iframe.style.maxWidth = '100%';
+    iframe.sandbox.add('allow-scripts');
+    iframe.sandbox.add('allow-same-origin');
+    iframe.dataset.ad = 'header-728x90-iframe';
+
+    const onLoad = () => {
+      console.debug('HeaderBannerAd iframe loaded');
       setFilled(true);
     };
-    s.onerror = () => {
-      console.error('HeaderBannerAd failed to load:', s.src);
-      setFilled(false);
-    };
+    iframe.addEventListener('load', onLoad);
 
-    ref.current.appendChild(s);
+    ref.current.appendChild(iframe);
+
+    const doc = iframe.contentDocument || iframe.contentWindow?.document;
+    if (!doc) {
+      console.error('HeaderBannerAd iframe document unavailable');
+      setFilled(false);
+      return;
+    }
+
+    doc.open();
+    doc.write(`<!DOCTYPE html><html><head><base target="_blank"></head><body style="margin:0;padding:0;overflow:hidden;">
+      <script>window.atOptions = { key: '4f22110b23539aa8545bdc4af62dbe47', format: 'iframe', height: 90, width: 728, params: {} };</script>
+      <script src="https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js"></script>
+    </body></html>`);
+    doc.close();
+
+    return () => {
+      iframe.removeEventListener('load', onLoad);
+    };
   }, []);
 
   return (
