@@ -41,18 +41,20 @@ export default function StickyLeftAd() {
     <div
       style={{
         position: 'fixed',
-        left: '8px',
+        left: '12px',
         top: '50%',
+        bottom: 'auto',
         transform: 'translateY(-50%)',
         zIndex: 2147483647,
         backgroundColor: 'transparent',
         padding: '4px',
-        pointerEvents: 'auto',
+        pointerEvents: 'none',
         display: 'block',
+        willChange: 'transform',
       }}
       className="lg:block"
     >
-      <div ref={ref} style={{ width: `${AD_PLACEMENTS.stickySidebar.width}px`, height: `${AD_PLACEMENTS.stickySidebar.height}px` }} />
+      <div ref={ref} style={{ width: `${AD_PLACEMENTS.stickySidebar.width}px`, height: `${AD_PLACEMENTS.stickySidebar.height}px`, pointerEvents: 'auto' }} />
     </div>,
     document.body
   );
