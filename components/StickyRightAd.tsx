@@ -35,11 +35,11 @@ export default function StickyRightAd() {
       // ──────────────────────────────────────────────────────
       // Default ad code (replace with your own):
       const atOptions = {
-        key: 'a3ca3f48e5849a4068fb64286f5619be',
-        format: 'iframe',
-        height: 600,
-        width: 160,
-        params: {}
+         'key' : 'a3ca3f48e5849a4068fb64286f5619be',
+    'format' : 'iframe',
+    'height' : 600,
+    'width' : 160,
+    'params' : {}
       };
       (window as any).atOptions = atOptions;
 

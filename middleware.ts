@@ -9,6 +9,7 @@ import type { NextRequest } from 'next/server';
  * 4. Redirect .html URLs to non-.html
  * 5. Redirect non-/tools/ URLs to /tools/ if tool exists
  * 6. Redirect category URLs to /category/[slug]
+ * 7. Redirect old subdomains (tools., freetools., blog.) to www
  */
 
 // SEO Keyword-Rich URL Redirects (Phase 4: Alternate URLs → Canonical)
@@ -82,6 +83,59 @@ const SEO_REDIRECT_MAP: Record<string, string> = {
   'free-javascript-minifier': 'javascript-minifier',
   'js-compressor-tool': 'javascript-minifier',
   'minify-javascript-online': 'javascript-minifier',
+  // Additional GSC example redirects
+  'compress-image-1776255755631': 'image-compressor',
+  'how-to-calculate-emi': 'emi-calculator',
+  'fix-grammar-errors-online-free': 'grammar-checker',
+  'convert-image-formats-online-free': 'image-converter',
+  'free-language-translator-online': 'ai-translator',
+  'download-tools': 'youtube-downloader',
+  'compress-image-online-free': 'image-compressor',
+  'remove-background-online-free': 'image-background-remover',
+  'edit-video-online-no-watermark-free': 'video-trimmer',
+  'blog-outline-generator': 'ai-blog-outline-generator',
+  'bulk-image-resize': 'image-resizer',
+  'edit-pdf-online-free-no-signup': 'pdf-editor',
+  'broken-link-finder-online-free': 'link-extractor',
+  'crop-pdf-pages-online-free': 'pdf-page-remover',
+  'convert-gif-to-avif-online-free': 'gif-to-video',
+  'convert-fig-to-png-online-free': 'png-to-jpg',
+  'analyze-website-seo-score-free': 'seo-analyzer',
+  'translate-pdf-document-online-free': 'ai-translator',
+  'add-signature-to-pdf': 'pdf-signer',
+  'mp4-to-avi-converter': 'video-converter',
+  'png-to-avif-converter': 'image-converter',
+  'video-to-gif-converter': 'video-to-gif',
+  'youtube-downloader': 'youtube-downloader',
+  'add-audio-to-video': 'video-editor',
+  'convert-visio-to-powerpoint-online': 'file-converter',
+  'convert-pdf-to-jpg-online-free': 'pdf-to-jpg',
+  'extract-text-from-image-ocr-online': 'image-to-text',
+  'free-online-code-editor': 'code-editor',
+  'check-plagiarism-online-free-unlimited': 'plagiarism-checker',
+  'remove-unwanted-objects-from-photo': 'object-remover',
+  'convert-image-to-pdf-online-free': 'image-to-pdf',
+  'crop-video-online-free': 'video-cropper',
+  'html-validator-online-free': 'html-minifier',
+  'file-splitter': 'pdf-splitter',
+  'sign-pdf-online-free': 'pdf-signer',
+  'image-filters-effects-online-free': 'image-effects',
+  'pdf-password-protector': 'pdf-password-remover',
+  'css-minifier-online-free': 'css-minifier',
+  'change-audio-speed': 'pitch-shifter',
+  'text-to-json-converter': 'json-formatter',
+  'json-validator': 'json-formatter',
+  'audio-fade-in-out': 'audio-fade-effects',
+  'merge-videos-online-free': 'video-merger',
+  'resize-image-for-social-media': 'image-resizer',
+  'add-watermark-to-image-online-free': 'image-watermark',
+  'audio-effects': 'audio-effects',
+  'ai-resume-builder': 'resume-builder',
+  'speech-to-text': 'audio-to-text-converter',
+  'css-minifier': 'css-minifier',
+  'youtube-thumbnail-downloader': 'youtube-downloader',
+  'meta-tag-generator': 'meta-tag-analyzer',
+  'pdf-splitter': 'split-pdf',
 };
 
 // 301 Redirect Map for removed tools (Phase 1: 39 tools consolidated)
@@ -146,6 +200,7 @@ const CATEGORY_REDIRECT_MAP: Record<string, string> = {
   'calculator-tools': 'date-time-tools',
   'developer-tools': 'developer-tools',
   'text-tools': 'text-tools',
+  'blog': 'blog',
 };
 
 // Tools permanently removed (410 Gone)
@@ -270,7 +325,11 @@ export function middleware(request: NextRequest) {
     console.log(`[Incoming Request]: ${request.method} ${request.url} from ${request.headers.get('user-agent') || 'unknown'}`);
   }
 
-  if (host === 'quicktoolify.com') {
+  // 0. Handle old subdomains (tools., freetools., blog.) and non-www → www
+  const isOldSubdomain = host.startsWith('tools.') || host.startsWith('freetools.') || host.startsWith('blog.');
+  const isNonWWW = host === 'quicktoolify.com';
+  
+  if (isOldSubdomain || isNonWWW) {
     const canonicalUrl = request.nextUrl.clone();
     canonicalUrl.hostname = 'www.quicktoolify.com';
     canonicalUrl.protocol = 'https';
@@ -287,9 +346,21 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(newUrl, { status: 301 });
   }
 
-  // 2. Allow blog paths through — /blog and /blog/[slug] are valid pages
-  // NOTE: Old rule that redirected /blog/* to homepage has been removed.
-  // Blog pages are now properly served at /blog/[slug]
+  // 2. Handle old blog paths (e.g., /blog/compress-image-123 → /tools/image-compressor)
+  if (pathname.startsWith('/blog/')) {
+    const blogSlug = pathname.split('/')[2];
+    // Try to extract tool name or redirect to blog homepage
+    const redirectTarget = SEO_REDIRECT_MAP[blogSlug];
+    if (redirectTarget) {
+      const newUrl = new URL(
+        redirectTarget.startsWith('/') ? redirectTarget : `/tools/${redirectTarget}`,
+        request.url
+      );
+      newUrl.search = request.nextUrl.search;
+      return NextResponse.redirect(newUrl, { status: 301 });
+    }
+    // If no match, continue to let Next.js handle /blog/[slug]
+  }
 
   // 3. Handle category redirects (e.g., /image-tools → /category/image-tools)
   const categorySlug = pathname.split('/')[1];
