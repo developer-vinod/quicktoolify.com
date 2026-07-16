@@ -7,26 +7,28 @@ import { categories } from '../lib/categories';
 
 // ── Below-header ad bar — 728x90 leaderboard ────────────────────────────────
 function BelowHeaderAd() {
-  useEffect(() => {
-    if (document.getElementById('below-header-ad-loaded')) return;
-    const marker = document.createElement('span');
-    marker.id = 'below-header-ad-loaded';
-    document.body.appendChild(marker);
+  const ref = useRef<HTMLDivElement>(null);
 
-    // Desktop 728x90
-    const opts728 = document.createElement('script');
-    opts728.text = `atOptions={'key':'4f22110b23539aa8545bdc4af62dbe47','format':'iframe','height':90,'width':728,'params':{}};`;
-    const src728 = document.createElement('script');
-    src728.src = 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
-    src728.async = true;
-    src728.referrerPolicy = 'no-referrer-when-downgrade';
-    const d = document.getElementById('below-header-ad-desktop');
-    if (d) { d.appendChild(opts728); d.appendChild(src728); }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || el.dataset.injected) return;
+    el.dataset.injected = '1';
+    const timer = setTimeout(() => {
+      const opts = document.createElement('script');
+      opts.text = `atOptions={'key':'4f22110b23539aa8545bdc4af62dbe47','format':'iframe','height':90,'width':728,'params':{}};`;
+      const src = document.createElement('script');
+      src.src = 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
+      src.async = true;
+      src.referrerPolicy = 'no-referrer-when-downgrade';
+      el.appendChild(opts);
+      el.appendChild(src);
+    }, 200);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
     <div style={{ width: '100%', background: '#f8f9fa', display: 'flex', justifyContent: 'center', padding: '4px 0', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
-      <div id="below-header-ad-desktop" style={{ width: '728px', maxWidth: '100%', minHeight: '90px' }} />
+      <div ref={ref} style={{ width: '728px', maxWidth: '100%', minHeight: '90px' }} />
     </div>
   );
 }
