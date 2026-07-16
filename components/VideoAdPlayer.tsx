@@ -13,8 +13,7 @@ export default function VideoAdPlayer() {
     if (!mounted || injected) return;
     injected = true;
     try {
-      const s = document.createElement('script');
-      s.settings = {} as any;
+      const s = document.createElement('script') as any;
       s.src = '//untimely-hello.com/b-X.VRsqdRGOlR0/Y_WMcs/leLm/9/uoZmUkl/kjPwTjYgzKNKzwgS5WOfTwY/tNN/jAM/3GOwDok-5HNAwa';
       s.async = true;
       s.referrerPolicy = 'no-referrer-when-downgrade';
