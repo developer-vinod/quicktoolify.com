@@ -4,29 +4,29 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { categories } from '../lib/categories';
-import { HilltopBannerResponsive, HilltopBanner300 } from './SmartAdSlots';
 
-// ── Below-header ad bar — shown on all pages ────────────────────────────────
+// ── Below-header ad bar — 728x90 leaderboard ────────────────────────────────
 function BelowHeaderAd() {
+  useEffect(() => {
+    if (document.getElementById('below-header-ad-loaded')) return;
+    const marker = document.createElement('span');
+    marker.id = 'below-header-ad-loaded';
+    document.body.appendChild(marker);
+
+    // Desktop 728x90
+    const opts728 = document.createElement('script');
+    opts728.text = `atOptions={'key':'4f22110b23539aa8545bdc4af62dbe47','format':'iframe','height':90,'width':728,'params':{}};`;
+    const src728 = document.createElement('script');
+    src728.src = 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
+    src728.async = true;
+    src728.referrerPolicy = 'no-referrer-when-downgrade';
+    const d = document.getElementById('below-header-ad-desktop');
+    if (d) { d.appendChild(opts728); d.appendChild(src728); }
+  }, []);
+
   return (
-    <div style={{
-      width: '100%',
-      background: '#f8f9fa',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      padding: '4px 0',
-      borderBottom: '1px solid rgba(0,0,0,0.05)',
-      minHeight: '0',
-    }}>
-      {/* Desktop: responsive 728x90 leaderboard */}
-      <div className="hidden md:block" style={{ width: '100%', maxWidth: '728px' }}>
-        <HilltopBannerResponsive label="below-header-desktop" />
-      </div>
-      {/* Mobile: 300x100 / responsive */}
-      <div className="block md:hidden" style={{ width: '100%' }}>
-        <HilltopBannerResponsive label="below-header-mobile" />
-      </div>
+    <div style={{ width: '100%', background: '#f8f9fa', display: 'flex', justifyContent: 'center', padding: '4px 0', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
+      <div id="below-header-ad-desktop" style={{ width: '728px', maxWidth: '100%', minHeight: '90px' }} />
     </div>
   );
 }

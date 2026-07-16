@@ -7,28 +7,11 @@ export default function Footer() {
   const [email, setEmail] = useState('');
 
   useEffect(() => {
-    // Inject native banner script and ensure container exists above footer
+    // Inject native banner script into the JSX container below
     try {
       const id = AD_PLACEMENTS.nativeBanner.containerId;
-      if (!document.getElementById(id)) {
-        const wrapper = document.createElement('div');
-        wrapper.id = id + '-wrapper';
-        wrapper.style.width = '100%';
-        wrapper.style.display = 'flex';
-        wrapper.style.justifyContent = 'center';
-        wrapper.style.margin = '0.8rem 0';
-        const container = document.createElement('div');
-        container.id = id;
-        wrapper.appendChild(container);
-        // Insert wrapper just before the footer element
-        const footerEl = document.querySelector('.footer-main');
-        if (footerEl && footerEl.parentNode) {
-          footerEl.parentNode.insertBefore(wrapper, footerEl);
-        }
-      }
-
-      // Inject script if not present
-      if (AD_PLACEMENTS.nativeBanner && AD_PLACEMENTS.nativeBanner.script) {
+      const container = document.getElementById(id);
+      if (container && AD_PLACEMENTS.nativeBanner.script) {
         const existing = document.querySelector('script[data-native-banner]');
         if (!existing) {
           const s = document.createElement('script');
@@ -36,16 +19,19 @@ export default function Footer() {
           s.async = true;
           s.setAttribute('data-native-banner', '1');
           s.referrerPolicy = 'no-referrer-when-downgrade';
-          document.body.appendChild(s);
+          container.appendChild(s);
         }
       }
-    } catch (e) {
-      // silently fail; ad scripts are best-effort
-    }
+    } catch (e) {}
   }, []);
 
   return (
     <>
+      {/* ── Native Banner Ad — above footer ── */}
+      <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '0.8rem 0' }}>
+        <div id={AD_PLACEMENTS.nativeBanner.containerId} />
+      </div>
+
       {/* ── CTA BANNER ── */}
       <div className="ft-cta-wrap">
         <div className="container ft-cta-inner">

