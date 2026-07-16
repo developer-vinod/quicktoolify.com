@@ -3,8 +3,8 @@
 import { usePathname } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import VideoAdPlayer from '@/components/VideoAdPlayer';
 import StickyLeftAd from '@/components/StickyLeftAd';
+import GlobalAds from '@/components/GlobalAds';
 
 export default function ConditionalLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -18,10 +18,10 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
       <Header />
       {children}
       <Footer />
-      {/* Sticky 160x600 — fixed left-center, always visible on scroll */}
+      {/* Ad #6: Sticky 160x600 — fixed left edge, always visible on scroll */}
       <StickyLeftAd />
-      {/* Video ad — fixed bottom-right */}
-      <VideoAdPlayer />
+      {/* Ads #1,2,3,7: Social Bar, Vignette, In-Page Push, Popunder — all pages */}
+      <GlobalAds />
     </>
   );
 }
