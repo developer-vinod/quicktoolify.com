@@ -13,26 +13,34 @@ function injectBanner(el: HTMLDivElement, key: string, w: number, h: number) {
     src.referrerPolicy = 'no-referrer-when-downgrade';
     el.appendChild(opts);
     el.appendChild(src);
-  }, 200);
+  }, 300);
 }
 
-// ── AD 1: After Hero — 728x90 desktop / 320x50 mobile ──────────────────────
+// Picks desktop or mobile key based on screen width at inject time
+function injectResponsiveBanner(el: HTMLDivElement) {
+  if (el.dataset.injected) return;
+  const isMobile = window.innerWidth < 768;
+  if (isMobile) {
+    injectBanner(el, 'c58ef0fd279e9400f9a596e69bc83225', 320, 50);
+  } else {
+    injectBanner(el, '4f22110b23539aa8545bdc4af62dbe47', 728, 90);
+  }
+}
+
+// ── AD 1: After Hero ────────────────────────────────────────────────────────
 export function AdAfterHero() {
-  const deskRef = useRef<HTMLDivElement>(null);
-  const mobRef  = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (deskRef.current) injectBanner(deskRef.current, '4f22110b23539aa8545bdc4af62dbe47', 728, 90);
-    if (mobRef.current)  injectBanner(mobRef.current,  'c58ef0fd279e9400f9a596e69bc83225', 320, 50);
+    if (ref.current) injectResponsiveBanner(ref.current);
   }, []);
   return (
-    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', padding: '16px 0' }}>
-      <div ref={deskRef} className="hidden md:block" style={{ width: '728px', maxWidth: '100%', minHeight: '90px' }} />
-      <div ref={mobRef}  className="block md:hidden" style={{ width: '320px', maxWidth: '100%', minHeight: '50px' }} />
+    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', padding: '16px 0', minHeight: '90px' }}>
+      <div ref={ref} style={{ width: '100%', maxWidth: '728px', minHeight: '90px' }} />
     </div>
   );
 }
 
-// ── AD 2: After "How It Works" (Section 2) — 300x250 centered ──────────────
+// ── AD 2: After How It Works — 160x300 centered ─────────────────────────────
 export function AdAfterHowItWorks() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -45,26 +53,20 @@ export function AdAfterHowItWorks() {
   );
 }
 
-// ── AD 3: Between Sections1 & Sections2 — 728x90 desktop / 320x50 mobile ──
+// ── AD 3: Between Sections ──────────────────────────────────────────────────
 export function AdBetween1and2() {
-  const deskRef = useRef<HTMLDivElement>(null);
-  const mobRef  = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (deskRef.current) injectBanner(deskRef.current, '4f22110b23539aa8545bdc4af62dbe47', 728, 90);
-    if (mobRef.current)  injectBanner(mobRef.current,  'c58ef0fd279e9400f9a596e69bc83225', 320, 50);
+    if (ref.current) injectResponsiveBanner(ref.current);
   }, []);
   return (
-    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', padding: '16px 0' }}>
-      <div ref={deskRef} className="hidden md:block" style={{ width: '728px', maxWidth: '100%', minHeight: '90px' }} />
-      <div ref={mobRef}  className="block md:hidden" style={{ width: '320px', maxWidth: '100%', minHeight: '50px' }} />
+    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', padding: '16px 0', minHeight: '90px' }}>
+      <div ref={ref} style={{ width: '100%', maxWidth: '728px', minHeight: '90px' }} />
     </div>
   );
 }
 
-// ── AD 4: Native Banner — injected by Footer.tsx above footer ───────────────
-// (no component needed here — handled in Footer.tsx)
-
-// ── In-Page Push — global floating notification ─────────────────────────────
+// ── In-Page Push — global ───────────────────────────────────────────────────
 function AdInPagePush() {
   useEffect(() => {
     if (document.getElementById('inpage-push-loaded')) return;

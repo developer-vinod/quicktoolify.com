@@ -1,5 +1,5 @@
 'use client';
-// DISABLED: HilltopAds video script shows fake "Download pending" modals — bad UX
+// DISABLED: shows fake "Download pending" popup modals
 export default function VideoAdPlayer() {
   return null;
 }
