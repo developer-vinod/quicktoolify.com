@@ -4,6 +4,7 @@ import Script from 'next/script';
 import ConditionalLayout from '@/components/ConditionalLayout';
 import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
+import ErrorBoundary from '@/components/ErrorBoundary';
 import HILLTOP_ZONES, { AD_PLACEMENTS } from '@/lib/hilltopZones';
 
 const SITE = 'https://www.quicktoolify.com';
@@ -309,76 +310,83 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Analytics />
 
-        <ConditionalLayout>{children}</ConditionalLayout>
-        <ConditionalAds />
+        <ErrorBoundary>
+          <ConditionalLayout>{children}</ConditionalLayout>
+          <ConditionalAds />
+        </ErrorBoundary>
 
         {/* ── HilltopAds: Popunder Zone #7221197 — fires globally on all pages ── */}
-        <Script id="hilltopads-popunder" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
+        {/* Strategy: lazyOnload ensures ads load AFTER React hydration to prevent removeChild DOM conflicts */}
+        <Script id="hilltopads-popunder" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `
       (function(cwg){
-        var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
-        s.settings=cwg||{};
-        s.src="${HILLTOP_ZONES.popunderSrc}";
-        s.async=true;
-        s.referrerPolicy='no-referrer-when-downgrade';
-        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${AD_PLACEMENTS.stickySidebar.script}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
-        l.parentNode.insertBefore(s,l);
+        try{
+          var d=document,s=d.createElement('script');
+          s.settings=cwg||{};
+          s.src="${HILLTOP_ZONES.popunderSrc}";
+          s.async=true;
+          s.referrerPolicy='no-referrer-when-downgrade';
+          d.body.appendChild(s);
+        }catch(e){}
       })({})
         `}} />
 
         {/* ── HilltopAds: In-Page Push Zone #6380876 ── */}
-        <Script id="hilltopads-inpagepush" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
+        <Script id="hilltopads-inpagepush" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `
       (function(voldlj){
-        var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
-        s.settings=voldlj||{};
-        s.src="${HILLTOP_ZONES.inpagePushSrc}";
-        s.async=true;
-        s.referrerPolicy='no-referrer-when-downgrade';
-        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${AD_PLACEMENTS.stickySidebar.script}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
-        l.parentNode.insertBefore(s,l);
+        try{
+          var d=document,s=d.createElement('script');
+          s.settings=voldlj||{};
+          s.src="${HILLTOP_ZONES.inpagePushSrc}";
+          s.async=true;
+          s.referrerPolicy='no-referrer-when-downgrade';
+          d.body.appendChild(s);
+        }catch(e){}
       })({})
         `}} />
 
         {/* ── HilltopAds: Banner Zone #7221221 ── */}
-        <Script id="hilltopads-banner7221221" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
+        <Script id="hilltopads-banner7221221" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `
       (function(voldlj){
-        var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
-        s.settings=voldlj||{};
-        s.src="${HILLTOP_ZONES.banner7221221Src}";
-        s.async=true;
-        s.referrerPolicy='no-referrer-when-downgrade';
-        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${AD_PLACEMENTS.stickySidebar.script}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
-        l.parentNode.insertBefore(s,l);
+        try{
+          var d=document,s=d.createElement('script');
+          s.settings=voldlj||{};
+          s.src="${HILLTOP_ZONES.banner7221221Src}";
+          s.async=true;
+          s.referrerPolicy='no-referrer-when-downgrade';
+          d.body.appendChild(s);
+        }catch(e){}
       })({})
         `}} />
 
         {/* ── HilltopAds: MultiTag Banner #6378986 — responsive display ── */}
-        <Script id="hilltopads-banner2" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
+        <Script id="hilltopads-banner2" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `
       (function(ivarqh){
-        var d=document,s=d.createElement('script'),l=d.scripts[d.scripts.length-1];
-        s.settings=ivarqh||{};
-        s.src="${HILLTOP_ZONES.bannerMultiSrc}";
-        s.async=true;
-        s.referrerPolicy='no-referrer-when-downgrade';
-        s.onerror = function(){ try{ var f = document.createElement('script'); f.src='${AD_PLACEMENTS.stickySidebar.script}'; f.async=true; l.parentNode.insertBefore(f,l); }catch(e){} };
-        l.parentNode.insertBefore(s,l);
+        try{
+          var d=document,s=d.createElement('script');
+          s.settings=ivarqh||{};
+          s.src="${HILLTOP_ZONES.bannerMultiSrc}";
+          s.async=true;
+          s.referrerPolicy='no-referrer-when-downgrade';
+          d.body.appendChild(s);
+        }catch(e){}
       })({})
         `}} />
 
         {/* ── Social Bar (Adstera) ── */}
-        <Script id="ad-socialbar" strategy="afterInteractive" src={AD_PLACEMENTS.socialBar.script} />
+        <Script id="ad-socialbar" strategy="lazyOnload" src={AD_PLACEMENTS.socialBar.script} />
 
         {/* ── Vignette Banner (inline snippet) ── */}
-        <Script id="ad-vignette" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: AD_PLACEMENTS.vignette.inline }} />
+        <Script id="ad-vignette" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `try{${AD_PLACEMENTS.vignette.inline}}catch(e){}` }} />
 
         {/* ── In-Page Push (inline snippet) ── */}
-        <Script id="ad-inpagepush-inline" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: AD_PLACEMENTS.inpagePush.inline }} />
+        <Script id="ad-inpagepush-inline" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `try{${AD_PLACEMENTS.inpagePush.inline}}catch(e){}` }} />
 
         {/* ── Native Banner moved into Footer (rendered above the footer) ── */}
 
         {/* ── Sticky Sidebar: handled by `StickyLeftAd` component to ensure overlay placement */}
 
         {/* ── Onclick Popunder (invoke script) ── */}
-        <Script id="ad-onclick-popunder" strategy="afterInteractive" src={AD_PLACEMENTS.onclickPopunder.script} />
+        <Script id="ad-onclick-popunder" strategy="lazyOnload" src={AD_PLACEMENTS.onclickPopunder.script} />
       </body>
     </html>
   );

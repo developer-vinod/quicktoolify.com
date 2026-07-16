@@ -10,15 +10,12 @@ function injectHilltopScript(scriptSrc: string, containerRef: React.RefObject<HT
 
   const d = document;
   const s = d.createElement('script');
-  const l = d.scripts[d.scripts.length - 1];
   s.src = scriptSrc;
   s.async = true;
   s.referrerPolicy = 'no-referrer-when-downgrade';
-  if (l && l.parentNode) {
-    l.parentNode.insertBefore(s, l);
-  } else {
-    d.body.appendChild(s);
-  }
+  // Use body.appendChild to avoid inserting before React's managed script nodes
+  // (l.parentNode.insertBefore causes removeChild crashes during React hydration)
+  d.body.appendChild(s);
 }
 
 /**
@@ -193,10 +190,7 @@ export function Adstera160x600({ label = '', className = '' }: { label?: string;
     ext.referrerPolicy = 'no-referrer-when-downgrade';
     containerRef.current.appendChild(ext);
 
-    return () => {
-      try { if (inline.parentNode) inline.parentNode.removeChild(inline); } catch (e) {}
-      try { if (ext.parentNode) ext.parentNode.removeChild(ext); } catch (e) {}
-    };
+    // no cleanup — removing injected ad scripts causes removeChild crashes
   }, [mounted]);
 
   if (!mounted) return null;
