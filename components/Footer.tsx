@@ -1,27 +1,21 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { AD_PLACEMENTS } from '@/lib/hilltopZones';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
 
   useEffect(() => {
-    // Inject native banner script into the JSX container below
     try {
-      const id = AD_PLACEMENTS.nativeBanner.containerId;
-      const container = document.getElementById(id);
-      if (container && AD_PLACEMENTS.nativeBanner.script) {
-        const existing = document.querySelector('script[data-native-banner]');
-        if (!existing) {
-          const s = document.createElement('script');
-          s.src = AD_PLACEMENTS.nativeBanner.script;
-          s.async = true;
-          s.setAttribute('data-native-banner', '1');
-          s.referrerPolicy = 'no-referrer-when-downgrade';
-          container.appendChild(s);
-        }
-      }
+      const container = document.getElementById('container-62a04801372140a106e46c78da1dbbcd');
+      if (!container || container.dataset.injected) return;
+      container.dataset.injected = '1';
+      const s = document.createElement('script');
+      s.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
+      s.async = true;
+      s.setAttribute('data-cfasync', 'false');
+      s.referrerPolicy = 'no-referrer-when-downgrade';
+      container.appendChild(s);
     } catch (e) {}
   }, []);
 
@@ -29,7 +23,7 @@ export default function Footer() {
     <>
       {/* ── Native Banner Ad — above footer ── */}
       <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '0.8rem 0' }}>
-        <div id={AD_PLACEMENTS.nativeBanner.containerId} />
+        <div id="container-62a04801372140a106e46c78da1dbbcd" />
       </div>
 
       {/* ── CTA BANNER ── */}

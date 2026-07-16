@@ -5,7 +5,6 @@ import ConditionalLayout from '@/components/ConditionalLayout';
 import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import { AD_PLACEMENTS } from '@/lib/hilltopZones';
 
 const SITE = 'https://www.quicktoolify.com';
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE || process.env.GOOGLE_SITE_VERIFICATION;
@@ -315,23 +314,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ConditionalAds />
         </ErrorBoundary>
 
-        {/* ── 1. Social Bar — floats globally on all pages ── */}
+        {/* 1. Social Bar */}
         <Script id="ad-socialbar" strategy="lazyOnload" src="https://verticallysaturate.com/24/2e/76/242e76d3d6b9a9a791d9ca9fdffce128.js" />
 
-        {/* ── 2. Vignette Banner ── */}
+        {/* 2. Vignette Banner */}
         <Script id="ad-vignette" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `
-          try{
-            var s=document.createElement('script');
-            s.dataset.zone='9221950';
-            s.src='https://n6wxm.com/vignette.min.js';
-            document.body.appendChild(s);
-          }catch(e){}
+          try{var s=document.createElement('script');s.dataset.zone='9221950';s.src='https://n6wxm.com/vignette.min.js';document.body.appendChild(s);}catch(e){}
         `}} />
 
-        {/* ── 7. Onclick Popunder ── */}
-        <Script id="ad-onclick-popunder" strategy="lazyOnload" src="https://verticallysaturate.com/1c/0a/bd/1c0abda07f934dd231e21613cdbe9113.js" />
+        {/* 3. In-Page Push */}
+        <Script id="ad-inpagepush" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: `
+          try{var s=document.createElement('script');s.dataset.zone='9221959';s.src='https://nap5k.com/tag.min.js';document.body.appendChild(s);}catch(e){}
+        `}} />
 
-        {/* ── 8. HilltopAds Video Ad — injected by VideoAdPlayer component ── */}
+        {/* 7. Onclick Popunder */}
+        <Script id="ad-onclick-popunder" strategy="lazyOnload" src="https://verticallysaturate.com/1c/0a/bd/1c0abda07f934dd231e21613cdbe9113.js" />
       </body>
     </html>
   );

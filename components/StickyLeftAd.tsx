@@ -1,34 +1,29 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AD_PLACEMENTS } from '@/lib/hilltopZones';
 
-let scriptInjected = false;
+let injected = false;
 
 export default function StickyLeftAd() {
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
-    if (!mounted || scriptInjected) return;
-    scriptInjected = true;
-
-    (window as any).atOptions = {
-      key: AD_PLACEMENTS.stickySidebar.key,
-      format: AD_PLACEMENTS.stickySidebar.format,
-      height: AD_PLACEMENTS.stickySidebar.height,
-      width: AD_PLACEMENTS.stickySidebar.width,
-      params: {}
-    };
-
-    const s = document.createElement('script');
-    s.src = AD_PLACEMENTS.stickySidebar.script;
-    s.async = true;
-    s.referrerPolicy = 'no-referrer-when-downgrade';
-    document.getElementById('sticky-left-ad-container')?.appendChild(s);
+    if (!mounted || injected) return;
+    injected = true;
+    setTimeout(() => {
+      const el = document.getElementById('sticky-left-ad-container');
+      if (!el) return;
+      const opts = document.createElement('script');
+      opts.text = `atOptions={'key':'a3ca3f48e5849a4068fb64286f5619be','format':'iframe','height':600,'width':160,'params':{}};`;
+      const src = document.createElement('script');
+      src.src = 'https://verticallysaturate.com/a3ca3f48e5849a4068fb64286f5619be/invoke.js';
+      src.async = true;
+      src.referrerPolicy = 'no-referrer-when-downgrade';
+      el.appendChild(opts);
+      el.appendChild(src);
+    }, 300);
   }, [mounted]);
 
   if (!mounted) return null;
@@ -42,8 +37,8 @@ export default function StickyLeftAd() {
         top: '50%',
         transform: 'translateY(-50%)',
         zIndex: 9999,
-        width: `${AD_PLACEMENTS.stickySidebar.width}px`,
-        height: `${AD_PLACEMENTS.stickySidebar.height}px`,
+        width: '160px',
+        height: '600px',
         pointerEvents: 'auto',
       }}
     />,
