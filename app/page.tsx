@@ -6,6 +6,8 @@ import HomepageAds, {
   AdAfterHero,
   AdBetween1and2,
 } from '../components/HomepageAds'
+import StickyLeftAd from '../components/StickyLeftAd'
+import VideoAdPlayer from '../components/VideoAdPlayer'
 
 const SITE = 'https://www.quicktoolify.com';
 
@@ -172,8 +174,12 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* Fixed floating: Video (right-bottom) + In-page Push (right-top) */}
+      {/* Global homepage ad scripts (In-Page Push) */}
       <HomepageAds />
+      {/* Sticky 160x600 left-center — always visible on scroll */}
+      <StickyLeftAd />
+      {/* Video ad — fixed bottom-right */}
+      <VideoAdPlayer />
 
       <main className="homepage-main w-full max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8">
 
