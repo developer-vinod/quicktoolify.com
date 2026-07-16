@@ -33,13 +33,14 @@ export default function StickyLeftAd() {
       id="sticky-left-ad-container"
       style={{
         position: 'fixed',
-        left: '12px',
+        left: '0',
         top: '50%',
         transform: 'translateY(-50%)',
         zIndex: 9999,
         width: '160px',
         height: '600px',
         pointerEvents: 'auto',
+        overflow: 'hidden',
       }}
     />,
     document.body
