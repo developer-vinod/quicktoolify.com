@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { categories } from '@/lib/categories';
 import Link from 'next/link';
+import { AdAfterHowItWorks } from './HomepageAds';
 
 // deduplicate categories by slug (categories.ts may contain duplicates)
 const uniqueCategories = categories.filter((cat, idx, arr) => arr.findIndex(c => c.slug === cat.slug) === idx)
@@ -208,6 +209,9 @@ export default function Sections() {
           </div>
         </div>
       </section>
+
+      {/* AD: 160x300 centered — after How It Works, before Why QuickToolify */}
+      <AdAfterHowItWorks />
 
       {/* ═══════════════════════════════════════
           SECTION 3 — WHY QUICKTOOLIFY

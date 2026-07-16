@@ -1,69 +1,71 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-// ── Utility: inject atOptions + invoke script into a container div ──────────
-function injectBannerAd(container: HTMLElement, key: string, width: number, height: number) {
-  if (container.dataset.injected) return;
-  container.dataset.injected = '1';
-
-  const opts = document.createElement('script');
-  opts.text = `atOptions={'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{}};`;
-  const src = document.createElement('script');
-  src.src = `https://verticallysaturate.com/${key}/invoke.js`;
-  src.async = true;
-  src.referrerPolicy = 'no-referrer-when-downgrade';
-  container.appendChild(opts);
-  container.appendChild(src);
+function injectBanner(el: HTMLDivElement, key: string, w: number, h: number) {
+  if (el.dataset.injected) return;
+  el.dataset.injected = '1';
+  setTimeout(() => {
+    const opts = document.createElement('script');
+    opts.text = `atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};`;
+    const src = document.createElement('script');
+    src.src = `https://verticallysaturate.com/${key}/invoke.js`;
+    src.async = true;
+    src.referrerPolicy = 'no-referrer-when-downgrade';
+    el.appendChild(opts);
+    el.appendChild(src);
+  }, 200);
 }
 
 // ── AD 1: After Hero — 728x90 desktop / 320x50 mobile ──────────────────────
 export function AdAfterHero() {
-  const desktopRef = useRef<HTMLDivElement>(null);
-  const mobileRef = useRef<HTMLDivElement>(null);
-
+  const deskRef = useRef<HTMLDivElement>(null);
+  const mobRef  = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (desktopRef.current) injectBannerAd(desktopRef.current, '4f22110b23539aa8545bdc4af62dbe47', 728, 90);
-    if (mobileRef.current)  injectBannerAd(mobileRef.current,  'c58ef0fd279e9400f9a596e69bc83225', 320, 50);
+    if (deskRef.current) injectBanner(deskRef.current, '4f22110b23539aa8545bdc4af62dbe47', 728, 90);
+    if (mobRef.current)  injectBanner(mobRef.current,  'c58ef0fd279e9400f9a596e69bc83225', 320, 50);
   }, []);
-
-  return (
-    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', padding: '12px 0', background: 'transparent' }}>
-      {/* Desktop 728x90 */}
-      <div ref={desktopRef} className="hidden md:block" style={{ width: '728px', height: '90px', maxWidth: '100%' }} />
-      {/* Mobile 320x50 */}
-      <div ref={mobileRef} className="block md:hidden" style={{ width: '320px', height: '50px', maxWidth: '100%' }} />
-    </div>
-  );
-}
-
-// ── AD 2: Native Banner — between sections (full width) ─────────────────────
-export function AdBetween1and2() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!ref.current || ref.current.dataset.injected) return;
-    ref.current.dataset.injected = '1';
-    const s = document.createElement('script');
-    s.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
-    s.async = true;
-    s.setAttribute('data-cfasync', 'false');
-    s.referrerPolicy = 'no-referrer-when-downgrade';
-    ref.current.appendChild(s);
-  }, []);
-
   return (
     <div style={{ width: '100%', display: 'flex', justifyContent: 'center', padding: '16px 0' }}>
-      <div
-        ref={ref}
-        id="container-62a04801372140a106e46c78da1dbbcd"
-        style={{ width: '100%', maxWidth: '900px', minHeight: '120px' }}
-      />
+      <div ref={deskRef} className="hidden md:block" style={{ width: '728px', maxWidth: '100%', minHeight: '90px' }} />
+      <div ref={mobRef}  className="block md:hidden" style={{ width: '320px', maxWidth: '100%', minHeight: '50px' }} />
     </div>
   );
 }
 
-// ── AD 3: In-Page Push — after categories section ───────────────────────────
-export function AdInPagePush() {
+// ── AD 2: After "How It Works" (Section 2) — 300x250 centered ──────────────
+export function AdAfterHowItWorks() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (ref.current) injectBanner(ref.current, 'a3ca3f48e5849a4068fb64286f5619be', 160, 300);
+  }, []);
+  return (
+    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', padding: '20px 0' }}>
+      <div ref={ref} style={{ width: '160px', minHeight: '300px' }} />
+    </div>
+  );
+}
+
+// ── AD 3: Between Sections1 & Sections2 — 728x90 desktop / 320x50 mobile ──
+export function AdBetween1and2() {
+  const deskRef = useRef<HTMLDivElement>(null);
+  const mobRef  = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (deskRef.current) injectBanner(deskRef.current, '4f22110b23539aa8545bdc4af62dbe47', 728, 90);
+    if (mobRef.current)  injectBanner(mobRef.current,  'c58ef0fd279e9400f9a596e69bc83225', 320, 50);
+  }, []);
+  return (
+    <div style={{ width: '100%', display: 'flex', justifyContent: 'center', padding: '16px 0' }}>
+      <div ref={deskRef} className="hidden md:block" style={{ width: '728px', maxWidth: '100%', minHeight: '90px' }} />
+      <div ref={mobRef}  className="block md:hidden" style={{ width: '320px', maxWidth: '100%', minHeight: '50px' }} />
+    </div>
+  );
+}
+
+// ── AD 4: Native Banner — injected by Footer.tsx above footer ───────────────
+// (no component needed here — handled in Footer.tsx)
+
+// ── In-Page Push — global floating notification ─────────────────────────────
+function AdInPagePush() {
   useEffect(() => {
     if (document.getElementById('inpage-push-loaded')) return;
     const marker = document.createElement('span');
@@ -76,10 +78,9 @@ export function AdInPagePush() {
       document.body.appendChild(s);
     } catch (e) {}
   }, []);
-  return null; // renders as floating push notification — no container needed
+  return null;
 }
 
-// ── Default export — mounts all global homepage ad scripts once ─────────────
 export default function HomepageAds() {
   return <AdInPagePush />;
 }
