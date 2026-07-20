@@ -3,8 +3,8 @@
  *
  * Main blog generation engine for QuickToolify.
  * Features:
- * - 30 Gemini API key auto-rotation (GOOGLE_GEMINI_API_KEY + GOOGLE_API_KEY_1..30)
- * - 429 quota handling: auto-jumps to next key
+ * - Groq (primary) — llama-3.3-70b-versatile, fast & free
+ * - Gemini fallback — 30-key rotation (GOOGLE_GEMINI_API_KEY + GOOGLE_API_KEY_1..30)
  * - Pexels image fetch with attribution
  * - Smart internal linking from blog-topics.ts relatedSlugs
  * - Round-robin topic selection (skips already-published)
@@ -17,102 +17,114 @@ import { getNextTopic, getTopicByKeyword, type BlogTopic } from './blog-topics'
 
 const SITE = 'https://www.quicktoolify.com'
 
-// ─── Gemini Key Rotation ─────────────────────────────────────────────────────
+// ─── Groq (Primary AI) ────────────────────────────────────────────────────────
 
 /**
- * Returns all available Gemini keys in order:
- * GOOGLE_GEMINI_API_KEY first (primary), then GOOGLE_API_KEY_1..30
+ * Calls Groq API with llama-3.3-70b-versatile.
+ * Fast, free tier, 6000 RPD — ideal for blog generation.
  */
+async function callGroq(prompt: string): Promise<string> {
+  const apiKey = process.env.GROQ_API_KEY
+  if (!apiKey) throw new Error('GROQ_API_KEY not configured')
+
+  console.log('[BlogGen] Using Groq llama-3.3-70b-versatile')
+
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: 'llama-3.3-70b-versatile',
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.75,
+      max_tokens: 8192,
+    }),
+    signal: AbortSignal.timeout(55000),
+  })
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '')
+    throw new Error(`Groq error ${res.status}: ${errText.slice(0, 200)}`)
+  }
+
+  const data = await res.json() as {
+    choices?: Array<{ message?: { content?: string } }>
+    error?: { message: string }
+  }
+
+  if (data.error) throw new Error(`Groq API error: ${data.error.message}`)
+
+  const text = data.choices?.[0]?.message?.content
+  if (!text) throw new Error('Groq returned empty content')
+
+  console.log('[BlogGen] Groq succeeded ✅')
+  return text
+}
+
+// ─── Gemini Key Rotation (Fallback) ──────────────────────────────────────────
+
 function getGeminiKeys(): string[] {
   const keys: string[] = []
-
-  // Primary key
   const primary = process.env.GOOGLE_GEMINI_API_KEY
   if (primary) keys.push(primary)
-
-  // Keys 1–30
   for (let i = 1; i <= 30; i++) {
     const key = process.env[`GOOGLE_API_KEY_${i}`]
     if (key) keys.push(key)
   }
-
   return keys
 }
 
-/**
- * Calls Gemini REST API directly (no SDK dependency).
- * Auto-rotates through all 30 keys on 429.
- * Throws if all keys are exhausted.
- */
 async function callGeminiWithRotation(prompt: string): Promise<string> {
   const keys = getGeminiKeys()
-  if (keys.length === 0) {
-    throw new Error('No Gemini API keys configured (GOOGLE_GEMINI_API_KEY or GOOGLE_API_KEY_1..30)')
-  }
+  if (keys.length === 0) throw new Error('No Gemini API keys configured')
 
   const endpoint = (key: string) =>
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`
 
   const body = JSON.stringify({
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: {
-      temperature: 0.75,
-      maxOutputTokens: 8192,
-    },
+    generationConfig: { temperature: 0.75, maxOutputTokens: 8192 },
   })
 
   for (let i = 0; i < keys.length; i++) {
     const key = keys[i]
-    console.log(`[BlogGen] Using Gemini key #${i + 1}/${keys.length}`)
-
+    console.log(`[BlogGen] Gemini fallback key #${i + 1}/${keys.length}`)
     try {
       const res = await fetch(endpoint(key), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body,
-        signal: AbortSignal.timeout(55000), // 55s — stay within Vercel 60s limit
+        signal: AbortSignal.timeout(55000),
       })
-
-      if (res.status === 429) {
-        console.warn(`[BlogGen] Key #${i + 1} quota exhausted (429) — trying next key`)
-        continue
-      }
-
-      if (!res.ok) {
-        const errText = await res.text().catch(() => '')
-        console.error(`[BlogGen] Key #${i + 1} error ${res.status}: ${errText.slice(0, 200)}`)
-        // For non-quota errors (400, 500), skip to next key anyway
-        continue
-      }
-
-      const data = await res.json() as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> }
-        }>
-        error?: { message: string }
-      }
-
-      if (data.error) {
-        console.error(`[BlogGen] Key #${i + 1} API error: ${data.error.message}`)
-        continue
-      }
-
+      if (res.status === 429) { console.warn(`[BlogGen] Gemini key #${i + 1} quota exhausted`); continue }
+      if (!res.ok) { console.error(`[BlogGen] Gemini key #${i + 1} error ${res.status}`); continue }
+      const data = await res.json() as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>; error?: { message: string } }
+      if (data.error) { console.error(`[BlogGen] Gemini key #${i + 1}: ${data.error.message}`); continue }
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text
-      if (!text) {
-        console.error(`[BlogGen] Key #${i + 1} returned empty content`)
-        continue
-      }
-
-      console.log(`[BlogGen] Key #${i + 1} succeeded`)
+      if (!text) { console.error(`[BlogGen] Gemini key #${i + 1} empty content`); continue }
+      console.log(`[BlogGen] Gemini key #${i + 1} succeeded ✅`)
       return text
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : String(err)
-      console.error(`[BlogGen] Key #${i + 1} fetch error: ${message}`)
+      console.error(`[BlogGen] Gemini key #${i + 1} fetch error: ${err instanceof Error ? err.message : String(err)}`)
       continue
     }
   }
-
   throw new Error(`All ${keys.length} Gemini keys failed or quota exhausted`)
+}
+
+// ─── AI Router: Groq first, Gemini fallback ───────────────────────────────────
+
+async function callAI(prompt: string): Promise<string> {
+  // Try Groq first (primary)
+  try {
+    return await callGroq(prompt)
+  } catch (err) {
+    console.warn(`[BlogGen] Groq failed: ${err instanceof Error ? err.message : String(err)} — falling back to Gemini`)
+  }
+  // Fallback to Gemini rotation
+  return callGeminiWithRotation(prompt)
 }
 
 // ─── Internal Link Builder ────────────────────────────────────────────────────
@@ -379,9 +391,9 @@ export async function generateAndSave(
 
     console.log(`[BlogGen] Topic: "${selectedTopic.keyword}" | Title: "${titleVariant}"`)
 
-    // 3. Build prompt and call Gemini (with 30-key rotation)
+    // 3. Build prompt and call AI (Groq primary, Gemini fallback)
     const prompt = buildPrompt(selectedTopic, titleVariant)
-    const rawResponse = await callGeminiWithRotation(prompt)
+    const rawResponse = await callAI(prompt)
 
     // 4. Parse JSON response
     const parsed = parseGeminiResponse(rawResponse)
