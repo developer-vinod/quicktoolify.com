@@ -295,25 +295,66 @@ function parseGeminiResponse(raw: string): {
   seoTitle: string
   seoDescription: string
 } {
-  // Strip markdown code fences if present (Gemini sometimes wraps JSON in ```json)
-  const stripped = raw
+  // 1. Strip markdown code fences (```json ... ```)
+  let stripped = raw
     .replace(/^```(?:json)?\s*/i, '')
     .replace(/\s*```\s*$/i, '')
     .trim()
+
+  // 2. Extract JSON object if wrapped in extra text
+  const objMatch = stripped.match(/\{[\s\S]*\}/)
+  if (objMatch) stripped = objMatch[0]
+
+  // 3. Fix bad control characters inside JSON string values
+  //    Walk through char-by-char: inside a string, replace raw \n \r \t with escaped versions
+  function sanitizeJSON(input: string): string {
+    let result = ''
+    let inString = false
+    let escaped = false
+    for (let i = 0; i < input.length; i++) {
+      const ch = input[i]
+      if (escaped) {
+        result += ch
+        escaped = false
+        continue
+      }
+      if (ch === '\\' && inString) {
+        escaped = true
+        result += ch
+        continue
+      }
+      if (ch === '"') {
+        inString = !inString
+        result += ch
+        continue
+      }
+      if (inString) {
+        // Replace raw control characters with their JSON escape sequences
+        const code = ch.charCodeAt(0)
+        if (ch === '\n') { result += '\\n'; continue }
+        if (ch === '\r') { result += '\\r'; continue }
+        if (ch === '\t') { result += '\\t'; continue }
+        if (code < 0x20) { result += `\\u${code.toString(16).padStart(4, '0')}`; continue }
+      }
+      result += ch
+    }
+    return result
+  }
 
   let parsed: Record<string, unknown>
 
   try {
     parsed = JSON.parse(stripped)
   } catch {
-    // Try to extract JSON object from surrounding text
-    const match = stripped.match(/\{[\s\S]*\}/)
-    if (!match) throw new Error('No valid JSON found in Gemini response')
-    parsed = JSON.parse(match[0])
+    try {
+      parsed = JSON.parse(sanitizeJSON(stripped))
+    } catch (e2) {
+      throw new Error(`JSON parse failed after sanitization: ${e2 instanceof Error ? e2.message : String(e2)}`)
+    }
   }
 
   if (!parsed.title || !parsed.content || !parsed.slug) {
-    throw new Error('Gemini response missing required fields: title, content, or slug')
+    throw new Error('AI response missing required fields: title, content, or slug')
   }
 
   return {
