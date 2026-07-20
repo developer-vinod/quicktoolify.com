@@ -203,7 +203,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <meta charSet="utf-8" />
         {/* ── Google Search Console Verification (HARDCODED FOR RELIABILITY) ── */}
-        <meta name="google-site-verification" content="aJOQRv7SXjDuS67Sv1rghEFvFaS1dKCchEZB4" />
+        <meta name="google-site-verification" content="_aJOQRv7SxEjuDI6Su7SVb1rYgHEvFaSsTdKCchEZB4" />
         {/* ── Canonical & hreflang for geo-targeting (Tier-1 priority) ── */}
         <link rel="canonical" href={SITE} />
         <link rel="alternate" hrefLang="en-US" href={SITE} />
