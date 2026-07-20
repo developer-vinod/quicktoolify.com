@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    ...(googleVerification ? { google: googleVerification } : {}),
+    google: '_aJOQRv7SxEjuDI6Su7SVb1rYgHEvFaSsTdKCchEZB4',
     ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
   },
   category: 'technology',
