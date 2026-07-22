@@ -64,7 +64,12 @@ async function callGemini(prompt: string): Promise<string> {
 async function callGroq(prompt: string): Promise<string> {
   const apiKey = process.env.GROQ_API_KEY
   if (!apiKey) throw new Error('GROQ_API_KEY not configured')
-  const models = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'mixtral-8x7b-32768']
+  // Use smaller/faster models to avoid TPM rate limits
+  const models = [
+    'llama-3.1-8b-instant',      // 20k TPM — less likely to hit limits
+    'mixtral-8x7b-32768',        // good fallback
+    'llama-3.3-70b-versatile',   // last resort — hits limits on heavy usage
+  ]
   for (const model of models) {
     try {
       const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {

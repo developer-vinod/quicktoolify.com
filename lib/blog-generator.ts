@@ -27,7 +27,7 @@ async function callGroq(prompt: string): Promise<string> {
   const apiKey = process.env.GROQ_API_KEY
   if (!apiKey) throw new Error('GROQ_API_KEY not configured')
 
-  console.log('[BlogGen] Using Groq llama-3.3-70b-versatile')
+  console.log('[BlogGen] Using Groq fallback (smaller model to avoid TPM limits)')
 
   const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
@@ -36,12 +36,12 @@ async function callGroq(prompt: string): Promise<string> {
       'Authorization': `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: 'llama-3.3-70b-versatile',
+      model: 'llama-3.1-8b-instant',   // smaller model = higher TPM limit
       messages: [{ role: 'user', content: prompt }],
       temperature: 0.75,
-      max_tokens: 8192,
+      max_tokens: 6000,                 // reduced from 8192
     }),
-    signal: AbortSignal.timeout(55000),
+    signal: AbortSignal.timeout(45000),
   })
 
   if (!res.ok) {
