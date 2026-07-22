@@ -124,9 +124,18 @@ export async function saveBlogToSupabase(
       .single()
 
     if (error) {
-      // If new columns don't exist yet, retry with only core columns
-      if (error.message.includes('column') && error.message.includes('does not exist')) {
-        console.warn('[Supabase] New columns missing — falling back to core columns only')
+      // If new columns don't exist yet (schema cache error or column missing),
+      // retry with only the original core columns that definitely exist
+      const isColumnError =
+        error.message.includes('column') ||
+        error.message.includes('schema cache') ||
+        error.message.includes('does not exist') ||
+        error.code === 'PGRST204' ||
+        error.code === '42703'
+
+      if (isColumnError) {
+        console.warn('[Supabase] Column missing — falling back to core columns only. Error:', error.message)
+        const now = new Date().toISOString()
         const coreRow: Record<string, unknown> = {
           title: post.title,
           slug: post.slug,
@@ -135,8 +144,8 @@ export async function saveBlogToSupabase(
           featured_image: post.featured_image || null,
           status: 'published',
           meta_description: post.seo_description || post.excerpt || '',
-          target_keyword: (post.viral_keywords || [])[0] || '',
-          publish_date: post.published_at || new Date().toISOString(),
+          target_keyword: (post.viral_keywords || [])[0] || post.title || '',
+          publish_date: post.published_at || now,
           word_count: post.content ? post.content.split(' ').length : 0,
         }
         const { data: d2, error: e2 } = await supabase
@@ -144,7 +153,7 @@ export async function saveBlogToSupabase(
           .insert([coreRow])
           .select()
           .single()
-        if (e2) return { success: false, error: e2.message }
+        if (e2) return { success: false, error: `Core insert failed: ${e2.message}` }
         return { success: true, data: fromDbRow(d2 as Record<string, unknown>) }
       }
       return { success: false, error: error.message }
