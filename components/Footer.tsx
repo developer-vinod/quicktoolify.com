@@ -1,30 +1,13 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
 
-  useEffect(() => {
-    try {
-      const container = document.getElementById('container-62a04801372140a106e46c78da1dbbcd');
-      if (!container || container.dataset.injected) return;
-      container.dataset.injected = '1';
-      const s = document.createElement('script');
-      s.src = 'https://verticallysaturate.com/62a04801372140a106e46c78da1dbbcd/invoke.js';
-      s.async = true;
-      s.setAttribute('data-cfasync', 'false');
-      s.referrerPolicy = 'no-referrer-when-downgrade';
-      container.appendChild(s);
-    } catch (e) {}
-  }, []);
-
   return (
     <>
-      {/* ── Native Banner Ad — above footer ── */}
-      <div style={{ width: '100%', display: 'flex', justifyContent: 'center', margin: '0.8rem 0' }}>
-        <div id="container-62a04801372140a106e46c78da1dbbcd" />
-      </div>
+      {/* Ad placeholder — Google AdSense auto ads will appear here after approval */}
 
       {/* ── CTA BANNER ── */}
       <div className="ft-cta-wrap">

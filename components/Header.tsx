@@ -5,32 +5,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { categories } from '../lib/categories';
 
-// ── Below-header ad bar — 728x90 leaderboard ────────────────────────────────
+// ── Below-header ad placeholder — Google AdSense will go here after approval ─
 function BelowHeaderAd() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || el.dataset.injected) return;
-    el.dataset.injected = '1';
-    const timer = setTimeout(() => {
-      const opts = document.createElement('script');
-      opts.text = `atOptions={'key':'4f22110b23539aa8545bdc4af62dbe47','format':'iframe','height':90,'width':728,'params':{}};`;
-      const src = document.createElement('script');
-      src.src = 'https://verticallysaturate.com/4f22110b23539aa8545bdc4af62dbe47/invoke.js';
-      src.async = true;
-      src.referrerPolicy = 'no-referrer-when-downgrade';
-      el.appendChild(opts);
-      el.appendChild(src);
-    }, 200);
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <div style={{ width: '100%', background: '#f8f9fa', display: 'flex', justifyContent: 'center', padding: '4px 0', borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
-      <div ref={ref} style={{ width: '728px', maxWidth: '100%', minHeight: '90px' }} />
-    </div>
-  );
+  return null; // No ads until Google AdSense approved
 }
 // ────────────────────────────────────────────────────────────────────────────
 
