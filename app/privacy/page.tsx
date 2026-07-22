@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 
 const SITE = 'https://www.quicktoolify.com'
-const LAST_UPDATED = 'June 23, 2026'
+const LAST_UPDATED = 'July 22, 2026'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — QuickToolify',
@@ -55,17 +55,19 @@ You can opt out of Google Analytics using the Google Analytics Opt-out Browser A
   },
   {
     title: '5. Advertising',
-    content: `QuickToolify is free to use and supported by advertising. Our ad partners may use cookies to serve relevant ads. These partners include ad networks that comply with industry privacy standards.
+    content: `QuickToolify is free to use and supported by advertising. We use Google AdSense to display ads. Google AdSense may use cookies and web beacons to serve ads based on your prior visits to our website or other websites on the internet.
 
-We do not control third-party ad cookies. You can manage ad preferences through your browser settings or opt-out tools provided by the Network Advertising Initiative (optout.networkadvertising.org).`,
+Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to QuickToolify and/or other sites on the internet. You may opt out of personalized advertising by visiting Google's Ad Settings at https://www.google.com/settings/ads.
+
+We also adhere to the Google Publisher Policies and Google Publisher Restrictions. Our ad placements follow the Better Ads Standards — we do not use pop-ups, pop-unders, or any intrusive ad formats.`,
   },
   {
     title: '6. Third-Party Services',
     content: `QuickToolify uses the following third-party services:
-• Google Analytics — for usage analytics
+• Google Analytics — for usage analytics (policies.google.com/privacy)
+• Google AdSense — for displaying advertisements (policies.google.com/technologies/ads)
 • Cloudinary — for server-side image processing (files deleted after processing)
 • Vercel — for hosting (subject to Vercel's Privacy Policy)
-• Ad networks — for displaying advertisements
 
 Each service has its own privacy policy which governs their data practices.`,
   },

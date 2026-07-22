@@ -227,22 +227,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://www.google.com" />
         <link rel="dns-prefetch" href="https://www.bing.com" />
         <link rel="dns-prefetch" href="https://yandex.com" />
-        {/* ── Ad network preconnects (reduce ad latency → higher viewability → more revenue) ── */}
-        <link rel="preconnect" href="https://untimely-hello.com" />
-        <link rel="preconnect" href="https://physicaldad.com" />
-        <link rel="preconnect" href="https://verticallysaturate.com" />
-        <link rel="dns-prefetch" href="https://untimely-hello.com" />
-        <link rel="dns-prefetch" href="https://physicaldad.com" />
-        <link rel="dns-prefetch" href="https://verticallysaturate.com" />
+        {/* ── Google AdSense preconnect (ready for AdSense approval) ── */}
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
 
         {/* ── Theme color for mobile browsers ── */}
         <meta name="theme-color" content="#4f46e5" />
         <meta name="msapplication-TileColor" content="#4f46e5" />
 
-        {/* ── HilltopAds: Referrer meta tag for revenue boost ── */}
-        <meta name="referrer" content="no-referrer-when-downgrade" />
-        {/* ── HilltopAds: Site verification meta tag ── */}
-        <meta name="e6a37f5f363a7ff4b2b24e798349450d9c9614f1" content="e6a37f5f363a7ff4b2b24e798349450d9c9614f1" />
+        {/* ── HilltopAds verification removed — cleaned for AdSense ── */}
 
         {/* ── Global JSON-LD schemas ── */}
         <script
@@ -303,7 +296,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />
 
-        {/* Monetag Multitag loader removed — using HilltopAds zone scripts below */}
+        {/* ── Monetag/HilltopAds loader removed — cleaned for AdSense ── */}
       </head>
       <body>
         <Analytics />

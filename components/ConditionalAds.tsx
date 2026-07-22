@@ -1,6 +1,5 @@
 ﻿'use client';
-
-// DISABLED: StickyLeftAd showing malicious popup ads
+// ConditionalAds — cleaned for Google AdSense application
 export default function ConditionalAds() {
   return null;
 }
