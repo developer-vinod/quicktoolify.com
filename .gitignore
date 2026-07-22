@@ -86,3 +86,6 @@ temp_*.js
 # ── Private analytics & business data ──
 "website analysis"/
 website analysis/
+
+# Google OAuth credential files
+client_secret_*.json
