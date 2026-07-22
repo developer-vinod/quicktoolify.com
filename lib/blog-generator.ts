@@ -114,17 +114,20 @@ async function callGeminiWithRotation(prompt: string): Promise<string> {
   throw new Error(`All ${keys.length} Gemini keys failed or quota exhausted`)
 }
 
-// ─── AI Router: Groq first, Gemini fallback ───────────────────────────────────
+// ─── AI Router: Gemini first (30-key rotation), Groq fallback ────────────────
 
 async function callAI(prompt: string): Promise<string> {
-  // Try Groq first (primary)
-  try {
-    return await callGroq(prompt)
-  } catch (err) {
-    console.warn(`[BlogGen] Groq failed: ${err instanceof Error ? err.message : String(err)} — falling back to Gemini`)
+  // Try Gemini first (primary — 30 key rotation)
+  const geminiKeys = getGeminiKeys()
+  if (geminiKeys.length > 0) {
+    try {
+      return await callGeminiWithRotation(prompt)
+    } catch (err) {
+      console.warn(`[BlogGen] Gemini failed: ${err instanceof Error ? err.message : String(err)} — falling back to Groq`)
+    }
   }
-  // Fallback to Gemini rotation
-  return callGeminiWithRotation(prompt)
+  // Fallback to Groq
+  return callGroq(prompt)
 }
 
 // ─── Internal Link Builder ────────────────────────────────────────────────────

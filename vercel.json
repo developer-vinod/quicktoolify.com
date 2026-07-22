@@ -1,54 +1,34 @@
 {
   "functions": {
-    "app/api/remove-background/route.ts": {
-      "maxDuration": 60
-    },
-    "app/api/blog-generate/route.ts": {
-      "maxDuration": 60
-    },
-    "app/api/blog-cron/route.ts": {
-      "maxDuration": 60
-    },
-    "app/api/admin/auto-index/route.ts": {
-      "maxDuration": 60
-    },
-    "app/api/admin/index-blogs/route.ts": {
-      "maxDuration": 60
-    },
-    "app/api/admin/seo-agent/route.ts": {
-      "maxDuration": 60
-    },
-    "app/api/admin/gsc-audit/route.ts": {
-      "maxDuration": 60
-    },
-    "app/api/admin/gsc-report/route.ts": {
-      "maxDuration": 60
-    }
+    "app/api/remove-background/route.ts": { "maxDuration": 60 },
+    "app/api/blog-generate/route.ts": { "maxDuration": 60 },
+    "app/api/blog-cron/route.ts": { "maxDuration": 60 },
+    "app/api/admin/generate/route.ts": { "maxDuration": 60 },
+    "app/api/admin/auto-index/route.ts": { "maxDuration": 60 },
+    "app/api/admin/index-blogs/route.ts": { "maxDuration": 60 },
+    "app/api/admin/seo-agent/route.ts": { "maxDuration": 60 },
+    "app/api/admin/catchup/route.ts": { "maxDuration": 60 }
   },
   "crons": [
     {
-      "path": "/api/blog-cron",
-      "schedule": "0 8 * * *"
+      "path": "/api/blog-cron?secret=quicktoolify2024autoindex",
+      "schedule": "0 4 * * *"
     },
     {
-      "path": "/api/blog-cron",
-      "schedule": "0 12 * * *"
+      "path": "/api/blog-cron?secret=quicktoolify2024autoindex",
+      "schedule": "0 10 * * *"
     },
     {
-      "path": "/api/blog-cron",
-      "schedule": "0 17 * * *"
-    },
-    {
-      "path": "/api/admin/seo-agent",
-      "schedule": "0 6 * * *"
+      "path": "/api/blog-cron?secret=quicktoolify2024autoindex",
+      "schedule": "0 16 * * *"
     },
     {
       "path": "/api/admin/auto-index",
-      "schedule": "0 6 * * 1"
+      "schedule": "0 5 * * *"
     },
     {
       "path": "/api/admin/index-blogs",
-      "schedule": "0 7 * * *"
+      "schedule": "0 6 * * *"
     }
   ]
 }
