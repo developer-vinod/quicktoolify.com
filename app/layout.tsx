@@ -227,6 +227,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://www.google.com" />
         <link rel="dns-prefetch" href="https://www.bing.com" />
         <link rel="dns-prefetch" href="https://yandex.com" />
+        {/* ── Google AdSense — Auto Ads ── */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5889664223485881"
+          crossOrigin="anonymous"
+        />
         {/* ── Google AdSense preconnect (ready for AdSense approval) ── */}
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
