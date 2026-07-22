@@ -832,15 +832,8 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     conditional.push(publishToSubstack(post))
     conditionalNames.push('Substack')
   }
-  if (process.env.TWITTER_API_KEY && process.env.TWITTER_API_SECRET &&
-      process.env.TWITTER_ACCESS_TOKEN && process.env.TWITTER_ACCESS_SECRET) {
-    conditional.push(publishToTwitter(post))
-    conditionalNames.push('Twitter/X')
-  }
-  if (process.env.PINTEREST_ACCESS_TOKEN && process.env.PINTEREST_BOARD_ID) {
-    conditional.push(publishToPinterest(post))
-    conditionalNames.push('Pinterest')
-  }
+  // Twitter/X removed — API now requires $100/month paid plan
+  // Pinterest removed — App in trial mode, no auto-publish allowed
   if (process.env.TUMBLR_CONSUMER_KEY && process.env.TUMBLR_ACCESS_TOKEN && process.env.TUMBLR_BLOG_NAME) {
     conditional.push(publishToTumblr(post))
     conditionalNames.push('Tumblr')
