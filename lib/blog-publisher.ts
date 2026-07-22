@@ -883,10 +883,11 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
   }
 
   // Google Business Profile — free LocalPosts API, shows on Google Search & Maps
-  if (process.env.GMB_REFRESH_TOKEN && process.env.GMB_ACCOUNT_ID && process.env.GMB_LOCATION_ID) {
-    conditional.push(publishToGMB(post))
-    conditionalNames.push('Google Business')
-  }
+  // GMB removed — OAuth flow too complex, will re-add when stable
+  // if (process.env.GMB_REFRESH_TOKEN && process.env.GMB_ACCOUNT_ID && process.env.GMB_LOCATION_ID) {
+  //   conditional.push(publishToGMB(post))
+  //   conditionalNames.push('Google Business')
+  // }
 
   // Hashnode — API moved to paid plan (May 2026), removed
   // Telegram — removed per project preference

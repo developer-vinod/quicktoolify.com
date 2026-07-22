@@ -35,12 +35,14 @@ export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<Tab>('generate');
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
-  // Generate tab
+  // Generate tab state
   const [topic, setTopic] = useState('');
   const [mode, setMode] = useState<GenerateMode>('auto');
   const [generating, setGenerating] = useState(false);
   const [genResult, setGenResult] = useState<any>(null);
   const [genError, setGenError] = useState('');
+  const [generatingAll, setGeneratingAll] = useState(false);
+  const [genAllResult, setGenAllResult] = useState<any>(null);
 
   // Catch-up tab
   const [catchupLoading, setCatchupLoading] = useState(false);
@@ -120,6 +122,16 @@ export default function AdminPage() {
       if (d.success) { setGenResult(d); setTopic(''); loadBlogs(); } else setGenError(d.message || 'Generation failed');
     } catch (e: any) { setGenError(e.message); }
     setGenerating(false);
+  }
+  async function generateAll() {
+    setGeneratingAll(true); setGenAllResult(null); setGenError('');
+    if (mode === 'custom' && !topic.trim()) { setGenError('Please enter a custom topic or switch to AI mode.'); setGeneratingAll(false); return; }
+    try {
+      const r = await fetch('/api/admin/generate-all', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: topic.trim() || undefined, mode }) });
+      const d = await r.json();
+      if (d.success) { setGenAllResult(d); setTopic(''); loadBlogs(); } else setGenError(d.message || 'Generation failed');
+    } catch (e: any) { setGenError(e.message); }
+    setGeneratingAll(false);
   }
   async function runCatchup(count: number) {
     setCatchupLoading(true); setCatchupResult([]);
@@ -334,16 +346,59 @@ export default function AdminPage() {
                   onBlur={e => e.target.style.borderColor = '#e5e7eb'}
                 />
 
-                <button onClick={generateBlog} disabled={generating} style={{
-                  width: '100%', padding: '14px', borderRadius: 14, border: 'none', cursor: generating ? 'not-allowed' : 'pointer',
+                <button onClick={generateBlog} disabled={generating || generatingAll} style={{
+                  width: '100%', padding: '14px', borderRadius: 14, border: 'none', cursor: (generating || generatingAll) ? 'not-allowed' : 'pointer',
                   background: generating ? '#fed7aa' : 'linear-gradient(135deg,#f97316,#ea580c)',
                   color: '#fff', fontSize: '1rem', fontWeight: 700, transition: 'all 0.2s',
                   boxShadow: generating ? 'none' : '0 4px 16px rgba(249,115,22,0.35)',
                 }}>
                   {generating ? '⏳ Generating… please wait' : '🚀 Generate & Publish Blog'}
                 </button>
-                <p style={{ color: '#d1d5db', fontSize: '0.72rem', marginTop: 10, textAlign: 'center' }}>Posts are auto-saved and published to the website immediately.</p>
+
+                {/* NEW: Generate Blog + Video button */}
+                <button onClick={generateAll} disabled={generating || generatingAll} style={{
+                  width: '100%', padding: '14px', borderRadius: 14, border: 'none', cursor: (generating || generatingAll) ? 'not-allowed' : 'pointer',
+                  background: generatingAll ? '#c4b5fd' : 'linear-gradient(135deg,#7c3aed,#4f46e5)',
+                  color: '#fff', fontSize: '1rem', fontWeight: 700, transition: 'all 0.2s', marginTop: 10,
+                  boxShadow: generatingAll ? 'none' : '0 4px 16px rgba(124,58,237,0.35)',
+                }}>
+                  {generatingAll ? '⏳ Generating Blog + Video… please wait (60s)' : '🎬 Generate Blog + Video + Cross-Publish'}
+                </button>
+                <p style={{ color: '#d1d5db', fontSize: '0.72rem', marginTop: 10, textAlign: 'center' }}>
+                  Blog → all platforms • Video script → YouTube (if configured) • LinkedIn video post • All cross-linked
+                </p>
               </div>
+
+              {/* Generate All Result */}
+              {genAllResult && (
+                <div style={{ marginTop: 16, background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 14, padding: '18px 20px' }}>
+                  <div style={{ fontWeight: 700, color: '#16a34a', marginBottom: 12, fontSize: '0.95rem' }}>✅ Blog + Video Generated!</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {genAllResult.blogUrl && (
+                      <a href={genAllResult.blogUrl} target="_blank" style={{ color: '#4f46e5', fontSize: '0.85rem', wordBreak: 'break-all' }}>
+                        📖 Blog: {genAllResult.blogUrl}
+                      </a>
+                    )}
+                    {genAllResult.youtubeUrl && (
+                      <a href={genAllResult.youtubeUrl} target="_blank" style={{ color: '#dc2626', fontSize: '0.85rem' }}>
+                        ▶️ YouTube: {genAllResult.youtubeUrl}
+                      </a>
+                    )}
+                    {genAllResult.summary && (
+                      <div style={{ marginTop: 8, fontSize: '0.8rem', color: '#6b7280' }}>
+                        {Object.entries(genAllResult.summary as Record<string, string>).map(([k, v]) => (
+                          <div key={k} style={{ marginBottom: 3 }}><strong>{k}:</strong> {v}</div>
+                        ))}
+                      </div>
+                    )}
+                    {!genAllResult.youtubeUrl && (
+                      <div style={{ marginTop: 6, padding: '10px 14px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 8, fontSize: '0.8rem', color: '#92400e' }}>
+                        💡 Video script is ready! Go to <strong>Video Studio</strong> tab, record the canvas animation, then the next "Generate Blog + Video" run will auto-upload to YouTube.
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
 
               {genError && (
                 <div style={{ marginTop: 16, background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 12, padding: '14px 18px', color: '#dc2626', fontSize: '0.85rem' }}>❌ {genError}</div>
