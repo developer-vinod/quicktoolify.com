@@ -573,6 +573,28 @@ const nextConfig = {
         destination: '/tools/word-counter',
         permanent: true,
       },
+      // Fix 5xx server error URLs
+      {
+        source: '/text-tools.html',
+        destination: '/category/text-tools',
+        permanent: true,
+      },
+      {
+        source: '/text-tools',
+        destination: '/category/text-tools',
+        permanent: true,
+      },
+      // Fix soft 404 — direct redirect bypasses double-hop
+      {
+        source: '/check-youtube-monetization-eligibility',
+        destination: '/tools/youtube-monetization-checker',
+        permanent: true,
+      },
+      {
+        source: '/check-youtube-monetization-eligibility.html',
+        destination: '/tools/youtube-monetization-checker',
+        permanent: true,
+      },
       {
         source: '/seo-tools/backlinks-checker',
         destination: '/tools/backlinks-checker',
