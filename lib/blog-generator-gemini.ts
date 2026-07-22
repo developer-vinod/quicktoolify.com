@@ -213,7 +213,7 @@ Output ONLY valid JSON. No markdown outside JSON.
 "excerpt" = 2 engaging sentences under 160 chars total`;
 
   const genAI = getGemini();
-  const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+  const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
   const result = await model.generateContent({
     contents: [
       {
