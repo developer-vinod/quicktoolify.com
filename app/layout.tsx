@@ -60,7 +60,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: '_aJOQRv7SxEjuDI6Su7SVb1rYgHEvFaSsTdKCchEZB4',
-    ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
+    other: {
+      'msvalidate.01': 'A538DADA1BBA7D5923FD34D5B0CF01FE',
+    },
   },
   category: 'technology',
 };
