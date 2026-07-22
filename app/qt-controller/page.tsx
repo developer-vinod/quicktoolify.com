@@ -352,31 +352,81 @@ export default function AdminPage() {
               {genResult?.success && (() => {
                 const results: any[] = genResult.publishResults || [];
                 const succeeded = results.filter((r: any) => r.success);
+                const failed = results.filter((r: any) => !r.success);
+
+                // Platform icons map
+                const icons: Record<string, string> = {
+                  'WordPress': '🌐', 'LinkedIn': '💼', 'Blogger': '📰', 'Bluesky': '🦋',
+                  'Tumblr': '📓', 'Substack': '📬', 'Pinterest': '📌', 'LiveJournal': '📖',
+                  'Twitter/X': '🐦', 'Telegram': '✈️', 'Dev.to': '👨‍💻',
+                  'Mastodon': '🐘', 'Vocal.media': '🎙️', 'HubPages': '📄',
+                };
+
                 return (
                   <div style={{ marginTop: 16, background: '#fff', border: '1px solid #e8ecf4', borderRadius: 18, overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
+                    {/* Header */}
                     <div style={{ background: 'linear-gradient(135deg,#16a34a,#15803d)', padding: '16px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <div>
                         <div style={{ color: '#fff', fontWeight: 700, fontSize: '1rem' }}>✅ Blog Published!</div>
-                        <div style={{ color: '#bbf7d0', fontSize: '0.8rem', marginTop: 2 }}>{succeeded.length}/{results.length} platforms succeeded</div>
+                        <div style={{ color: '#bbf7d0', fontSize: '0.8rem', marginTop: 2 }}>
+                          {succeeded.length}/{results.length} platforms ✅ | {failed.length} ❌
+                        </div>
                       </div>
                       <a href={`/blog/${genResult.post?.slug}`} target="_blank" style={{ background: '#fff', color: '#16a34a', fontWeight: 700, fontSize: '0.82rem', padding: '7px 14px', borderRadius: 9, textDecoration: 'none' }}>View Post →</a>
                     </div>
-                    <div style={{ padding: '16px 22px' }}>
-                      <p style={{ fontWeight: 600, color: '#111827', marginBottom: 4 }}>{genResult.post?.title}</p>
-                      <p style={{ color: '#9ca3af', fontSize: '0.8rem' }}>{genResult.post?.excerpt?.slice(0, 120)}…</p>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 14 }}>
+
+                    {/* Blog info */}
+                    <div style={{ padding: '14px 22px', borderBottom: '1px solid #f0f0f0' }}>
+                      <p style={{ fontWeight: 700, color: '#111827', fontSize: '0.9rem', marginBottom: 2 }}>{genResult.post?.title}</p>
+                      <p style={{ color: '#9ca3af', fontSize: '0.75rem' }}>{genResult.post?.category} • {genResult.post?.reading_time}</p>
+                    </div>
+
+                    {/* Platform grid */}
+                    <div style={{ padding: '14px 22px' }}>
+                      <p style={{ fontSize: '0.72rem', fontWeight: 700, color: '#6b7280', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>
+                        Platform Status
+                      </p>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
                         {results.map((r: any) => (
-                          <div key={r.platform} style={{ display: 'flex', alignItems: 'center', gap: 9, padding: '9px 12px', borderRadius: 10, background: r.success ? '#f0fdf4' : '#f9fafb', border: `1px solid ${r.success ? '#bbf7d0' : '#e5e7eb'}` }}>
-                            <span style={{ fontSize: '0.85rem' }}>{r.success ? '✅' : '⬜'}</span>
+                          <div key={r.platform} style={{
+                            display: 'flex', alignItems: 'center', gap: 8,
+                            padding: '8px 10px', borderRadius: 10,
+                            background: r.success ? '#f0fdf4' : r.error === 'Not configured' ? '#f9fafb' : '#fef2f2',
+                            border: `1px solid ${r.success ? '#bbf7d0' : r.error === 'Not configured' ? '#e5e7eb' : '#fecaca'}`,
+                          }}>
+                            <span style={{ fontSize: '1rem' }}>{icons[r.platform] || '🔗'}</span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#374151' }}>{r.platform}</div>
-                              <div style={{ fontSize: '0.7rem', color: r.success ? '#16a34a' : '#9ca3af', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                {r.success ? 'Posted' : (r.error?.slice(0, 30) || 'Skipped')}
-                              </div>
+                              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#374151' }}>{r.platform}</div>
+                              {r.success && r.url ? (
+                                <a href={r.url} target="_blank" rel="noopener noreferrer"
+                                  style={{ fontSize: '0.65rem', color: '#16a34a', textDecoration: 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>
+                                  ✅ View post →
+                                </a>
+                              ) : r.success ? (
+                                <div style={{ fontSize: '0.65rem', color: '#16a34a' }}>✅ Posted</div>
+                              ) : r.error === 'Not configured' ? (
+                                <div style={{ fontSize: '0.65rem', color: '#9ca3af' }}>⚙️ Not configured</div>
+                              ) : (
+                                <div style={{ fontSize: '0.65rem', color: '#dc2626', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                  ❌ {r.error?.slice(0, 35) || 'Failed'}
+                                </div>
+                              )}
                             </div>
                           </div>
                         ))}
                       </div>
+
+                      {/* Fix hints for failed platforms */}
+                      {failed.filter((r: any) => r.error !== 'Not configured' && r.error).length > 0 && (
+                        <div style={{ marginTop: 12, padding: '10px 12px', background: '#fff7ed', borderRadius: 10, border: '1px solid #fed7aa' }}>
+                          <p style={{ fontSize: '0.72rem', fontWeight: 700, color: '#92400e', marginBottom: 6 }}>⚠️ Failed platforms — errors:</p>
+                          {failed.filter((r: any) => r.error && r.error !== 'Not configured').map((r: any) => (
+                            <p key={r.platform} style={{ fontSize: '0.7rem', color: '#b45309', marginBottom: 2 }}>
+                              <strong>{r.platform}:</strong> {r.error?.slice(0, 80)}
+                            </p>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 );
