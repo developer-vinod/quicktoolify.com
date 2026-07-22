@@ -40,7 +40,6 @@ async function callGemini(prompt: string): Promise<string> {
     generationConfig: {
       temperature: 0.85,
       maxOutputTokens: 8192,
-      responseMimeType: 'application/json',
     },
   })
 

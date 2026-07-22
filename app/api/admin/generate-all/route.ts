@@ -3,7 +3,7 @@ import { generateAndSave } from '@/lib/blog-generator'
 import { publishToAll } from '@/lib/blog-publisher'
 import { generateVideoScript } from '@/lib/video-generator'
 
-export const maxDuration = 120
+export const maxDuration = 60
 
 /**
  * POST /api/admin/generate-all
@@ -98,147 +98,115 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await req.json()
-    const {
-      topic,
-      mode = 'auto',
-      videoUrl,       // optional: pre-recorded video from Cloudinary
-      toolName,
-      toolSlug,
-    } = body as {
+    const { topic, videoUrl, toolName, toolSlug } = body as {
       topic?: string
-      mode?: string
       videoUrl?: string
       toolName?: string
       toolSlug?: string
     }
 
-    // ── Step 1: Generate & save blog ─────────────────────────────────────────
-    console.log('[GenerateAll] Step 1: Generating blog...')
-    const blogResult = await generateAndSave(topic)
-    if (!blogResult.success || !blogResult.post) {
-      return NextResponse.json({ success: false, step: 'blog-generate', message: blogResult.error || 'Blog generation failed' }, { status: 500 })
-    }
-    const post = blogResult.post
-    const blogUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.quicktoolify.com'}/blog/${post.slug}`
-    results.blog = { success: true, slug: post.slug, title: post.title, url: blogUrl }
-    console.log(`[GenerateAll] Blog generated: ${post.title}`)
+    const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.quicktoolify.com'
 
-    // ── Step 2: Generate video script (direct lib call, no HTTP) ────────────
-    const resolvedToolName = toolName || post.title
-    const resolvedToolSlug = toolSlug || post.slug
-    console.log('[GenerateAll] Step 2: Generating video script...')
+    // ── Step 1: Blog generation + Video script IN PARALLEL ───────────────────
+    // Both AI calls run simultaneously — stays within 60s Vercel limit
+    console.log('[GenerateAll] Step 1: Blog + Video script in parallel...')
+
+    const [blogResult, videoResult] = await Promise.allSettled([
+      generateAndSave(topic),
+      generateVideoScript(toolName || topic || 'online tools', toolName, toolSlug).catch(e => ({ error: String(e) })),
+    ])
+
+    // Handle blog result
+    if (blogResult.status === 'rejected' || !blogResult.value?.success || !blogResult.value?.post) {
+      const err = blogResult.status === 'rejected' ? String(blogResult.reason) : blogResult.value?.error
+      return NextResponse.json({ success: false, step: 'blog-generate', message: err || 'Blog generation failed' }, { status: 500 })
+    }
+    const post = blogResult.value.post!
+    const blogUrl = `${SITE}/blog/${post.slug}`
+    results.blog = { success: true, slug: post.slug, title: post.title, url: blogUrl }
+    console.log(`[GenerateAll] Blog ✅: ${post.title}`)
+
+    // Handle video script result
     let videoScript: Record<string, unknown> | null = null
+    if (videoResult.status === 'fulfilled' && 'script' in (videoResult.value as object)) {
+      videoScript = (videoResult.value as { script: Record<string, unknown> }).script
+      results.videoScript = { success: true, title: videoScript.videoTitle }
+      console.log('[GenerateAll] Video script ✅')
+    } else {
+      const errMsg = videoResult.status === 'rejected' ? String(videoResult.reason) : String((videoResult.value as { error: string }).error)
+      results.videoScript = { success: false, error: errMsg }
+      console.warn('[GenerateAll] Video script failed:', errMsg)
+    }
+
+    // ── Step 2: Publish blog + optional YouTube upload IN PARALLEL ───────────
     let videoYoutubeId: string | null = null
     let youtubeUrl: string | null = null
 
-    try {
-      const { script } = await generateVideoScript(post.title, resolvedToolName, resolvedToolSlug)
-      videoScript = script
-      results.videoScript = { success: true, title: videoScript.videoTitle }
-      console.log('[GenerateAll] Video script generated ✅')
-    } catch (err) {
-      results.videoScript = { success: false, error: String(err) }
-      console.warn('[GenerateAll] Video script failed:', err)
-    }
+    const ytTitle = (videoScript?.youtubeTitle || videoScript?.videoTitle || post.title) as string
+    const ytDescription = videoScript?.youtubeDescription as string || [
+      post.excerpt || '',
+      '',
+      `📖 Full Article: ${blogUrl}`,
+      `🛠️ Try 240+ Free AI Tools — No Signup: ${SITE}`,
+      '',
+      ((videoScript?.hashtags as string[]) || []).join(' '),
+    ].join('\n')
+    const ytTags = ((videoScript?.seoTags as string[]) || (videoScript?.hashtags as string[]) || [post.title]).map((h: string) => h.replace('#', ''))
 
-    // ── Step 3: Upload video to YouTube (if videoUrl provided) ───────────────
-    if (videoUrl && process.env.YOUTUBE_REFRESH_TOKEN) {
-      console.log('[GenerateAll] Step 3: Uploading to YouTube...')
-      try {
-        const ytTitle       = videoScript?.videoTitle as string || post.title
-        const ytDescription = [
-          `${post.excerpt || ''}`,
-          '',
-          `📖 Full Article: ${blogUrl}`,
-          '',
-          `🛠️ Try 240+ Free AI Tools — No Signup: https://www.quicktoolify.com`,
-          `🔗 More tools: https://www.quicktoolify.com/tools`,
-          '',
-          ((videoScript?.hashtags as string[]) || []).join(' '),
-        ].join('\n')
-
-        videoYoutubeId = await uploadToYouTube(
-          videoUrl,
-          ytTitle.slice(0, 100),
-          ytDescription.slice(0, 5000),
-          ((videoScript?.hashtags as string[]) || [post.title]).map((h: string) => h.replace('#', '')),
-        )
-        youtubeUrl = `https://www.youtube.com/watch?v=${videoYoutubeId}`
-        results.youtube = { success: true, videoId: videoYoutubeId, url: youtubeUrl }
-        console.log(`[GenerateAll] YouTube uploaded: ${youtubeUrl}`)
-      } catch (err) {
-        results.youtube = { success: false, error: String(err) }
-        console.warn('[GenerateAll] YouTube upload failed:', err)
-      }
-    } else {
-      results.youtube = { success: false, skipped: true, reason: videoUrl ? 'YOUTUBE_REFRESH_TOKEN not set' : 'No video file — record canvas first' }
-    }
-
-    // ── Step 4: Publish blog to all cross-platforms ───────────────────────────
-    // Add YouTube URL to blog post for interlinking before publishing
     const enrichedPost = {
       ...post,
       content: youtubeUrl
-        ? `${post.content}\n\n---\n🎬 **Watch the video:** [${post.title} — YouTube](${youtubeUrl})\n📖 [Full article](${blogUrl})`
+        ? `${post.content}\n\n---\n🎬 **Watch:** [${ytTitle}](${youtubeUrl})\n📖 [Full article](${blogUrl})`
         : post.content,
     }
-    console.log('[GenerateAll] Step 4: Publishing to all platforms...')
-    const publishResults = await publishToAll(enrichedPost)
-    results.platforms = publishResults
-    const succeeded = publishResults.filter(r => r.success).length
-    console.log(`[GenerateAll] Published to ${succeeded}/${publishResults.length} platforms`)
 
-    // ── Step 5: Post video to LinkedIn natively (if YouTube upload succeeded) ─
-    if (youtubeUrl && process.env.LINKEDIN_ACCESS_TOKEN && process.env.LINKEDIN_PERSON_ID) {
-      console.log('[GenerateAll] Step 5: Posting video link to LinkedIn...')
-      try {
-        const linkedinText = [
-          `🎬 ${videoScript?.videoTitle || post.title}`,
-          '',
-          post.excerpt || '',
-          '',
-          `📖 Full article: ${blogUrl}`,
-          `▶️ Watch video: ${youtubeUrl}`,
-          '',
-          `🛠️ QuickToolify — 240+ free tools, no signup, no watermark`,
-          '',
-          ((videoScript?.hashtags as string[]) || []).slice(0, 5).join(' '),
-        ].join('\n')
+    const [publishSettled, ytSettled] = await Promise.allSettled([
+      publishToAll(enrichedPost),
+      videoUrl && process.env.YOUTUBE_REFRESH_TOKEN
+        ? uploadToYouTube(videoUrl, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
+        : Promise.reject('skipped'),
+    ])
 
-        const liRes = await fetch('https://api.linkedin.com/v2/ugcPosts', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${process.env.LINKEDIN_ACCESS_TOKEN}`,
-            'Content-Type': 'application/json',
-            'X-Restli-Protocol-Version': '2.0.0',
-          },
-          body: JSON.stringify({
-            author: `urn:li:person:${process.env.LINKEDIN_PERSON_ID}`,
-            lifecycleState: 'PUBLISHED',
-            specificContent: {
-              'com.linkedin.ugc.ShareContent': {
-                shareCommentary: { text: linkedinText },
-                shareMediaCategory: 'ARTICLE',
-                media: [{
-                  status: 'READY',
-                  description: { text: post.excerpt || '' },
-                  originalUrl: youtubeUrl,
-                  title: { text: (videoScript?.videoTitle || post.title) as string },
-                }],
-              },
-            },
-            visibility: { 'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC' },
-          }),
-        })
-        results.linkedinVideo = liRes.ok
-          ? { success: true, url: youtubeUrl }
-          : { success: false, error: `LinkedIn ${liRes.status}` }
-      } catch (err) {
-        results.linkedinVideo = { success: false, error: String(err) }
-      }
+    // Platforms result
+    if (publishSettled.status === 'fulfilled') {
+      const publishResults = publishSettled.value
+      const succeeded = publishResults.filter(r => r.success).length
+      results.platforms = publishResults
+      console.log(`[GenerateAll] Published to ${succeeded}/${publishResults.length} platforms`)
+    } else {
+      results.platforms = { error: String(publishSettled.reason) }
     }
 
-    // ── Done ─────────────────────────────────────────────────────────────────
+    // YouTube result
+    if (ytSettled.status === 'fulfilled') {
+      videoYoutubeId = ytSettled.value
+      youtubeUrl = `https://www.youtube.com/watch?v=${videoYoutubeId}`
+      results.youtube = { success: true, videoId: videoYoutubeId, url: youtubeUrl }
+      console.log(`[GenerateAll] YouTube ✅: ${youtubeUrl}`)
+    } else {
+      const ytReason = String(ytSettled.reason)
+      results.youtube = ytReason === 'skipped'
+        ? { success: false, skipped: true, reason: 'No video file — record canvas first' }
+        : { success: false, error: ytReason }
+    }
+
+    // ── Step 3: LinkedIn video post (if YouTube succeeded) ───────────────────
+    if (youtubeUrl && process.env.LINKEDIN_ACCESS_TOKEN && process.env.LINKEDIN_PERSON_ID) {
+      try {
+        const liText = [`🎬 ${ytTitle}`, '', post.excerpt || '', '', `📖 ${blogUrl}`, `▶️ ${youtubeUrl}`, '', `🛠️ QuickToolify — 240+ free tools, no signup`, '', ((videoScript?.hashtags as string[]) || []).slice(0, 5).join(' ')].join('\n')
+        const liRes = await fetch('https://api.linkedin.com/v2/ugcPosts', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${process.env.LINKEDIN_ACCESS_TOKEN}`, 'Content-Type': 'application/json', 'X-Restli-Protocol-Version': '2.0.0' },
+          body: JSON.stringify({ author: `urn:li:person:${process.env.LINKEDIN_PERSON_ID}`, lifecycleState: 'PUBLISHED', specificContent: { 'com.linkedin.ugc.ShareContent': { shareCommentary: { text: liText }, shareMediaCategory: 'ARTICLE', media: [{ status: 'READY', description: { text: post.excerpt || '' }, originalUrl: youtubeUrl, title: { text: ytTitle } }] } }, visibility: { 'com.linkedin.ugc.MemberNetworkVisibility': 'PUBLIC' } }),
+        })
+        results.linkedinVideo = liRes.ok ? { success: true } : { success: false, error: `LinkedIn ${liRes.status}` }
+      } catch (err) { results.linkedinVideo = { success: false, error: String(err) } }
+    }
+
+    // ── Response ──────────────────────────────────────────────────────────────
+    const platforms = Array.isArray(results.platforms) ? results.platforms as Array<{success:boolean}> : []
+    const succeeded = platforms.filter(r => r.success).length
+
     return NextResponse.json({
       success: true,
       blogUrl,
@@ -247,7 +215,7 @@ export async function POST(req: NextRequest) {
       results,
       summary: {
         blog:      '✅ Generated & saved',
-        platforms: `✅ Published to ${succeeded}/${publishResults.length} platforms`,
+        platforms: `${succeeded > 0 ? '✅' : '⚠️'} Published to ${succeeded}/${platforms.length} platforms`,
         video:     videoScript ? '✅ Script generated' : '⚠️ Script failed',
         youtube:   youtubeUrl ? `✅ ${youtubeUrl}` : '⏭️ Skipped (record video first)',
       },
