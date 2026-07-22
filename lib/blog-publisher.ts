@@ -321,18 +321,41 @@ export async function publishToTelegram(post: BlogPost): Promise<PublishResult> 
     return { platform, success: false, error: 'Not configured' }
   }
   try {
-    const text = `🛠️ *${post.title}*\n\n${post.excerpt}\n\n${(post.tags || []).slice(0, 5).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')}\n\n📖 [Read Article](${SITE}/blog/${post.slug})\n🚀 [Try Free Tools](${SITE})`
+    // Channel ID must start with @ for public channels or be numeric with -100 prefix
+    let chatId = process.env.TELEGRAM_CHANNEL_ID.trim()
+    // If it's a username without @, add it
+    if (!chatId.startsWith('@') && !chatId.startsWith('-') && isNaN(Number(chatId))) {
+      chatId = `@${chatId}`
+    }
+
+    const hashtags = (post.tags || []).slice(0, 5).map(t => `#${t.replace(/\s+/g, '_')}`).join(' ')
+    const text = `🛠️ *${post.title.replace(/[_*[\]()~`>#+\-=|{}.!]/g, '\\$&')}*\n\n${post.excerpt?.replace(/[_*[\]()~`>#+\-=|{}.!]/g, '\\$&') || ''}\n\n${hashtags}\n\n📖 [Read Article](${SITE}/blog/${post.slug})\n🚀 [Try Free Tools](${SITE})`
+
     const res = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        chat_id: process.env.TELEGRAM_CHANNEL_ID,
-        text, parse_mode: 'Markdown', disable_web_page_preview: false,
+        chat_id: chatId,
+        text,
+        parse_mode: 'MarkdownV2',
+        disable_web_page_preview: false,
       }),
     })
-    const data = await res.json() as { ok: boolean; description?: string }
-    if (!data.ok) throw new Error(data.description || 'Telegram error')
-    return { platform, success: true }
+    const data = await res.json() as { ok: boolean; description?: string; error_code?: number }
+
+    // Fallback to plain text if MarkdownV2 fails
+    if (!data.ok) {
+      const plainText = `🛠️ ${post.title}\n\n${post.excerpt || ''}\n\n📖 Read: ${SITE}/blog/${post.slug}`
+      const res2 = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: plainText, disable_web_page_preview: false }),
+      })
+      const data2 = await res2.json() as { ok: boolean; description?: string }
+      if (!data2.ok) throw new Error(data2.description || `Telegram error ${data.error_code}`)
+    }
+
+    return { platform, success: true, url: `${SITE}/blog/${post.slug}` }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
   }
@@ -698,7 +721,6 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
     return { platform, success: false, error: 'Not configured' }
   }
   try {
-    // Extract subdomain from URL
     const subdomain = process.env.SUBSTACK_PUBLICATION_URL
       .replace(/https?:\/\//, '')
       .replace(/\.substack\.com.*/, '')
@@ -706,39 +728,69 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
 
     const cookie = decodeURIComponent(process.env.SUBSTACK_API_KEY)
 
-    const bodyText = `${post.excerpt}\n\n${post.content.slice(0, 2000)}\n\n---\n📖 Full article: ${SITE}/blog/${post.slug}\n🛠️ Free Tools: ${SITE}/tools`
+    // Build Prosemirror doc from markdown-like content
+    const paragraphs = post.content
+      .split('\n\n')
+      .filter(p => p.trim().length > 0)
+      .slice(0, 20) // limit to avoid payload too large
+      .map(p => ({
+        type: 'paragraph',
+        content: [{ type: 'text', text: p.replace(/[#*`]/g, '').trim() }]
+      }))
 
-    const res = await fetch(`https://${subdomain}.substack.com/api/v1/posts`, {
+    // Add CTA paragraph
+    paragraphs.push({
+      type: 'paragraph',
+      content: [{ type: 'text', text: `📖 Read full article: ${SITE}/blog/${post.slug} | 🛠️ Try 240+ free tools: ${SITE}` }]
+    })
+
+    const draftBody = JSON.stringify({ type: 'doc', content: paragraphs })
+
+    // Try v1 endpoint first
+    const res = await fetch(`https://substack.com/api/v1/posts`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Cookie': `substack.sid=${cookie}`,
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        'Origin': `https://${subdomain}.substack.com`,
+        'Referer': `https://${subdomain}.substack.com/`,
       },
       body: JSON.stringify({
         draft_title: post.title,
-        draft_subtitle: post.excerpt,
-        draft_body: JSON.stringify({
-          type: 'doc',
-          content: [{
-            type: 'paragraph',
-            content: [{ type: 'text', text: bodyText }]
-          }]
-        }),
-        section_chosen: false,
+        draft_subtitle: post.excerpt?.slice(0, 255) || '',
+        draft_body: draftBody,
         audience: 'everyone',
+        section_chosen: false,
+        type: 'newsletter',
       }),
     })
 
     const responseText = await res.text()
-    if (!res.ok) throw new Error(`Substack ${res.status}: ${responseText.slice(0, 150)}`)
+    if (!res.ok) {
+      // Try subdomain-specific endpoint as fallback
+      const res2 = await fetch(`https://${subdomain}.substack.com/api/v1/posts`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': `substack.sid=${cookie}`,
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        },
+        body: JSON.stringify({
+          draft_title: post.title,
+          draft_subtitle: post.excerpt?.slice(0, 255) || '',
+          draft_body: draftBody,
+          audience: 'everyone',
+        }),
+      })
+      const text2 = await res2.text()
+      if (!res2.ok) throw new Error(`Substack ${res2.status}: ${text2.slice(0, 100)}`)
+      const data2 = JSON.parse(text2) as { id?: number; slug?: string }
+      return { platform, success: true, url: `https://${subdomain}.substack.com/p/${data2.slug || data2.id}` }
+    }
 
     const data = JSON.parse(responseText) as { id?: number; slug?: string }
-    const postUrl = data.slug
-      ? `https://${subdomain}.substack.com/p/${data.slug}`
-      : `https://${subdomain}.substack.com`
-
-    return { platform, success: true, url: postUrl }
+    return { platform, success: true, url: `https://${subdomain}.substack.com/p/${data.slug || data.id}` }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
   }
@@ -754,37 +806,50 @@ export async function publishToHubPages(post: BlogPost): Promise<PublishResult> 
 // Medium removed — API now requires paid plan (2026)
 
 // ─── Publish to All Platforms ────────────────────────────────────────────────
+// Active: WordPress, Blogger, LinkedIn, Bluesky, LiveJournal
+// Conditional: Substack, Twitter, Pinterest, Tumblr (only if configured)
+// Removed: Dev.to (404 API), Telegram (no traffic value)
 
 export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
-  // ── Active platforms ──────────────────────────────────────────────────────
-  const settled = await Promise.allSettled([
-    publishToWordPress(post),   // ✅ ENABLED — blog.quicktoolify.com
-    publishToLinkedIn(post),    // ✅ ENABLED — OAuth token
-    publishToBlogger(post),     // ✅ ENABLED — OAuth refresh token
-    publishToBluesky(post),     // ✅ ENABLED — app password
-    publishToTumblr(post),      // ✅ ENABLED
-    publishToSubstack(post),    // ✅ ENABLED
-    publishToPinterest(post),   // ✅ ENABLED — token via /api/pinterest-auth
-    publishToLiveJournal(post), // ✅ ENABLED — username + password
-    publishToTwitter(post),     // ✅ ENABLED — API v2 keys
-    publishToTelegram(post),    // ✅ ENABLED — bot token + channel ID
-    publishToDevTo(post),       // ✅ ENABLED — API key
+  // ── Always-on platforms (credentials pre-configured) ─────────────────────
+  const always = await Promise.allSettled([
+    publishToWordPress(post),   // ⭐ blog.quicktoolify.com — DoFollow backlink
+    publishToBlogger(post),     // ⭐ Google-owned — strong SEO signal
+    publishToLinkedIn(post),    // ⭐ Professional audience + viral potential
+    publishToBluesky(post),     // ⭐ Growing platform, real traffic
+    publishToLiveJournal(post), // ⭐ Free DoFollow backlink
   ])
-
-  const platforms = [
-    'WordPress', 'LinkedIn', 'Blogger', 'Bluesky', 'Tumblr',
-    'Substack', 'Pinterest', 'LiveJournal', 'Twitter/X', 'Telegram', 'Dev.to'
-  ]
-  const active = settled.map((r, i) =>
-    r.status === 'fulfilled' ? r.value : { platform: platforms[i], success: false, error: String(r.reason) }
+  const alwaysNames = ['WordPress', 'Blogger', 'LinkedIn', 'Bluesky', 'LiveJournal']
+  const alwaysResults = always.map((r, i) =>
+    r.status === 'fulfilled' ? r.value : { platform: alwaysNames[i], success: false, error: String(r.reason) }
   )
 
-  // ── Skipped platforms — no public API ─────────────────────────────────────
-  const skipped: PublishResult[] = [
-    { platform: 'Mastodon',    success: false, error: 'Not configured — instance URL needed' },
-    { platform: 'Vocal.media', success: false, error: 'No public API available'              },
-    { platform: 'HubPages',    success: false, error: 'No public API available'              },
-  ]
+  // ── Conditional platforms — only run if env vars are set ─────────────────
+  const conditional: Promise<PublishResult>[] = []
+  const conditionalNames: string[] = []
 
-  return [...active, ...skipped]
+  if (process.env.SUBSTACK_PUBLICATION_URL && process.env.SUBSTACK_API_KEY) {
+    conditional.push(publishToSubstack(post))
+    conditionalNames.push('Substack')
+  }
+  if (process.env.TWITTER_API_KEY && process.env.TWITTER_API_SECRET &&
+      process.env.TWITTER_ACCESS_TOKEN && process.env.TWITTER_ACCESS_SECRET) {
+    conditional.push(publishToTwitter(post))
+    conditionalNames.push('Twitter/X')
+  }
+  if (process.env.PINTEREST_ACCESS_TOKEN && process.env.PINTEREST_BOARD_ID) {
+    conditional.push(publishToPinterest(post))
+    conditionalNames.push('Pinterest')
+  }
+  if (process.env.TUMBLR_CONSUMER_KEY && process.env.TUMBLR_ACCESS_TOKEN && process.env.TUMBLR_BLOG_NAME) {
+    conditional.push(publishToTumblr(post))
+    conditionalNames.push('Tumblr')
+  }
+
+  const condSettled = await Promise.allSettled(conditional)
+  const condResults = condSettled.map((r, i) =>
+    r.status === 'fulfilled' ? r.value : { platform: conditionalNames[i], success: false, error: String(r.reason) }
+  )
+
+  return [...alwaysResults, ...condResults]
 }
