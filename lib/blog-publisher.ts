@@ -335,7 +335,7 @@ export async function publishToBluesky(post: BlogPost): Promise<PublishResult> {
     return { platform, success: false, error: 'Not configured' }
   }
   try {
-    // Get auth session
+    // Auth
     const authRes = await fetch('https://bsky.social/xrpc/com.atproto.server.createSession', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -347,25 +347,56 @@ export async function publishToBluesky(post: BlogPost): Promise<PublishResult> {
     const auth = await authRes.json() as { accessJwt?: string; did?: string; error?: string }
     if (!auth.accessJwt) throw new Error(auth.error || 'Bluesky auth failed')
 
-    const text = `🛠️ ${post.title}\n\n${post.excerpt.slice(0, 180)}...\n\n${SITE}/blog/${post.slug}`
+    const postUrl = `${SITE}/blog/${post.slug}`
+    const hashtags = (post.tags || []).slice(0, 3).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')
+
+    // Bluesky text limit is 300 chars — build carefully
+    const titlePart  = `🛠️ ${post.title}`
+    const excerptMax = 300 - titlePart.length - postUrl.length - hashtags.length - 6
+    const excerptPart = post.excerpt.slice(0, Math.max(0, excerptMax))
+    const text = `${titlePart}\n\n${excerptPart}\n\n${hashtags}\n\n${postUrl}`.slice(0, 300)
+
+    // Build facets for clickable URL link
+    const urlStart = Buffer.byteLength(text.slice(0, text.lastIndexOf(postUrl)), 'utf8')
+    const urlEnd   = urlStart + Buffer.byteLength(postUrl, 'utf8')
+
+    const record: Record<string, unknown> = {
+      text,
+      $type: 'app.bsky.feed.post',
+      createdAt: new Date().toISOString(),
+      facets: [
+        {
+          index: { byteStart: urlStart, byteEnd: urlEnd },
+          features: [{ $type: 'app.bsky.richtext.facet#link', uri: postUrl }],
+        },
+      ],
+    }
+
+    // Add link card embed
+    record.embed = {
+      $type: 'app.bsky.embed.external',
+      external: {
+        uri: postUrl,
+        title: post.title,
+        description: post.excerpt.slice(0, 300),
+      },
+    }
+
     const postRes = await fetch('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
       method: 'POST',
-      headers: {
-        Authorization: `Bearer ${auth.accessJwt}`,
-        'Content-Type': 'application/json',
-      },
+      headers: { Authorization: `Bearer ${auth.accessJwt}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         repo: auth.did,
         collection: 'app.bsky.feed.post',
-        record: {
-          text,
-          $type: 'app.bsky.feed.post',
-          createdAt: new Date().toISOString(),
-        },
+        record,
       }),
     })
-    if (!postRes.ok) throw new Error(`Bluesky post failed: ${postRes.status}`)
-    return { platform, success: true, url: `https://bsky.app` }
+    if (!postRes.ok) {
+      const errText = await postRes.text()
+      throw new Error(`Bluesky post failed ${postRes.status}: ${errText.slice(0, 150)}`)
+    }
+    const postData = await postRes.json() as { uri?: string }
+    return { platform, success: true, url: postData.uri ? `https://bsky.app/profile/${process.env.BLUESKY_IDENTIFIER}/post/${postData.uri?.split('/').pop()}` : `https://bsky.app` }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
   }
