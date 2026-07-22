@@ -29,24 +29,41 @@ export async function GET(req: NextRequest) {
   const code  = searchParams.get('code')
   const error = searchParams.get('error')
 
-  const clientId     = process.env.GMB_CLIENT_ID     || process.env.BLOGGER_CLIENT_ID
-  const clientSecret = process.env.GMB_CLIENT_SECRET || process.env.BLOGGER_CLIENT_SECRET
+  // Try all possible sources for the OAuth credentials
+  const clientId     = process.env.GMB_CLIENT_ID
+                    || process.env.GOOGLE_CLIENT_ID
+                    || process.env.BLOGGER_CLIENT_ID
+  const clientSecret = process.env.GMB_CLIENT_SECRET
+                    || process.env.GOOGLE_CLIENT_SECRET
+                    || process.env.BLOGGER_CLIENT_SECRET
 
   // ── Not configured ───────────────────────────────────────────────────────
   if (!clientId || !clientSecret) {
-    return NextResponse.json({
-      error: 'GMB_CLIENT_ID and GMB_CLIENT_SECRET not configured',
-      tip: 'You can reuse your existing BLOGGER_CLIENT_ID and BLOGGER_CLIENT_SECRET if they are in the same Google Cloud project.',
-      instructions: [
-        '1. Go to https://console.cloud.google.com/ → select "quicktoolify" project',
-        '2. APIs & Services → Library → search "My Business API" → Enable',
-        '3. APIs & Services → Credentials → your existing OAuth client',
-        '4. Add redirect URI: https://www.quicktoolify.com/api/admin/gmb-auth',
-        '5. Set GMB_CLIENT_ID = your client ID (or same as BLOGGER_CLIENT_ID)',
-        '6. Set GMB_CLIENT_SECRET = your client secret',
-        '7. Then visit this URL again',
-      ],
-    }, { status: 400 })
+    return new NextResponse(htmlPage('⚙️ GMB Setup Required', `
+      <div class="section">
+        <h2 style="color:#f59e0b">⚙️ Setup Required — 2 Steps</h2>
+
+        <h3>Step 1 — Get Client Secret from Google Cloud</h3>
+        <ol style="line-height:2">
+          <li>Go to <a href="https://console.cloud.google.com/auth/clients?project=quicktoolify-472607" target="_blank" style="color:#a855f7">Google Cloud Console → Credentials</a></li>
+          <li>Click your OAuth client <strong>quicktoolify-blogger</strong></li>
+          <li>Under "Client secrets" → click <strong>+ Add secret</strong></li>
+          <li>Copy the new secret value</li>
+        </ol>
+
+        <h3>Step 2 — Add to Vercel</h3>
+        <ol style="line-height:2">
+          <li>Go to <a href="https://vercel.com/dashboard" target="_blank" style="color:#a855f7">Vercel → quicktoolify-com → Settings → Environment Variables</a></li>
+          <li>Add: <code style="background:#0d0d1a;padding:2px 6px;border-radius:4px">GMB_CLIENT_SECRET</code> = (paste the secret from Step 1)</li>
+          <li>Click Save → then <strong>Redeploy</strong></li>
+          <li>Come back to this page</li>
+        </ol>
+
+        <div class="warn-box">
+          ✅ GMB_CLIENT_ID is already set. Only GMB_CLIENT_SECRET is missing.
+        </div>
+      </div>
+    `), { headers: { 'Content-Type': 'text/html' } })
   }
 
   // ── Step 2: Callback — exchange code for tokens ──────────────────────────

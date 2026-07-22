@@ -764,10 +764,10 @@ async function getGMBAccessToken(): Promise<string> {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
-      client_id: process.env.GMB_CLIENT_ID || process.env.BLOGGER_CLIENT_ID || '',
-      client_secret: process.env.GMB_CLIENT_SECRET || process.env.BLOGGER_CLIENT_SECRET || '',
+      client_id:     process.env.GMB_CLIENT_ID     || process.env.GOOGLE_CLIENT_ID     || process.env.BLOGGER_CLIENT_ID     || '',
+      client_secret: process.env.GMB_CLIENT_SECRET || process.env.GOOGLE_CLIENT_SECRET || process.env.BLOGGER_CLIENT_SECRET || '',
       refresh_token: process.env.GMB_REFRESH_TOKEN || '',
-      grant_type: 'refresh_token',
+      grant_type:    'refresh_token',
     }),
   })
   const data = await res.json() as { access_token?: string; error?: string; error_description?: string }
