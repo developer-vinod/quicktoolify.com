@@ -28,6 +28,7 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const code  = searchParams.get('code')
   const error = searchParams.get('error')
+  // Google may append ?iss= parameter — safe to ignore
 
   // Try all possible sources for the OAuth credentials
   const clientId     = process.env.GMB_CLIENT_ID
@@ -91,11 +92,17 @@ export async function GET(req: NextRequest) {
         }),
       })
 
-      const tokens = await tokenRes.json() as {
-        access_token?:  string
-        refresh_token?: string
-        error?:         string
-        error_description?: string
+      const tokenText = await tokenRes.text()
+      let tokens: { access_token?: string; refresh_token?: string; error?: string; error_description?: string }
+      try {
+        tokens = JSON.parse(tokenText)
+      } catch {
+        return new NextResponse(htmlPage('❌ Token Parse Error', `
+          <div class="error-box">
+            <h2>❌ Token Response Parse Failed</h2>
+            <pre style="font-size:12px;overflow:auto;color:#f87171">${tokenText.slice(0, 500)}</pre>
+          </div>
+        `), { headers: { 'Content-Type': 'text/html' } })
       }
 
       if (tokens.error || !tokens.access_token) {
