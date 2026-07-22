@@ -20,47 +20,47 @@ const SITE = 'https://www.quicktoolify.com'
 // ─── Groq (Primary AI) ────────────────────────────────────────────────────────
 
 /**
- * Calls Groq API with llama-3.3-70b-versatile.
- * Fast, free tier, 6000 RPD — ideal for blog generation.
+ * Calls Groq API with key rotation across multiple keys.
+ * Uses smaller models first to avoid TPM rate limits.
  */
 async function callGroq(prompt: string): Promise<string> {
-  const apiKey = process.env.GROQ_API_KEY
-  if (!apiKey) throw new Error('GROQ_API_KEY not configured')
-
-  console.log('[BlogGen] Using Groq fallback (smaller model to avoid TPM limits)')
-
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: 'llama-3.1-8b-instant',   // smaller model = higher TPM limit
-      messages: [{ role: 'user', content: prompt }],
-      temperature: 0.75,
-      max_tokens: 6000,                 // reduced from 8192
-    }),
-    signal: AbortSignal.timeout(45000),
-  })
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '')
-    throw new Error(`Groq error ${res.status}: ${errText.slice(0, 200)}`)
+  // Collect all available Groq keys
+  const apiKeys: string[] = []
+  if (process.env.GROQ_API_KEY?.trim()) apiKeys.push(process.env.GROQ_API_KEY.trim())
+  for (let i = 2; i <= 10; i++) {
+    const k = process.env[`GROQ_API_KEY_${i}`]
+    if (k?.trim()) apiKeys.push(k.trim())
   }
+  if (!apiKeys.length) throw new Error('No GROQ_API_KEY configured')
 
-  const data = await res.json() as {
-    choices?: Array<{ message?: { content?: string } }>
-    error?: { message: string }
+  // smaller models = higher TPM limits = less rate limiting
+  const models = ['llama-3.1-8b-instant', 'mixtral-8x7b-32768', 'llama-3.3-70b-versatile']
+
+  for (const apiKey of apiKeys) {
+    for (const model of models) {
+      try {
+        console.log(`[BlogGen] Trying Groq ${model}`)
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'user', content: prompt }],
+            temperature: 0.75,
+            max_tokens: 6000,
+          }),
+          signal: AbortSignal.timeout(45000),
+        })
+        if (res.status === 429) { console.warn(`[BlogGen] Groq ${model} rate limited, next key`); continue }
+        if (!res.ok) { console.warn(`[BlogGen] Groq ${model} error ${res.status}`); continue }
+        const data = await res.json() as { choices?: Array<{ message?: { content?: string } }>; error?: { message: string } }
+        if (data.error) { console.warn(`[BlogGen] Groq error: ${data.error.message}`); continue }
+        const text = data.choices?.[0]?.message?.content
+        if (text) { console.log(`[BlogGen] Groq ${model} ✅`); return text }
+      } catch (err) { console.warn(`[BlogGen] Groq ${model} failed: ${err}`); continue }
+    }
   }
-
-  if (data.error) throw new Error(`Groq API error: ${data.error.message}`)
-
-  const text = data.choices?.[0]?.message?.content
-  if (!text) throw new Error('Groq returned empty content')
-
-  console.log('[BlogGen] Groq succeeded ✅')
-  return text
+  throw new Error('All Groq keys and models exhausted')
 }
 
 // ─── Gemini Key Rotation (Fallback) ──────────────────────────────────────────

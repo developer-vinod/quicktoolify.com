@@ -59,40 +59,57 @@ async function callGemini(prompt: string): Promise<string> {
   throw new Error('All Gemini keys exhausted')
 }
 
-// ─── Groq (Fallback) ──────────────────────────────────────────────────────────
+// ─── Groq (Fallback) — multi-key rotation ────────────────────────────────────
+
+function getGroqKeys(): string[] {
+  const keys: string[] = []
+  // Primary key
+  if (process.env.GROQ_API_KEY?.trim()) keys.push(process.env.GROQ_API_KEY.trim())
+  // Additional keys with rotation
+  for (let i = 2; i <= 10; i++) {
+    const k = process.env[`GROQ_API_KEY_${i}`]
+    if (k?.trim()) keys.push(k.trim())
+  }
+  return keys
+}
 
 async function callGroq(prompt: string): Promise<string> {
-  const apiKey = process.env.GROQ_API_KEY
-  if (!apiKey) throw new Error('GROQ_API_KEY not configured')
-  // Use smaller/faster models to avoid TPM rate limits
+  const apiKeys = getGroqKeys()
+  if (!apiKeys.length) throw new Error('No GROQ_API_KEY configured')
+
+  // Use smaller/faster models first — higher TPM limits
   const models = [
-    'llama-3.1-8b-instant',      // 20k TPM — less likely to hit limits
+    'llama-3.1-8b-instant',      // 20k TPM — best for avoiding limits
     'mixtral-8x7b-32768',        // good fallback
-    'llama-3.3-70b-versatile',   // last resort — hits limits on heavy usage
+    'llama-3.3-70b-versatile',   // last resort
   ]
-  for (const model of models) {
-    try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model,
-          messages: [{ role: 'user', content: prompt }],
-          temperature: 0.85,
-          max_tokens: 6000,
-          response_format: { type: 'json_object' },
-        }),
-        signal: AbortSignal.timeout(30000),
-      })
-      if (res.status === 429) continue
-      if (!res.ok) continue
-      const data = await res.json() as { choices?: Array<{ message?: { content?: string } }>; error?: { message: string } }
-      if (data.error) continue
-      const text = data.choices?.[0]?.message?.content
-      if (text?.trim()) { console.log(`[VideoGen] Groq ${model} ✅`); return text }
-    } catch { continue }
+
+  // Try each key × each model
+  for (const apiKey of apiKeys) {
+    for (const model of models) {
+      try {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'user', content: prompt }],
+            temperature: 0.85,
+            max_tokens: 6000,
+            response_format: { type: 'json_object' },
+          }),
+          signal: AbortSignal.timeout(30000),
+        })
+        if (res.status === 429) { console.warn(`[VideoGen] Groq ${model} key rate limited, trying next`); continue }
+        if (!res.ok) continue
+        const data = await res.json() as { choices?: Array<{ message?: { content?: string } }>; error?: { message: string } }
+        if (data.error) continue
+        const text = data.choices?.[0]?.message?.content
+        if (text?.trim()) { console.log(`[VideoGen] Groq ${model} ✅`); return text }
+      } catch { continue }
+    }
   }
-  throw new Error('All Groq models failed')
+  throw new Error('All Groq keys and models exhausted')
 }
 
 // ─── Pexels B-roll ────────────────────────────────────────────────────────────
