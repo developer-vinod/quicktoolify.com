@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateAndSave } from '@/lib/blog-generator'
 import { publishToAll } from '@/lib/blog-publisher'
+import { generateVideoScript } from '@/lib/video-generator'
 
 export const maxDuration = 120
 
@@ -90,18 +91,6 @@ async function uploadToYouTube(
   return result.id
 }
 
-async function generateVideoScript(topic: string, toolName: string, toolSlug: string): Promise<Record<string, unknown>> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.quicktoolify.com'}/api/admin/video-generate`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ topic, toolName, toolSlug }),
-    signal: AbortSignal.timeout(60000),
-  })
-  const data = await res.json() as { success: boolean; script?: Record<string, unknown>; message?: string }
-  if (!data.success || !data.script) throw new Error(data.message || 'Video script generation failed')
-  return data.script
-}
-
 // ── POST handler ─────────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {
@@ -134,7 +123,7 @@ export async function POST(req: NextRequest) {
     results.blog = { success: true, slug: post.slug, title: post.title, url: blogUrl }
     console.log(`[GenerateAll] Blog generated: ${post.title}`)
 
-    // ── Step 2: Generate video script ────────────────────────────────────────
+    // ── Step 2: Generate video script (direct lib call, no HTTP) ────────────
     const resolvedToolName = toolName || post.title
     const resolvedToolSlug = toolSlug || post.slug
     console.log('[GenerateAll] Step 2: Generating video script...')
@@ -143,7 +132,8 @@ export async function POST(req: NextRequest) {
     let youtubeUrl: string | null = null
 
     try {
-      videoScript = await generateVideoScript(post.title, resolvedToolName, resolvedToolSlug)
+      const { script } = await generateVideoScript(post.title, resolvedToolName, resolvedToolSlug)
+      videoScript = script
       results.videoScript = { success: true, title: videoScript.videoTitle }
       console.log('[GenerateAll] Video script generated ✅')
     } catch (err) {
