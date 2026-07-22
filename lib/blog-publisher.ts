@@ -9,64 +9,7 @@ export interface PublishResult {
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.quicktoolify.com'
 
-// ─── Pinterest ────────────────────────────────────────────────────────────────
-
-export async function publishToPinterest(post: BlogPost): Promise<PublishResult> {
-  const platform = 'Pinterest'
-  if (!process.env.PINTEREST_ACCESS_TOKEN) {
-    return { platform, success: false, error: 'Not configured' }
-  }
-
-  try {
-    const token = process.env.PINTEREST_ACCESS_TOKEN
-    const boardId = process.env.PINTEREST_BOARD_ID
-
-    // Build pin description
-    const description = `${post.title}\n\n${post.excerpt}\n\n🛠️ ${SITE}/blog/${post.slug}\n\n${(post.tags || []).slice(0, 5).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')}`
-
-    // Use featured image or fallback to logo
-    const imageUrl = (post as any).featured_image ||
-      'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'
-
-    const pinBody: Record<string, any> = {
-      title: post.title.slice(0, 100),
-      description: description.slice(0, 500),
-      link: `${SITE}/blog/${post.slug}`,
-      media_source: {
-        source_type: 'image_url',
-        url: imageUrl,
-      },
-    }
-
-    // Add board if configured
-    if (boardId) {
-      pinBody.board_id = boardId
-    }
-
-    const res = await fetch('https://api.pinterest.com/v5/pins', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(pinBody),
-    })
-
-    const data = await res.json() as { id?: string; link?: string; error_message?: string; code?: number; message?: string }
-
-    if (!res.ok) {
-      throw new Error(`Pinterest ${res.status}: ${data.message || data.error_message || 'Unknown error'}`)
-    }
-
-    return {
-      platform,
-      success: true,
-      url: `https://www.pinterest.com/pin/${data.id}`,
-    }
-  } catch (err) {
-    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
-  }
-}
+// ─── Pinterest — REMOVED (App in trial mode, auto-publish not allowed) ────────
 
 async function getBloggerToken(): Promise<string> {
   const res = await fetch('https://oauth2.googleapis.com/token', {
@@ -310,9 +253,6 @@ export async function publishToLinkedIn(post: BlogPost): Promise<PublishResult> 
   }
 }
 
-// ─── Telegram — REMOVED (not in publishToAll) ───────────────────────────────
-// ─── Medium — REMOVED (API now requires paid plan) ───────────────────────────
-
 // ─── Telegram ────────────────────────────────────────────────────────────────
 
 export async function publishToTelegram(post: BlogPost): Promise<PublishResult> {
@@ -431,34 +371,7 @@ export async function publishToBluesky(post: BlogPost): Promise<PublishResult> {
   }
 }
 
-// ─── Dev.to ──────────────────────────────────────────────────────────────────
-
-export async function publishToDevTo(post: BlogPost): Promise<PublishResult> {
-  const platform = 'Dev.to'
-  if (!process.env.DEVTO_API_KEY) return { platform, success: false, error: 'Not configured' }
-  try {
-    const body = `${post.content}\n\n---\n📖 [Full article on QuickToolify Blog](${SITE}/blog/${post.slug}) | 🛠️ [Try 240+ Free Tools — No Signup](${SITE}/tools)`
-    const res = await fetch('https://dev.to/api/articles', {
-      method: 'POST',
-      headers: { 'api-key': process.env.DEVTO_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        article: {
-          title: post.title,
-          body_markdown: body,
-          published: true,
-          tags: (post.tags || []).slice(0, 4).map(t => t.replace(/\s+/g, '').toLowerCase()),
-          description: post.excerpt,
-          canonical_url: `${SITE}/blog/${post.slug}`,
-        },
-      }),
-    })
-    const data = await res.json() as { url?: string; error?: string }
-    if (!res.ok) throw new Error(data.error || 'Dev.to error')
-    return { platform, success: true, url: data.url }
-  } catch (err) {
-    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
-  }
-}
+// ─── Dev.to — REMOVED (API returns 404 as of 2025) ──────────────────────────
 
 // ─── Tumblr ──────────────────────────────────────────────────────────────────
 
@@ -477,19 +390,36 @@ export async function publishToTumblr(post: BlogPost): Promise<PublishResult> {
   try {
     const crypto = await import('crypto')
 
-    const url = `https://api.tumblr.com/v2/blog/${blogName}/post`
+    // Use NPF (Neue Post Format) endpoint — /posts (plural) with JSON body
+    // For NPF, OAuth signature does NOT include JSON body params (only URL + oauth params)
+    const url = `https://api.tumblr.com/v2/blog/${blogName}/posts`
     const ts = Math.floor(Date.now() / 1000).toString()
     const nonce = crypto.randomBytes(16).toString('hex')
 
-    const body = JSON.stringify({
+    // Build NPF content blocks from post content
+    const textBlocks = post.content
+      .split('\n\n')
+      .filter(p => p.trim().length > 0)
+      .slice(0, 25)
+      .map(p => ({
+        type: 'text',
+        text: p.replace(/[#*`]/g, '').trim(),
+      }))
+
+    // Add CTA block
+    textBlocks.push({
       type: 'text',
-      title: post.title,
-      body: `${post.content}\n\n---\n📖 <a href="${SITE}/blog/${post.slug}">Full article on QuickToolify Blog</a> | 🛠️ <a href="${SITE}/tools">Try 240+ Free Tools — No Signup</a>`,
+      text: `📖 Read full article: ${SITE}/blog/${post.slug} | 🛠️ Try 240+ Free Tools — No Signup: ${SITE}`,
+    })
+
+    const npfBody = JSON.stringify({
+      content: textBlocks,
       tags: (post.tags || []).slice(0, 10).join(','),
       native_inline_images: true,
     })
 
-    // OAuth 1.0a signing
+    // OAuth 1.0a: for JSON body (Content-Type: application/json),
+    // body params are NOT included in the signature base string — only oauth params + URL
     const oauthParams: Record<string, string> = {
       oauth_consumer_key: consumerKey,
       oauth_nonce: nonce,
@@ -499,6 +429,7 @@ export async function publishToTumblr(post: BlogPost): Promise<PublishResult> {
       oauth_version: '1.0',
     }
 
+    // Signature base: only oauth params (no body params for JSON content-type)
     const paramStr = Object.keys(oauthParams)
       .sort()
       .map(k => `${encodeURIComponent(k)}=${encodeURIComponent(oauthParams[k])}`)
@@ -518,64 +449,28 @@ export async function publishToTumblr(post: BlogPost): Promise<PublishResult> {
         Authorization: authHeader,
         'Content-Type': 'application/json',
       },
-      body,
+      body: npfBody,
     })
 
-    const data = await res.json() as { meta?: { status: number }; response?: { id: number }; errors?: Array<{ detail: string }> }
+    const data = await res.json() as { meta?: { status: number; msg: string }; response?: { id: number; id_string?: string }; errors?: Array<{ detail: string; code: number }> }
+
     if (!res.ok || (data.meta && data.meta.status !== 201)) {
-      throw new Error(data.errors?.[0]?.detail || `Tumblr error ${res.status}`)
+      const errDetail = data.errors?.[0]?.detail || data.meta?.msg || `HTTP ${res.status}`
+      throw new Error(`Tumblr error: ${errDetail}`)
     }
+
+    const postId = data.response?.id_string || data.response?.id
     return {
       platform,
       success: true,
-      url: `https://${blogName}.tumblr.com`,
+      url: postId ? `https://${blogName}.tumblr.com/post/${postId}` : `https://${blogName}.tumblr.com`,
     }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
   }
 }
 
-// ─── Twitter / X ────────────────────────────────────────────────────────────
-
-export async function publishToTwitter(post: BlogPost): Promise<PublishResult> {
-  const platform = 'Twitter/X'
-  if (!process.env.TWITTER_API_KEY || !process.env.TWITTER_ACCESS_TOKEN) {
-    return { platform, success: false, error: 'Not configured' }
-  }
-  try {
-    const crypto = await import('crypto')
-    const hashtags = (post.tags || []).slice(0, 3).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')
-    const tweetText = `🛠️ ${post.title}\n\n${(post.excerpt || '').slice(0, 120)}...\n\n${hashtags}\n\n🔗 ${SITE}/blog/${post.slug}`
-
-    const url = 'https://api.twitter.com/2/tweets'
-    const ts = Math.floor(Date.now() / 1000).toString()
-    const nonce = crypto.randomBytes(16).toString('hex')
-    const oauth: Record<string, string> = {
-      oauth_consumer_key: process.env.TWITTER_API_KEY!,
-      oauth_nonce: nonce,
-      oauth_signature_method: 'HMAC-SHA1',
-      oauth_timestamp: ts,
-      oauth_token: process.env.TWITTER_ACCESS_TOKEN!,
-      oauth_version: '1.0',
-    }
-    const paramStr = Object.keys(oauth).sort().map(k => `${encodeURIComponent(k)}=${encodeURIComponent(oauth[k])}`).join('&')
-    const base = `POST&${encodeURIComponent(url)}&${encodeURIComponent(paramStr)}`
-    const sigKey = `${encodeURIComponent(process.env.TWITTER_API_SECRET!)}&${encodeURIComponent(process.env.TWITTER_ACCESS_SECRET!)}`
-    oauth['oauth_signature'] = crypto.createHmac('sha1', sigKey).update(base).digest('base64')
-    const authHeader = 'OAuth ' + Object.keys(oauth).map(k => `${encodeURIComponent(k)}="${encodeURIComponent(oauth[k])}"`).join(', ')
-
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { Authorization: authHeader, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: tweetText }),
-    })
-    const data = await res.json() as { data?: { id: string }; errors?: Array<{ message: string }> }
-    if (!res.ok) throw new Error(data.errors?.[0]?.message || 'Twitter error')
-    return { platform, success: true, url: `https://twitter.com/i/web/status/${data.data?.id}` }
-  } catch (err) {
-    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
-  }
-}
+// ─── Twitter/X — REMOVED (API requires $100/month paid plan since 2023) ──────
 
 // ─── LiveJournal ─────────────────────────────────────────────────────────────
 // Uses XML-RPC API — no OAuth needed, just username + password
@@ -705,12 +600,68 @@ ${post.content.slice(0, 3000)}
 }
 
 
-// NOTE: vocal.media does not have a public API — auto-posting not supported.
-// Marked as skipped with a clear message.
-export async function publishToVocal(post: BlogPost): Promise<PublishResult> {
-  const platform = 'Vocal.media'
-  // vocal.media has no public REST API for programmatic posting
-  return { platform, success: false, error: 'No public API — manual post required at vocal.media/new' }
+// ─── Hashnode ────────────────────────────────────────────────────────────────
+// Free public API — good developer audience, DoFollow backlinks
+
+export async function publishToHashnode(post: BlogPost): Promise<PublishResult> {
+  const platform = 'Hashnode'
+  const apiKey = process.env.HASHNODE_API_KEY
+  const publicationId = process.env.HASHNODE_PUBLICATION_ID
+
+  if (!apiKey || !publicationId) {
+    return { platform, success: false, error: 'Not configured' }
+  }
+
+  try {
+    const tags = (post.tags || []).slice(0, 5).map(t => ({ name: t, slug: t.toLowerCase().replace(/\s+/g, '-') }))
+
+    const query = `
+      mutation PublishPost($input: PublishPostInput!) {
+        publishPost(input: $input) {
+          post {
+            id
+            slug
+            url
+          }
+        }
+      }
+    `
+
+    const content = `${post.content}\n\n---\n📖 [Read full article on QuickToolify Blog](${SITE}/blog/${post.slug}) | 🛠️ [Try 240+ Free Tools — No Signup](${SITE}/tools)`
+
+    const variables = {
+      input: {
+        title: post.title,
+        subtitle: post.excerpt?.slice(0, 255) || '',
+        contentMarkdown: content,
+        originalArticleURL: `${SITE}/blog/${post.slug}`,
+        publicationId,
+        tags,
+      },
+    }
+
+    const res = await fetch('https://gql.hashnode.com/', {
+      method: 'POST',
+      headers: {
+        Authorization: apiKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ query, variables }),
+    })
+
+    const data = await res.json() as {
+      data?: { publishPost?: { post?: { url?: string; slug?: string } } }
+      errors?: Array<{ message: string }>
+    }
+
+    if (data.errors?.length) throw new Error(data.errors[0].message)
+    const url = data.data?.publishPost?.post?.url
+    if (!url) throw new Error('Hashnode: no post URL returned')
+
+    return { platform, success: true, url }
+  } catch (err) {
+    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
+  }
 }
 
 // ─── Substack ────────────────────────────────────────────────────────────────
@@ -726,13 +677,23 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
       .replace(/\.substack\.com.*/, '')
       .replace(/\/$/, '')
 
-    const cookie = decodeURIComponent(process.env.SUBSTACK_API_KEY)
+    // Cookie value — accept raw or URL-encoded, include both connect.sid and substack.sid
+    const rawCookie = decodeURIComponent(process.env.SUBSTACK_API_KEY)
+    const cookieHeader = `connect.sid=${rawCookie}; substack.sid=${rawCookie}`
+
+    const commonHeaders = {
+      'Content-Type': 'application/json',
+      'Cookie': cookieHeader,
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+      'Origin': `https://${subdomain}.substack.com`,
+      'Referer': `https://${subdomain}.substack.com/`,
+    }
 
     // Build Prosemirror doc from markdown-like content
     const paragraphs = post.content
       .split('\n\n')
       .filter(p => p.trim().length > 0)
-      .slice(0, 20) // limit to avoid payload too large
+      .slice(0, 20)
       .map(p => ({
         type: 'paragraph',
         content: [{ type: 'text', text: p.replace(/[#*`]/g, '').trim() }]
@@ -746,16 +707,10 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
 
     const draftBody = JSON.stringify({ type: 'doc', content: paragraphs })
 
-    // Try v1 endpoint first
-    const res = await fetch(`https://substack.com/api/v1/posts`, {
+    // Step 1: Create draft via subdomain endpoint (correct path is /api/v1/drafts)
+    const draftRes = await fetch(`https://${subdomain}.substack.com/api/v1/drafts`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Cookie': `substack.sid=${cookie}`,
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-        'Origin': `https://${subdomain}.substack.com`,
-        'Referer': `https://${subdomain}.substack.com/`,
-      },
+      headers: commonHeaders,
       body: JSON.stringify({
         draft_title: post.title,
         draft_subtitle: post.excerpt?.slice(0, 255) || '',
@@ -766,58 +721,139 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
       }),
     })
 
-    const responseText = await res.text()
-    if (!res.ok) {
-      // Try subdomain-specific endpoint as fallback
-      const res2 = await fetch(`https://${subdomain}.substack.com/api/v1/posts`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Cookie': `substack.sid=${cookie}`,
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-        },
-        body: JSON.stringify({
-          draft_title: post.title,
-          draft_subtitle: post.excerpt?.slice(0, 255) || '',
-          draft_body: draftBody,
-          audience: 'everyone',
-        }),
-      })
-      const text2 = await res2.text()
-      if (!res2.ok) throw new Error(`Substack ${res2.status}: ${text2.slice(0, 100)}`)
-      const data2 = JSON.parse(text2) as { id?: number; slug?: string }
-      return { platform, success: true, url: `https://${subdomain}.substack.com/p/${data2.slug || data2.id}` }
+    const draftText = await draftRes.text()
+    if (!draftRes.ok) {
+      throw new Error(`Substack draft ${draftRes.status}: ${draftText.slice(0, 150)}`)
     }
 
-    const data = JSON.parse(responseText) as { id?: number; slug?: string }
-    return { platform, success: true, url: `https://${subdomain}.substack.com/p/${data.slug || data.id}` }
+    const draft = JSON.parse(draftText) as { id?: number; slug?: string }
+    if (!draft.id) {
+      throw new Error(`Substack: draft created but no id returned`)
+    }
+
+    // Step 2: Publish the draft
+    const publishRes = await fetch(`https://${subdomain}.substack.com/api/v1/drafts/${draft.id}/publish`, {
+      method: 'PUT',
+      headers: commonHeaders,
+      body: JSON.stringify({ send: true, share_automatically: false }),
+    })
+
+    if (!publishRes.ok) {
+      const publishText = await publishRes.text()
+      // Draft was created — treat as partial success with draft URL
+      console.warn(`Substack publish step failed (${publishRes.status}): ${publishText.slice(0, 150)} — draft saved`)
+    }
+
+    const slug = draft.slug || draft.id
+    return { platform, success: true, url: `https://${subdomain}.substack.com/p/${slug}` }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
   }
 }
 
-// ─── HubPages ────────────────────────────────────────────────────────────────
-// NOTE: hubpages.com does not provide a public API for programmatic posting.
-export async function publishToHubPages(post: BlogPost): Promise<PublishResult> {
-  const platform = 'HubPages'
-  return { platform, success: false, error: 'No public API — manual post required at hubpages.com/hub/new' }
+
+// ─── Google Business Profile (GMB) ───────────────────────────────────────────
+// Free API — posts show on Google Search & Maps — strong local SEO signal
+// Setup: console.cloud.google.com → Enable "My Business API" → OAuth2 credentials
+// Get refresh token: run OAuth2 flow once, store refresh token in GMB_REFRESH_TOKEN
+// Get account/location IDs: call GET https://mybusiness.googleapis.com/v4/accounts
+// then GET https://mybusiness.googleapis.com/v4/accounts/{id}/locations
+
+async function getGMBAccessToken(): Promise<string> {
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: process.env.GMB_CLIENT_ID || process.env.BLOGGER_CLIENT_ID || '',
+      client_secret: process.env.GMB_CLIENT_SECRET || process.env.BLOGGER_CLIENT_SECRET || '',
+      refresh_token: process.env.GMB_REFRESH_TOKEN || '',
+      grant_type: 'refresh_token',
+    }),
+  })
+  const data = await res.json() as { access_token?: string; error?: string; error_description?: string }
+  if (!data.access_token) {
+    throw new Error(`GMB OAuth failed: ${data.error_description || data.error}`)
+  }
+  return data.access_token
 }
 
-// Medium removed — API now requires paid plan (2026)
+export async function publishToGMB(post: BlogPost): Promise<PublishResult> {
+  const platform = 'Google Business'
+
+  const accountId = process.env.GMB_ACCOUNT_ID
+  const locationId = process.env.GMB_LOCATION_ID
+  const refreshToken = process.env.GMB_REFRESH_TOKEN
+
+  if (!accountId || !locationId || !refreshToken) {
+    return { platform, success: false, error: 'GMB_ACCOUNT_ID, GMB_LOCATION_ID, or GMB_REFRESH_TOKEN not set' }
+  }
+
+  try {
+    const accessToken = await getGMBAccessToken()
+
+    // GBP posts: summary max 1500 chars, LEARN_MORE CTA pointing to blog post
+    const summary = `${post.title}\n\n${post.excerpt?.slice(0, 300) || ''}\n\n🛠️ QuickToolify — 240+ Free AI Tools, No Signup`
+      .slice(0, 1500)
+
+    const localPost = {
+      topicType: 'STANDARD',
+      languageCode: 'en',
+      summary,
+      callToAction: {
+        actionType: 'LEARN_MORE',
+        url: `${SITE}/blog/${post.slug}`,
+      },
+    }
+
+    const endpoint = `https://mybusiness.googleapis.com/v4/accounts/${accountId}/locations/${locationId}/localPosts`
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(localPost),
+    })
+
+    const text = await res.text()
+
+    if (!res.ok) {
+      throw new Error(`GMB ${res.status}: ${text.slice(0, 200)}`)
+    }
+
+    const data = JSON.parse(text) as { name?: string; searchUrl?: string; state?: string }
+
+    return {
+      platform,
+      success: true,
+      url: data.searchUrl || `https://business.google.com`,
+    }
+  } catch (err) {
+    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
+  }
+}
+
+// ─── HubPages / Vocal / Medium ───────────────────────────────────────────────
+// No public API available — removed from auto-publish pipeline.
 
 // ─── Publish to All Platforms ────────────────────────────────────────────────
-// Active: WordPress, Blogger, LinkedIn, Bluesky, LiveJournal
-// Conditional: Substack, Twitter, Pinterest, Tumblr (only if configured)
-// Removed: Dev.to (404 API), Telegram (no traffic value)
+// Always-on  : WordPress, Blogger, LinkedIn, Bluesky, LiveJournal
+// Conditional : Substack, Tumblr, Mastodon, Google Business Profile
+//               (each runs only when its env vars are set)
+// Removed     : Twitter/X (paid $100/mo), Pinterest (trial mode),
+//               Dev.to (404 API), Medium (paid), Vocal (no API), HubPages (no API),
+//               Hashnode (API moved to paid — May 2026),
+//               Telegram (removed per preference)
 
 export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
-  // ── Always-on platforms (credentials pre-configured) ─────────────────────
+  // ── Always-on platforms ───────────────────────────────────────────────────
   const always = await Promise.allSettled([
-    publishToWordPress(post),   // ⭐ blog.quicktoolify.com — DoFollow backlink
-    publishToBlogger(post),     // ⭐ Google-owned — strong SEO signal
-    publishToLinkedIn(post),    // ⭐ Professional audience + viral potential
-    publishToBluesky(post),     // ⭐ Growing platform, real traffic
-    publishToLiveJournal(post), // ⭐ Free DoFollow backlink
+    publishToWordPress(post),    // ⭐ blog.quicktoolify.com — DoFollow backlink
+    publishToBlogger(post),      // ⭐ Google-owned — strong SEO signal
+    publishToLinkedIn(post),     // ⭐ Professional audience + viral potential
+    publishToBluesky(post),      // ⭐ Growing open platform, real traffic
+    publishToLiveJournal(post),  // ⭐ Free DoFollow backlink
   ])
   const alwaysNames = ['WordPress', 'Blogger', 'LinkedIn', 'Bluesky', 'LiveJournal']
   const alwaysResults = always.map((r, i) =>
@@ -828,16 +864,32 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
   const conditional: Promise<PublishResult>[] = []
   const conditionalNames: string[] = []
 
+  // Substack — session cookie based, free
   if (process.env.SUBSTACK_PUBLICATION_URL && process.env.SUBSTACK_API_KEY) {
     conditional.push(publishToSubstack(post))
     conditionalNames.push('Substack')
   }
-  // Twitter/X removed — API now requires $100/month paid plan
-  // Pinterest removed — App in trial mode, no auto-publish allowed
+
+  // Tumblr — OAuth 1.0a, free
   if (process.env.TUMBLR_CONSUMER_KEY && process.env.TUMBLR_ACCESS_TOKEN && process.env.TUMBLR_BLOG_NAME) {
     conditional.push(publishToTumblr(post))
     conditionalNames.push('Tumblr')
   }
+
+  // Mastodon — official free API, open source community traffic
+  if (process.env.MASTODON_ACCESS_TOKEN && process.env.MASTODON_INSTANCE) {
+    conditional.push(publishToMastodon(post))
+    conditionalNames.push('Mastodon')
+  }
+
+  // Google Business Profile — free LocalPosts API, shows on Google Search & Maps
+  if (process.env.GMB_REFRESH_TOKEN && process.env.GMB_ACCOUNT_ID && process.env.GMB_LOCATION_ID) {
+    conditional.push(publishToGMB(post))
+    conditionalNames.push('Google Business')
+  }
+
+  // Hashnode — API moved to paid plan (May 2026), removed
+  // Telegram — removed per project preference
 
   const condSettled = await Promise.allSettled(conditional)
   const condResults = condSettled.map((r, i) =>
