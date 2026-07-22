@@ -27,6 +27,25 @@ const REDIRECTED_TOOLS = new Set([
   'crop-pdf-pages-online-free', 'ai-art-generator',
 ])
 
+// High-priority tools — most searched, highest traffic potential
+const HIGH_PRIORITY_TOOLS = new Set([
+  'image-compressor', 'image-background-remover', 'image-resizer',
+  'jpg-to-png', 'png-to-jpg', 'image-cropper', 'heic-to-jpg',
+  'pdf-compressor', 'merge-pdf', 'split-pdf', 'pdf-to-jpg',
+  'word-to-pdf', 'unlock-pdf', 'rotate-pdf', 'pdf-to-excel',
+  'word-counter', 'password-generator', 'resume-builder',
+  'qr-code-generator-free', 'barcode-generator',
+  'json-formatter', 'url-encoder', 'base64-encoder',
+  'grammar-checker', 'plagiarism-checker', 'paraphrase-tool',
+  'ai-summarizer', 'article-generator', 'text-to-speech',
+  'video-to-mp3', 'mp3-cutter', 'audio-trimmer', 'noise-remover',
+  'youtube-downloader', 'youtube-monetization-checker',
+  'meta-tag-analyzer', 'serp-preview', 'keyword-density-checker',
+  'age-calculator', 'currency-converter', 'unit-converter',
+  'color-picker', 'gradient-generator', 'hash-generator',
+  'uuid-generator', 'regex-tester', 'sql-formatter',
+])
+
 // Deduplicate categories by slug
 function uniqueCategories() {
   const seen = new Set<string>()
@@ -40,14 +59,17 @@ function uniqueCategories() {
 // All live tool slugs — excludes redirected tools
 function liveTools() {
   const seen = new Set<string>()
-  const tools: { slug: string; categorySlug: string }[] = []
+  const tools: { slug: string; categorySlug: string; isHighPriority: boolean }[] = []
   categories.forEach(cat => {
     cat.tools.forEach(tool => {
       const hasPage = existsSync(join(process.cwd(), 'app', 'tools', tool.slug, 'page.tsx'))
-      // Skip if tool is redirected by middleware (would cause GSC redirect errors)
       if (tool.isLive && hasPage && !seen.has(tool.slug) && !REDIRECTED_TOOLS.has(tool.slug)) {
         seen.add(tool.slug)
-        tools.push({ slug: tool.slug, categorySlug: cat.slug })
+        tools.push({
+          slug: tool.slug,
+          categorySlug: cat.slug,
+          isHighPriority: HIGH_PRIORITY_TOOLS.has(tool.slug),
+        })
       }
     })
   })
@@ -55,17 +77,16 @@ function liveTools() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date().toISOString().split('T')[0] // "2026-07-11" format — clean date
+  const today = new Date().toISOString().split('T')[0]
+  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0]
 
   // Fetch blog posts from Supabase
   let blogPages: MetadataRoute.Sitemap = []
   try {
     const posts = await getAllBlogsFromSupabase()
     blogPages = posts.map(post => {
-      // Fix date format — Google sitemap requires ISO 8601 without milliseconds
-      // Convert "2026-07-08T08:48:10.811" → "2026-07-08"
-      const rawDate = post.published_at || post.publish_date || now
-      const cleanDate = rawDate ? rawDate.split('T')[0] : now.split('T')[0]
+      const rawDate = post.published_at || post.publish_date || today
+      const cleanDate = rawDate ? rawDate.split('T')[0] : today
       return {
         url: `${SITE}/blog/${post.slug}`,
         lastModified: cleanDate,
@@ -77,66 +98,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // If Supabase fails, sitemap still works without blog posts
   }
 
-  // Static top-level pages
+  // Static top-level pages — highest priority
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: SITE,
-      lastModified: now,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${SITE}/about`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE}/contact`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE}/privacy`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE}/terms`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE}/faq`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE}/blog`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
+    { url: SITE, lastModified: today, changeFrequency: 'daily', priority: 1.0 },
+    { url: `${SITE}/tools`, lastModified: today, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE}/blog`, lastModified: today, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE}/about`, lastModified: today, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE}/contact`, lastModified: today, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE}/privacy`, lastModified: today, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE}/terms`, lastModified: today, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE}/faq`, lastModified: today, changeFrequency: 'weekly', priority: 0.8 },
   ]
 
   // Category pages
   const categoryPages: MetadataRoute.Sitemap = uniqueCategories().map(cat => ({
     url: `${SITE}/category/${cat.slug}`,
-    lastModified: now,
+    lastModified: today,
     changeFrequency: 'weekly' as const,
-    priority: 0.8,
+    priority: 0.85,
   }))
 
-  // Tool pages — live tools get highest priority after homepage
-  const toolPages: MetadataRoute.Sitemap = liveTools().map(tool => ({
+  // Tool pages — high priority tools get 0.95, rest get 0.85
+  const tools = liveTools()
+  const toolPages: MetadataRoute.Sitemap = tools.map(tool => ({
     url: `${SITE}/tools/${tool.slug}`,
-    lastModified: now,
+    lastModified: tool.isHighPriority ? today : yesterday,
     changeFrequency: 'weekly' as const,
-    priority: 0.9,
+    priority: tool.isHighPriority ? 0.95 : 0.85,
   }))
 
   return [...staticPages, ...categoryPages, ...toolPages, ...blogPages]
