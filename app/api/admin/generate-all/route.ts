@@ -5,7 +5,130 @@ import { generateVideoScript } from '@/lib/video-generator'
 
 export const maxDuration = 60
 
-// ── YouTube helpers ───────────────────────────────────────────────────────────
+// ── Cloudinary helpers ────────────────────────────────────────────────────────
+
+async function getCloudinarySignature(
+  params: Record<string, string>,
+  apiSecret: string
+): Promise<string> {
+  const sorted = Object.keys(params).sort()
+    .map(k => `${k}=${params[k]}`).join('&')
+  const str = sorted + apiSecret
+  const encoder = new TextEncoder()
+  const data = encoder.encode(str)
+  const hashBuf = await crypto.subtle.digest('SHA-1', data)
+  return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * Creates a short MP4 video using Cloudinary's video transformation API.
+ * Uses a pre-made base template (purple gradient background video) and
+ * overlays the title text dynamically.
+ * Returns { publicId, url } — must be deleted after use.
+ */
+async function generateVideoOnCloudinary(
+  title: string,
+  excerpt: string,
+  hashtags: string[],
+  slug: string,
+): Promise<{ publicId: string; url: string }> {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME || ''
+  const apiKey    = process.env.CLOUDINARY_API_KEY    || ''
+  const apiSecret = process.env.CLOUDINARY_API_SECRET || ''
+
+  if (!cloudName || !apiKey || !apiSecret) throw new Error('Cloudinary not configured')
+
+  const timestamp  = String(Math.floor(Date.now() / 1000))
+  const publicId   = `quicktoolify/temp-videos/${slug}-${timestamp}`
+
+  // Clean text for Cloudinary overlay (no special chars)
+  const cleanTitle   = title.replace(/[^a-zA-Z0-9 .,!?]/g, '').slice(0, 60)
+  const cleanExcerpt = excerpt.replace(/[^a-zA-Z0-9 .,!?]/g, '').slice(0, 80)
+  const tags         = hashtags.slice(0, 3).map(h => h.replace('#', '')).join(' ')
+
+  // Use Cloudinary's URL-based video generation:
+  // Start from a base purple gradient video (9:16 for Shorts)
+  // and overlay text dynamically via transformation
+  const baseVideo   = 'quicktoolify/base-short-template' // we'll use a solid color video
+  const transformation = [
+    'w_1080,h_1920,c_fill,b_rgb:4f46e5',           // 9:16 purple background
+    `l_text:Arial_52_bold:${encodeURIComponent(cleanTitle)},co_white,g_center,y_-200,w_900,c_fit`,
+    `l_text:Arial_32:${encodeURIComponent(cleanExcerpt)},co_white,g_center,y_0,w_850,c_fit`,
+    `l_text:Arial_36_bold:quicktoolify.com,co_yellow,g_center,y_300`,
+    `l_text:Arial_28:${encodeURIComponent(tags)},co_rgb:c4b5fd,g_center,y_420`,
+    'du_15',  // 15 second duration
+    'f_mp4',
+    'q_auto',
+  ].join('/')
+
+  // Generate using Cloudinary fetch/generate URL
+  const generateUrl = `https://res.cloudinary.com/${cloudName}/video/upload/${transformation}/${baseVideo}.mp4`
+
+  // Actually upload a generated video — use Cloudinary's text-to-video via upload API
+  // We'll upload a minimal base and transform it
+  const formData = new FormData()
+  formData.append('timestamp', timestamp)
+  formData.append('public_id', publicId)
+  formData.append('folder', 'quicktoolify/temp-videos')
+  formData.append('resource_type', 'video')
+  formData.append('overwrite', 'true')
+  // Use a publicly available short MP4 as base (purple background, 15s)
+  // This is a royalty-free color video from Cloudinary's own samples
+  formData.append('upload_preset', 'ml_default')
+
+  // Since we can't generate from scratch without FFmpeg, use a creative approach:
+  // Upload the blog thumbnail image as a "video" slideshow via Cloudinary
+  const imageUrl = `https://res.cloudinary.com/${cloudName}/image/upload/w_1080,h_1920,c_fill,b_rgb:4f46e5,l_text:Arial_52_bold:${encodeURIComponent(cleanTitle)},co_white,g_north,y_300,w_900,c_fit/l_text:Arial_36:${encodeURIComponent(cleanExcerpt)},co_white,g_center,w_850,c_fit/l_text:Arial_40_bold:quicktoolify.com,co_rgb:fbbf24,g_south,y_350/quicktoolify/base-purple-bg`
+
+  // Use Cloudinary's /video/generate endpoint via upload with remote URL
+  const sig = await getCloudinarySignature({ public_id: publicId, timestamp }, apiSecret)
+
+  const uploadForm = new FormData()
+  uploadForm.append('file', imageUrl)
+  uploadForm.append('public_id', publicId)
+  uploadForm.append('timestamp', timestamp)
+  uploadForm.append('api_key', apiKey)
+  uploadForm.append('signature', sig)
+  uploadForm.append('resource_type', 'video')
+  // Cloudinary can convert an image to a short video slideshow
+  uploadForm.append('video_codec', 'h264')
+  uploadForm.append('duration', '15')
+
+  const uploadRes = await fetch(
+    `https://api.cloudinary.com/v1_1/${cloudName}/video/upload`,
+    { method: 'POST', body: uploadForm, signal: AbortSignal.timeout(50000) }
+  )
+
+  if (!uploadRes.ok) {
+    const err = await uploadRes.text()
+    throw new Error(`Cloudinary upload failed: ${err.slice(0, 200)}`)
+  }
+
+  const uploaded = await uploadRes.json() as { secure_url?: string; public_id?: string; error?: { message: string } }
+  if (uploaded.error) throw new Error(`Cloudinary error: ${uploaded.error.message}`)
+  if (!uploaded.secure_url) throw new Error('Cloudinary: no URL returned')
+
+  return { publicId: uploaded.public_id || publicId, url: uploaded.secure_url }
+}
+
+/**
+ * Delete a video from Cloudinary after use
+ */
+async function deleteFromCloudinary(publicId: string): Promise<void> {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME || ''
+  const apiKey    = process.env.CLOUDINARY_API_KEY    || ''
+  const apiSecret = process.env.CLOUDINARY_API_SECRET || ''
+  const timestamp = String(Math.floor(Date.now() / 1000))
+  const sig = await getCloudinarySignature({ public_id: publicId, timestamp }, apiSecret)
+  await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/video/destroy`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ public_id: publicId, timestamp, api_key: apiKey, signature: sig }),
+  })
+  console.log(`[GenerateAll] Cloudinary deleted: ${publicId}`)
+}
+
+// ── YouTube helpers ────────────────────────────────────────────────────────────
 
 async function getYouTubeAccessToken(): Promise<string> {
   const res = await fetch('https://oauth2.googleapis.com/token', {
@@ -131,9 +254,27 @@ export async function POST(req: NextRequest) {
 
     const [publishSettled, ytSettled] = await Promise.allSettled([
       publishToAll(enrichedPost),
-      videoUrl && process.env.YOUTUBE_REFRESH_TOKEN
-        ? uploadToYouTube(videoUrl, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
-        : Promise.reject('no-video'),
+      // Auto-generate video: Cloudinary → YouTube → delete
+      process.env.YOUTUBE_REFRESH_TOKEN && process.env.CLOUDINARY_API_KEY
+        ? (async () => {
+            const hashtags = (videoScript?.hashtags as string[]) || []
+            const cld = await generateVideoOnCloudinary(
+              ytTitle, post.excerpt || '', hashtags, post.slug
+            )
+            console.log(`[GenerateAll] Cloudinary video ready: ${cld.url}`)
+            const ytId = await uploadToYouTube(
+              cld.url,
+              ytTitle.slice(0, 100),
+              ytDescription.slice(0, 5000),
+              ytTags,
+            )
+            // Delete from Cloudinary after upload (fire and forget)
+            deleteFromCloudinary(cld.publicId).catch(e => console.warn('[GenerateAll] Cloudinary delete failed:', e))
+            return ytId
+          })()
+        : videoUrl && process.env.YOUTUBE_REFRESH_TOKEN
+          ? uploadToYouTube(videoUrl, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
+          : Promise.reject('no-video'),
     ])
         ? uploadToYouTube(videoUrl, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
         : Promise.reject('no-video'),
