@@ -91,7 +91,10 @@ async function deleteFromCloudinary(publicId: string): Promise<void> {
   const apiKey    = process.env.CLOUDINARY_API_KEY    || ''
   const apiSecret = process.env.CLOUDINARY_API_SECRET || ''
   const timestamp = String(Math.floor(Date.now() / 1000))
-  const sig = await getCloudinarySignature({ public_id: publicId, timestamp }, apiSecret)
+  // Inline signature generation
+  const sorted = `public_id=${publicId}&timestamp=${timestamp}` + apiSecret
+  const hashBuf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(sorted))
+  const sig = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('')
   await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/video/destroy`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
