@@ -1,8 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
-import VideoStudioTab from '@/components/VideoStudioTab';
 
-type Tab = 'generate' | 'catchup' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access' | 'trending-content' | 'video-studio' | 'social';
+type Tab = 'generate' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access' | 'trending-content';
 type GenerateMode = 'auto' | 'custom';
 
 interface BlogMeta {
@@ -12,23 +11,19 @@ interface BlogMeta {
 
 const NAV_ITEMS: { id: Tab; label: string; icon: string; group: string }[] = [
   { id: 'generate',        label: 'Generate',        icon: '⚡', group: 'Content' },
-  { id: 'catchup',         label: 'Catch-up',         icon: '🔄', group: 'Content' },
-  { id: 'schedule',        label: 'Schedule',         icon: '📅', group: 'Content' },
+  { id: 'schedule',        label: 'Schedule',        icon: '📅', group: 'Content' },
   { id: 'blogs',           label: 'All Blogs',        icon: '📝', group: 'Content' },
   { id: 'traffic',         label: 'Traffic',          icon: '📊', group: 'Analytics' },
   { id: 'trending-content',label: 'Trending',         icon: '📈', group: 'Analytics' },
-  { id: 'video-studio',    label: 'Video Studio',     icon: '🎬', group: 'Tools' },
-  { id: 'social',          label: 'Social Media',     icon: '🔗', group: 'Tools' },
   { id: 'admin-access',    label: 'Access Logs',      icon: '🔐', group: 'System' },
   { id: 'logs',            label: 'System Logs',      icon: '📋', group: 'System' },
   { id: '404',             label: '404 Errors',       icon: '🔍', group: 'System' },
 ];
 
 const TAB_TITLES: Record<Tab, string> = {
-  generate: 'Generate Blog', catchup: 'Catch-up Blogs', schedule: 'Post Schedule',
+  generate: 'Generate Blog', schedule: 'Post Schedule',
   blogs: 'All Blogs', traffic: 'Traffic Stats', 'trending-content': 'Trending Content',
-  'video-studio': 'Video Studio', social: 'Social Media', 'admin-access': 'Access Logs',
-  logs: 'System Logs', '404': '404 Errors',
+  'admin-access': 'Access Logs', logs: 'System Logs', '404': '404 Errors',
 };
 
 export default function AdminPage() {
@@ -44,75 +39,9 @@ export default function AdminPage() {
   const [generatingAll, setGeneratingAll] = useState(false);
   const [genAllResult, setGenAllResult] = useState<any>(null);
 
-  // Catch-up tab
+  // Catch-up tab (kept for data but tab removed)
   const [catchupLoading, setCatchupLoading] = useState(false);
   const [catchupResult, setCatchupResult] = useState<any[]>([]);
-
-  // Schedule tab
-  const [scheduleData, setScheduleData] = useState<any>(null);
-
-  // Blogs tab
-  const [blogs, setBlogs] = useState<BlogMeta[]>([]);
-  const [blogsLoading, setBlogsLoading] = useState(false);
-
-  // Logs tab
-  const [logs, setLogs] = useState<any[]>([]);
-  const [logsLoading, setLogsLoading] = useState(false);
-
-  // 404 tab
-  const [notFoundLogs, setNotFoundLogs] = useState<any[]>([]);
-  const [notFoundLoading, setNotFoundLoading] = useState(false);
-
-  // Traffic tab
-  const [trafficStats, setTrafficStats] = useState<any>(null);
-  const [trafficLogs, setTrafficLogs] = useState<any[]>([]);
-  const [trafficLoading, setTrafficLoading] = useState(false);
-  const [trafficDays, setTrafficDays] = useState(7);
-
-  // Admin Access Logs
-  const [adminAccessLogs, setAdminAccessLogs] = useState<any[]>([]);
-  const [adminAccessLoading, setAdminAccessLoading] = useState(false);
-
-  // Trending
-  const [trendingQueries, setTrendingQueries] = useState<any[]>([]);
-  const [trendingLoading, setTrendingLoading] = useState(false);
-  const [trendingCountry, setTrendingCountry] = useState('US');
-  const [trendingDays, setTrendingDays] = useState(7);
-
-  // Video Studio
-  const [videoStudioTopic, setVideoStudioTopic] = useState('');
-  const [videoStudioToolName, setVideoStudioToolName] = useState('');
-  const [videoStudioToolSlug, setVideoStudioToolSlug] = useState('');
-  const [videoStudioLoading, setVideoStudioLoading] = useState(false);
-  const [videoStudioScript, setVideoStudioScript] = useState<any>(null);
-  const [videoStudioClips, setVideoStudioClips] = useState<string[]>([]);
-  const [videoStudioError, setVideoStudioError] = useState('');
-
-  // Social / LinkedIn
-  const [linkedinStatus, setLinkedinStatus] = useState<any>(null);
-  const [linkedinLoading, setLinkedinLoading] = useState(false);
-  const [linkedinTestResult, setLinkedinTestResult] = useState<any>(null);
-  const [linkedinTestLoading, setLinkedinTestLoading] = useState(false);
-
-  async function checkLinkedinStatus() {
-    setLinkedinLoading(true);
-    try { const r = await fetch('/api/admin/linkedin-test'); setLinkedinStatus(await r.json()); }
-    catch (e: any) { setLinkedinStatus({ configured: false, error: e.message }); }
-    setLinkedinLoading(false);
-  }
-  async function testLinkedinDryRun() {
-    setLinkedinTestLoading(true); setLinkedinTestResult(null);
-    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: true }) }); setLinkedinTestResult(await r.json()); }
-    catch (e: any) { setLinkedinTestResult({ success: false, error: e.message }); }
-    setLinkedinTestLoading(false);
-  }
-  async function testLinkedinRealPost() {
-    if (!confirm('This will publish a real TEST post on your LinkedIn. Continue?')) return;
-    setLinkedinTestLoading(true); setLinkedinTestResult(null);
-    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: false }) }); setLinkedinTestResult(await r.json()); }
-    catch (e: any) { setLinkedinTestResult({ success: false, error: e.message }); }
-    setLinkedinTestLoading(false);
-  }
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
     if (mode === 'custom' && !topic.trim()) { setGenError('Please enter a custom topic or switch to AI mode.'); setGenerating(false); return; }
@@ -170,12 +99,7 @@ export default function AdminPage() {
     try { const r = await fetch('/api/admin/auto-optimize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: trendingCountry }) }); const d = await r.json(); if (d.success) { alert(`✅ Optimization complete! Fetched ${d.trendsCount} trends and optimized ${d.optimizedPagesCount} pages.`); loadTrendingQueries(); } else alert('❌ ' + d.message); } catch { alert('❌ Error'); }
     setTrendingLoading(false);
   }
-  async function generateVideo() {
-    if (!videoStudioTopic.trim()) { setVideoStudioError('Please enter a topic.'); return; }
-    setVideoStudioLoading(true); setVideoStudioScript(null); setVideoStudioError('');
-    try { const r = await fetch('/api/admin/video-generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: videoStudioTopic.trim(), toolName: videoStudioToolName.trim() || undefined, toolSlug: videoStudioToolSlug.trim() || undefined }) }); const d = await r.json(); if (d.success) { setVideoStudioScript(d.script); setVideoStudioClips(d.videoClips || []); } else setVideoStudioError(d.message || 'Failed'); } catch (e: any) { setVideoStudioError(e.message); }
-    setVideoStudioLoading(false);
-  }
+  async function generateVideo() { /* removed - video now auto-generates in generate-all */ }
 
   useEffect(() => {
     if (blogs.length === 0) loadBlogs();
@@ -186,12 +110,10 @@ export default function AdminPage() {
     if (activeTab === 'schedule') loadSchedule();
     if (activeTab === 'admin-access') loadAdminAccessLogs();
     if (activeTab === 'trending-content') loadTrendingQueries();
-    if (activeTab === 'catchup') setCatchupResult([]);
-    if (activeTab === 'social') checkLinkedinStatus();
   }, [activeTab, trafficDays, trendingCountry, trendingDays]);
 
   // ── Sidebar groups ──────────────────────────────────────────────────────────
-  const groups = ['Content', 'Analytics', 'Tools', 'System'];
+  const groups = ['Content', 'Analytics', 'System'];
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: '#f4f6fb', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
@@ -374,26 +296,37 @@ export default function AdminPage() {
                 <div style={{ marginTop: 16, background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 14, padding: '18px 20px' }}>
                   <div style={{ fontWeight: 700, color: '#16a34a', marginBottom: 12, fontSize: '0.95rem' }}>✅ Blog + Video Generated!</div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    {genAllResult.blogUrl && (
-                      <a href={genAllResult.blogUrl} target="_blank" style={{ color: '#4f46e5', fontSize: '0.85rem', wordBreak: 'break-all' }}>
-                        📖 Blog: {genAllResult.blogUrl}
-                      </a>
-                    )}
-                    {genAllResult.youtubeUrl && (
-                      <a href={genAllResult.youtubeUrl} target="_blank" style={{ color: '#dc2626', fontSize: '0.85rem' }}>
-                        ▶️ YouTube: {genAllResult.youtubeUrl}
-                      </a>
-                    )}
+                    {genAllResult.blogUrl && (() => {
+                      const trackBlog = `${genAllResult.blogUrl}?utm_source=admin&utm_medium=auto-publish&utm_campaign=blog-video`
+                      return (
+                        <div>
+                          <div style={{ fontSize: '0.75rem', color: '#6b7280', marginBottom: 3 }}>📖 Blog (trackable link)</div>
+                          <a href={trackBlog} target="_blank" style={{ color: '#4f46e5', fontSize: '0.82rem', wordBreak: 'break-all' }}>{trackBlog}</a>
+                        </div>
+                      )
+                    })()}
+                    {genAllResult.youtubeUrl && (() => {
+                      const trackYT = `${genAllResult.youtubeUrl}?utm_source=admin&utm_medium=youtube&utm_campaign=blog-video`
+                      return (
+                        <div>
+                          <div style={{ fontSize: '0.75rem', color: '#6b7280', marginBottom: 3 }}>▶️ YouTube (trackable link)</div>
+                          <a href={trackYT} target="_blank" style={{ color: '#dc2626', fontSize: '0.82rem' }}>{genAllResult.youtubeUrl}</a>
+                        </div>
+                      )
+                    })()}
                     {genAllResult.summary && (
-                      <div style={{ marginTop: 8, fontSize: '0.8rem', color: '#6b7280' }}>
+                      <div style={{ marginTop: 8, background: '#fff', borderRadius: 8, padding: '10px 14px', fontSize: '0.8rem', color: '#374151' }}>
                         {Object.entries(genAllResult.summary as Record<string, string>).map(([k, v]) => (
-                          <div key={k} style={{ marginBottom: 3 }}><strong>{k}:</strong> {v}</div>
+                          <div key={k} style={{ marginBottom: 4, display: 'flex', gap: 6 }}>
+                            <span style={{ fontWeight: 600, minWidth: 80, textTransform: 'capitalize' }}>{k}:</span>
+                            <span>{v}</span>
+                          </div>
                         ))}
                       </div>
                     )}
                     {!genAllResult.youtubeUrl && (
                       <div style={{ marginTop: 6, padding: '10px 14px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 8, fontSize: '0.8rem', color: '#92400e' }}>
-                        💡 Video script is ready! Go to <strong>Video Studio</strong> tab, record the canvas animation, then the next "Generate Blog + Video" run will auto-upload to YouTube.
+                        💡 Video script generated! Next click of "Generate Blog + Video" will auto-upload to YouTube — script is ready.
                       </div>
                     )}
                   </div>
