@@ -173,14 +173,10 @@ export default function AdminPage() {
   useEffect(() => {
     if (blogs.length === 0) loadBlogs();
     if (activeTab === 'blogs') loadBlogs();
-    if (activeTab === 'logs') loadLogs();
-    if (activeTab === '404') load404Logs();
     if (activeTab === 'traffic') loadTraffic();
     if (activeTab === 'schedule') loadSchedule();
     if (activeTab === 'admin-access') loadAdminAccessLogs();
     if (activeTab === 'trending-content') loadTrendingQueries();
-    if (activeTab === 'catchup') setCatchupResult([]);
-    if (activeTab === 'social') checkLinkedinStatus();
   }, [activeTab, trafficDays, trendingCountry, trendingDays]);
 
   // ── Sidebar groups ──────────────────────────────────────────────────────────
@@ -493,38 +489,6 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* ── CATCH-UP TAB ────────────────────────────────────────────── */}
-          {activeTab === 'catchup' && (
-            <div style={{ maxWidth: 600 }}>
-              <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', padding: '28px', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#111827', marginBottom: 6 }}>🔄 Catch-up Blogs</h2>
-                <p style={{ color: '#9ca3af', fontSize: '0.83rem', marginBottom: 24 }}>Generate blogs for missed days to keep publishing schedule consistent.</p>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
-                  {[1, 3, 6].map(n => (
-                    <button key={n} onClick={() => runCatchup(n)} disabled={catchupLoading} style={{
-                      padding: '16px', borderRadius: 14, border: '2px solid #fed7aa', background: catchupLoading ? '#f9fafb' : '#fff7ed',
-                      color: catchupLoading ? '#d1d5db' : '#ea580c', fontWeight: 700, fontSize: '0.9rem', cursor: catchupLoading ? 'not-allowed' : 'pointer', transition: 'all 0.15s',
-                    }}>
-                      {catchupLoading ? '…' : `${n} Blog${n > 1 ? 's' : ''}`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              {catchupResult.length > 0 && (
-                <div style={{ marginTop: 16, background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', padding: '22px', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
-                  <h3 style={{ fontWeight: 700, color: '#111827', marginBottom: 12 }}>Results ({catchupResult.length})</h3>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    {catchupResult.map((r, i) => (
-                      <div key={i} style={{ padding: '12px 16px', borderRadius: 10, background: r.error ? '#fef2f2' : '#f0fdf4', color: r.error ? '#dc2626' : '#15803d', fontSize: '0.85rem', border: `1px solid ${r.error ? '#fecaca' : '#bbf7d0'}` }}>
-                        {r.error ? `❌ ${r.error}` : `✅ ${r.title} — ${r.published} platforms`}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
           {/* ── SCHEDULE TAB ────────────────────────────────────────────── */}
           {activeTab === 'schedule' && (
             <div style={{ maxWidth: 800 }}>
@@ -719,85 +683,6 @@ export default function AdminPage() {
             </div>
           )}
 
-          {/* ── VIDEO STUDIO TAB ─────────────────────────────────────────── */}
-          {activeTab === 'video-studio' && (
-            <VideoStudioTab
-              topic={videoStudioTopic} setTopic={setVideoStudioTopic}
-              toolName={videoStudioToolName} setToolName={setVideoStudioToolName}
-              toolSlug={videoStudioToolSlug} setToolSlug={setVideoStudioToolSlug}
-              loading={videoStudioLoading} script={videoStudioScript} clips={videoStudioClips}
-              error={videoStudioError} onGenerate={generateVideo}
-            />
-          )}
-
-          {/* ── SOCIAL MEDIA TAB ─────────────────────────────────────────── */}
-          {activeTab === 'social' && (
-            <div style={{ maxWidth: 720 }}>
-              <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)', marginBottom: 16 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '20px 24px', borderBottom: '1px solid #e8ecf4', background: 'linear-gradient(135deg,#eff6ff,#dbeafe)' }}>
-                  <div style={{ width: 44, height: 44, borderRadius: 12, background: '#0077b5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800, fontSize: '1rem' }}>in</div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 700, color: '#111827', fontSize: '0.95rem' }}>LinkedIn Auto-Posting</div>
-                    <div style={{ color: '#6b7280', fontSize: '0.78rem' }}>Posts automatically when a blog is generated</div>
-                  </div>
-                  <button onClick={checkLinkedinStatus} disabled={linkedinLoading} style={{ padding: '8px 16px', background: '#fff', border: '1px solid #bfdbfe', borderRadius: 9, color: '#3b82f6', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer' }}>
-                    {linkedinLoading ? '🔄 Checking…' : '🔍 Check Status'}
-                  </button>
-                </div>
-                <div style={{ padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-                  {linkedinStatus && (
-                    <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '14px 18px', borderRadius: 12, background: linkedinStatus.token_valid ? '#f0fdf4' : linkedinStatus.configured ? '#fef2f2' : '#fffbeb', border: `1px solid ${linkedinStatus.token_valid ? '#bbf7d0' : linkedinStatus.configured ? '#fecaca' : '#fde68a'}` }}>
-                      <span style={{ fontSize: '1.4rem' }}>{linkedinStatus.token_valid ? '✅' : linkedinStatus.configured ? '❌' : '⚠️'}</span>
-                      <div>
-                        <p style={{ fontWeight: 700, color: linkedinStatus.token_valid ? '#15803d' : linkedinStatus.configured ? '#dc2626' : '#92400e', fontSize: '0.88rem' }}>
-                          {linkedinStatus.token_valid ? 'Token valid — Connected!' : linkedinStatus.configured ? `Token expired (HTTP ${linkedinStatus.status})` : 'Not configured'}
-                        </p>
-                        {linkedinStatus.profile && <p style={{ color: '#16a34a', fontSize: '0.8rem', marginTop: 4 }}>Posting as: <strong>{linkedinStatus.profile.name}</strong></p>}
-                        {!linkedinStatus.token_valid && linkedinStatus.configured && <p style={{ color: '#dc2626', fontSize: '0.8rem', marginTop: 4 }}>{linkedinStatus.error}</p>}
-                        {!linkedinStatus.configured && <p style={{ color: '#92400e', fontSize: '0.8rem', marginTop: 4 }}>Set LINKEDIN_ACCESS_TOKEN in your .env</p>}
-                      </div>
-                    </div>
-                  )}
-                  <div style={{ display: 'flex', gap: 10 }}>
-                    <button onClick={testLinkedinDryRun} disabled={linkedinTestLoading} style={{ flex: 1, padding: '11px', borderRadius: 12, background: '#eff6ff', border: '2px solid #bfdbfe', color: '#1d4ed8', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer' }}>
-                      {linkedinTestLoading ? '🔄 Testing…' : '🔍 Verify Token Only'}
-                    </button>
-                    <button onClick={testLinkedinRealPost} disabled={linkedinTestLoading} style={{ flex: 1, padding: '11px', borderRadius: 12, background: '#0077b5', border: 'none', color: '#fff', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer' }}>
-                      {linkedinTestLoading ? '🔄 Posting…' : '🚀 Send Test Post'}
-                    </button>
-                  </div>
-                  {linkedinTestResult && (
-                    <div style={{ padding: '14px 18px', borderRadius: 12, background: linkedinTestResult.success ? '#f0fdf4' : '#fef2f2', border: `1px solid ${linkedinTestResult.success ? '#bbf7d0' : '#fecaca'}`, color: linkedinTestResult.success ? '#15803d' : '#dc2626', fontSize: '0.85rem' }}>
-                      <p style={{ fontWeight: 700 }}>{linkedinTestResult.message || (linkedinTestResult.success ? '✅ Success' : '❌ Failed')}</p>
-                      {linkedinTestResult.profile && <p style={{ marginTop: 6 }}>Profile: <strong>{linkedinTestResult.profile.name}</strong></p>}
-                      {linkedinTestResult.error && <p style={{ marginTop: 6 }}>{linkedinTestResult.error}</p>}
-                    </div>
-                  )}
-                  <div style={{ background: '#eff6ff', borderRadius: 12, padding: '14px 18px', fontSize: '0.82rem', color: '#1e40af', border: '1px solid #bfdbfe' }}>
-                    <p style={{ fontWeight: 700, marginBottom: 4 }}>ℹ️ Auto-posting is already wired in</p>
-                    <p style={{ color: '#3b82f6', lineHeight: 1.5 }}>Every time you click <strong>Generate Blog</strong> or the cron runs, LinkedIn is automatically included. Just set the token and it starts working.</p>
-                  </div>
-                </div>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                {[
-                  { name: 'Twitter / X', icon: '🐦', env: 'TWITTER_API_KEY' },
-                  { name: 'Telegram', icon: '✈️', env: 'TELEGRAM_BOT_TOKEN' },
-                  { name: 'Bluesky', icon: '🦋', env: 'BLUESKY_APP_PASSWORD' },
-                  { name: 'Dev.to', icon: '👩‍💻', env: 'DEVTO_API_KEY' },
-                ].map(p => (
-                  <div key={p.name} style={{ background: '#fff', border: '1px solid #e8ecf4', borderRadius: 14, padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <span style={{ fontSize: '1.5rem' }}>{p.icon}</span>
-                    <div>
-                      <p style={{ fontWeight: 600, color: '#111827', fontSize: '0.88rem' }}>{p.name}</p>
-                      <p style={{ color: '#9ca3af', fontSize: '0.72rem', marginTop: 2 }}>via <code style={{ background: '#f3f4f6', padding: '1px 5px', borderRadius: 4 }}>{p.env}</code></p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* ── ADMIN ACCESS LOGS TAB ────────────────────────────────────── */}
           {activeTab === 'admin-access' && (
             <div style={{ maxWidth: 1000 }}>
@@ -830,67 +715,6 @@ export default function AdminPage() {
                   </div>
                 </div>
               )}
-            </div>
-          )}
-
-          {/* ── SYSTEM LOGS TAB ─────────────────────────────────────────── */}
-          {activeTab === 'logs' && (
-            <div style={{ maxWidth: 900 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-                <h2 style={{ fontWeight: 700, color: '#111827', fontSize: '1.05rem' }}>System Logs</h2>
-                <button onClick={loadLogs} style={{ background: '#f97316', color: '#fff', border: 'none', borderRadius: 9, padding: '7px 16px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}>Refresh</button>
-              </div>
-              <div style={{ background: '#111827', borderRadius: 18, border: '1px solid #374151', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.1)' }}>
-                <div style={{ padding: '10px 16px', borderBottom: '1px solid #374151', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#ef4444' }} />
-                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#f59e0b' }} />
-                  <div style={{ width: 10, height: 10, borderRadius: '50%', background: '#22c55e' }} />
-                  <span style={{ color: '#6b7280', fontSize: '0.72rem', marginLeft: 8 }}>system.log</span>
-                </div>
-                <div style={{ maxHeight: 480, overflowY: 'auto', padding: '16px', fontFamily: 'monospace', fontSize: '0.78rem', display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  {logsLoading && <p style={{ color: '#6b7280', textAlign: 'center', padding: '20px' }}>Loading logs…</p>}
-                  {!logsLoading && logs.length === 0 && <p style={{ color: '#6b7280', textAlign: 'center', padding: '20px' }}>No logs today yet.</p>}
-                  {logs.map((log, i) => (
-                    <div key={i} style={{ display: 'flex', gap: 10, color: log.level === 'ERROR' ? '#f87171' : log.level === 'SUCCESS' ? '#4ade80' : log.level === 'WARN' ? '#fbbf24' : '#9ca3af' }}>
-                      <span style={{ color: '#4b5563', flexShrink: 0 }}>{log.timestamp?.slice(11, 19)}</span>
-                      <span style={{ flexShrink: 0, fontWeight: 700 }}>[{log.module}]</span>
-                      <span style={{ wordBreak: 'break-all' }}>{log.message}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* ── 404 ERRORS TAB ──────────────────────────────────────────── */}
-          {activeTab === '404' && (
-            <div style={{ maxWidth: 900 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-                <h2 style={{ fontWeight: 700, color: '#111827', fontSize: '1.05rem' }}>404 Error Logs</h2>
-                <button onClick={load404Logs} style={{ background: '#f97316', color: '#fff', border: 'none', borderRadius: 9, padding: '7px 16px', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer' }}>Refresh</button>
-              </div>
-              <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e8ecf4', overflow: 'hidden', boxShadow: '0 2px 12px rgba(0,0,0,0.04)' }}>
-                <div style={{ maxHeight: 500, overflowY: 'auto' }}>
-                  {notFoundLoading ? <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>Loading…</div> : notFoundLogs.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '60px', color: '#9ca3af' }}>No 404 errors logged yet.</div>
-                  ) : (
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
-                      <thead><tr style={{ background: '#f9fafb', position: 'sticky', top: 0 }}>
-                        {['Path','Referer','Timestamp'].map(h => <th key={h} style={{ textAlign: 'left', padding: '11px 18px', fontWeight: 600, color: '#374151', borderBottom: '1px solid #e8ecf4' }}>{h}</th>)}
-                      </tr></thead>
-                      <tbody>
-                        {notFoundLogs.map((log, i) => (
-                          <tr key={i} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
-                            <td style={{ padding: '10px 18px', fontFamily: 'monospace', color: '#dc2626', fontSize: '0.78rem' }}>{log.path}</td>
-                            <td style={{ padding: '10px 18px', color: '#6b7280', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '0.78rem' }}>{log.referer || '—'}</td>
-                            <td style={{ padding: '10px 18px', color: '#9ca3af', whiteSpace: 'nowrap', fontSize: '0.78rem' }}>{new Date(log.created_at).toLocaleString()}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
-                </div>
-              </div>
             </div>
           )}
 
