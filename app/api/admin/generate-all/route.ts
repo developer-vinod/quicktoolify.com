@@ -211,6 +211,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ── Step 2: Publish blog + optional YouTube upload IN PARALLEL ────────────
+    // YouTube/Cloudinary errors are non-blocking — blog publish always continues
     let videoYoutubeId: string | null = null
     let youtubeUrl: string | null = null
 
@@ -227,29 +228,24 @@ export async function POST(req: NextRequest) {
 
     const enrichedPost = { ...post }
 
+    // ── Step 2: Publish blog (always) + YouTube video (best-effort) ──────────
+    // YouTube/Cloudinary errors must NOT crash the blog publish
     const [publishSettled, ytSettled] = await Promise.allSettled([
       publishToAll(enrichedPost),
-      // Auto-generate video: Cloudinary → YouTube → delete
-      process.env.YOUTUBE_REFRESH_TOKEN && process.env.CLOUDINARY_API_KEY
-        ? (async () => {
-            const hashtags = (videoScript?.hashtags as string[]) || []
-            const cld = await generateVideoOnCloudinary(
-              ytTitle, post.excerpt || '', hashtags, post.slug
-            )
-            console.log(`[GenerateAll] Cloudinary video ready: ${cld.url}`)
-            const ytId = await uploadToYouTube(
-              cld.url,
-              ytTitle.slice(0, 100),
-              ytDescription.slice(0, 5000),
-              ytTags,
-            )
-            // Delete from Cloudinary after upload (fire and forget)
-            deleteFromCloudinary(cld.publicId).catch(e => console.warn('[GenerateAll] Cloudinary delete failed:', e))
-            return ytId
-          })()
-        : videoUrl && process.env.YOUTUBE_REFRESH_TOKEN
-          ? uploadToYouTube(videoUrl, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
-          : Promise.reject('no-video'),
+      (async (): Promise<string> => {
+        if (process.env.YOUTUBE_REFRESH_TOKEN && process.env.CLOUDINARY_API_KEY) {
+          const hashtags = (videoScript?.hashtags as string[]) || []
+          const cld = await generateVideoOnCloudinary(ytTitle, post.excerpt || '', hashtags, post.slug)
+          console.log(`[GenerateAll] Cloudinary video ready: ${cld.url}`)
+          const ytId = await uploadToYouTube(cld.url, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
+          deleteFromCloudinary(cld.publicId).catch(() => {})
+          return ytId
+        }
+        if (videoUrl && process.env.YOUTUBE_REFRESH_TOKEN) {
+          return uploadToYouTube(videoUrl, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
+        }
+        return Promise.reject('no-video')
+      })(),
     ])
 
     // Platforms result

@@ -456,9 +456,14 @@ export async function generateAndSave(
     }
 
     // 6. Build final BlogPost object
+    // Add year-month suffix to slug to avoid duplicates on same topic
+    const yearMonth = new Date().toISOString().slice(0, 7).replace('-', '-')  // e.g. "2026-07"
+    const baseSlug = parsed.slug
+    const uniqueSlug = baseSlug.endsWith(yearMonth) ? baseSlug : `${baseSlug}-${yearMonth}`
+
     const post: BlogPost = {
       title: parsed.title,
-      slug: parsed.slug,
+      slug: uniqueSlug,
       excerpt: parsed.excerpt,
       content: finalContent,
       tags: parsed.tags,
@@ -475,8 +480,15 @@ export async function generateAndSave(
 
     console.log(`[BlogGen] Saving: "${post.title}" (${calcReadingTime(finalContent)})`)
 
-    // 7. Save to Supabase
-    const saveResult = await saveBlogToSupabase(post)
+    // 7. Save to Supabase — retry with random suffix if slug already exists
+    let saveResult = await saveBlogToSupabase(post)
+    if (!saveResult.success && saveResult.error?.includes('duplicate key')) {
+      // Add random 4-char suffix to guarantee uniqueness
+      const rand = Math.random().toString(36).slice(2, 6)
+      post.slug = `${uniqueSlug}-${rand}`
+      console.warn(`[BlogGen] Duplicate slug, retrying with: ${post.slug}`)
+      saveResult = await saveBlogToSupabase(post)
+    }
     if (!saveResult.success) {
       return { success: false, error: `Supabase save failed: ${saveResult.error}` }
     }
