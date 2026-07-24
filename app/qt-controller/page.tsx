@@ -391,6 +391,69 @@ export default function AdminPage() {
                         ))}
                       </div>
                     )}
+
+                    {genAllResult.results?.platforms && Array.isArray(genAllResult.results.platforms) && (() => {
+                      const platforms: any[] = genAllResult.results.platforms;
+                      const succeeded = platforms.filter(r => r.success).length;
+                      const icons: Record<string, string> = {
+                        'WordPress': '🌐', 'LinkedIn': '💼', 'Blogger': '📰', 'Bluesky': '🦋',
+                        'Tumblr': '📓', 'Substack': '📬', 'Pinterest': '📌', 'LiveJournal': '📖',
+                        'Twitter/X': '🐦', 'Telegram': '✈️', 'Dev.to': '👨‍💻',
+                        'Mastodon': '🐘', 'Vocal.media': '🎙️', 'HubPages': '📄',
+                      };
+                      return (
+                        <div style={{ marginTop: 10, background: '#fff', borderRadius: 12, border: '1px solid #e5e7eb', padding: '16px' }}>
+                          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#374151', marginBottom: 10 }}>
+                            📣 Cross-platform blog publish status — {succeeded}/{platforms.length} succeeded
+                          </div>
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                            {platforms.map((r: any) => (
+                              <div key={r.platform} style={{ padding: '10px 12px', borderRadius: 12, display: 'flex', alignItems: 'center', gap: 10, background: r.success ? '#f0fdf4' : r.error === 'Not configured' ? '#f9fafb' : '#fef2f2', border: `1px solid ${r.success ? '#bbf7d0' : r.error === 'Not configured' ? '#e5e7eb' : '#fecaca'}` }}>
+                                <span style={{ fontSize: '1rem' }}>{icons[r.platform] || '🔗'}</span>
+                                <div style={{ minWidth: 0 }}>
+                                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#111827' }}>{r.platform}</div>
+                                  {r.success ? (
+                                    r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.7rem', color: '#16a34a', textDecoration: 'none' }}>✅ View post</a>
+                                      : <div style={{ fontSize: '0.7rem', color: '#16a34a' }}>✅ Posted</div>
+                                  ) : r.error === 'Not configured' ? (
+                                    <div style={{ fontSize: '0.7rem', color: '#9ca3af' }}>⚙️ Not configured</div>
+                                  ) : (
+                                    <div style={{ fontSize: '0.7rem', color: '#dc2626' }}>❌ {String(r.error).slice(0, 40)}</div>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })()}
+
+                    <div style={{ marginTop: 10, background: '#fff', borderRadius: 12, border: '1px solid #e5e7eb', padding: '16px' }}>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#374151', marginBottom: 10 }}>🎥 Video publish status</div>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                        {genAllResult.results?.youtube && (
+                          <div style={{ padding: '10px 12px', borderRadius: 12, background: genAllResult.results.youtube.success ? '#f0fdf4' : '#fffbeb', border: `1px solid ${genAllResult.results.youtube.success ? '#bbf7d0' : '#fde68a'}` }}>
+                            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#111827', marginBottom: 6 }}>YouTube</div>
+                            {genAllResult.results.youtube.success ? (
+                              <a href={genAllResult.youtubeUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.7rem', color: '#dc2626', textDecoration: 'none' }}>✅ Uploaded to YouTube</a>
+                            ) : (
+                              <div style={{ fontSize: '0.7rem', color: '#92400e' }}>⏭️ {genAllResult.results.youtube?.reason || 'Script ready'}</div>
+                            )}
+                          </div>
+                        )}
+                        {genAllResult.results?.linkedinVideo && (
+                          <div style={{ padding: '10px 12px', borderRadius: 12, background: genAllResult.results.linkedinVideo.success ? '#f0fdf4' : '#fffbeb', border: `1px solid ${genAllResult.results.linkedinVideo.success ? '#bbf7d0' : '#fde68a'}` }}>
+                            <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#111827', marginBottom: 6 }}>LinkedIn</div>
+                            {genAllResult.results.linkedinVideo.success ? (
+                              <div style={{ fontSize: '0.7rem', color: '#16a34a' }}>✅ Posted as LinkedIn video</div>
+                            ) : (
+                              <div style={{ fontSize: '0.7rem', color: '#92400e' }}>⏭️ {genAllResult.results.linkedinVideo.error || 'Not configured'}</div>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
                     {!genAllResult.youtubeUrl && (
                       <div style={{ marginTop: 6, padding: '10px 14px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 8, fontSize: '0.8rem', color: '#92400e' }}>
                         💡 Video script generated! Next click of "Generate Blog + Video" will auto-upload to YouTube — script is ready.
