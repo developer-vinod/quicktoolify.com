@@ -437,7 +437,9 @@ export default function AdminPage() {
                             {genAllResult.results.youtube.success ? (
                               <a href={genAllResult.youtubeUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.7rem', color: '#dc2626', textDecoration: 'none' }}>✅ Uploaded to YouTube</a>
                             ) : (
-                              <div style={{ fontSize: '0.7rem', color: '#92400e' }}>⏭️ {genAllResult.results.youtube?.reason || 'Script ready'}</div>
+                              <div style={{ fontSize: '0.7rem', color: genAllResult.results.youtube?.reason?.includes('Auto-generating') ? '#7c2d12' : '#92400e' }}>
+                                {genAllResult.results.youtube?.reason || '⏳ Auto-generating video...'}
+                              </div>
                             )}
                           </div>
                         )}
@@ -456,7 +458,7 @@ export default function AdminPage() {
 
                     {!genAllResult.youtubeUrl && (
                       <div style={{ marginTop: 6, padding: '10px 14px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 8, fontSize: '0.8rem', color: '#92400e' }}>
-                        💡 Video script generated! Next click of "Generate Blog + Video" will auto-upload to YouTube — script is ready.
+                        💡 YouTube auto-upload happening in background (requires YOUTUBE_REFRESH_TOKEN). Video script is ready for manual upload if needed.
                       </div>
                     )}
                   </div>
