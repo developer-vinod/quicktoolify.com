@@ -5,26 +5,7 @@ import { generateVideoScript } from '@/lib/video-generator'
 
 export const maxDuration = 60
 
-/**
- * POST /api/admin/generate-all
- *
- * One-click "Generate Everything":
- * 1. Generate AI blog post → save to DB
- * 2. Publish blog to all cross-platforms (WordPress, Blogger, LinkedIn, Bluesky, LiveJournal, Substack, Tumblr…)
- * 3. Generate video script for the same topic
- * 4. Publish video to YouTube (if configured + video URL provided) OR return script for manual recording
- * 5. Publish video natively to LinkedIn (video post with blog link)
- * 6. Return blog URL + video URL so both are interlinked
- *
- * Body params:
- *   topic?        — custom topic (leave empty for AI auto-pick)
- *   mode?         — 'auto' | 'custom'
- *   videoUrl?     — pre-recorded video URL from Cloudinary (optional — if provided, uploads to YouTube)
- *   toolName?     — tool name for video script
- *   toolSlug?     — tool slug for video script
- */
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
+// ── YouTube helpers ───────────────────────────────────────────────────────────
 
 async function getYouTubeAccessToken(): Promise<string> {
   const res = await fetch('https://oauth2.googleapis.com/token', {
@@ -49,13 +30,10 @@ async function uploadToYouTube(
   tags: string[],
 ): Promise<string> {
   const accessToken = await getYouTubeAccessToken()
-
-  // Download video
   const vidRes = await fetch(videoUrl, { signal: AbortSignal.timeout(50000) })
   if (!vidRes.ok) throw new Error(`Download video failed: ${vidRes.status}`)
   const videoBuffer = Buffer.from(await vidRes.arrayBuffer())
 
-  // Init resumable upload
   const initRes = await fetch(
     'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
     {
@@ -72,23 +50,42 @@ async function uploadToYouTube(
       }),
     }
   )
-  if (!initRes.ok) throw new Error(`YouTube init failed: ${await initRes.text()}`)
+  if (!initRes.ok) throw new Error(`YouTube init: ${await initRes.text()}`)
   const uploadUrl = initRes.headers.get('Location')
-  if (!uploadUrl) throw new Error('No YouTube upload URL returned')
-
-  // Upload bytes
+  if (!uploadUrl) throw new Error('No YouTube upload URL')
   const upRes = await fetch(uploadUrl, {
     method: 'PUT',
     headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(videoBuffer.length) },
     body: videoBuffer,
     signal: AbortSignal.timeout(55000),
   })
-  if (!upRes.ok) throw new Error(`YouTube upload failed: ${upRes.status}`)
-
+  if (!upRes.ok) throw new Error(`YouTube upload: ${upRes.status}`)
   const result = await upRes.json() as { id?: string; error?: { message: string } }
   if (result.error) throw new Error(result.error.message)
-  if (!result.id)   throw new Error('No YouTube video ID returned')
+  if (!result.id) throw new Error('No video ID returned')
   return result.id
+}
+
+// Post to YouTube Community (no video needed — text + link post)
+async function postYouTubeCommunity(
+  text: string,
+): Promise<string> {
+  const accessToken = await getYouTubeAccessToken()
+  const channelId = process.env.YOUTUBE_CHANNEL_ID || ''
+  const res = await fetch('https://www.googleapis.com/youtube/v3/posts?part=snippet', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      snippet: {
+        channelId,
+        postText: text.slice(0, 1000),
+        // Community posts are text-based, no video required
+      },
+    }),
+  })
+  if (!res.ok) throw new Error(`YouTube Community: ${res.status}`)
+  const data = await res.json() as { id?: string }
+  return data.id || 'posted'
 }
 
 // ── POST handler ─────────────────────────────────────────────────────────────
@@ -138,7 +135,7 @@ export async function POST(req: NextRequest) {
       console.warn('[GenerateAll] Video script failed:', errMsg)
     }
 
-    // ── Step 2: Publish blog + optional YouTube upload IN PARALLEL ───────────
+    // ── Step 2: Publish blog + YouTube Community post IN PARALLEL ────────────
     let videoYoutubeId: string | null = null
     let youtubeUrl: string | null = null
 
@@ -146,17 +143,30 @@ export async function POST(req: NextRequest) {
     const ytDescription = videoScript?.youtubeDescription as string || [
       post.excerpt || '',
       '',
-      `📖 Full Article: ${blogUrl}`,
+      `📖 Full Article: ${blogUrl}?utm_source=youtube&utm_medium=community&utm_campaign=blog-video`,
       `🛠️ Try 240+ Free AI Tools — No Signup: ${SITE}`,
       '',
       ((videoScript?.hashtags as string[]) || []).join(' '),
     ].join('\n')
     const ytTags = ((videoScript?.seoTags as string[]) || (videoScript?.hashtags as string[]) || [post.title]).map((h: string) => h.replace('#', ''))
 
+    // Community post text (no video required)
+    const communityText = [
+      `🎬 ${ytTitle}`,
+      '',
+      post.excerpt || '',
+      '',
+      `📖 Read the full guide: ${blogUrl}?utm_source=youtube&utm_medium=community&utm_campaign=blog`,
+      '',
+      `🛠️ Try it FREE at quicktoolify.com — 240+ tools, no signup`,
+      '',
+      ((videoScript?.hashtags as string[]) || []).slice(0, 5).join(' '),
+    ].join('\n')
+
     const enrichedPost = {
       ...post,
       content: youtubeUrl
-        ? `${post.content}\n\n---\n🎬 **Watch:** [${ytTitle}](${youtubeUrl})\n📖 [Full article](${blogUrl})`
+        ? `${post.content}\n\n---\n🎬 **Watch:** [${ytTitle}](${youtubeUrl}?utm_source=blog&utm_medium=embed)\n📖 [Full article](${blogUrl})`
         : post.content,
     }
 
@@ -164,7 +174,9 @@ export async function POST(req: NextRequest) {
       publishToAll(enrichedPost),
       videoUrl && process.env.YOUTUBE_REFRESH_TOKEN
         ? uploadToYouTube(videoUrl, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
-        : Promise.reject('skipped'),
+        : process.env.YOUTUBE_REFRESH_TOKEN
+          ? postYouTubeCommunity(communityText).then(() => null) // community post, no video ID
+          : Promise.reject('YouTube not configured'),
     ])
 
     // Platforms result
@@ -179,14 +191,21 @@ export async function POST(req: NextRequest) {
 
     // YouTube result
     if (ytSettled.status === 'fulfilled') {
-      videoYoutubeId = ytSettled.value
-      youtubeUrl = `https://www.youtube.com/watch?v=${videoYoutubeId}`
-      results.youtube = { success: true, videoId: videoYoutubeId, url: youtubeUrl }
-      console.log(`[GenerateAll] YouTube ✅: ${youtubeUrl}`)
+      videoYoutubeId = ytSettled.value as string | null
+      if (videoYoutubeId) {
+        youtubeUrl = `https://www.youtube.com/watch?v=${videoYoutubeId}`
+        results.youtube = { success: true, videoId: videoYoutubeId, url: youtubeUrl }
+        console.log(`[GenerateAll] YouTube video ✅: ${youtubeUrl}`)
+      } else {
+        // Community post succeeded (no video ID)
+        youtubeUrl = `https://www.youtube.com/channel/${process.env.YOUTUBE_CHANNEL_ID}/community`
+        results.youtube = { success: true, type: 'community-post', url: youtubeUrl }
+        console.log('[GenerateAll] YouTube community post ✅')
+      }
     } else {
       const ytReason = String(ytSettled.reason)
-      results.youtube = ytReason === 'skipped'
-        ? { success: false, skipped: true, reason: 'No video file — record canvas first' }
+      results.youtube = ytReason.includes('configured')
+        ? { success: false, skipped: true, reason: 'YouTube not configured' }
         : { success: false, error: ytReason }
     }
 
@@ -206,6 +225,14 @@ export async function POST(req: NextRequest) {
     // ── Response ──────────────────────────────────────────────────────────────
     const platforms = Array.isArray(results.platforms) ? results.platforms as Array<{success:boolean}> : []
     const succeeded = platforms.filter(r => r.success).length
+    const ytResult = results.youtube as { success?: boolean; type?: string; url?: string; skipped?: boolean }
+    const ytSummary = ytResult?.success
+      ? ytResult.type === 'community-post'
+        ? `✅ YouTube Community post published`
+        : `✅ ${youtubeUrl}`
+      : ytResult?.skipped
+        ? '⏭️ YouTube not configured'
+        : `⚠️ ${(results.youtube as {error?:string})?.error || 'failed'}`
 
     return NextResponse.json({
       success: true,
@@ -217,7 +244,7 @@ export async function POST(req: NextRequest) {
         blog:      '✅ Generated & saved',
         platforms: `${succeeded > 0 ? '✅' : '⚠️'} Published to ${succeeded}/${platforms.length} platforms`,
         video:     videoScript ? '✅ Script generated' : '⚠️ Script failed',
-        youtube:   youtubeUrl ? `✅ ${youtubeUrl}` : '⏭️ Skipped (record video first)',
+        youtube:   ytSummary,
       },
     })
 

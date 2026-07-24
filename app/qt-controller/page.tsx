@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 
-type Tab = 'generate' | 'schedule' | 'blogs' | 'logs' | '404' | 'traffic' | 'admin-access' | 'trending-content';
+type Tab = 'generate' | 'schedule' | 'blogs' | 'traffic' | 'admin-access' | 'trending-content';
 type GenerateMode = 'auto' | 'custom';
 
 interface BlogMeta {
@@ -10,20 +10,18 @@ interface BlogMeta {
 }
 
 const NAV_ITEMS: { id: Tab; label: string; icon: string; group: string }[] = [
-  { id: 'generate',        label: 'Generate',        icon: '⚡', group: 'Content' },
-  { id: 'schedule',        label: 'Schedule',        icon: '📅', group: 'Content' },
-  { id: 'blogs',           label: 'All Blogs',        icon: '📝', group: 'Content' },
-  { id: 'traffic',         label: 'Traffic',          icon: '📊', group: 'Analytics' },
-  { id: 'trending-content',label: 'Trending',         icon: '📈', group: 'Analytics' },
-  { id: 'admin-access',    label: 'Access Logs',      icon: '🔐', group: 'System' },
-  { id: 'logs',            label: 'System Logs',      icon: '📋', group: 'System' },
-  { id: '404',             label: '404 Errors',       icon: '🔍', group: 'System' },
+  { id: 'generate',         label: 'Generate',      icon: '⚡', group: 'Content' },
+  { id: 'schedule',         label: 'Schedule',      icon: '📅', group: 'Content' },
+  { id: 'blogs',            label: 'All Blogs',     icon: '📝', group: 'Content' },
+  { id: 'traffic',          label: 'Traffic',       icon: '📊', group: 'Analytics' },
+  { id: 'trending-content', label: 'Trending',      icon: '📈', group: 'Analytics' },
+  { id: 'admin-access',     label: 'Access Logs',   icon: '🔐', group: 'System' },
 ];
 
 const TAB_TITLES: Record<Tab, string> = {
   generate: 'Generate Blog', schedule: 'Post Schedule',
-  blogs: 'All Blogs', traffic: 'Traffic Stats', 'trending-content': 'Trending Content',
-  'admin-access': 'Access Logs', logs: 'System Logs', '404': '404 Errors',
+  blogs: 'All Blogs', traffic: 'Traffic Stats',
+  'trending-content': 'Trending Content', 'admin-access': 'Access Logs',
 };
 
 export default function AdminPage() {
@@ -42,6 +40,72 @@ export default function AdminPage() {
   // Catch-up tab (kept for data but tab removed)
   const [catchupLoading, setCatchupLoading] = useState(false);
   const [catchupResult, setCatchupResult] = useState<any[]>([]);
+
+  // Schedule tab
+  const [scheduleData, setScheduleData] = useState<any>(null);
+
+  // Blogs tab
+  const [blogs, setBlogs] = useState<BlogMeta[]>([]);
+  const [blogsLoading, setBlogsLoading] = useState(false);
+
+  // Logs tab
+  const [logs, setLogs] = useState<any[]>([]);
+  const [logsLoading, setLogsLoading] = useState(false);
+
+  // 404 tab
+  const [notFoundLogs, setNotFoundLogs] = useState<any[]>([]);
+  const [notFoundLoading, setNotFoundLoading] = useState(false);
+
+  // Traffic tab
+  const [trafficStats, setTrafficStats] = useState<any>(null);
+  const [trafficLogs, setTrafficLogs] = useState<any[]>([]);
+  const [trafficLoading, setTrafficLoading] = useState(false);
+  const [trafficDays, setTrafficDays] = useState(7);
+
+  // Admin Access Logs
+  const [adminAccessLogs, setAdminAccessLogs] = useState<any[]>([]);
+  const [adminAccessLoading, setAdminAccessLoading] = useState(false);
+
+  // Trending
+  const [trendingQueries, setTrendingQueries] = useState<any[]>([]);
+  const [trendingLoading, setTrendingLoading] = useState(false);
+  const [trendingCountry, setTrendingCountry] = useState('US');
+  const [trendingDays, setTrendingDays] = useState(7);
+
+  // Video Studio
+  const [videoStudioTopic, setVideoStudioTopic] = useState('');
+  const [videoStudioToolName, setVideoStudioToolName] = useState('');
+  const [videoStudioToolSlug, setVideoStudioToolSlug] = useState('');
+  const [videoStudioLoading, setVideoStudioLoading] = useState(false);
+  const [videoStudioScript, setVideoStudioScript] = useState<any>(null);
+  const [videoStudioClips, setVideoStudioClips] = useState<string[]>([]);
+  const [videoStudioError, setVideoStudioError] = useState('');
+
+  // Social / LinkedIn
+  const [linkedinStatus, setLinkedinStatus] = useState<any>(null);
+  const [linkedinLoading, setLinkedinLoading] = useState(false);
+  const [linkedinTestResult, setLinkedinTestResult] = useState<any>(null);
+  const [linkedinTestLoading, setLinkedinTestLoading] = useState(false);
+
+  async function checkLinkedinStatus() {
+    setLinkedinLoading(true);
+    try { const r = await fetch('/api/admin/linkedin-test'); setLinkedinStatus(await r.json()); }
+    catch (e: any) { setLinkedinStatus({ configured: false, error: e.message }); }
+    setLinkedinLoading(false);
+  }
+  async function testLinkedinDryRun() {
+    setLinkedinTestLoading(true); setLinkedinTestResult(null);
+    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: true }) }); setLinkedinTestResult(await r.json()); }
+    catch (e: any) { setLinkedinTestResult({ success: false, error: e.message }); }
+    setLinkedinTestLoading(false);
+  }
+  async function testLinkedinRealPost() {
+    if (!confirm('This will publish a real TEST post on your LinkedIn. Continue?')) return;
+    setLinkedinTestLoading(true); setLinkedinTestResult(null);
+    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: false }) }); setLinkedinTestResult(await r.json()); }
+    catch (e: any) { setLinkedinTestResult({ success: false, error: e.message }); }
+    setLinkedinTestLoading(false);
+  }
   async function generateBlog() {
     setGenerating(true); setGenResult(null); setGenError('');
     if (mode === 'custom' && !topic.trim()) { setGenError('Please enter a custom topic or switch to AI mode.'); setGenerating(false); return; }
@@ -99,7 +163,12 @@ export default function AdminPage() {
     try { const r = await fetch('/api/admin/auto-optimize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: trendingCountry }) }); const d = await r.json(); if (d.success) { alert(`✅ Optimization complete! Fetched ${d.trendsCount} trends and optimized ${d.optimizedPagesCount} pages.`); loadTrendingQueries(); } else alert('❌ ' + d.message); } catch { alert('❌ Error'); }
     setTrendingLoading(false);
   }
-  async function generateVideo() { /* removed - video now auto-generates in generate-all */ }
+  async function generateVideo() {
+    if (!videoStudioTopic.trim()) { setVideoStudioError('Please enter a topic.'); return; }
+    setVideoStudioLoading(true); setVideoStudioScript(null); setVideoStudioError('');
+    try { const r = await fetch('/api/admin/video-generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: videoStudioTopic.trim(), toolName: videoStudioToolName.trim() || undefined, toolSlug: videoStudioToolSlug.trim() || undefined }) }); const d = await r.json(); if (d.success) { setVideoStudioScript(d.script); setVideoStudioClips(d.videoClips || []); } else setVideoStudioError(d.message || 'Failed'); } catch (e: any) { setVideoStudioError(e.message); }
+    setVideoStudioLoading(false);
+  }
 
   useEffect(() => {
     if (blogs.length === 0) loadBlogs();
@@ -110,10 +179,12 @@ export default function AdminPage() {
     if (activeTab === 'schedule') loadSchedule();
     if (activeTab === 'admin-access') loadAdminAccessLogs();
     if (activeTab === 'trending-content') loadTrendingQueries();
+    if (activeTab === 'catchup') setCatchupResult([]);
+    if (activeTab === 'social') checkLinkedinStatus();
   }, [activeTab, trafficDays, trendingCountry, trendingDays]);
 
   // ── Sidebar groups ──────────────────────────────────────────────────────────
-  const groups = ['Content', 'Analytics', 'System'];
+  const groups = ['Content', 'Analytics', 'Tools', 'System'];
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: '#f4f6fb', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
