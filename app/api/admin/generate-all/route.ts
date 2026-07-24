@@ -26,9 +26,9 @@ async function generateVideoOnCloudinary(
   hashtags: string[],
   slug: string,
 ): Promise<{ publicId: string; url: string }> {
-  if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
-    throw new Error('Cloudinary not configured')
-  }
+  if (!process.env.CLOUDINARY_CLOUD_NAME) throw new Error('[Cloudinary] Missing CLOUDINARY_CLOUD_NAME')
+  if (!process.env.CLOUDINARY_API_KEY) throw new Error('[Cloudinary] Missing CLOUDINARY_API_KEY')
+  if (!process.env.CLOUDINARY_API_SECRET) throw new Error('[Cloudinary] Missing CLOUDINARY_API_SECRET')
 
   const publicId = `quicktoolify/temp-videos/qt-${slug}-${Date.now()}`
   const cleanTitle = title.replace(/[^\w\s.,!?]/g, '').slice(0, 55)
@@ -47,20 +47,27 @@ async function generateVideoOnCloudinary(
     `sample`,
   ].join('/')
 
-  const result = await cloudinary.uploader.upload(imageGenUrl, {
-    resource_type: 'video',
-    format: 'mp4',
-    public_id: publicId,
-    overwrite: true,
-    invalidate: true,
-  })
+  try {
+    console.log(`[Cloudinary] Generating video for: "${cleanTitle.slice(0, 30)}..."`)
+    const result = await cloudinary.uploader.upload(imageGenUrl, {
+      resource_type: 'video',
+      format: 'mp4',
+      public_id: publicId,
+      overwrite: true,
+      invalidate: true,
+    })
 
-  if (!result.secure_url || !result.public_id) {
-    throw new Error('Cloudinary video upload did not return a valid URL')
+    if (!result.secure_url || !result.public_id) {
+      throw new Error(`Cloudinary video upload returned missing URL or publicId: ${JSON.stringify(result).slice(0, 200)}`)
+    }
+
+    console.log(`[Cloudinary] ✅ Video generated: ${result.secure_url.slice(0, 80)}...`)
+    return { publicId: result.public_id, url: result.secure_url }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    console.error(`[Cloudinary] ❌ Video generation failed: ${msg}`)
+    throw new Error(`Cloudinary video upload failed: ${msg.slice(0, 150)}`)
   }
-
-  console.log(`[GenerateAll] Cloudinary video: ${result.secure_url}`)
-  return { publicId: result.public_id, url: result.secure_url }
 }
 
 async function generateYouTubeThumbnailOnCloudinary(
@@ -69,9 +76,9 @@ async function generateYouTubeThumbnailOnCloudinary(
   hashtags: string[],
   slug: string,
 ): Promise<string> {
-  if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
-    throw new Error('Cloudinary not configured')
-  }
+  if (!process.env.CLOUDINARY_CLOUD_NAME) throw new Error('[Cloudinary] Missing CLOUDINARY_CLOUD_NAME')
+  if (!process.env.CLOUDINARY_API_KEY) throw new Error('[Cloudinary] Missing CLOUDINARY_API_KEY')
+  if (!process.env.CLOUDINARY_API_SECRET) throw new Error('[Cloudinary] Missing CLOUDINARY_API_SECRET')
 
   const publicId = `quicktoolify/temp-thumbnails/qt-${slug}-${Date.now()}`
 
@@ -90,19 +97,27 @@ async function generateYouTubeThumbnailOnCloudinary(
     `sample`,
   ].join('/')
 
-  const result = await cloudinary.uploader.upload(imageGenUrl, {
-    resource_type: 'image',
-    format: 'jpg',
-    public_id: publicId,
-    overwrite: true,
-    invalidate: true,
-  })
+  try {
+    console.log(`[Cloudinary] Generating thumbnail for: "${cleanTitle.slice(0, 30)}..."`)
+    const result = await cloudinary.uploader.upload(imageGenUrl, {
+      resource_type: 'image',
+      format: 'jpg',
+      public_id: publicId,
+      overwrite: true,
+      invalidate: true,
+    })
 
-  if (!result.secure_url) {
-    throw new Error('Cloudinary thumbnail upload did not return a valid URL')
+    if (!result.secure_url) {
+      throw new Error(`Cloudinary thumbnail upload returned missing URL: ${JSON.stringify(result).slice(0, 200)}`)
+    }
+
+    console.log(`[Cloudinary] ✅ Thumbnail generated: ${result.secure_url.slice(0, 80)}...`)
+    return result.secure_url
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    console.error(`[Cloudinary] ❌ Thumbnail generation failed: ${msg}`)
+    throw new Error(`Cloudinary thumbnail upload failed: ${msg.slice(0, 150)}`)
   }
-
-  return result.secure_url
 }
 
 /**
@@ -162,50 +177,68 @@ async function uploadToYouTube(
   tags: string[],
   thumbnailUrl?: string,
 ): Promise<string> {
-  const accessToken = await getYouTubeAccessToken()
-  const vidRes = await fetch(videoUrl, { signal: AbortSignal.timeout(50000) })
-  if (!vidRes.ok) throw new Error(`Download video failed: ${vidRes.status}`)
-  const videoBuffer = Buffer.from(await vidRes.arrayBuffer())
+  try {
+    if (!process.env.YOUTUBE_CLIENT_ID) throw new Error('[YouTube] Missing YOUTUBE_CLIENT_ID')
+    if (!process.env.YOUTUBE_CLIENT_SECRET) throw new Error('[YouTube] Missing YOUTUBE_CLIENT_SECRET')
+    if (!process.env.YOUTUBE_REFRESH_TOKEN) throw new Error('[YouTube] Missing YOUTUBE_REFRESH_TOKEN')
 
-  const initRes = await fetch(
-    'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        'Content-Type': 'application/json',
-        'X-Upload-Content-Type': 'video/mp4',
-        'X-Upload-Content-Length': String(videoBuffer.length),
-      },
-      body: JSON.stringify({
-        snippet: { title, description, tags: tags.slice(0, 30), categoryId: '28', defaultLanguage: 'en' },
-        status:  { privacyStatus: 'public', madeForKids: false },
-      }),
-    }
-  )
-  if (!initRes.ok) throw new Error(`YouTube init: ${await initRes.text()}`)
-  const uploadUrl = initRes.headers.get('Location')
-  if (!uploadUrl) throw new Error('No YouTube upload URL')
-  const upRes = await fetch(uploadUrl, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(videoBuffer.length) },
-    body: videoBuffer,
-    signal: AbortSignal.timeout(55000),
-  })
-  if (!upRes.ok) throw new Error(`YouTube upload: ${upRes.status}`)
-  const result = await upRes.json() as { id?: string; error?: { message: string } }
-  if (result.error) throw new Error(result.error.message)
-  if (!result.id) throw new Error('No video ID returned')
+    console.log(`[YouTube] Starting upload: "${title.slice(0, 40)}..."`)
+    const accessToken = await getYouTubeAccessToken()
+    console.log(`[YouTube] ✅ Access token obtained`)
 
-  if (thumbnailUrl) {
-    try {
-      await setYouTubeThumbnail(accessToken, result.id, thumbnailUrl)
-    } catch (err) {
-      console.warn('[GenerateAll] Thumbnail set failed:', String(err))
+    const vidRes = await fetch(videoUrl, { signal: AbortSignal.timeout(50000) })
+    if (!vidRes.ok) throw new Error(`Download video failed: ${vidRes.status} ${vidRes.statusText}`)
+    const videoBuffer = Buffer.from(await vidRes.arrayBuffer())
+    console.log(`[YouTube] ✅ Video downloaded: ${(videoBuffer.length / 1024 / 1024).toFixed(2)}MB`)
+
+    const initRes = await fetch(
+      'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+          'X-Upload-Content-Type': 'video/mp4',
+          'X-Upload-Content-Length': String(videoBuffer.length),
+        },
+        body: JSON.stringify({
+          snippet: { title, description, tags: tags.slice(0, 30), categoryId: '28', defaultLanguage: 'en' },
+          status:  { privacyStatus: 'public', madeForKids: false },
+        }),
+      }
+    )
+    if (!initRes.ok) throw new Error(`YouTube init failed: ${initRes.status} ${await initRes.text().catch(() => '')}`)
+    const uploadUrl = initRes.headers.get('Location')
+    if (!uploadUrl) throw new Error('No YouTube upload URL returned')
+    console.log(`[YouTube] ✅ Resumable upload initialized`)
+
+    const upRes = await fetch(uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(videoBuffer.length) },
+      body: videoBuffer,
+      signal: AbortSignal.timeout(55000),
+    })
+    if (!upRes.ok) throw new Error(`YouTube upload failed: ${upRes.status} ${await upRes.text().catch(() => '')}`)
+    const result = await upRes.json() as { id?: string; error?: { message: string } }
+    if (result.error) throw new Error(result.error.message)
+    if (!result.id) throw new Error('No video ID returned from YouTube')
+    console.log(`[YouTube] ✅ Video uploaded: ${result.id}`)
+
+    if (thumbnailUrl) {
+      try {
+        await setYouTubeThumbnail(accessToken, result.id, thumbnailUrl)
+        console.log(`[YouTube] ✅ Thumbnail set successfully`)
+      } catch (err) {
+        console.warn(`[YouTube] ⚠️ Thumbnail set failed:`, err instanceof Error ? err.message : String(err))
+      }
     }
+
+    return result.id
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    console.error(`[YouTube] ❌ Upload failed:`, msg)
+    throw new Error(`YouTube upload failed: ${msg.slice(0, 150)}`)
   }
-
-  return result.id
 }
 
 // ── POST handler ─────────────────────────────────────────────────────────────
@@ -313,12 +346,25 @@ export async function POST(req: NextRequest) {
       results.youtube = { success: true, videoId: videoYoutubeId, url: youtubeUrl }
       console.log(`[GenerateAll] YouTube video ✅: ${youtubeUrl}`)
     } else {
-      const reason = ytSettled.status === 'rejected' ? String(ytSettled.reason) : 'no video returned'
-      const autoMsg = reason === 'no-video' 
-        ? '⏳ Generating video on Cloudinary... (requires YOUTUBE_REFRESH_TOKEN in production)'
-        : `⚠️ Auto-upload failed: ${reason}`
-      results.youtube = { success: false, skipped: true, reason: autoMsg, autoGenerated: true }
-      console.log(`[GenerateAll] YouTube auto-upload skipped:`, autoMsg)
+      let reason = ytSettled.status === 'rejected' ? String(ytSettled.reason) : 'no video returned'
+      if (ytSettled.status === 'rejected' && ytSettled.reason instanceof Error) {
+        reason = ytSettled.reason.message
+      }
+      
+      // Detailed error messages
+      let autoMsg = ''
+      if (!process.env.YOUTUBE_REFRESH_TOKEN) {
+        autoMsg = '⏳ YouTube: Missing YOUTUBE_REFRESH_TOKEN in environment'
+      } else if (!process.env.CLOUDINARY_API_KEY) {
+        autoMsg = '⏳ Cloudinary: Missing CLOUDINARY_API_KEY in environment'
+      } else if (reason === 'no-video') {
+        autoMsg = '⏳ Video generation skipped - configure YouTube credentials'
+      } else {
+        autoMsg = `❌ YouTube auto-upload failed: ${reason.slice(0, 100)}`
+      }
+      
+      results.youtube = { success: false, skipped: true, reason: autoMsg, autoGenerated: true, debug: reason }
+      console.error(`[GenerateAll] YouTube auto-upload error:`, reason)
     }
 
     // ── Step 3: LinkedIn video post (if YouTube succeeded) ───────────────────
