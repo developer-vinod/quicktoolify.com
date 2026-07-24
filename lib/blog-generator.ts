@@ -420,9 +420,13 @@ export async function generateAndSave(
     if (topic) {
       const found = getTopicByKeyword(topic)
       if (!found) {
-        return { success: false, error: `Topic not found for keyword: "${topic}"` }
+        console.warn(`[BlogGen] Topic "${topic}" not found, using random fallback`)
+        // Graceful fallback: use random topic instead of failing
+        const usedSlugs = await getAllBlogSlugs().catch(() => [] as string[])
+        selectedTopic = getNextTopic(usedSlugs)
+      } else {
+        selectedTopic = found
       }
-      selectedTopic = found
     } else {
       // Fetch already-published keywords from Supabase to avoid repeats
       const usedSlugs = await getAllBlogSlugs().catch(() => [] as string[])
