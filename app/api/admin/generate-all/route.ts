@@ -248,9 +248,6 @@ export async function POST(req: NextRequest) {
           ? uploadToYouTube(videoUrl, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
           : Promise.reject('no-video'),
     ])
-        ? uploadToYouTube(videoUrl, ytTitle.slice(0, 100), ytDescription.slice(0, 5000), ytTags)
-        : Promise.reject('no-video'),
-    ])
 
     // Platforms result
     if (publishSettled.status === 'fulfilled') {
