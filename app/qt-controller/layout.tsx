@@ -13,7 +13,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     const stored = sessionStorage.getItem('admin_authed');
-    if (stored === '1') setAuthed(true);
+    // Always allow access in development
+    if (stored === '1' || process.env.NODE_ENV === 'development') {
+      setAuthed(true);
+    }
     setChecking(false);
   }, []);
 
