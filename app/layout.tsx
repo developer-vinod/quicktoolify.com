@@ -180,7 +180,7 @@ const itemListSchema = {
   '@type': 'ItemList',
   name: 'QuickToolify — All Free Online Tool Categories',
   description: '15 categories of free online tools at QuickToolify',
-  numberOfItems: 15,
+  numberOfItems: 14,
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Image Tools — 20+ free tools', url: `${SITE}/category/image-tools` },
     { '@type': 'ListItem', position: 2, name: 'PDF Tools — 15+ free tools', url: `${SITE}/category/pdf-tools` },
@@ -207,7 +207,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* ── Google Search Console Verification (HARDCODED FOR RELIABILITY) ── */}
         <meta name="google-site-verification" content="_aJOQRv7SxEjuDI6Su7SVb1rYgHEvFaSsTdKCchEZB4" />
         {/* ── Canonical & hreflang for geo-targeting (Tier-1 priority) ── */}
-        <link rel="canonical" href={SITE} />
+        {/* NOTE: Page-level canonical is set per-page via metadata.alternates.canonical */}
         <link rel="alternate" hrefLang="en-US" href={SITE} />
         <link rel="alternate" hrefLang="en-GB" href={SITE} />
         <link rel="alternate" hrefLang="en-CA" href={SITE} />

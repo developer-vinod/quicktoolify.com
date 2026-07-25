@@ -51,7 +51,7 @@ const toolsListSchema = {
   name: 'Free Online Tools - QuickToolify',
   description: 'Complete collection of free online tools for AI writing, images, PDFs, SEO, developers, text, audio, video and more.',
   url: SITE,
-  numberOfItems: 200,
+  numberOfItems: 10,
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Free Image Tools', url: `${SITE}/category/image-tools`, description: 'Compress, resize, crop, convert and enhance images online.' },
     { '@type': 'ListItem', position: 2, name: 'Free PDF Tools', url: `${SITE}/category/pdf-tools`, description: 'Compress, merge, split, convert and manage PDF files online.' },
