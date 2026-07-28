@@ -568,6 +568,13 @@ const nextConfig = {
         destination: '/tools/image-converter',
         permanent: true,
       },
+      // Legacy SEO path from old site structure — keep this redirect here so GSC
+      // continues to map /file-converter/document-translator to the current tool.
+      {
+        source: '/file-converter/document-translator',
+        destination: '/tools/document-translator',
+        permanent: true,
+      },
       {
         source: '/text-tools/word-counter',
         destination: '/tools/word-counter',

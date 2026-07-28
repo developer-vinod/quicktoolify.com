@@ -35,4 +35,3 @@ Disallow: /
 
 # Sitemaps
 Sitemap: https://www.quicktoolify.com/sitemap.xml
-Sitemap: https://www.quicktoolify.com/sitemap-0.xml

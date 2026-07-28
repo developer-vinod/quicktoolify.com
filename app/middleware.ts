@@ -27,10 +27,8 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(wwwUrl, 301) // 301 = permanent redirect
   }
 
-  // 2. Old URLs with .html or .php extension → redirect to homepage
-  if (pathname.endsWith('.html') || pathname.endsWith('.php')) {
-    return NextResponse.redirect(new URL('/', request.url), 301)
-  }
+  // 2. Old .html/.php pages should be handled by Next.js redirects when configured.
+  // If they are not matched, let them fall through to normal route handling/404.
 
   // 3. Optional: Redirect any 404-like old URLs to homepage
   // (Add more patterns here if you remember specific old URLs)
