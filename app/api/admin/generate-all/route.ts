@@ -10,6 +10,12 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 })
 
+function formatErrorMessage(err: unknown): string {
+  if (err instanceof Error) return err.message
+  if (err && typeof err === 'object') return JSON.stringify(err, Object.getOwnPropertyNames(err))
+  return String(err)
+}
+
 export const maxDuration = 60
 
 // ── Cloudinary helpers ────────────────────────────────────────────────────────
@@ -64,7 +70,7 @@ async function generateVideoOnCloudinary(
     console.log(`[Cloudinary] ✅ Video generated: ${result.secure_url.slice(0, 80)}...`)
     return { publicId: result.public_id, url: result.secure_url }
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err)
+    const msg = formatErrorMessage(err)
     console.error(`[Cloudinary] ❌ Video generation failed: ${msg}`)
     throw new Error(`Cloudinary video upload failed: ${msg.slice(0, 150)}`)
   }
@@ -144,8 +150,11 @@ async function getYouTubeAccessToken(): Promise<string> {
       grant_type:    'refresh_token',
     }),
   })
-  const data = await res.json() as { access_token?: string; error?: string }
-  if (!data.access_token) throw new Error(`YouTube token: ${data.error}`)
+  const data = await res.json() as { access_token?: string; error?: string; error_description?: string }
+  if (!data.access_token) {
+    const details = data.error_description || data.error || 'unknown error'
+    throw new Error(`YouTube token: ${details}`)
+  }
   return data.access_token
 }
 
@@ -235,8 +244,7 @@ async function uploadToYouTube(
 
     return result.id
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err)
-    console.error(`[YouTube] ❌ Upload failed:`, msg)
+      const msg = formatErrorMessage(err)
     throw new Error(`YouTube upload failed: ${msg.slice(0, 150)}`)
   }
 }
