@@ -42,7 +42,7 @@ async function generateVideoOnCloudinary(
   const tagLine = hashtags.slice(0, 3).join(' ').replace(/#/g, '').slice(0, 50)
 
   const imageGenUrl = [
-    `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload`,
+    `https://res.cloudinary.com/demo/image/upload`,
     `w_1080,h_1920,c_fill,b_rgb:3730a3`,
     `l_text:Arial_58_bold_center:${encodeURIComponent(cleanTitle)},co_white,g_north,y_350,w_920,c_fit`,
     `l_text:Arial_36_center:${encodeURIComponent(cleanExcerpt)},co_rgb:e0e7ff,g_center,y_-80,w_880,c_fit`,
@@ -93,7 +93,7 @@ async function generateYouTubeThumbnailOnCloudinary(
   const tagLine      = hashtags.slice(0, 3).join(' ').replace(/#/g, '').slice(0, 45)
 
   const imageGenUrl = [
-    `https://res.cloudinary.com/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload`,
+    `https://res.cloudinary.com/demo/image/upload`,
     `w_1280,h_720,c_fill,b_rgb:1f2937`,
     `l_text:Arial_64_bold_center:${encodeURIComponent(cleanTitle)},co_white,g_north,y_220,w_1160,c_fit`,
     `l_text:Arial_34_center:${encodeURIComponent(cleanExcerpt)},co_rgb:e5e7eb,g_center,y_0,w_1180,c_fit`,
