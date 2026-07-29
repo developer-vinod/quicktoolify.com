@@ -1,20 +1,34 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 
 const SITE = 'https://www.quicktoolify.com'
+const OG_IMAGE = 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'
 
 export const metadata: Metadata = {
-  title: 'Blog — Free Online Tools Guides, Tips & Tutorials | QuickToolify',
-  description: 'Learn how to use free online tools for image editing, PDF conversion, video processing, SEO, and more. Expert guides from the QuickToolify team.',
+  title: 'Free Online Tools Blog — Guides, Tips & Tutorials | QuickToolify',
+  description: 'Expert guides on free online tools: image editing, PDF conversion, video processing, SEO & more. No signup. No cost. Instant results. Updated daily.',
   alternates: { canonical: `${SITE}/blog` },
   openGraph: {
     title: 'QuickToolify Blog — Free Tools Guides & Tutorials',
-    description: 'Expert guides on free online tools — image, PDF, video, SEO, developer tools and more.',
-    type: 'website', url: `${SITE}/blog`, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify Blog' }],
+    description: 'Expert guides on free online tools — image, PDF, video, SEO, developer tools and more. No signup, no cost.',
+    type: 'website',
+    url: `${SITE}/blog`,
+    siteName: 'QuickToolify',
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'QuickToolify Blog — Free Tools Guides' }],
   },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'QuickToolify Blog — Free Tools Guides & Tutorials',
+    description: 'Expert guides on free online tools — image, PDF, video, SEO & more. No signup, no cost.',
+    images: [OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 },
+  },
 }
 
 export const revalidate = 3600 // Revalidate every hour
@@ -22,10 +36,59 @@ export const revalidate = 3600 // Revalidate every hour
 export default async function BlogPage() {
   const posts = await getAllBlogsFromSupabase()
 
-  const categories = ['All', ...Array.from(new Set(posts.map(p => p.category).filter(Boolean)))]
+  // JSON-LD: Blog + ItemList schema for Google to understand this is a content hub
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'QuickToolify Blog',
+    description: 'Expert guides on free online tools for image editing, PDF conversion, video processing, SEO and more.',
+    url: `${SITE}/blog`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'QuickToolify',
+      url: SITE,
+      logo: { '@type': 'ImageObject', url: OG_IMAGE },
+    },
+    blogPost: posts.slice(0, 10).map(p => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      description: p.excerpt,
+      url: `${SITE}/blog/${p.slug}`,
+      datePublished: p.published_at || p.created_at,
+      image: p.featured_image || OG_IMAGE,
+    })),
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog` },
+    ],
+  }
+
+  const itemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Latest Free Tools Guides',
+    url: `${SITE}/blog`,
+    numberOfItems: posts.length,
+    itemListElement: posts.slice(0, 20).map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE}/blog/${p.slug}`,
+      name: p.title,
+    })),
+  }
 
   return (
     <main className="blog-list-page">
+      {/* JSON-LD Schemas */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+
       {/* Hero */}
       <section className="blog-list-hero">
         <div className="blog-list-hero-inner">
@@ -50,16 +113,18 @@ export default async function BlogPage() {
             </div>
           ) : (
             <div className="blog-list-grid">
-              {posts.map((post) => (
+              {posts.map((post, idx) => (
                 <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
                   {post.featured_image && (
                     <div className="blog-card-img">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={post.featured_image}
-                        alt={post.title}
-                        loading="lazy"
+                        alt={`${post.title} — QuickToolify Free Tools Guide`}
+                        width={400}
+                        height={220}
+                        loading={idx < 6 ? 'eager' : 'lazy'}
                         className="blog-card-img-el"
+                        style={{ objectFit: 'cover', width: '100%', height: '100%' }}
                       />
                     </div>
                   )}

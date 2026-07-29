@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
       category: 'Test',
       reading_time: '1 min',
       published_at: new Date().toISOString(),
-      featured_image: null,
+      featured_image: undefined,
     } as any
 
     const result = await publishToLinkedIn(testPost)

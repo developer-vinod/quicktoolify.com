@@ -47,7 +47,7 @@ async function callGroq(prompt: string): Promise<string> {
             model,
             messages: [{ role: 'user', content: prompt }],
             temperature: 0.75,
-            max_tokens: 6000,
+            max_tokens: 8000,
           }),
           signal: AbortSignal.timeout(45000),
         })
@@ -85,7 +85,7 @@ async function callGeminiWithRotation(prompt: string): Promise<string> {
 
   const body = JSON.stringify({
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.75, maxOutputTokens: 8192 },
+    generationConfig: { temperature: 0.75, maxOutputTokens: 16384 },
   })
 
   for (let i = 0; i < keys.length; i++) {
@@ -163,24 +163,60 @@ function buildInternalLinks(topic: BlogTopic): string {
 function buildPrompt(topic: BlogTopic, titleVariant: string): string {
   const internalLinks = buildInternalLinks(topic)
 
-  // Detect if this is a Tier 1 topic (high CPC — USA/UK/Canada professional audience)
+  // Detect content angle: "alternative", "vs", "how to without", or standard Tier 1/2
   const tier1Clusters = ['video-tools', 'image-tools', 'pdf-tools', 'seo-tools', 'productivity']
   const tier1Keywords = ['remote worker', 'professional', 'youtube', 'ai ', 'screen recorder', 'background remover', 'unblur', 'monetization', 'ghibli']
   const isTier1 = tier1Clusters.includes(topic.cluster) &&
     tier1Keywords.some(k => topic.keyword.toLowerCase().includes(k) || titleVariant.toLowerCase().includes(k))
 
-  const contentAngle = isTier1
-    ? `TIER 1 CONTENT ANGLE (USA/UK/Canada professional audience — CPC $1–$3):
+  const kw = topic.keyword.toLowerCase()
+  const title = titleVariant.toLowerCase()
+  const isAlternativeKeyword = kw.includes('alternative') || title.includes('alternative')
+  const isVsKeyword = kw.includes(' vs ') || title.includes(' vs ')
+  const isHowToWithout = (kw.includes('without') || title.includes('without')) && (kw.includes('free') || title.includes('free'))
+
+  let contentAngle: string
+
+  if (isAlternativeKeyword) {
+    contentAngle = `ALTERNATIVE/COMPARISON CONTENT ANGLE (High buying intent — user wants to switch from a paid tool):
+- This is a "best free alternative to [paid tool]" article — high ranking potential because paid tools don't write these
+- Structure: Open with the problem (the paid tool is expensive/limited), then reveal QuickToolify as the solution
+- Name the competitor tool(s) explicitly: Adobe Acrobat, Canva, Remove.bg, TinyPNG, ilovepdf, SmallPDF, Grammarly, etc.
+- Comparison table: QuickToolify vs the paid tool — show QuickToolify wins on Price (Free), No Signup, No File Limit, Privacy
+- Emphasize: 100% free forever, no credit card, no subscription, no hidden fees
+- Use real pain points: "tired of running out of free conversions", "don't want to give credit card info"
+- CTA language: "Switch for Free", "Try the Free Alternative", "No Credit Card Needed"`
+  } else if (isVsKeyword) {
+    contentAngle = `HEAD-TO-HEAD COMPARISON CONTENT ANGLE (User is deciding between tools):
+- This is a "[Tool A] vs [Tool B]" comparison — rank for "people also search" comparisons
+- Be objective but show QuickToolify wins on the metrics that matter most to budget-conscious users
+- Use a detailed comparison table with 8+ rows: Price, File Limit, Signup Required, Watermark, Speed, Privacy, Mobile Support, Formats
+- Include real screenshots descriptions and specific feature differences
+- Conclude clearly: "For users who want 100% free with no limits, QuickToolify is the winner"
+- CTA language: "Try It Free Now", "See For Yourself", "No Signup Needed"`
+  } else if (isHowToWithout) {
+    contentAngle = `PROBLEM-SOLVING "HOW TO" CONTENT ANGLE (User wants to do something without paying or installing software):
+- The user is frustrated: they want to do something specific but don't want to pay or install software
+- Open by validating their frustration, then immediately offer the free browser-based solution
+- Step-by-step instructions are critical — numbered, clear, with exact button/action names
+- Emphasize browser-based = no download, no install, works on any device
+- Comparison: old way (expensive/complex) vs new way (QuickToolify, free, instant)
+- Use cases: show it works for Windows, Mac, iPhone, Android
+- CTA language: "Do It Free in 30 Seconds", "No Download Needed", "Works Right Now"`
+  } else if (isTier1) {
+    contentAngle = `TIER 1 CONTENT ANGLE (USA/UK/Canada professional audience — CPC $1–$3):
 - Emphasize: Productivity gains, Professional use cases, Privacy (browser-based, no upload)
 - Emphasize: Works for businesses, freelancers, content creators, remote teams
 - Tone: Professional yet accessible — like a tech-savvy colleague helping
 - Comparisons: vs paid tools (Adobe, ilovepdf, remove.bg, Canva, Loom, OBS)
 - Use cases: E-commerce, Marketing, Law/Finance, Remote work, Content creation
 - CTA language: "Save hours", "Professional results", "Used by 1M+ creators"`
-    : `TIER 2 CONTENT ANGLE (Global audience — volume-driven):
+  } else {
+    contentAngle = `TIER 2 CONTENT ANGLE (Global audience — volume-driven):
 - Emphasize: 100% Free, Fast, Mobile-friendly, Easy steps, No technical knowledge
 - Tone: Simple, friendly, step-by-step
 - CTA language: "Free", "Instant", "No signup", "Works on any device"`
+  }
 
   return `You are an expert SEO content writer for QuickToolify — a 100% free online tools platform with 240+ tools. No signup, no watermark, completely free forever.
 
@@ -204,68 +240,117 @@ You MUST include at least 3–5 of these links naturally in the blog body:
 ${internalLinks}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-CONTENT STRUCTURE (TARGET: 1800–2200 WORDS)
+⚠️ WORD COUNT REQUIREMENT — MANDATORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+The "content" field MUST be AT LEAST 2000 words. Count carefully.
+Google ranks long-form content. Short content = no ranking.
+DO NOT summarize or cut sections. Write EVERY section in FULL.
+If you finish early, expand each section with more detail.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CONTENT STRUCTURE (MINIMUM 2000 WORDS — STRICTLY ENFORCED)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## [Engaging Title — use the given title]
 
-### Introduction (150–200 words)
-- Start with a relatable real-world problem
-- State what this guide covers  
-- Mention QuickToolify's free tool as the solution
+### Introduction (200–250 words — DO NOT SHORTEN)
+- Open with a vivid real-world scenario/problem the reader faces right now
+- Explain why existing solutions fail or cost money
+- State exactly what this guide will teach
+- Mention QuickToolify's free tool as the instant solution
 - Include primary keyword naturally in first 100 words
+- End with a hook that makes the reader want to continue
 
-### What Is [Topic]? (150–200 words)
-- Clear explanation
-- Who needs this and why
-- Real-world use cases
+### What Is [Topic]? A Complete Overview (200–250 words — DO NOT SHORTEN)
+- Thorough explanation of the concept/tool/technique
+- Why it matters in 2025/2026
+- Who needs this (be specific: job titles, scenarios)
+- Real-world use cases with concrete examples
+- Common misconceptions to address
 
-### How to Use QuickToolify's Free Tool — Step by Step (250–300 words)
-- Step 1: Go to [tool URL from internal links above]
-- Step 2 through Step 5: Detailed numbered steps
-- Include 1–2 inline links from the internal links list
+### How to Use QuickToolify's Free Tool — Step by Step (300–350 words — DO NOT SHORTEN)
+- Step 1: Go to [tool URL from internal links above] — describe the interface
+- Step 2 through Step 6: Detailed numbered steps with exact UI element names
+- What to expect at each step (output quality, speed, file size)
+- Include 2 inline links from the internal links list
+- Troubleshooting tip at the end
 
-### Key Features — Why QuickToolify Beats the Rest (150–200 words)
-✅ 100% Free — no hidden charges ever
-✅ No Signup — use instantly, no account needed
-✅ No Watermark — clean, professional output
-✅ Browser-Based — files never leave your device
-✅ Auto-Delete — complete privacy guaranteed
+### Key Features — Why QuickToolify Beats Every Paid Tool (200–250 words — DO NOT SHORTEN)
+Write a full paragraph for EACH feature, not just a bullet:
+✅ **100% Free Forever** — explain what "free" really means (no trial, no credit card, no upgrade prompts)
+✅ **Zero Signup Required** — explain privacy benefit and instant access
+✅ **No Watermark** — explain why watermarks hurt professional work
+✅ **Browser-Based Processing** — explain the privacy and convenience advantage in detail
+✅ **Auto-Delete After Processing** — explain GDPR compliance and file safety
+✅ **Works on Any Device** — mobile, tablet, desktop, any OS
 
-### Comparison Table (150–200 words)
-Compare QuickToolify vs 2–3 real competitors (like ilovepdf, smallpdf, remove.bg, tinypng based on topic).
-| Feature | QuickToolify | [Competitor 1] | [Competitor 2] |
-|---------|-------------|----------------|----------------|
-Show QuickToolify winning on: price (free), no signup, no watermark, privacy, speed.
+### Comparison Table: QuickToolify vs Top Competitors (200–250 words — DO NOT SHORTEN)
+Write 2 paragraphs of context before and after the table.
+Compare QuickToolify vs 3 real competitors (ilovepdf, smallpdf, remove.bg, tinypng, Adobe, Canva — pick relevant ones).
+| Feature | QuickToolify | [Competitor 1] | [Competitor 2] | [Competitor 3] |
+|---------|-------------|----------------|----------------|----------------|
+| Price | Free Forever | Freemium | Paid | Freemium |
+| Signup Required | No | Yes | Yes | Yes |
+| Watermark | No | Yes (free tier) | No | Yes (free tier) |
+| File Size Limit | Generous | Limited | Limited | Limited |
+| Privacy | Browser-based | Server upload | Server upload | Server upload |
+| Speed | Instant | Fast | Medium | Fast |
+| Mobile Support | Yes | Partial | Yes | Yes |
+Conclude: explain why QuickToolify wins for most users.
 
-### Pro Tips & Advanced Usage (150–200 words)
-- 3–4 practical tips
-- Include 1–2 more internal links from the list above naturally
+### Pro Tips & Power User Tricks (200–250 words — DO NOT SHORTEN)
+- 5 specific pro tips with detailed explanations (not just bullets)
+- Real workflow examples (e.g., "If you're a freelance designer who needs to...")
+- Include 2 more internal links from the list naturally in context
+- A lesser-known feature or use case most users miss
 
-### Use Cases — Who Uses This? (150–200 words)
-5 specific user types with real scenarios (students, freelancers, developers, small businesses, content creators)
+### Real-World Use Cases — Who Benefits Most? (200–250 words — DO NOT SHORTEN)
+Write a full paragraph for each of these 5 user types:
+1. **Students** — specific academic scenario
+2. **Freelancers & Designers** — client work scenario
+3. **Small Business Owners** — business operations scenario
+4. **Content Creators & Bloggers** — content production scenario
+5. **Remote Workers & Teams** — collaboration scenario
 
-### ❓ FAQ — 8 Frequently Asked Questions (300–350 words)
+### Common Mistakes to Avoid (150–200 words — DO NOT SHORTEN)
+- 4–5 mistakes users make when doing this task
+- How QuickToolify prevents or solves each mistake
+- Quick tips for best results
+
+### ❓ Frequently Asked Questions — 10 Q&As (400–450 words — DO NOT SHORTEN)
+Write EXACTLY 10 Q&As. Each answer must be 3–4 sentences minimum.
 Format EXACTLY as:
 **Q: [Question]**
-A: [Answer, 2–3 sentences]
+A: [Detailed answer, 3–4 sentences minimum]
 
-Cover: is it free, signup required, file safety/privacy, quality, formats, limits, mobile support, comparison with paid tools
+Cover ALL of these topics:
+1. Is it completely free? (no hidden fees angle)
+2. Do I need to create an account or sign up?
+3. Is my file/data safe? (privacy angle)
+4. What file formats are supported?
+5. Is there a file size limit?
+6. How does the output quality compare to paid tools?
+7. Does it work on iPhone/Android/mobile?
+8. How fast is the processing?
+9. How does it compare to [main competitor]?
+10. Can I use it for commercial/professional projects?
 
-### Conclusion (100–150 words)
-- Summarize key benefits
-- Clear CTA: [Try ${topic.keyword} free →](${SITE}/tools/${topic.toolSlug})
-- Mention 240+ tools, all free, no signup
+### Conclusion & Final Thoughts (150–200 words — DO NOT SHORTEN)
+- Powerful summary of why this is the best free solution
+- Reiterate top 3 benefits with brief elaboration
+- Strong CTA: [Try ${topic.keyword} free →](${SITE}/tools/${topic.toolSlug})
+- Mention the broader QuickToolify ecosystem: 240+ tools, all free, no signup ever
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 SEO REQUIREMENTS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-- Primary keyword "${topic.keyword}" — use 5–7 times
-- Secondary keywords: "free online", "no signup", "no watermark", "browser-based" — use 2–3x each
+- Primary keyword "${topic.keyword}" — use 8–10 times naturally throughout
+- Secondary keywords: "free online", "no signup", "no watermark", "browser-based" — use 3–4x each
+- LSI keywords: related terms, synonyms — vary the language
 - seoTitle: 50–60 chars, primary keyword first
-- seoDescription: 150–160 chars, includes keyword + "free" + call to action
+- seoDescription: 150–160 chars, includes keyword + "free" + CTA + differentiator
 - slug: lowercase, hyphens only, 40–60 chars (e.g., "compress-pdf-free-online-2026")
-- tags: 6–8 relevant tags (strings, no special chars)
+- tags: 8–10 relevant tags (strings, no special chars)
 - category: "${topic.category}"
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -276,14 +361,16 @@ Return ONLY valid JSON — no text before or after the JSON object.
   "title": "...",
   "slug": "...",
   "excerpt": "2 engaging sentences, under 160 chars total",
-  "content": "full markdown blog (1800+ words with all internal links)",
-  "tags": ["tag1", "tag2"],
+  "content": "full markdown blog — MUST BE 2000+ WORDS — do not cut sections",
+  "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8"],
   "category": "${topic.category}",
   "seoTitle": "...",
   "seoDescription": "..."
 }
 
-IMPORTANT: Escape all quotes inside strings. content must be 1800+ words of markdown.`
+CRITICAL REMINDER: Count your words. The content field must have 2000+ words.
+If any section feels short, expand it. Do not skip any section.
+Escape all quotes inside strings properly.`
 }
 
 // ─── JSON Parser ──────────────────────────────────────────────────────────────

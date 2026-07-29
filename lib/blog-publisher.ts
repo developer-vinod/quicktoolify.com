@@ -1067,6 +1067,7 @@ export async function publishToNostr(post: BlogPost): Promise<PublishResult> {
       content,    // content
     ])
     const eventId = crypto.createHash('sha256').update(eventData, 'utf8').digest('hex')
+    const msgBuf = Buffer.from(eventId, 'hex')
 
     // ── Sign with Schnorr (BIP-340 / secp256k1) ──────────────────────────────
     // Node.js does not natively support Schnorr/secp256k1 signing,
@@ -1156,8 +1157,6 @@ export async function publishToNostr(post: BlogPost): Promise<PublishResult> {
     const sigHex =
       rx.toString(16).padStart(64, '0') +
       s.toString(16).padStart(64, '0')
-
-    const msgBuf = Buffer.from(eventId, 'hex')
 
     // Verify pubkey matches (sanity check — pubKeyPoint computed but used for validation)
     void pubKeyPoint

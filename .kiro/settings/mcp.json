@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--supabase-url",
+        "https://jlfrejkhoqduedzzngma.supabase.co",
+        "--supabase-key",
+        "vcp_3Je8W6aJzOb53AdqTZlcYi6VqQnfceoEWXsFxYeMfnk4cPmP5N0Vw9OV"
+      ],
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

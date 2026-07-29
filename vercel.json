@@ -1,40 +1,28 @@
 {
   "functions": {
-    "app/api/remove-background/route.ts": { "maxDuration": 60 },
-    "app/api/blog-generate/route.ts": { "maxDuration": 60 },
-    "app/api/blog-cron/route.ts": { "maxDuration": 60 },
-    "app/api/admin/generate/route.ts": { "maxDuration": 60 },
-    "app/api/admin/auto-index/route.ts": { "maxDuration": 60 },
-    "app/api/admin/index-blogs/route.ts": { "maxDuration": 60 },
-    "app/api/admin/seo-agent/route.ts": { "maxDuration": 60 },
-    "app/api/admin/catchup/route.ts": { "maxDuration": 60 },
-    "app/api/cron/index-all/route.ts": { "maxDuration": 60 },
-    "app/api/cron/reindex-blogs/route.ts": { "maxDuration": 60 }
+    "app/api/remove-background/route.ts": { "maxDuration": 10 },
+    "app/api/blog-generate/route.ts": { "maxDuration": 10 },
+    "app/api/blog-cron/route.ts": { "maxDuration": 10 },
+    "app/api/admin/generate/route.ts": { "maxDuration": 10 },
+    "app/api/admin/auto-index/route.ts": { "maxDuration": 10 },
+    "app/api/admin/index-blogs/route.ts": { "maxDuration": 10 },
+    "app/api/admin/seo-agent/route.ts": { "maxDuration": 10 },
+    "app/api/admin/catchup/route.ts": { "maxDuration": 10 },
+    "app/api/cron/index-all/route.ts": { "maxDuration": 10 },
+    "app/api/cron/reindex-blogs/route.ts": { "maxDuration": 10 },
+    "app/api/cron/seo-engine/route.ts": { "maxDuration": 10 },
+    "app/api/cron/master/route.ts": { "maxDuration": 10 },
+    "app/api/admin/seo-engine-status/route.ts": { "maxDuration": 10 },
+    "app/api/admin/db-cleanup/route.ts": { "maxDuration": 10 }
   },
   "crons": [
     {
-      "path": "/api/blog-cron",
-      "schedule": "0 4 * * *"
+      "path": "/api/cron/master",
+      "schedule": "0 * * * *"
     },
     {
-      "path": "/api/blog-cron",
-      "schedule": "0 10 * * *"
-    },
-    {
-      "path": "/api/blog-cron",
-      "schedule": "0 16 * * *"
-    },
-    {
-      "path": "/api/cron/index-all",
-      "schedule": "0 6 * * *"
-    },
-    {
-      "path": "/api/cron/index-all?mode=blogs",
-      "schedule": "0 8 * * *"
-    },
-    {
-      "path": "/api/cron/index-all?mode=tools",
-      "schedule": "0 7 * * 1"
+      "path": "/api/admin/db-cleanup",
+      "schedule": "0 2 1 * *"
     }
   ]
 }

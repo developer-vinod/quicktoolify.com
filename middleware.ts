@@ -489,6 +489,42 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // ── Tier 3 Country Ad-Quality Filter ─────────────────────────────────────
+  // Block Tier 3 countries from ad-heavy pages to protect CPM.
+  // ONLY applies to tool pages and homepage — NOT blog (blog is for SEO traffic).
+  // NOTE: This does NOT block organic search traffic. Google/Bing bots are never
+  //       geo-blocked because they use datacenter IPs, not country-based routing.
+  // Vercel Edge exposes request.geo on Pro/Enterprise; falls back to headers on others.
+  if (process.env.BLOCK_TIER3_ADS === 'true') {
+    const isAdPage = pathname === '/' ||
+      pathname.startsWith('/tools/') ||
+      pathname.startsWith('/category/')
+
+    if (isAdPage) {
+      const country =
+        (request as any).geo?.country ||
+        request.headers.get('x-vercel-ip-country') ||
+        request.headers.get('cf-ipcountry') ||
+        ''
+
+      // Tier 3 countries: very low ad CPM (< $0.10), usually bot-heavy traffic
+      const TIER3_COUNTRIES = new Set([
+        'BD','MM','KH','LA','NP','AF','SD','YE','SO','ER',
+        'TD','ML','NE','BF','GW','SL','LR','MZ','MG','MW',
+        'ZW','ZM','UG','BI','RW','TZ','ET','SS','CF','CG',
+        'AO','GN','KM','DJ','MR','TG','BJ','GM','CV',
+      ])
+
+      if (country && TIER3_COUNTRIES.has(country.toUpperCase())) {
+        // Return minimal page — still shows site but no ad slots render
+        // This protects CPM without 403-blocking (which hurts SEO signals)
+        const res = NextResponse.next()
+        res.headers.set('X-Low-Value-Traffic', '1')
+        return res
+      }
+    }
+  }
+
   // Continue with security headers
   const response = NextResponse.next();
 

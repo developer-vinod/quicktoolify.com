@@ -1,0 +1,24 @@
+IndexNow Key Setup Instructions
+================================
+
+1. Generate a random key:
+   Run in Node.js: require('crypto').randomBytes(16).toString('hex')
+   Example key: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+
+2. Rename this file to: <your-key>.txt
+   Example: a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4.txt
+
+3. Put ONLY your key string inside that file (no spaces, no newlines):
+   a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+
+4. Add to .env.local:
+   INDEXNOW_KEY=a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+
+5. Add to Vercel environment variables (Production + Preview):
+   INDEXNOW_KEY=a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4
+
+6. Deploy — Google, Bing, and Yandex will now be instantly pinged
+   every time a new blog post is generated.
+
+Verify it works:
+https://api.indexnow.org/indexnow?url=https://www.quicktoolify.com/blog/&key=YOUR_KEY

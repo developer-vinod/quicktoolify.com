@@ -65,22 +65,60 @@ export default async function BlogPostPage({ params }: Props) {
     faqs.push({ question: m[1].trim(), answer: m[2].replace(/<[^>]*>/g, '').trim() })
   }
 
+  const wordCount = post.content ? post.content.trim().split(/\s+/).length : 0
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: post.title,
-    description: post.excerpt,
-    image: img,
+    headline: post.seo_title || post.title,
+    description: post.seo_description || post.excerpt,
+    image: {
+      '@type': 'ImageObject',
+      url: img,
+      width: 1200,
+      height: 630,
+    },
     datePublished: post.published_at || post.created_at,
     dateModified: post.published_at || post.created_at,
-    author: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
+    // Use Person for better E-E-A-T signals + Organization as fallback
+    author: [
+      {
+        '@type': 'Person',
+        name: 'QuickToolify Team',
+        url: `${SITE}/about`,
+        worksFor: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
+      },
+      {
+        '@type': 'Organization',
+        name: 'QuickToolify',
+        url: SITE,
+      },
+    ],
     publisher: {
       '@type': 'Organization',
       name: 'QuickToolify',
-      logo: { '@type': 'ImageObject', url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png` },
+      url: SITE,
+      logo: { '@type': 'ImageObject', url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 200, height: 60 },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
     keywords: (post.tags || []).join(', '),
+    articleSection: post.category || 'Tools Guide',
+    wordCount,
+    // Speakable schema — helps with Google Assistant / AIO voice answers
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.blog-post-title', '.blog-post-summary'],
+    },
+    inLanguage: 'en-US',
+    isAccessibleForFree: true,
+    // E-E-A-T: show this content is about a specific topic/tool
+    about: {
+      '@type': 'SoftwareApplication',
+      name: 'QuickToolify Free Online Tools',
+      applicationCategory: 'Utility',
+      url: `${SITE}/tools`,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
   }
 
   const breadcrumbSchema = {
