@@ -436,92 +436,110 @@ export async function publishToTumblr(post: BlogPost): Promise<PublishResult> {
     return { platform, success: false, error: 'Not configured' }
   }
 
-  try {
-    const crypto = await import('crypto')
+  const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
+  const MAX_ATTEMPTS = 3
 
-    // Use NPF (Neue Post Format) endpoint — /posts (plural) with JSON body
-    // For NPF, OAuth signature does NOT include JSON body params (only URL + oauth params)
-    const url = `https://api.tumblr.com/v2/blog/${blogName}/posts`
-    const ts = Math.floor(Date.now() / 1000).toString()
-    const nonce = crypto.randomBytes(16).toString('hex')
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const crypto = await import('crypto')
 
-    // Build NPF content blocks from post content
-    const textBlocks = post.content
-      .split('\n\n')
-      .filter(p => p.trim().length > 0)
-      .slice(0, 25)
-      .map(p => ({
+      const url = `https://api.tumblr.com/v2/blog/${blogName}/posts`
+      const ts = Math.floor(Date.now() / 1000).toString()
+      const nonce = crypto.randomBytes(16).toString('hex')
+
+      const textBlocks = post.content
+        .split('\n\n')
+        .filter(p => p.trim().length > 0)
+        .slice(0, 25)
+        .map(p => ({
+          type: 'text',
+          text: p.replace(/[#*`]/g, '').trim(),
+        }))
+
+      textBlocks.push({
         type: 'text',
-        text: p.replace(/[#*`]/g, '').trim(),
-      }))
+        text: `📖 Read full article: ${SITE}/blog/${post.slug} | 🛠️ Try 240+ Free Tools — No Signup: ${SITE}`,
+      })
 
-    // Add CTA block
-    textBlocks.push({
-      type: 'text',
-      text: `📖 Read full article: ${SITE}/blog/${post.slug} | 🛠️ Try 240+ Free Tools — No Signup: ${SITE}`,
-    })
+      const npfBody = JSON.stringify({
+        content: textBlocks,
+        tags: (post.tags || []).slice(0, 10).join(','),
+        native_inline_images: true,
+      })
 
-    const npfBody = JSON.stringify({
-      content: textBlocks,
-      tags: (post.tags || []).slice(0, 10).join(','),
-      native_inline_images: true,
-    })
+      const oauthParams: Record<string, string> = {
+        oauth_consumer_key: consumerKey,
+        oauth_nonce: nonce,
+        oauth_signature_method: 'HMAC-SHA1',
+        oauth_timestamp: ts,
+        oauth_token: accessToken,
+        oauth_version: '1.0',
+      }
 
-    // OAuth 1.0a: for JSON body (Content-Type: application/json),
-    // body params are NOT included in the signature base string — only oauth params + URL
-    const oauthParams: Record<string, string> = {
-      oauth_consumer_key: consumerKey,
-      oauth_nonce: nonce,
-      oauth_signature_method: 'HMAC-SHA1',
-      oauth_timestamp: ts,
-      oauth_token: accessToken,
-      oauth_version: '1.0',
+      const paramStr = Object.keys(oauthParams)
+        .sort()
+        .map(k => `${encodeURIComponent(k)}=${encodeURIComponent(oauthParams[k])}`)
+        .join('&')
+
+      const base = `POST&${encodeURIComponent(url)}&${encodeURIComponent(paramStr)}`
+      const sigKey = `${encodeURIComponent(consumerSecret)}&${encodeURIComponent(accessSecret)}`
+      oauthParams['oauth_signature'] = crypto.createHmac('sha1', sigKey).update(base).digest('base64')
+
+      const authHeader = 'OAuth ' + Object.keys(oauthParams)
+        .map(k => `${encodeURIComponent(k)}="${encodeURIComponent(oauthParams[k])}"`)
+        .join(', ')
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          Authorization: authHeader,
+          'Content-Type': 'application/json',
+        },
+        body: npfBody,
+      })
+
+      const data = await res.json() as { meta?: { status: number; msg: string }; response?: { id: number; id_string?: string }; errors?: Array<{ detail: string; code: number }> }
+
+      if (!res.ok || (data.meta && data.meta.status !== 201)) {
+        const errDetail = data.errors?.[0]?.detail || data.meta?.msg || `HTTP ${res.status}`
+        const isTransient = res.status >= 500 || errDetail.toLowerCase().includes('thud') || errDetail.toLowerCase().includes('timeout')
+        const isAuthError = res.status === 401
+
+        if (isTransient && attempt < MAX_ATTEMPTS) {
+          const delay = 2000 * attempt
+          console.warn(`[Tumblr] Attempt ${attempt}/${MAX_ATTEMPTS} transient error: ${errDetail.slice(0,80)} — retrying in ${delay}ms`)
+          await sleep(delay)
+          continue
+        }
+
+        const retryHint = isTransient
+          ? ' (Tumblr API hiccup — often transient, retry in 30s)'
+          : isAuthError
+            ? ' (OAuth expired — re-authenticate Tumblr: consumer key/secret + access token/secret)'
+            : ''
+        throw new Error(`Tumblr error: ${errDetail}${retryHint}`)
+      }
+
+      const postId = data.response?.id_string || data.response?.id
+      return {
+        platform,
+        success: true,
+        url: postId ? `https://${blogName}.tumblr.com/post/${postId}` : `https://${blogName}.tumblr.com`,
+      }
+    } catch (err) {
+      if (attempt < MAX_ATTEMPTS) {
+        const msg = err instanceof Error ? err.message : String(err)
+        if (msg.toLowerCase().includes('thud') || msg.toLowerCase().includes('network') || msg.toLowerCase().includes('fetch')) {
+          console.warn(`[Tumblr] Attempt ${attempt}/${MAX_ATTEMPTS} failed: ${msg.slice(0,80)} — retrying...`)
+          await sleep(2000 * attempt)
+          continue
+        }
+      }
+      return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
     }
-
-    // Signature base: only oauth params (no body params for JSON content-type)
-    const paramStr = Object.keys(oauthParams)
-      .sort()
-      .map(k => `${encodeURIComponent(k)}=${encodeURIComponent(oauthParams[k])}`)
-      .join('&')
-
-    const base = `POST&${encodeURIComponent(url)}&${encodeURIComponent(paramStr)}`
-    const sigKey = `${encodeURIComponent(consumerSecret)}&${encodeURIComponent(accessSecret)}`
-    oauthParams['oauth_signature'] = crypto.createHmac('sha1', sigKey).update(base).digest('base64')
-
-    const authHeader = 'OAuth ' + Object.keys(oauthParams)
-      .map(k => `${encodeURIComponent(k)}="${encodeURIComponent(oauthParams[k])}"`)
-      .join(', ')
-
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: {
-        Authorization: authHeader,
-        'Content-Type': 'application/json',
-      },
-      body: npfBody,
-    })
-
-    const data = await res.json() as { meta?: { status: number; msg: string }; response?: { id: number; id_string?: string }; errors?: Array<{ detail: string; code: number }> }
-
-    if (!res.ok || (data.meta && data.meta.status !== 201)) {
-      const errDetail = data.errors?.[0]?.detail || data.meta?.msg || `HTTP ${res.status}`
-      const retryHint = res.status >= 500 || errDetail.toLowerCase().includes('thud')
-        ? ' (Tumblr API hiccup — retry in 30s, often transient)'
-        : res.status === 401
-          ? ' (OAuth expired — re-authenticate Tumblr)'
-          : ''
-      throw new Error(`Tumblr error: ${errDetail}${retryHint}`)
-    }
-
-    const postId = data.response?.id_string || data.response?.id
-    return {
-      platform,
-      success: true,
-      url: postId ? `https://${blogName}.tumblr.com/post/${postId}` : `https://${blogName}.tumblr.com`,
-    }
-  } catch (err) {
-    return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
   }
+
+  return { platform, success: false, error: `Tumblr failed after ${MAX_ATTEMPTS} attempts — usually transient, try again shortly.` }
 }
 
 // ─── Twitter/X — REMOVED (API requires $100/month paid plan since 2023) ──────
@@ -760,69 +778,121 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
       }
     }
 
-    const paragraphs = post.content
+    const plainParagraphs = post.content
       .split('\n\n')
       .filter(p => p.trim().length > 0)
       .slice(0, 20)
-      .map(p => ({
+      .map(p => p.replace(/[#*`]/g, '').trim())
+
+    plainParagraphs.push(`📖 Read full article: ${SITE}/blog/${post.slug} | 🛠️ Try 240+ free tools: ${SITE}`)
+
+    const npfContent = JSON.stringify({
+      type: 'doc',
+      content: plainParagraphs.map(text => ({
         type: 'paragraph',
-        content: [{ type: 'text', text: p.replace(/[#*`]/g, '').trim() }]
+        content: [{ type: 'text', text }]
       }))
-
-    paragraphs.push({
-      type: 'paragraph',
-      content: [{ type: 'text', text: `📖 Read full article: ${SITE}/blog/${post.slug} | 🛠️ Try 240+ free tools: ${SITE}` }]
     })
 
-    const draftBody = JSON.stringify({ type: 'doc', content: paragraphs })
+    const htmlBody = plainParagraphs.map(p => `<p>${p.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`).join('')
 
-    const draftRes = await fetch(`https://${subdomain}.substack.com/api/v1/drafts`, {
-      method: 'POST',
-      headers: commonHeaders,
-      body: JSON.stringify({
-        draft_title: post.title,
-        draft_subtitle: post.excerpt?.slice(0, 255) || '',
-        draft_body: draftBody,
-        audience: 'everyone',
-        section_chosen: false,
-        type: 'newsletter',
-      }),
-    })
+    const draftPayloads = [
+      {
+        name: 'npf-v1',
+        body: JSON.stringify({
+          draft_title: post.title,
+          draft_subtitle: post.excerpt?.slice(0, 255) || '',
+          draft_body: npfContent,
+          audience: 'everyone',
+          section_chosen: false,
+          type: 'newsletter',
+        }),
+      },
+      {
+        name: 'html-body',
+        body: JSON.stringify({
+          title: post.title,
+          subtitle: post.excerpt?.slice(0, 255) || '',
+          body: htmlBody,
+          audience: 'everyone',
+          type: 'newsletter',
+        }),
+      },
+      {
+        name: 'legacy-npf',
+        body: JSON.stringify({
+          draft_title: post.title,
+          draft_subtitle: post.excerpt?.slice(0, 255) || '',
+          body: npfContent,
+          audience: 'paid',
+          section_chosen: false,
+        }),
+      },
+    ]
 
-    const draftText = await draftRes.text()
-    if (!draftRes.ok) {
-      const parsed = parseSubstackError(draftText)
-      const hint = draftRes.status === 401 || draftRes.status === 403
-        ? ' — cookie expired, refresh SUBSTACK_API_KEY'
-        : draftRes.status === 400
-          ? ' (Substack API schema changed — draft body format may be outdated)'
-          : ''
-      throw new Error(`Substack draft ${draftRes.status}: ${parsed}${hint}`)
+    let draft: { id?: number; slug?: string; draft?: { id?: number; slug?: string } } | null = null
+    let lastError = ''
+
+    for (const variant of draftPayloads) {
+      try {
+        const draftRes = await fetch(`https://${subdomain}.substack.com/api/v1/drafts`, {
+          method: 'POST',
+          headers: commonHeaders,
+          body: variant.body,
+        })
+        const draftText = await draftRes.text()
+        if (!draftRes.ok) {
+          lastError = `Substack draft [${variant.name}] ${draftRes.status}: ${parseSubstackError(draftText)}`
+          continue
+        }
+        try {
+          const parsed = JSON.parse(draftText)
+          draft = parsed as { id?: number; slug?: string; draft?: { id?: number; slug?: string } }
+          break
+        } catch {
+          lastError = `Substack draft [${variant.name}] response not JSON`
+          continue
+        }
+      } catch (e) {
+        lastError = `Substack draft [${variant.name}] network: ${e instanceof Error ? e.message : String(e)}`
+        continue
+      }
     }
 
-    let draft: { id?: number; slug?: string }
-    try {
-      draft = JSON.parse(draftText) as { id?: number; slug?: string }
-    } catch {
-      throw new Error(`Substack draft response is not valid JSON`)
-    }
-    if (!draft.id) {
-      throw new Error(`Substack: draft created but no id returned`)
+    if (!draft) {
+      const hint = lastError.includes('401') || lastError.includes('403')
+        ? ' (cookie expired — refresh SUBSTACK_API_KEY by logging into Substack and copying a fresh connect.sid cookie)'
+        : ''
+      throw new Error(`${lastError}${hint}`)
     }
 
-    const publishRes = await fetch(`https://${subdomain}.substack.com/api/v1/drafts/${draft.id}/publish`, {
-      method: 'PUT',
-      headers: commonHeaders,
-      body: JSON.stringify({ send: true, share_automatically: false }),
-    })
-
-    if (!publishRes.ok) {
-      const publishText = await publishRes.text()
-      const parsedPub = parseSubstackError(publishText)
-      console.warn(`Substack publish step failed (${publishRes.status}): ${parsedPub.slice(0, 150)} — draft saved`)
+    const draftId   = (draft.draft?.id ?? draft.id) as number | undefined
+    const draftSlug = (draft.draft?.slug ?? draft.slug) as string | number | undefined
+    if (!draftId) {
+      throw new Error(`Substack: draft created but no id found in response`)
     }
 
-    const slug = draft.slug || draft.id
+    const publishPayloads = [
+      JSON.stringify({ send: true, share_automatically: false }),
+      JSON.stringify({ send: false, share_automatically: false }),
+    ]
+
+    for (const payload of publishPayloads) {
+      try {
+        const publishRes = await fetch(`https://${subdomain}.substack.com/api/v1/drafts/${draftId}/publish`, {
+          method: 'PUT',
+          headers: commonHeaders,
+          body: payload,
+        })
+        if (publishRes.ok) break
+        const publishText = await publishRes.text()
+        console.warn(`Substack publish step failed (${publishRes.status}): ${parseSubstackError(publishText).slice(0, 120)} — draft saved as draft`)
+      } catch (e) {
+        console.warn(`Substack publish network error: ${e instanceof Error ? e.message : String(e)} — draft saved`)
+      }
+    }
+
+    const slug = draftSlug || draftId
     return { platform, success: true, url: `https://${subdomain}.substack.com/p/${slug}` }
   } catch (err) {
     return { platform, success: false, error: err instanceof Error ? err.message : String(err) }
@@ -1320,18 +1390,35 @@ async function pingIndexNow(post: BlogPost): Promise<PublishResult> {
 async function pingGoogleIndexingAPI(post: BlogPost): Promise<PublishResult> {
   const platform = 'Google Indexing API'
   const blogUrl = `${SITE}/blog/${post.slug}`
-  const serviceAccountJson = process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT
 
-  if (!serviceAccountJson) {
-    return { platform, success: false, error: 'GOOGLE_INDEXING_SERVICE_ACCOUNT not set' }
+  let clientEmail = ''
+  let privateKey  = ''
+
+  const combined = process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT || process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT_KEY
+  if (combined) {
+    try {
+      const creds = JSON.parse(combined) as { client_email: string; private_key: string }
+      clientEmail = creds.client_email
+      privateKey  = creds.private_key
+    } catch {
+      return { platform, success: false, error: 'GOOGLE_INDEXING_SERVICE_ACCOUNT is not valid JSON' }
+    }
+  }
+
+  if (!clientEmail) clientEmail = process.env.GOOGLE_INDEXING_CLIENT_EMAIL || ''
+  if (!privateKey)  privateKey  = process.env.GOOGLE_INDEXING_PRIVATE_KEY?.replace(/\\n/g, '\n') || ''
+
+  if (!clientEmail || !privateKey) {
+    const hint = [
+      'Need either:',
+      '  (a) GOOGLE_INDEXING_SERVICE_ACCOUNT = {"client_email":"...","private_key":"..."}  OR',
+      '  (b) GOOGLE_INDEXING_CLIENT_EMAIL + GOOGLE_INDEXING_PRIVATE_KEY set separately',
+    ].join('\n')
+    return { platform, success: false, error: `Google Indexing credentials not set.\n${hint}` }
   }
 
   try {
-    // Parse service account credentials
-    const creds = JSON.parse(serviceAccountJson) as {
-      client_email: string
-      private_key: string
-    }
+    const creds = { client_email: clientEmail, private_key: privateKey }
 
     // Build JWT for Google OAuth2
     const crypto = await import('crypto')

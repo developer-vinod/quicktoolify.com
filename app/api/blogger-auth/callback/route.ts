@@ -16,15 +16,17 @@ export async function GET(request: NextRequest) {
 
   if (error) {
     return new NextResponse(`
-      <h2>❌ Authorization failed</h2>
+      <!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>
+      <h2>&#10060; Authorization failed</h2>
       <p>Error: ${error}</p>
       <a href="/api/blogger-auth">Try again</a>
-    `, { headers: { 'Content-Type': 'text/html' } })
+      </body></html>
+    `, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
   }
 
   if (!code) {
-    return new NextResponse('<h2>❌ No authorization code received</h2>', {
-      headers: { 'Content-Type': 'text/html' }
+    return new NextResponse('<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><h2>&#10060; No authorization code received</h2></body></html>', {
+      headers: { 'Content-Type': 'text/html; charset=utf-8' }
     })
   }
 
@@ -51,10 +53,12 @@ export async function GET(request: NextRequest) {
 
     if (!tokens.refresh_token) {
       return new NextResponse(`
-        <h2>❌ No refresh token received</h2>
+        <!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>
+        <h2>&#10060; No refresh token received</h2>
         <p>Error: ${tokens.error || 'unknown'} — ${tokens.error_description || ''}</p>
         <p>Try visiting <a href="/api/blogger-auth">/api/blogger-auth</a> again</p>
-      `, { headers: { 'Content-Type': 'text/html' } })
+        </body></html>
+      `, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
     }
 
     // Save refresh token to Vercel env (update existing BLOGGER_REFRESH_TOKEN)
@@ -96,7 +100,7 @@ export async function GET(request: NextRequest) {
     return new NextResponse(`
       <!DOCTYPE html>
       <html>
-      <head><title>Blogger OAuth Success</title>
+      <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blogger OAuth Success</title>
       <style>body{font-family:sans-serif;max-width:600px;margin:40px auto;padding:20px}
       .ok{color:green;font-weight:bold}.token{background:#f0f0f0;padding:10px;word-break:break-all;font-size:12px;border-radius:6px}
       .box{border:2px solid green;border-radius:8px;padding:20px;margin:10px 0}</style>
@@ -116,8 +120,8 @@ export async function GET(request: NextRequest) {
     `, { headers: { 'Content-Type': 'text/html' } })
 
   } catch (err: any) {
-    return new NextResponse(`<h2>❌ Error: ${err.message}</h2>`, {
-      headers: { 'Content-Type': 'text/html' }
+    return new NextResponse(`<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body><h2>&#10060; Error: ${err.message}</h2></body></html>`, {
+      headers: { 'Content-Type': 'text/html; charset=utf-8' }
     })
   }
 }

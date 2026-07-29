@@ -81,11 +81,11 @@ export async function GET(req: NextRequest) {
   if (code) {
     if (error) {
       return new NextResponse(`
-        <html><body style="font-family:sans-serif;padding:2rem;background:#1a1a2e;color:#fff">
-          <h2>❌ OAuth Error</h2>
+        <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:sans-serif;padding:2rem;background:#1a1a2e;color:#fff">
+          <h2>&#10060; OAuth Error</h2>
           <p>${error}</p>
         </body></html>
-      `, { headers: { 'Content-Type': 'text/html' } });
+      `, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     }
 
     try {
@@ -159,10 +159,10 @@ export async function GET(req: NextRequest) {
       return new NextResponse(`
         <!DOCTYPE html>
         <html>
-        <head><title>YouTube OAuth Success</title></head>
+        <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YouTube OAuth Success</title></head>
         <body style="font-family:-apple-system,sans-serif;padding:2rem;background:#0d0d1a;color:#fff;max-width:700px;margin:0 auto">
           <div style="background:#10b98120;border:2px solid #10b981;border-radius:16px;padding:2rem;margin-bottom:2rem">
-            <h2 style="color:#10b981;margin-top:0">✅ YouTube OAuth Successful!</h2>
+            <h2 style="color:#10b981;margin-top:0">&#9989; YouTube OAuth Successful!</h2>
             <p>Channel: <strong>${channelTitle}</strong> (${channelId})</p>
           </div>
 
