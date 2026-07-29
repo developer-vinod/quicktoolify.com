@@ -398,14 +398,31 @@ function parseGeminiResponse(raw: string): {
   // 3. Fix bad control characters inside JSON string values
   //    Walk through char-by-char: inside a string, replace raw \n \r \t with escaped versions
   function sanitizeJSON(input: string): string {
+    // Step A — Pre-pass: fix trailing commas (,] -> ]  (before stateful sanitization)
+    let cleaned = input
+      .replace(/,(\s*[}\]])/g, '$1')
+      .replace(/\x00/g, '')
+
+    // Step B — Aggressive char walk: inside strings, escape ALL unescaped quotes and controls
     let result = ''
     let inString = false
     let escaped = false
-    for (let i = 0; i < input.length; i++) {
-      const ch = input[i]
+    // Stack tracks quoteDepth = 0 (to know where objects/arrays to sanity check for unclosed
+    for (let i = 0; i < cleaned.length; i++) {
+      const ch = cleaned[i]
       if (escaped) {
+        // Keep valid escape but ensure only standard JSON escapes
         result += ch
         escaped = false
+        continue
+      }
+      if (!inString && (ch === '{' || ch === '[')) {
+        result += ch
+        continue
+      }
+      if (!inString && (ch === '}' || ch === ']')) {
+        // strip any preceding comma already done above
+        result += ch
         continue
       }
       if (ch === '\\' && inString) {
@@ -414,21 +431,74 @@ function parseGeminiResponse(raw: string): {
         continue
       }
       if (ch === '"') {
-        inString = !inString
-        result += ch
+        if (!inString) {
+          inString = true
+          result += ch
+          continue
+        }
+        // We are IN a string. Look ahead non-greedy: if next non-space char is
+        // either : , } ] or EOL — this is the closing quote
+        // Otherwise it's an unescaped literal quote inside value -> escape it
+        let j = i + 1
+        while (j < cleaned.length && /\s/.test(cleaned[j])) j++
+        const next = cleaned[j]
+        const isClosing = next === undefined || next === ':' || next === ',' || next === '}' || next === ']'
+        if (isClosing) {
+          inString = false
+          result += ch
+        } else {
+          result += '\\"'
+        }
         continue
       }
       if (inString) {
-        // Replace raw control characters with their JSON escape sequences
         const code = ch.charCodeAt(0)
         if (ch === '\n') { result += '\\n'; continue }
         if (ch === '\r') { result += '\\r'; continue }
         if (ch === '\t') { result += '\\t'; continue }
         if (code < 0x20) { result += `\\u${code.toString(16).padStart(4, '0')}`; continue }
+        if (ch === '\\') { result += '\\\\'; continue }
+        result += ch
+      } else {
+        result += ch
       }
-      result += ch
     }
     return result
+  }
+
+  // 4. Last-resort extraction: pull required fields from raw text with heuristics
+  function extractByHeuristically(rawText: string): { title: string; slug: string; excerpt: string; content: string; tags: string[]; category: string; seoTitle: string; seoDescription: string } | null {
+    const t = rawText
+    const grab = (k: string): string | null => {
+      const re = new RegExp(`"${k}"\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"`, 'is')
+      const m = t.match(re)
+      return m ? m[1].replace(/\\"/g, '"').replace(/\\\\/g, '\\') : null
+    }
+    const grabArr = (k: string): string[] => {
+      const re = new RegExp(`"${k}"\\s*:\\s*\\[([^\\]]*)\\]`, 'is')
+      const m = t.match(re)
+      if (!m) return []
+      return (m[1].match(/"((?:\\.|[^"\\])*)"/g) || [])
+        .map(s => s.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, '\\'))
+        .filter(Boolean)
+    }
+    const title = grab('title')
+    const slug = grab('slug')
+    const content = grab('content')
+    if (!title || !slug || !content || content.length < 200) return null
+    const excerpt = grab('excerpt') || content.replace(/[#*`>\n]/g, ' ').trim().slice(0, 160)
+    const tags = grabArr('tags')
+    const category = grab('category') || 'Tools & Guides'
+    return {
+      title,
+      slug: slug.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''),
+      excerpt,
+      content,
+      tags,
+      category,
+      seoTitle: grab('seoTitle') || grab('seo_title') || title,
+      seoDescription: grab('seoDescription') || grab('seo_description') || excerpt,
+    }
   }
 
   let parsed: Record<string, unknown>
@@ -439,6 +509,10 @@ function parseGeminiResponse(raw: string): {
     try {
       parsed = JSON.parse(sanitizeJSON(stripped))
     } catch (e2) {
+      const heur = extractByHeuristically(raw)
+      if (heur) {
+        return heur
+      }
       throw new Error(`JSON parse failed after sanitization: ${e2 instanceof Error ? e2.message : String(e2)}`)
     }
   }

@@ -13,7 +13,8 @@
     "app/api/cron/seo-engine/route.ts": { "maxDuration": 10 },
     "app/api/cron/master/route.ts": { "maxDuration": 10 },
     "app/api/admin/seo-engine-status/route.ts": { "maxDuration": 10 },
-    "app/api/admin/db-cleanup/route.ts": { "maxDuration": 10 }
+    "app/api/admin/db-cleanup/route.ts": { "maxDuration": 10 },
+    "app/api/admin/generate-all/route.ts": { "maxDuration": 60 }
   },
   "crons": [
     {
