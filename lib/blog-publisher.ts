@@ -1418,7 +1418,7 @@ async function pingGoogleIndexingAPI(post: BlogPost): Promise<PublishResult> {
   }
 
   try {
-    const creds = { client_email: clientEmail, private_key: privateKey }
+    const creds: { client_email: string; private_key: string } = { client_email: clientEmail, private_key: privateKey }
 
     // Build JWT for Google OAuth2
     const crypto = await import('crypto')
@@ -1433,11 +1433,11 @@ async function pingGoogleIndexingAPI(post: BlogPost): Promise<PublishResult> {
     })).toString('base64url')
 
     const signingInput = `${header}.${payload}`
-    const privateKey = creds.private_key.replace(/\\n/g, '\n')
+    const signingKey = creds.private_key.replace(/\\n/g, '\n')
     const signature = crypto
       .createSign('RSA-SHA256')
       .update(signingInput)
-      .sign(privateKey, 'base64url')
+      .sign(signingKey, 'base64url')
 
     const jwt = `${signingInput}.${signature}`
 
