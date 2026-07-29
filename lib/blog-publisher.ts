@@ -22,8 +22,16 @@ async function getBloggerToken(): Promise<string> {
       grant_type: 'refresh_token',
     }),
   })
-  const data = await res.json() as { access_token?: string; error?: string }
-  if (!data.access_token) throw new Error(`Blogger OAuth: ${data.error}`)
+  const data = await res.json() as { access_token?: string; error?: string; error_description?: string }
+  if (!data.access_token) {
+    const detail = data.error_description || data.error || 'unknown'
+    const hint = data.error === 'invalid_client'
+      ? ' (Client ID/Secret invalid or mismatch — re-create OAuth credentials)'
+      : data.error === 'invalid_grant'
+        ? ' (Refresh token expired — re-authenticate Blogger OAuth)'
+        : ''
+    throw new Error(`Blogger OAuth: ${data.error} — ${detail}${hint}`)
+  }
   return data.access_token
 }
 
@@ -309,9 +317,19 @@ export async function publishToMastodon(post: BlogPost): Promise<PublishResult> 
     return { platform, success: false, error: 'Not configured' }
   }
   try {
+    const instance = process.env.MASTODON_INSTANCE
+    if (!/^https?:\/\//.test(instance)) {
+      throw new Error(`MASTODON_INSTANCE must start with https:// — got "${instance.slice(0, 30)}" (looks like a token was pasted instead?)`)
+    }
+    let parsedInstance: URL
+    try {
+      parsedInstance = new URL(instance)
+    } catch {
+      throw new Error(`MASTODON_INSTANCE is not a valid URL: "${instance.slice(0, 40)}"`)
+    }
     const hashtags = (post.tags || []).slice(0, 4).map(t => `#${t.replace(/\s+/g, '')}`).join(' ')
     const status = `🛠️ ${post.title}\n\n${post.excerpt.slice(0, 200)}...\n\n${hashtags}\n\n🔗 ${SITE}/blog/${post.slug}`
-    const res = await fetch(`${process.env.MASTODON_INSTANCE}/api/v1/statuses`, {
+    const res = await fetch(`${parsedInstance.origin}/api/v1/statuses`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${process.env.MASTODON_ACCESS_TOKEN}`,
@@ -487,7 +505,12 @@ export async function publishToTumblr(post: BlogPost): Promise<PublishResult> {
 
     if (!res.ok || (data.meta && data.meta.status !== 201)) {
       const errDetail = data.errors?.[0]?.detail || data.meta?.msg || `HTTP ${res.status}`
-      throw new Error(`Tumblr error: ${errDetail}`)
+      const retryHint = res.status >= 500 || errDetail.toLowerCase().includes('thud')
+        ? ' (Tumblr API hiccup — retry in 30s, often transient)'
+        : res.status === 401
+          ? ' (OAuth expired — re-authenticate Tumblr)'
+          : ''
+      throw new Error(`Tumblr error: ${errDetail}${retryHint}`)
     }
 
     const postId = data.response?.id_string || data.response?.id
@@ -708,19 +731,35 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
       .replace(/\.substack\.com.*/, '')
       .replace(/\/$/, '')
 
-    // Cookie value — accept raw or URL-encoded, include both connect.sid and substack.sid
     const rawCookie = decodeURIComponent(process.env.SUBSTACK_API_KEY)
     const cookieHeader = `connect.sid=${rawCookie}; substack.sid=${rawCookie}`
 
-    const commonHeaders = {
+    const commonHeaders: Record<string, string> = {
       'Content-Type': 'application/json',
       'Cookie': cookieHeader,
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+      'Accept': 'application/json',
       'Origin': `https://${subdomain}.substack.com`,
       'Referer': `https://${subdomain}.substack.com/`,
     }
 
-    // Build Prosemirror doc from markdown-like content
+    const parseSubstackError = (text: string): string => {
+      try {
+        const obj = JSON.parse(text)
+        if (obj.error) return String(obj.error)
+        if (obj.errors && Array.isArray(obj.errors)) {
+          return obj.errors.map((e: { loc?: unknown; msg?: string; message?: string }) =>
+            e.msg || e.message || JSON.stringify(e)
+          ).join(', ')
+        }
+        if (obj.message) return String(obj.message)
+        if (obj.detail) return String(obj.detail)
+        return text.slice(0, 200)
+      } catch {
+        return text.slice(0, 200)
+      }
+    }
+
     const paragraphs = post.content
       .split('\n\n')
       .filter(p => p.trim().length > 0)
@@ -730,7 +769,6 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
         content: [{ type: 'text', text: p.replace(/[#*`]/g, '').trim() }]
       }))
 
-    // Add CTA paragraph
     paragraphs.push({
       type: 'paragraph',
       content: [{ type: 'text', text: `📖 Read full article: ${SITE}/blog/${post.slug} | 🛠️ Try 240+ free tools: ${SITE}` }]
@@ -738,7 +776,6 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
 
     const draftBody = JSON.stringify({ type: 'doc', content: paragraphs })
 
-    // Step 1: Create draft via subdomain endpoint (correct path is /api/v1/drafts)
     const draftRes = await fetch(`https://${subdomain}.substack.com/api/v1/drafts`, {
       method: 'POST',
       headers: commonHeaders,
@@ -754,15 +791,25 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
 
     const draftText = await draftRes.text()
     if (!draftRes.ok) {
-      throw new Error(`Substack draft ${draftRes.status}: ${draftText.slice(0, 150)}`)
+      const parsed = parseSubstackError(draftText)
+      const hint = draftRes.status === 401 || draftRes.status === 403
+        ? ' — cookie expired, refresh SUBSTACK_API_KEY'
+        : draftRes.status === 400
+          ? ' (Substack API schema changed — draft body format may be outdated)'
+          : ''
+      throw new Error(`Substack draft ${draftRes.status}: ${parsed}${hint}`)
     }
 
-    const draft = JSON.parse(draftText) as { id?: number; slug?: string }
+    let draft: { id?: number; slug?: string }
+    try {
+      draft = JSON.parse(draftText) as { id?: number; slug?: string }
+    } catch {
+      throw new Error(`Substack draft response is not valid JSON`)
+    }
     if (!draft.id) {
       throw new Error(`Substack: draft created but no id returned`)
     }
 
-    // Step 2: Publish the draft
     const publishRes = await fetch(`https://${subdomain}.substack.com/api/v1/drafts/${draft.id}/publish`, {
       method: 'PUT',
       headers: commonHeaders,
@@ -771,8 +818,8 @@ export async function publishToSubstack(post: BlogPost): Promise<PublishResult> 
 
     if (!publishRes.ok) {
       const publishText = await publishRes.text()
-      // Draft was created — treat as partial success with draft URL
-      console.warn(`Substack publish step failed (${publishRes.status}): ${publishText.slice(0, 150)} — draft saved`)
+      const parsedPub = parseSubstackError(publishText)
+      console.warn(`Substack publish step failed (${publishRes.status}): ${parsedPub.slice(0, 150)} — draft saved`)
     }
 
     const slug = draft.slug || draft.id
@@ -874,49 +921,11 @@ export async function publishToGMB(post: BlogPost): Promise<PublishResult> {
 export async function publishToTelegraph(post: BlogPost): Promise<PublishResult> {
   const platform = 'Telegraph'
 
-  try {
-    // ── Step 1: Get or create access_token ───────────────────────────────────
-    // If TELEGRAPH_ACCESS_TOKEN is set in env, use it directly.
-    // Otherwise create a new anonymous account (token is permanent).
-    let accessToken = process.env.TELEGRAPH_ACCESS_TOKEN
-
-    if (!accessToken) {
-      const accountRes = await fetch('https://api.telegra.ph/createAccount', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          short_name: 'QuickToolify',
-          author_name: 'QuickToolify',
-          author_url: 'https://www.quicktoolify.com',
-        }),
-        signal: AbortSignal.timeout(15000),
-      })
-      const accountData = await accountRes.json() as {
-        ok: boolean
-        result?: { access_token: string }
-        error?: string
-      }
-      if (!accountData.ok || !accountData.result?.access_token) {
-        throw new Error(`Telegraph createAccount failed: ${accountData.error || 'unknown'}`)
-      }
-      accessToken = accountData.result.access_token
-      // Log it so you can save it to TELEGRAPH_ACCESS_TOKEN in .env
-      console.log(`[Telegraph] ⚠️ New access_token created — save to env: TELEGRAPH_ACCESS_TOKEN=${accessToken}`)
-    }
-
-    // ── Step 2: Convert markdown content to Telegraph Node format ────────────
-    // Telegraph accepts an array of Node objects (p, h3, h4, a, code, etc.)
+  const buildNodes = (): Array<Record<string, unknown>> => {
     const nodes: Array<Record<string, unknown>> = []
-
-    // Excerpt as italic intro
-    nodes.push({
-      tag: 'p',
-      children: [{ tag: 'em', children: [post.excerpt || ''] }],
-    })
-
-    // Parse content paragraphs
+    nodes.push({ tag: 'p', children: [{ tag: 'em', children: [post.excerpt || ''] }] })
     const lines = post.content.split('\n').filter(l => l.trim())
-    for (const line of lines.slice(0, 60)) { // Telegraph page limit ~50KB
+    for (const line of lines.slice(0, 60)) {
       if (line.startsWith('## ')) {
         nodes.push({ tag: 'h3', children: [line.replace(/^## /, '')] })
       } else if (line.startsWith('### ')) {
@@ -926,7 +935,6 @@ export async function publishToTelegraph(post: BlogPost): Promise<PublishResult>
       } else if (line.startsWith('- ') || line.startsWith('* ')) {
         nodes.push({ tag: 'p', children: ['• ' + line.replace(/^[-*] /, '')] })
       } else if (line.trim().length > 0) {
-        // Strip markdown bold/italic for Telegraph plain text
         const plain = line
           .replace(/\*\*(.+?)\*\*/g, '$1')
           .replace(/\*(.+?)\*/g, '$1')
@@ -935,35 +943,37 @@ export async function publishToTelegraph(post: BlogPost): Promise<PublishResult>
         if (plain) nodes.push({ tag: 'p', children: [plain] })
       }
     }
-
-    // CTA block with do-follow link back to quicktoolify.com
     nodes.push({ tag: 'p', children: ['─────────────────────'] })
     nodes.push({
       tag: 'p',
       children: [
         '🛠️ ',
-        {
-          tag: 'a',
-          attrs: { href: `${SITE}/blog/${post.slug}` },
-          children: ['Read full article on QuickToolify'],
-        },
+        { tag: 'a', attrs: { href: `${SITE}/blog/${post.slug}` }, children: ['Read full article on QuickToolify'] },
         ' | ',
-        {
-          tag: 'a',
-          attrs: { href: `${SITE}/tools` },
-          children: ['Try 240+ Free Tools — No Signup'],
-        },
+        { tag: 'a', attrs: { href: `${SITE}/tools` }, children: ['Try 240+ Free Tools — No Signup'] },
       ],
     })
-    nodes.push({
-      tag: 'p',
-      children: [
-        'Tags: ' + (post.tags || []).slice(0, 8).join(', '),
-      ],
-    })
+    nodes.push({ tag: 'p', children: ['Tags: ' + (post.tags || []).slice(0, 8).join(', ')] })
+    return nodes
+  }
 
-    // ── Step 3: Create the page ───────────────────────────────────────────────
-    const pageRes = await fetch('https://api.telegra.ph/createPage', {
+  const createNewAccount = async (): Promise<string> => {
+    const accountRes = await fetch('https://api.telegra.ph/createAccount', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ short_name: 'QuickToolify', author_name: 'QuickToolify', author_url: 'https://www.quicktoolify.com' }),
+      signal: AbortSignal.timeout(15000),
+    })
+    const accountData = await accountRes.json() as { ok: boolean; result?: { access_token: string }; error?: string }
+    if (!accountData.ok || !accountData.result?.access_token) {
+      throw new Error(`Telegraph createAccount failed: ${accountData.error || 'unknown'}`)
+    }
+    console.log(`[Telegraph] ⚠️ New access_token created — save to env: TELEGRAPH_ACCESS_TOKEN=${accountData.result.access_token}`)
+    return accountData.result.access_token
+  }
+
+  const createPageWithToken = async (accessToken: string, nodes: Array<Record<string, unknown>>) => {
+    return fetch('https://api.telegra.ph/createPage', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -975,16 +985,30 @@ export async function publishToTelegraph(post: BlogPost): Promise<PublishResult>
         return_content: false,
       }),
       signal: AbortSignal.timeout(20000),
-    })
+    }).then(r => r.json()) as Promise<{ ok: boolean; result?: { url: string; path: string }; error?: string }>
+  }
 
-    const pageData = await pageRes.json() as {
-      ok: boolean
-      result?: { url: string; path: string }
-      error?: string
+  try {
+    const nodes = buildNodes()
+    let accessToken = process.env.TELEGRAPH_ACCESS_TOKEN
+
+    if (!accessToken) {
+      accessToken = await createNewAccount()
+    }
+
+    let pageData = await createPageWithToken(accessToken, nodes)
+
+    if (!pageData.ok && !pageData.result?.url && pageData.error && pageData.error.startsWith('ACCESS_TOKEN_')) {
+      console.warn(`[Telegraph] Env token invalid (${pageData.error}) — generating a new account...`)
+      accessToken = await createNewAccount()
+      pageData = await createPageWithToken(accessToken, nodes)
     }
 
     if (!pageData.ok || !pageData.result?.url) {
-      throw new Error(`Telegraph createPage failed: ${pageData.error || 'unknown'}`)
+      let detail = pageData.error || 'unknown error'
+      if (detail === 'ACCESS_TOKEN_INVALID') detail = 'ACCESS_TOKEN_INVALID — re-create OAuth flow to generate a fresh token'
+      if (detail === 'ACCESS_TOKEN_REVOKED') detail = 'ACCESS_TOKEN_REVOKED — user revoked the token, re-authenticate'
+      throw new Error(`Telegraph createPage failed: ${detail}`)
     }
 
     console.log(`[Telegraph] ✅ Published: ${pageData.result.url}`)

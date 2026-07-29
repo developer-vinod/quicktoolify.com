@@ -40,9 +40,12 @@ async function generateVideoOnCloudinary(
   const cleanTitle = title.replace(/[^\w\s.,!?]/g, '').slice(0, 55)
   const cleanExcerpt = excerpt.replace(/[^\w\s.,!?]/g, '').slice(0, 75)
   const tagLine = hashtags.slice(0, 3).join(' ').replace(/#/g, '').slice(0, 50)
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME
+
+  const reliableBaseImage = 'https://placehold.co/100x100/3730a3/3730a3.png'
 
   const imageGenUrl = [
-    `https://res.cloudinary.com/demo/image/upload`,
+    `https://res.cloudinary.com/${cloudName}/image/fetch`,
     `w_1080,h_1920,c_fill,b_rgb:3730a3`,
     `l_text:Arial_58_bold_center:${encodeURIComponent(cleanTitle)},co_white,g_north,y_350,w_920,c_fit`,
     `l_text:Arial_36_center:${encodeURIComponent(cleanExcerpt)},co_rgb:e0e7ff,g_center,y_-80,w_880,c_fit`,
@@ -50,7 +53,7 @@ async function generateVideoOnCloudinary(
     `l_text:Arial_32_center:240%2B%20Free%20AI%20Tools%20%7C%20No%20Signup,co_rgb:c4b5fd,g_south,y_260`,
     `l_text:Arial_28_center:${encodeURIComponent(tagLine)},co_rgb:818cf8,g_south,y_200`,
     `f_jpg,q_90`,
-    `sample`,
+    encodeURIComponent(reliableBaseImage),
   ].join('/')
 
   try {
@@ -87,20 +90,23 @@ async function generateYouTubeThumbnailOnCloudinary(
   if (!process.env.CLOUDINARY_API_SECRET) throw new Error('[Cloudinary] Missing CLOUDINARY_API_SECRET')
 
   const publicId = `quicktoolify/temp-thumbnails/qt-${slug}-${Date.now()}`
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME
 
   const cleanTitle = title.replace(/[^\w\s.,!?]/g, '').slice(0, 60)
   const cleanExcerpt = excerpt.replace(/[^\w\s.,!?]/g, '').slice(0, 80)
   const tagLine      = hashtags.slice(0, 3).join(' ').replace(/#/g, '').slice(0, 45)
 
+  const reliableBaseImage = 'https://placehold.co/100x100/1f2937/1f2937.png'
+
   const imageGenUrl = [
-    `https://res.cloudinary.com/demo/image/upload`,
+    `https://res.cloudinary.com/${cloudName}/image/fetch`,
     `w_1280,h_720,c_fill,b_rgb:1f2937`,
     `l_text:Arial_64_bold_center:${encodeURIComponent(cleanTitle)},co_white,g_north,y_220,w_1160,c_fit`,
     `l_text:Arial_34_center:${encodeURIComponent(cleanExcerpt)},co_rgb:e5e7eb,g_center,y_0,w_1180,c_fit`,
     `l_text:Arial_32_center:quicktoolify.com,co_rgb:fbbf24,g_south,y_180`,
     `l_text:Arial_28_center:${encodeURIComponent(tagLine)},co_rgb:93c5fd,g_south,y_100`,
     `f_jpg,q_85`,
-    `sample`,
+    encodeURIComponent(reliableBaseImage),
   ].join('/')
 
   try {
