@@ -58,7 +58,7 @@ Browser-Based — Your files never leave your device.`,
     published_at: new Date().toISOString(),
     seo_title: 'QuickToolify — 240+ Free Online Tools, No Signup',
     seo_description: '240+ free online tools for images, PDFs, video, SEO. No signup, no watermark.',
-    featured_image: null,
+    featured_image: undefined,
     viral_keywords: ['free tools', 'no signup', 'no watermark'],
   }
 
