@@ -1022,9 +1022,10 @@ export async function publishToNostr(post: BlogPost): Promise<PublishResult> {
   try {
     const crypto = await import('crypto')
     // ws package — installed as dependency for Node.js server-side WebSocket support
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const WS = require('ws') as typeof import('ws')
-    const WebSocket = WS.WebSocket || WS.default || WS
+    // eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-explicit-any
+    const WS = require('ws') as any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const WebSocket: any = WS.WebSocket ?? WS
 
     // ── Derive secp256k1 public key (x-only, 32 bytes = 64 hex chars) ────────
     // Node.js crypto has secp256k1 support via createPrivateKey / ECDH
