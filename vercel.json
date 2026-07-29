@@ -7,28 +7,34 @@
     "app/api/admin/auto-index/route.ts": { "maxDuration": 60 },
     "app/api/admin/index-blogs/route.ts": { "maxDuration": 60 },
     "app/api/admin/seo-agent/route.ts": { "maxDuration": 60 },
-    "app/api/admin/catchup/route.ts": { "maxDuration": 60 }
+    "app/api/admin/catchup/route.ts": { "maxDuration": 60 },
+    "app/api/cron/index-all/route.ts": { "maxDuration": 60 },
+    "app/api/cron/reindex-blogs/route.ts": { "maxDuration": 60 }
   },
   "crons": [
     {
-      "path": "/api/blog-cron?secret=quicktoolify2024autoindex",
+      "path": "/api/blog-cron",
       "schedule": "0 4 * * *"
     },
     {
-      "path": "/api/blog-cron?secret=quicktoolify2024autoindex",
+      "path": "/api/blog-cron",
       "schedule": "0 10 * * *"
     },
     {
-      "path": "/api/blog-cron?secret=quicktoolify2024autoindex",
+      "path": "/api/blog-cron",
       "schedule": "0 16 * * *"
     },
     {
-      "path": "/api/admin/auto-index",
-      "schedule": "0 5 * * *"
+      "path": "/api/cron/index-all",
+      "schedule": "0 6 * * *"
     },
     {
-      "path": "/api/admin/index-blogs",
-      "schedule": "0 6 * * *"
+      "path": "/api/cron/index-all?mode=blogs",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/index-all?mode=tools",
+      "schedule": "0 7 * * 1"
     }
   ]
 }

@@ -13,10 +13,13 @@ import { NextRequest, NextResponse } from 'next/server'
 import { submitUrlsToAllEngines, getAllSiteUrls } from '@/lib/auto-indexer'
 
 function isAuthorized(req: NextRequest): boolean {
-  const auth = req.headers.get('authorization')
   const secret = process.env.CRON_SECRET
   if (!secret) return false
-  return auth === `Bearer ${secret}`
+  // Authorization header (Vercel cron + curl)
+  if (req.headers.get('authorization') === `Bearer ${secret}`) return true
+  // Query param (admin panel manual trigger)
+  if (req.nextUrl.searchParams.get('secret') === secret) return true
+  return false
 }
 
 export async function POST(req: NextRequest) {
