@@ -1511,11 +1511,12 @@ export async function publishToAll(post: BlogPost): Promise<PublishResult[]> {
     conditionalNames.push('Tumblr')
   }
 
-  // Mastodon — official free API, open source community traffic
-  if (process.env.MASTODON_ACCESS_TOKEN && process.env.MASTODON_INSTANCE) {
-    conditional.push(publishToMastodon(post))
-    conditionalNames.push('Mastodon')
-  }
+  // Mastodon — SKIPPED: account suspended (mastodon.social banned May 10 2026)
+  // Re-enable only after creating new Mastodon account on different instance (e.g. fosstodon.org)
+  // if (process.env.MASTODON_ACCESS_TOKEN && process.env.MASTODON_INSTANCE) {
+  //   conditional.push(publishToMastodon(post))
+  //   conditionalNames.push('Mastodon')
+  // }
 
   // Telegraph (Telegra.ph) — Telegram's free publishing tool, DoFollow backlinks, no account needed
   // Set TELEGRAPH_ACCESS_TOKEN in env (auto-created on first run if not set)
