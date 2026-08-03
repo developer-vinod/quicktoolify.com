@@ -1,0 +1,39 @@
+## 🏠 Main Pages
+- Home: https://www.quicktoolify.com
+- About: https://www.quicktoolify.com/about
+- Contact: https://www.quicktoolify.com/contact
+- FAQ: https://www.quicktoolify.com/faq
+- Privacy Policy: https://www.quicktoolify.com/privacy
+- Terms of Service: https://www.quicktoolify.com/terms
+- Cookie Policy: https://www.quicktoolify.com/cookie-policy
+- Disclaimer: https://www.quicktoolify.com/disclaimer
+- Sitemap Page: https://www.quicktoolify.com/sitemap-page
+- Search: https://www.quicktoolify.com/search
+- Blog: https://www.quicktoolify.com/blog
+## 📂 Category Pages
+- Image Tools: https://www.quicktoolify.com/category/image-tools
+- PDF Tools: https://www.quicktoolify.com/category/pdf-tools
+- SEO Tools: https://www.quicktoolify.com/category/seo-tools
+- Developer Tools: https://www.quicktoolify.com/category/developer-tools
+- Text Tools: https://www.quicktoolify.com/category/text-tools
+- Converter Tools: https://www.quicktoolify.com/category/converter-tools
+- AI Writer Tools: https://www.quicktoolify.com/category/ai-writer-tools
+- Color Tools: https://www.quicktoolify.com/category/color-tools
+- Audio Tools: https://www.quicktoolify.com/category/audio-tools
+- Video Tools: https://www.quicktoolify.com/category/video-tools
+- Calculator Tools: https://www.quicktoolify.com/category/calculator-tools
+- Security Tools: https://www.quicktoolify.com/category/security-tools
+- File Tools: https://www.quicktoolify.com/category/file-tools
+- Random Tools: https://www.quicktoolify.com/category/random-tools
+- Date & Time Tools: https://www.quicktoolify.com/category/date-time-tools
+- Web Tools: https://www.quicktoolify.com/category/web-tools
+- Excel Tools: https://www.quicktoolify.com/category/excel-tools
+## 🛠️ Key Tool Pages
+- Image Compressor: https://www.quicktoolify.com/tools/image-compressor
+- Background Remover: https://www.quicktoolify.com/tools/image-background-remover
+- PDF Compressor: https://www.quicktoolify.com/tools/pdf-compressor (assuming you have one)
+- Merge PDF: https://www.quicktoolify.com/tools/merge-pdf (assuming you have one)
+- PDF to Word: https://www.quicktoolify.com/tools/pdf-to-word (assuming you have one)
+- AI Image Generator: https://www.quicktoolify.com/tools/ai-image-generator
+- JSON Formatter: https://www.quicktoolify.com/tools/json-formatter (assuming you have one)
+- QR Code Generator: https://www.quicktoolify.com/tools/qr-code-generator
