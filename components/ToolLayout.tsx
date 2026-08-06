@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { categories } from '@/lib/categories'
 import ToolTrustBar from '@/components/ToolTrustBar'
+import SidebarFixedAd from '@/components/SidebarFixedAd'
 
 interface ToolLayoutProps {
   children: React.ReactNode
@@ -206,6 +207,9 @@ export default function ToolLayout({ children, activeCategorySlug }: ToolLayoutP
             </ul>
             <a href="/" className="sfc-btn">Explore All Free Tools →</a>
           </div>
+
+          {/* Sidebar Ad — 300×250 Medium Rectangle (high CTR) */}
+          <SidebarFixedAd />
 
           {/* Donate Card — Support to keep tools free */}
           <div className="sidebar-donate-card">
