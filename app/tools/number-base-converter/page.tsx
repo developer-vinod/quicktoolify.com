@@ -110,6 +110,8 @@ export default function NumberBaseConverterPage() {
         <NumberBaseConverterClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose title="Why Choose Number Base Converter" features={features} />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

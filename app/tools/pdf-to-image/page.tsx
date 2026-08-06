@@ -187,6 +187,10 @@ export default function PdfToImagePage() {
             { question: 'Can I convert password-protected PDFs to images?', answer: 'You need to unlock the PDF first using our Unlock PDF tool, then convert to images.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

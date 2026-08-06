@@ -1,23 +1,15 @@
-// adHelpers.ts — AdSense slot IDs from env variables
-// Set via /admin/adsense setup dashboard
-
-export const PUB_ID = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID || 'ca-pub-5889664223485881';
+// adHelpers.ts — AdSense slot IDs (hardcoded — from AdSense dashboard)
+export const PUB_ID = 'ca-pub-5889664223485881';
 
 export const AD_SLOTS = {
-  top:     process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOP     || '',
-  mid:     process.env.NEXT_PUBLIC_ADSENSE_SLOT_MID     || '',
-  article: process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE || '',
-  sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || '',
-  mobile:  process.env.NEXT_PUBLIC_ADSENSE_SLOT_MOBILE  || '',
-  footer:  process.env.NEXT_PUBLIC_ADSENSE_SLOT_FOOTER  || '',
+  display:    '2084432349',  // Display Ad      — responsive auto
+  infeed:     '1370950622',  // In-feed Ad      — fluid, layout-key
+  inarticle:  '9057868952',  // In-article Ad   — fluid, in-article layout
+  multiplex:  '3746098457',  // Multiplex Ad    — autorelaxed
 } as const;
 
-/** Returns true when at least one slot ID is configured */
-export function isAdsEnabled(): boolean {
-  return Object.values(AD_SLOTS).some(v => v.length > 0);
-}
-
+export function isAdsEnabled(): boolean { return true; }
 export function enableAdsPreview()  {}
 export function disableAdsPreview() {}
-export function isNativeBannerEnabled(_slot?: string): boolean { return isAdsEnabled(); }
+export function isNativeBannerEnabled(_slot?: string): boolean { return true; }
 export function getNativeAdHtml(_slot?: string): string { return ''; }

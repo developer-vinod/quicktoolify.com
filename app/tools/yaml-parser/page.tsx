@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import YAMLParserClient from './yamlparserclient';
 import GlobalAds from '@/components/GlobalAds'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
   title: 'YAML Parser & Validator | Free Online Tool',

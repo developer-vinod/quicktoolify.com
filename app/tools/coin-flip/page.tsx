@@ -128,6 +128,10 @@ export default function Page() {
       <HowItWorks steps={howItWorksSteps} />
       <FAQ title="Coin Flip   –   FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Random Number Generator', description: 'Generate random numbers', slug: 'random-number-generator' }, { name: 'Random Name Picker', description: 'Pick random names', slug: 'random-name-picker' }]} />
+      {/* Multiplex + In-Article bottom ads */}
+
+      <SimpleAdSlots position="bottom" />
+
       <CTABanner title="Make a Quick Decision" subtitle="Flip a coin and let randomness decide!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>
   )

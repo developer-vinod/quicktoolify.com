@@ -118,6 +118,10 @@ export default function UuidGeneratorPage() {
           { question: 'Is UUID generation secure?', answer: 'Yes. UUID v4 uses the browser crypto.getRandomValues API which is cryptographically secure.' },
           { question: 'Can I use UUID as a database primary key?', answer: 'Yes. UUIDs are widely used as primary keys in distributed systems. PostgreSQL has gen_random_uuid(), MySQL has UUID(), and most ORMs support UUID primary keys.' },
         ]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Developer & AI Tools" subtitle="UUID generator, JSON formatter, JWT decoder and 200+ more tools. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

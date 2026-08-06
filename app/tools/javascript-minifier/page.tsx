@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import JavaScriptMinifierClient from './javascriptminifierclient';
 import GlobalAds from '@/components/GlobalAds'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
   title: 'JavaScript Minifier | Compress JS Code Online Free',

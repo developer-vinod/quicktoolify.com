@@ -220,6 +220,12 @@ export default function BlurImagePage() {
           faqs={faqItems}
         />
 
+        {/* Multiplex + In-Article bottom ads */}
+
+
+        <SimpleAdSlots position="bottom" />
+
+
         <CTABanner
           title="Explore 240+ Free AI-Powered Tools"
           subtitle="Image tools, PDF tools, SEO tools and more. No account needed."

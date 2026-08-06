@@ -128,6 +128,10 @@ export default function SerpPreviewPage() {
             { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword usage and content balance.', icon: '📊', iconBg: '#fef3c7', iconColor: '#d97706' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

@@ -128,6 +128,10 @@ export default function Page() {
       <HowItWorks steps={howItWorksSteps} />
       <FAQ title="Unit Converter   –   FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Currency Converter', description: 'Convert currencies instantly', slug: 'currency-converter' }, { name: 'Temperature Converter', description: 'Convert temperature units', slug: 'unit-converter' }]} />
+      {/* Multiplex + In-Article bottom ads */}
+
+      <SimpleAdSlots position="bottom" />
+
       <CTABanner title="Convert Units Faster" subtitle="Use our free unit converter and save time on every calculation!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>
   )

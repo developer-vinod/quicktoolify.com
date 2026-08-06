@@ -221,6 +221,10 @@ export default function WebpConverterPage() {
             { question: 'Are my images uploaded to your server?', answer: 'No. All conversion runs in your browser. Your images never leave your device   –   100% private, GDPR compliant.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -187,6 +187,10 @@ export default function ImageColorExtractorPage() {
             { question: 'Is it really free?', answer: 'Yes, 100% free. No signup, no limits, no watermarks.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, color tools, design tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

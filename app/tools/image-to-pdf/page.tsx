@@ -217,6 +217,10 @@ export default function ImageToPdfPage() {
             { question: 'Is it really free?', answer: 'Yes. 100% free, unlimited, no signup, no watermark. Unlike Smallpdf (2/day free), QuickToolify has no daily limits.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

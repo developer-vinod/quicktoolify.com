@@ -77,6 +77,9 @@ export default function EpubPdfConverterPage() {
           ]}
         />
 
+        <SimpleAdSlots position="middle" />
+
+
         <WhyChoose title="Why QuickToolify EPUB PDF Converter is #1" />
         <RelatedTools title="More Conversion Tools" tools={[{ name: 'PDF to Image', description: 'Convert PDF pages to images', slug: 'pdf-to-image' }, { name: 'Image to PDF', description: 'Convert images to PDF', slug: 'image-to-pdf' }]} />
         <FAQ title="EPUB PDF Converter FAQ" subtitle="Common questions about e-book conversion" faqs={[
@@ -84,6 +87,10 @@ export default function EpubPdfConverterPage() {
           { question: 'What e-readers support EPUB?', answer: 'EPUB is supported by most e-readers including Kindle, Kobo, Apple Books, and all major apps.' },
           { question: 'Is there a file size limit?', answer: 'The maximum file size is 100MB, which covers most e-books.' },
         ]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

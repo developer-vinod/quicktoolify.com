@@ -130,6 +130,10 @@ export default function VideoCompressorPage() {
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Video Tools" tools={relatedTools} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

@@ -187,6 +187,10 @@ export default function FaviconGeneratorPage() {
             { question: 'Is the favicon generator completely free?', answer: 'Yes, 100% free. No signup, no watermarks, no limits. Download all favicon sizes for free.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, developer tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

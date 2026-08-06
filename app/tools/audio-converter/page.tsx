@@ -138,6 +138,10 @@ export default function AudioConverterPage() {
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Audio Tools" tools={relatedTools} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

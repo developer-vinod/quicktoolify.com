@@ -110,6 +110,8 @@ export default function PlagiarismDetectorPage() {
         <PlagiarismClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose title="Why Choose Plagiarism Checker" features={features} />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

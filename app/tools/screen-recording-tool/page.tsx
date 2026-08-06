@@ -110,6 +110,8 @@ export default function ScreenRecordingPage() {
         <ScreenRecordingClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose title="Why Choose Screen Recorder" features={features} />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

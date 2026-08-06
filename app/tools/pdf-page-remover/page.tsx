@@ -171,6 +171,10 @@ export default function PdfPageRemoverPage() {
             { question: 'What is the maximum file size?', answer: 'You can upload PDFs up to 50MB. Unlimited page removals, completely free.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

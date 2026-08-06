@@ -163,6 +163,10 @@ export default function RotatePdfPage() {
             { question: 'How do I fix a sideways scanned PDF?', answer: 'Upload your sideways PDF on QuickToolify Rotate PDF. Use 90° rotation to fix the orientation. If it\'s sideways in the other direction, rotate again. Result downloads instantly.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

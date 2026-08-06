@@ -96,6 +96,12 @@ export default function ContentOptimizerPage() {
         ]}
       />
 
+      {/* Multiplex + In-Article bottom ads */}
+
+
+      <SimpleAdSlots position="bottom" />
+
+
       <CTABanner />
     </ToolLayout>
   );

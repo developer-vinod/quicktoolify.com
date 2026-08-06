@@ -43,9 +43,15 @@ export default function ExcelToJsonPage() {
           </div>
         </section>
         <HowItWorks title="How to Convert Excel to JSON in 2 Steps" subtitle="No signup, no upload" steps={[{ number: '1', title: 'Upload File', description: 'Choose your .xlsx, .xls or .csv file.' }, { number: '2', title: 'Download JSON', description: 'Inspect and download the generated JSON file.' }]} />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose title="Why Use QuickToolify Excel to JSON" />
         <RelatedTools title="Related Tools" tools={[{ name: 'CSV to Excel', description: 'Convert CSV ↔ Excel', slug: 'csv-excel-converter' }, { name: 'JSON Formatter', description: 'Format and validate JSON', slug: 'json-formatter' }]} />
         <FAQ title="Excel to JSON   –   FAQ" subtitle="Common questions" faqs={[{ question: 'Does my file leave my computer?', answer: 'No. Conversion happens in your browser when possible. For XLSX support we use the SheetJS library in the browser.' }]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 200+ Free Tools" subtitle="Fast, private, useful" ctaText="Browse Tools" ctaHref="/" />
       </ToolLayout>
     </>

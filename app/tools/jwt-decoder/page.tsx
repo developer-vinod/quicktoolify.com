@@ -195,6 +195,10 @@ export default function JwtDecoderPage() {
             { question: 'What is the difference between JWT and session tokens?', answer: 'JWT is stateless — all user data is in the token itself. Session tokens are just IDs pointing to server-stored data. JWTs scale better but cannot be revoked without additional infrastructure.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Developer & AI Tools" subtitle="JWT decoder, JSON formatter, hash generator, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -124,6 +124,10 @@ export default function TextSentimentAnalyzerPage() {
         </section>
 
         <FAQ faqs={faqs} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

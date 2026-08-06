@@ -183,6 +183,10 @@ export default function SplitPdfPage() {
             { question: 'What is the maximum PDF size?', answer: 'You can upload PDFs up to 50MB. Unlimited splits, completely free.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

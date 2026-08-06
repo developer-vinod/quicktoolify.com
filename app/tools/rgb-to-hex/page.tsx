@@ -62,6 +62,10 @@ export default function RgbToHexPage() {
         <SimpleAdSlots position="middle" />
         <FAQ title="RGB to HEX Converter   –   FAQ" faqs={faqs} />
         <RelatedTools title="More Free Color Tools" tools={[{ name: 'HEX to RGB Converter', description: 'Convert HEX color codes to RGB and HSL', slug: 'hex-to-rgb' }, { name: 'Color Picker', description: 'Pick any color and get all formats', slug: 'color-picker' }, { name: 'Color Contrast Checker', description: 'Check WCAG accessibility contrast ratio', slug: 'contrast-checker' }, { name: 'Color Palette Generator', description: 'Generate beautiful color palettes', slug: 'palette-generator' }, { name: 'Image Compressor', description: 'Compress images without quality loss', slug: 'image-compressor' }, { name: 'WebP Converter', description: 'Convert images to WebP format', slug: 'webp-converter' }]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Design & Developer Tools" subtitle="Color tools, image editors, PDF tools and more. No signup needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

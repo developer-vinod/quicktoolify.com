@@ -135,6 +135,10 @@ export default function MetaTagAnalyzerPage() {
             { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword usage and density in your content.', icon: '📊', iconBg: '#ede9fe', iconColor: '#7c3aed' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

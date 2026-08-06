@@ -130,6 +130,10 @@ export default function PageSpeedTestPage() {
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related SEO Tools" tools={relatedTools} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

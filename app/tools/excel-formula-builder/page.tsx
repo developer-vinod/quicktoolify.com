@@ -39,9 +39,15 @@ export default function ExcelFormulaBuilderPage() {
           </div>
         </section>
         <HowItWorks title="How to Use the Excel Formula Builder" subtitle="Three quick steps" steps={[{ number: '1', title: 'Describe', description: 'Write a short description of the calculation.' }, { number: '2', title: 'Generate', description: 'Click generate to see the formula.' }, { number: '3', title: 'Paste', description: 'Copy the generated formula into your spreadsheet.' }]} />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose title="Why Use QuickToolify Formula Builder" />
         <RelatedTools title="Related Tools" tools={[{ name: 'Remove Empty Rows', description: 'Clean Excel files', slug: 'remove-empty-rows' }, { name: 'CSV to Excel', description: 'CSV ↔ Excel conversions', slug: 'csv-excel-converter' }]} />
         <FAQ title="Formula Builder   –   FAQ" subtitle="Helpful tips" faqs={[{ question: 'What kinds of formulas can it build?', answer: 'Common functions like SUM, AVERAGE, IF, VLOOKUP and CONCAT are supported. Complex tasks may require manual adjustment.' }]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore More Excel Tools" subtitle="Converters, cleaners and builders" ctaText="See All Excel Tools" ctaHref="/category/excel-tools" />
       </ToolLayout>
     </>

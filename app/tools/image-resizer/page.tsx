@@ -286,6 +286,12 @@ export default function ImageResizerPage() {
           ]}
         />
 
+        {/* Multiplex + In-Article bottom ads */}
+
+
+        <SimpleAdSlots position="bottom" />
+
+
         <CTABanner
           title="Explore 240+ Free AI-Powered Tools"
           subtitle="Image tools, PDF tools, SEO tools, developer tools and more. No account, no hidden charges   –   just instant results."

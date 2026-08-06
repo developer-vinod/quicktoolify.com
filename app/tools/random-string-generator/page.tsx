@@ -110,6 +110,8 @@ export default function RandomStringGeneratorPage() {
         <RandomStringClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose title="Why Choose Random String Generator" features={features} />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

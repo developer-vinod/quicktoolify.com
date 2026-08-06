@@ -39,6 +39,10 @@ export default function ParaphrasePage() {
       <WhyChoose title='Why Use Paraphrase Tool?' features={[{ title: 'Maintains Meaning', description: 'Original message preserved.' }, { title: 'Multiple Styles', description: 'Different writing tones.' }, { title: '100% Free', description: 'No limits ever.' }]} />
       <SimpleAdSlots position='middle' />
       <FAQ faqs={[{ question: 'Will the meaning change?', answer: 'No. Paraphrasing preserves meaning while changing wording.' }]} />
+      {/* Multiplex + In-Article bottom ads */}
+
+      <SimpleAdSlots position="bottom" />
+
       <CTABanner />
     </ToolLayout>
   );

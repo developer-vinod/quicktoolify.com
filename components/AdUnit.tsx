@@ -2,53 +2,55 @@
 
 import { useEffect, useRef } from 'react';
 
-interface AdUnitProps {
-  slot: string;           // AdSense ad unit slot ID e.g. "1234567890"
-  format?: 'auto' | 'rectangle' | 'vertical' | 'horizontal';
-  style?: React.CSSProperties;
-  className?: string;
-  responsive?: boolean;
-}
-
 const PUB_ID = 'ca-pub-5889664223485881';
 
+interface AdUnitProps {
+  slot: string;
+  format?: string;
+  layout?: string;
+  layoutKey?: string;
+  style?: React.CSSProperties;
+  className?: string;
+  fullWidthResponsive?: boolean;
+  responsive?: boolean; // alias for fullWidthResponsive
+}
+
 /**
- * Reusable AdSense ad unit component.
- * Usage: <AdUnit slot="1234567890" format="auto" responsive />
+ * Core AdSense <ins> component — reused by all ad components.
+ * Pushes once on mount. Safe to use multiple times per page.
  */
 export default function AdUnit({
   slot,
   format = 'auto',
+  layout,
+  layoutKey,
   style,
   className = '',
-  responsive = true,
+  fullWidthResponsive = true,
+  responsive,
 }: AdUnitProps) {
-  const adRef = useRef<HTMLModElement>(null);
+  const fwr = responsive !== undefined ? responsive : fullWidthResponsive;
   const pushed = useRef(false);
 
   useEffect(() => {
     if (pushed.current) return;
     pushed.current = true;
     try {
-      // Push ad after mount
       ((window as unknown as { adsbygoogle: unknown[] }).adsbygoogle =
         (window as unknown as { adsbygoogle: unknown[] }).adsbygoogle || []).push({});
-    } catch (e) {
-      // AdSense not loaded yet — auto-ads script will handle it
-    }
+    } catch (_e) {}
   }, []);
 
   return (
-    <div className={`adsense-unit-wrap ${className}`}>
-      <ins
-        ref={adRef}
-        className="adsbygoogle"
-        style={{ display: 'block', ...(style ?? {}) }}
-        data-ad-client={PUB_ID}
-        data-ad-slot={slot}
-        data-ad-format={format}
-        data-full-width-responsive={responsive ? 'true' : 'false'}
-      />
-    </div>
+    <ins
+      className={`adsbygoogle ${className}`}
+      style={{ display: 'block', ...style }}
+      data-ad-client={PUB_ID}
+      data-ad-slot={slot}
+      data-ad-format={format}
+      {...(layout    ? { 'data-ad-layout':     layout    } : {})}
+      {...(layoutKey ? { 'data-ad-layout-key': layoutKey } : {})}
+      data-full-width-responsive={fwr ? 'true' : 'false'}
+    />
   );
 }

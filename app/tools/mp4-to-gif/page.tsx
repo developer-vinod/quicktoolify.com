@@ -77,6 +77,9 @@ export default function Mp4ToGifPage() {
           ]}
         />
 
+        <SimpleAdSlots position="middle" />
+
+
         <WhyChoose title="Why QuickToolify MP4 to GIF Converter is #1" />
         <RelatedTools title="More Video Tools" tools={[{ name: 'Video to MP3', description: 'Extract MP3 audio from video', slug: 'video-to-mp3' }, { name: 'YouTube Downloader', description: 'Download videos from YouTube', slug: 'youtube-downloader' }]} />
         <FAQ title="MP4 to GIF Converter FAQ" subtitle="Common questions about video to GIF conversion" faqs={[
@@ -84,6 +87,10 @@ export default function Mp4ToGifPage() {
           { question: 'What FPS should I use for smooth animation?', answer: 'Use 10-15 FPS for smooth playback. Higher FPS creates larger files but smoother animation.' },
           { question: 'Why is my GIF file large?', answer: 'GIF quality and FPS affect file size. Lower quality or FPS settings create smaller files.' },
         ]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

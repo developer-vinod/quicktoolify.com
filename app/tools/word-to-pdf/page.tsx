@@ -190,6 +190,10 @@ export default function WordToPdfPage() {
             { question: 'How many files can I convert per day?', answer: 'Unlimited. Unlike Smallpdf (2/day) and Adobe (paid only), QuickToolify has no daily limits. Convert as many Word files to PDF as you need, completely free.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -126,6 +126,10 @@ export default function HtmlToMarkdownPage() {
         <SimpleAdSlots position="between" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Converter Tools" tools={relatedTools} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

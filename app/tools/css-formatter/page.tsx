@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import CSSFormatterClient from './cssformatterclient';
 import GlobalAds from '@/components/GlobalAds'
+import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
   title: 'CSS Formatter & Validator | Free Online Tool',

@@ -184,6 +184,10 @@ export default function AIImageGeneratorPage() {
             { question: 'How is this different from Midjourney?', answer: 'QuickToolify is 100% free, no signup, works directly in your browser. Midjourney costs $10+/month and requires a Discord account to use.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="AI image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

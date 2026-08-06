@@ -114,6 +114,10 @@ export default function RegexTesterPage() {
           { question: 'What does the g flag do?', answer: 'g (global) finds all matches in the string. Without g, regex stops after the first match.' },
           { question: 'What is a capture group in regex?', answer: 'Parentheses () create capture groups. Example: (\\d{4})-(\\d{2})-(\\d{2}) captures year, month, day separately. Access them as $1, $2, $3 in replace.' },
         ]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Developer & AI Tools" subtitle="Regex tester, JSON formatter, hash generator and 200+ more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

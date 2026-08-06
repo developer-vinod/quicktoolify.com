@@ -110,6 +110,8 @@ export default function QrCodeGeneratorPage() {
         <QrCodeClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose title="Why Choose QR Code Generator" features={features} />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

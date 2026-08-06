@@ -133,6 +133,10 @@ export default function KeywordDensityPage() {
             { name: 'Meta Description Writer', slug: 'meta-description-writer', description: 'Generate click-worthy descriptions quickly.', icon: '💬', iconBg: '#fef3c7', iconColor: '#d97706' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

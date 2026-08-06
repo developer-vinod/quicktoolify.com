@@ -39,6 +39,10 @@ export default function GrammarPage() {
       <WhyChoose title='Why Use Grammar Checker?' features={[{ title: 'Perfect Writing', description: 'Error-free content.' }, { title: 'Instant Fix', description: 'One-click correction.' }, { title: '100% Free', description: 'No limits.' }]} />
       <SimpleAdSlots position='middle' />
       <FAQ faqs={[{ question: 'What errors does it catch?', answer: 'Grammar, spelling, punctuation, capitalization, and more.' }]} />
+      {/* Multiplex + In-Article bottom ads */}
+
+      <SimpleAdSlots position="bottom" />
+
       <CTABanner />
     </ToolLayout>
   );

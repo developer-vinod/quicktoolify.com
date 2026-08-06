@@ -184,6 +184,10 @@ export default function RobotsTxtGeneratorPage() {
             { question: 'Can robots.txt prevent content scraping?', answer: 'It can deter polite bots but malicious scrapers ignore robots.txt. For real protection, use rate limiting and bot detection at the server level.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered SEO Tools" subtitle="Robots.txt generator, sitemap generator, meta tag analyzer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

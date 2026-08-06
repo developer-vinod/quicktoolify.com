@@ -198,6 +198,10 @@ export default function PdfToExcelConverterPage() {
             { question: 'Is QuickToolify better than Smallpdf PDF to Excel?', answer: 'Yes. QuickToolify has unlimited conversions (Smallpdf: 2/day free limit), no signup required, and browser-based processing for privacy.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, Excel tools, image tools and more. No account needed, instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

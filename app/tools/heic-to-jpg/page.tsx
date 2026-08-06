@@ -238,6 +238,10 @@ export default function HeicToJpgPage() {
             { question: 'Are my iPhone photos uploaded to a server?', answer: 'No. All conversion happens locally in your browser. Your photos never leave your device — 100% private, GDPR compliant.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

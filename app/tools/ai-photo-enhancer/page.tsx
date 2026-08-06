@@ -188,6 +188,10 @@ export default function AiPhotoEnhancerPage() {
             { question: 'Can I enhance old or scanned photos?', answer: 'Yes. AI enhancement works especially well on old, low-res or scanned photos — restoring sharpness and reducing compression artifacts.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

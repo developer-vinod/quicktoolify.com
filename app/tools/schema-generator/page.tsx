@@ -198,6 +198,10 @@ export default function SchemaGeneratorPage() {
             { question: 'Is the schema generator free?', answer: 'Yes, completely free. No signup, no limits. Generate any number of schema types.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="SEO tools, image tools, developer tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

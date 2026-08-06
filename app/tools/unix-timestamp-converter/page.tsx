@@ -67,6 +67,10 @@ export default function UnixTimestampPage() {
         <SimpleAdSlots position="middle" />
         <FAQ title="Unix Timestamp Converter   –   FAQ" faqs={faqs} />
         <RelatedTools title="More Free Date & Developer Tools" tools={[{ name: 'JSON Formatter', description: 'Format and validate JSON online free', slug: 'json-formatter' }, { name: 'Base64 Encoder/Decoder', description: 'Encode and decode Base64 strings', slug: 'base64-encoder' }, { name: 'Random Number Generator', description: 'Generate random numbers instantly', slug: 'random-number-generator' }, { name: 'Hash Generator', description: 'Generate MD5, SHA-256 hashes', slug: 'hash-generator' }, { name: 'UUID Generator', description: 'Generate unique UUIDs', slug: 'uuid-generator' }, { name: 'URL Encoder/Decoder', description: 'Encode and decode URLs', slug: 'url-encoder' }]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Developer & Time Tools" subtitle="Timestamp converter, JSON formatter, UUID generator and 200+ more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

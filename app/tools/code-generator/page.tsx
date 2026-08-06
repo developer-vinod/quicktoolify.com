@@ -120,6 +120,12 @@ export default function CodeGeneratorPage() {
           ]}
         />
 
+        {/* Multiplex + In-Article bottom ads */}
+
+
+        <SimpleAdSlots position="bottom" />
+
+
         <CTABanner />
       </ToolLayout>
     </>

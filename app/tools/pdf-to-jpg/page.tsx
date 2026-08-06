@@ -189,6 +189,10 @@ export default function PdfToJpgPage() {
             { question: 'Can I get PNG output instead of JPG?', answer: 'Yes! Use our PDF to Image tool which supports both JPG and PNG output. PNG is ideal for images needing transparency or lossless quality.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -110,6 +110,8 @@ export default function VideoToMp3ConverterPage() {
         <VideoToMp3Client />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose title="Why Choose Video to MP3 Converter" features={features} />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

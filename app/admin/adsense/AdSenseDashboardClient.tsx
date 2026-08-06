@@ -36,8 +36,8 @@ interface ReportRow {
 
 export default function AdSenseDashboardClient() {
   const searchParams   = useSearchParams()
-  const connected      = searchParams.get('connected') === 'true'
-  const authError      = searchParams.get('error')
+  const connected      = searchParams?.get('connected') === 'true'
+  const authError      = searchParams?.get('error')
 
   const [status,       setStatus]       = useState<'idle'|'loading'|'creating'|'done'|'error'>('idle')
   const [adUnits,      setAdUnits]      = useState<AdUnit[]>([])

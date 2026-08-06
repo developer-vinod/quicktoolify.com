@@ -104,6 +104,12 @@ export default function ArticleGeneratorPage() {
         ]}
       />
 
+      {/* Multiplex + In-Article bottom ads */}
+
+
+      <SimpleAdSlots position="bottom" />
+
+
       <CTABanner />
     </ToolLayout>
   );

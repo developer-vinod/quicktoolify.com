@@ -1,58 +1,35 @@
 'use client';
 
-import AdUnit from '@/components/AdUnit';
+import DisplayAd   from '@/components/DisplayAd';
+import InFeedAd    from '@/components/InFeedAd';
+import InArticleAd from '@/components/InArticleAd';
+import MultiplexAd from '@/components/MultiplexAd';
 
 /**
- * HomepageAds — High-earning ad placements specifically for the homepage.
+ * HomepageAds — Optimized ad placements for the homepage.
  *
- * Homepage slots (replace with your actual AdSense slot IDs):
- *   AFTER_HERO      → Below hero section        (Leaderboard / Responsive)
- *   AFTER_HOW       → After how-it-works block  (Rectangle 300x250)
- *   BETWEEN         → Between category grids    (In-article / Native)
- *
- * Create these in AdSense → Ads → By ad unit → New ad unit
+ * AdAfterHero       → Display Ad below hero section
+ * AdAfterHowItWorks → In-Article Ad after how-it-works
+ * AdBetween1and2    → In-Feed Ad between tool category grids (blends with content)
+ * AdBottom          → Multiplex Ad at bottom of homepage (content recommendation)
  */
 
-// ─── PASTE YOUR HOMEPAGE SLOT IDs HERE ───────────────────────────────────────
-const SLOTS = {
-  AFTER_HERO:  'XXXXXXXXXX',  // Leaderboard (728×90) or Responsive Auto
-  AFTER_HOW:   'XXXXXXXXXX',  // Medium Rectangle (300×250)
-  BETWEEN:     'XXXXXXXXXX',  // In-article (native-looking, high CTR)
-};
-// ─────────────────────────────────────────────────────────────────────────────
-
 export function AdAfterHero() {
-  if (SLOTS.AFTER_HERO === 'XXXXXXXXXX') return null;
-  return (
-    <div aria-label="Advertisement" style={{ textAlign: 'center', margin: '16px 0' }}>
-      <AdUnit slot={SLOTS.AFTER_HERO} format="horizontal" responsive />
-    </div>
-  );
+  return <DisplayAd position="top" />;
 }
 
 export function AdAfterHowItWorks() {
-  if (SLOTS.AFTER_HOW === 'XXXXXXXXXX') return null;
-  return (
-    <div aria-label="Advertisement" style={{ textAlign: 'center', margin: '20px 0' }}>
-      <AdUnit slot={SLOTS.AFTER_HOW} format="rectangle" responsive />
-    </div>
-  );
+  return <InArticleAd />;
 }
 
 export function AdBetween1and2() {
-  if (SLOTS.BETWEEN === 'XXXXXXXXXX') return null;
-  return (
-    <div aria-label="Advertisement" style={{ textAlign: 'center', margin: '20px 0' }}>
-      <AdUnit
-        slot={SLOTS.BETWEEN}
-        format="fluid"
-        style={{ display: 'block', textAlign: 'center' }}
-        responsive
-      />
-    </div>
-  );
+  return <InFeedAd />;
+}
+
+export function AdBottom() {
+  return <MultiplexAd />;
 }
 
 export default function HomepageAds() {
-  return null; // Individual exports used directly — this default is a no-op
+  return null; // individual named exports used directly
 }

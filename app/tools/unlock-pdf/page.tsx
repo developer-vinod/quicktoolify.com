@@ -165,6 +165,10 @@ export default function UnlockPdfPage() {
             { question: 'What if I forgot the PDF password?', answer: 'Our tool requires the password to unlock open-password PDFs. For owner-restricted PDFs (print/edit locks), it can often unlock without any password. For forgotten passwords, separate password recovery tools are needed.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

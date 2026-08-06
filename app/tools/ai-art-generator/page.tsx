@@ -135,6 +135,10 @@ export default function AiArtGeneratorPage() {
             { question: 'What makes a good art prompt?', answer: 'Be descriptive   –   subject, mood, atmosphere. E.g. "A stormy sea with lighthouse, dramatic lighting" + Oil Painting style.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -39,6 +39,10 @@ export default function StylePage() {
       <WhyChoose title='Why Use Style Converter?' features={[{ title: 'Multiple Styles', description: 'Professional, casual, formal, creative.' }, { title: 'Instant', description: 'One-click conversion.' }, { title: '100% Free', description: 'No limits.' }]} />
       <SimpleAdSlots position='middle' />
       <FAQ faqs={[{ question: 'What styles are available?', answer: 'Professional, casual, formal, creative, academic, and more.' }]} />
+      {/* Multiplex + In-Article bottom ads */}
+
+      <SimpleAdSlots position="bottom" />
+
       <CTABanner />
     </ToolLayout>
   );

@@ -110,6 +110,8 @@ export default function IpWhoisLookupPage() {
         <IpWhoisClient />
         <SimpleAdSlots position="between" />
         <HowItWorks steps={steps} />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose title="Why Choose IP WHOIS Lookup" features={features} />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

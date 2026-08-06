@@ -198,6 +198,10 @@ export default function SummaryGeneratorPage() {
             { question: 'Is the summary generator completely free?', answer: 'Yes, completely free with no usage limits. Generate unlimited summaries every day at no cost, no signup required.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Text tools, AI writer, grammar checker and more. No account needed, instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

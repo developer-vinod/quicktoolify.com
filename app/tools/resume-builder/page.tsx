@@ -225,6 +225,12 @@ export default function ResumeBuilderPage() {
           faqs={faqItems}
         />
 
+        {/* Multiplex + In-Article bottom ads */}
+
+
+        <SimpleAdSlots position="bottom" />
+
+
         <CTABanner
           title="Explore 240+ Free AI-Powered Tools"
           subtitle="PDF tools, image tools, AI writing tools and more. No account needed."

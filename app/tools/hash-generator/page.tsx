@@ -138,6 +138,10 @@ export default function HashGeneratorPage() {
           { question: 'Why does SHA-512 have 128 characters?', answer: 'SHA-512 produces a 512-bit (64-byte) hash. When encoded as hexadecimal (2 chars per byte), it is 128 characters long.' },
           { question: 'How to verify file integrity?', answer: 'Hash the file content and compare with the publisher\'s checksum. If MD5/SHA-256 matches, the file is intact. If different, it may be corrupted or tampered.' },
         ]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Developer & AI Tools" subtitle="Hash generator, JSON formatter, JWT decoder and 200+ more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -199,6 +199,10 @@ export default function GraphqlTesterPage() {
             { question: 'Is the GraphQL Tester free to use?', answer: 'Completely free with no usage limits, no signup and no watermark. Test unlimited GraphQL queries forever at no cost.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Developer & AI Tools" subtitle="GraphQL tester, JSON formatter, JWT decoder, SQL formatter and more. No signup required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

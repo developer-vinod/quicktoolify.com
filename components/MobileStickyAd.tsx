@@ -3,13 +3,14 @@
 import AdUnit from '@/components/AdUnit';
 import { useEffect, useState } from 'react';
 
+const SLOT = '2084432349'; // Display ad — works as mobile banner too
+
 /**
- * MobileStickyAd — Bottom sticky banner on mobile.
- * Slot ID set via NEXT_PUBLIC_ADSENSE_SLOT_MOBILE env variable.
+ * MobileStickyAd — Sticky bottom banner on mobile (≤768px).
+ * Uses Display ad slot with horizontal format.
  */
 export default function MobileStickyAd() {
-  const slot = process.env.NEXT_PUBLIC_ADSENSE_SLOT_MOBILE?.trim();
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile,  setIsMobile]  = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function MobileStickyAd() {
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  if (!slot || !isMobile || dismissed) return null;
+  if (!isMobile || dismissed) return null;
 
   return (
     <div
@@ -41,8 +42,12 @@ export default function MobileStickyAd() {
           cursor: 'pointer', fontSize: 11, color: '#555', zIndex: 51,
         }}
       >✕</button>
-      <AdUnit slot={slot} format="horizontal" responsive={false}
-        style={{ width: '320px', height: '50px', margin: '0 auto' }} />
+      <AdUnit
+        slot={SLOT}
+        format="auto"
+        fullWidthResponsive
+        style={{ display: 'block', maxWidth: '100%' }}
+      />
     </div>
   );
 }

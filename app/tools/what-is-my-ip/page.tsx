@@ -67,6 +67,10 @@ export default function WhatIsMyIpPage() {
         <SimpleAdSlots position="middle" />
         <FAQ title="What is My IP   –   FAQ" faqs={faqs} />
         <RelatedTools title="More Free Web Tools" tools={[{ name: 'DNS Lookup', description: 'Check DNS records for any domain', slug: 'dns-lookup' }, { name: 'SSL Certificate Info', description: 'View SSL certificate details', slug: 'ssl-certificate-info' }, { name: 'HTTP Status Checker', description: 'Check HTTP status codes', slug: 'http-status-checker' }, { name: 'JSON Formatter', description: 'Format and validate JSON online', slug: 'json-formatter' }, { name: 'URL Encoder/Decoder', description: 'Encode and decode URLs', slug: 'url-encoder' }, { name: 'Base64 Encoder/Decoder', description: 'Encode and decode Base64', slug: 'base64-encoder' }]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Online Tools" subtitle="Web tools, developer tools, image tools, PDF tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

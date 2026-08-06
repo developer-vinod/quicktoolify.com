@@ -79,6 +79,9 @@ export default function VideoToMp3Page() {
           ]}
         />
 
+        <SimpleAdSlots position="middle" />
+
+
         <WhyChoose title="Why QuickToolify Video to MP3 Converter is #1" />
         <RelatedTools title="More Conversion Tools" tools={[{ name: 'MP4 to GIF', description: 'Convert videos to animated GIFs', slug: 'mp4-to-gif' }, { name: 'YouTube Downloader', description: 'Download videos from YouTube', slug: 'youtube-downloader' }]} />
         <FAQ title="Video to MP3 Converter FAQ" subtitle="Common questions about audio extraction" faqs={[
@@ -86,6 +89,10 @@ export default function VideoToMp3Page() {
           { question: 'What bitrate should I use?', answer: 'Use 192 kbps for high quality. 128 kbps is standard, 256 kbps is for maximum quality.' },
           { question: 'What video formats are supported?', answer: 'We support MP4, MOV, WEBM and most common video formats up to 200MB.' },
         ]} />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner />
       </ToolLayout>
     </>

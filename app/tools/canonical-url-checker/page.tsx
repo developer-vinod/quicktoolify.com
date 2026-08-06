@@ -184,6 +184,10 @@ export default function CanonicalUrlCheckerPage() {
             { question: 'Should I use canonical or 301 redirect?', answer: 'Use 301 redirect when permanently redirecting users. Use canonical when the original URL should remain accessible but search engines should prefer the canonical version.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered SEO Tools" subtitle="Canonical checker, sitemap generator, meta tag analyzer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -224,6 +224,10 @@ export default function AiImageUpscalerPage() {
             { question: 'Is there a file size limit?', answer: 'You can upload images up to 20MB. No limit on how many images you can upscale   –   unlimited, completely free.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Image tools, PDF tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

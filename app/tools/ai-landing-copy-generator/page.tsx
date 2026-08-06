@@ -187,6 +187,10 @@ export default function AILandingCopyPage() {
             { question: 'Does the generated copy convert well?', answer: 'AI copy follows proven conversion frameworks (AIDA, PAS, BAB). Always A/B test different versions to find what resonates best with your audience.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="AI writing, image tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

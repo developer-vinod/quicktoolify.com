@@ -306,6 +306,8 @@ export default function CsvToJsonConverterOnlinePage() {
           subtitle="3 simple steps"
           steps={howItWorksSteps}
         />
+        <SimpleAdSlots position="middle" />
+
         <WhyChoose
           title="Why Use QuickToolify CSV to JSON Converter?"
           features={whyChooseFeatures}

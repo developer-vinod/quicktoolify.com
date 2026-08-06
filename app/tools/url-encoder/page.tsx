@@ -226,6 +226,12 @@ export default function UrlEncoderPage() {
           ]}
         />
 
+        {/* Multiplex + In-Article bottom ads */}
+
+
+        <SimpleAdSlots position="bottom" />
+
+
         <CTABanner
           title="Explore 240+ Free Developer & AI Tools"
           subtitle="URL encoder, JSON formatter, JWT decoder, image tools, PDF tools and more. No account needed."

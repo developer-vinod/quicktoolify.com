@@ -5,6 +5,8 @@ import Sections2 from '../components/Sections2'
 import HomepageAds, {
   AdAfterHero,
   AdBetween1and2,
+  AdAfterHowItWorks,
+  AdBottom,
 } from '../components/HomepageAds'
 
 const SITE = 'https://www.quicktoolify.com';
@@ -191,6 +193,12 @@ export default function HomePage() {
 
         {/* Sections 2 — Pricing, Categories, WhatCanYouDo, FAQ, CTA */}
         <Sections2 />
+
+        {/* ── AD 3: After Sections2 — In-Article native ── */}
+        <AdAfterHowItWorks />
+
+        {/* ── AD 4: Bottom — Multiplex content recommendation grid ── */}
+        <AdBottom />
 
       </main>
     </>

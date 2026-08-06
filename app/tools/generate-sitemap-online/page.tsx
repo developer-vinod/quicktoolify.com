@@ -184,6 +184,10 @@ export default function GenerateSitemapOnlinePage() {
             { question: 'Does a sitemap improve Google rankings?', answer: 'A sitemap ensures all pages are indexed. Unindexed pages cannot rank. For new or large sites, a sitemap is essential for SEO.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered SEO Tools" subtitle="Sitemap generator, robots.txt, meta tag analyzer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

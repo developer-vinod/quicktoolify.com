@@ -197,6 +197,10 @@ export default function CsvExcelConverterPage() {
             { question: 'How many CSV files can I convert per day?', answer: 'Unlimited. No daily limits — convert as many CSV files as you need, completely free.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Excel tools, CSV tools, PDF tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

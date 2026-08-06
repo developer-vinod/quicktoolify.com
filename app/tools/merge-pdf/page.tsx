@@ -197,6 +197,10 @@ export default function MergePdfPage() {
             { question: 'What is the maximum file size for merging?', answer: 'Each PDF can be up to 50MB. Unlimited files, unlimited merges — completely free.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools, SEO tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

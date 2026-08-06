@@ -1,7 +1,5 @@
 'use client';
-// GlobalAds — cleaned for Google AdSense application
-// Previous ad networks (Adsterra, HilltopAds, Monetag) removed.
-// Replace this file with your AdSense auto-ads script after approval.
-export default function GlobalAds() {
-  return null;
-}
+// GlobalAds — no-op (Auto Ads handled via layout.tsx script tag)
+// Manual ad placements are handled per-component:
+//   DisplayAd, InFeedAd, InArticleAd, MultiplexAd
+export default function GlobalAds() { return null; }

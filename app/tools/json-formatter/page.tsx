@@ -254,6 +254,12 @@ export default function JsonFormatterPage() {
           ]}
         />
 
+        {/* Multiplex + In-Article bottom ads */}
+
+
+        <SimpleAdSlots position="bottom" />
+
+
         <CTABanner
           title="Explore 240+ Free Developer & AI Tools"
           subtitle="JSON formatter, SQL formatter, JWT decoder, image tools, PDF tools and more. No account, instant results."

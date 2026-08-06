@@ -187,6 +187,10 @@ export default function CountdownTimerOnlinePage() {
             { question: 'Is the countdown timer free?', answer: 'Yes, 100% free with no signup required. Use it as many times as you need for any purpose.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Productivity tools, converters, calculators and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -198,6 +198,10 @@ export default function TextSummarizerProPage() {
             { question: 'Is Text Summarizer Pro free?', answer: 'Yes, completely free. All Pro features including compression ratio, keyword extraction and multiple algorithms are available at no cost.' },
           ]}
         />
+        {/* Multiplex + In-Article bottom ads */}
+
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="Text tools, AI writer, summarizer and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
