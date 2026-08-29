@@ -206,13 +206,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta charSet="utf-8" />
         {/* ── Google Search Console Verification (HARDCODED FOR RELIABILITY) ── */}
         <meta name="google-site-verification" content="_aJOQRv7SxEjuDI6Su7SVb1rYgHEvFaSsTdKCchEZB4" />
-        {/* ── Canonical & hreflang for geo-targeting (Tier-1 priority) ── */}
-        {/* NOTE: Page-level canonical is set per-page via metadata.alternates.canonical */}
-        <link rel="alternate" hrefLang="en-US" href={SITE} />
-        <link rel="alternate" hrefLang="en-GB" href={SITE} />
-        <link rel="alternate" hrefLang="en-CA" href={SITE} />
-        <link rel="alternate" hrefLang="en-AU" href={SITE} />
-        <link rel="alternate" hrefLang="en" href={SITE} />
+
+        {/* ── NOTE: hreflang is NOT set globally here ── */}
+        {/* Per-page canonical + hreflang are set via metadata.alternates in each page.tsx */}
+        {/* Global hreflang pointing to homepage was causing ALL pages to be seen as */}
+        {/* duplicates of the homepage by Google — leading to mass de-indexing */}
 
         {/* ── Favicon set ── */}
         <link rel="icon" href="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/favicon_tpvdgt.ico" sizes="any" />
