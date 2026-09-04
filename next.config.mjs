@@ -839,6 +839,30 @@ const nextConfig = {
         ],
       },
 
+      // Tool pages — short cache so Google always gets fresh HTML (no stale hreflang etc.)
+      {
+        source: '/tools/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
+        ],
+      },
+
+      // Category pages — short cache
+      {
+        source: '/category/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
+        ],
+      },
+
+      // Homepage — revalidate frequently (important for GSC)
+      {
+        source: '/',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=1800, stale-while-revalidate=3600' },
+        ],
+      },
+
       // Cache sitemap & robots for 1 hour (allows Googlebot to get fresh index)
       {
         source: '/sitemap.xml',
