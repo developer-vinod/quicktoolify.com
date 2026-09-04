@@ -122,7 +122,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/faq`, lastModified: today, changeFrequency: 'weekly', priority: 0.8 },
   ]
 
-  // Category pages
+  // Category pages — updated today to force recrawl
   const categoryPages: MetadataRoute.Sitemap = uniqueCategories().map(cat => ({
     url: `${SITE}/category/${cat.slug}`,
     lastModified: today,
@@ -130,11 +130,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }))
 
-  // Tool pages — high priority tools get 0.95, rest get 0.85
+  // Tool pages — all updated today to signal freshness to Google
   const tools = liveTools()
   const toolPages: MetadataRoute.Sitemap = tools.map(tool => ({
     url: `${SITE}/tools/${tool.slug}`,
-    lastModified: tool.isHighPriority ? today : yesterday,
+    lastModified: today,  // always today — signals freshness after hreflang fix
     changeFrequency: 'weekly' as const,
     priority: tool.isHighPriority ? 0.95 : 0.85,
   }))

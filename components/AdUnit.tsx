@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 const PUB_ID = 'ca-pub-5889664223485881';
 
@@ -12,12 +12,18 @@ interface AdUnitProps {
   style?: React.CSSProperties;
   className?: string;
   fullWidthResponsive?: boolean;
-  responsive?: boolean; // alias for fullWidthResponsive
+  responsive?: boolean;
+}
+
+declare global {
+  interface Window {
+    adsbygoogle: Array<Record<string, unknown>>;
+  }
 }
 
 /**
- * Core AdSense <ins> component — reused by all ad components.
- * Pushes once on mount. Safe to use multiple times per page.
+ * AdUnit — Core AdSense <ins> component.
+ * Uses a data attribute to prevent double-push on re-renders.
  */
 export default function AdUnit({
   slot,
@@ -30,19 +36,26 @@ export default function AdUnit({
   responsive,
 }: AdUnitProps) {
   const fwr = responsive !== undefined ? responsive : fullWidthResponsive;
-  const pushed = useRef(false);
+  const insId = `adsense-${slot}-${Math.random().toString(36).slice(2, 7)}`;
 
   useEffect(() => {
-    if (pushed.current) return;
-    pushed.current = true;
+    const el = document.getElementById(insId);
+    if (!el) return;
+    // Only push if this specific ins hasn't been pushed yet
+    if (el.getAttribute('data-ad-status') === 'filled' ||
+        el.getAttribute('data-ad-status') === 'unfilled') return;
     try {
-      ((window as unknown as { adsbygoogle: unknown[] }).adsbygoogle =
-        (window as unknown as { adsbygoogle: unknown[] }).adsbygoogle || []).push({});
-    } catch (_e) {}
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.adsbygoogle.push({});
+    } catch (_e) {
+      // adsbygoogle not loaded yet — Auto Ads script will handle it
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <ins
+      id={insId}
       className={`adsbygoogle ${className}`}
       style={{ display: 'block', ...style }}
       data-ad-client={PUB_ID}
