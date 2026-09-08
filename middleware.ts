@@ -138,7 +138,9 @@ const SEO_REDIRECT_MAP: Record<string, string> = {
   'pdf-splitter': 'split-pdf',
 };
 
-// 301 Redirect Map for removed tools (Phase 1: 39 tools consolidated)
+  // 301 Redirect Map for removed tools (Phase 1: 39 tools consolidated)
+  // NOTE: Only add tools here that do NOT have a page.tsx file
+  // Adding a tool that has page.tsx causes "Redirect Error" in Google Search Console
 const REDIRECT_MAP: Record<string, string> = {
   'countdown-timer-online': 'countdown-timer',
   'qr-code-generator': 'qr-code-generator-free',
@@ -148,34 +150,34 @@ const REDIRECT_MAP: Record<string, string> = {
   'pdf-to-image': 'pdf-to-jpg',
   'mp3-cutter-trimmer-online': 'audio-trimmer',
   'csv-to-json-converter-online': 'csv-to-json-converter',
-  'csv-excel-converter': 'csv-to-json-converter',
+  // 'csv-excel-converter': removed — page.tsx exists, was causing GSC redirect error
   'text-summarizer-pro': 'ai-summarizer',
   'summary-generator': 'ai-summarizer',
   'video-to-mp3-advanced': 'video-to-mp3',
   'video-to-mp3-converter': 'video-to-mp3',
   'plagiarism-detector-pro': 'plagiarism-checker',
-  'number-base-converter': 'unit-converter',
-  'random-team-generator': 'random-name-generator-free',
-  'random-string-generator': 'password-generator',
-  'epoch-converter': 'unix-timestamp-converter',
-  'audio-fade-effects': 'audio-effects',
+  // 'number-base-converter': removed — page.tsx exists
+  // 'random-team-generator': removed — page.tsx exists
+  // 'random-string-generator': removed — page.tsx exists
+  // 'epoch-converter': removed — page.tsx exists
+  // 'audio-fade-effects': removed — page.tsx exists
   'ip-whois-lookup-advanced': 'ip-whois-lookup',
-  'random-address-generator': 'random-name-generator-free',
-  'random-color-generator-palette': 'random-color-generator',
-  'file-metadata-extractor': 'file-hash-checker',
-  'h1-tag-analyzer': 'meta-tag-analyzer',
-  'internal-link-analyzer': 'link-extractor',
-  'canonical-url-checker': 'url-status-batch-checker',
+  // 'random-address-generator': removed — page.tsx exists
+  // 'random-color-generator-palette': removed — page.tsx exists
+  // 'file-metadata-extractor': removed — page.tsx exists
+  // 'h1-tag-analyzer': removed — page.tsx exists
+  // 'internal-link-analyzer': removed — page.tsx exists
+  // 'canonical-url-checker': removed — page.tsx exists
   'robots-txt-generator': '/category/seo-tools',
-  'schema-validator': 'json-formatter',
-  'graphql-tester': 'json-formatter',
-  'jwt-decoder': 'base64-encoder',
-  'schema-generator': 'meta-tag-analyzer',
+  // 'schema-validator': removed — page.tsx exists
+  // 'graphql-tester': removed — page.tsx exists
+  // 'jwt-decoder': removed — page.tsx exists
+  // 'schema-generator': removed — page.tsx exists
   'generate-sitemap-online': '/category/seo-tools',
   'favicon-generator': 'image-resizer',
   'image-color-extractor': 'color-palette-extractor',
-  'ai-image-generator': 'ai-art-generator',
-  'ai-photo-enhancer': 'ai-image-upscaler',
+  // 'ai-image-generator': removed — page.tsx exists
+  // 'ai-photo-enhancer': removed — page.tsx exists
   'grammar-checker-pro': 'grammar-checker',
   'crop-pdf-pages-online-free': 'pdf-page-remover',
   'ai-cold-email-writer-free': 'ai-email-writer',

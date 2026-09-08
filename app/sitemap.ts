@@ -7,24 +7,40 @@ import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 const SITE = 'https://www.quicktoolify.com'
 
 // Tools that are redirected by middleware — exclude from sitemap
-// (having these in sitemap causes "redirect" errors in GSC)
+// IMPORTANT: Only include slugs that do NOT have a page.tsx
+// If page.tsx exists, the tool should be in sitemap (not here)
 const REDIRECTED_TOOLS = new Set([
   'pdf-to-image', 'favicon-generator', 'image-color-extractor',
-  'ai-image-generator', 'ai-photo-enhancer', 'robots-txt-generator',
+  // 'ai-image-generator' — has page.tsx, removed from redirect
+  // 'ai-photo-enhancer' — has page.tsx, removed from redirect
+  'robots-txt-generator',
   'generate-sitemap-online', 'h1-tag-analyzer', 'internal-link-analyzer',
   'qr-code-generator', 'mp3-cutter-trimmer-online', 'random-name-picker',
   'pdf-to-word-converter', 'pdf-to-excel-converter', 'video-to-mp3-converter',
   'video-to-mp3-advanced', 'grammar-checker-pro', 'plagiarism-detector-pro',
   'text-summarizer-pro', 'summary-generator', 'countdown-timer-online',
-  'number-base-converter', 'random-team-generator', 'random-string-generator',
-  'epoch-converter', 'audio-fade-effects', 'ip-whois-lookup-advanced',
-  'random-address-generator', 'random-color-generator-palette',
-  'file-metadata-extractor', 'canonical-url-checker', 'link-extractor',
-  'schema-validator', 'graphql-tester', 'jwt-decoder', 'schema-generator',
-  'ai-cold-email-writer-free', 'convert-heic-to-jpg-online-free',
+  // 'number-base-converter' — has page.tsx
+  // 'random-team-generator' — has page.tsx
+  // 'random-string-generator' — has page.tsx
+  // 'epoch-converter' — has page.tsx
+  // 'audio-fade-effects' — has page.tsx
+  'ip-whois-lookup-advanced',
+  // 'random-address-generator' — has page.tsx
+  // 'random-color-generator-palette' — has page.tsx
+  // 'file-metadata-extractor' — has page.tsx
+  // 'canonical-url-checker' — has page.tsx
+  // 'link-extractor' — has page.tsx
+  // 'schema-validator' — has page.tsx
+  // 'graphql-tester' — has page.tsx
+  // 'jwt-decoder' — has page.tsx
+  // 'schema-generator' — has page.tsx
+  'ai-cold-email-writer-free',
+  'convert-heic-to-jpg-online-free',
   'css-validator', 'check-youtube-monetization-eligibility',
   'change-audio-speed-online-free', 'png-to-svg-converter',
-  'crop-pdf-pages-online-free', 'ai-art-generator',
+  'crop-pdf-pages-online-free',
+  // 'ai-art-generator' — has page.tsx
+  // 'csv-excel-converter' — has page.tsx
 ])
 
 // High-priority tools — most searched, highest traffic potential
