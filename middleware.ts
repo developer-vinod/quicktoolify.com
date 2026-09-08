@@ -491,31 +491,62 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // ── Tier 3 Country Ad-Quality Filter ─────────────────────────────────────
-  // Block Tier 3 countries from ad-heavy pages to protect CPM.
+  // ── CPM Quality Filter ────────────────────────────────────────────────────
+  // Blocks countries where AdSense CPM < $0.15 OR confirmed bot traffic.
+  //
+  // KEPT (real users, even if low CPM):
+  //   IN (India $0.40), PK (Pakistan $0.25), BD (Bangladesh $0.20),
+  //   PH (Philippines $0.50), ID (Indonesia $0.45), MY (Malaysia $0.60),
+  //   NG (Nigeria), EG (Egypt), ZA (South Africa $0.45)
+  //
+  // BLOCKED: Bot farms + near-zero CPM + Google Ads not served
+  //
+  // Enable/disable via BLOCK_TIER3_ADS=true in Vercel env vars
   if (process.env.BLOCK_TIER3_ADS === 'true') {
     const isAdPage = pathname === '/' ||
       pathname.startsWith('/tools/') ||
       pathname.startsWith('/category/')
 
     if (isAdPage) {
-      const country =
+      const country = (
         (request as any).geo?.country ||
         request.headers.get('x-vercel-ip-country') ||
         request.headers.get('cf-ipcountry') ||
         ''
+      ).toUpperCase()
 
-      const TIER3_COUNTRIES = new Set([
-        'BD','MM','KH','LA','NP','AF','SD','YE','SO','ER',
-        'TD','ML','NE','BF','GW','SL','LR','MZ','MG','MW',
-        'ZW','ZM','UG','BI','RW','TZ','ET','SS','CF','CG',
-        'AO','GN','KM','DJ','MR','TG','BJ','GM','CV',
-        'SG', // Singapore — 103 bot views, $0.00 earning, destroying CPM
-        'VN', // Vietnam — 56 views, $0.00 earning
-        'CN', // China — 9 views, $0.00 earning
+      const LOW_CPM_BLOCKED = new Set([
+        // ── Confirmed bot/zero-value on quicktoolify (from AdSense reports) ──
+        'SG', // Singapore — 103 views, $0.00, datacenter/hosting bots
+        'VN', // Vietnam   — 56 views,  $0.00, bot traffic
+        'CN', // China     — Google Ads blocked by GFW = always $0
+
+        // ── Sanctioned countries — Google never serves ads here ──
+        'CU', 'KP', 'IR', 'SY',
+
+        // ── Africa: ultra-low CPM < $0.08, no advertiser ecosystem ──
+        'KE', 'GH', 'TZ', 'UG', 'ET', 'SD', 'SS', 'SO', 'ER',
+        'CD', 'CG', 'CF', 'TD', 'ML', 'NE', 'BF', 'MR',
+        'GN', 'GW', 'SL', 'LR', 'CI', 'TG', 'BJ', 'GM', 'CV',
+        'MZ', 'MW', 'ZW', 'ZM', 'AO', 'BI', 'RW', 'MG', 'KM',
+        'DJ', 'ST', 'LS', 'SZ', 'MR',
+
+        // ── Asia: bot-heavy + near-zero CPM ──
+        'MM', // Myanmar
+        'KH', // Cambodia
+        'LA', // Laos
+        'NP', // Nepal
+        'MN', // Mongolia
+        'TL', // Timor-Leste
+
+        // ── Central Asia: near-zero advertiser spend ──
+        'AF', 'TJ', 'TM', 'KG', 'UZ',
+
+        // ── Middle East: low/no advertiser spend for tools niche ──
+        'YE', 'IQ', 'LY',
       ])
 
-      if (country && TIER3_COUNTRIES.has(country.toUpperCase())) {
+      if (country && LOW_CPM_BLOCKED.has(country)) {
         const res = NextResponse.next()
         res.headers.set('X-Low-Value-Traffic', '1')
         return res
