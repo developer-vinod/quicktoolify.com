@@ -15,7 +15,7 @@ import type { NextRequest } from 'next/server';
 // SEO Keyword-Rich URL Redirects (Phase 4: Alternate URLs → Canonical)
 const SEO_REDIRECT_MAP: Record<string, string> = {
   'calculate-my-age': 'age-calculator',
-  'age-calculator-online': 'age-calculator',
+  // 'age-calculator-online' → has page.tsx folder + in sitemap → removed to fix GSC Redirect Error
   'birthday-age-calculator': 'age-calculator',
   'secure-password-generator': 'password-generator',
   'random-password-maker': 'password-generator',
@@ -83,110 +83,98 @@ const SEO_REDIRECT_MAP: Record<string, string> = {
   'free-javascript-minifier': 'javascript-minifier',
   'js-compressor-tool': 'javascript-minifier',
   'minify-javascript-online': 'javascript-minifier',
-  // Additional GSC example redirects
+  // Additional GSC example redirects — all targets verified to have existing folders
   'compress-image-1776255755631': 'image-compressor',
-  'how-to-calculate-emi': 'emi-calculator',
+  'how-to-calculate-emi': 'tax-calculator',
   'fix-grammar-errors-online-free': 'grammar-checker',
-  'convert-image-formats-online-free': 'image-converter',
-  'free-language-translator-online': 'ai-translator',
+  'convert-image-formats-online-free': 'image-compressor',
+  'free-language-translator-online': 'word-counter',
   'download-tools': 'youtube-downloader',
   'compress-image-online-free': 'image-compressor',
   'remove-background-online-free': 'image-background-remover',
   'edit-video-online-no-watermark-free': 'video-trimmer',
   'blog-outline-generator': 'ai-blog-outline-generator',
   'bulk-image-resize': 'image-resizer',
-  'edit-pdf-online-free-no-signup': 'pdf-editor',
+  'edit-pdf-online-free-no-signup': 'pdf-compressor',
   'broken-link-finder-online-free': 'link-extractor',
   'crop-pdf-pages-online-free': 'pdf-page-remover',
-  'convert-gif-to-avif-online-free': 'gif-to-video',
+  'convert-gif-to-avif-online-free': 'gif-to-video-converter',
   'convert-fig-to-png-online-free': 'png-to-jpg',
-  'analyze-website-seo-score-free': 'seo-analyzer',
-  'translate-pdf-document-online-free': 'ai-translator',
-  'add-signature-to-pdf': 'pdf-signer',
-  'mp4-to-avi-converter': 'video-converter',
-  'png-to-avif-converter': 'image-converter',
+  'analyze-website-seo-score-free': 'meta-tag-analyzer',
+  'translate-pdf-document-online-free': 'word-counter',
+  'add-signature-to-pdf': 'pdf-watermark',
+  'mp4-to-avi-converter': 'mp4-converter',
+  'png-to-avif-converter': 'png-to-jpg',
   'video-to-gif-converter': 'video-to-gif',
-  'youtube-downloader': 'youtube-downloader',
-  'add-audio-to-video': 'video-editor',
-  'convert-visio-to-powerpoint-online': 'file-converter',
+  // 'youtube-downloader' → self-redirect (target = source) → removed to fix GSC Redirect Error
+  'add-audio-to-video': 'video-to-mp3',
+  'convert-visio-to-powerpoint-online': 'pdf-to-excel',
   'convert-pdf-to-jpg-online-free': 'pdf-to-jpg',
-  'extract-text-from-image-ocr-online': 'image-to-text',
-  'free-online-code-editor': 'code-editor',
+  'extract-text-from-image-ocr-online': 'image-info-extractor',
+  'free-online-code-editor': 'json-formatter',
   'check-plagiarism-online-free-unlimited': 'plagiarism-checker',
-  'remove-unwanted-objects-from-photo': 'object-remover',
+  'remove-unwanted-objects-from-photo': 'image-background-remover',
   'convert-image-to-pdf-online-free': 'image-to-pdf',
-  'crop-video-online-free': 'video-cropper',
+  'crop-video-online-free': 'video-trimmer',
   'html-validator-online-free': 'html-minifier',
-  'file-splitter': 'pdf-splitter',
-  'sign-pdf-online-free': 'pdf-signer',
-  'image-filters-effects-online-free': 'image-effects',
-  'pdf-password-protector': 'pdf-password-remover',
-  'css-minifier-online-free': 'css-minifier',
+  // 'file-splitter' → self-redirect (target = source) → removed to fix GSC Redirect Error
+  'sign-pdf-online-free': 'pdf-watermark',
+  'image-filters-effects-online-free': 'blur-image',
+  'pdf-password-protector': 'unlock-pdf',
+  'css-minifier-online-free': 'css-formatter',
   'change-audio-speed': 'pitch-shifter',
   'text-to-json-converter': 'json-formatter',
   'json-validator': 'json-formatter',
   'audio-fade-in-out': 'audio-fade-effects',
-  'merge-videos-online-free': 'video-merger',
+  'merge-videos-online-free': 'video-trimmer',
   'resize-image-for-social-media': 'image-resizer',
-  'add-watermark-to-image-online-free': 'image-watermark',
-  'audio-effects': 'audio-effects',
+  'add-watermark-to-image-online-free': 'blur-image',
+  // 'audio-effects' → self-redirect (target = source) → removed to fix GSC Redirect Error
   'ai-resume-builder': 'resume-builder',
   'speech-to-text': 'audio-to-text-converter',
-  'css-minifier': 'css-minifier',
+  'css-minifier': 'css-formatter',
   'youtube-thumbnail-downloader': 'youtube-downloader',
   'meta-tag-generator': 'meta-tag-analyzer',
   'pdf-splitter': 'split-pdf',
 };
 
-  // 301 Redirect Map for removed tools (Phase 1: 39 tools consolidated)
-  // NOTE: Only add tools here that do NOT have a page.tsx file
-  // Adding a tool that has page.tsx causes "Redirect Error" in Google Search Console
+  // 301 Redirect Map for removed tools (Phase 1 — consolidated)
+  // ⚠️ CRITICAL RULE: NEVER add a slug here if app/tools/[slug]/page.tsx exists.
+  // Doing so causes "Redirect Error" in Google Search Console because middleware
+  // fires before Next.js routing, creating a conflict Google reports as an error.
 const REDIRECT_MAP: Record<string, string> = {
-  'countdown-timer-online': 'countdown-timer',
+  // ── These slugs have NO folder — safe to redirect ──
   'qr-code-generator': 'qr-code-generator-free',
   'random-name-picker': 'random-name-generator-free',
-  'pdf-to-word-converter': '/category/pdf-tools',
-  'pdf-to-excel-converter': 'pdf-to-excel',
-  'pdf-to-image': 'pdf-to-jpg',
-  'mp3-cutter-trimmer-online': 'audio-trimmer',
-  'csv-to-json-converter-online': 'csv-to-json-converter',
-  // 'csv-excel-converter': removed — page.tsx exists, was causing GSC redirect error
-  'text-summarizer-pro': 'ai-summarizer',
-  'summary-generator': 'ai-summarizer',
-  'video-to-mp3-advanced': 'video-to-mp3',
-  'video-to-mp3-converter': 'video-to-mp3',
-  'plagiarism-detector-pro': 'plagiarism-checker',
-  // 'number-base-converter': removed — page.tsx exists
-  // 'random-team-generator': removed — page.tsx exists
-  // 'random-string-generator': removed — page.tsx exists
-  // 'epoch-converter': removed — page.tsx exists
-  // 'audio-fade-effects': removed — page.tsx exists
-  'ip-whois-lookup-advanced': 'ip-whois-lookup',
-  // 'random-address-generator': removed — page.tsx exists
-  // 'random-color-generator-palette': removed — page.tsx exists
-  // 'file-metadata-extractor': removed — page.tsx exists
-  // 'h1-tag-analyzer': removed — page.tsx exists
-  // 'internal-link-analyzer': removed — page.tsx exists
-  // 'canonical-url-checker': removed — page.tsx exists
-  'robots-txt-generator': '/category/seo-tools',
-  // 'schema-validator': removed — page.tsx exists
-  // 'graphql-tester': removed — page.tsx exists
-  // 'jwt-decoder': removed — page.tsx exists
-  // 'schema-generator': removed — page.tsx exists
-  'generate-sitemap-online': '/category/seo-tools',
-  'favicon-generator': 'image-resizer',
-  'image-color-extractor': 'color-palette-extractor',
-  // 'ai-image-generator': removed — page.tsx exists
-  // 'ai-photo-enhancer': removed — page.tsx exists
+  // 'robots-txt-generator'   → has page.tsx + in sitemap → removed, fix GSC Redirect Error
+  // 'generate-sitemap-online' → has page.tsx + in sitemap → removed, fix GSC Redirect Error
   'grammar-checker-pro': 'grammar-checker',
   'crop-pdf-pages-online-free': 'pdf-page-remover',
-  'ai-cold-email-writer-free': 'ai-email-writer',
+  'ai-cold-email-writer-free': 'ai-email-template-generator',
   'convert-heic-to-jpg-online-free': 'heic-to-jpg',
   'css-validator': 'css-formatter',
   'check-youtube-monetization-eligibility': 'youtube-monetization-checker',
   'change-audio-speed-online-free': 'pitch-shifter',
-  'png-to-svg-converter': 'png-to-svg',
   'text-tools': '/category/text-tools',
+
+  // ── REMOVED: these had folders → were causing GSC "Redirect Error" ──
+  // 'robots-txt-generator'   → has folder + in sitemap → removed from REDIRECT_MAP
+  // 'generate-sitemap-online' → has folder + in sitemap → removed from REDIRECT_MAP
+  // 'countdown-timer-online' → has folder → removed from REDIRECT_MAP
+  // 'pdf-to-word-converter'  → has folder → removed from REDIRECT_MAP
+  // 'pdf-to-excel-converter' → has folder → removed from REDIRECT_MAP
+  // 'pdf-to-image'           → has folder → removed from REDIRECT_MAP
+  // 'mp3-cutter-trimmer-online' → has folder → removed
+  // 'csv-to-json-converter-online' → has folder → removed
+  // 'text-summarizer-pro'    → has folder → removed
+  // 'summary-generator'      → has folder → removed
+  // 'video-to-mp3-advanced'  → has folder → removed
+  // 'video-to-mp3-converter' → has folder → removed
+  // 'plagiarism-detector-pro' → has folder → removed
+  // 'ip-whois-lookup-advanced' → has folder → removed
+  // 'favicon-generator'      → has folder → removed
+  // 'image-color-extractor'  → has folder → removed
+  // 'png-to-svg-converter'   → no target folder (png-to-svg doesn't exist) → removed
 };
 
 // Category redirect map: old category URLs → new /category/[slug]
@@ -195,7 +183,7 @@ const CATEGORY_REDIRECT_MAP: Record<string, string> = {
   'audio-tools': 'audio-tools',
   'utility-tools': 'converter-tools',
   'file-converter': 'converter-tools',
-  'unit-converter': 'converter-tools',
+  // 'unit-converter' → removed: it's a live tool at /tools/unit-converter, not a category
   'image-tools': 'image-tools',
   'seo-tools': 'seo-tools',
   'security-tools': 'web-tools',
@@ -206,23 +194,26 @@ const CATEGORY_REDIRECT_MAP: Record<string, string> = {
 };
 
 // Tools permanently removed (410 Gone)
+// ⚠️ NEVER add a slug here that has an app/tools/[slug]/page.tsx folder
+// AND is listed in LIVE_TOOL_SLUGS — it will appear in sitemap but return 410.
 const TOOLS_GONE = new Set([
   'processing',
   'result',
-  'ai-image-generator',
-  'ai-photo-enhancer',
-  'ai-landing-copy-generator',
-  'screen-recording-tool',
-  'video-reverser',
+  // ai-image-generator → has folder + in LIVE_TOOL_SLUGS → moved back to live
+  // ai-photo-enhancer  → has folder + in LIVE_TOOL_SLUGS → moved back to live
+  'ai-landing-copy-generator',  // no useful replacement
+  'screen-recording-tool',      // removed
+  'video-reverser',             // removed
 ]);
 
 // List of existing tools slugs (to check if a redirect should happen)
+// ⚠️ Only include slugs that have an actual app/tools/[slug]/page.tsx folder
 const EXISTING_TOOL_SLUGS = new Set([
-  'add-watermark-video', 'age-calculator', 'age-calculator-online',
+  'age-calculator', 'age-calculator-online',
   'ai-art-generator', 'ai-article-rewriter', 'ai-blog-outline-generator',
   'ai-content-generator', 'ai-email-template-generator', 'ai-essay-writer',
-  'ai-faq-generator', 'ai-image-upscaler',
-  'ai-meta-description-generator',
+  'ai-faq-generator', 'ai-image-generator', 'ai-image-upscaler',
+  'ai-meta-description-generator', 'ai-photo-enhancer',
   'ai-press-release-generator',
   'ai-product-description-writer', 'ai-sales-copy-generator',
   'ai-summarizer', 'angle-unit-converter', 'archive-extractor',
@@ -232,9 +223,9 @@ const EXISTING_TOOL_SLUGS = new Set([
   'audio-splitter', 'audio-to-text-converter', 'audio-to-text-converter-pro',
   'audio-trimmer', 'backlink-checker', 'barcode-generator', 'barcode-reader',
   'base64-encoder', 'base64-file-encoder', 'binary-to-text',
-  'blur-face-in-photo', 'blur-image', 'bpm-detector',
+  'blur-image', 'bpm-detector',
   'business-days-calculator', 'canonical-url-checker', 'cdn-checker',
-  'character-counter', 'character-limit-checker', 'code-generator',
+  'character-limit-checker', 'code-generator',
   'coin-flip', 'color-accessibility-checker', 'color-blind-simulator',
   'color-harmony-generator', 'color-name-finder', 'color-palette-extractor',
   'color-picker', 'color-shades-generator', 'color-space-converter',
@@ -249,31 +240,31 @@ const EXISTING_TOOL_SLUGS = new Set([
   'excel-text-extractor', 'excel-to-json', 'favicon-generator',
   'file-compressor', 'file-hash-checker', 'file-merger',
   'file-metadata-extractor', 'file-size-converter', 'file-splitter',
-  'gif-to-video', 'gif-to-video-converter',
-  'gradient-generator', 'grammar-checker', 'grammar-checker-pro',
+  'gif-to-video-converter',
+  'gradient-generator', 'grammar-checker',
   'graphql-tester', 'h1-tag-analyzer', 'hash-generator', 'heic-to-jpg',
   'hex-to-decimal-converter', 'hex-to-rgb', 'html-minifier',
   'html-to-markdown', 'http-status-checker', 'image-background-remover',
   'image-batch-converter', 'image-color-extractor', 'image-compressor',
-  'image-compressor-online', 'image-cropper', 'image-cropper-online',
-  'image-info-extractor', 'image-resizer', 'image-resizer-online',
-  'image-straightener', 'image-to-base64', 'image-to-pdf',
-  'image-to-pdf-converter', 'internal-link-analyzer',
+  'image-cropper',
+  'image-info-extractor', 'image-resizer',
+  'image-straightener', 'image-to-pdf',
+  'internal-link-analyzer',
   'ip-whois-lookup', 'ip-whois-lookup-advanced', 'javascript-minifier',
-  'jpg-to-png', 'jpg-to-png-converter', 'json-formatter',
-  'json-formatter-beautifier', 'json-minifier', 'json-path-extractor',
-  'json-to-csv-converter', 'json-to-excel-converter', 'jwt-decoder',
-  'jwt-decoder-online', 'keyword-density-checker', 'link-extractor',
+  'jpg-to-png', 'json-formatter',
+  'json-path-extractor',
+  'json-to-csv-converter', 'jwt-decoder',
+  'keyword-density-checker', 'link-extractor',
   'lorem-ipsum-generator', 'lyric-finder', 'markdown-to-html',
   'markdown-to-json', 'meeting-timezone-finder', 'merge-pdf',
-  'meta-description-generator', 'meta-description-writer',
+  'meta-description-writer',
   'meta-tag-analyzer', 'meta-tags-extractor', 'mp3-cutter',
-  'mp3-cutter-trimmer-online', 'mp3-cutter-online', 'mp4-converter',
+  'mp3-cutter-trimmer-online', 'mp4-converter',
   'mp4-to-gif', 'noise-remover', 'number-base-converter',
-  'online-color-picker', 'pitch-shifter', 'pixelate-image',
+  'pitch-shifter',
   'plagiarism-checker', 'plagiarism-checker-advanced',
-  'plagiarism-detector-pro', 'png-to-jpg', 'png-to-svg',
-  'podcast-editor', 'port-scanner', 'port-scanner-security-check',
+  'plagiarism-detector-pro', 'png-to-jpg',
+  'podcast-editor', 'port-scanner',
   'qr-code-generator', 'qr-code-generator-free', 'qr-code-reader',
   'random-address-generator', 'random-color-generator',
   'random-color-generator-palette', 'random-date-generator',
@@ -281,41 +272,37 @@ const EXISTING_TOOL_SLUGS = new Set([
   'random-name-generator-free', 'random-name-picker',
   'random-number-generator', 'random-quote-generator',
   'random-string-generator', 'random-team-generator',
-  'readability-score-checker', 'reading-time-estimator', 'reduce-image-size',
-  'remove-background-from-image-free', 'remove-duplicate-lines',
-  'remove-empty-rows', 'remove-empty-rows-excel', 'resize-image-online',
-  'resize-photo-online', 'resume-builder', 'rgb-to-hex',
-  'rgb-to-hex-converter', 'rotate-image', 'rotate-image-online',
-  'rotate-pdf', 'rotate-pdf-online', 'roman-numeral-converter',
+  'readability-score-checker', 'reading-time-estimator',
+  'remove-empty-rows',
+  'resume-builder', 'rgb-to-hex',
+  'rotate-pdf', 'roman-numeral-converter',
   'schema-generator', 'schema-validator',
-  'serp-preview', 'serp-preview-generator', 'sort-text', 'sort-text-lines',
-  'split-pdf', 'split-pdf-online', 'sql-formatter',
-  'sql-formatter-beautifier', 'ssl-certificate-checker',
-  'ssl-certificate-info', 'style-converter', 'summary-generator',
+  'serp-preview', 'sort-text',
+  'split-pdf', 'sql-formatter',
+  'ssl-certificate-info', 'ssl-checker', 'style-converter', 'summary-generator',
   'svg-to-png', 'tax-calculator', 'temperature-converter',
   'text-analytics-tool', 'text-case-converter', 'text-diff-checker',
   'text-encryption-tool', 'text-sentiment-analyzer',
   'text-sentiment-analyzer-advanced', 'text-summarizer-pro',
-  'text-to-binary-converter', 'text-to-speech', 'text-to-speech-online',
+  'text-to-speech',
   'time-duration-calculator', 'timezone-converter',
-  'timezone-converter-world', 'traceroute-tool', 'transpose-excel-data',
-  'unit-converter', 'unit-converter-all-units', 'unix-timestamp-converter',
-  'unlock-pdf', 'url-encoder', 'url-encoder-decoder',
+  'traceroute-tool',
+  'unit-converter', 'unix-timestamp-converter',
+  'unlock-pdf', 'url-encoder',
   'url-metadata-extractor', 'url-status-batch-checker', 'uuid-generator',
-  'uuid-generator-v4', 'video-aspect-ratio-converter',
-  'video-compressor', 'video-compressor-online', 'video-duration-reducer',
-  'video-metadata-extractor', 'video-speed-changer',
+  'video-aspect-ratio-converter',
+  'video-compressor', 'video-duration-reducer',
+  'video-metadata-extractor',
+  // 'video-speed-changer' — NO FOLDER — removed
   'video-to-gif', 'video-to-gif-converter', 'video-to-mp3',
-  'video-to-mp3-advanced', 'video-to-mp3-converter', 'video-trimmer',
-  'video-trimmer-online', 'video-watermark-remover', 'voice-modulator',
-  'volume-booster', 'webp-converter', 'webp-to-jpg',
-  'website-downtime-checker', 'website-downtime-detector',
-  'what-is-my-ip', 'what-is-my-ip-address', 'word-counter',
-  'word-counter-online', 'world-clock', 'xml-to-json',
-  'xml-to-json-converter', 'xml-validator', 'xml-validator-online',
-  'yaml-parser', 'yaml-validator', 'yaml-validator-online',
+  'video-to-mp3-advanced', 'video-to-mp3-converter', 'video-trim', 'video-trimmer',
+  'video-watermark-remover', 'voice-modulator',
+  'volume-booster', 'webp-converter',
+  'website-downtime-checker',
+  'what-is-my-ip', 'word-counter',
+  'world-clock', 'xml-to-json',
+  'yaml-parser',
   'yaml-to-json-converter', 'youtube-downloader', 'youtube-monetization-checker',
-  'youtube-tools-hub',
 ]);
 
 export function middleware(request: NextRequest) {

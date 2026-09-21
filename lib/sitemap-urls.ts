@@ -259,8 +259,8 @@ export const LIVE_TOOL_SLUGS: string[] = [
   'video-trim',
   'robots-txt-generator',
   'generate-sitemap-online',
-  'screen-recording-tool',
-  'video-reverser',
+  // 'screen-recording-tool' → in TOOLS_GONE (410) → removed from sitemap
+  // 'video-reverser'        → in TOOLS_GONE (410) → removed from sitemap
 
   // ── Utility / Misc ───────────────────────────────────────────────────────
   'resume-builder',
