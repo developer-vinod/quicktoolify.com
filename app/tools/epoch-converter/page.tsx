@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Epoch Converter — Unix Timestamp to Date Free Online',
     description: 'Convert Unix epoch timestamps to human-readable dates instantly. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Epoch Converter' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Epoch%20Converter&category=Date%20%26%20Time&color=%23f97316&emoji=%F0%9F%95%90', width: 1200, height: 630, alt: 'Epoch Converter — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Epoch Converter — Free Online', description: 'Convert Unix timestamps to dates instantly. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Epoch Converter — Free Online', description: 'Convert Unix timestamps to dates instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Epoch%20Converter&category=Date%20%26%20Time&color=%23f97316&emoji=%F0%9F%95%90'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

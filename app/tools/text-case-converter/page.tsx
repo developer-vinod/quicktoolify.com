@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: 'Text Case Converter - Free Online | QuickToolify',
     description: '✅ Convert to uppercase, lowercase, title case, camelCase, snake_case & 8 more formats. Free, no signup.',
     url: TOOL_URL, siteName: 'QuickToolify', type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Text Case Converter - Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Text%20Case%20Converter&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F', width: 1200, height: 630, alt: 'Text Case Converter — Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'Text Case Converter Free | QuickToolify', description: '✅ Convert text case instantly   –   12 formats. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -79,9 +79,23 @@ const relatedTools = [
   { name: 'URL Encoder/Decoder', slug: 'url-encoder', description: 'Encode and decode URL strings.', icon: '🔗', iconBg: '#fee2e2', iconColor: '#ef4444' },
 ];
 
+
+const _howToSchema_text_case_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Text Case Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Text Case Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/text-case-converter' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Text Case Converter requires.", url: 'https://www.quicktoolify.com/tools/text-case-converter' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/text-case-converter' }
+  ],
+};
+
 export default function TextCaseConverterPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />

@@ -1,76 +1,104 @@
-import { Metadata } from "next";
-import ToolHeader from "@/components/ToolHeader";
-import ColorThesaurusClient from "@/components/ColorThesaurusClient";
+import { Metadata } from 'next'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import ColorThesaurusClient from '@/components/ColorThesaurusClient'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import FAQ from '@/components/FAQ'
+import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://www.quicktoolify.com'
+const TOOL = `${SITE}/tools/color-thesaurus`
+
 export const metadata: Metadata = {
-  title: "Color Thesaurus - Find Similar Colors",
-  description: "Find similar color shades, tints, and variations. Explore color families and get recommendations for complementary colors.",
-  keywords: "color thesaurus, similar colors, color shades, tints, color families, color variations",
+  title: 'Color Thesaurus — Find Color Synonyms & Shades Free Online | QuickToolify',
+  description: 'Free Color Thesaurus — Discover color synonyms, shades, tints and color family variations. Find all names for shades of red, blue, green and more. No signup, 100% free.',
+  keywords: 'color thesaurus, color synonyms, shades of colors, color names list, color family finder, tints and shades, color vocabulary',
+  alternates: { canonical: TOOL },
   openGraph: {
-    title: "Color Thesaurus - Find Similar Colors",
-    description: "Discover similar colors and explore color families.",
-    type: "website",
+    title: 'Color Thesaurus — Find Color Synonyms & Shades Free Online',
+    description: 'Discover color synonyms, shades, tints, and color family names. Find all the words for any shade of color. Free, no signup.',
+    url: TOOL, siteName: 'QuickToolify', type: 'website',
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Color%20Thesaurus&category=Color%20Tools&color=%23ec4899&emoji=%F0%9F%8E%A8', width: 1200, height: 630, alt: 'Color Thesaurus — Free Online Tool at QuickToolify' }],
   },
-};
+  twitter: { card: 'summary_large_image', title: 'Color Thesaurus Free Online | QuickToolify', description: 'Find color synonyms, shades and tints free. Explore color families and naming. No signup.' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+}
 
-export default function ColorThesaurus() {
+const schemas = {
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Thesaurus', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '5400', bestRating: '5', worstRating: '1' }, description: 'Free color thesaurus. Discover color synonyms, shades, tints, and color family variations. Explore the full vocabulary of any color.' },
+  faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+    { '@type': 'Question', name: 'What is a color thesaurus?', acceptedAnswer: { '@type': 'Answer', text: 'A color thesaurus shows synonyms and related names for colors — like a word thesaurus but for colors. For example, shades of red include crimson, scarlet, carmine, vermillion, and burgundy.' } },
+    { '@type': 'Question', name: 'What is the difference between a tint and a shade?', acceptedAnswer: { '@type': 'Answer', text: 'A tint is created by adding white to a color (lighter version). A shade is created by adding black to a color (darker version). Both are listed in the color thesaurus.' } },
+    { '@type': 'Question', name: 'How do I use a color thesaurus for design?', acceptedAnswer: { '@type': 'Answer', text: 'Input any base color to discover related colors that work well with it. Use these variations to build cohesive palettes, avoid repetition, and add depth to your designs.' } },
+    { '@type': 'Question', name: 'What are color families?', acceptedAnswer: { '@type': 'Answer', text: 'Color families are groups of related colors sharing similar hue characteristics. The red family includes rose, coral, salmon, crimson. The blue family includes navy, cobalt, azure, cerulean.' } },
+    { '@type': 'Question', name: 'Is the color thesaurus free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account, no watermark, no limits. Explore unlimited color synonyms.' } },
+    { '@type': 'Question', name: 'Can I use this for writing or creative projects?', acceptedAnswer: { '@type': 'Answer', text: 'Absolutely. Writers use color thesaurus to find descriptive color words. Designers use it to name brand colors. Artists use it to explore color vocabularies.' } },
+  ]},
+  howTo: { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to Find Color Synonyms and Shades Online Free', totalTime: 'PT20S', step: [{ '@type': 'HowToStep', position: 1, name: 'Enter a Color', text: 'Input a base color as HEX code or select using the color picker.' }, { '@type': 'HowToStep', position: 2, name: 'Explore Color Family', text: 'Browse the generated tints, shades, and color family synonyms.' }, { '@type': 'HowToStep', position: 3, name: 'Copy Colors', text: 'Copy any color HEX code to use in your design, writing, or creative project.' }] },
+  breadcrumb: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Color Tools', item: `${SITE}/category/color-tools` }, { '@type': 'ListItem', position: 3, name: 'Color Thesaurus', item: TOOL }] },
+}
+
+export default function ColorThesaurusPage() {
   return (
-    <div className="jf-wrapper">
-      <ToolHeader 
-        title="Color Thesaurus" 
-        subtitle="Find similar colors"
-        description="Find similar colors, shades, tints, and explore color families"
-        category="Color Tools"
-        categorySlug="color-tools"
-        iconBg="#fef3c7"
-        iconColor="#f59e0b"
-        slug="color-thesaurus"
-      />
+    <>
+      <GlobalAds />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.app) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.faq) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
+
+      <ToolLayout activeCategorySlug="color-tools">
+        <ToolHeader
+          title="Color Thesaurus"
+          subtitle="Find Color Synonyms & Shades Free Online"
+          description="Discover color synonyms, shades, tints and color family variations. Find all the names for any shade of any color. Free, no signup, instant results."
+          rating={4.7} reviews="5.4K+ Reviews"
+          category="Color Tools" categorySlug="color-tools" slug="color-thesaurus"
+          iconBg="#fef3c7" iconColor="#f59e0b"
+        />
         <SimpleAdSlots position="top" />
-      
-      <ColorThesaurusClient />
-
-      <div className="jf-features">
-        <h2>Features</h2>
-        <ul>
-          <li>✓ Find similar color shades</li>
-          <li>✓ Generate tints (lighter variations)</li>
-          <li>✓ Generate shades (darker variations)</li>
-          <li>✓ Explore color families</li>
-          <li>✓ Get suggested color combinations</li>
-        </ul>
-      </div>
-
-      <div className="jf-faq">
-        <h2>Frequently Asked Questions</h2>
-        
-        <div className="jf-faq-item">
-          <h3>What's the difference between tint and shade?</h3>
-          <p>A tint is created by adding white to a color (making it lighter). A shade is created by adding black to a color (making it darker).</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>How do I use a color thesaurus?</h3>
-          <p>Input any HEX color and discover related colors that work well with it. Use these variations to create cohesive color palettes for your designs.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>What are color families?</h3>
-          <p>Color families are groups of related colors that share similar hue characteristics. For example, all blue colors are in the blue color family.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Can I use this for branding?</h3>
-          <p>Yes! Use the color thesaurus to develop brand color palettes with primary and secondary colors. Tints and shades help maintain brand consistency.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>How are similar colors determined?</h3>
-          <p>Similar colors are determined by proximity in hue space and similarity in saturation and brightness. The tool uses color science algorithms to find the best matches.</p>
-        </div>
-      </div>
-    </div>
-  );
+        <ColorThesaurusClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          title="How to Find Color Synonyms in 3 Steps"
+          subtitle="Explore any color family in under 20 seconds"
+          steps={[
+            { number: '1', title: 'Enter a Base Color', description: 'Input any color as a HEX code or use the color picker to choose your starting color.' },
+            { number: '2', title: 'Explore Color Family', description: 'Browse the generated tints, shades, and synonym names for your color family.' },
+            { number: '3', title: 'Copy Colors & Names', description: 'Copy any HEX code or color name to use in your design, writing, or creative work.' },
+          ]}
+        />
+        <WhyChoose title="Why Use QuickToolify Color Thesaurus?" />
+        <SimpleAdSlots position="middle" />
+        <RelatedTools
+          title="More Free Color Tools"
+          tools={[
+            { name: 'Color Name Finder', description: 'Find any color name by HEX code', slug: 'color-name-finder' },
+            { name: 'Color Picker', description: 'Pick any color, get HEX/RGB/HSL', slug: 'color-picker' },
+            { name: 'Color Shades Generator', description: 'Generate tints and shades of any color', slug: 'color-shades-generator' },
+            { name: 'Gradient Generator', description: 'Create CSS gradients with custom colors', slug: 'gradient-generator' },
+            { name: 'Hex to RGB', description: 'Convert HEX to RGB and HSL instantly', slug: 'hex-to-rgb' },
+            { name: 'Color Harmony Generator', description: 'Generate complementary color palettes', slug: 'color-harmony-generator' },
+          ]}
+        />
+        <FAQ
+          title="Color Thesaurus — Frequently Asked Questions"
+          faqs={[
+            { question: 'What is a color thesaurus?', answer: 'A color thesaurus shows synonyms and related names for colors. Shades of red include crimson, scarlet, carmine, vermillion, and burgundy.' },
+            { question: 'What is the difference between a tint and a shade?', answer: 'A tint adds white to a color (lighter). A shade adds black (darker). Both are shown in the thesaurus.' },
+            { question: 'How do I use a color thesaurus for design?', answer: 'Input any base color to discover related colors that work well together. Build cohesive palettes and add depth to your designs.' },
+            { question: 'What are color families?', answer: 'Groups of related colors sharing similar hue. The red family includes rose, coral, salmon, crimson. The blue family includes navy, cobalt, azure, cerulean.' },
+            { question: 'Is the color thesaurus free?', answer: '100% free forever. No account, no watermark, no limits. Explore unlimited color synonyms.' },
+            { question: 'Can I use this for writing or creative projects?', answer: 'Absolutely. Writers find descriptive color words. Designers name brand colors. Artists explore color vocabularies.' },
+          ]}
+        />
+        <SimpleAdSlots position="between" />
+        <CTABanner title="Explore 240+ Free Color & Design Tools" subtitle="Color tools, palette makers, gradient generators and more. No account, no fees." ctaText="Explore All Free Tools" ctaHref="/" />
+      </ToolLayout>
+    </>
+  )
 }

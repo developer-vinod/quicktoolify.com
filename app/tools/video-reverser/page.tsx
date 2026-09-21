@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Video Reverser — Reverse Video Online Free, Play Backwards',
     description: 'Reverse any video free online. Play backwards with optional audio reversal. No watermark.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Video Reverser' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Video%20Reverser&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC', width: 1200, height: 630, alt: 'Video Reverser — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Video Reverser — Free Online', description: 'Reverse videos online free. No watermark, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Video Reverser — Free Online', description: 'Reverse videos online free. No watermark, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Video%20Reverser&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

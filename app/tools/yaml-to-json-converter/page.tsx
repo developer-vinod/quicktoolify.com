@@ -6,6 +6,9 @@ import FAQ from '@/components/FAQ';
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
  
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/yaml-to-json-converter`;
+
 export const metadata: Metadata = {
   title: 'YAML to JSON Converter | Convert YAML Online',
   description: 'Convert YAML configuration files to JSON format instantly. Simple, accurate YAML to JSON conversion for developers.',
@@ -21,8 +24,8 @@ export const metadata: Metadata = {
     title: 'YAML to JSON Converter',
     description: 'Transform YAML to JSON instantly',
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/yaml-to-json-converter' },
 };
-
 const faqs = [
   {
     question: 'What is YAML format?',
@@ -50,6 +53,30 @@ const faqs = [
       'This tool currently converts YAML to JSON. For reverse conversion, use our JSON to YAML converter or other dedicated tools.',
   },
 ];
+
+
+const _howToSchema_yaml_to_json_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use YAML to JSON Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the YAML to JSON Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/yaml-to-json-converter' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the YAML to JSON Converter requires.", url: 'https://www.quicktoolify.com/tools/yaml-to-json-converter' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/yaml-to-json-converter' }
+  ],
+};
+
+const _breadcrumbSchema_yaml_to_json_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Developer Tools", item: 'https://www.quicktoolify.com/category/developer-tools' },
+    { '@type': 'ListItem', position: 3, name: "YAML to JSON Converter", item: 'https://www.quicktoolify.com/tools/yaml-to-json-converter' },
+  ],
+};
 
 export default function YAMLToJSONConverterPage() {
   const schema = {
@@ -80,6 +107,9 @@ export default function YAMLToJSONConverterPage() {
   };
 
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_yaml_to_json_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_yaml_to_json_converter) }} />
     <ToolLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -107,5 +137,7 @@ export default function YAMLToJSONConverterPage() {
 
       <FAQ faqs={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

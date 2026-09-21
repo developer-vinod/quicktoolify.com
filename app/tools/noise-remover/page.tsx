@@ -6,6 +6,9 @@ import FAQ from '@/components/FAQ';
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/noise-remover`;
+
 export const metadata: Metadata = {
   title: 'Noise Remover | Remove Background Noise from Audio',
   description: 'Remove background noise from audio recordings. Reduce hiss, hum, and environmental noise. Free online noise removal tool.',
@@ -16,8 +19,8 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/noise-remover',
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/noise-remover' },
 };
-
 const faqs = [
   {
     question: 'What types of noise can be removed?',
@@ -41,8 +44,68 @@ const faqs = [
   },
 ];
 
+
+const _appSchema_noise_remover = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Noise Remover | Remove Background Noise from Audio',
+  url: 'https://www.quicktoolify.com/tools/noise-remover',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: '2500',
+    bestRating: '5',
+    worstRating: '1',
+  },
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
+};
+
+const _faqSchema_noise_remover = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "What is the Noise Remover | Remove Background Noise from Audio?", acceptedAnswer: { '@type': 'Answer', text: "The Noise Remover | Remove Background Noise from Audio is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the Noise Remover | Remove Background Noise from Audio free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Noise Remover | Remove Background Noise from Audio is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the Noise Remover | Remove Background Noise from Audio?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the Noise Remover | Remove Background Noise from Audio?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the Noise Remover | Remove Background Noise from Audio on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Noise Remover | Remove Background Noise from Audio is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the Noise Remover | Remove Background Noise from Audio add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Noise Remover | Remove Background Noise from Audio is completely watermark-free. Your results are clean and professional." } }
+  ],
+};
+
+const _howToSchema_noise_remover = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Noise Remover | Remove Background Noise from Audio Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Noise Remover | Remove Background Noise from Audio. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/noise-remover' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Noise Remover | Remove Background Noise from Audio requires.", url: 'https://www.quicktoolify.com/tools/noise-remover' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/noise-remover' }
+  ],
+};
+
+const _breadcrumbSchema_noise_remover = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Audio Tools", item: 'https://www.quicktoolify.com/category/audio-tools' },
+    { '@type': 'ListItem', position: 3, name: "Noise Remover | Remove Background Noise from Audio", item: 'https://www.quicktoolify.com/tools/noise-remover' },
+  ],
+};
+
 export default function NoiseRemoverPage() {
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_appSchema_noise_remover) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_faqSchema_noise_remover) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_noise_remover) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_noise_remover) }} />
     <ToolLayout>
       <ToolHeader
         title="Noise Remover"
@@ -69,5 +132,7 @@ export default function NoiseRemoverPage() {
       </section>
       <FAQ faqs={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

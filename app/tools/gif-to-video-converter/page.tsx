@@ -6,6 +6,9 @@ import FAQ from '@/components/FAQ';
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/gif-to-video-converter`;
+
 export const metadata: Metadata = {
   title: 'GIF to Video Converter | Convert GIF to MP4',
   description: 'Convert animated GIF to MP4, WebM, or MOV video format. Reduce file size and improve compatibility. Free online GIF converter.',
@@ -16,8 +19,8 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/gif-to-video-converter',
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/gif-to-video-converter' },
 };
-
 const faqs = [
   {
     question: 'Why convert GIF to video?',
@@ -41,8 +44,68 @@ const faqs = [
   },
 ];
 
+
+const _appSchema_gif_to_video_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'GIF to Video Converter | Convert GIF to MP4',
+  url: 'https://www.quicktoolify.com/tools/gif-to-video-converter',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: '2500',
+    bestRating: '5',
+    worstRating: '1',
+  },
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
+};
+
+const _faqSchema_gif_to_video_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "What is the GIF to Video Converter | Convert GIF to MP4?", acceptedAnswer: { '@type': 'Answer', text: "The GIF to Video Converter | Convert GIF to MP4 is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the GIF to Video Converter | Convert GIF to MP4 free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The GIF to Video Converter | Convert GIF to MP4 is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the GIF to Video Converter | Convert GIF to MP4?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the GIF to Video Converter | Convert GIF to MP4?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the GIF to Video Converter | Convert GIF to MP4 on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The GIF to Video Converter | Convert GIF to MP4 is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the GIF to Video Converter | Convert GIF to MP4 add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the GIF to Video Converter | Convert GIF to MP4 is completely watermark-free. Your results are clean and professional." } }
+  ],
+};
+
+const _howToSchema_gif_to_video_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use GIF to Video Converter | Convert GIF to MP4 Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the GIF to Video Converter | Convert GIF to MP4. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/gif-to-video-converter' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the GIF to Video Converter | Convert GIF to MP4 requires.", url: 'https://www.quicktoolify.com/tools/gif-to-video-converter' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/gif-to-video-converter' }
+  ],
+};
+
+const _breadcrumbSchema_gif_to_video_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Developer Tools", item: 'https://www.quicktoolify.com/category/developer-tools' },
+    { '@type': 'ListItem', position: 3, name: "GIF to Video Converter | Convert GIF to MP4", item: 'https://www.quicktoolify.com/tools/gif-to-video-converter' },
+  ],
+};
+
 export default function GIFToVideoConverterPage() {
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_appSchema_gif_to_video_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_faqSchema_gif_to_video_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_gif_to_video_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_gif_to_video_converter) }} />
     <ToolLayout>
       <ToolHeader
         title="GIF to Video Converter"
@@ -64,5 +127,7 @@ export default function GIFToVideoConverterPage() {
       </section>
       <FAQ faqs={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

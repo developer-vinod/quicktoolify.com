@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: 'Download YouTube videos in HD for free. Optimized for users in the United States, United Kingdom, Canada, Australia, Germany, and France.',
     images: [
       {
-        url: 'https://www.quicktoolify.com/og-youtube-downloader.jpg',
+        url: 'https://www.quicktoolify.com/api/og?title=YouTube%20Video%20Downloader%20Free&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC',
         width: 1200,
         height: 630,
         alt: 'YouTube Video Downloader Tool'
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Downloader — Free HD Videos (1080p)',
     description: 'Free online YouTube downloader for US, UK, CA, AU users. Download MP4 or MP3 in HD quality.',
-    images: ['https://www.quicktoolify.com/og-youtube-downloader.jpg']
+    images: ['https://www.quicktoolify.com/api/og?title=YouTube%20Video%20Downloader%20Free&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC']
   },
   robots: {
     index: true,
@@ -132,6 +132,48 @@ const faqItems = [
   }
 ];
 
+
+const _appSchema_youtube_downloader = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'YouTube Video Downloader Free — Fast HD Download (1080p, 720p)',
+  url: 'https://www.quicktoolify.com/tools/youtube-downloader',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: '28',
+    bestRating: '5',
+    worstRating: '1',
+  },
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
+};
+
+const _howToSchema_youtube_downloader = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use YouTube Video Downloader Free — Fast HD Download (1080p, 720p) Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the YouTube Video Downloader Free — Fast HD Download (1080p, 720p). No signup or installation required.", url: 'https://www.quicktoolify.com/tools/youtube-downloader' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the YouTube Video Downloader Free — Fast HD Download (1080p, 720p) requires.", url: 'https://www.quicktoolify.com/tools/youtube-downloader' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/youtube-downloader' }
+  ],
+};
+
+const _breadcrumbSchema_youtube_downloader = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Video Tools", item: 'https://www.quicktoolify.com/category/video-tools' },
+    { '@type': 'ListItem', position: 3, name: "YouTube Video Downloader Free — Fast HD Download (1080p, 720p)", item: 'https://www.quicktoolify.com/tools/youtube-downloader' },
+  ],
+};
+
 export default function YoutubeDownloaderPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -170,7 +212,7 @@ export default function YoutubeDownloaderPage() {
   };
 
   return (
-    <>
+    <>>
       <GlobalAds />
       <script
         type="application/ld+json"

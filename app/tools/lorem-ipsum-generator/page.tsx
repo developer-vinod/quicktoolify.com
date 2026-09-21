@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     'quicktoolify lorem ipsum'
   ].join(', '),
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Lorem Ipsum Generator Free | QuickToolify', description: '✅ Generate lorem ipsum placeholder text   –   paragraphs, sentences or words. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Lorem Ipsum Generator - Free Online Tool at QuickToolify' }] },
+  openGraph: { title: 'Lorem Ipsum Generator Free | QuickToolify', description: '✅ Generate lorem ipsum placeholder text   –   paragraphs, sentences or words. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: 'https://www.quicktoolify.com/api/og?title=Lorem%20Ipsum%20Generator&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F', width: 1200, height: 630, alt: 'Lorem Ipsum Generator — Free Online Tool at QuickToolify' }] },
   twitter: { card: 'summary_large_image', title: 'Lorem Ipsum Generator Free | QuickToolify', description: '✅ Generate placeholder lorem ipsum text instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -55,9 +55,23 @@ const relatedTools = [
   { name: 'UUID Generator', slug: 'uuid-generator', description: 'Generate unique UUIDs instantly.', icon: '🆔', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
 ];
 
+
+const _howToSchema_lorem_ipsum_generator = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Lorem Ipsum Generator Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Lorem Ipsum Generator. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/lorem-ipsum-generator' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Lorem Ipsum Generator requires.", url: 'https://www.quicktoolify.com/tools/lorem-ipsum-generator' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/lorem-ipsum-generator' }
+  ],
+};
+
 export default function LoremIpsumPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">

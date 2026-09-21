@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: 'Random Number Generator   -   Generate Numbers Free Online',
   description: 'Generate random numbers between any min and max instantly. Custom quantity up to 1000, no duplicates option, sort results. Free, no signup.',
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Random Number Generator Free | QuickToolify', description: 'Generate random numbers with custom min/max/quantity. No duplicates option. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'Random Number Generator Free | QuickToolify', description: 'Generate random numbers with custom min/max/quantity. No duplicates option. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://www.quicktoolify.com/api/og?title=Random%20Number%20Generator&category=Random+Tools&color=%23a855f7&emoji=%F0%9F%8E%B2`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Random Number Generator Free | QuickToolify', description: 'Generate random numbers instantly. Custom range and quantity. Free.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -48,9 +48,23 @@ const relatedTools = [
   { name: 'Word Counter', slug: 'word-counter', description: 'Count words and characters.', icon: '🔢', iconBg: '#ede9fe', iconColor: '#7c3aed' },
 ];
 
+
+const _howToSchema_random_number_generator = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Random Number Generator Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Random Number Generator. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/random-number-generator' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Random Number Generator requires.", url: 'https://www.quicktoolify.com/tools/random-number-generator' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/random-number-generator' }
+  ],
+};
+
 export default function RandomNumberPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="random-tools">

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Word to PDF — Convert DOCX Free | QuickToolify', description: 'Convert Word to PDF free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Word to PDF — Convert DOCX Free | QuickToolify', description: 'Convert Word to PDF free. No signup, no watermark.', images: ['https://www.quicktoolify.com/api/og?title=Word%20to%20PDF%20Converter&category=PDF%20Tools&color=%238b5cf6&emoji=%F0%9F%93%84'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }

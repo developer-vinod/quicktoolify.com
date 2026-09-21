@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Free Resume Builder — Professional CV Maker Online | QuickToolify',
     description: '✅ Create professional resumes & CVs free. US, UK, CA, AU templates. Download PDF. No signup.',
-    images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
+    images: ['https://www.quicktoolify.com/api/og?title=Free%20Resume%20Builder&category=Career%20Tools&color=%23f59e0b&emoji=%F0%9F%92%BC'],
   },
   robots: {
     index: true,

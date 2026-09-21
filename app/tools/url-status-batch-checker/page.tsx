@@ -6,6 +6,9 @@ import FAQ from '@/components/FAQ';
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
  
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/url-status-batch-checker`;
+
 export const metadata: Metadata = {
   title: 'URL Status Batch Checker | Check Multiple URLs',
   description: 'Check status of multiple URLs at once. Batch verify website uptime and HTTP status codes. Free online bulk URL checker.',
@@ -16,8 +19,8 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/url-status-batch-checker',
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/url-status-batch-checker' },
 };
-
 const faqs = [
   {
     question: 'How many URLs can I check?',
@@ -41,6 +44,43 @@ const faqs = [
   },
 ];
 
+
+const _faqSchema_url_status_batch_checker = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "What is the URL Status Batch Checker | Check Multiple URLs?", acceptedAnswer: { '@type': 'Answer', text: "The URL Status Batch Checker | Check Multiple URLs is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the URL Status Batch Checker | Check Multiple URLs free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The URL Status Batch Checker | Check Multiple URLs is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the URL Status Batch Checker | Check Multiple URLs?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the URL Status Batch Checker | Check Multiple URLs?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the URL Status Batch Checker | Check Multiple URLs on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The URL Status Batch Checker | Check Multiple URLs is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the URL Status Batch Checker | Check Multiple URLs add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the URL Status Batch Checker | Check Multiple URLs is completely watermark-free. Your results are clean and professional." } }
+  ],
+};
+
+const _howToSchema_url_status_batch_checker = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use URL Status Batch Checker | Check Multiple URLs Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the URL Status Batch Checker | Check Multiple URLs. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/url-status-batch-checker' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the URL Status Batch Checker | Check Multiple URLs requires.", url: 'https://www.quicktoolify.com/tools/url-status-batch-checker' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/url-status-batch-checker' }
+  ],
+};
+
+const _breadcrumbSchema_url_status_batch_checker = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Developer Tools", item: 'https://www.quicktoolify.com/category/developer-tools' },
+    { '@type': 'ListItem', position: 3, name: "URL Status Batch Checker | Check Multiple URLs", item: 'https://www.quicktoolify.com/tools/url-status-batch-checker' },
+  ],
+};
+
 export default function URLStatusBatchCheckerPage() {
   const schema = {
     '@context': 'https://schema.org',
@@ -53,6 +93,10 @@ export default function URLStatusBatchCheckerPage() {
   };
 
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_faqSchema_url_status_batch_checker) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_url_status_batch_checker) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_url_status_batch_checker) }} />
     <ToolLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <ToolHeader
@@ -75,5 +119,7 @@ export default function URLStatusBatchCheckerPage() {
       </section>
       <FAQ faqs={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

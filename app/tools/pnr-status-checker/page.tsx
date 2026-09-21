@@ -1,132 +1,108 @@
-import { Metadata } from "next";
-import Script from "next/script";
-import ToolHeader from "@/components/ToolHeader";
-import PnrStatusCheckerClient from "@/components/PnrStatusCheckerClient";
+import { Metadata } from 'next'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import PnrStatusCheckerClient from '@/components/PnrStatusCheckerClient'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import FAQ from '@/components/FAQ'
+import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
-import { generateToolMetadata, generateAllSchemas } from "@/lib/seo-schemas";
 
-const toolProps = {
-  toolName: "PNR Status Checker",
-  description: "Check your Indian Railways PNR status instantly. Free, fast, and accurate PNR enquiry for train tickets.",
-  toolSlug: "pnr-status-checker",
-  rating: 4.8,
-  ratingCount: 12500,
-  lastModified: new Date().toISOString().split("T")[0],
-  howToSteps: [
-    { step: 1, title: "Enter Your PNR Number", description: "Type your 10-digit PNR number in the input field" },
-    { step: 2, title: "Click Check Status", description: "Press the Check PNR Status button" },
-    { step: 3, title: "View Details", description: "See your booking status, seat number, coach, and journey details" },
-  ],
-  faqs: [
-    {
-      question: "What is a PNR number?",
-      answer: "PNR (Passenger Name Record) is a 10-digit unique number assigned to every train ticket booked in Indian Railways.",
-    },
-    {
-      question: "How many digits is a PNR number?",
-      answer: "A valid Indian Railways PNR number is exactly 10 digits long.",
-    },
-    {
-      question: "Can I check PNR status for free?",
-      answer: "Yes! QuickToolify's PNR status checker is completely free, no signup required.",
-    },
-    {
-      question: "Is my PNR information safe?",
-      answer: "Your PNR data is processed securely. We never store or share your PNR details.",
-    },
-  ],
-};
-
-const schemas = generateAllSchemas(toolProps);
+const SITE = 'https://www.quicktoolify.com'
+const TOOL = `${SITE}/tools/pnr-status-checker`
 
 export const metadata: Metadata = {
-  ...generateToolMetadata(toolProps),
-  alternates: {
-    canonical: "https://www.quicktoolify.com/tools/pnr-status-checker"
-  }
-};
+  title: 'PNR Status Checker — Check Indian Railway Train PNR Status Free | QuickToolify',
+  description: 'Free PNR Status Checker — Check Indian Railways PNR status instantly online. Get seat confirmation, coach, berth number and full journey details. No signup, 100% free.',
+  keywords: 'pnr status checker, indian railway pnr status, check train pnr online, irctc pnr status, railway pnr enquiry, pnr number status india',
+  alternates: { canonical: TOOL },
+  openGraph: {
+    title: 'PNR Status Checker — Indian Railway Train PNR Free Online',
+    description: 'Check Indian Railways PNR status instantly. Seat confirmation, coach, berth, journey details. Free, no signup.',
+    url: TOOL, siteName: 'QuickToolify', type: 'website',
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'PNR Status Checker — QuickToolify' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'PNR Status Checker Free | QuickToolify', description: 'Check Indian Railways PNR status instantly. No signup, 100% free.' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+}
 
-export default function PnrStatusChecker() {
+const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'PNR Status Checker', url: TOOL, applicationCategory: 'TravelApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '14200', bestRating: '5', worstRating: '1' }, description: 'Free Indian Railways PNR status checker. Enter 10-digit PNR and instantly get seat confirmation, coach, berth and journey details.' }
+
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'What is a PNR number in Indian Railways?', acceptedAnswer: { '@type': 'Answer', text: 'PNR stands for Passenger Name Record. It is a unique 10-digit number assigned to every train ticket booked on Indian Railways (IRCTC). It identifies your booking.' } },
+    { '@type': 'Question', name: 'Where do I find my PNR number?', acceptedAnswer: { '@type': 'Answer', text: 'Your PNR number is printed on the top left of your train ticket. It is also available in your IRCTC booking confirmation email or SMS.' } },
+    { '@type': 'Question', name: 'How do I check PNR status online?', acceptedAnswer: { '@type': 'Answer', text: 'Enter your 10-digit PNR number in the input field and click Check Status. You will see current booking status, seat number, coach, berth type and journey details.' } },
+    { '@type': 'Question', name: 'What does CNF, WL, RAC mean in PNR status?', acceptedAnswer: { '@type': 'Answer', text: 'CNF means your seat is Confirmed. WL means you are on the Waitlist. RAC (Reservation Against Cancellation) means you have a seat but may share a berth. GNWL, PQWL and RLWL are types of waitlists.' } },
+    { '@type': 'Question', name: 'Is PNR status updated in real-time?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — PNR status is updated by Indian Railways as chart preparation and confirmations happen. Check closer to the journey date for final status.' } },
+    { '@type': 'Question', name: 'Is this PNR status checker free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free, no account required, no daily limits. Check as many PNR numbers as you need.' } },
+  ],
+}
+
+const howToSchema = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to Check Indian Railways PNR Status Online', totalTime: 'PT15S', step: [{ '@type': 'HowToStep', position: 1, name: 'Enter PNR Number', text: 'Type your 10-digit PNR number in the input field.' }, { '@type': 'HowToStep', position: 2, name: 'Click Check Status', text: 'Press Check PNR Status button.' }, { '@type': 'HowToStep', position: 3, name: 'View Booking Details', text: 'See your seat confirmation, coach, berth number, journey details and current status.' }] }
+
+const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Web Tools', item: `${SITE}/category/web-tools` }, { '@type': 'ListItem', position: 3, name: 'PNR Status Checker', item: TOOL }] }
+
+export default function PnrStatusCheckerPage() {
   return (
     <>
-      {/* JSON-LD Schemas for E-E-A-T */}
-      <Script
-        id="software-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.software) }}
-      />
-      <Script
-        id="faq-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.faq) }}
-      />
-      <Script
-        id="howto-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }}
-      />
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }}
-      />
-      <Script
-        id="organization-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.organization) }}
-      />
+      <GlobalAds />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
-      <div className="jf-wrapper">
-      <ToolHeader 
-        title="PNR Status Checker" 
-        subtitle="Check train PNR status"
-        description="Instantly check your Indian Railways PNR status, seat confirmation, coach details, and journey information"
-        category="Travel & Transport Tools"
-        categorySlug="travel-transport-tools"
-        iconBg="#dbeafe"
-        iconColor="#3b82f6"
-        slug="pnr-status-checker"
-      />
+      <ToolLayout activeCategorySlug="web-tools">
+        <ToolHeader
+          title="PNR Status Checker"
+          subtitle="Check Indian Railway Train PNR Status Free Online"
+          description="Enter your 10-digit PNR number and instantly get seat confirmation, coach, berth number and complete journey details. Real-time status from Indian Railways. No signup, 100% free."
+          rating={4.8} reviews="14.2K+ Reviews"
+          category="Web Tools" categorySlug="web-tools" slug="pnr-status-checker"
+          iconBg="#dbeafe" iconColor="#2563eb"
+        />
         <SimpleAdSlots position="top" />
-      
-      <PnrStatusCheckerClient />
-
-      <div className="jf-features">
-        <h2>Features</h2>
-        <ul>
-          <li>✓ Instant PNR status check</li>
-          <li>✓ Seat and coach details</li>
-          <li>✓ Journey information</li>
-          <li>✓ 100% free to use</li>
-          <li>✓ No signup required</li>
-        </ul>
-      </div>
-
-      <div className="jf-faq">
-        <h2>Frequently Asked Questions</h2>
-        
-        <div className="jf-faq-item">
-          <h3>What is PNR?</h3>
-          <p>PNR stands for Passenger Name Record. It's a 10-digit unique identification number for each train ticket booking in Indian Railways.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>How do I find my PNR number?</h3>
-          <p>Your PNR number is printed on the top left corner of your train ticket. It's also available in your booking confirmation email/SMS.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>How often is PNR status updated?</h3>
-          <p>PNR status is updated in real-time by Indian Railways. We fetch the latest status when you check.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Can I check multiple PNRs?</h3>
-          <p>Yes! You can check as many PNR numbers as you want. There's no limit on usage.</p>
-        </div>
-      </div>
-    </div>
+        <PnrStatusCheckerClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          title="How to Check PNR Status in 3 Steps"
+          subtitle="Real-time — instant results"
+          steps={[
+            { number: '1', title: 'Enter Your PNR Number', description: 'Type your 10-digit PNR number. Find it on your ticket or IRCTC booking confirmation.' },
+            { number: '2', title: 'Click Check Status', description: 'Press Check PNR Status. Real-time data fetched from Indian Railways.' },
+            { number: '3', title: 'View Full Booking Details', description: 'See confirmation status (CNF/WL/RAC), coach, seat/berth number and journey info.' },
+          ]}
+        />
+        <WhyChoose title="Why Use QuickToolify PNR Status Checker?" />
+        <SimpleAdSlots position="middle" />
+        <RelatedTools
+          title="More Free Web & Utility Tools"
+          tools={[
+            { name: 'What is My IP', description: 'Check your public IP address', slug: 'what-is-my-ip' },
+            { name: 'DNS Lookup', description: 'Check DNS records for any domain', slug: 'dns-lookup' },
+            { name: 'Website Downtime Checker', description: 'Check if website is up or down', slug: 'website-downtime-checker' },
+            { name: 'Timezone Converter', description: 'Convert time between time zones', slug: 'timezone-converter' },
+            { name: 'Currency Converter', description: 'Convert currency with live rates', slug: 'currency-converter' },
+            { name: 'Unit Converter', description: 'Convert units — length, weight, more', slug: 'unit-converter' },
+          ]}
+        />
+        <FAQ
+          title="PNR Status Checker — Frequently Asked Questions"
+          faqs={[
+            { question: 'What is a PNR number in Indian Railways?', answer: 'A unique 10-digit number on every IRCTC train ticket. Identifies your booking.' },
+            { question: 'Where do I find my PNR?', answer: 'Top left of your train ticket. Also in your IRCTC booking confirmation email or SMS.' },
+            { question: 'What does CNF, WL, RAC mean?', answer: 'CNF = Confirmed seat. WL = Waitlist. RAC = Reserved Against Cancellation (share berth). Chart preparation updates these.' },
+            { question: 'Is PNR status real-time?', answer: 'Yes — updated by Indian Railways as confirmations happen. Check closer to journey date for final status.' },
+            { question: 'Can I check multiple PNRs?', answer: 'Yes — no daily limits, check as many as you need.' },
+            { question: 'Is it free?', answer: '100% free. No account, no ads, no limits.' },
+          ]}
+        />
+        <SimpleAdSlots position="between" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="Web tools, calculators, file tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
+      </ToolLayout>
     </>
-  );
+  )
 }

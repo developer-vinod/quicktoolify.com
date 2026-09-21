@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     'quicktoolify binary'
   ].join(', '),
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Binary to Text Converter - Free Online | QuickToolify', description: '✅ Convert binary to text or text to binary instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Binary to Text Converter - Free Online Tool at QuickToolify' }] },
+  openGraph: { title: 'Binary to Text Converter - Free Online | QuickToolify', description: '✅ Convert binary to text or text to binary instantly. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: 'https://www.quicktoolify.com/api/og?title=Binary%20to%20Text%20Converter&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84', width: 1200, height: 630, alt: 'Binary to Text Converter — Free Online Tool at QuickToolify' }] },
   twitter: { card: 'summary_large_image', title: 'Binary to Text Converter - Free Online | QuickToolify', description: '✅ Convert binary code to text instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -55,9 +55,23 @@ const relatedTools = [
   { name: 'UUID Generator', slug: 'uuid-generator', description: 'Generate unique UUIDs.', icon: '🆔', iconBg: '#d1fae5', iconColor: '#10b981' },
 ];
 
+
+const _howToSchema_binary_to_text = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Binary to Text Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Binary to Text Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/binary-to-text' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Binary to Text Converter requires.", url: 'https://www.quicktoolify.com/tools/binary-to-text' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/binary-to-text' }
+  ],
+};
+
 export default function BinaryToTextPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="converter-tools">

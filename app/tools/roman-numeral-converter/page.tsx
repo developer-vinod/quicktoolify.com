@@ -6,6 +6,9 @@ import FAQ from '@/components/FAQ';
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
  
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/roman-numeral-converter`;
+
 export const metadata: Metadata = {
   title: 'Roman Numeral Converter | Convert to Arabic Numbers',
   description: 'Convert between Roman numerals and Arabic numbers instantly. Perfect for historical dates, outlines, and more.',
@@ -21,8 +24,8 @@ export const metadata: Metadata = {
     title: 'Roman Numeral Converter',
     description: 'Convert Roman numerals to Arabic numbers',
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/roman-numeral-converter' },
 };
-
 const faqs = [
   {
     question: 'What are Roman numerals?',
@@ -50,6 +53,30 @@ const faqs = [
       'The standard system supports up to 3999. For larger numbers, historical systems used vinculum (overline) notation, which this tool doesn\'t support.',
   },
 ];
+
+
+const _howToSchema_roman_numeral_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Roman Numeral Converter | Convert to Arabic Numbers Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Roman Numeral Converter | Convert to Arabic Numbers. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/roman-numeral-converter' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Roman Numeral Converter | Convert to Arabic Numbers requires.", url: 'https://www.quicktoolify.com/tools/roman-numeral-converter' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/roman-numeral-converter' }
+  ],
+};
+
+const _breadcrumbSchema_roman_numeral_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Developer Tools", item: 'https://www.quicktoolify.com/category/developer-tools' },
+    { '@type': 'ListItem', position: 3, name: "Roman Numeral Converter | Convert to Arabic Numbers", item: 'https://www.quicktoolify.com/tools/roman-numeral-converter' },
+  ],
+};
 
 export default function RomanNumeralConverterPage() {
   const schema = {
@@ -80,6 +107,9 @@ export default function RomanNumeralConverterPage() {
   };
 
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_roman_numeral_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_roman_numeral_converter) }} />
     <ToolLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -107,5 +137,7 @@ export default function RomanNumeralConverterPage() {
 
       <FAQ faqs={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

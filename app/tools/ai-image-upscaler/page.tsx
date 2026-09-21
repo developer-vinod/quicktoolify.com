@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     title: 'AI Image Upscaler   -   Upscale & Enhance Image Free Online | QuickToolify',
     description: 'Upscale images 2x or 4x with AI. No quality loss, no pixelation. Free, no signup, no watermark.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify AI Image Upscaler' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=AI%20Image%20Upscaler&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F', width: 1200, height: 630, alt: 'AI Image Upscaler — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'AI Image Upscaler   -   Free Online | QuickToolify', description: 'Upscale images 2x or 4x free. No pixelation, no signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'AI Image Upscaler   -   Free Online | QuickToolify', description: 'Upscale images 2x or 4x free. No pixelation, no signup, no watermark.', images: ['https://www.quicktoolify.com/api/og?title=AI%20Image%20Upscaler&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

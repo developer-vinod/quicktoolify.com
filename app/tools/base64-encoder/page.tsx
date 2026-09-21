@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     'quicktoolify base64'
   ].join(', '),
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Base64 Encoder Decoder - Free Online | QuickToolify', description: '✅ Encode and decode Base64 strings instantly. Free, secure, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Base64 Encoder Decoder - Free Online Tool at QuickToolify' }] },
+  openGraph: { title: 'Base64 Encoder Decoder - Free Online | QuickToolify', description: '✅ Encode and decode Base64 strings instantly. Free, secure, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: 'https://www.quicktoolify.com/api/og?title=Base64%20Encoder%20Decoder&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84', width: 1200, height: 630, alt: 'Base64 Encoder Decoder — Free Online Tool at QuickToolify' }] },
   twitter: { card: 'summary_large_image', title: 'Base64 Encoder Decoder - Free Online | QuickToolify', description: '✅ Encode/decode Base64 instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -55,9 +55,23 @@ const relatedTools = [
   { name: 'Password Generator', slug: 'password-generator', description: 'Generate strong secure passwords.', icon: '🔐', iconBg: '#d1fae5', iconColor: '#10b981' },
 ];
 
+
+const _howToSchema_base64_encoder = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Base64 Encoder Decoder Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Base64 Encoder Decoder. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/base64-encoder' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Base64 Encoder Decoder requires.", url: 'https://www.quicktoolify.com/tools/base64-encoder' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/base64-encoder' }
+  ],
+};
+
 export default function Base64Page() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="converter-tools">

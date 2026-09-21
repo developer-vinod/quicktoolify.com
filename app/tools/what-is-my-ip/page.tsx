@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: 'Find your public IP address instantly. See your city, country, ISP, timezone, and coordinates. Free, no signup, works on all devices.',
   keywords: 'what is my ip, my ip address, check my ip, find my ip, public ip address, ip location lookup, my ip location',
   alternates: { canonical: TOOL },
-  openGraph: { title: 'What is My IP Address Free | QuickToolify', description: 'Find your public IP address with city, country, ISP, and timezone. Free, instant.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'What is My IP Address Free | QuickToolify', description: 'Find your public IP address with city, country, ISP, and timezone. Free, instant.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://www.quicktoolify.com/api/og?title=What%20is%20My%20IP%20Address&category=Web+Tools&color=%230ea5e9&emoji=%F0%9F%8C%90`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'What is My IP Address | QuickToolify', description: 'Check your public IP address with location details instantly. Free.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -40,9 +40,23 @@ const schemas = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Web Tools', item: `${SITE}/category/web-tools` }, { '@type': 'ListItem', position: 3, name: 'What is My IP', item: TOOL }] },
 ];
 
+
+const _howToSchema_what_is_my_ip = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use What is My IP Address Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the What is My IP Address. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/what-is-my-ip' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the What is My IP Address requires.", url: 'https://www.quicktoolify.com/tools/what-is-my-ip' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/what-is-my-ip' }
+  ],
+};
+
 export default function WhatIsMyIpPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="web-tools">

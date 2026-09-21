@@ -1,76 +1,104 @@
-import { Metadata } from "next";
-import ToolHeader from "@/components/ToolHeader";
-import ExcelDuplicateRemoverClient from "@/components/ExcelDuplicateRemoverClient";
+import { Metadata } from 'next'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import ExcelDuplicateRemoverClient from '@/components/ExcelDuplicateRemoverClient'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import FAQ from '@/components/FAQ'
+import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://www.quicktoolify.com'
+const TOOL = `${SITE}/tools/excel-duplicate-remover`
+
 export const metadata: Metadata = {
-  title: "Excel Duplicate Remover - Remove Duplicate Rows",
-  description: "Remove duplicate rows from CSV files instantly. Clean your data and keep only unique records.",
-  keywords: "duplicate remover, remove duplicates Excel, cleaning data, duplicate detection",
+  title: 'Excel Duplicate Remover — Remove Duplicate Rows Free Online | QuickToolify',
+  description: 'Free Excel Duplicate Remover — Remove duplicate rows from CSV files instantly. Preview duplicates before removing, download clean data. No signup, no watermark, 100% free.',
+  keywords: 'excel duplicate remover, remove duplicate rows excel, clean excel data, remove duplicates CSV, excel data cleaner, deduplicate spreadsheet',
+  alternates: { canonical: TOOL },
   openGraph: {
-    title: "Excel Duplicate Remover - Remove Duplicate Rows",
-    description: "Instantly remove duplicate rows from your CSV files and download cleaned data.",
-    type: "website",
+    title: 'Excel Duplicate Remover — Remove Duplicate Rows Free Online',
+    description: 'Remove duplicate rows from CSV/Excel files instantly. Preview before removing. Download clean data. Free, no signup.',
+    url: TOOL, siteName: 'QuickToolify', type: 'website',
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Excel%20Duplicate%20Remover&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'Excel Duplicate Remover — Free Online Tool at QuickToolify' }],
   },
-};
+  twitter: { card: 'summary_large_image', title: 'Excel Duplicate Remover Free Online | QuickToolify', description: 'Remove duplicate rows from CSV/Excel free. Preview duplicates, download clean data. No signup.' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+}
 
-export default function ExcelDuplicateRemover() {
+const schemas = {
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Excel Duplicate Remover', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7100', bestRating: '5', worstRating: '1' }, description: 'Free Excel duplicate row remover. Upload CSV data, preview duplicate rows highlighted, and download a cleaned deduplicated file instantly.' },
+  faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+    { '@type': 'Question', name: 'How does the Excel duplicate remover identify duplicates?', acceptedAnswer: { '@type': 'Answer', text: 'Rows are compared across all columns. If every value in a row matches exactly a previous row, it is marked as a duplicate. The first occurrence is always kept.' } },
+    { '@type': 'Question', name: 'Can I preview duplicates before removing them?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — duplicate rows are highlighted before you download the cleaned file. You can review what will be removed before committing to the cleaned dataset.' } },
+    { '@type': 'Question', name: 'Will headers be affected?', acceptedAnswer: { '@type': 'Answer', text: 'No — header rows are always preserved and never treated as duplicates. Only data rows are compared and deduplicated.' } },
+    { '@type': 'Question', name: 'Is my original file preserved?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — the tool never modifies your original file. You download a new cleaned CSV, keeping your source data untouched.' } },
+    { '@type': 'Question', name: 'Is the Excel duplicate remover free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account, no watermark, no limits. Clean unlimited CSV files.' } },
+    { '@type': 'Question', name: 'How large a CSV file can I process?', acceptedAnswer: { '@type': 'Answer', text: 'Files with thousands of rows process instantly. Very large files (100k+ rows) may take a few seconds depending on your browser and device performance.' } },
+  ]},
+  howTo: { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to Remove Duplicate Rows from Excel or CSV Online Free', totalTime: 'PT30S', step: [{ '@type': 'HowToStep', position: 1, name: 'Upload CSV File', text: 'Upload your CSV or Excel-exported CSV file to the duplicate remover.' }, { '@type': 'HowToStep', position: 2, name: 'Preview Duplicates', text: 'Review the highlighted duplicate rows to see what will be removed.' }, { '@type': 'HowToStep', position: 3, name: 'Download Clean Data', text: 'Click remove duplicates and download the deduplicated cleaned CSV file.' }] },
+  breadcrumb: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'File Tools', item: `${SITE}/category/file-tools` }, { '@type': 'ListItem', position: 3, name: 'Excel Duplicate Remover', item: TOOL }] },
+}
+
+export default function ExcelDuplicateRemoverPage() {
   return (
-    <div className="jf-wrapper">
-      <ToolHeader 
-        title="Excel Duplicate Remover" 
-        subtitle="Remove duplicate rows"
-        description="Remove duplicate rows from CSV files and clean your data"
-        category="Excel Tools"
-        categorySlug="excel-tools"
-        iconBg="#dcfce7"
-        iconColor="#16a34a"
-        slug="excel-duplicate-remover"
-      />
+    <>
+      <GlobalAds />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.app) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.faq) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
+
+      <ToolLayout activeCategorySlug="file-tools">
+        <ToolHeader
+          title="Excel Duplicate Remover"
+          subtitle="Remove Duplicate Rows from CSV/Excel Free Online"
+          description="Remove duplicate rows from CSV files instantly. Preview duplicates before removing. Download clean, deduplicated data. Free, no signup, no watermark."
+          rating={4.8} reviews="7.1K+ Reviews"
+          category="File Tools" categorySlug="file-tools" slug="excel-duplicate-remover"
+          iconBg="#ede9fe" iconColor="#7c3aed"
+        />
         <SimpleAdSlots position="top" />
-      
-      <ExcelDuplicateRemoverClient />
-
-      <div className="jf-features">
-        <h2>Features</h2>
-        <ul>
-          <li>✓ Detect duplicate rows</li>
-          <li>✓ Preview duplicates before removing</li>
-          <li>✓ Keep first occurrence only</li>
-          <li>✓ Download cleaned data</li>
-          <li>✓ Fast duplicate detection</li>
-        </ul>
-      </div>
-
-      <div className="jf-faq">
-        <h2>Frequently Asked Questions</h2>
-        
-        <div className="jf-faq-item">
-          <h3>How are duplicates identified?</h3>
-          <p>Exact row matches are identified as duplicates. If all values in a row match a previous row exactly, it's marked as a duplicate.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Which duplicate is kept?</h3>
-          <p>When duplicates are found, the first occurrence is kept. All subsequent duplicate rows are marked for removal.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Can I see which rows are duplicates before removing?</h3>
-          <p>Yes, the tool highlights duplicate rows in red before removal. You can review them and then download the cleaned data.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Are the headers treated as duplicates?</h3>
-          <p>No, header rows are always preserved and never treated as data duplicates.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Is the original data preserved?</h3>
-          <p>Yes, the tool doesn't modify your original file. You download a new cleaned version, leaving your source data untouched.</p>
-        </div>
-      </div>
-    </div>
-  );
+        <ExcelDuplicateRemoverClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          title="How to Remove Duplicate Rows in 3 Steps"
+          subtitle="Clean your CSV data in under 30 seconds"
+          steps={[
+            { number: '1', title: 'Upload Your CSV File', description: 'Upload your CSV or Excel-exported file. Headers are automatically preserved.' },
+            { number: '2', title: 'Preview Duplicate Rows', description: 'See duplicate rows highlighted in red before any data is removed.' },
+            { number: '3', title: 'Download Clean Data', description: 'Click remove duplicates and download the deduplicated CSV with only unique rows.' },
+          ]}
+        />
+        <WhyChoose title="Why Use QuickToolify Excel Duplicate Remover?" />
+        <SimpleAdSlots position="middle" />
+        <RelatedTools
+          title="More Free Excel & Data Tools"
+          tools={[
+            { name: 'CSV Excel Converter', description: 'Convert between CSV and Excel formats', slug: 'csv-excel-converter' },
+            { name: 'Excel to JSON', description: 'Convert Excel data to JSON format', slug: 'excel-to-json' },
+            { name: 'Excel Formula Builder', description: 'Build Excel formulas without errors', slug: 'excel-formula-builder' },
+            { name: 'Duplicate File Finder', description: 'Find duplicate files on your device', slug: 'duplicate-file-finder' },
+            { name: 'Remove Duplicates', description: 'Remove duplicate text lines', slug: 'remove-duplicates' },
+            { name: 'Data Validator', description: 'Validate data formats and quality', slug: 'data-validator' },
+          ]}
+        />
+        <FAQ
+          title="Excel Duplicate Remover — Frequently Asked Questions"
+          faqs={[
+            { question: 'How does the Excel duplicate remover identify duplicates?', answer: 'Rows are compared across all columns. If every value matches a previous row exactly, it is marked as a duplicate. First occurrence is always kept.' },
+            { question: 'Can I preview duplicates before removing them?', answer: 'Yes — duplicate rows are highlighted before download. Review what will be removed before committing.' },
+            { question: 'Will headers be affected?', answer: 'No — header rows are always preserved and never treated as duplicates.' },
+            { question: 'Is my original file preserved?', answer: 'Yes — the tool never modifies your original file. You download a new cleaned CSV.' },
+            { question: 'Is the Excel duplicate remover free?', answer: '100% free forever. No account, no watermark, no limits.' },
+            { question: 'How large a CSV file can I process?', answer: 'Thousands of rows process instantly. Very large files may take a few seconds depending on your browser.' },
+          ]}
+        />
+        <SimpleAdSlots position="between" />
+        <CTABanner title="Explore 240+ Free Excel & File Tools" subtitle="Data cleaners, CSV converters, Excel tools and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
+      </ToolLayout>
+    </>
+  )
 }

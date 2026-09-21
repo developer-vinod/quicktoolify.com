@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'XML Sitemap Generator Free Online | QuickToolify', description: 'Generate XML sitemap free. No signup required.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'XML Sitemap Generator Free Online | QuickToolify', description: 'Generate XML sitemap free. No signup required.', images: ['https://www.quicktoolify.com/api/og?title=Generate%20XML%20Sitemap%20Online%20Free&category=SEO%20Tools&color=%2310b981&emoji=%F0%9F%93%88'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

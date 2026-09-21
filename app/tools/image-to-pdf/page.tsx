@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     title: 'Image to PDF Converter — JPG to PDF Free Online | QuickToolify',
     description: 'Convert JPG, PNG, WebP images to PDF instantly. Full resolution, no signup, no watermark. 100% free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify Image to PDF' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Image%20to%20PDF%20Converter&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F', width: 1200, height: 630, alt: 'Image to PDF Converter — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Image to PDF — JPG to PDF Free | QuickToolify', description: 'Convert JPG, PNG to PDF free. No signup, no watermark. Full resolution.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Image to PDF — JPG to PDF Free | QuickToolify', description: 'Convert JPG, PNG to PDF free. No signup, no watermark. Full resolution.', images: ['https://www.quicktoolify.com/api/og?title=Image%20to%20PDF%20Converter&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

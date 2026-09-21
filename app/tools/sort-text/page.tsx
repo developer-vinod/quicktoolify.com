@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: 'Sort Text Alphabetically   -   A to Z Free Online Tool',
   description: 'Sort lines of text A to Z, Z to A, by length, reverse or shuffle. Free online text sorter with duplicate removal. No signup, instant results.',
   alternates: { canonical: TOOL_URL },
-  openGraph: { title: 'Sort Text Alphabetically Free | QuickToolify', description: 'Sort lines A-Z, Z-A, by length, reverse or shuffle. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'Sort Text Alphabetically Free | QuickToolify', description: 'Sort lines A-Z, Z-A, by length, reverse or shuffle. Free, no signup.', url: TOOL_URL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://www.quicktoolify.com/api/og?title=Sort%20Text%20Alphabetically&category=Text+Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Sort Text Alphabetically Free | QuickToolify', description: 'Sort lines alphabetically in seconds. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -48,9 +48,23 @@ const relatedTools = [
   { name: 'Random Number Generator', slug: 'random-number-generator', description: 'Generate random numbers instantly.', icon: '🎲', iconBg: '#fee2e2', iconColor: '#ef4444' },
 ];
 
+
+const _howToSchema_sort_text = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Sort Text Alphabetically Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Sort Text Alphabetically. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/sort-text' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Sort Text Alphabetically requires.", url: 'https://www.quicktoolify.com/tools/sort-text' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/sort-text' }
+  ],
+};
+
 export default function SortTextPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">

@@ -7,6 +7,9 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
  
 
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/csv-to-json-converter`;
+
 export const metadata: Metadata = {
   title: 'CSV to JSON Converter - Convert CSV Data Online Free | QuickToolify',
   description: '✅ CSV to JSON Converter Free Online: Convert CSV spreadsheet data to JSON format instantly. Support for headers, custom delimiters, and more. Free online CSV to JSON tool. No signup, 100% free.',
@@ -22,16 +25,16 @@ export const metadata: Metadata = {
     description: '✅ Convert your CSV data to JSON format instantly. Free, no signup.',
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/csv-to-json-converter',
-    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'CSV to JSON Converter - Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=CSV%20to%20JSON%20Converter&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F', width: 1200, height: 630, alt: 'CSV to JSON Converter — Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'CSV to JSON Converter - Free Online | QuickToolify',
     description: '✅ Convert CSV to JSON quickly and easily. Free, no signup.',
-    images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
+    images: ['https://www.quicktoolify.com/api/og?title=CSV%20to%20JSON%20Converter&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F'],
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/csv-to-json-converter' },
 };
-
 const faqs = [
   {
     question: 'What is CSV format?',
@@ -59,6 +62,30 @@ const faqs = [
       'Our parser handles quoted fields with special characters. Values containing commas should be wrapped in double quotes.',
   },
 ];
+
+
+const _howToSchema_csv_to_json_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use CSV to JSON Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the CSV to JSON Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/csv-to-json-converter' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the CSV to JSON Converter requires.", url: 'https://www.quicktoolify.com/tools/csv-to-json-converter' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/csv-to-json-converter' }
+  ],
+};
+
+const _breadcrumbSchema_csv_to_json_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Developer Tools", item: 'https://www.quicktoolify.com/category/developer-tools' },
+    { '@type': 'ListItem', position: 3, name: "CSV to JSON Converter", item: 'https://www.quicktoolify.com/tools/csv-to-json-converter' },
+  ],
+};
 
 export default function CSVToJSONConverterPage() {
   const schema = {
@@ -89,6 +116,9 @@ export default function CSVToJSONConverterPage() {
   };
 
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_csv_to_json_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_csv_to_json_converter) }} />
     <ToolLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -116,5 +146,7 @@ export default function CSVToJSONConverterPage() {
 
       <FAQ faqs={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

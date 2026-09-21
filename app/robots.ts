@@ -10,6 +10,8 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/api/',
           '/_next/',
+          '/admin/',
+          '/qt-controller',
         ],
       },
       // Google bots — full access for ranking

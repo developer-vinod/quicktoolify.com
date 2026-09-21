@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     title: 'PDF to Word Converter - Convert PDF to DOCX Free Online | QuickToolify',
     description: '✅ Convert PDF to editable Word DOCX free. No signup, no watermark. Formatting preserved.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'PDF to Word Converter - Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=PDF%20to%20Word%20Converter&category=PDF%20Tools&color=%238b5cf6&emoji=%F0%9F%93%84', width: 1200, height: 630, alt: 'PDF to Word Converter — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF to Word - Convert PDF to DOCX Free | QuickToolify', description: '✅ Convert PDF to Word free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PDF to Word - Convert PDF to DOCX Free | QuickToolify', description: '✅ Convert PDF to Word free. No signup, no watermark.', images: ['https://www.quicktoolify.com/api/og?title=PDF%20to%20Word%20Converter&category=PDF%20Tools&color=%238b5cf6&emoji=%F0%9F%93%84'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

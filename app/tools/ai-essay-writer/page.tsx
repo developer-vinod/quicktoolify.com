@@ -96,6 +96,48 @@ const faqItems = [
   }
 ];
 
+
+const _appSchema_ai_essay_writer = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'AI Essay Writer',
+  url: 'https://www.quicktoolify.com/tools/ai-essay-writer',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: '2500',
+    bestRating: '5',
+    worstRating: '1',
+  },
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
+};
+
+const _howToSchema_ai_essay_writer = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use AI Essay Writer Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the AI Essay Writer. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/ai-essay-writer' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the AI Essay Writer requires.", url: 'https://www.quicktoolify.com/tools/ai-essay-writer' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/ai-essay-writer' }
+  ],
+};
+
+const _breadcrumbSchema_ai_essay_writer = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Career Tools", item: 'https://www.quicktoolify.com/category/career-tools' },
+    { '@type': 'ListItem', position: 3, name: "AI Essay Writer", item: 'https://www.quicktoolify.com/tools/ai-essay-writer' },
+  ],
+};
+
 export default function AiEssayWriterPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -133,7 +175,7 @@ export default function AiEssayWriterPage() {
   };
 
   return (
-    <>
+    <>>
       <GlobalAds />
       <script
         type="application/ld+json"

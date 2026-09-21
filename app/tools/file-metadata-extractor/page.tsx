@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'File Metadata Extractor — View File Info Free Online',
     description: 'Extract metadata from any file instantly. Free, private — no upload to server.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'File Metadata Extractor' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=File%20Metadata%20Extractor&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'File Metadata Extractor — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'File Metadata Extractor — Free Online', description: 'View file metadata instantly. Free, private, no upload.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'File Metadata Extractor — Free Online', description: 'View file metadata instantly. Free, private, no upload.', images: ['https://www.quicktoolify.com/api/og?title=File%20Metadata%20Extractor&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

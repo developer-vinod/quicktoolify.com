@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Random Address Generator — Fake Address for Testing Free',
     description: 'Generate realistic fake addresses for testing. Multiple countries. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Random Address Generator' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20Address%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random Address Generator — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Random Address Generator — Free Online', description: 'Generate fake addresses for testing. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Random Address Generator — Free Online', description: 'Generate fake addresses for testing. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Random%20Address%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

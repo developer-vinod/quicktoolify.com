@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'JPG to PNG Converter — Free, Fast & Lossless | QuickToolify',
     description:
       'Convert JPEG to PNG free online. Lossless quality, transparent background support. No signup, no watermark.',
-    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
+    images: ['https://www.quicktoolify.com/api/og?title=JPG%20to%20PNG%20Converter&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F'],
   },
   alternates: { canonical: TOOL },
   robots: {

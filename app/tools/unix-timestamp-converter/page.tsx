@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: 'Convert Unix timestamp to human-readable date/time instantly. Also convert date to timestamp. ISO, UTC, local formats. Live current timestamp. Free, no...',
   keywords: 'unix timestamp converter, timestamp to date, convert unix timestamp, epoch converter, timestamp converter online, unix time converter',
   alternates: { canonical: TOOL },
-  openGraph: { title: 'Unix Timestamp Converter Free | QuickToolify', description: 'Convert Unix timestamp to date or date to timestamp. ISO, UTC, local formats. Live current timestamp.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }] },
+  openGraph: { title: 'Unix Timestamp Converter Free | QuickToolify', description: 'Convert Unix timestamp to date or date to timestamp. ISO, UTC, local formats. Live current timestamp.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://www.quicktoolify.com/api/og?title=Unix%20Timestamp%20Converter&category=Date+Time&color=%23f97316&emoji=%F0%9F%95%90`, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Unix Timestamp Converter Free | QuickToolify', description: 'Convert Unix timestamps to dates instantly. Free, no signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
@@ -40,9 +40,23 @@ const schemas = [
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Date & Time Tools', item: `${SITE}/category/date-time-tools` }, { '@type': 'ListItem', position: 3, name: 'Unix Timestamp Converter', item: TOOL }] },
 ];
 
+
+const _howToSchema_unix_timestamp_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Unix Timestamp Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Unix Timestamp Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/unix-timestamp-converter' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Unix Timestamp Converter requires.", url: 'https://www.quicktoolify.com/tools/unix-timestamp-converter' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/unix-timestamp-converter' }
+  ],
+};
+
 export default function UnixTimestampPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="date-time-tools">

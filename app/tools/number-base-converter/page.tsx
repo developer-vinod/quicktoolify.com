@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Number Base Converter — Binary, Decimal, Hex, Octal Free',
     description: 'Convert between decimal, binary, octal, and hexadecimal instantly. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Number Base Converter' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Number%20Base%20Converter&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84', width: 1200, height: 630, alt: 'Number Base Converter — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Number Base Converter — Free Online', description: 'Convert binary, decimal, hex, octal instantly. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Number Base Converter — Free Online', description: 'Convert binary, decimal, hex, octal instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Number%20Base%20Converter&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

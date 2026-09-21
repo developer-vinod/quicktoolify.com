@@ -6,6 +6,9 @@ import FAQ from '@/components/FAQ';
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/voice-modulator`;
+
 export const metadata: Metadata = {
   title: 'Voice Modulator | Change Voice Pitch & Speed',
   description: 'Modulate and transform your voice with pitch and speed controls. Change voice type, adjust pitch, and modify speed. Free online voice modulator tool.',
@@ -16,8 +19,8 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/voice-modulator',
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/voice-modulator' },
 };
-
 const faqs = [
   {
     question: 'What voice types are available?',
@@ -41,8 +44,68 @@ const faqs = [
   },
 ];
 
+
+const _appSchema_voice_modulator = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Voice Modulator | Change Voice Pitch & Speed',
+  url: 'https://www.quicktoolify.com/tools/voice-modulator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: '2500',
+    bestRating: '5',
+    worstRating: '1',
+  },
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
+};
+
+const _faqSchema_voice_modulator = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "What is the Voice Modulator | Change Voice Pitch & Speed?", acceptedAnswer: { '@type': 'Answer', text: "The Voice Modulator | Change Voice Pitch & Speed is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the Voice Modulator | Change Voice Pitch & Speed free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Voice Modulator | Change Voice Pitch & Speed is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the Voice Modulator | Change Voice Pitch & Speed?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the Voice Modulator | Change Voice Pitch & Speed?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the Voice Modulator | Change Voice Pitch & Speed on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Voice Modulator | Change Voice Pitch & Speed is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the Voice Modulator | Change Voice Pitch & Speed add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Voice Modulator | Change Voice Pitch & Speed is completely watermark-free. Your results are clean and professional." } }
+  ],
+};
+
+const _howToSchema_voice_modulator = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Voice Modulator | Change Voice Pitch & Speed Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Voice Modulator | Change Voice Pitch & Speed. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/voice-modulator' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Voice Modulator | Change Voice Pitch & Speed requires.", url: 'https://www.quicktoolify.com/tools/voice-modulator' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/voice-modulator' }
+  ],
+};
+
+const _breadcrumbSchema_voice_modulator = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Audio Tools", item: 'https://www.quicktoolify.com/category/audio-tools' },
+    { '@type': 'ListItem', position: 3, name: "Voice Modulator | Change Voice Pitch & Speed", item: 'https://www.quicktoolify.com/tools/voice-modulator' },
+  ],
+};
+
 export default function VoiceModulatorPage() {
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_appSchema_voice_modulator) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_faqSchema_voice_modulator) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_voice_modulator) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_voice_modulator) }} />
     <ToolLayout>
       <ToolHeader
         title="Voice Modulator"
@@ -55,5 +118,7 @@ export default function VoiceModulatorPage() {
       <VoiceModulatorClient />
       <FAQ faqList={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

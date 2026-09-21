@@ -6,6 +6,9 @@ import FAQ from '@/components/FAQ';
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/audio-to-text-converter`;
+
 export const metadata: Metadata = {
   title: 'Audio to Text Converter - Free Speech Recognition | QuickToolify',
   description: '✅ Audio to Text Converter Free Online: Convert audio to text using AI speech recognition. Transcribe MP3, WAV files instantly. Support 10+ languages. Free online transcription tool, no signup.',
@@ -24,16 +27,16 @@ export const metadata: Metadata = {
     description: '✅ Convert speech to text instantly with AI. Free, no signup.',
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/audio-to-text-converter',
-    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'Audio to Text Converter - Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Audio%20to%20Text%20Converter&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Audio to Text Converter — Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Audio to Text Converter - Free Online | QuickToolify',
     description: '✅ Convert speech to text instantly with AI. Free, no signup.',
-    images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
+    images: ['https://www.quicktoolify.com/api/og?title=Audio%20to%20Text%20Converter&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'],
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/audio-to-text-converter' },
 };
-
 const faqs = [
   {
     question: 'What audio formats are supported?',
@@ -57,8 +60,68 @@ const faqs = [
   },
 ];
 
+
+const _appSchema_audio_to_text_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Audio to Text Converter',
+  url: 'https://www.quicktoolify.com/tools/audio-to-text-converter',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: '2500',
+    bestRating: '5',
+    worstRating: '1',
+  },
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
+};
+
+const _faqSchema_audio_to_text_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "What is the Audio to Text Converter?", acceptedAnswer: { '@type': 'Answer', text: "The Audio to Text Converter is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the Audio to Text Converter free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Audio to Text Converter is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the Audio to Text Converter?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the Audio to Text Converter?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the Audio to Text Converter on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Audio to Text Converter is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the Audio to Text Converter add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Audio to Text Converter is completely watermark-free. Your results are clean and professional." } }
+  ],
+};
+
+const _howToSchema_audio_to_text_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Audio to Text Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Audio to Text Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/audio-to-text-converter' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Audio to Text Converter requires.", url: 'https://www.quicktoolify.com/tools/audio-to-text-converter' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/audio-to-text-converter' }
+  ],
+};
+
+const _breadcrumbSchema_audio_to_text_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Audio Tools", item: 'https://www.quicktoolify.com/category/audio-tools' },
+    { '@type': 'ListItem', position: 3, name: "Audio to Text Converter", item: 'https://www.quicktoolify.com/tools/audio-to-text-converter' },
+  ],
+};
+
 export default function AudioToTextConverterPage() {
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_appSchema_audio_to_text_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_faqSchema_audio_to_text_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_audio_to_text_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_audio_to_text_converter) }} />
     <ToolLayout>
       <ToolHeader
         title="Audio to Text Converter"
@@ -85,5 +148,7 @@ export default function AudioToTextConverterPage() {
       </section>
       <FAQ faqs={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

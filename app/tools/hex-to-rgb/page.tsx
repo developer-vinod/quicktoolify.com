@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     'quicktoolify hex to rgb'
   ].join(', '),
   alternates: { canonical: TOOL },
-  openGraph: { title: 'HEX to RGB Converter Free Online | QuickToolify', description: '✅ Convert HEX to RGB, HSL instantly. Color picker included. Free, no signup.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'HEX to RGB Converter - Free Online Tool at QuickToolify' }] },
-  twitter: { card: 'summary_large_image', title: 'HEX to RGB Converter Free Online | QuickToolify', description: '✅ Convert hex colors to RGB and HSL instantly. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  openGraph: { title: 'HEX to RGB Converter Free Online | QuickToolify', description: '✅ Convert HEX to RGB, HSL instantly. Color picker included. Free, no signup.', url: TOOL, siteName: 'QuickToolify', type: 'website', images: [{ url: 'https://www.quicktoolify.com/api/og?title=HEX%20to%20RGB%20Converter&category=Color%20Tools&color=%23ec4899&emoji=%F0%9F%8E%A8', width: 1200, height: 630, alt: 'HEX to RGB Converter — Free Online Tool at QuickToolify' }] },
+  twitter: { card: 'summary_large_image', title: 'HEX to RGB Converter Free Online | QuickToolify', description: '✅ Convert hex colors to RGB and HSL instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=HEX%20to%20RGB%20Converter&category=Color%20Tools&color=%23ec4899&emoji=%F0%9F%8E%A8'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
 

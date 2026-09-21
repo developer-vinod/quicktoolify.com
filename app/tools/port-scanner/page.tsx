@@ -6,6 +6,9 @@ import FAQ from '@/components/FAQ';
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
  
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/port-scanner`;
+
 export const metadata: Metadata = {
   title: 'Port Scanner | Check Open Ports Online',
   description: 'Scan for open ports on any host or IP address. Check common ports like SSH (22), HTTP (80), HTTPS (443), and more. Free online port scanner.',
@@ -16,8 +19,8 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/port-scanner',
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/port-scanner' },
 };
-
 const faqs = [
   {
     question: 'What is port scanning?',
@@ -41,6 +44,43 @@ const faqs = [
   },
 ];
 
+
+const _faqSchema_port_scanner = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "What is the Port Scanner?", acceptedAnswer: { '@type': 'Answer', text: "The Port Scanner is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the Port Scanner free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Port Scanner is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the Port Scanner?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the Port Scanner?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the Port Scanner on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Port Scanner is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the Port Scanner add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Port Scanner is completely watermark-free. Your results are clean and professional." } }
+  ],
+};
+
+const _howToSchema_port_scanner = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Port Scanner Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Port Scanner. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/port-scanner' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Port Scanner requires.", url: 'https://www.quicktoolify.com/tools/port-scanner' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/port-scanner' }
+  ],
+};
+
+const _breadcrumbSchema_port_scanner = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Developer Tools", item: 'https://www.quicktoolify.com/category/developer-tools' },
+    { '@type': 'ListItem', position: 3, name: "Port Scanner", item: 'https://www.quicktoolify.com/tools/port-scanner' },
+  ],
+};
+
 export default function PortScannerPage() {
   const schema = {
     '@context': 'https://schema.org',
@@ -53,6 +93,10 @@ export default function PortScannerPage() {
   };
 
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_faqSchema_port_scanner) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_port_scanner) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_port_scanner) }} />
     <ToolLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ToolHeader
@@ -75,5 +119,7 @@ export default function PortScannerPage() {
       </section>
       <FAQ faqs={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

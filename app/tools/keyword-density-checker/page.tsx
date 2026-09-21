@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Keyword Density Checker - Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Keyword%20Density%20Checker&category=SEO%20Tools&color=%2310b981&emoji=%F0%9F%93%88', width: 1200, height: 630, alt: 'Keyword Density Checker — Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -64,9 +64,33 @@ const schemas = [
   },
 ];
 
+
+const _howToSchema_keyword_density_checker = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Keyword Density Checker Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Keyword Density Checker. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/keyword-density-checker' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Keyword Density Checker requires.", url: 'https://www.quicktoolify.com/tools/keyword-density-checker' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/keyword-density-checker' }
+  ],
+};
+
+const _breadcrumbSchema_keyword_density_checker = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "SEO Tools", item: 'https://www.quicktoolify.com/category/seo-tools' },
+    { '@type': 'ListItem', position: 3, name: "Keyword Density Checker", item: 'https://www.quicktoolify.com/tools/keyword-density-checker' },
+  ],
+};
+
 export default function KeywordDensityPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />

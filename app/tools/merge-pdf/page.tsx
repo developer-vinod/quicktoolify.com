@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     title: 'Merge PDF - Combine PDF Files Online Free | QuickToolify',
     description: '✅ Merge multiple PDFs into one instantly. Free, no signup, no watermark. Unlimited merges.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Merge PDF - Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Merge%20PDF&category=PDF%20Tools&color=%238b5cf6&emoji=%F0%9F%93%84', width: 1200, height: 630, alt: 'Merge PDF — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Merge PDF - Combine PDFs Free | QuickToolify', description: '✅ Merge PDF files online free. No signup, no watermark. Unlimited.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Merge PDF - Combine PDFs Free | QuickToolify', description: '✅ Merge PDF files online free. No signup, no watermark. Unlimited.', images: ['https://www.quicktoolify.com/api/og?title=Merge%20PDF&category=PDF%20Tools&color=%238b5cf6&emoji=%F0%9F%93%84'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }

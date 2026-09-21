@@ -7,6 +7,9 @@ import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
  
 
+const SITE = 'https://www.quicktoolify.com';
+const TOOL_URL = `${SITE}/tools/hex-to-decimal-converter`;
+
 export const metadata: Metadata = {
   title: 'Hex to Decimal Converter | Hexadecimal Conversion Tool',
   description: 'Convert hexadecimal numbers to decimal format instantly. Fast, simple, and accurate hex to decimal conversion online.',
@@ -22,8 +25,8 @@ export const metadata: Metadata = {
     title: 'Hex to Decimal Converter',
     description: 'Instant hexadecimal to decimal conversion',
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/hex-to-decimal-converter' },
 };
-
 const faqs = [
   {
     question: 'What is hexadecimal format?',
@@ -51,6 +54,30 @@ const faqs = [
       'Yes! Click the "Decimal → Hex" button to perform the reverse conversion.',
   },
 ];
+
+
+const _howToSchema_hex_to_decimal_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Hex to Decimal Converter | Hexadecimal Conversion Tool Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Hex to Decimal Converter | Hexadecimal Conversion Tool. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/hex-to-decimal-converter' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Hex to Decimal Converter | Hexadecimal Conversion Tool requires.", url: 'https://www.quicktoolify.com/tools/hex-to-decimal-converter' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/hex-to-decimal-converter' }
+  ],
+};
+
+const _breadcrumbSchema_hex_to_decimal_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Developer Tools", item: 'https://www.quicktoolify.com/category/developer-tools' },
+    { '@type': 'ListItem', position: 3, name: "Hex to Decimal Converter | Hexadecimal Conversion Tool", item: 'https://www.quicktoolify.com/tools/hex-to-decimal-converter' },
+  ],
+};
 
 export default function HexToDecimalConverterPage() {
   const schema = {
@@ -81,6 +108,9 @@ export default function HexToDecimalConverterPage() {
   };
 
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_hex_to_decimal_converter) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_hex_to_decimal_converter) }} />
     <ToolLayout>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -108,5 +138,7 @@ export default function HexToDecimalConverterPage() {
 
       <FAQ faqs={faqs} />
     </ToolLayout>
+    </>
+
   );
 }

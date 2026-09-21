@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'SVG PNG Converter' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=SVG%20to%20PNG%20%26%20PNG%20to%20SVG%20Converter&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F', width: 1200, height: 630, alt: 'SVG to PNG & PNG to SVG Converter — Free Online Tool at QuickToolify' }],
   },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true },
@@ -74,9 +74,33 @@ const faqSchema = {
   ],
 }
 
+
+const _howToSchema_svg_to_png = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use SVG to PNG & PNG to SVG Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the SVG to PNG & PNG to SVG Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/svg-to-png' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the SVG to PNG & PNG to SVG Converter requires.", url: 'https://www.quicktoolify.com/tools/svg-to-png' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/svg-to-png' }
+  ],
+};
+
+const _breadcrumbSchema_svg_to_png = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Online Tools", item: 'https://www.quicktoolify.com/category/design-tools' },
+    { '@type': 'ListItem', position: 3, name: "SVG to PNG & PNG to SVG Converter", item: 'https://www.quicktoolify.com/tools/svg-to-png' },
+  ],
+};
+
 export default function SvgToPngPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
