@@ -49,7 +49,50 @@ export default function RandomQuoteGeneratorPage() {
         <ToolHeader title="Random Quote Generator" subtitle="Get Inspirational Quotes Instantly — Free Online" description="Generate random motivational and inspirational quotes from famous authors, thinkers and leaders. Perfect for social media, daily motivation and creative projects. Free, no signup." rating={4.7} reviews="6.4K+ Reviews" category="Random Tools" categorySlug="random-tools" slug="random-quote-generator" iconBg="#fce7f3" iconColor="#db2777" />
         <SimpleAdSlots position="top" />
         <RandomQuoteGeneratorClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">500+</span><span className="j2p-stat-lbl">Famous Quotes</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Authors</span><span className="j2p-stat-lbl">World Leaders & Thinkers</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Copy</span><span className="j2p-stat-lbl">One Click Share</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free, No Signup</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Random Quote Generator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Random Quote Generator — Get Inspirational Quotes Free Online</h2>
+            <p>
+              QuickToolify&apos;s <strong>free random quote generator</strong> serves inspiring, motivational
+              and thought-provoking quotes from world-renowned thinkers, leaders and creators.
+              Each click delivers a fresh quote with full author attribution — ready to copy and
+              share. Quotes span <strong>motivation, success, perseverance, wisdom and leadership</strong>
+              from names like Einstein, Steve Jobs, Maya Angelou, Nelson Mandela and more.
+            </p>
+            <h3 id="usecases">How People Use Random Quotes</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '📱', title: 'Social Media', description: 'Share daily inspirational quotes on Instagram, LinkedIn and Twitter for consistent engagement.' },
+                { icon: '📧', title: 'Email Signatures', description: 'Add a rotating inspirational quote to your professional email signature.' },
+                { icon: '🎓', title: 'Presentations', description: 'Open or close presentations with a powerful quote that reinforces your message.' },
+                { icon: '📓', title: 'Journaling', description: 'Use a random quote as a daily journaling prompt for reflection and growth.' },
+                { icon: '🏫', title: 'Classrooms', description: 'Teachers use quotes to spark discussion and inspire students at the start of class.' },
+                { icon: '🧘', title: 'Daily Motivation', description: 'Read one random quote each morning to set a positive, focused mindset for the day.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks title="How to Get Random Quotes in 3 Steps" subtitle="Instant — hundreds of famous quotes" steps={[{ number: '1', title: 'Click Generate', description: 'Press Generate Quote to instantly get a random inspirational quote.' }, { number: '2', title: 'Read the Quote', description: 'Read your quote with author attribution. Click again for a different one.' }, { number: '3', title: 'Copy or Share', description: 'Copy to clipboard or share directly to Instagram, Twitter, LinkedIn.' }]} />
         <WhyChoose title="Why Use QuickToolify Quote Generator?" />
         <SimpleAdSlots position="middle" />

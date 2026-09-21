@@ -49,7 +49,50 @@ export default function TimeDurationCalculatorPage() {
         <ToolHeader title="Time Duration Calculator" subtitle="Calculate Exact Time Between Two Dates" description="Calculate days, hours, minutes and seconds between any two dates or times. Perfect for work hours, project timelines and event planning. Free, no signup." rating={4.8} reviews="7.6K+ Reviews" category="Date & Time Tools" categorySlug="date-time-tools" slug="time-duration-calculator" iconBg="#fee2e2" iconColor="#ef4444" />
         <SimpleAdSlots position="top" />
         <TimeDurationCalculatorClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Precise</span><span className="j2p-stat-lbl">To The Second</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Days/Hrs</span><span className="j2p-stat-lbl">Min/Sec Breakdown</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Any Range</span><span className="j2p-stat-lbl">Hours to Years</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free, No Signup</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Time Duration Calculator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Time Duration Calculator — Calculate Time Difference Free Online</h2>
+            <p>
+              QuickToolify&apos;s <strong>free time duration calculator</strong> computes the exact time elapsed
+              between any two dates and times — down to the second. Enter your start and end
+              datetime and instantly see the breakdown in <strong>days, hours, minutes and seconds</strong>.
+              Perfect for <strong>calculating work hours</strong>, measuring project durations,
+              tracking time since events and billing accurate consulting hours.
+            </p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '💼', title: 'Work Hours', description: 'Calculate exact hours worked for payroll, billing or timesheet submission.' },
+                { icon: '📋', title: 'Project Timelines', description: 'Measure how long a project took from start to finish — useful for retrospectives.' },
+                { icon: '✈️', title: 'Travel Duration', description: 'Calculate flight duration or total travel time between two points.' },
+                { icon: '💰', title: 'Freelance Billing', description: 'Calculate exact billable hours for client invoices at your hourly rate.' },
+                { icon: '🎯', title: 'Event Planning', description: 'Find the duration of a planned event or measure time since a past milestone.' },
+                { icon: '📅', title: 'Age & History', description: 'Calculate exact time since a historical event or someone\'s birth date.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks title="How to Calculate Time Duration in 3 Steps" subtitle="Instant — precise to the second" steps={[{ number: '1', title: 'Enter Start Date & Time', description: 'Pick your start date and time using the date-time picker.' }, { number: '2', title: 'Enter End Date & Time', description: 'Pick your end date and time. Can be any future or past date.' }, { number: '3', title: 'View Duration Breakdown', description: 'See exact days, hours, minutes and seconds between the two times.' }]} />
         <WhyChoose title="Why Use QuickToolify Time Duration Calculator?" />
         <SimpleAdSlots position="middle" />

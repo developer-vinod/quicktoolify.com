@@ -49,7 +49,50 @@ export default function CssFormatterPage() {
         <ToolHeader title="CSS Formatter & Beautifier" subtitle="Format & Beautify CSS Code Free Online" description="Beautify minified or messy CSS instantly. Auto-indent, consistent spacing. Also minify CSS for production. No signup, 100% free." rating={4.8} reviews="10.2K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="css-formatter" iconBg="#dbeafe" iconColor="#2563eb" />
         <SimpleAdSlots position="top" />
         <CssFormatterClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Format</span><span className="j2p-stat-lbl">& Beautify CSS</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Minify</span><span className="j2p-stat-lbl">For Production</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">CSS3 ✓</span><span className="j2p-stat-lbl">Variables, Media Queries</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free, Browser-based</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About CSS Formatter">
+          <div className="j2p-seo-content">
+            <h2 id="about">CSS Formatter & Beautifier — Format CSS Code Free Online</h2>
+            <p>
+              QuickToolify&apos;s <strong>free CSS formatter</strong> instantly beautifies minified, compressed or
+              poorly written CSS into clean, properly indented code. It also works as a
+              <strong> CSS minifier</strong> — removing all whitespace and comments for the smallest
+              possible production file size. Perfect for front-end developers who need to
+              debug minified CSS or prepare clean code for version control.
+            </p>
+            <h3 id="when">When Should You Format CSS?</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '🔍', title: 'Debugging Minified CSS', description: 'Third-party minified CSS is unreadable. Beautify it to find the exact property causing issues.' },
+                { icon: '🤝', title: 'Code Reviews', description: 'Properly formatted CSS with consistent indentation makes team code reviews much easier.' },
+                { icon: '📦', title: 'Production Build', description: 'Minify CSS before deploying — removes all whitespace to reduce file size by 30–50%.' },
+                { icon: '🔄', title: 'Legacy Code Cleanup', description: 'Reformat old CSS files with inconsistent spacing to match modern coding standards.' },
+                { icon: '📋', title: 'Copy-Paste Cleanup', description: 'CSS copied from Stack Overflow or tutorials often loses indentation. Fix it instantly.' },
+                { icon: '⚡', title: 'Page Speed', description: 'Minified CSS loads faster — fewer bytes for the browser to download and parse.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks title="How to Format CSS in 3 Steps" subtitle="Instant — clean, readable CSS" steps={[{ number: '1', title: 'Paste Your CSS', description: 'Paste any CSS code — minified, compressed or unformatted.' }, { number: '2', title: 'Click Format', description: 'Press Format CSS. Auto-indents, adds spacing and organizes selectors instantly.' }, { number: '3', title: 'Copy Clean CSS', description: 'Copy the formatted CSS and use it in your development or production environment.' }]} />
         <WhyChoose title="Why Use QuickToolify CSS Formatter?" />
         <SimpleAdSlots position="middle" />

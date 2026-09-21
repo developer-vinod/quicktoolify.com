@@ -49,7 +49,50 @@ export default function JavaScriptMinifierPage() {
         <ToolHeader title="JavaScript Minifier" subtitle="Minify & Compress JS Code Free Online" description="Remove whitespace, comments and minify JavaScript instantly. Reduce JS file size by up to 70% for faster page loads. No signup, 100% free." rating={4.8} reviews="12.4K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="javascript-minifier" iconBg="#dbeafe" iconColor="#2563eb" />
         <SimpleAdSlots position="top" />
         <JavascriptMinifierClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">30–70%</span><span className="j2p-stat-lbl">Size Reduction</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">ES5/ES6+</span><span className="j2p-stat-lbl">All JS Versions</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Browser-based</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free, No Signup</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About JavaScript Minifier">
+          <div className="j2p-seo-content">
+            <h2 id="about">JavaScript Minifier — Compress JS Code Free Online</h2>
+            <p>
+              QuickToolify&apos;s <strong>free JavaScript minifier</strong> removes all unnecessary characters from
+              your JS code — whitespace, newlines, comments — without changing functionality.
+              A typical JS file minifies by <strong>30–70%</strong>. Combined with GZIP compression
+              on your server, total savings often exceed <strong>80%</strong>. Faster JS means faster
+              page loads, better Core Web Vitals scores and higher Google rankings.
+            </p>
+            <h3 id="why">Why Minify JavaScript?</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Faster Page Loads', description: 'Smaller JS files download faster — especially critical on mobile and slow connections.' },
+                { icon: '📊', title: 'Better Core Web Vitals', description: 'LCP and FID improve with smaller JS. Google uses CWV as a direct ranking signal.' },
+                { icon: '💰', title: 'Lower Bandwidth Costs', description: 'Reduced file sizes mean lower CDN and hosting costs at scale.' },
+                { icon: '🔒', title: 'Basic Obfuscation', description: 'Minified code is harder to read — provides minimal protection against casual copying.' },
+                { icon: '📦', title: 'Smaller Bundle Size', description: 'Webpack, Vite and other bundlers benefit from pre-minified vendor scripts.' },
+                { icon: '🏆', title: 'SEO Impact', description: 'Google PageSpeed scores improve with minified JS — directly affecting search ranking.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks title="How to Minify JavaScript in 3 Steps" subtitle="Instant — up to 70% size reduction" steps={[{ number: '1', title: 'Paste Your JS Code', description: 'Paste your JavaScript into the editor. Works for any ES5/ES6+ code.' }, { number: '2', title: 'Click Minify', description: 'Press Minify JS. The tool instantly removes whitespace, comments and optimizes code.' }, { number: '3', title: 'Copy Minified Output', description: 'Copy the minified JS and deploy it to your production environment for faster loads.' }]} />
         <WhyChoose title="Why Minify JavaScript with QuickToolify?" />
         <SimpleAdSlots position="middle" />

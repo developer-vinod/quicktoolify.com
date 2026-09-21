@@ -49,7 +49,50 @@ export default function RandomEmojiPickerPage() {
         <ToolHeader title="Random Emoji Picker" subtitle="Pick Random Emojis Instantly — Free Online" description="Generate random emojis for social media, creative projects and fun. 100+ emojis available. Copy all at once. No signup, 100% free." rating={4.7} reviews="5.2K+ Reviews" category="Random Tools" categorySlug="random-tools" slug="random-emoji-picker" iconBg="#fce7f3" iconColor="#db2777" />
         <SimpleAdSlots position="top" />
         <RandomEmojiPickerClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">100+</span><span className="j2p-stat-lbl">Emojis Available</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">50 Picks</span><span className="j2p-stat-lbl">Per Batch</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Copy All</span><span className="j2p-stat-lbl">One Click</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free, No Signup</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Random Emoji Picker">
+          <div className="j2p-seo-content">
+            <h2 id="about">Random Emoji Picker — Pick Random Emojis Free Online</h2>
+            <p>
+              QuickToolify&apos;s <strong>free random emoji picker</strong> instantly selects random emojis
+              from a library of 100+ popular icons. Choose how many you need (1–50), click Pick,
+              and copy individual emojis or all at once. Perfect for <strong>social media captions</strong>,
+              <strong> creative writing</strong>, <strong>icebreaker games</strong> and adding personality
+              to messages and presentations.
+            </p>
+            <h3 id="usecases">Creative Ways to Use Random Emojis</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '📱', title: 'Social Media', description: 'Add random emoji flair to Instagram, Twitter and TikTok captions for more engagement.' },
+                { icon: '🎮', title: 'Team Games', description: 'Use random emojis for icebreakers, guessing games and Slack/Discord activities.' },
+                { icon: '✍️', title: 'Creative Writing', description: 'Use random emojis as writing prompts — tell a story using only the emojis you pick.' },
+                { icon: '🎨', title: 'Design Placeholders', description: 'Use emojis as quick icon placeholders in wireframes and mockups.' },
+                { icon: '🎲', title: 'Random Decisions', description: 'Assign emojis to options and let the random picker choose for you.' },
+                { icon: '🎉', title: 'Celebrations', description: 'Generate random emoji confetti strings for messages and party invitations.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks title="How to Pick Random Emojis in 3 Steps" subtitle="Instant — 100+ emojis available" steps={[{ number: '1', title: 'Set Quantity', description: 'Choose how many emojis to generate — anywhere from 1 to 50.' }, { number: '2', title: 'Click Pick', description: 'Press Pick Random Emojis to instantly generate a random emoji selection.' }, { number: '3', title: 'Copy & Use', description: 'Copy individual emojis or all at once and paste into social media, messages or projects.' }]} />
         <WhyChoose title="Why Use QuickToolify Emoji Picker?" />
         <SimpleAdSlots position="middle" />

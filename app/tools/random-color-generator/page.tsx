@@ -49,7 +49,50 @@ export default function RandomColorGeneratorPage() {
         <ToolHeader title="Random Color Generator" subtitle="Generate Random HEX & RGB Colors Free Online" description="Generate unlimited random colors in HEX and RGB formats. Bulk generate up to 50 colors. Download as CSS variables. No signup, 100% free." rating={4.8} reviews="8.1K+ Reviews" category="Color Tools" categorySlug="color-tools" slug="random-color-generator" iconBg="#fef3c7" iconColor="#f59e0b" />
         <SimpleAdSlots position="top" />
         <RandomColorGeneratorClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">50 Colors</span><span className="j2p-stat-lbl">Per Batch</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">HEX + RGB</span><span className="j2p-stat-lbl">Both Formats</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">CSS Export</span><span className="j2p-stat-lbl">Download Variables</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free, No Signup</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Random Color Generator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Random Color Generator — Generate Random HEX & RGB Colors Free</h2>
+            <p>
+              QuickToolify&apos;s <strong>free random color generator</strong> creates unlimited random colors
+              in <strong>HEX and RGB formats</strong> instantly. Generate 1 to 50 colors per batch,
+              copy individual values or download all as <strong>CSS custom properties</strong> ready to
+              use in your project. Perfect for designers, developers and anyone needing quick
+              color inspiration.
+            </p>
+            <h3 id="usecases">When to Use a Random Color Generator</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '🎨', title: 'UI Mockups', description: 'Pick placeholder colors for wireframes and mockups without finalizing the palette.' },
+                { icon: '🌈', title: 'Design Exploration', description: 'Find unexpected color combinations — random picks often inspire great palettes.' },
+                { icon: '🖥️', title: 'Web Development', description: 'Random colors for test data visualization, charts and dynamic UI elements.' },
+                { icon: '🧪', title: 'A/B Testing', description: 'Generate color variants to test button, banner and CTA performance.' },
+                { icon: '🎯', title: 'Creative Projects', description: 'Art, animations and generative design that needs random color input.' },
+                { icon: '📊', title: 'Data Visualization', description: 'Auto-assign distinct random colors to categories in charts and graphs.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks title="How to Generate Random Colors in 3 Steps" subtitle="Instant — unlimited HEX/RGB colors" steps={[{ number: '1', title: 'Set Quantity', description: 'Choose how many colors to generate — 1 to 50 at once.' }, { number: '2', title: 'Click Generate', description: 'Press Generate Colors. Instant random HEX and RGB colors appear.' }, { number: '3', title: 'Copy or Download CSS', description: 'Copy individual color values or download all as ready-to-use CSS variables.' }]} />
         <WhyChoose title="Why Use QuickToolify Random Color Generator?" />
         <SimpleAdSlots position="middle" />
