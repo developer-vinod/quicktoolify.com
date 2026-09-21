@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'EPUB PDF Converter' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=EPUB%20to%20PDF%20%26%20PDF%20to%20EPUB%20Converter&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F', width: 1200, height: 630, alt: 'EPUB to PDF & PDF to EPUB Converter — Free Online Tool at QuickToolify' }],
   },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true },
@@ -41,9 +41,46 @@ const appSchema = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 }
 
+
+const _faqSchema_epub_pdf_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "What is the EPUB to PDF & PDF to EPUB Converter?", acceptedAnswer: { '@type': 'Answer', text: "The EPUB to PDF & PDF to EPUB Converter is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the EPUB to PDF & PDF to EPUB Converter free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The EPUB to PDF & PDF to EPUB Converter is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the EPUB to PDF & PDF to EPUB Converter?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the EPUB to PDF & PDF to EPUB Converter?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the EPUB to PDF & PDF to EPUB Converter on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The EPUB to PDF & PDF to EPUB Converter is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the EPUB to PDF & PDF to EPUB Converter add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the EPUB to PDF & PDF to EPUB Converter is completely watermark-free. Your results are clean and professional." } }
+  ],
+};
+
+const _howToSchema_epub_pdf_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use EPUB to PDF & PDF to EPUB Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the EPUB to PDF & PDF to EPUB Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/epub-pdf-converter' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the EPUB to PDF & PDF to EPUB Converter requires.", url: 'https://www.quicktoolify.com/tools/epub-pdf-converter' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/epub-pdf-converter' }
+  ],
+};
+
+const _breadcrumbSchema_epub_pdf_converter = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Online Tools", item: 'https://www.quicktoolify.com/category/file-converters' },
+    { '@type': 'ListItem', position: 3, name: "EPUB to PDF & PDF to EPUB Converter", item: 'https://www.quicktoolify.com/tools/epub-pdf-converter' },
+  ],
+};
+
 export default function EpubPdfConverterPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
 

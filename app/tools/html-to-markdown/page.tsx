@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://www.quicktoolify.com/api/og?title=HTML%20to%20Markdown%20Converter&category=Converter+Tools&color=%2306b6d4&emoji=%F0%9F%94%84`, width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -64,9 +64,33 @@ const relatedTools = [
   { name: 'URL Encoder/Decoder', slug: 'url-encoder', description: 'Encode and decode URL strings.', icon: '🔗', iconBg: '#fef3c7', iconColor: '#f59e0b' },
 ];
 
+
+const _howToSchema_html_to_markdown = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use HTML to Markdown Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the HTML to Markdown Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/html-to-markdown' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the HTML to Markdown Converter requires.", url: 'https://www.quicktoolify.com/tools/html-to-markdown' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/html-to-markdown' }
+  ],
+};
+
+const _breadcrumbSchema_html_to_markdown = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Converter Tools", item: 'https://www.quicktoolify.com/category/converter-tools' },
+    { '@type': 'ListItem', position: 3, name: "HTML to Markdown Converter", item: 'https://www.quicktoolify.com/tools/html-to-markdown' },
+  ],
+};
+
 export default function HtmlToMarkdownPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />

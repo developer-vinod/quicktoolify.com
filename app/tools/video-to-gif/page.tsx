@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
+    images: [{ url: `https://www.quicktoolify.com/api/og?title=Video%20to%20GIF%20Converter&category=Video+Tools&color=%23ef4444&emoji=%F0%9F%8E%AC`, width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -86,9 +86,23 @@ const relatedTools = [
   { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert between video formats.', icon: '🎞️', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
+
+const _howToSchema_video_to_gif = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Video to GIF Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Video to GIF Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/video-to-gif' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Video to GIF Converter requires.", url: 'https://www.quicktoolify.com/tools/video-to-gif' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/video-to-gif' }
+  ],
+};
+
 export default function VideoToGifPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />

@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     type: 'website',
     url: TOOL,
     siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify QR Code Generator' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'QR Code Generator — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'QR Code Generator - Free Online', description: 'Generate custom QR codes free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'QR Code Generator - Free Online', description: 'Generate custom QR codes free. No signup, no watermark.', images: ['https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

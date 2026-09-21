@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'MP3 Cutter Online Free — Trim & Cut MP3, Make Ringtones',
     description: 'Cut and trim MP3 files online. Preview and download instantly. Free, no signup, no watermark.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'MP3 Cutter Online' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=MP3%20Cutter%20Online%20Free&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'MP3 Cutter Online Free — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'MP3 Cutter Online Free', description: 'Trim and cut MP3 files instantly. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'MP3 Cutter Online Free', description: 'Trim and cut MP3 files instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=MP3%20Cutter%20Online%20Free&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

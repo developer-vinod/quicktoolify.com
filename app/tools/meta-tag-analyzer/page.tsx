@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Meta Tag Analyzer - Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Meta%20Tag%20Analyzer&category=SEO%20Tools&color=%2310b981&emoji=%F0%9F%93%88', width: 1200, height: 630, alt: 'Meta Tag Analyzer — Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -65,9 +65,33 @@ const schemas = [
   },
 ];
 
+
+const _howToSchema_meta_tag_analyzer = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Meta Tag Analyzer Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Meta Tag Analyzer. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/meta-tag-analyzer' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Meta Tag Analyzer requires.", url: 'https://www.quicktoolify.com/tools/meta-tag-analyzer' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/meta-tag-analyzer' }
+  ],
+};
+
+const _breadcrumbSchema_meta_tag_analyzer = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "SEO Tools", item: 'https://www.quicktoolify.com/category/seo-tools' },
+    { '@type': 'ListItem', position: 3, name: "Meta Tag Analyzer", item: 'https://www.quicktoolify.com/tools/meta-tag-analyzer' },
+  ],
+};
+
 export default function MetaTagAnalyzerPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />

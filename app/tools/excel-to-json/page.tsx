@@ -26,9 +26,46 @@ const appSchema = {
   applicationCategory: 'DeveloperTool', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 }
 
+
+const _faqSchema_excel_to_json = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "What is the Excel to JSON Converter?", acceptedAnswer: { '@type': 'Answer', text: "The Excel to JSON Converter is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the Excel to JSON Converter free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Excel to JSON Converter is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the Excel to JSON Converter?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the Excel to JSON Converter?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the Excel to JSON Converter on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Excel to JSON Converter is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the Excel to JSON Converter add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Excel to JSON Converter is completely watermark-free. Your results are clean and professional." } }
+  ],
+};
+
+const _howToSchema_excel_to_json = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Excel to JSON Converter Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Excel to JSON Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/excel-to-json' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Excel to JSON Converter requires.", url: 'https://www.quicktoolify.com/tools/excel-to-json' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/excel-to-json' }
+  ],
+};
+
+const _breadcrumbSchema_excel_to_json = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Excel Tools", item: 'https://www.quicktoolify.com/category/excel-tools' },
+    { '@type': 'ListItem', position: 3, name: "Excel to JSON Converter", item: 'https://www.quicktoolify.com/tools/excel-to-json' },
+  ],
+};
+
 export default function ExcelToJsonPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <ToolLayout activeCategorySlug="excel-tools">

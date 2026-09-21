@@ -98,9 +98,10 @@ export async function GET(req: NextRequest) {
     result = await fireBackground('/api/cron/seo-engine?mode=index', secret)
 
   } else if (utcHour === 8) {
-    // 8 AM UTC — Full site re-index (all URLs)
-    task = 'index-all'
-    result = await fireBackground('/api/cron/index-all', secret)
+    // 8 AM UTC — Bulk index ALL tools + categories (IndexNow = no quota limit)
+    // Also triggers Google Indexing API for high-priority URLs (200/day quota)
+    task = 'bulk-index-all'
+    result = await fireBackground('/api/admin/bulk-index', secret)
 
   } else if (utcHour === 10) {
     // 10 AM UTC — Blog generation #2 (USA morning peak)

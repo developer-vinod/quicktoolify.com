@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'Audio Fade Effects Free | QuickToolify', description: 'Add fade in and fade out to audio files. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Audio Fade Effects Free | QuickToolify', description: 'Add fade in and fade out to audio files. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Audio%20Fade%20In%20Out%20Effects&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

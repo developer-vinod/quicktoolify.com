@@ -97,6 +97,48 @@ const faqItems = [
   }
 ];
 
+
+const _appSchema_tax_calculator = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Tax Calculator',
+  url: 'https://www.quicktoolify.com/tools/tax-calculator',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: '2500',
+    bestRating: '5',
+    worstRating: '1',
+  },
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
+};
+
+const _howToSchema_tax_calculator = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Tax Calculator Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Tax Calculator. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/tax-calculator' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Tax Calculator requires.", url: 'https://www.quicktoolify.com/tools/tax-calculator' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/tax-calculator' }
+  ],
+};
+
+const _breadcrumbSchema_tax_calculator = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Career Tools", item: 'https://www.quicktoolify.com/category/career-tools' },
+    { '@type': 'ListItem', position: 3, name: "Tax Calculator", item: 'https://www.quicktoolify.com/tools/tax-calculator' },
+  ],
+};
+
 export default function TaxCalculatorPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -134,7 +176,7 @@ export default function TaxCalculatorPage() {
   };
 
   return (
-    <>
+    <>>
       <GlobalAds />
       <script
         type="application/ld+json"

@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Regex Tester   -   Test Regular Expressions Free Online',
     description: 'Test regex patterns with real-time match highlighting. Match and replace modes. Quick patterns for email, URL, phone. No signup, 100% free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify Regex Tester' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Regex%20Tester&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F', width: 1200, height: 630, alt: 'Regex Tester — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Regex Tester   -   Test Regex Free | QuickToolify', description: 'Real-time regex testing with match highlighting. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Regex Tester   -   Test Regex Free | QuickToolify', description: 'Real-time regex testing with match highlighting. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Regex%20Tester&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

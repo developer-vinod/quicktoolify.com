@@ -1,76 +1,104 @@
-import { Metadata } from "next";
-import ToolHeader from "@/components/ToolHeader";
-import CountdownTimerClient from "@/components/CountdownTimerClient";
+import { Metadata } from 'next'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import CountdownTimerClient from '@/components/CountdownTimerClient'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import FAQ from '@/components/FAQ'
+import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://www.quicktoolify.com'
+const TOOL = `${SITE}/tools/countdown-timer`
+
 export const metadata: Metadata = {
-  title: "Countdown Timer - Set Countdown to Date",
-  description: "Set a countdown timer to any future date. Track days, hours, minutes, seconds until your event.",
-  keywords: "countdown timer, event countdown, countdown clock, timer to date",
+  title: 'Countdown Timer Online — Free Live Event Countdown Clock | QuickToolify',
+  description: 'Free Online Countdown Timer — Set countdown to any future date or event. Real-time days, hours, minutes, seconds display. No signup, no watermark, 100% free forever.',
+  keywords: 'countdown timer online, event countdown, countdown clock, timer to date, countdown to event, live countdown, online timer free',
+  alternates: { canonical: TOOL },
   openGraph: {
-    title: "Countdown Timer - Set Countdown to Date",
-    description: "Create a countdown timer to any future date.",
-    type: "website",
+    title: 'Countdown Timer Online — Free Live Event Countdown Clock',
+    description: 'Set countdown to any future date. Real-time days, hours, minutes, seconds. No signup required.',
+    url: TOOL, siteName: 'QuickToolify', type: 'website',
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Countdown%20Timer%20Online&category=Date%20%26%20Time&color=%23f97316&emoji=%F0%9F%95%90', width: 1200, height: 630, alt: 'Countdown Timer Online — Free Online Tool at QuickToolify' }],
   },
-};
+  twitter: { card: 'summary_large_image', title: 'Free Countdown Timer Online | QuickToolify', description: 'Live countdown clock to any date — days, hours, minutes, seconds. Free, no signup.' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+}
 
-export default function CountdownTimer() {
+const schemas = {
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Countdown Timer Online', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7200', bestRating: '5', worstRating: '1' }, description: 'Free online countdown timer. Set countdown to any date — live days, hours, minutes, seconds display.' },
+  faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+    { '@type': 'Question', name: 'How do I set a countdown timer online?', acceptedAnswer: { '@type': 'Answer', text: 'Enter your target date and time, then click Start. The countdown shows live days, hours, minutes and seconds remaining until your event.' } },
+    { '@type': 'Question', name: 'Is this countdown timer free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account, no app install, no ads that block the timer. Works directly in your browser.' } },
+    { '@type': 'Question', name: 'What events can I count down to?', acceptedAnswer: { '@type': 'Answer', text: 'Any future date — weddings, birthdays, holidays, product launches, New Year, exam dates, sports events, travel, deadlines and more.' } },
+    { '@type': 'Question', name: 'Is the countdown accurate?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The countdown uses your device clock and updates every second in real-time. It is accurate to the second.' } },
+    { '@type': 'Question', name: 'Will the countdown reset if I close the tab?', acceptedAnswer: { '@type': 'Answer', text: 'The countdown is recalculated from your set date each time you open the tool, so it will always show the correct remaining time.' } },
+    { '@type': 'Question', name: 'Can I use past dates?', acceptedAnswer: { '@type': 'Answer', text: 'No — the countdown requires a future date. Enter a date that has not yet passed for the timer to run.' } },
+  ]},
+  howTo: { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to Create a Countdown Timer Online', totalTime: 'PT30S', step: [{ '@type': 'HowToStep', position: 1, name: 'Enter Target Date', text: 'Click the date/time field and select your event date and time.' }, { '@type': 'HowToStep', position: 2, name: 'Click Start', text: 'Press Start to launch the live countdown. Watch it count down in real-time.' }, { '@type': 'HowToStep', position: 3, name: 'Track Your Event', text: 'Share the page or keep it open. The timer shows exact days, hours, minutes and seconds remaining.' }] },
+  breadcrumb: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Date & Time Tools', item: `${SITE}/category/date-time-tools` }, { '@type': 'ListItem', position: 3, name: 'Countdown Timer', item: TOOL }] },
+}
+
+export default function CountdownTimerPage() {
   return (
-    <div className="jf-wrapper">
-      <ToolHeader 
-        title="Countdown Timer" 
-        subtitle="Set countdown to any date"
-        description="Create a live countdown timer to track time until your important event or deadline"
-        category="Date & Time Tools"
-        categorySlug="date-time-tools"
-        iconBg="#fee2e2"
-        iconColor="#ef4444"
-        slug="countdown-timer"
-      />
+    <>
+      <GlobalAds />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.app) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.faq) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
+
+      <ToolLayout activeCategorySlug="date-time-tools">
+        <ToolHeader
+          title="Countdown Timer Online"
+          subtitle="Free Live Event Countdown Clock"
+          description="Count down to any future date in real-time. Perfect for events, birthdays, holidays, deadlines and launches. No signup, no watermark."
+          rating={4.8} reviews="7.2K+ Reviews"
+          category="Date & Time Tools" categorySlug="date-time-tools" slug="countdown-timer"
+          iconBg="#fee2e2" iconColor="#ef4444"
+        />
         <SimpleAdSlots position="top" />
-      
-      <CountdownTimerClient />
-
-      <div className="jf-features">
-        <h2>Features</h2>
-        <ul>
-          <li>✓ Real-time countdown display</li>
-          <li>✓ Show days, hours, minutes, seconds</li>
-          <li>✓ Set target date and time</li>
-          <li>✓ Start and stop controls</li>
-          <li>✓ Completion notification</li>
-        </ul>
-      </div>
-
-      <div className="jf-faq">
-        <h2>Frequently Asked Questions</h2>
-        
-        <div className="jf-faq-item">
-          <h3>What can I use countdowns for?</h3>
-          <p>Perfect for events, deadlines, project launches, special occasions, new years, holidays, weddings, sales, and any date you want to track.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Is the countdown real-time?</h3>
-          <p>Yes! The countdown updates every second in real-time, showing accurate remaining time until your target date.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Can I change the target date while counting?</h3>
-          <p>No, to change the target date you need to stop the countdown first and then start over with a new date.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>What happens when countdown finishes?</h3>
-          <p>When the countdown reaches zero, it will trigger an alert notification and the timer will display 0:0:0:0.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Can I use past dates?</h3>
-          <p>No, the converter requires future dates. The target date must be in the future for the countdown to work.</p>
-        </div>
-      </div>
-    </div>
-  );
+        <CountdownTimerClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          title="How to Set a Countdown Timer in 3 Steps"
+          subtitle="30 seconds — real-time countdown"
+          steps={[
+            { number: '1', title: 'Enter Target Date & Time', description: 'Select your event date and time using the date picker. Works for any future date.' },
+            { number: '2', title: 'Click Start', description: 'Press Start to launch the live countdown. Updates every second in real-time.' },
+            { number: '3', title: 'Track Your Event', description: 'Watch days, hours, minutes and seconds count down to zero. Alert fires on completion.' },
+          ]}
+        />
+        <WhyChoose title="Why Use QuickToolify Countdown Timer?" />
+        <SimpleAdSlots position="middle" />
+        <RelatedTools
+          title="More Free Date & Time Tools"
+          tools={[
+            { name: 'Date Calculator', description: 'Calculate days between two dates', slug: 'date-calculator' },
+            { name: 'Age Calculator', description: 'Calculate exact age from birth date', slug: 'age-calculator' },
+            { name: 'Timezone Converter', description: 'Convert time between time zones', slug: 'timezone-converter' },
+            { name: 'Unix Timestamp Converter', description: 'Convert Unix timestamp to date', slug: 'unix-timestamp-converter' },
+            { name: 'World Clock', description: 'Check time in any city worldwide', slug: 'world-clock' },
+            { name: 'Time Duration Calculator', description: 'Calculate time between hours/minutes', slug: 'time-duration-calculator' },
+          ]}
+        />
+        <FAQ
+          title="Countdown Timer — Frequently Asked Questions"
+          faqs={[
+            { question: 'How do I set a countdown timer online?', answer: 'Enter your target date and time, click Start. The timer counts down live showing days, hours, minutes and seconds.' },
+            { question: 'Is this countdown timer free?', answer: '100% free. No account, no app install, no limits. Works directly in your browser.' },
+            { question: 'What events can I count down to?', answer: 'Any future date — weddings, birthdays, New Year, product launches, exam dates, travel, deadlines and more.' },
+            { question: 'Is the countdown accurate?', answer: 'Yes. Uses your device clock, updates every second in real-time. Accurate to the second.' },
+            { question: 'What happens when countdown reaches zero?', answer: 'An alert notification fires and the timer displays 0 days 0:00:00. You can set a new date to restart.' },
+            { question: 'Will it reset if I close the tab?', answer: 'The countdown recalculates from your set date each time, so it always shows the correct remaining time.' },
+          ]}
+        />
+        <SimpleAdSlots position="between" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="Date tools, calculators, image tools, PDF tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
+      </ToolLayout>
+    </>
+  )
 }

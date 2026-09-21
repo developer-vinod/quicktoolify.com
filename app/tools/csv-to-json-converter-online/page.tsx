@@ -23,13 +23,13 @@ export const metadata: Metadata = {
     type: 'website',
     url: TOOL,
     siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify CSV to JSON Converter' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=CSV%20to%20JSON%20Converter%20Online&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84', width: 1200, height: 630, alt: 'CSV to JSON Converter Online — Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'CSV to JSON Converter Online — Free, Instant | QuickToolify',
     description: 'Convert CSV to JSON online free. No signup, no watermark. Supports custom delimiters.',
-    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
+    images: ['https://www.quicktoolify.com/api/og?title=CSV%20to%20JSON%20Converter%20Online&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84'],
   },
   alternates: { canonical: TOOL },
   robots: {

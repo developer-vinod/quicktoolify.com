@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Screen Recording Tool — Record Screen Free Online No Install',
     description: 'Record your screen free online. No download required. Save as WebM or MP4.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Screen Recording Tool' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Screen%20Recording%20Tool&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC', width: 1200, height: 630, alt: 'Screen Recording Tool — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Screen Recorder Online Free', description: 'Record screen free. No install, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Screen Recorder Online Free', description: 'Record screen free. No install, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Screen%20Recording%20Tool&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

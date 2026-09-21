@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Meeting Time Zone Finder' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=AI%20Meeting%20Time%20Zone%20Finder&category=Date%20%26%20Time&color=%23f97316&emoji=%F0%9F%95%90', width: 1200, height: 630, alt: 'AI Meeting Time Zone Finder — Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI Meeting Time Zone Finder | QuickToolify',
     description: 'Find the best meeting time across multiple time zones. Free, no signup required.',
-    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
+    images: ['https://www.quicktoolify.com/api/og?title=AI%20Meeting%20Time%20Zone%20Finder&category=Date%20%26%20Time&color=%23f97316&emoji=%F0%9F%95%90'],
   },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
@@ -99,12 +99,26 @@ const schemas = [
   },
 ];
 
+
+const _howToSchema_meeting_timezone_finder = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use AI Meeting Time Zone Finder Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the AI Meeting Time Zone Finder. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/meeting-timezone-finder' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the AI Meeting Time Zone Finder requires.", url: 'https://www.quicktoolify.com/tools/meeting-timezone-finder' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/meeting-timezone-finder' }
+  ],
+};
+
 export default function MeetingTimeZoneFinderPage() {
   // derive related tools from categories list (map 'desc' -> 'description')
   const dateCategory = (require('@/lib/categories') as any).categories?.find((c: any) => c.slug === 'date-time-tools')
   const relatedTools = (dateCategory?.tools || []).slice(0, 6).map((t: any) => ({ name: t.name, description: t.desc || '', slug: t.slug }))
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />

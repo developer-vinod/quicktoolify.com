@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Plagiarism Checker Advanced — Detect Duplicate Content Free',
     description: 'Detect plagiarism and duplicate content instantly. Free, no signup required.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Plagiarism Checker' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F', width: 1200, height: 630, alt: 'Plagiarism Checker Advanced — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Plagiarism Checker — Free Online', description: 'Detect duplicate content instantly. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Plagiarism Checker — Free Online', description: 'Detect duplicate content instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

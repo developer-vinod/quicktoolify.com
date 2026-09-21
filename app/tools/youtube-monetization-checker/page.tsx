@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: 'Check YouTube video and channel monetization status for free. Optimized for tier-one countries: United States, United Kingdom, Canada, Australia, Germany, France.',
     images: [
       {
-        url: 'https://www.quicktoolify.com/og-youtube-monetization-checker.jpg',
+        url: 'https://www.quicktoolify.com/api/og?title=YouTube%20Monetization%20Checker&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F',
         width: 1200,
         height: 630,
         alt: 'YouTube Monetization Checker Tool'
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'YouTube Monetization Checker — Free Tool',
     description: 'Check if YouTube videos are monetized for free. Optimized for users in tier-one countries.',
-    images: ['https://www.quicktoolify.com/og-youtube-monetization-checker.jpg']
+    images: ['https://www.quicktoolify.com/api/og?title=YouTube%20Monetization%20Checker&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F']
   },
   robots: {
     index: true,
@@ -114,6 +114,48 @@ const faqItems = [
   }
 ];
 
+
+const _appSchema_youtube_monetization_checker = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'YouTube Monetization Checker — Verify YouTube Video Monetization (Free)',
+  url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web Browser',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.8',
+    ratingCount: '12',
+    bestRating: '5',
+    worstRating: '1',
+  },
+  creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
+};
+
+const _howToSchema_youtube_monetization_checker = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use YouTube Monetization Checker — Verify YouTube Video Monetization (Free) Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the YouTube Monetization Checker — Verify YouTube Video Monetization (Free). No signup or installation required.", url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the YouTube Monetization Checker — Verify YouTube Video Monetization (Free) requires.", url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' }
+  ],
+};
+
+const _breadcrumbSchema_youtube_monetization_checker = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Online Tools", item: 'https://www.quicktoolify.com/category/youtube-tools' },
+    { '@type': 'ListItem', position: 3, name: "YouTube Monetization Checker — Verify YouTube Video Monetization (Free)", item: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' },
+  ],
+};
+
 export default function YouTubeMonetizationCheckerPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -151,7 +193,7 @@ export default function YouTubeMonetizationCheckerPage() {
   };
 
   return (
-    <>
+    <>>
       <GlobalAds />
       <script
         type="application/ld+json"

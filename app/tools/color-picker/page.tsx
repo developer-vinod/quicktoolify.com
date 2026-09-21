@@ -40,13 +40,13 @@ export const metadata: Metadata = {
     url: TOOL,
     siteName: 'QuickToolify',
     locale: 'en_US',
-    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'Color Picker - Free Online HEX RGB HSL Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Color%20Picker&category=Color%20Tools&color=%23ec4899&emoji=%F0%9F%8E%A8', width: 1200, height: 630, alt: 'Color Picker — Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Color Picker — Free Online HEX, RGB & HSL Color Tool | QuickToolify',
     description: '✅ Pick colors and get HEX, RGB, and HSL codes instantly. Eyedropper tool included. No signup, 100% free.',
-    images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
+    images: ['https://www.quicktoolify.com/api/og?title=Color%20Picker&category=Color%20Tools&color=%23ec4899&emoji=%F0%9F%8E%A8'],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

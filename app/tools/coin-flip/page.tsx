@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/coin-flip',
   },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/coin-flip' },
 }
 
 const appSchema = {
@@ -81,9 +82,47 @@ const faqItems = [
   },
 ]
 
+
+const _faqSchema_coin_flip = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: "What is the Free Online Coin Flip - Make Random Decisions Instantly?", acceptedAnswer: { '@type': 'Answer', text: "The Free Online Coin Flip - Make Random Decisions Instantly is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the Free Online Coin Flip - Make Random Decisions Instantly free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Free Online Coin Flip - Make Random Decisions Instantly is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the Free Online Coin Flip - Make Random Decisions Instantly?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the Free Online Coin Flip - Make Random Decisions Instantly?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the Free Online Coin Flip - Make Random Decisions Instantly on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Free Online Coin Flip - Make Random Decisions Instantly is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the Free Online Coin Flip - Make Random Decisions Instantly add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Free Online Coin Flip - Make Random Decisions Instantly is completely watermark-free. Your results are clean and professional." } }
+  ],
+};
+
+const _howToSchema_coin_flip = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Free Online Coin Flip - Make Random Decisions Instantly Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Free Online Coin Flip - Make Random Decisions Instantly. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/coin-flip' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Free Online Coin Flip - Make Random Decisions Instantly requires.", url: 'https://www.quicktoolify.com/tools/coin-flip' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/coin-flip' }
+  ],
+};
+
+const _breadcrumbSchema_coin_flip = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
+    { '@type': 'ListItem', position: 2, name: "Random Tools", item: 'https://www.quicktoolify.com/category/random-tools' },
+    { '@type': 'ListItem', position: 3, name: "Free Online Coin Flip - Make Random Decisions Instantly", item: 'https://www.quicktoolify.com/tools/coin-flip' },
+  ],
+};
+
 export default function Page() {
   return (
-    <ToolLayout activeCategorySlug="random-tools">
+    <>
+      <ToolLayout activeCategorySlug="random-tools">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -134,5 +173,6 @@ export default function Page() {
 
       <CTABanner title="Make a Quick Decision" subtitle="Flip a coin and let randomness decide!" ctaText="Explore All Tools" ctaHref="/" />
     </ToolLayout>
+  </>
   )
 }

@@ -32,13 +32,13 @@ export const metadata: Metadata = {
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Audio Trimmer - Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Audio%20Trimmer&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Audio Trimmer — Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Audio Trimmer Free Online | QuickToolify',
     description: '✅ Cut and trim audio files in seconds. Free online.',
-    images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
+    images: ['https://www.quicktoolify.com/api/og?title=Audio%20Trimmer&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'],
   },
   robots: {
     index: true,
@@ -95,9 +95,23 @@ const relatedTools = [
   { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from videos.', icon: '📥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
+
+const _howToSchema_audio_trimmer = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Audio Trimmer Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Audio Trimmer. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/audio-trimmer' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Audio Trimmer requires.", url: 'https://www.quicktoolify.com/tools/audio-trimmer' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/audio-trimmer' }
+  ],
+};
+
 export default function AudioTrimmerPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />

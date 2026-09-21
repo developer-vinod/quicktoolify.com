@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'Random Name Picker — Free Online Name Selector & Wheel',
     description: 'Pick random names from any list. Free spin wheel animation. Perfect for contests and giveaways.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Random Name Picker' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20Name%20Picker&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random Name Picker — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Random Name Picker — Free Online', description: 'Pick random names from your list. Free, no signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Random Name Picker — Free Online', description: 'Pick random names from your list. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Random%20Name%20Picker&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 

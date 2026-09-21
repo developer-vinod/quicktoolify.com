@@ -1,25 +1,27 @@
 {
   "functions": {
-    "app/api/remove-background/route.ts": { "maxDuration": 10 },
-    "app/api/blog-generate/route.ts": { "maxDuration": 10 },
-    "app/api/blog-cron/route.ts": { "maxDuration": 10 },
-    "app/api/admin/generate/route.ts": { "maxDuration": 10 },
-    "app/api/admin/auto-index/route.ts": { "maxDuration": 10 },
-    "app/api/admin/index-blogs/route.ts": { "maxDuration": 10 },
-    "app/api/admin/seo-agent/route.ts": { "maxDuration": 10 },
-    "app/api/admin/catchup/route.ts": { "maxDuration": 10 },
-    "app/api/cron/index-all/route.ts": { "maxDuration": 10 },
-    "app/api/cron/reindex-blogs/route.ts": { "maxDuration": 10 },
-    "app/api/cron/seo-engine/route.ts": { "maxDuration": 10 },
-    "app/api/cron/master/route.ts": { "maxDuration": 10 },
-    "app/api/admin/seo-engine-status/route.ts": { "maxDuration": 10 },
-    "app/api/admin/db-cleanup/route.ts": { "maxDuration": 10 },
-    "app/api/admin/generate-all/route.ts": { "maxDuration": 60 }
+    "app/api/remove-background/route.ts":         { "maxDuration": 10 },
+    "app/api/blog-generate/route.ts":             { "maxDuration": 10 },
+    "app/api/blog-cron/route.ts":                 { "maxDuration": 10 },
+    "app/api/admin/generate/route.ts":            { "maxDuration": 10 },
+    "app/api/admin/auto-index/route.ts":          { "maxDuration": 10 },
+    "app/api/admin/index-blogs/route.ts":         { "maxDuration": 10 },
+    "app/api/admin/seo-agent/route.ts":           { "maxDuration": 10 },
+    "app/api/admin/catchup/route.ts":             { "maxDuration": 10 },
+    "app/api/cron/index-all/route.ts":            { "maxDuration": 60 },
+    "app/api/cron/reindex-blogs/route.ts":        { "maxDuration": 10 },
+    "app/api/cron/seo-engine/route.ts":           { "maxDuration": 10 },
+    "app/api/cron/master/route.ts":               { "maxDuration": 10 },
+    "app/api/admin/seo-engine-status/route.ts":   { "maxDuration": 10 },
+    "app/api/admin/db-cleanup/route.ts":          { "maxDuration": 10 },
+    "app/api/admin/generate-all/route.ts":        { "maxDuration": 60 },
+    "app/api/admin/bulk-index/route.ts":          { "maxDuration": 60 },
+    "app/api/admin/gsc-index-status/route.ts":    { "maxDuration": 60 }
   },
   "crons": [
     {
       "path": "/api/cron/master",
-      "schedule": "0 3 * * *"
+      "schedule": "0 * * * *"
     },
     {
       "path": "/api/admin/db-cleanup",

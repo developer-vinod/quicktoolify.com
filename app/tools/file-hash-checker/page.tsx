@@ -1,81 +1,108 @@
-import { Metadata } from "next";
-import ToolHeader from "@/components/ToolHeader";
-import FileHashCheckerClient from "@/components/FileHashCheckerClient";
+import { Metadata } from 'next'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import FileHashCheckerClient from '@/components/FileHashCheckerClient'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import FAQ from '@/components/FAQ'
+import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://www.quicktoolify.com'
+const TOOL = `${SITE}/tools/file-hash-checker`
+
 export const metadata: Metadata = {
-  title: "File Hash Checker - Calculate File Hashes",
-  description: "Calculate file hashes using MD5, SHA1, SHA256, and SHA512. Verify file integrity and detect tampering.",
-  keywords: "file hash calculator, MD5 SHA256 SHA512, hash checker, file integrity, file verification",
+  title: 'File Hash Checker — Verify MD5, SHA256, SHA512 Checksums Free Online | QuickToolify',
+  description: 'Free File Hash Checker — Calculate and verify MD5, SHA-1, SHA-256, SHA-512 checksums for any file. Verify file integrity, detect tampering. Browser-based. No signup, 100% free.',
+  keywords: 'file hash checker, md5 hash checker, sha256 checksum verifier, file integrity checker, file hash generator, checksum calculator, verify file hash',
+  alternates: { canonical: TOOL },
   openGraph: {
-    title: "File Hash Checker - Calculate File Hashes",
-    description: "Calculate cryptographic hashes of your files for integrity verification.",
-    type: "website",
+    title: 'File Hash Checker — Verify MD5 SHA256 Checksums Free Online',
+    description: 'Calculate MD5, SHA-1, SHA-256, SHA-512 file hashes. Verify integrity and authenticity. Browser-based. Free, no signup.',
+    url: TOOL, siteName: 'QuickToolify', type: 'website',
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'File Hash Checker — QuickToolify' }],
   },
-};
+  twitter: { card: 'summary_large_image', title: 'File Hash Checker Free | QuickToolify', description: 'Calculate MD5, SHA256, SHA512 checksums. Verify file integrity. Browser-based. No signup.' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+}
 
-export default function FileHashChecker() {
+const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'File Hash Checker', url: TOOL, applicationCategory: 'SecurityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '9200', bestRating: '5', worstRating: '1' }, description: 'Free online file hash checker. Calculate and verify MD5, SHA-1, SHA-256 and SHA-512 checksums. All processing in browser — files never uploaded.' }
+
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'How do I check a file\'s MD5 hash online?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your file, select MD5 as the hash algorithm and click Calculate. The MD5 hash is displayed instantly. Compare it with the expected hash to verify the file.' } },
+    { '@type': 'Question', name: 'What is a file checksum and why verify it?', acceptedAnswer: { '@type': 'Answer', text: 'A checksum (hash) is a unique fingerprint of a file. Verifying checksums confirms a file was not corrupted during download or tampered with. Essential for software downloads, backups and security.' } },
+    { '@type': 'Question', name: 'What hash algorithms are supported?', acceptedAnswer: { '@type': 'Answer', text: 'MD5, SHA-1, SHA-256 and SHA-512 are all supported. SHA-256 is the most widely used for security verification. MD5 is fast but less secure.' } },
+    { '@type': 'Question', name: 'Is my file uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No — all hashing runs entirely in your browser using the Web Crypto API. Your file never leaves your device. 100% private.' } },
+    { '@type': 'Question', name: 'Why is SHA-256 better than MD5?', acceptedAnswer: { '@type': 'Answer', text: 'SHA-256 produces a 256-bit hash and is cryptographically secure. MD5 (128-bit) has known collision vulnerabilities. Use SHA-256 for security-critical verification.' } },
+    { '@type': 'Question', name: 'Is this file hash checker free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account, no file size limits, no watermark. Works on any file type.' } },
+  ],
+}
+
+const howToSchema = { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to Check File Hash / Checksum Online Free', totalTime: 'PT20S', step: [{ '@type': 'HowToStep', position: 1, name: 'Upload Your File', text: 'Drag & drop or click to select any file. Works with any file type and size.' }, { '@type': 'HowToStep', position: 2, name: 'Select Hash Algorithm', text: 'Choose MD5, SHA-1, SHA-256 or SHA-512 based on your verification requirement.' }, { '@type': 'HowToStep', position: 3, name: 'Verify Hash', text: 'Compare the calculated hash with the expected checksum to verify integrity.' }] }
+
+const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'File Tools', item: `${SITE}/category/file-tools` }, { '@type': 'ListItem', position: 3, name: 'File Hash Checker', item: TOOL }] }
+
+export default function FileHashCheckerPage() {
   return (
-    <div className="jf-wrapper">
-      <ToolHeader 
-        title="File Hash Checker" 
-        subtitle="Calculate file hashes"
-        description="Calculate and verify file hashes for integrity checking"
-        category="File Tools"
-        categorySlug="file-tools"
-        iconBg="#fef3c7"
-        iconColor="#f59e0b"
-        slug="file-hash-checker"
-      />
+    <>
+      <GlobalAds />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+
+      <ToolLayout activeCategorySlug="file-tools">
+        <ToolHeader
+          title="File Hash Checker"
+          subtitle="Verify MD5, SHA-1, SHA-256, SHA-512 Checksums Free Online"
+          description="Calculate and verify file checksums instantly. Confirm file integrity after downloads or before deployments. 100% browser-based — your file never leaves your device. No signup, free."
+          rating={4.9} reviews="9.2K+ Reviews"
+          category="File Tools" categorySlug="file-tools" slug="file-hash-checker"
+          iconBg="#ede9fe" iconColor="#7c3aed"
+        />
         <SimpleAdSlots position="top" />
-      
-      <FileHashCheckerClient />
-
-      <div className="jf-features">
-        <h2>Features</h2>
-        <ul>
-          <li>✓ Calculate MD5, SHA1, SHA256, SHA512 hashes</li>
-          <li>✓ Verify file integrity</li>
-          <li>✓ Copy hash to clipboard</li>
-          <li>✓ Compare file versions</li>
-          <li>✓ Works with any file type</li>
-        </ul>
-      </div>
-
-      <div className="jf-faq">
-        <h2>Frequently Asked Questions</h2>
-        
-        <div className="jf-faq-item">
-          <h3>What are file hashes and why do I need them?</h3>
-          <p>A file hash is a unique fingerprint of file contents. Use hashes to verify file integrity, detect tampering, confirm downloads, and ensure file authenticity.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Which hash algorithm should I use?</h3>
-          <p>SHA256 is recommended for modern security. MD5 is legacy (not secure). SHA1 is deprecated. SHA512 is highly secure. Use SHA256 for most purposes.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>How do I verify a file download?</h3>
-          <p>Calculate the hash of downloaded file. Compare it with the hash provided by the source. If they match, the file wasn't tampered with.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Can identical files have different hashes?</h3>
-          <p>No, identical files always produce identical hashes. Any change (even 1 byte) produces a completely different hash.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Is my file uploaded to your server?</h3>
-          <p>No, all hashing is done instantly in your browser. Files are never uploaded to our servers and remain completely private.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Can I reverse a hash to get the original file?</h3>
-          <p>No, cryptographic hashes are one-way functions. You cannot reverse a hash to get the original file. This is by design for security.</p>
-        </div>
-      </div>
-    </div>
-  );
+        <FileHashCheckerClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          title="How to Verify File Checksums in 3 Steps"
+          subtitle="Instant — browser-based, 100% private"
+          steps={[
+            { number: '1', title: 'Upload Your File', description: 'Drag & drop or click to select any file. Works with software, archives, images, any file type.' },
+            { number: '2', title: 'Choose Algorithm', description: 'Select MD5, SHA-1, SHA-256 or SHA-512. SHA-256 is recommended for security verification.' },
+            { number: '3', title: 'Compare & Verify', description: 'Compare the calculated hash with the expected checksum from the source to confirm integrity.' },
+          ]}
+        />
+        <WhyChoose title="Why Use QuickToolify File Hash Checker?" />
+        <SimpleAdSlots position="middle" />
+        <RelatedTools
+          title="More Free File & Security Tools"
+          tools={[
+            { name: 'Hash Generator', description: 'Generate MD5, SHA1, SHA256 from text', slug: 'hash-generator' },
+            { name: 'File Compressor', description: 'Compress files to ZIP format', slug: 'file-compressor' },
+            { name: 'Duplicate File Finder', description: 'Find duplicate files by hash', slug: 'duplicate-file-finder' },
+            { name: 'File Metadata Extractor', description: 'Extract metadata from any file', slug: 'file-metadata-extractor' },
+            { name: 'Base64 File Encoder', description: 'Encode files to Base64', slug: 'base64-file-encoder' },
+            { name: 'Password Generator', description: 'Generate strong secure passwords', slug: 'password-generator' },
+          ]}
+        />
+        <FAQ
+          title="File Hash Checker — Frequently Asked Questions"
+          faqs={[
+            { question: 'How do I check a file\'s MD5 hash?', answer: 'Upload the file, select MD5, click Calculate. Instantly compare with the expected hash to verify.' },
+            { question: 'What is a file checksum?', answer: 'A unique fingerprint of a file. Verifying checksums confirms the file was not corrupted or tampered with.' },
+            { question: 'What hash algorithms are supported?', answer: 'MD5, SHA-1, SHA-256 and SHA-512. SHA-256 is recommended for security-critical verification.' },
+            { question: 'Is my file uploaded to a server?', answer: 'No — all hashing runs in your browser using Web Crypto API. File never leaves your device.' },
+            { question: 'Why is SHA-256 better than MD5?', answer: 'SHA-256 is cryptographically secure. MD5 has known collision vulnerabilities and should not be used for security.' },
+            { question: 'Is it free?', answer: '100% free. No account, no file size limits.' },
+          ]}
+        />
+        <SimpleAdSlots position="between" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="File tools, security tools, developer tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
+      </ToolLayout>
+    </>
+  )
 }

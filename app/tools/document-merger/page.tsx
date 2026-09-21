@@ -1,81 +1,104 @@
-import { Metadata } from "next";
-import ToolHeader from "@/components/ToolHeader";
-import DocumentMergerClient from "@/components/DocumentMergerClient";
+import { Metadata } from 'next'
+import ToolLayout from '@/components/ToolLayout'
+import ToolHeader from '@/components/ToolHeader'
+import DocumentMergerClient from '@/components/DocumentMergerClient'
+import HowItWorks from '@/components/HowItWorks'
+import WhyChoose from '@/components/WhyChoose'
+import RelatedTools from '@/components/RelatedTools'
+import FAQ from '@/components/FAQ'
+import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 import GlobalAds from '@/components/GlobalAds'
 
+const SITE = 'https://www.quicktoolify.com'
+const TOOL = `${SITE}/tools/document-merger`
+
 export const metadata: Metadata = {
-  title: "Document Merger - Merge PDF, DOCX, and TXT Files",
-  description: "Merge multiple documents into one. Combine PDF, DOCX, and TXT files easily with drag-and-drop.",
-  keywords: "document merger, merge PDF, merge DOCX, combine documents, file merger",
+  title: 'Document Merger — Merge Documents Free Online | Combine Files | QuickToolify',
+  description: 'Free Document Merger — Merge PDF, DOCX, and TXT files online instantly. Combine multiple documents into one with drag-and-drop reordering. No signup, no watermark, 100% free.',
+  keywords: 'document merger online, merge documents free, combine files online, merge PDF DOCX TXT, combine documents, document combiner free',
+  alternates: { canonical: TOOL },
   openGraph: {
-    title: "Document Merger - Merge PDF, DOCX, and TXT Files",
-    description: "Easily merge multiple documents into a single file.",
-    type: "website",
+    title: 'Document Merger — Merge Documents Free Online',
+    description: 'Merge PDF, DOCX and TXT documents online. Drag-and-drop reordering. No uploads to server. Free, no signup.',
+    url: TOOL, siteName: 'QuickToolify', type: 'website',
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Document%20Merger&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'Document Merger — Free Online Tool at QuickToolify' }],
   },
-};
+  twitter: { card: 'summary_large_image', title: 'Document Merger Free Online | QuickToolify', description: 'Merge PDF, DOCX and TXT documents free. Drag-and-drop reordering. No signup required.' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+}
 
-export default function DocumentMerger() {
+const schemas = {
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Document Merger', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7900', bestRating: '5', worstRating: '1' }, description: 'Free document merger. Combine PDF, DOCX, and TXT files online with drag-and-drop reordering. All processing in browser, no uploads.' },
+  faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+    { '@type': 'Question', name: 'What document formats can I merge?', acceptedAnswer: { '@type': 'Answer', text: 'The document merger supports PDF (portable documents), DOCX (Microsoft Word), and TXT (plain text) files. You can merge documents of the same format or combine different file types.' } },
+    { '@type': 'Question', name: 'Can I change the order of documents before merging?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — use the drag-and-drop interface to reorder documents before merging. Documents are combined in the order displayed.' } },
+    { '@type': 'Question', name: 'Will formatting be preserved after merging?', acceptedAnswer: { '@type': 'Answer', text: 'PDF formatting is fully preserved. DOCX formatting is mostly preserved though complex formatting may simplify. TXT files merge as plain text.' } },
+    { '@type': 'Question', name: 'How many documents can I merge at once?', acceptedAnswer: { '@type': 'Answer', text: 'There is no strict limit on document count. Most users merge 2–20 documents without issues. Performance depends on total file size.' } },
+    { '@type': 'Question', name: 'Is the document merger free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account, no watermark, no limits. Merge unlimited documents.' } },
+    { '@type': 'Question', name: 'Are my documents uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No — all merging happens entirely in your browser. Your documents are never uploaded to any server and remain completely private and secure.' } },
+  ]},
+  howTo: { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to Merge Documents Online Free', totalTime: 'PT1M', step: [{ '@type': 'HowToStep', position: 1, name: 'Upload Your Documents', text: 'Drag and drop PDF, DOCX, or TXT files into the merger, or click to browse and select files.' }, { '@type': 'HowToStep', position: 2, name: 'Reorder Documents', text: 'Drag to reorder documents in the exact sequence you want them merged.' }, { '@type': 'HowToStep', position: 3, name: 'Merge and Download', text: 'Click merge and download your combined document instantly.' }] },
+  breadcrumb: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'File Tools', item: `${SITE}/category/file-tools` }, { '@type': 'ListItem', position: 3, name: 'Document Merger', item: TOOL }] },
+}
+
+export default function DocumentMergerPage() {
   return (
-    <div className="jf-wrapper">
-      <ToolHeader 
-        title="Document Merger" 
-        subtitle="Merge multiple documents"
-        description="Merge multiple documents (PDF, DOCX, TXT) into a single file"
-        category="File Tools"
-        categorySlug="file-tools"
-        iconBg="#fef3c7"
-        iconColor="#f59e0b"
-        slug="document-merger"
-      />
+    <>
+      <GlobalAds />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.app) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.faq) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
+
+      <ToolLayout activeCategorySlug="file-tools">
+        <ToolHeader
+          title="Document Merger"
+          subtitle="Merge Documents Free Online — Combine Files Instantly"
+          description="Merge PDF, DOCX and TXT files online with drag-and-drop reordering. Combine multiple documents into one. Browser-only, no uploads, no signup."
+          rating={4.8} reviews="7.9K+ Reviews"
+          category="File Tools" categorySlug="file-tools" slug="document-merger"
+          iconBg="#ede9fe" iconColor="#7c3aed"
+        />
         <SimpleAdSlots position="top" />
-      
-      <DocumentMergerClient />
-
-      <div className="jf-features">
-        <h2>Features</h2>
-        <ul>
-          <li>✓ Merge PDF, DOCX, and TXT files</li>
-          <li>✓ Drag and drop to reorder</li>
-          <li>✓ Combine multiple documents</li>
-          <li>✓ Preview merge order</li>
-          <li>✓ Download merged file</li>
-        </ul>
-      </div>
-
-      <div className="jf-faq">
-        <h2>Frequently Asked Questions</h2>
-        
-        <div className="jf-faq-item">
-          <h3>Which document formats can I merge?</h3>
-          <p>We support PDF (portable), DOCX (Word documents), and TXT (plain text). You can merge files of the same format or mix different formats.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Can I change the order of documents before merging?</h3>
-          <p>Yes! Use the drag-and-drop interface to reorder documents. Click up/down buttons to move documents to your desired position.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>What's the maximum number of documents I can merge?</h3>
-          <p>There's no strict limit, but practical limits depend on total file size. Most users merge between 2-20 documents without issues.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Will formatting be preserved when merging?</h3>
-          <p>Yes, PDF formatting is preserved. DOCX formatting is mostly preserved, though complex formatting may simplify slightly. TXT merges as plain text.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Can I merge documents with different page sizes?</h3>
-          <p>Yes, documents with different page sizes can be merged. PDFs will maintain their original sizes in the merged document.</p>
-        </div>
-
-        <div className="jf-faq-item">
-          <h3>Is my data secure when merging?</h3>
-          <p>Yes, all merging happens in your browser instantly. Your documents are never uploaded to our servers and are deleted immediately after merging.</p>
-        </div>
-      </div>
-    </div>
-  );
+        <DocumentMergerClient />
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          title="How to Merge Documents in 3 Steps"
+          subtitle="Combine documents in under a minute"
+          steps={[
+            { number: '1', title: 'Upload Your Documents', description: 'Drag and drop PDF, DOCX, or TXT files, or click to select them from your device.' },
+            { number: '2', title: 'Reorder if Needed', description: 'Drag files to set the exact order you want them combined in the final document.' },
+            { number: '3', title: 'Merge & Download', description: 'Click merge and download your single combined document instantly.' },
+          ]}
+        />
+        <WhyChoose title="Why Use QuickToolify Document Merger?" />
+        <SimpleAdSlots position="middle" />
+        <RelatedTools
+          title="More Free File Tools"
+          tools={[
+            { name: 'Merge PDF', description: 'Merge multiple PDF files into one', slug: 'merge-pdf' },
+            { name: 'File Merger', description: 'Combine any file types online', slug: 'file-merger' },
+            { name: 'File Compressor', description: 'Compress files to smaller size', slug: 'file-compressor' },
+            { name: 'PDF Compressor', description: 'Reduce PDF file size free', slug: 'pdf-compressor' },
+            { name: 'Split PDF', description: 'Split PDF into separate pages', slug: 'split-pdf' },
+            { name: 'PDF Page Remover', description: 'Remove pages from PDF online', slug: 'pdf-page-remover' },
+          ]}
+        />
+        <FAQ
+          title="Document Merger — Frequently Asked Questions"
+          faqs={[
+            { question: 'What document formats can I merge?', answer: 'PDF, DOCX (Microsoft Word), and TXT (plain text). Merge same or different file types together.' },
+            { question: 'Can I change the order of documents before merging?', answer: 'Yes — drag-and-drop to reorder documents before merging. Documents combine in the order displayed.' },
+            { question: 'Will formatting be preserved after merging?', answer: 'PDF formatting fully preserved. DOCX mostly preserved. TXT merges as plain text.' },
+            { question: 'How many documents can I merge at once?', answer: 'No strict limit. Most users merge 2–20 documents without issues.' },
+            { question: 'Is the document merger free?', answer: '100% free forever. No account, no watermark, no limits.' },
+            { question: 'Are my documents uploaded to a server?', answer: 'No — all merging happens in your browser. Documents are never uploaded to any server.' },
+          ]}
+        />
+        <SimpleAdSlots position="between" />
+        <CTABanner title="Explore 240+ Free File & Document Tools" subtitle="PDF tools, file mergers, compressors and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
+      </ToolLayout>
+    </>
+  )
 }

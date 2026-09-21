@@ -38,13 +38,13 @@ export const metadata: Metadata = {
     url: TOOL,
     siteName: 'QuickToolify',
     locale: 'en_US',
-    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'Blur Image Online Free — QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Blur%20Image%20Online%20Free&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F', width: 1200, height: 630, alt: 'Blur Image Online Free — Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Blur Image Online Free — Pixelate & Hide Sensitive Areas | QuickToolify',
     description: '✅ Blur or pixelate images to protect privacy. Adjust intensity. No signup, 100% free.',
-    images: ['https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'],
+    images: ['https://www.quicktoolify.com/api/og?title=Blur%20Image%20Online%20Free&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F'],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }

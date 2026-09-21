@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF Watermark Tool   -   Free | QuickToolify', description: 'Add watermark to PDF free. No signup.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'PDF Watermark Tool   -   Free | QuickToolify', description: 'Add watermark to PDF free. No signup.', images: ['https://www.quicktoolify.com/api/og?title=Add%20Watermark%20to%20PDF&category=PDF%20Tools&color=%238b5cf6&emoji=%F0%9F%93%84'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }
@@ -57,9 +57,23 @@ const breadcrumbSchema = {
   ],
 }
 
+
+const _howToSchema_pdf_watermark = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use Add Watermark to PDF Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Add Watermark to PDF. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/pdf-watermark' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Add Watermark to PDF requires.", url: 'https://www.quicktoolify.com/tools/pdf-watermark' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/pdf-watermark' }
+  ],
+};
+
 export default function PdfWatermarkPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />

@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     title: 'AI Art Generator   -   Create Free AI Art Online | QuickToolify',
     description: 'Generate stunning AI art from text. 12 art styles including oil painting, watercolor, anime. Free, no signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify AI Art Generator' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=AI%20Art%20Generator&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F', width: 1200, height: 630, alt: 'AI Art Generator — Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Free AI Art Generator | QuickToolify', description: 'Generate oil paintings, watercolor, anime art free. No signup, no watermark.', images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`] },
+  twitter: { card: 'summary_large_image', title: 'Free AI Art Generator | QuickToolify', description: 'Generate oil paintings, watercolor, anime art free. No signup, no watermark.', images: ['https://www.quicktoolify.com/api/og?title=AI%20Art%20Generator&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
@@ -60,9 +60,23 @@ const breadcrumbSchema = {
   ],
 }
 
+
+const _howToSchema_ai_art_generator = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: "How to Use AI Art Generator Free Online",
+  totalTime: 'PT30S',
+  estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
+  step: [
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the AI Art Generator. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/ai-art-generator' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the AI Art Generator requires.", url: 'https://www.quicktoolify.com/tools/ai-art-generator' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/ai-art-generator' }
+  ],
+};
+
 export default function AiArtGeneratorPage() {
   return (
-    <>
+    <>>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
