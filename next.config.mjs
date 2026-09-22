@@ -104,12 +104,12 @@ const nextConfig = {
       },
       {
         source: '/pdf-to-word-converter.html',
-        destination: '/tools/pdf-to-word',
+        destination: '/tools/pdf-to-word-converter',
         permanent: true,
       },
       {
         source: '/free-language-translator-online.html',
-        destination: '/tools/document-translator',
+        destination: '/tools/word-counter',
         permanent: true,
       },
       {
@@ -124,22 +124,22 @@ const nextConfig = {
       },
       {
         source: '/cron-job-generator-online-free.html',
-        destination: '/tools/cron-job-generator',
+        destination: '/tools/json-formatter',
         permanent: true,
       },
       {
         source: '/extract-text-from-image-ocr-online.html',
-        destination: '/tools/extract-text-from-image',
+        destination: '/tools/image-info-extractor',
         permanent: true,
       },
       {
         source: '/generate-seo-meta-descriptions-ai.html',
-        destination: '/tools/meta-tag-generator',
+        destination: '/tools/ai-meta-description-generator',
         permanent: true,
       },
       {
         source: '/generate-instagram-captions-ai-free.html',
-        destination: '/tools/instagram-caption-generator',
+        destination: '/tools/ai-content-generator',
         permanent: true,
       },
       {
@@ -149,12 +149,12 @@ const nextConfig = {
       },
       {
         source: '/add-prefix-suffix.html',
-        destination: '/tools/add-prefix-suffix',
+        destination: '/tools/text-case-converter',
         permanent: true,
       },
       {
         source: '/image-editor.html',
-        destination: '/tools/image-editor',
+        destination: '/tools/image-cropper',
         permanent: true,
       },
       {
@@ -164,7 +164,7 @@ const nextConfig = {
       },
       {
         source: '/code-minifier-online-free.html',
-        destination: '/tools/code-minifier',
+        destination: '/tools/javascript-minifier',
         permanent: true,
       },
       {
@@ -174,32 +174,32 @@ const nextConfig = {
       },
       {
         source: '/twitch-downloader.html',
-        destination: '/tools/twitch-downloader',
+        destination: '/tools/youtube-downloader',
         permanent: true,
       },
       {
         source: '/video-filters-effects.html',
-        destination: '/tools/video-editor',
+        destination: '/tools/blur-image',
         permanent: true,
       },
       {
         source: '/calculate-exam-marks-grades-online.html',
-        destination: '/tools/grade-calculator',
+        destination: '/tools/tax-calculator',
         permanent: true,
       },
       {
         source: '/check-today-gold-rate-live-price.html',
-        destination: '/tools/gold-rate-calculator',
+        destination: '/tools/currency-converter',
         permanent: true,
       },
       {
         source: '/combine-multiple-images-online-free.html',
-        destination: '/tools/image-combiner',
+        destination: '/tools/image-to-pdf',
         permanent: true,
       },
       {
         source: '/instagram-photo-downloader.html',
-        destination: '/tools/instagram-downloader',
+        destination: '/tools/youtube-downloader',
         permanent: true,
       },
       {
@@ -219,12 +219,12 @@ const nextConfig = {
       },
       {
         source: '/blog-outline-generator.html',
-        destination: '/tools/blog-outline-generator',
+        destination: '/tools/ai-blog-outline-generator',
         permanent: true,
       },
       {
         source: '/enhance-image-quality-ai-online.html',
-        destination: '/tools/image-enhancer',
+        destination: '/tools/ai-image-upscaler',
         permanent: true,
       },
       {
@@ -234,27 +234,27 @@ const nextConfig = {
       },
       {
         source: '/bulk-image-resize.html',
-        destination: '/tools/bulk-image-resizer',
+        destination: '/tools/image-resizer',
         permanent: true,
       },
       {
         source: '/add-signature-to-pdf.html',
-        destination: '/tools/sign-pdf',
+        destination: '/tools/pdf-watermark',
         permanent: true,
       },
       {
         source: '/add-audio-to-video.html',
-        destination: '/tools/add-audio-to-video',
+        destination: '/tools/video-to-mp3',
         permanent: true,
       },
       {
         source: '/ai-text-summarizer-online-free.html',
-        destination: '/tools/text-summarizer',
+        destination: '/tools/ai-summarizer',
         permanent: true,
       },
       {
         source: '/convert-png-to-jpg-online-free.html',
-        destination: '/tools/image-converter',
+        destination: '/tools/png-to-jpg',
         permanent: true,
       },
       {
@@ -269,37 +269,37 @@ const nextConfig = {
       },
       {
         source: '/text-styler.html',
-        destination: '/tools/text-styler',
+        destination: '/tools/text-case-converter',
         permanent: true,
       },
       {
         source: '/ai-article-writer.html',
-        destination: '/tools/article-writer',
+        destination: '/tools/article-generator',
         permanent: true,
       },
       {
         source: '/remove-line-breaks.html',
-        destination: '/tools/remove-line-breaks',
+        destination: '/tools/sort-text',
         permanent: true,
       },
       {
         source: '/edit-pdf-online-free-no-signup.html',
-        destination: '/tools/pdf-editor',
+        destination: '/tools/pdf-compressor',
         permanent: true,
       },
       {
         source: '/broken-link-finder-online-free.html',
-        destination: '/tools/broken-link-checker',
+        destination: '/tools/link-extractor',
         permanent: true,
       },
       {
         source: '/crop-pdf-pages-online-free',
-        destination: '/tools/crop-pdf',
+        destination: '/tools/pdf-page-remover',
         permanent: true,
       },
       {
         source: '/find-website-backlinks-checker-free.html',
-        destination: '/tools/backlinks-checker',
+        destination: '/tools/backlink-checker',
         permanent: true,
       },
       {
@@ -314,12 +314,12 @@ const nextConfig = {
       },
       {
         source: '/change-audio-speed-online-free.html',
-        destination: '/tools/audio-speed-changer',
+        destination: '/tools/pitch-shifter',
         permanent: true,
       },
       {
         source: '/online-gst-calculator',
-        destination: '/tools/gst-calculator',
+        destination: '/tools/tax-calculator',
         permanent: true,
       },
       {
@@ -344,27 +344,27 @@ const nextConfig = {
       },
       {
         source: '/png-to-svg-converter.html',
-        destination: '/tools/png-to-svg',
+        destination: '/tools/svg-to-png',
         permanent: true,
       },
       {
         source: '/convert-fig-to-png-online-free.html',
-        destination: '/tools/figma-to-png',
+        destination: '/tools/png-to-jpg',
         permanent: true,
       },
       {
         source: '/analyze-website-seo-score-free.html',
-        destination: '/tools/seo-analyzer',
+        destination: '/tools/meta-tag-analyzer',
         permanent: true,
       },
       {
         source: '/extract-youtube-hashtags-online-free.html',
-        destination: '/tools/youtube-hashtag-generator',
+        destination: '/tools/youtube-downloader',
         permanent: true,
       },
       {
         source: '/bulk-image-converter.html',
-        destination: '/tools/bulk-image-converter',
+        destination: '/tools/image-batch-converter',
         permanent: true,
       },
       {
@@ -374,7 +374,7 @@ const nextConfig = {
       },
       {
         source: '/mp4-to-avi-converter.html',
-        destination: '/tools/video-converter',
+        destination: '/tools/mp4-converter',
         permanent: true,
       },
       {
@@ -384,12 +384,12 @@ const nextConfig = {
       },
       {
         source: '/translate-pdf-document-online-free.html',
-        destination: '/tools/document-translator',
+        destination: '/tools/word-counter',
         permanent: true,
       },
       {
         source: '/ai-cold-email-writer-free.html',
-        destination: '/tools/email-writer',
+        destination: '/tools/ai-email-template-generator',
         permanent: true,
       },
       {
@@ -399,32 +399,32 @@ const nextConfig = {
       },
       {
         source: '/dailymotion-downloader.html',
-        destination: '/tools/dailymotion-downloader',
+        destination: '/tools/youtube-downloader',
         permanent: true,
       },
       {
         source: '/convert-visio-to-powerpoint-online.html',
-        destination: '/tools/pdf-to-powerpoint',
+        destination: '/tools/pdf-to-excel',
         permanent: true,
       },
       {
         source: '/convert-pdf-to-jpg-online-free.html',
-        destination: '/tools/pdf-to-image',
+        destination: '/tools/pdf-to-jpg',
         permanent: true,
       },
       {
         source: '/css-validator',
-        destination: '/tools/css-validator',
+        destination: '/tools/css-formatter',
         permanent: true,
       },
       {
         source: '/merge-videos-online-free.html',
-        destination: '/tools/merge-videos',
+        destination: '/tools/video-trimmer',
         permanent: true,
       },
       {
         source: '/free-online-code-editor.html',
-        destination: '/tools/code-editor',
+        destination: '/tools/json-formatter',
         permanent: true,
       },
       {
@@ -444,7 +444,7 @@ const nextConfig = {
       },
       {
         source: '/remove-unwanted-objects-from-photo.html',
-        destination: '/tools/remove-object-from-image',
+        destination: '/tools/image-background-remover',
         permanent: true,
       },
       {
@@ -454,12 +454,12 @@ const nextConfig = {
       },
       {
         source: '/crop-video-online-free.html',
-        destination: '/tools/video-cropper',
+        destination: '/tools/video-trimmer',
         permanent: true,
       },
       {
         source: '/html-validator-online-free.html',
-        destination: '/tools/html-validator',
+        destination: '/tools/html-minifier',
         permanent: true,
       },
       {
@@ -469,37 +469,37 @@ const nextConfig = {
       },
       {
         source: '/sign-pdf-online-free.html',
-        destination: '/tools/sign-pdf',
+        destination: '/tools/pdf-watermark',
         permanent: true,
       },
       {
         source: '/image-filters-effects-online-free.html',
-        destination: '/tools/image-filters',
+        destination: '/tools/blur-image',
         permanent: true,
       },
       {
         source: '/adjust-audio-volume-online-free.html',
-        destination: '/tools/audio-volume-changer',
+        destination: '/tools/audio-normalizer',
         permanent: true,
       },
       {
         source: '/pdf-password-protector.html',
-        destination: '/tools/pdf-password-protector',
+        destination: '/tools/unlock-pdf',
         permanent: true,
       },
       {
         source: '/css-minifier-online-free.html',
-        destination: '/tools/css-minifier',
+        destination: '/tools/css-formatter',
         permanent: true,
       },
       {
         source: '/change-audio-speed.html',
-        destination: '/tools/audio-speed-changer',
+        destination: '/tools/pitch-shifter',
         permanent: true,
       },
       {
         source: '/change-audio-pitch.html',
-        destination: '/tools/audio-pitch-changer',
+        destination: '/tools/pitch-shifter',
         permanent: true,
       },
       {
@@ -509,27 +509,27 @@ const nextConfig = {
       },
       {
         source: '/json-validator.html',
-        destination: '/tools/json-validator',
+        destination: '/tools/json-formatter',
         permanent: true,
       },
       {
         source: '/audio-fade-in-out.html',
-        destination: '/tools/audio-fade-in-out',
+        destination: '/tools/audio-fade-effects',
         permanent: true,
       },
       {
         source: '/audio-fade-in-out-online-free.html',
-        destination: '/tools/audio-fade-in-out',
+        destination: '/tools/audio-fade-effects',
         permanent: true,
       },
       {
         source: '/resize-image-for-social-media.html',
-        destination: '/tools/social-media-image-resizer',
+        destination: '/tools/image-resizer',
         permanent: true,
       },
       {
         source: '/add-watermark-to-image-online-free.html',
-        destination: '/tools/add-watermark-to-image',
+        destination: '/tools/blur-image',
         permanent: true,
       },
       {
@@ -539,7 +539,7 @@ const nextConfig = {
       },
       {
         source: '/facebook-photo-downloader.html',
-        destination: '/tools/facebook-downloader',
+        destination: '/tools/youtube-downloader',
         permanent: true,
       },
       {
@@ -549,7 +549,7 @@ const nextConfig = {
       },
       {
         source: '/audio-equalizer-online-free.html',
-        destination: '/tools/audio-equalizer',
+        destination: '/tools/audio-effects',
         permanent: true,
       },
       {
@@ -559,20 +559,19 @@ const nextConfig = {
       },
       {
         source: '/pdf-splitter.html',
-        destination: '/tools/pdf-splitter',
+        destination: '/tools/split-pdf',
         permanent: true,
       },
       // Redirect old category URLs
       {
         source: '/image-tools/image-converter',
-        destination: '/tools/image-converter',
+        destination: '/tools/image-compressor',
         permanent: true,
       },
-      // Legacy SEO path from old site structure — keep this redirect here so GSC
-      // continues to map /file-converter/document-translator to the current tool.
+      // Legacy SEO path from old site structure
       {
         source: '/file-converter/document-translator',
-        destination: '/tools/document-translator',
+        destination: '/tools/word-counter',
         permanent: true,
       },
       {
@@ -604,22 +603,22 @@ const nextConfig = {
       },
       {
         source: '/seo-tools/backlinks-checker',
-        destination: '/tools/backlinks-checker',
+        destination: '/tools/backlink-checker',
         permanent: true,
       },
       {
         source: '/seo-tools/seo-analyzer',
-        destination: '/tools/seo-analyzer',
+        destination: '/tools/meta-tag-analyzer',
         permanent: true,
       },
       {
         source: '/seo-tools/website-traffic-checker',
-        destination: '/tools/website-traffic-checker',
+        destination: '/tools/page-speed-test',
         permanent: true,
       },
       {
         source: '/image-tools/figma-to-png',
-        destination: '/tools/figma-to-png',
+        destination: '/tools/svg-to-png',
         permanent: true,
       },
       {
@@ -631,12 +630,12 @@ const nextConfig = {
       // Redirect old non-.html tool URLs (no extension)
       {
         source: '/instagram-photo-downloader',
-        destination: '/tools/instagram-downloader',
+        destination: '/tools/youtube-downloader',
         permanent: true,
       },
       {
         source: '/merge-videos-online-free',
-        destination: '/tools/merge-videos',
+        destination: '/tools/video-trimmer',
         permanent: true,
       },
       {
@@ -663,12 +662,12 @@ const nextConfig = {
       },
       {
         source: '/content-summarizer-online-free.html',
-        destination: '/tools/text-summarizer',
+        destination: '/tools/ai-summarizer',
         permanent: true,
       },
       {
         source: '/seo-checker-online-free.html',
-        destination: '/tools/seo-analyzer',
+        destination: '/tools/meta-tag-analyzer',
         permanent: true,
       },
       {
