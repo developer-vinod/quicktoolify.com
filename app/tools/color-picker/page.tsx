@@ -136,7 +136,43 @@ export default function ColorPickerPage() {
         />
         <SimpleAdSlots position="top" />
         <ColorPickerClient />
+
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">HEX/RGB/HSL</span><span className="j2p-stat-lbl">HEX/RGB/HSL</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Screen</span><span className="j2p-stat-lbl">Picker</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Live</span><span className="j2p-stat-lbl">Preview</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        <section className="j2p-seo-section" aria-label="About color-picker">
+          <div className="j2p-seo-content">
+            <h2 id="about">Color Picker — Pick Any Color Get HEX RGB HSL Free Online</h2>
+            <p>Pick any color and get HEX, RGB, HSL and HSV values instantly. Screen color picker, color wheel and manual input supported.</p>
+            <h3 id="usecases">Why Use This Tool?</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
+                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
+                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <HowItWorks />
 
         <section className="j2p-seo-section" aria-label="About Color Picker">
           <div className="j2p-seo-content">

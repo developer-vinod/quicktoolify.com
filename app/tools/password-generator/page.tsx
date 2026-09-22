@@ -158,7 +158,43 @@ export default function PasswordGeneratorPage() {
         <ToolHeader slug="password-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Strong Password Generator" subtitle="Generate Secure Random Passwords Free   –   Up to 128 Characters" description="Generate cryptographically secure random passwords. Custom length 4-128 chars. Include uppercase, lowercase, numbers, symbols. Generate up to 50 passwords at once." rating={4.9} reviews="18.4K+ Reviews" />
         <SimpleAdSlots position="top" />
         <PasswordGeneratorClient />
+
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Cryptographically</span><span className="j2p-stat-lbl">Secure</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Custom</span><span className="j2p-stat-lbl">Length</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Special</span><span className="j2p-stat-lbl">Chars</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        <section className="j2p-seo-section" aria-label="About password-generator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Password Generator — Generate Strong Secure Passwords Free Online</h2>
+            <p>Generate cryptographically secure random passwords with custom length and character sets. No passwords stored — 100% private.</p>
+            <h3 id="usecases">Why Use This Tool?</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
+                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
+                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <HowItWorks />
         <HowItWorks steps={[{ number: '1', title: 'Set Length', description: 'Use the slider to choose password length from 4 to 128 characters.' }, { number: '2', title: 'Choose Characters', description: 'Select uppercase, lowercase, numbers, and symbols to include.' }, { number: '3', title: 'Generate & Copy', description: 'Click Generate and copy your strong password instantly.' }]} />
         <WhyChoose title="Why Use QuickToolify Password Generator?" features={[{ title: 'Crypto-Secure', description: "Uses browser's crypto.getRandomValues()   –   truly unpredictable passwords." }, { title: 'Up to 128 Chars', description: 'Generate passwords from 4 to 128 characters long.' }, { title: 'Bulk Generate', description: 'Generate up to 50 passwords simultaneously.' }, { title: 'Strength Meter', description: 'Visual indicator shows how strong your generated password is.' }, { title: 'Never Stored', description: 'Passwords never leave your browser. Zero server involvement.' }, { title: 'Free Forever', description: 'No signup, no account, unlimited generations.' }]} />
         <SimpleAdSlots position="middle" />

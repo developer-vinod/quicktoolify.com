@@ -122,7 +122,43 @@ export default function FileCompressorPage() {
         />
         <SimpleAdSlots position="top" />
         <FileCompressorClient />
+
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">ZIP</span><span className="j2p-stat-lbl">Format</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Multiple</span><span className="j2p-stat-lbl">Files</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Up</span><span className="j2p-stat-lbl">to 90% Smaller</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        <section className="j2p-seo-section" aria-label="About file-compressor">
+          <div className="j2p-seo-content">
+            <h2 id="about">File Compressor — Compress Files to ZIP Free Online</h2>
+            <p>Compress multiple files into a ZIP archive instantly. Reduce file sizes by up to 90% for easy sharing and storage.</p>
+            <h3 id="usecases">Why Use This Tool?</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
+                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
+                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <HowItWorks />
         <HowItWorks
           steps={[
             { number: '1', title: 'Upload Files', description: 'Select one or multiple files to compress.' },

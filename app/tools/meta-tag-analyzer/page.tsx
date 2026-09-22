@@ -112,7 +112,43 @@ export default function MetaTagAnalyzerPage() {
 
         <SimpleAdSlots position="top" />
         <MetaTagAnalyzerClient />
+
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Full</span><span className="j2p-stat-lbl">SEO Audit</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">OG</span><span className="j2p-stat-lbl">& Twitter</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Score</span><span className="j2p-stat-lbl">& Tips</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        <section className="j2p-seo-section" aria-label="About meta-tag-analyzer">
+          <div className="j2p-seo-content">
+            <h2 id="about">Meta Tag Analyzer — Analyze Meta Tags for Any URL Free Online</h2>
+            <p>Analyze meta title, description, Open Graph, Twitter Card and all SEO tags for any URL. Get optimization tips and a score.</p>
+            <h3 id="usecases">Why Use This Tool?</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
+                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
+                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <HowItWorks />
 
         <section className="tool-seo-section">
           <div className="tool-seo-inner">

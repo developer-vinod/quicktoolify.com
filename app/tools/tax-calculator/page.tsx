@@ -212,6 +212,42 @@ export default function TaxCalculatorPage() {
 
         <TaxCalculatorClient />
 
+
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">India</span><span className="j2p-stat-lbl">Tax Slabs</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Old</span><span className="j2p-stat-lbl">& New Regime</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Calc</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
+        <SimpleAdSlots position="between" />
+
+        <section className="j2p-seo-section" aria-label="About tax-calculator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Tax Calculator — Calculate Income Tax Free Online | India 2024-25</h2>
+            <p>Calculate income tax under old and new tax regimes for India. Updated for 2024-25 tax slabs. Get exact tax liability and savings.</p>
+            <h3 id="usecases">Why Use This Tool?</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
+                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
+                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="py-16 px-6 bg-gradient-to-br from-blue-50 to-indigo-50">
           <div className="container mx-auto">
             <h2 className="text-4xl font-bold text-center text-slate-800 mb-12">

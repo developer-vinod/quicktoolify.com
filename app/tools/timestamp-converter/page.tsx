@@ -138,7 +138,43 @@ export default function Page() {
       />
       <SimpleAdSlots position="top" />
       <TimestampConverterClient />
-      <SimpleAdSlots position="between" />
+
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Epoch</span><span className="j2p-stat-lbl">↔ Date</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Milliseconds</span><span className="j2p-stat-lbl">Milliseconds</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Any</span><span className="j2p-stat-lbl">Timezone</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
+        <SimpleAdSlots position="between" />
+
+        <section className="j2p-seo-section" aria-label="About timestamp-converter">
+          <div className="j2p-seo-content">
+            <h2 id="about">Timestamp Converter — Convert Unix Timestamps Free Online</h2>
+            <p>Convert between Unix timestamps, milliseconds and human-readable dates. Supports any timezone. Instant conversion.</p>
+            <h3 id="usecases">Why Use This Tool?</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
+                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
+                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <HowItWorks />
 
       <section style={{ maxWidth: '900px', margin: '40px auto', padding: '0 20px' }}>
         <h2 style={{ fontSize: '28px', fontWeight: 'bold', marginBottom: '20px' }}>Perfect for Developers</h2>
