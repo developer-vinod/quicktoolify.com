@@ -20,6 +20,22 @@ export default function Analytics() {
   // Track traffic to Supabase on page load
   useEffect(() => {
     if (pathname && typeof window !== 'undefined') {
+
+      // ── Client-side bot detection ─────────────────────────────────────────
+      // Prevents bots / headless browsers from polluting GA4 + Supabase analytics.
+      const ua = window.navigator.userAgent.toLowerCase()
+      const botPatterns = [
+        'bot', 'crawler', 'spider', 'scraper', 'headlesschrome',
+        'phantomjs', 'selenium', 'puppeteer', 'lighthouse', 'pagespeed',
+        'uptimerobot', 'pingdom', 'gtmetrix', 'checkly', 'ahrefsbot',
+        'semrush', 'dotbot', 'mj12bot',
+      ]
+      const isBot = botPatterns.some(p => ua.includes(p))
+      // No screen = headless browser
+      const isHeadless = window.screen.width === 0 || window.screen.height === 0
+
+      if (isBot || isHeadless) return // Silently skip bots
+
       // Log traffic to our custom API
       const logTraffic = async () => {
         try {
