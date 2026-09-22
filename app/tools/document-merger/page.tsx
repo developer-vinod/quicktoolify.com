@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import DocumentMergerClient from '@/components/DocumentMergerClient'
@@ -62,8 +62,42 @@ export default function DocumentMergerPage() {
         />
         <SimpleAdSlots position="top" />
         <DocumentMergerClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Multiple</span><span className="j2p-stat-lbl">Files</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Merge</span><span className="j2p-stat-lbl">Instantly</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Download</span><span className="j2p-stat-lbl">Result</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About document-merger">
+          <div className="j2p-seo-content">
+            <h2 id="about">Document Merger - Combine Multiple Documents Free Online</h2>
+            <p>Merge multiple text and document files into a single file online. Combine reports, notes and content from multiple sources into one unified document instantly.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Reports', description: 'Combine multiple department reports into a single comprehensive document.' },
+                { icon: '⚡', title: 'Research', description: 'Merge notes from multiple files into one organized research document.' },
+                { icon: '⚡', title: 'Contracts', description: 'Combine contract sections and addendums into a single final document.' },
+                { icon: '⚡', title: 'Academic', description: 'Merge chapter drafts into a complete thesis or dissertation document.' },
+                { icon: '⚡', title: 'Content', description: 'Combine multiple content pieces into a single publication or newsletter.' },
+                { icon: '⚡', title: 'Organization', description: 'Reduce file count by merging related documents into single files.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Merge Documents in 3 Steps"
           subtitle="Combine documents in under a minute"
           steps={[

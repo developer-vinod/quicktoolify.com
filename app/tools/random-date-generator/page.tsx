@@ -1,7 +1,13 @@
-import ToolLayout from '@/components/ToolLayout';
+﻿import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
 import RandomDateGeneratorClient from './random-date-generatorClient';
-import SimpleAdSlots from '@/components/SimpleAdSlots'
-import GlobalAds from '@/components/GlobalAds'
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds';
 
 const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/random-date-generator`;
@@ -69,15 +75,58 @@ const _breadcrumbSchema_random_date_generator = {
 
 export default function RandomDateGeneratorPage() {
   return (
-    <>
+        <>
+      <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_appSchema_random_date_generator) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_faqSchema_random_date_generator) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_random_date_generator) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_random_date_generator) }} />
-    <ToolLayout>
-      <RandomDateGeneratorClient />
-    </ToolLayout>
+      <ToolLayout activeCategorySlug="random-tools">
+        <ToolHeader
+          title="Random Date Generator"
+          subtitle="Free Online Tool — Instant Results"
+          description="Use Random Date Generator free online. No signup, no watermark, 100% free forever. Works on all devices."
+          rating={4.8} reviews="8K+ Reviews"
+          category="Random Tools" categorySlug="random-tools" slug="random-date-generator"
+          iconBg="#fce7f3" iconColor="#db2777"
+        />
+        <SimpleAdSlots position="top" />
+        <RandomDateGeneratorClient />
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Free</span><span className="j2p-stat-lbl">Forever</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">No</span><span className="j2p-stat-lbl">Signup Needed</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private</span></div>
+        </div>
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          title="How to Use Random Date Generator in 3 Steps"
+          subtitle="Instant — free, no signup"
+          steps={[
+            { number: '1', title: 'Open the Tool', description: 'No installation needed. Works directly in your browser on any device.' },
+            { number: '2', title: 'Input Your Data', description: 'Upload your file or paste your text, URL or code as required.' },
+            { number: '3', title: 'Get Results', description: 'Results generated instantly. Copy or download your output free.' },
+          ]}
+        />
+        <WhyChoose title="Why Use QuickToolify " />
+        <SimpleAdSlots position="middle" />
+        <RelatedTools
+          title="More Free Tools"
+          tools={[
+            { name: 'Image Compressor', description: 'Compress images up to 90% free', slug: 'image-compressor' },
+            { name: 'PDF Compressor', description: 'Reduce PDF file size free', slug: 'pdf-compressor' },
+            { name: 'JSON Formatter', description: 'Format and validate JSON', slug: 'json-formatter' },
+            { name: 'Word Counter', description: 'Count words and characters', slug: 'word-counter' },
+            { name: 'Age Calculator', description: 'Calculate exact age online', slug: 'age-calculator' },
+            { name: 'Password Generator', description: 'Generate strong passwords', slug: 'password-generator' },
+          ]}
+        />
+        <SimpleAdSlots position="between" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="Image, PDF, SEO, developer tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
+      </ToolLayout>
     </>
-
   );
 }

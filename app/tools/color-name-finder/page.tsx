@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ColorNameFinderClient from '@/components/ColorNameFinderClient'
@@ -62,8 +62,42 @@ export default function ColorNameFinderPage() {
         />
         <SimpleAdSlots position="top" />
         <ColorNameFinderClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">1000+</span><span className="j2p-stat-lbl">Color Names</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Nearest</span><span className="j2p-stat-lbl">Match</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">HEX</span><span className="j2p-stat-lbl">& RGB</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About color-name-finder">
+          <div className="j2p-seo-content">
+            <h2 id="about">Color Name Finder - Find the Name of Any Color from HEX or RGB Free</h2>
+            <p>Find the closest named color for any HEX code or RGB value. Covers standard CSS colors, X11 colors and creative color names. Perfect for designers and developers.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Design Language', description: 'Give professional names to colors in your design system documentation.' },
+                { icon: '⚡', title: 'Communication', description: 'Describe colors clearly to clients and team members by name.' },
+                { icon: '⚡', title: 'Writing', description: 'Find precise color names for product descriptions and fashion copy.' },
+                { icon: '⚡', title: 'CSS Development', description: 'Identify named CSS colors closest to your custom hex values.' },
+                { icon: '⚡', title: 'Brand Guides', description: 'Name brand colors officially in guidelines using recognized names.' },
+                { icon: '⚡', title: 'Education', description: 'Teach color naming conventions in design courses and workshops.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Find a Color Name in 3 Steps"
           subtitle="Identify any color name in under 15 seconds"
           steps={[

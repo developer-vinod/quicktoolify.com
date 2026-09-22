@@ -62,7 +62,44 @@ export default function BusinessDaysCalculatorPage() {
         />
         <SimpleAdSlots position="top" />
         <BusinessDaysCalculatorClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Weekdays</span><span className="j2p-stat-lbl">Only</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Excludes</span><span className="j2p-stat-lbl">Weekends</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Date</span><span className="j2p-stat-lbl">Range</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Business Days Calculator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Business Days Calculator — Count Working Days Between Dates Free</h2>
+            <p>Calculate the number of business days (weekdays) between any two dates. Excludes weekends automatically. Essential for project planning, SLA tracking and deadline management.</p>
+            <h3 id="usecases">Common Use Cases for Business Days Calculator</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '📋', title: 'Project Planning', description: 'Calculate how many working days are available before a project deadline.' },
+                { icon: '⚖️', title: 'SLA Tracking', description: 'Count business days for service level agreement response time calculations.' },
+                { icon: '📦', title: 'Delivery Estimates', description: 'Calculate business day delivery estimates for e-commerce and logistics.' },
+                { icon: '💰', title: 'Payment Terms', description: 'Determine net-30 or net-60 payment due dates in business days.' },
+                { icon: '👔', title: 'HR Planning', description: 'Count working days for notice period calculations and employee onboarding.' },
+                { icon: '📅', title: 'Legal Deadlines', description: 'Calculate filing deadlines in business days for contracts and legal proceedings.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks
           title="How to Calculate Business Days in 3 Steps"
           subtitle="Get working day counts in under 20 seconds"

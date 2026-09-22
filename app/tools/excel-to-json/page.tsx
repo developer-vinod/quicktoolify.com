@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -72,7 +72,18 @@ export default function ExcelToJsonPage() {
         <ToolHeader title="Excel to JSON Converter" subtitle="Convert XLSX & CSV to JSON instantly in your browser" description="Convert Excel spreadsheets to JSON arrays. No upload, instant download." category="Excel Tools" categorySlug="excel-tools" slug="excel-to-json" iconBg="#dcfce7" iconColor="#16a34a" />
         <SimpleAdSlots position="top" />
         <ExcelToJsonClient />
-        <SimpleAdSlots position="between" />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">XLSX</span><span className="j2p-stat-lbl">to JSON</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">All</span><span className="j2p-stat-lbl">Sheets Supported</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Copy</span><span className="j2p-stat-lbl">& Download</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
             <h2>Excel to JSON Converter   –   Fast, Private & Free</h2>

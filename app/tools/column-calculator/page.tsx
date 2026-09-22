@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ColumnCalculatorClient from '@/components/ColumnCalculatorClient'
@@ -62,8 +62,42 @@ export default function ColumnCalculatorPage() {
         />
         <SimpleAdSlots position="top" />
         <ColumnCalculatorClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Sum/Avg/Min/Max</span><span className="j2p-stat-lbl">Sum/Avg/Min/Max</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Paste</span><span className="j2p-stat-lbl">from Excel</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Stats</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About column-calculator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Column Calculator - Sum Average and Analyze Column Data Free Online</h2>
+            <p>Paste a column of numbers and instantly get sum, average, minimum, maximum, count and more. Works with data copied from Excel, Google Sheets or CSV files.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Quick Stats', description: 'Get instant sum and average of any list of numbers without opening Excel.' },
+                { icon: '⚡', title: 'Finance', description: 'Quickly total columns of expenses, revenues or transaction amounts.' },
+                { icon: '⚡', title: 'Data Review', description: 'Verify totals and averages in spreadsheet data before presentations.' },
+                { icon: '⚡', title: 'Inventory', description: 'Sum up quantity columns for quick stock count verification.' },
+                { icon: '⚡', title: 'Sales Reports', description: 'Calculate total sales, average deal size and max/min values instantly.' },
+                { icon: '⚡', title: 'Student Grades', description: 'Sum scores and calculate averages for grade tracking.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Calculate Column Statistics in 3 Steps"
           subtitle="Get column totals in under 15 seconds"
           steps={[

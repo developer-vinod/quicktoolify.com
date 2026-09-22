@@ -89,7 +89,44 @@ export default function AISalesCopyGeneratorPage() {
       />
       <SimpleAdSlots position="top" />
       <AISalesColorClient />
-      <SimpleAdSlots position="bottom" />
+
+      {/* Stats Bar */}
+      <div className="j2p-stats-bar">
+        <div className="j2p-stat"><span className="j2p-stat-num">AI-Powered</span><span className="j2p-stat-lbl">Copywriting</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Conversion</span><span className="j2p-stat-lbl">Focused</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Multiple</span><span className="j2p-stat-lbl">Formats</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+      </div>
+
+      <SimpleAdSlots position="between" />
+
+      {/* Rich SEO Content */}
+      <section className="j2p-seo-section" aria-label="About AI Sales Copy Generator">
+        <div className="j2p-seo-content">
+          <h2 id="about">AI Sales Copy Generator — Write High-Converting Sales Copy Free</h2>
+          <p>Generate persuasive sales copy for products, services and landing pages using AI. Creates headlines, benefit bullets, CTAs and full sales page copy that converts.</p>
+          <h3 id="usecases">Common Use Cases for AI Sales Copy Generator</h3>
+          <div className="j2p-usecases-grid">
+            {[
+              { icon: '🛒', title: 'Product Pages', description: 'Write compelling product descriptions that highlight benefits and drive purchases.' },
+              { icon: '📧', title: 'Email Campaigns', description: 'Generate sales email sequences that nurture leads and close deals.' },
+              { icon: '📣', title: 'Ad Copy', description: 'Create Facebook, Google and LinkedIn ad copy that maximizes click-through rates.' },
+              { icon: '🌐', title: 'Landing Pages', description: 'Write full landing page copy with headline, benefits, proof and strong CTA.' },
+              { icon: '💬', title: 'Social Media', description: 'Generate promotional social posts that engage followers and drive traffic.' },
+              { icon: '🎯', title: 'A/B Testing', description: 'Generate multiple copy variants to test which message resonates best.' },
+            ].map((uc, i) => (
+              <div key={i} className="j2p-usecase-card">
+                <span className="j2p-uc-icon">{uc.icon}</span>
+                <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </ToolLayout>
   </>
   )

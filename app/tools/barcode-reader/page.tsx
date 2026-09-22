@@ -76,6 +76,42 @@ export default function BarcodeReaderPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_barcode_reader) }} />
     <ToolLayout>
       <BarcodeReaderClient />
+
+      {/* Stats Bar */}
+      <div className="j2p-stats-bar">
+        <div className="j2p-stat"><span className="j2p-stat-num">Scan</span><span className="j2p-stat-lbl">from Image</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">All</span><span className="j2p-stat-lbl">Formats</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Decode</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+      </div>
+
+      {/* Rich SEO Content */}
+      <section className="j2p-seo-section" aria-label="About Barcode Reader">
+        <div className="j2p-seo-content">
+          <h2 id="about">Barcode Reader — Scan &amp; Decode Barcodes from Images Free Online</h2>
+          <p>Upload any image containing a barcode and decode it instantly. Supports Code128, EAN-13, EAN-8, UPC-A, QR codes and more. No camera app needed — works with screenshots too.</p>
+          <h3 id="usecases">Common Use Cases for Barcode Reader</h3>
+          <div className="j2p-usecases-grid">
+            {[
+              { icon: '🛒', title: 'Product Info', description: 'Decode product barcodes from screenshots to look up item details and prices.' },
+              { icon: '📦', title: 'Inventory', description: 'Scan and record barcode values from product photos for inventory management.' },
+              { icon: '🔍', title: 'Verification', description: 'Verify that a printed barcode encodes the correct value before printing in bulk.' },
+              { icon: '📱', title: 'Offline Scan', description: "Decode barcodes from saved images when you don't have a barcode scanner app." },
+              { icon: '🧪', title: 'Testing', description: 'Test that generated barcodes are correctly decodable before deployment.' },
+              { icon: '📋', title: 'Data Entry', description: 'Extract encoded data from barcode images to import into spreadsheets.' },
+            ].map((uc, i) => (
+              <div key={i} className="j2p-usecase-card">
+                <span className="j2p-uc-icon">{uc.icon}</span>
+                <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </ToolLayout>
     </>
 

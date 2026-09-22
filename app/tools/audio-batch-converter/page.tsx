@@ -62,7 +62,44 @@ export default function AudioBatchConverterPage() {
         />
         <SimpleAdSlots position="top" />
         <AudioBatchConverterClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Multiple</span><span className="j2p-stat-lbl">Files</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">MP3/WAV/AAC</span><span className="j2p-stat-lbl">Formats</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Batch</span><span className="j2p-stat-lbl">Process</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Audio Batch Converter">
+          <div className="j2p-seo-content">
+            <h2 id="about">Audio Batch Converter — Convert Multiple Audio Files at Once Free</h2>
+            <p>Convert multiple audio files simultaneously to MP3, WAV, AAC, OGG and FLAC. Save hours of manual conversion — process your entire music library in one batch.</p>
+            <h3 id="usecases">Common Use Cases for Audio Batch Converter</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '🎵', title: 'Music Library', description: 'Convert entire album folders from FLAC to MP3 for portable device storage.' },
+                { icon: '📱', title: 'Mobile Upload', description: 'Batch convert WAV recordings to compressed MP3 for phone storage savings.' },
+                { icon: '🎙️', title: 'Podcast Production', description: 'Convert raw recordings from multiple formats to consistent MP3 output.' },
+                { icon: '🎬', title: 'Video Production', description: 'Extract and convert audio from multiple video files simultaneously.' },
+                { icon: '💾', title: 'Archive', description: 'Batch convert legacy audio formats to modern AAC or MP3 for long-term storage.' },
+                { icon: '📤', title: 'Platform Upload', description: 'Convert audio files to the specific format required by streaming platforms.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks
           title="How to Batch Convert Audio Files in 3 Steps"
           subtitle="Convert multiple audio files in under a minute"

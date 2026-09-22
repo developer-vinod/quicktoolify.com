@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ExcelDuplicateRemoverClient from '@/components/ExcelDuplicateRemoverClient'
@@ -62,8 +62,42 @@ export default function ExcelDuplicateRemoverPage() {
         />
         <SimpleAdSlots position="top" />
         <ExcelDuplicateRemoverClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Remove</span><span className="j2p-stat-lbl">Duplicates</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">CSV</span><span className="j2p-stat-lbl">& Excel</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Keep</span><span className="j2p-stat-lbl">Unique Only</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About excel-duplicate-remover">
+          <div className="j2p-seo-content">
+            <h2 id="about">Excel Duplicate Remover - Remove Duplicate Rows from CSV Free Online</h2>
+            <p>Upload a CSV or Excel file and instantly remove all duplicate rows. Choose which columns to check for duplicates and keep only unique records.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Data Cleaning', description: 'Remove duplicate customer records before importing into a CRM system.' },
+                { icon: '⚡', title: 'Finance', description: 'Deduplicate transaction records to prevent double-counting in reports.' },
+                { icon: '⚡', title: 'Email Lists', description: 'Remove duplicate email addresses from mailing lists before campaigns.' },
+                { icon: '⚡', title: 'E-commerce', description: 'Clean up duplicate product records in inventory management spreadsheets.' },
+                { icon: '⚡', title: 'Survey Data', description: 'Remove duplicate responses from survey exports before analysis.' },
+                { icon: '⚡', title: 'Data Quality', description: 'Ensure data integrity by removing exact duplicate rows from any dataset.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Remove Duplicate Rows in 3 Steps"
           subtitle="Clean your CSV data in under 30 seconds"
           steps={[

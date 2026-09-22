@@ -62,7 +62,42 @@ export default function CountdownTimerPage() {
         />
         <SimpleAdSlots position="top" />
         <CountdownTimerClient />
+
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Real-time</span><span className="j2p-stat-lbl">Live Updates</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Days/Hrs</span><span className="j2p-stat-lbl">Min & Sec Display</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Any</span><span className="j2p-stat-lbl">Future Date</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free, No Signup</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        <section className="j2p-seo-section" aria-label="About Countdown Timer">
+          <div className="j2p-seo-content">
+            <h2 id="about">Countdown Timer Online — Count Down to Any Event Free</h2>
+            <p>Create a live countdown to any future date and time. Displays days, hours, minutes and seconds updating in real-time. Perfect for events, product launches, deadlines and celebrations.</p>
+            <h3 id="usecases">What to Count Down To</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '🎉', title: 'Events', description: 'Count down to weddings, birthdays, anniversaries and special celebrations.' },
+                { icon: '🚀', title: 'Product Launch', description: 'Build excitement by displaying a countdown to your product or website launch.' },
+                { icon: '⏰', title: 'Deadlines', description: 'Track project deadlines, exam dates, application submissions and due dates.' },
+                { icon: '🎄', title: 'Holidays', description: 'Count down to Christmas, New Year, Eid, Diwali and other celebrations.' },
+                { icon: '🏃', title: 'Sports Events', description: 'Track time until a championship, race day or major sports fixture.' },
+                { icon: '💼', title: 'Business', description: 'Display countdown to contract expiry, renewal dates and important milestones.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks
           title="How to Set a Countdown Timer in 3 Steps"
           subtitle="30 seconds — real-time countdown"

@@ -62,7 +62,44 @@ export default function AgeCalculatorPage() {
         />
         <SimpleAdSlots position="top" />
         <AgeCalculatorClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Accurate</span><span className="j2p-stat-lbl">to the Second</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Result</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Leap Year</span><span className="j2p-stat-lbl">Aware</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free No Signup</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Age Calculator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Age Calculator — Calculate Exact Age in Years, Months &amp; Days Free</h2>
+            <p>Calculate exact age from any date of birth instantly. Get breakdown in years, months, days, hours and seconds. Also shows days until next birthday.</p>
+            <h3 id="usecases">Common Use Cases for Age Calculator</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '🎂', title: 'Birthday Tracking', description: 'Find out exactly how many days until your next birthday or anniversary.' },
+                { icon: '📋', title: 'Official Forms', description: 'Know your exact age in years and months for visa, bank or government forms.' },
+                { icon: '👶', title: 'Baby Age', description: "Track a baby's age in weeks and months during early development stages." },
+                { icon: '🎓', title: 'Student Records', description: 'Calculate student age for school admission eligibility checks.' },
+                { icon: '⚖️', title: 'Legal Purposes', description: 'Verify age for legal documents, insurance and age-restricted services.' },
+                { icon: '📅', title: 'Historical Dates', description: 'Calculate how long ago a historical event occurred or how old a document is.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks
           title="How to Calculate Your Age in 3 Steps"
           subtitle="Instant result — accurate to the second"

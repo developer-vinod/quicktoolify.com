@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import SortTextClient from './SortTextClient';
@@ -23,10 +23,10 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { question: 'How do I sort text alphabetically?', answer: 'Paste your text into the input box, select A→Z order, and click Sort. Each line will be sorted alphabetically instantly.' },
-  { question: 'Can I sort Z to A (descending)?', answer: 'Yes, select Z→A to sort in reverse alphabetical order.' },
+  { question: 'How do I sort text alphabetically?', answer: 'Paste your text into the input box, select Aâ†’Z order, and click Sort. Each line will be sorted alphabetically instantly.' },
+  { question: 'Can I sort Z to A (descending)?', answer: 'Yes, select Zâ†’A to sort in reverse alphabetical order.' },
   { question: 'Can I sort by line length?', answer: 'Yes, the By Length option sorts shortest lines first.' },
-  { question: 'What does shuffle do?', answer: 'Shuffle randomizes the order of all lines   –   useful for randomizing lists, creating random questions sets, or picking random items.' },
+  { question: 'What does shuffle do?', answer: 'Shuffle randomizes the order of all lines   â€“   useful for randomizing lists, creating random questions sets, or picking random items.' },
   { question: 'Can I remove duplicates while sorting?', answer: 'Yes, check Remove Duplicates to deduplicate your list at the same time as sorting.' },
   { question: 'Is the sort case-sensitive?', answer: 'By default no. Enable Case Sensitive for exact matching where uppercase letters sort before lowercase.' },
   { question: 'Is there a line limit?', answer: 'No limit. Sort thousands of lines instantly in your browser.' },
@@ -40,12 +40,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Remove Duplicate Lines', slug: 'remove-duplicates', description: 'Remove duplicate lines from text.', icon: '🧹', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Word Counter', slug: 'word-counter', description: 'Count words, characters, sentences.', icon: '🔢', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Text Case Converter', slug: 'text-case-converter', description: 'Convert to uppercase, lowercase & more.', icon: '🔡', iconBg: '#ede9fe', iconColor: '#7c3aed' },
-  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', description: 'Generate placeholder text.', icon: '📝', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Remove Duplicate Lines', slug: 'remove-duplicates', description: 'Remove duplicate lines from text.', icon: 'ðŸ§¹', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Word Counter', slug: 'word-counter', description: 'Count words, characters, sentences.', icon: 'ðŸ”¢', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Text Case Converter', slug: 'text-case-converter', description: 'Convert to uppercase, lowercase & more.', icon: 'ðŸ”¡', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', description: 'Generate placeholder text.', icon: 'ðŸ“', iconBg: '#fef3c7', iconColor: '#f59e0b' },
   { name: 'JSON Formatter', slug: 'json-formatter', description: 'Format and validate JSON data.', icon: '{}', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Random Number Generator', slug: 'random-number-generator', description: 'Generate random numbers instantly.', icon: '🎲', iconBg: '#fee2e2', iconColor: '#ef4444' },
+  { name: 'Random Number Generator', slug: 'random-number-generator', description: 'Generate random numbers instantly.', icon: 'ðŸŽ²', iconBg: '#fee2e2', iconColor: '#ef4444' },
 ];
 
 
@@ -58,7 +58,7 @@ const _howToSchema_sort_text = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Sort Text Alphabetically. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/sort-text' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Sort Text Alphabetically requires.", url: 'https://www.quicktoolify.com/tools/sort-text' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/sort-text' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/sort-text' }
   ],
 };
 
@@ -68,12 +68,47 @@ export default function SortTextPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">
-        <ToolHeader slug="sort-text" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Sort Text Alphabetically" subtitle="Sort Lines A to Z, Z to A, by Length or Shuffle   –   Free Online" description="Sort lines A→Z, Z→A, by length, reverse, or shuffle randomly. Options for case sensitivity and duplicate removal. Free, instant, no signup." rating={4.8} reviews="5.2K+ Reviews" />
+        <ToolHeader slug="sort-text" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Sort Text Alphabetically" subtitle="Sort Lines A to Z, Z to A, by Length or Shuffle   â€“   Free Online" description="Sort lines Aâ†’Z, Zâ†’A, by length, reverse, or shuffle randomly. Options for case sensitivity and duplicate removal. Free, instant, no signup." rating={4.8} reviews="5.2K+ Reviews" />
         <SimpleAdSlots position="top" />
         <SortTextClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">A-Z</span><span className="j2p-stat-lbl">& Z-A</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Numeric</span><span className="j2p-stat-lbl">Sort</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Remove</span><span className="j2p-stat-lbl">Dupes Option</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
         <SimpleAdSlots position="between" />
-        <HowItWorks steps={[{ number: '1', title: 'Paste Lines', description: 'Enter or paste lines of text, one per line.' }, { number: '2', title: 'Choose Order', description: 'Pick A→Z, Z→A, by length, reverse, or shuffle.' }, { number: '3', title: 'Copy Output', description: 'Click Sort and copy the sorted result.' }]} />
-        <WhyChoose title="Why Use QuickToolify Text Sorter?" features={[{ title: '5 Sort Modes', description: 'A-Z, Z-A, by length, reverse order, and random shuffle.' }, { title: 'Deduplicate', description: 'Remove duplicate lines while sorting in one step.' }, { title: 'Instant', description: 'Sorts thousands of lines in milliseconds.' }, { title: '100% Private', description: 'Browser-based. No data ever leaves your device.' }, { title: 'No Limits', description: 'Sort any size list   –   no character limits.' }, { title: 'Free Forever', description: 'No signup, no account, always free.' }]} />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About sort-text">
+          <div className="j2p-seo-content">
+            <h2 id="about">Sort Text Lines — Sort Lists Alphabetically & Numerically Free Online</h2>
+            <p>Sort lines of text alphabetically, numerically or by length. Options to remove duplicates, reverse, shuffle and trim whitespace while sorting.</p>
+            <h3 id="usecases">When to Use sort-text</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '📋', title: 'Lists', description: 'Sort keyword lists, product names or categories alphabetically.' },
+                { icon: '💻', title: 'Code', description: 'Sort import statements and CSS properties for consistent formatting.' },
+                { icon: '📧', title: 'Emails', description: 'Sort email address lists alphabetically for management.' },
+                { icon: '🔍', title: 'SEO', description: 'Sort keyword research data before analyzing patterns.' },
+                { icon: '📊', title: 'Data', description: 'Sort exported text data before importing into databases.' },
+                { icon: '��', title: 'Files', description: 'Sort file path lists alphabetically for documentation.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <HowItWorks steps={[{ number: '1', title: 'Paste Lines', description: 'Enter or paste lines of text, one per line.' }, { number: '2', title: 'Choose Order', description: 'Pick Aâ†’Z, Zâ†’A, by length, reverse, or shuffle.' }, { number: '3', title: 'Copy Output', description: 'Click Sort and copy the sorted result.' }]} />
+        <WhyChoose title="Why Use QuickToolify Text Sorter?" features={[{ title: '5 Sort Modes', description: 'A-Z, Z-A, by length, reverse order, and random shuffle.' }, { title: 'Deduplicate', description: 'Remove duplicate lines while sorting in one step.' }, { title: 'Instant', description: 'Sorts thousands of lines in milliseconds.' }, { title: '100% Private', description: 'Browser-based. No data ever leaves your device.' }, { title: 'No Limits', description: 'Sort any size list   â€“   no character limits.' }, { title: 'Free Forever', description: 'No signup, no account, always free.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

@@ -76,6 +76,42 @@ export default function AsciiTextConverterPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_ascii_text_converter) }} />
     <ToolLayout>
       <AsciiTextConverterClient />
+
+      {/* Stats Bar */}
+      <div className="j2p-stats-bar">
+        <div className="j2p-stat"><span className="j2p-stat-num">Text↔ASCII</span><span className="j2p-stat-lbl">Conversion</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Convert</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">All ASCII</span><span className="j2p-stat-lbl">Codes</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+      </div>
+
+      {/* Rich SEO Content */}
+      <section className="j2p-seo-section" aria-label="About ASCII Text Converter">
+        <div className="j2p-seo-content">
+          <h2 id="about">ASCII Text Converter — Convert Text to ASCII Codes Free Online</h2>
+          <p>Convert text to ASCII decimal, hexadecimal and binary codes instantly. Also convert ASCII codes back to readable text. Essential for programming, networking and data encoding.</p>
+          <h3 id="usecases">Common Use Cases for ASCII Text Converter</h3>
+          <div className="j2p-usecases-grid">
+            {[
+              { icon: '💻', title: 'Programming', description: 'Convert characters to ASCII values for string manipulation and comparison.' },
+              { icon: '🔐', title: 'Encoding', description: 'Encode text data as ASCII for network protocols and data transmission.' },
+              { icon: '🧪', title: 'Debugging', description: 'Inspect hidden characters, control codes and whitespace in text data.' },
+              { icon: '📡', title: 'Networking', description: 'Work with ASCII-encoded data in TCP/IP protocols and network programming.' },
+              { icon: '🎓', title: 'Learning', description: 'Understand character encoding fundamentals taught in computer science courses.' },
+              { icon: '🔍', title: 'Data Analysis', description: 'Identify non-printable characters and special codes in text files.' },
+            ].map((uc, i) => (
+              <div key={i} className="j2p-usecase-card">
+                <span className="j2p-uc-icon">{uc.icon}</span>
+                <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </ToolLayout>
     </>
 

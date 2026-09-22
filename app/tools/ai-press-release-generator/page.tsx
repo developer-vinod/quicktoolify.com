@@ -89,7 +89,44 @@ export default function AIPressReleaseGeneratorPage() {
       />
       <SimpleAdSlots position="top" />
       <AIPressReleaseClient />
-      <SimpleAdSlots position="bottom" />
+
+      {/* Stats Bar */}
+      <div className="j2p-stats-bar">
+        <div className="j2p-stat"><span className="j2p-stat-num">AI-Powered</span><span className="j2p-stat-lbl">Writing</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Professional</span><span className="j2p-stat-lbl">Format</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Output</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+      </div>
+
+      <SimpleAdSlots position="between" />
+
+      {/* Rich SEO Content */}
+      <section className="j2p-seo-section" aria-label="About AI Press Release Generator">
+        <div className="j2p-seo-content">
+          <h2 id="about">AI Press Release Generator — Write Press Releases Free Online</h2>
+          <p>Generate professional press releases for product launches, events, company announcements and news. AI formats with proper AP style headline, dateline, body and boilerplate.</p>
+          <h3 id="usecases">Common Use Cases for AI Press Release Generator</h3>
+          <div className="j2p-usecases-grid">
+            {[
+              { icon: '🚀', title: 'Product Launch', description: 'Write a professional press release for any new product or feature launch.' },
+              { icon: '📢', title: 'Event Announcement', description: 'Announce corporate events, conferences or community activities properly.' },
+              { icon: '🏆', title: 'Awards & Milestones', description: 'Share company achievements, certifications and milestones with media.' },
+              { icon: '💡', title: 'Startup PR', description: 'Help startups build media presence with properly formatted press releases.' },
+              { icon: '📰', title: 'Media Outreach', description: 'Send polished releases to journalists and PR distribution services.' },
+              { icon: '🔗', title: 'SEO Backlinks', description: 'Published press releases create authoritative backlinks to your website.' },
+            ].map((uc, i) => (
+              <div key={i} className="j2p-usecase-card">
+                <span className="j2p-uc-icon">{uc.icon}</span>
+                <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </ToolLayout>
   </>
   )

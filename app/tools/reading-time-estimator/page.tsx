@@ -1,7 +1,13 @@
-import ToolLayout from '@/components/ToolLayout';
+﻿import ToolLayout from '@/components/ToolLayout';
+import ToolHeader from '@/components/ToolHeader';
 import ReadingTimeEstimatorClient from './reading-time-estimatorClient';
-import SimpleAdSlots from '@/components/SimpleAdSlots'
-import GlobalAds from '@/components/GlobalAds'
+import HowItWorks from '@/components/HowItWorks';
+import WhyChoose from '@/components/WhyChoose';
+import RelatedTools from '@/components/RelatedTools';
+import FAQ from '@/components/FAQ';
+import CTABanner from '@/components/CTABanner';
+import SimpleAdSlots from '@/components/SimpleAdSlots';
+import GlobalAds from '@/components/GlobalAds';
 
 const SITE = 'https://www.quicktoolify.com';
 const TOOL_URL = `${SITE}/tools/reading-time-estimator`;
@@ -69,15 +75,58 @@ const _breadcrumbSchema_reading_time_estimator = {
 
 export default function ReadingTimeEstimatorPage() {
   return (
-    <>
+        <>
+      <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_appSchema_reading_time_estimator) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_faqSchema_reading_time_estimator) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_reading_time_estimator) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_reading_time_estimator) }} />
-    <ToolLayout>
-      <ReadingTimeEstimatorClient />
-    </ToolLayout>
+      <ToolLayout activeCategorySlug="text-tools">
+        <ToolHeader
+          title="Reading Time Estimator"
+          subtitle="Free Online Tool — Instant Results"
+          description="Use Reading Time Estimator free online. No signup, no watermark, 100% free forever. Works on all devices."
+          rating={4.8} reviews="8K+ Reviews"
+          category="Text Tools" categorySlug="text-tools" slug="reading-time-estimator"
+          iconBg="#ffedd5" iconColor="#ea580c"
+        />
+        <SimpleAdSlots position="top" />
+        <ReadingTimeEstimatorClient />
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Free</span><span className="j2p-stat-lbl">Forever</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">No</span><span className="j2p-stat-lbl">Signup Needed</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private</span></div>
+        </div>
+        <SimpleAdSlots position="between" />
+        <HowItWorks
+          title="How to Use Reading Time Estimator in 3 Steps"
+          subtitle="Instant — free, no signup"
+          steps={[
+            { number: '1', title: 'Open the Tool', description: 'No installation needed. Works directly in your browser on any device.' },
+            { number: '2', title: 'Input Your Data', description: 'Upload your file or paste your text, URL or code as required.' },
+            { number: '3', title: 'Get Results', description: 'Results generated instantly. Copy or download your output free.' },
+          ]}
+        />
+        <WhyChoose title="Why Use QuickToolify " />
+        <SimpleAdSlots position="middle" />
+        <RelatedTools
+          title="More Free Tools"
+          tools={[
+            { name: 'Image Compressor', description: 'Compress images up to 90% free', slug: 'image-compressor' },
+            { name: 'PDF Compressor', description: 'Reduce PDF file size free', slug: 'pdf-compressor' },
+            { name: 'JSON Formatter', description: 'Format and validate JSON', slug: 'json-formatter' },
+            { name: 'Word Counter', description: 'Count words and characters', slug: 'word-counter' },
+            { name: 'Age Calculator', description: 'Calculate exact age online', slug: 'age-calculator' },
+            { name: 'Password Generator', description: 'Generate strong passwords', slug: 'password-generator' },
+          ]}
+        />
+        <SimpleAdSlots position="between" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="Image, PDF, SEO, developer tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
+      </ToolLayout>
     </>
-
   );
 }

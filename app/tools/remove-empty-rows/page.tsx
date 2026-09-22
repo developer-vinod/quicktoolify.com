@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -66,7 +66,18 @@ export default function RemoveEmptyRowsPage() {
         <ToolHeader title="Remove Empty Rows" subtitle="Clean CSV & Excel files by removing blank rows" description="Quickly remove empty rows so your data is analysis-ready." category="Excel Tools" categorySlug="excel-tools" slug="remove-empty-rows" iconBg="#dcfce7" iconColor="#16a34a" />
         <SimpleAdSlots position="top" />
         <RemoveEmptyRowsClient />
-        <SimpleAdSlots position="between" />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">CSV</span><span className="j2p-stat-lbl">& Text</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Remove</span><span className="j2p-stat-lbl">Blank Lines</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Clean</span><span className="j2p-stat-lbl">Output</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
             <h2>Remove Empty Rows from CSV or Excel   –   Fast & Private</h2>

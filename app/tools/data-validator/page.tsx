@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import DataValidatorClient from '@/components/DataValidatorClient'
@@ -62,8 +62,42 @@ export default function DataValidatorPage() {
         />
         <SimpleAdSlots position="top" />
         <DataValidatorClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">JSON/CSV/XML/YAML</span><span className="j2p-stat-lbl">JSON/CSV/XML/YAML</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Error</span><span className="j2p-stat-lbl">Detection</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Line</span><span className="j2p-stat-lbl">Numbers</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About data-validator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Data Validator - Validate JSON CSV XML and YAML Data Free Online</h2>
+            <p>Validate JSON, CSV, XML and YAML data formats instantly. Detects syntax errors, structural issues and formatting problems with precise line-by-line error reporting.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'API Development', description: 'Validate JSON request and response payloads before sending to your API.' },
+                { icon: '⚡', title: 'Data Import', description: 'Validate CSV files before importing into databases or spreadsheets.' },
+                { icon: '⚡', title: 'Config Files', description: 'Validate YAML and JSON config files before deploying to production.' },
+                { icon: '⚡', title: 'Web Scraping', description: 'Validate scraped data structure and format before processing.' },
+                { icon: '⚡', title: 'Testing', description: 'Validate test fixtures and mock data files in automated test suites.' },
+                { icon: '⚡', title: 'Data Exchange', description: 'Validate data files before sharing with external systems or partners.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Validate Data in 3 Steps"
           subtitle="Check data quality in under 30 seconds"
           steps={[

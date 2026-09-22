@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import UnixTimestampClient from './UnixTimestampClient';
@@ -63,7 +63,18 @@ export default function UnixTimestampPage() {
         <ToolHeader slug="unix-timestamp-converter" title="Unix Timestamp Converter" subtitle="Convert Unix Timestamp to Date/Time   –   Free Online Tool" description="Instantly convert Unix timestamps to human-readable dates in Local, UTC, ISO 8601 format. Also convert dates to timestamps. Includes live current timestamp." rating={4.9} reviews="14.8K+ Reviews" category="Date & Time Tools" categorySlug="date-time-tools" iconBg="#fee2e2" iconColor="#ef4444" />
         <SimpleAdSlots position="top" />
         <UnixTimestampClient />
-        <SimpleAdSlots position="between" />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Epoch</span><span className="j2p-stat-lbl">to Date</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Milliseconds</span><span className="j2p-stat-lbl">Support</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Any</span><span className="j2p-stat-lbl">Timezone</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
 
         <section className="tool-seo-section">
           <div className="tool-seo-inner">

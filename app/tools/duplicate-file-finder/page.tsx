@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import DuplicateFileFinderClient from '@/components/DuplicateFileFinderClient'
@@ -62,8 +62,42 @@ export default function DuplicateFileFinderPage() {
         />
         <SimpleAdSlots position="top" />
         <DuplicateFileFinderClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Hash-based</span><span className="j2p-stat-lbl">Detection</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">All</span><span className="j2p-stat-lbl">File Types</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Compare</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About duplicate-file-finder">
+          <div className="j2p-seo-content">
+            <h2 id="about">Duplicate File Finder - Find Duplicate Files by Content Hash Free Online</h2>
+            <p>Upload multiple files and detect exact duplicates by comparing content hashes (MD5/SHA256). Identical files flagged even with different names.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Storage Cleanup', description: 'Find and remove duplicate photos and documents wasting disk space.' },
+                { icon: '⚡', title: 'File Organization', description: 'Detect duplicates before migrating or backing up important folders.' },
+                { icon: '⚡', title: 'Photo Library', description: 'Find duplicate photos downloaded or imported multiple times.' },
+                { icon: '⚡', title: 'Email Attachments', description: 'Identify duplicate attachments saved in multiple folders.' },
+                { icon: '⚡', title: 'Project Files', description: 'Detect duplicate assets in design projects to reduce folder size.' },
+                { icon: '⚡', title: 'Quality Control', description: 'Verify no duplicate records exist in a data delivery.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Find Duplicate Files in 3 Steps"
           subtitle="Detect identical files in under a minute"
           steps={[

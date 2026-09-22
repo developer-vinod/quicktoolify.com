@@ -89,8 +89,44 @@ export default function AIFAQGeneratorPage() {
       />
       <SimpleAdSlots position="top" />
       <AIFAQGeneratorClient />
+
+      {/* Stats Bar */}
+      <div className="j2p-stats-bar">
+        <div className="j2p-stat"><span className="j2p-stat-num">AI-Powered</span><span className="j2p-stat-lbl">Generation</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">FAQs</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">SEO</span><span className="j2p-stat-lbl">Optimized</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+      </div>
+
       <SimpleAdSlots position="between" />
-      <SimpleAdSlots position="bottom" />
+
+      {/* Rich SEO Content */}
+      <section className="j2p-seo-section" aria-label="About AI FAQ Generator">
+        <div className="j2p-seo-content">
+          <h2 id="about">AI FAQ Generator — Generate SEO-Optimized FAQs Free Online</h2>
+          <p>Generate professional FAQ sections for any topic or product using AI. Creates question and answer pairs optimized for Google&apos;s &apos;People also ask&apos; feature and rich snippets.</p>
+          <h3 id="usecases">Common Use Cases for AI FAQ Generator</h3>
+          <div className="j2p-usecases-grid">
+            {[
+              { icon: '📄', title: 'Landing Pages', description: 'Add instant FAQ sections to product and service landing pages for better SEO.' },
+              { icon: '🛒', title: 'E-commerce', description: 'Generate product FAQs that answer buyer questions and reduce support tickets.' },
+              { icon: '📝', title: 'Blog Posts', description: "Add FAQ schema to blog posts to appear in Google's People Also Ask section." },
+              { icon: '💼', title: 'Service Pages', description: 'Create FAQ sections for service pages that address client objections.' },
+              { icon: '🔍', title: 'SEO Boost', description: 'FAQPage schema from this tool can get rich snippets in Google search results.' },
+              { icon: '⏱️', title: 'Save Hours', description: 'Generate 10+ relevant FAQs in seconds instead of writing them manually.' },
+            ].map((uc, i) => (
+              <div key={i} className="j2p-usecase-card">
+                <span className="j2p-uc-icon">{uc.icon}</span>
+                <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </ToolLayout>
   </>
   )

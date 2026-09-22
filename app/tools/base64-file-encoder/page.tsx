@@ -76,6 +76,42 @@ export default function Base64FileEncoderPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_base64_file_encoder) }} />
     <ToolLayout>
       <Base64FileEncoderClient />
+
+      {/* Stats Bar */}
+      <div className="j2p-stats-bar">
+        <div className="j2p-stat"><span className="j2p-stat-num">Any File</span><span className="j2p-stat-lbl">Type</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Base64</span><span className="j2p-stat-lbl">Output</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Copy</span><span className="j2p-stat-lbl">&amp; Download</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+      </div>
+
+      {/* Rich SEO Content */}
+      <section className="j2p-seo-section" aria-label="About Base64 File Encoder">
+        <div className="j2p-seo-content">
+          <h2 id="about">Base64 File Encoder — Convert Files to Base64 String Free Online</h2>
+          <p>Convert any file — images, PDFs, documents — to Base64 encoded string. Use the output to embed files directly in HTML, CSS or JSON without separate file hosting.</p>
+          <h3 id="usecases">Common Use Cases for Base64 File Encoder</h3>
+          <div className="j2p-usecases-grid">
+            {[
+              { icon: '🖼️', title: 'Inline Images', description: 'Encode images to Base64 for embedding directly in HTML img src attributes.' },
+              { icon: '📄', title: 'Email Templates', description: 'Embed images in HTML email templates without relying on external image hosting.' },
+              { icon: '🌐', title: 'CSS Embedding', description: 'Embed small icons and logos in CSS background-image for fewer HTTP requests.' },
+              { icon: '📱', title: 'App Development', description: 'Encode assets for embedding in mobile app source code or configuration files.' },
+              { icon: '🔌', title: 'API Payloads', description: 'Send file content via REST API as Base64 string in JSON request body.' },
+              { icon: '💾', title: 'Data URIs', description: 'Create data URI scheme strings for use in web applications.' },
+            ].map((uc, i) => (
+              <div key={i} className="j2p-usecase-card">
+                <span className="j2p-uc-icon">{uc.icon}</span>
+                <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </ToolLayout>
     </>
 

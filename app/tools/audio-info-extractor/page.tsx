@@ -76,6 +76,42 @@ export default function AudioInfoExtractorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_audio_info_extractor) }} />
     <ToolLayout>
       <AudioInfoExtractorClient />
+
+      {/* Stats Bar */}
+      <div className="j2p-stats-bar">
+        <div className="j2p-stat"><span className="j2p-stat-num">Full</span><span className="j2p-stat-lbl">Metadata</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Bitrate</span><span className="j2p-stat-lbl">&amp; Format</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Duration</span><span className="j2p-stat-lbl">&amp; Size</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+      </div>
+
+      {/* Rich SEO Content */}
+      <section className="j2p-seo-section" aria-label="About Audio Info Extractor">
+        <div className="j2p-seo-content">
+          <h2 id="about">Audio Info Extractor — Extract Metadata from Audio Files Free Online</h2>
+          <p>Extract complete metadata from MP3, WAV, AAC and other audio files. View title, artist, album, bitrate, sample rate, duration, file size and all embedded tags.</p>
+          <h3 id="usecases">Common Use Cases for Audio Info Extractor</h3>
+          <div className="j2p-usecases-grid">
+            {[
+              { icon: '🎵', title: 'Music Management', description: 'Extract artist, album and track info to organize your music collection.' },
+              { icon: '🔍', title: 'Quality Check', description: 'Verify audio bitrate and sample rate before using in professional projects.' },
+              { icon: '📋', title: 'Metadata Audit', description: 'Check which audio files have missing or incorrect title and artist tags.' },
+              { icon: '🎙️', title: 'Podcast Review', description: 'Verify podcast episode metadata before uploading to Spotify or Apple Podcasts.' },
+              { icon: '💾', title: 'File Analysis', description: 'Identify audio codec, channels and format for compatibility verification.' },
+              { icon: '📊', title: 'Library Reports', description: 'Generate metadata reports for large audio libraries and archives.' },
+            ].map((uc, i) => (
+              <div key={i} className="j2p-usecase-card">
+                <span className="j2p-uc-icon">{uc.icon}</span>
+                <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </ToolLayout>
     </>
 

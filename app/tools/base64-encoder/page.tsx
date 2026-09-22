@@ -78,7 +78,44 @@ export default function Base64Page() {
         <ToolHeader slug="base64-encoder" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" title="Base64 Encoder / Decoder" subtitle="Encode & Decode Base64 Strings Instantly   –   Free Online" description="Encode text to Base64 or decode Base64 strings back to plain text. Supports UTF-8, Unicode, and emoji. Secure browser-based processing. Free, instant, no signup." rating={4.8} reviews="11.3K+ Reviews" />
         <SimpleAdSlots position="top" />
         <Base64Client />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Encode</span><span className="j2p-stat-lbl">&amp; Decode</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Text</span><span className="j2p-stat-lbl">&amp; Files</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Result</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Base64 Encoder">
+          <div className="j2p-seo-content">
+            <h2 id="about">Base64 Encoder &amp; Decoder — Encode Text and Files Free Online</h2>
+            <p>Encode text or files to Base64 and decode Base64 strings back to readable text instantly. Essential for embedding images in CSS/HTML, working with APIs and data transmission.</p>
+            <h3 id="usecases">Common Use Cases for Base64 Encoder</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '🌐', title: 'API Development', description: 'Encode credentials and binary data for HTTP Basic Auth and API payloads.' },
+                { icon: '🖼️', title: 'CSS Images', description: 'Convert small images to Base64 for inline embedding in CSS and HTML.' },
+                { icon: '📧', title: 'Email Attachments', description: 'Understand MIME Base64 encoding used for email attachments.' },
+                { icon: '🔐', title: 'Authentication', description: 'Decode JWT tokens and OAuth credentials encoded in Base64 format.' },
+                { icon: '🛠️', title: 'Web Development', description: 'Embed fonts, icons and small images directly in stylesheets without extra HTTP requests.' },
+                { icon: '🔍', title: 'Debugging', description: 'Decode Base64 encoded API responses to inspect the actual data content.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks steps={[{ number: '1', title: 'Select Mode', description: 'Choose Encode (text→Base64) or Decode (Base64→text).' }, { number: '2', title: 'Enter Input', description: 'Type or paste your text or Base64 string.' }, { number: '3', title: 'Copy Result', description: 'Click Encode/Decode and copy the output.' }]} />
         <WhyChoose title="Why Use QuickToolify Base64 Tool?" features={[{ title: 'Encode & Decode', description: 'Both encoding and decoding in one tool with easy mode switching.' }, { title: 'Unicode Support', description: 'Handles UTF-8, emojis, and international characters correctly.' }, { title: 'Error Detection', description: 'Clear error messages for invalid Base64 input.' }, { title: '100% Private', description: 'All processing in your browser. Zero data sent to server.' }, { title: 'Swap Feature', description: 'One-click swap to reverse encode/decode direction.' }, { title: 'Free Forever', description: 'No signup, no account, always free.' }]} />
         <SimpleAdSlots position="middle" />

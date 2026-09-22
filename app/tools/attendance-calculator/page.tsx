@@ -62,7 +62,44 @@ export default function AttendanceCalculatorPage() {
         />
         <SimpleAdSlots position="top" />
         <AttendanceCalculatorClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">%</span><span className="j2p-stat-lbl">Attendance</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Classes</span><span className="j2p-stat-lbl">Needed</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Target</span><span className="j2p-stat-lbl">Setting</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+
         <SimpleAdSlots position="between" />
+
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About Attendance Calculator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Attendance Calculator — Calculate Attendance Percentage Free Online</h2>
+            <p>Calculate your current attendance percentage and find out how many more classes you need to attend to reach your target. Used by students to track eligibility.</p>
+            <h3 id="usecases">Common Use Cases for Attendance Calculator</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '🎓', title: 'Student Tracking', description: 'Calculate if you have the minimum 75% attendance required by your college.' },
+                { icon: '📋', title: 'Class Planning', description: 'Find out exactly how many classes you can miss without falling below threshold.' },
+                { icon: '🏫', title: 'Teacher Tool', description: 'Calculate class-wide attendance percentages for reporting purposes.' },
+                { icon: '📊', title: 'Progress Check', description: 'Monitor attendance weekly to stay on track throughout the semester.' },
+                { icon: '⚠️', title: 'Early Warning', description: 'Get warned early if you are approaching the minimum attendance cutoff.' },
+                { icon: '📅', title: 'Semester Planning', description: 'Plan leaves and absences strategically while maintaining required attendance.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks
           title="How to Calculate Attendance in 3 Steps"
           subtitle="Get your percentage in under 20 seconds"

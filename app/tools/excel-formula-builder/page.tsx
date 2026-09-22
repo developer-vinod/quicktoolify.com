@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -68,7 +68,18 @@ export default function ExcelFormulaBuilderPage() {
         <ToolHeader title="Excel Formula Builder" subtitle="Generate Excel formulas from plain English" description="Turn natural language into Excel formulas for faster spreadsheets." category="Excel Tools" categorySlug="excel-tools" slug="excel-formula-builder" iconBg="#dcfce7" iconColor="#16a34a" />
         <SimpleAdSlots position="top" />
         <ExcelFormulaClient />
-        <SimpleAdSlots position="between" />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">50+</span><span className="j2p-stat-lbl">Formulas</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Step-by-Step</span><span className="j2p-stat-lbl">Guide</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Copy-Ready</span><span className="j2p-stat-lbl">Output</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
             <h2>Excel Formula Builder   –   Save Time Building Formulas</h2>

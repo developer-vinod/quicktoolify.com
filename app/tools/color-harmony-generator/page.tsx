@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ColorHarmonyGeneratorClient from '@/components/ColorHarmonyGeneratorClient'
@@ -62,8 +62,42 @@ export default function ColorHarmonyGeneratorPage() {
         />
         <SimpleAdSlots position="top" />
         <ColorHarmonyGeneratorClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Complementary/Triadic</span><span className="j2p-stat-lbl">Complementary/Triadic</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Analogous</span><span className="j2p-stat-lbl">& More</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">CSS</span><span className="j2p-stat-lbl">Export</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About color-harmony-generator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Color Harmony Generator - Create Complementary Color Palettes Free</h2>
+            <p>Generate complementary, triadic, analogous, split-complementary and tetradic color schemes from any base color. Download as CSS custom properties for immediate use.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Brand Palettes', description: 'Create harmonious brand color palettes from a single primary color.' },
+                { icon: '⚡', title: 'Web Design', description: 'Generate professionally balanced color schemes for website design systems.' },
+                { icon: '⚡', title: 'UI Design', description: 'Build color palettes with proper contrast and visual harmony for app UIs.' },
+                { icon: '⚡', title: 'Illustration', description: 'Find color combinations that create visual balance in digital art and illustration.' },
+                { icon: '⚡', title: 'Marketing', description: 'Design consistent, attractive color themes for campaigns and social media.' },
+                { icon: '⚡', title: 'Design Systems', description: 'Create complete color scales that follow color theory principles.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Generate Color Harmonies in 3 Steps"
           subtitle="Create beautiful palettes in under 30 seconds"
           steps={[

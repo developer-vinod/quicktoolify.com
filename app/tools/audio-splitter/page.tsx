@@ -76,6 +76,42 @@ export default function AudioSplitterPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_audio_splitter) }} />
     <ToolLayout>
       <AudioSplitterClient />
+
+      {/* Stats Bar */}
+      <div className="j2p-stats-bar">
+        <div className="j2p-stat"><span className="j2p-stat-num">Split</span><span className="j2p-stat-lbl">by Time</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Multiple</span><span className="j2p-stat-lbl">Formats</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">Precise</span><span className="j2p-stat-lbl">Cutting</span></div>
+        <div className="j2p-stat-div" />
+        <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+      </div>
+
+      {/* Rich SEO Content */}
+      <section className="j2p-seo-section" aria-label="About Audio Splitter">
+        <div className="j2p-seo-content">
+          <h2 id="about">Audio Splitter — Split Audio Files into Parts Free Online</h2>
+          <p>Split MP3, WAV and other audio files into multiple segments by time. Create chapters, separate tracks, trim long recordings and extract specific sections.</p>
+          <h3 id="usecases">Common Use Cases for Audio Splitter</h3>
+          <div className="j2p-usecases-grid">
+            {[
+              { icon: '🎙️', title: 'Podcast Chapters', description: 'Split long podcast recordings into individual episode chapters for distribution.' },
+              { icon: '🎵', title: 'Track Splitting', description: 'Split continuous music recordings into individual song tracks.' },
+              { icon: '📱', title: 'Ringtone Making', description: 'Extract the perfect 30-second section from any song for a ringtone.' },
+              { icon: '📚', title: 'Audiobook Chapters', description: 'Divide full audiobook recordings into manageable chapter-length files.' },
+              { icon: '🎬', title: 'Audio Clips', description: 'Extract specific quotes or sound bites from interviews and recordings.' },
+              { icon: '💾', title: 'File Management', description: 'Split oversized audio files to meet upload size limits on various platforms.' },
+            ].map((uc, i) => (
+              <div key={i} className="j2p-usecase-card">
+                <span className="j2p-uc-icon">{uc.icon}</span>
+                <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
     </ToolLayout>
     </>
 

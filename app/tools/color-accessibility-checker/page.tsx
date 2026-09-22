@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ColorAccessibilityCheckerClient from '@/components/ColorAccessibilityCheckerClient'
@@ -62,8 +62,42 @@ export default function ColorAccessibilityCheckerPage() {
         />
         <SimpleAdSlots position="top" />
         <ColorAccessibilityCheckerClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">WCAG</span><span className="j2p-stat-lbl">AA & AAA</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Contrast</span><span className="j2p-stat-lbl">Ratio</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Pass/Fail</span><span className="j2p-stat-lbl">Pass/Fail</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About color-accessibility-checker">
+          <div className="j2p-seo-content">
+            <h2 id="about">Color Accessibility Checker - WCAG Contrast Ratio Free Online</h2>
+            <p>Test foreground and background color combinations against WCAG 2.1 AA (4.5:1) and AAA (7:1) standards. Ensure your website is accessible to users with visual impairments.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Accessibility', description: 'Ensure text meets WCAG 2.1 AA minimum 4.5:1 contrast ratio standards.' },
+                { icon: '⚡', title: 'Legal Compliance', description: 'Verify ADA and WCAG compliance to avoid accessibility discrimination issues.' },
+                { icon: '⚡', title: 'Design Review', description: 'Check color combinations during design to catch contrast issues early.' },
+                { icon: '⚡', title: 'Audit', description: 'Bulk check all text-background color combinations for compliance.' },
+                { icon: '⚡', title: 'Mobile Design', description: 'Verify button and text colors are legible on bright outdoor mobile screens.' },
+                { icon: '⚡', title: 'Enterprise', description: 'Ensure internal tools meet corporate accessibility policies.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Check Color Accessibility in 3 Steps"
           subtitle="WCAG compliance check in under 30 seconds"
           steps={[

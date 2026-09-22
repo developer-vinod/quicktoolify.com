@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ColorThesaurusClient from '@/components/ColorThesaurusClient'
@@ -62,8 +62,42 @@ export default function ColorThesaurusPage() {
         />
         <SimpleAdSlots position="top" />
         <ColorThesaurusClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">1000+</span><span className="j2p-stat-lbl">Color Names</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Shades</span><span className="j2p-stat-lbl">& Synonyms</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Creative</span><span className="j2p-stat-lbl">Names</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About color-thesaurus">
+          <div className="j2p-seo-content">
+            <h2 id="about">Color Thesaurus - Find All Shades and Synonyms of Any Color Free Online</h2>
+            <p>Discover all creative names, shades and synonyms for any color. From basic blue to cerulean, azure and cobalt. Perfect for writers, designers and creatives seeking precise color vocabulary.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Creative Writing', description: 'Find evocative color names to paint vivid scenes in fiction and poetry.' },
+                { icon: '⚡', title: 'Design Naming', description: 'Name color swatches in design systems with professional and creative terms.' },
+                { icon: '⚡', title: 'Fashion Copy', description: 'Find precise color names for clothing descriptions and fashion writing.' },
+                { icon: '⚡', title: 'Interior Design', description: 'Use professional terms like taupe, ecru and sienna in design proposals.' },
+                { icon: '⚡', title: 'Marketing', description: 'Write color descriptions for product listings using appealing specific names.' },
+                { icon: '⚡', title: 'Education', description: 'Expand color vocabulary for art students and design learners.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Find Color Synonyms in 3 Steps"
           subtitle="Explore any color family in under 20 seconds"
           steps={[

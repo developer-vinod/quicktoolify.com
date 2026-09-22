@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ColorBlindSimulatorClient from '@/components/ColorBlindSimulatorClient'
@@ -62,8 +62,42 @@ export default function ColorBlindSimulatorPage() {
         />
         <SimpleAdSlots position="top" />
         <ColorBlindSimulatorClient />
-        <SimpleAdSlots position="between" />
-        <HowItWorks
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">5</span><span className="j2p-stat-lbl">Color Blindness Types</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Upload</span><span className="j2p-stat-lbl">Any Image</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Side-by-Side</span><span className="j2p-stat-lbl">View</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
+                <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About color-blind-simulator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Color Blind Simulator - Test Designs for Color Blindness Free Online</h2>
+            <p>Simulate how your images and designs appear to users with deuteranopia, protanopia, tritanopia and other color vision deficiencies. Improve accessibility for all users.</p>
+            <h3 id="usecases">Common Use Cases</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '⚡', title: 'Web Design', description: 'Test website color schemes for readability by color-blind users.' },
+                { icon: '⚡', title: 'UI/UX', description: 'Identify design elements that color-blind users may confuse or miss.' },
+                { icon: '⚡', title: 'Accessibility', description: 'Make apps and interfaces inclusive for the 8% of men with color blindness.' },
+                { icon: '⚡', title: 'Marketing', description: 'Ensure marketing graphics and charts communicate clearly to all audiences.' },
+                { icon: '⚡', title: 'Education', description: 'Show students and designers why accessibility-first color choices matter.' },
+                { icon: '⚡', title: 'Compliance', description: 'Meet WCAG accessibility requirements for color perception independence.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+                <HowItWorks
           title="How to Simulate Color Blindness in 3 Steps"
           subtitle="Test any color for colorblind accessibility in seconds"
           steps={[

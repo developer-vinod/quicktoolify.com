@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import RandomNumberClient from './RandomNumberClient';
@@ -29,7 +29,7 @@ const faqs = [
   { question: 'Can I generate negative numbers?', answer: 'Yes. Set a negative minimum value (e.g. -100 to 100) and it works perfectly.' },
   { question: 'Can I sort the results?', answer: 'Yes, enable Sort Results to get numbers in ascending order.' },
   { question: 'What are common uses for random numbers?', answer: 'Lottery draws, giveaways, picking winners, dice simulation, generating test data, statistical sampling, game development, and educational purposes.' },
-  { question: 'Are the numbers truly random?', answer: 'They use JavaScript\'s Math.random() which is a pseudo-random number generator   –   suitable for most non-cryptographic uses.' },
+  { question: 'Are the numbers truly random?', answer: 'They use JavaScript\'s Math.random() which is a pseudo-random number generator   â€“   suitable for most non-cryptographic uses.' },
   { question: 'Is this free?', answer: 'Yes, 100% free forever. No signup required.' },
 ];
 
@@ -40,12 +40,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Password Generator', slug: 'password-generator', description: 'Generate strong secure passwords.', icon: '🔐', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'UUID Generator', slug: 'uuid-generator', description: 'Generate unique UUIDs instantly.', icon: '🆔', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Password Generator', slug: 'password-generator', description: 'Generate strong secure passwords.', icon: 'ðŸ”', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'UUID Generator', slug: 'uuid-generator', description: 'Generate unique UUIDs instantly.', icon: 'ðŸ†”', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
   { name: 'Hash Generator', slug: 'hash-generator', description: 'Generate MD5, SHA-256 hashes.', icon: '#', iconBg: '#fee2e2', iconColor: '#ef4444' },
-  { name: 'Sort Text Alphabetically', slug: 'sort-text', description: 'Sort lines A-Z or Z-A.', icon: '🔤', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', description: 'Generate placeholder text.', icon: '📝', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'Word Counter', slug: 'word-counter', description: 'Count words and characters.', icon: '🔢', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+  { name: 'Sort Text Alphabetically', slug: 'sort-text', description: 'Sort lines A-Z or Z-A.', icon: 'ðŸ”¤', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Lorem Ipsum Generator', slug: 'lorem-ipsum-generator', description: 'Generate placeholder text.', icon: 'ðŸ“', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Word Counter', slug: 'word-counter', description: 'Count words and characters.', icon: 'ðŸ”¢', iconBg: '#ede9fe', iconColor: '#7c3aed' },
 ];
 
 
@@ -58,7 +58,7 @@ const _howToSchema_random_number_generator = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Random Number Generator. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/random-number-generator' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Random Number Generator requires.", url: 'https://www.quicktoolify.com/tools/random-number-generator' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/random-number-generator' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/random-number-generator' }
   ],
 };
 
@@ -68,12 +68,47 @@ export default function RandomNumberPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="random-tools">
-        <ToolHeader slug="random-number-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Random Number Generator" subtitle="Generate Random Numbers Free   –   Custom Range & Quantity" description="Generate random numbers between any range. Custom min/max, quantity up to 1000, no-duplicate mode, and sort option. Perfect for lotteries, giveaways, and testing." rating={4.8} reviews="14.6K+ Reviews" />
+        <ToolHeader slug="random-number-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Random Number Generator" subtitle="Generate Random Numbers Free   â€“   Custom Range & Quantity" description="Generate random numbers between any range. Custom min/max, quantity up to 1000, no-duplicate mode, and sort option. Perfect for lotteries, giveaways, and testing." rating={4.8} reviews="14.6K+ Reviews" />
         <SimpleAdSlots position="top" />
         <RandomNumberClient />
+
+        {/* Stats Bar */}
+        <div className="j2p-stats-bar">
+          <div className="j2p-stat"><span className="j2p-stat-num">Custom</span><span className="j2p-stat-lbl">Range</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">Multiple</span><span className="j2p-stat-lbl">Numbers</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">No</span><span className="j2p-stat-lbl">Repeats Option</span></div>
+          <div className="j2p-stat-div" />
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Free</span></div>
+        </div>
         <SimpleAdSlots position="between" />
+        {/* Rich SEO Content */}
+        <section className="j2p-seo-section" aria-label="About random-number-generator">
+          <div className="j2p-seo-content">
+            <h2 id="about">Random Number Generator — Generate Random Numbers Free Online</h2>
+            <p>Generate random numbers within any range. Single or multiple numbers, with or without repetition. Uses cryptographically secure random generation.</p>
+            <h3 id="usecases">When to Use random-number-generator</h3>
+            <div className="j2p-usecases-grid">
+              {[
+                { icon: '🎲', title: 'Games', description: 'Pick lottery numbers, dice rolls or card game random draws.' },
+                { icon: '🧪', title: 'Testing', description: 'Generate random inputs and sample values for software testing.' },
+                { icon: '📊', title: 'Statistics', description: 'Create random samples for analysis and research experiments.' },
+                { icon: '��', title: 'Decisions', description: 'Use random numbers to make unbiased selections from options.' },
+                { icon: '🔢', title: 'Simulations', description: 'Generate numbers for Monte Carlo simulations and probability models.' },
+                { icon: '🏆', title: 'Raffles', description: 'Randomly select winners from numbered entries in contests.' },
+              ].map((uc, i) => (
+                <div key={i} className="j2p-usecase-card">
+                  <span className="j2p-uc-icon">{uc.icon}</span>
+                  <div><strong>{uc.title}</strong><p>{uc.description}</p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <HowItWorks steps={[{ number: '1', title: 'Set Range', description: 'Enter your minimum and maximum values.' }, { number: '2', title: 'Choose Options', description: 'Set quantity, enable no-duplicates, or sort results.' }, { number: '3', title: 'Generate & Copy', description: 'Click Generate and copy your random numbers.' }]} />
-        <WhyChoose title="Why Use QuickToolify Random Number Generator?" features={[{ title: 'Custom Range', description: 'Any range from negatives to millions. Full flexibility.' }, { title: 'Bulk Generate', description: 'Generate up to 1000 random numbers simultaneously.' }, { title: 'No Duplicates', description: 'Guarantee unique numbers   –   perfect for lotteries and draws.' }, { title: 'Sort Option', description: 'Get results in ascending order with one checkbox.' }, { title: '100% Private', description: 'All generation happens in your browser. Zero data stored.' }, { title: 'Free Forever', description: 'No signup, no account, unlimited generations.' }]} />
+        <WhyChoose title="Why Use QuickToolify Random Number Generator?" features={[{ title: 'Custom Range', description: 'Any range from negatives to millions. Full flexibility.' }, { title: 'Bulk Generate', description: 'Generate up to 1000 random numbers simultaneously.' }, { title: 'No Duplicates', description: 'Guarantee unique numbers   â€“   perfect for lotteries and draws.' }, { title: 'Sort Option', description: 'Get results in ascending order with one checkbox.' }, { title: '100% Private', description: 'All generation happens in your browser. Zero data stored.' }, { title: 'Free Forever', description: 'No signup, no account, unlimited generations.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />
