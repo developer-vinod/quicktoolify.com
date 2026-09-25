@@ -181,6 +181,8 @@ export default function CSVToJSONConverterPage() {
       </section>
 
       <FAQ faqs={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

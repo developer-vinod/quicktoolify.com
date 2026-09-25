@@ -131,6 +131,8 @@ export default function DataValidatorPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Developer & Data Tools" subtitle="Data validators, JSON tools, CSV converters and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

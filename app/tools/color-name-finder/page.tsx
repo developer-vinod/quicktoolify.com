@@ -131,6 +131,8 @@ export default function ColorNameFinderPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Color & Design Tools" subtitle="Color name finder, palette generators, contrast checkers and more. No account, no fees." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

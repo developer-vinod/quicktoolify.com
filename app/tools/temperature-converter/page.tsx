@@ -172,6 +172,8 @@ export default function TemperatureConverterPage() {
       </section>
 
       <FAQ faqs={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

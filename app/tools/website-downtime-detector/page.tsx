@@ -154,6 +154,8 @@ export default function WebsiteDowntimeDetectorPage() {
         </ul>
       </section>
       <FAQ faqs={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

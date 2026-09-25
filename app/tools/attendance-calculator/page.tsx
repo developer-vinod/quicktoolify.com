@@ -134,6 +134,8 @@ export default function AttendanceCalculatorPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Calculator & Utility Tools" subtitle="Date tools, time tools, math calculators and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

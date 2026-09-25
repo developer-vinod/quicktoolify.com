@@ -153,6 +153,8 @@ export default function AudioEffectsPage() {
           </div>
         </section>
       <FAQ faqList={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

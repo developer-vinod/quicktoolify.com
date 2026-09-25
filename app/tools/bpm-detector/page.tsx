@@ -167,6 +167,8 @@ export default function BPMDetectorPage() {
         </ul>
       </section>
       <FAQ faqs={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

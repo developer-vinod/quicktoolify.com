@@ -127,6 +127,9 @@ export default function AIPressReleaseGeneratorPage() {
         </div>
       </section>
 
+      <SimpleAdSlots position="bottom" />
+
+
     </ToolLayout>
   </>
   )

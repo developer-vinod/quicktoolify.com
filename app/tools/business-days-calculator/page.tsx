@@ -134,6 +134,8 @@ export default function BusinessDaysCalculatorPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Date & Calculator Tools" subtitle="Date calculators, time tools, and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

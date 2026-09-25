@@ -131,6 +131,8 @@ export default function ColorBlindSimulatorPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Color & Accessibility Tools" subtitle="Color checkers, contrast tools, palette generators and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -162,6 +162,8 @@ export default function GIFToVideoConverterPage() {
         </ul>
       </section>
       <FAQ faqs={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

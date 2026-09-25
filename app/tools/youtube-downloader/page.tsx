@@ -783,6 +783,8 @@ export default function YoutubeDownloaderPage() {
             }
           }
         `}</style>
+        <SimpleAdSlots position="bottom" />
+
       </ToolLayout>
     </>
   );

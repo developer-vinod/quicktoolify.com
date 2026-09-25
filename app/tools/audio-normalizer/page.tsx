@@ -167,6 +167,8 @@ export default function AudioNormalizerPage() {
         </ul>
       </section>
       <FAQ faqs={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

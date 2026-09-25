@@ -132,6 +132,8 @@ export default function CountdownTimerPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Online Tools" subtitle="Date tools, calculators, image tools, PDF tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

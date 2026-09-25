@@ -112,6 +112,9 @@ export default function BarcodeReaderPage() {
         </div>
       </section>
 
+      <SimpleAdSlots position="bottom" />
+
+
     </ToolLayout>
     </>
 

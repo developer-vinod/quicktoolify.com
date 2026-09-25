@@ -112,6 +112,9 @@ export default function AudioInfoExtractorPage() {
         </div>
       </section>
 
+      <SimpleAdSlots position="bottom" />
+
+
     </ToolLayout>
     </>
 

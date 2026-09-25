@@ -134,6 +134,8 @@ export default function AgeCalculatorPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Online Tools" subtitle="Calculators, date tools, image tools, PDF tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

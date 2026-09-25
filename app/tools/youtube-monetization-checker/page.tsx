@@ -547,6 +547,8 @@ export default function YouTubeMonetizationCheckerPage() {
             }
           }
         `}</style>
+        <SimpleAdSlots position="bottom" />
+
       </ToolLayout>
     </>
   );

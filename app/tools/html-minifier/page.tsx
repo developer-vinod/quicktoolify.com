@@ -158,6 +158,8 @@ export default function HtmlMinifierPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Online Tools" subtitle="Developer tools, image tools, PDF tools and more — 100% free." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

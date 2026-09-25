@@ -127,6 +127,9 @@ export default function AISalesCopyGeneratorPage() {
         </div>
       </section>
 
+      <SimpleAdSlots position="bottom" />
+
+
     </ToolLayout>
   </>
   )

@@ -112,6 +112,9 @@ export default function AngleUnitConverterPage() {
         </div>
       </section>
 
+      <SimpleAdSlots position="bottom" />
+
+
     </ToolLayout>
     </>
 

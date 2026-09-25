@@ -153,6 +153,8 @@ export default function VideoTrimPage() {
           </div>
         </section>
       <FAQ faqList={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

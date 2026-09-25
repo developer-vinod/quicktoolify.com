@@ -292,6 +292,8 @@ export default function TaxCalculatorPage() {
         </section>
 
         <RelatedTools title="Explore More Tools" tools={relatedTools} />
+        <SimpleAdSlots position="bottom" />
+
       </ToolLayout>
     </>
   );

@@ -137,6 +137,8 @@ export default function ImageBatchConverterPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Online Tools" subtitle="Image tools, PDF tools, developer tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

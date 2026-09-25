@@ -112,6 +112,9 @@ export default function Base64FileEncoderPage() {
         </div>
       </section>
 
+      <SimpleAdSlots position="bottom" />
+
+
     </ToolLayout>
     </>
 

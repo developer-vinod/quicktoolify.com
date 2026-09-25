@@ -131,6 +131,8 @@ export default function DocumentMergerPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free File & Document Tools" subtitle="PDF tools, file mergers, compressors and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

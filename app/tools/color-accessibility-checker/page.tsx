@@ -131,6 +131,8 @@ export default function ColorAccessibilityCheckerPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Design & Accessibility Tools" subtitle="Color tools, contrast checkers, image tools and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

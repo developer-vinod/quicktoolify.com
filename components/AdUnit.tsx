@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 const PUB_ID = 'ca-pub-5889664223485881';
 
@@ -23,8 +23,13 @@ declare global {
 
 /**
  * AdUnit — Core AdSense <ins> component.
- * Uses a data attribute to prevent double-push on re-renders.
+ *
+ * FIX 1: Stable ID using useRef (no random on re-render)
+ * FIX 2: Single push per mount — not blocked by data-ad-status
+ * FIX 3: Retry if adsbygoogle not loaded yet (race condition fix)
  */
+let adCounter = 0
+
 export default function AdUnit({
   slot,
   format = 'auto',
@@ -35,27 +40,48 @@ export default function AdUnit({
   fullWidthResponsive = true,
   responsive,
 }: AdUnitProps) {
-  const fwr = responsive !== undefined ? responsive : fullWidthResponsive;
-  const insId = `adsense-${slot}-${Math.random().toString(36).slice(2, 7)}`;
+  const fwr = responsive !== undefined ? responsive : fullWidthResponsive
+  // Stable ID — never changes between renders
+  const idRef = useRef(`ads-${slot}-${++adCounter}`)
+  const pushedRef = useRef(false)
 
   useEffect(() => {
-    const el = document.getElementById(insId);
-    if (!el) return;
-    // Only push if this specific ins hasn't been pushed yet
-    if (el.getAttribute('data-ad-status') === 'filled' ||
-        el.getAttribute('data-ad-status') === 'unfilled') return;
-    try {
-      window.adsbygoogle = window.adsbygoogle || [];
-      window.adsbygoogle.push({});
-    } catch (_e) {
-      // adsbygoogle not loaded yet — Auto Ads script will handle it
+    // Only push once per mount
+    if (pushedRef.current) return
+    pushedRef.current = true
+
+    const pushAd = () => {
+      try {
+        window.adsbygoogle = window.adsbygoogle || []
+        window.adsbygoogle.push({})
+      } catch (_e) {
+        // silent
+      }
+    }
+
+    // If adsbygoogle script loaded → push immediately
+    if (typeof window !== 'undefined' && window.adsbygoogle !== undefined) {
+      pushAd()
+    } else {
+      // Wait for AdSense script to load (max 5 seconds)
+      let attempts = 0
+      const interval = setInterval(() => {
+        attempts++
+        if (window.adsbygoogle !== undefined) {
+          clearInterval(interval)
+          pushAd()
+        } else if (attempts >= 25) {
+          clearInterval(interval) // stop after 5s
+        }
+      }, 200)
+      return () => clearInterval(interval)
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [])
 
   return (
     <ins
-      id={insId}
+      id={idRef.current}
       className={`adsbygoogle ${className}`}
       style={{ display: 'block', ...style }}
       data-ad-client={PUB_ID}
@@ -65,5 +91,5 @@ export default function AdUnit({
       {...(layoutKey ? { 'data-ad-layout-key': layoutKey } : {})}
       data-full-width-responsive={fwr ? 'true' : 'false'}
     />
-  );
+  )
 }

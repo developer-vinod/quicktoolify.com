@@ -127,6 +127,9 @@ export default function AIFAQGeneratorPage() {
         </div>
       </section>
 
+      <SimpleAdSlots position="bottom" />
+
+
     </ToolLayout>
   </>
   )

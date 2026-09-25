@@ -153,6 +153,8 @@ export default function VoiceModulatorPage() {
           </div>
         </section>
       <FAQ faqList={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

@@ -131,6 +131,8 @@ export default function ColumnCalculatorPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Calculator & Data Tools" subtitle="Column calculators, Excel tools, data analyzers and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

@@ -132,6 +132,8 @@ export default function GradientGeneratorPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Design & Utility Tools" subtitle="Color tools, image tools, PDF tools, SEO tools and more. No account, no fees â€” instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

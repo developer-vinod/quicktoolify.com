@@ -131,6 +131,8 @@ export default function DuplicateFileFinderPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free File Management Tools" subtitle="File finders, hash checkers, compressors and more. No account, no fees — instant results." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

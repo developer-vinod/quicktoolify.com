@@ -112,6 +112,9 @@ export default function AsciiTextConverterPage() {
         </div>
       </section>
 
+      <SimpleAdSlots position="bottom" />
+
+
     </ToolLayout>
     </>
 

@@ -112,6 +112,9 @@ export default function AudioSplitterPage() {
         </div>
       </section>
 
+      <SimpleAdSlots position="bottom" />
+
+
     </ToolLayout>
     </>
 

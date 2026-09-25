@@ -2,6 +2,7 @@
 
 import DisplayAd   from '@/components/DisplayAd';
 import InArticleAd from '@/components/InArticleAd';
+import InFeedAd    from '@/components/InFeedAd';
 import MultiplexAd from '@/components/MultiplexAd';
 
 interface SimpleAdSlotsProps {
@@ -11,15 +12,15 @@ interface SimpleAdSlotsProps {
 /**
  * SimpleAdSlots — Smart ad selector per position.
  *
- * top      → Display Ad (responsive, above tool)
- * middle   → In-Article Ad (native, blends with content sections)
- * between  → In-Article Ad (between sections — high CTR)
- * bottom   → Multiplex Ad (content recommendation grid — high engagement)
+ * top      → Display Ad (responsive, above tool — highest viewability)
+ * between  → In-Article Ad (between sections — native, high CTR)
+ * middle   → In-Feed Ad (blends with content grid — high engagement)
+ * bottom   → Multiplex Ad (content recommendation grid — high RPM)
  */
 export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
-  if (position === 'top')    return <DisplayAd position="top" />;
-  if (position === 'middle') return <InArticleAd />;
+  if (position === 'top')     return <DisplayAd position="top" />;
   if (position === 'between') return <InArticleAd />;
-  if (position === 'bottom') return <MultiplexAd />;
+  if (position === 'middle')  return <InFeedAd />;
+  if (position === 'bottom')  return <MultiplexAd />;
   return null;
 }

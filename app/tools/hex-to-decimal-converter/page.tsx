@@ -173,6 +173,8 @@ export default function HexToDecimalConverterPage() {
       </section>
 
       <FAQ faqs={faqs} />
+      <SimpleAdSlots position="bottom" />
+
     </ToolLayout>
     </>
 

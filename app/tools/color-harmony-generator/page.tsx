@@ -131,6 +131,8 @@ export default function ColorHarmonyGeneratorPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
+        <SimpleAdSlots position="bottom" />
+
         <CTABanner title="Explore 240+ Free Color & Design Tools" subtitle="Color harmonies, gradient generators, palette extractors and more. No account, no fees." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>

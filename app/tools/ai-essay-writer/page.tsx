@@ -291,6 +291,8 @@ export default function AiEssayWriterPage() {
         </section>
 
         <RelatedTools title="Explore More Tools" tools={relatedTools} />
+        <SimpleAdSlots position="bottom" />
+
       </ToolLayout>
     </>
   );
