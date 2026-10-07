@@ -3,6 +3,11 @@ import { categories } from '@/lib/categories'
 import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 import { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } from '@/lib/sitemap-urls'
 
+// CRITICAL: Force dynamic — sitemap must be generated fresh on every request
+// Without this, Next.js caches sitemap at build time and 'today' stays as build date
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 const SITE = 'https://www.quicktoolify.com'
 
 // Deduplicate categories by slug
