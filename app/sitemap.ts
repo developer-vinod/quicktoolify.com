@@ -3,15 +3,12 @@ import { categories } from '@/lib/categories'
 import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 import { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } from '@/lib/sitemap-urls'
 
-// CRITICAL: Force dynamic — sitemap must regenerate on every request
-// Without this, Next.js caches sitemap at build time
-// 'today' would be frozen at build date (showing Sep 8 instead of actual today)
+// Force dynamic — regenerate on every request so lastmod = today always
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 const SITE = 'https://www.quicktoolify.com'
 
-// Deduplicate categories by slug
 function uniqueCategories() {
   const seen = new Set<string>()
   return categories.filter(c => {
@@ -22,10 +19,8 @@ function uniqueCategories() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Always use real current date — never a build-time frozen value
   const today = new Date().toISOString().split('T')[0]
 
-  // Fetch blog posts from Supabase
   let blogPages: MetadataRoute.Sitemap = []
   try {
     const posts = await getAllBlogsFromSupabase()
@@ -40,10 +35,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     })
   } catch {
-    // Sitemap still works without blog posts if Supabase fails
+    // Continue without blogs
   }
 
-  // Static top-level pages — highest priority
   const staticPages: MetadataRoute.Sitemap = [
     { url: SITE,                    lastModified: today, changeFrequency: 'daily',   priority: 1.0 },
     { url: `${SITE}/tools`,         lastModified: today, changeFrequency: 'daily',   priority: 0.9 },
@@ -55,7 +49,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/faq`,           lastModified: today, changeFrequency: 'weekly',  priority: 0.8 },
   ]
 
-  // Category pages
   const categoryPages: MetadataRoute.Sitemap = uniqueCategories().map(cat => ({
     url: `${SITE}/category/${cat.slug}`,
     lastModified: today,
@@ -63,7 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }))
 
-  // Tool pages — from LIVE_TOOL_SLUGS (no filesystem access = works on Vercel Edge)
   const toolPages: MetadataRoute.Sitemap = LIVE_TOOL_SLUGS.map(slug => ({
     url: `${SITE}/tools/${slug}`,
     lastModified: today,
