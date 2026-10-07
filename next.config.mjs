@@ -862,17 +862,18 @@ const nextConfig = {
         ],
       },
 
-      // Cache sitemap & robots for 1 hour (allows Googlebot to get fresh index)
+      // Cache sitemap & robots — short cache so Google always gets fresh sitemap with today's date
       {
         source: '/sitemap.xml',
         headers: [
-          { key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' },
+          { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
         ],
       },
       {
         source: '/robots.txt',
         headers: [
-          { key: 'Cache-Control', value: 'public, max-age=86400' },
+          { key: 'Cache-Control', value: 'public, max-age=3600' },
         ],
       },
     ]

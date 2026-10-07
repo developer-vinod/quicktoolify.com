@@ -3,8 +3,9 @@ import { categories } from '@/lib/categories'
 import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 import { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } from '@/lib/sitemap-urls'
 
-// CRITICAL: Force dynamic — sitemap must be generated fresh on every request
-// Without this, Next.js caches sitemap at build time and 'today' stays as build date
+// CRITICAL: Force dynamic — sitemap must regenerate on every request
+// Without this, Next.js caches sitemap at build time
+// 'today' would be frozen at build date (showing Sep 8 instead of actual today)
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
@@ -21,6 +22,7 @@ function uniqueCategories() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Always use real current date — never a build-time frozen value
   const today = new Date().toISOString().split('T')[0]
 
   // Fetch blog posts from Supabase
