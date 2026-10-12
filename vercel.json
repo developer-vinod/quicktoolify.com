@@ -16,7 +16,9 @@
     "app/api/admin/db-cleanup/route.ts":          { "maxDuration": 10 },
     "app/api/admin/generate-all/route.ts":        { "maxDuration": 60 },
     "app/api/admin/bulk-index/route.ts":          { "maxDuration": 60 },
-    "app/api/admin/gsc-index-status/route.ts":    { "maxDuration": 60 }
+    "app/api/admin/gsc-index-status/route.ts":    { "maxDuration": 60 },
+    "app/api/sitemap-fresh/route.ts":             { "maxDuration": 30 },
+    "app/api/admin/gsc-messages/route.ts":        { "maxDuration": 60 }
   },
   "crons": [
     {

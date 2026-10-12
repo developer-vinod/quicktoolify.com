@@ -90,28 +90,32 @@ export async function GET(req: NextRequest) {
   } else if (utcHour === 4) {
     // 4 AM UTC — Blog generation #1
     task = 'blog-cron-1'
-    result = await fireBackground('/api/blog-cron', secret)
+    result = await fireBackground('/api/admin/generate?topic=auto&publish=true', secret)
 
   } else if (utcHour === 6) {
-    // 6 AM UTC — IndexNow ping (fast, submits recent posts)
+    // 6 AM UTC — IndexNow ping for recent posts
     task = 'index-recent'
     result = await fireBackground('/api/cron/seo-engine?mode=index', secret)
 
   } else if (utcHour === 8) {
-    // 8 AM UTC — Bulk index ALL tools + categories (IndexNow = no quota limit)
-    // Also triggers Google Indexing API for high-priority URLs (200/day quota)
+    // 8 AM UTC — Bulk index ALL tools + categories
     task = 'bulk-index-all'
     result = await fireBackground('/api/admin/bulk-index', secret)
 
   } else if (utcHour === 10) {
     // 10 AM UTC — Blog generation #2 (USA morning peak)
     task = 'blog-cron-2'
-    result = await fireBackground('/api/blog-cron', secret)
+    result = await fireBackground('/api/admin/generate?topic=auto&publish=true', secret)
+
+  } else if (utcHour === 14) {
+    // 2 PM UTC — Blog generation #3 (India afternoon / USA morning)
+    task = 'blog-cron-3'
+    result = await fireBackground('/api/admin/generate?topic=auto&publish=true', secret)
 
   } else if (utcHour === 16) {
-    // 4 PM UTC — Blog generation #3 (USA afternoon peak)
-    task = 'blog-cron-3'
-    result = await fireBackground('/api/blog-cron', secret)
+    // 4 PM UTC — Blog generation #4 (USA afternoon peak)
+    task = 'blog-cron-4'
+    result = await fireBackground('/api/admin/generate?topic=auto&publish=true', secret)
 
   } else if (utcHour === 2 && utcDay === 3) {
     // Wednesday 2 AM UTC — Deep SEO analysis
