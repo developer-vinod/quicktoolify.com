@@ -157,8 +157,7 @@ export default function HttpStatusCheckerPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Enter URL', description: 'Type the website URL to check.' },
             { number: '2', title: 'Click Check', description: 'Submit and wait for server response.' },

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,27 +13,27 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/ip-whois-lookup-advanced`
 
 export const metadata: Metadata = {
-  title: 'IP WHOIS Lookup — IP Address Details, Location & ISP Free | QuickToolify',
-  description: 'Look up any IP address details: location, ISP, organization, ASN, timezone, and WHOIS registration info. Free IP lookup tool — no signup required.',
+  title: 'IP WHOIS Lookup â€” IP Address Details, Location & ISP Free | QuickToolify',
+  description: 'Look up any IP address details: location, ISP, organization, ASN, timezone, and WHOIS registration info. Free IP lookup tool â€” no signup required.',
   keywords: 'ip whois lookup free, ip address lookup, ip location finder, ip info tool, check ip address online',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'IP WHOIS Lookup — IP Address Details, Location & ISP Free',
+    title: 'IP WHOIS Lookup â€” IP Address Details, Location & ISP Free',
     description: 'Look up IP address details: location, ISP, ASN, timezone, WHOIS info. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=IP%20WHOIS%20Lookup&category=Web%20Tools&color=%230ea5e9&emoji=%F0%9F%8C%90', width: 1200, height: 630, alt: 'IP WHOIS Lookup — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=IP%20WHOIS%20Lookup&category=Web%20Tools&color=%230ea5e9&emoji=%F0%9F%8C%90', width: 1200, height: 630, alt: 'IP WHOIS Lookup â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'IP WHOIS Lookup — Free Online', description: 'Look up IP location, ISP, ASN instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=IP%20WHOIS%20Lookup&category=Web%20Tools&color=%230ea5e9&emoji=%F0%9F%8C%90'] },
+  twitter: { card: 'summary_large_image', title: 'IP WHOIS Lookup â€” Free Online', description: 'Look up IP location, ISP, ASN instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=IP%20WHOIS%20Lookup&category=Web%20Tools&color=%230ea5e9&emoji=%F0%9F%8C%90'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [
   { question: 'What information does IP WHOIS lookup show?', answer: 'It shows the IP address location (country, region, city), ISP (Internet Service Provider), organization name, ASN (Autonomous System Number), timezone, latitude/longitude, and WHOIS registration data.' },
-  { question: 'Can I look up my own IP address?', answer: 'Yes. Leave the input blank and click Lookup — the tool auto-detects and analyzes your current public IP address.' },
+  { question: 'Can I look up my own IP address?', answer: 'Yes. Leave the input blank and click Lookup â€” the tool auto-detects and analyzes your current public IP address.' },
   { question: 'What is an ASN?', answer: 'An ASN (Autonomous System Number) is a unique identifier assigned to a network on the internet. It identifies which organization or ISP controls a block of IP addresses.' },
   { question: 'How accurate is the IP geolocation?', answer: 'IP geolocation is accurate to the country level in nearly all cases, and to the city level in about 80% of cases. It is not suitable for pinpointing exact street addresses.' },
   { question: 'Can I look up IPv6 addresses?', answer: 'Yes. The tool supports both IPv4 (e.g. 8.8.8.8) and IPv6 (e.g. 2001:4860:4860::8888) address lookups.' },
-  { question: 'Is this tool free?', answer: 'Completely free — no signup, no account, unlimited lookups.' },
+  { question: 'Is this tool free?', answer: 'Completely free â€” no signup, no account, unlimited lookups.' },
   { question: 'What is WHOIS data?', answer: 'WHOIS data is public registration information about who owns and administers an IP block, including the registrant organization, country, and registration dates.' },
   { question: 'Can I use this to find someone\'s location?', answer: 'IP geolocation only provides an approximate location (usually the ISP\'s hub city, not the user\'s exact address). It cannot be used to identify a person\'s precise location.' },
 ]
@@ -99,7 +99,7 @@ export default function IpWhoisLookupPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="web-tools">
         <ToolHeader
-          title="IP WHOIS Lookup — IP Address Details, Location & ISP"
+          title="IP WHOIS Lookup â€” IP Address Details, Location & ISP"
           subtitle="Look up any IP address: location, ISP, ASN, timezone"
           description="Enter any IPv4 or IPv6 address to get location, ISP, organization, ASN, and WHOIS info. Free, no signup."
           rating={4.8} reviews="4.1K+ Reviews"
@@ -123,17 +123,17 @@ export default function IpWhoisLookupPage() {
 
         <section className="j2p-seo-section" aria-label="About ip-whois-lookup-advanced">
           <div className="j2p-seo-content">
-            <h2 id="about">Ip Whois Lookup Advanced — Free Online Tool</h2>
+            <h2 id="about">Ip Whois Lookup Advanced â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function IpWhoisLookupPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose IP WHOIS Lookup" features={features} />

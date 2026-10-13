@@ -158,8 +158,7 @@ export default function VideoTrimmerPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Upload Video', description: 'Select your video file to trim.' },
             { number: '2', title: 'Set Times', description: 'Drag or enter start and end times.' },

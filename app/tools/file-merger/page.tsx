@@ -158,8 +158,7 @@ export default function FileMergerPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Upload Files', description: 'Select the files you want to merge together.' },
             { number: '2', title: 'Arrange Order', description: 'Drag files into the desired merge order.' },

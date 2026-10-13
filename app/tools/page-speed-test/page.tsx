@@ -158,8 +158,7 @@ export default function PageSpeedTestPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Enter Website', description: 'Type the URL you want to test.' },
             { number: '2', title: 'Run Speed Test', description: 'Check performance, load time and web vitals.' },

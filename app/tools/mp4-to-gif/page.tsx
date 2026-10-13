@@ -137,9 +137,7 @@ export default function Mp4ToGifPage() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <HowItWorks
+                <HowItWorks
           title="Convert MP4 to GIF in 3 Steps"
           subtitle="Create animated GIFs from any video"
           steps={[

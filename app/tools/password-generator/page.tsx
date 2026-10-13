@@ -194,8 +194,7 @@ export default function PasswordGeneratorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={[{ number: '1', title: 'Set Length', description: 'Use the slider to choose password length from 4 to 128 characters.' }, { number: '2', title: 'Choose Characters', description: 'Select uppercase, lowercase, numbers, and symbols to include.' }, { number: '3', title: 'Generate & Copy', description: 'Click Generate and copy your strong password instantly.' }]} />
+                <HowItWorks steps={[{ number: '1', title: 'Set Length', description: 'Use the slider to choose password length from 4 to 128 characters.' }, { number: '2', title: 'Choose Characters', description: 'Select uppercase, lowercase, numbers, and symbols to include.' }, { number: '3', title: 'Generate & Copy', description: 'Click Generate and copy your strong password instantly.' }]} />
         <WhyChoose title="Why Use QuickToolify Password Generator?" features={[{ title: 'Crypto-Secure', description: "Uses browser's crypto.getRandomValues()   â€“   truly unpredictable passwords." }, { title: 'Up to 128 Chars', description: 'Generate passwords from 4 to 128 characters long.' }, { title: 'Bulk Generate', description: 'Generate up to 50 passwords simultaneously.' }, { title: 'Strength Meter', description: 'Visual indicator shows how strong your generated password is.' }, { title: 'Never Stored', description: 'Passwords never leave your browser. Zero server involvement.' }, { title: 'Free Forever', description: 'No signup, no account, unlimited generations.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />

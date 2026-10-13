@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,17 +13,17 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/video-reverser`
 
 export const metadata: Metadata = {
-  title: 'Video Reverser — Reverse Video Online Free, Play Backwards | QuickToolify',
+  title: 'Video Reverser â€” Reverse Video Online Free, Play Backwards | QuickToolify',
   description: 'Reverse any video online for free. Play videos backwards with optional audio reversal. No signup, no watermark, no upload to server required.',
   keywords: 'reverse video online free, video reverser, play video backwards free, reverse mp4 online, reverse video no watermark',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Video Reverser — Reverse Video Online Free, Play Backwards',
+    title: 'Video Reverser â€” Reverse Video Online Free, Play Backwards',
     description: 'Reverse any video free online. Play backwards with optional audio reversal. No watermark.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Video%20Reverser&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC', width: 1200, height: 630, alt: 'Video Reverser — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Video%20Reverser&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC', width: 1200, height: 630, alt: 'Video Reverser â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Video Reverser — Free Online', description: 'Reverse videos online free. No watermark, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Video%20Reverser&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC'] },
+  twitter: { card: 'summary_large_image', title: 'Video Reverser â€” Free Online', description: 'Reverse videos online free. No watermark, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Video%20Reverser&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
@@ -35,7 +35,7 @@ const faqs = [
   { question: 'Is my video uploaded to a server?', answer: 'No. All processing happens 100% in your browser using the Canvas and Web APIs. Your video never leaves your device.' },
   { question: 'What format is the reversed video saved in?', answer: 'The reversed video is saved as WebM format. Use HandBrake or CloudConvert to convert to MP4 if needed.' },
   { question: 'Is there a watermark on the reversed video?', answer: 'No watermark at all. The output is completely clean.' },
-  { question: 'Is this tool free?', answer: '100% free — no signup, no account, no watermark, no file size limits (up to 100MB).' },
+  { question: 'Is this tool free?', answer: '100% free â€” no signup, no account, no watermark, no file size limits (up to 100MB).' },
 ]
 
 const steps = [
@@ -45,9 +45,9 @@ const steps = [
 ]
 
 const features = [
-  { title: 'No Server Upload', description: 'Video processing happens entirely in your browser — private and instant.' },
+  { title: 'No Server Upload', description: 'Video processing happens entirely in your browser â€” private and instant.' },
   { title: 'Optional Audio Reversal', description: 'Choose to reverse audio alongside video or keep original audio.' },
-  { title: 'No Watermark', description: 'Reversed videos are completely clean — no branding added.' },
+  { title: 'No Watermark', description: 'Reversed videos are completely clean â€” no branding added.' },
   { title: 'Up to 100MB', description: 'Handles large video files up to 100MB without issues.' },
   { title: 'MP4, WebM, MOV', description: 'Supports the most common video formats.' },
   { title: 'Free Forever', description: 'No signup, no cost, unlimited use.' },
@@ -99,7 +99,7 @@ export default function VideoReverserPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="video-tools">
         <ToolHeader
-          title="Video Reverser — Reverse Video Online Free"
+          title="Video Reverser â€” Reverse Video Online Free"
           subtitle="Play any video backwards with optional audio reversal"
           description="Reverse MP4, WebM, or MOV videos in your browser. No watermark, no server upload, no signup required."
           rating={4.7} reviews="4.1K+ Reviews"
@@ -123,17 +123,17 @@ export default function VideoReverserPage() {
 
         <section className="j2p-seo-section" aria-label="About video-reverser">
           <div className="j2p-seo-content">
-            <h2 id="about">Video Reverser — Free Online Tool</h2>
+            <h2 id="about">Video Reverser â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function VideoReverserPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Video Reverser" features={features} />

@@ -147,9 +147,7 @@ export default function KeywordDensityPage() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <section className="tool-seo-section">
+                <section className="tool-seo-section">
           <div className="tool-seo-inner">
             <h2>Balance Your Keywords for Better SEO</h2>
             <p>Keyword density helps you understand how often a phrase appears in your content. Our tool analyzes your text and ranks the most frequent keywords, helping you avoid over-optimization while ensuring your target terms are present.</p>

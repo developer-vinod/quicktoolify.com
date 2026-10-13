@@ -158,8 +158,7 @@ export default function BacklinkCheckerPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Enter Website', description: 'Type the domain or URL you want to analyze.' },
             { number: '2', title: 'Run Check', description: 'Get backlink counts and authority metrics.' },

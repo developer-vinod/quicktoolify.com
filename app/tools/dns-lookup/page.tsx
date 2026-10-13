@@ -158,8 +158,7 @@ export default function DnsLookupPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Enter Domain', description: 'Type the domain name (e.g., google.com).' },
             { number: '2', title: 'Select Record Type', description: 'Choose A, MX, CNAME, TXT, or NS.' },

@@ -158,8 +158,7 @@ export default function SslCheckerPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Enter Domain', description: 'Type the website domain to check SSL.' },
             { number: '2', title: 'Run Check', description: 'Analyze certificate status and HTTPS setup.' },

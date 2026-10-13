@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,17 +13,17 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/random-color-generator-palette`
 
 export const metadata: Metadata = {
-  title: 'Random Color Generator — Free Color Palette in HEX, RGB, HSL | QuickToolify',
+  title: 'Random Color Generator â€” Free Color Palette in HEX, RGB, HSL | QuickToolify',
   description: 'Generate random colors and palettes in HEX, RGB, and HSL instantly. Lock colors you love and regenerate the rest. Free color generator for designers & developers.',
   keywords: 'random color generator palette, random color picker, generate color palette free, hex color generator, rgb color generator online',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Random Color Generator — Free Color Palette in HEX, RGB, HSL',
+    title: 'Random Color Generator â€” Free Color Palette in HEX, RGB, HSL',
     description: 'Generate random color palettes in HEX, RGB, HSL. Lock and regenerate. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20Color%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random Color Generator — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20Color%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random Color Generator â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Random Color Generator — Free Online', description: 'Generate color palettes in HEX, RGB, HSL. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Random%20Color%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
+  twitter: { card: 'summary_large_image', title: 'Random Color Generator â€” Free Online', description: 'Generate color palettes in HEX, RGB, HSL. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Random%20Color%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
@@ -35,20 +35,20 @@ const faqs = [
   { question: 'Can I use these color palettes commercially?', answer: 'Yes. All generated colors are free for personal and commercial use with no restrictions.' },
   { question: 'Can I generate a single random color?', answer: 'Yes. Use the "Single Color" mode to generate and copy one random color at a time.' },
   { question: 'Does the tool generate harmonious palettes?', answer: 'Yes. In "Harmony" mode, colors are generated using complementary, analogous, or triadic color theory for visually pleasing combinations.' },
-  { question: 'Is this tool free?', answer: 'Completely free — no signup, no account, unlimited palette generation.' },
+  { question: 'Is this tool free?', answer: 'Completely free â€” no signup, no account, unlimited palette generation.' },
 ]
 
 const steps = [
   { number: '01', title: 'Click Generate', description: 'Hit "Generate Palette" to get 5 random colors instantly in HEX, RGB, and HSL.' },
   { number: '02', title: 'Lock Your Favorites', description: 'Click the lock icon on colors you want to keep, then regenerate to refresh the others.' },
-  { number: '03', title: 'Copy Any Format', description: 'Click any color value to copy it — HEX, RGB, or HSL — directly to your clipboard.' },
+  { number: '03', title: 'Copy Any Format', description: 'Click any color value to copy it â€” HEX, RGB, or HSL â€” directly to your clipboard.' },
 ]
 
 const features = [
   { title: 'HEX, RGB & HSL', description: 'Every color shown in all three formats with one-click copy.' },
   { title: 'Lock & Regenerate', description: 'Lock favorites and regenerate only the colors you want changed.' },
   { title: 'Harmony Modes', description: 'Complementary, analogous, and triadic palette generation.' },
-  { title: '3–8 Colors', description: 'Choose palette size from 3 to 8 colors.' },
+  { title: '3â€“8 Colors', description: 'Choose palette size from 3 to 8 colors.' },
   { title: 'Keyboard Shortcut', description: 'Press Space bar to quickly generate a new palette.' },
   { title: 'Free Forever', description: 'No account, no watermark. Use it as often as you need.' },
 ]
@@ -99,7 +99,7 @@ export default function RandomColorGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="random-tools">
         <ToolHeader
-          title="Random Color Generator — Free Palettes in HEX, RGB, HSL"
+          title="Random Color Generator â€” Free Palettes in HEX, RGB, HSL"
           subtitle="Generate beautiful random color palettes instantly"
           description="Get random colors in HEX, RGB, and HSL. Lock your favorites and regenerate the rest. Perfect for designers and developers."
           rating={4.8} reviews="6.1K+ Reviews"
@@ -123,17 +123,17 @@ export default function RandomColorGeneratorPage() {
 
         <section className="j2p-seo-section" aria-label="About random-color-generator-palette">
           <div className="j2p-seo-content">
-            <h2 id="about">Random Color Generator Palette — Free Online Tool</h2>
+            <h2 id="about">Random Color Generator Palette â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function RandomColorGeneratorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Random Color Generator" features={features} />

@@ -158,7 +158,6 @@ export default function AddWatermarkVideoPage() {
           </div>
         </section>
 
-        <HowItWorks />
         <HowItWorks
           steps={[
             { number: '1', title: 'Upload Video', description: 'Select one or more videos to watermark.' },

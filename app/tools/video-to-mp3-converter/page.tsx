@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,29 +13,29 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/video-to-mp3-converter`
 
 export const metadata: Metadata = {
-  title: 'Video to MP3 Converter — Extract Audio from Video Free Online | QuickToolify',
-  description: 'Convert video to MP3 online free. Extract audio from MP4, WebM, MOV and more. Choose quality 64–320kbps. No signup, no watermark, browser-based.',
+  title: 'Video to MP3 Converter â€” Extract Audio from Video Free Online | QuickToolify',
+  description: 'Convert video to MP3 online free. Extract audio from MP4, WebM, MOV and more. Choose quality 64â€“320kbps. No signup, no watermark, browser-based.',
   keywords: 'video to mp3 converter free, extract audio from video, mp4 to mp3 online free, convert video to audio online free',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Video to MP3 Converter — Extract Audio from Video Free Online',
-    description: 'Convert any video to MP3. Choose quality 64–320kbps. Free, no signup, no watermark.',
+    title: 'Video to MP3 Converter â€” Extract Audio from Video Free Online',
+    description: 'Convert any video to MP3. Choose quality 64â€“320kbps. Free, no signup, no watermark.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Video to MP3 Converter — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Video to MP3 Converter â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Video to MP3 Converter — Free Online', description: 'Extract audio from video free. No signup.', images: ['https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'] },
+  twitter: { card: 'summary_large_image', title: 'Video to MP3 Converter â€” Free Online', description: 'Extract audio from video free. No signup.', images: ['https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [
-  { question: 'How do I convert video to MP3?', answer: 'Upload your video file (MP4, WebM, MOV), choose your desired audio quality (64–320kbps), and click Convert. Download the MP3 file when processing completes.' },
+  { question: 'How do I convert video to MP3?', answer: 'Upload your video file (MP4, WebM, MOV), choose your desired audio quality (64â€“320kbps), and click Convert. Download the MP3 file when processing completes.' },
   { question: 'What video formats are supported?', answer: 'MP4, WebM, MOV, AVI, and MKV are supported. MP4 has the best browser compatibility.' },
   { question: 'What quality should I choose?', answer: '128kbps is good for speech and podcasts. 192kbps is standard for music. 320kbps gives maximum quality for audiophiles.' },
   { question: 'Is the audio extracted at original quality?', answer: 'The tool extracts audio at the quality you select. Higher bitrate = larger file size + better sound.' },
   { question: 'Is my video uploaded to a server?', answer: 'No. Processing happens 100% in your browser using the Web Audio API. Your file never leaves your device.' },
   { question: 'Is there a file size limit?', answer: 'The tool handles files up to 500MB in modern browsers.' },
   { question: 'Is there a watermark on the audio?', answer: 'No watermark whatsoever. The downloaded MP3 is completely clean.' },
-  { question: 'Is this tool free?', answer: '100% free — no signup, no account, unlimited conversions.' },
+  { question: 'Is this tool free?', answer: '100% free â€” no signup, no account, unlimited conversions.' },
 ]
 
 const steps = [
@@ -46,7 +46,7 @@ const steps = [
 
 const features = [
   { title: 'Quality Control', description: 'Choose from 64 to 320kbps to balance file size and audio quality.' },
-  { title: 'No Server Upload', description: '100% browser-based — your video never leaves your device.' },
+  { title: 'No Server Upload', description: '100% browser-based â€” your video never leaves your device.' },
   { title: 'No Watermark', description: 'Clean audio output, no branding or watermarks added.' },
   { title: 'Multiple Formats', description: 'MP4, WebM, MOV, AVI supported.' },
   { title: 'Up to 500MB', description: 'Handles large video files directly in the browser.' },
@@ -66,7 +66,7 @@ const schemas = {
   app: {
     '@context': 'https://schema.org', '@type': 'SoftwareApplication',
     name: 'Video to MP3 Converter', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
-    description: 'Free video to MP3 converter. Extract audio from MP4, WebM, MOV videos. Choose quality from 64–320kbps. No watermark, no upload to server.',
+    description: 'Free video to MP3 converter. Extract audio from MP4, WebM, MOV videos. Choose quality from 64â€“320kbps. No watermark, no upload to server.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '11200', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
@@ -99,9 +99,9 @@ export default function VideoToMp3ConverterPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="audio-tools">
         <ToolHeader
-          title="Video to MP3 Converter — Extract Audio from Video Free"
+          title="Video to MP3 Converter â€” Extract Audio from Video Free"
           subtitle="Convert MP4, WebM, MOV to MP3 with quality control"
-          description="Extract audio from any video file. Choose 64–320kbps quality. No watermark, no server upload, no signup."
+          description="Extract audio from any video file. Choose 64â€“320kbps quality. No watermark, no server upload, no signup."
           rating={4.8} reviews="11.2K+ Reviews"
           category="Audio Tools" categorySlug="audio-tools"
           slug="video-to-mp3-converter" iconBg="#fdf4ff" iconColor="#9333ea"
@@ -123,17 +123,17 @@ export default function VideoToMp3ConverterPage() {
 
         <section className="j2p-seo-section" aria-label="About video-to-mp3-converter">
           <div className="j2p-seo-content">
-            <h2 id="about">Video To Mp3 Converter — Free Online Tool</h2>
+            <h2 id="about">Video To Mp3 Converter â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function VideoToMp3ConverterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Video to MP3 Converter" features={features} />

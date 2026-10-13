@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,17 +13,17 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/number-base-converter`
 
 export const metadata: Metadata = {
-  title: 'Number Base Converter — Binary, Decimal, Hex, Octal Free | QuickToolify',
-  description: 'Convert numbers between decimal, binary, octal, and hexadecimal instantly. Free number base converter online — no signup required.',
+  title: 'Number Base Converter â€” Binary, Decimal, Hex, Octal Free | QuickToolify',
+  description: 'Convert numbers between decimal, binary, octal, and hexadecimal instantly. Free number base converter online â€” no signup required.',
   keywords: 'number base converter, binary to decimal, decimal to hex, hex to binary, octal converter online free',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Number Base Converter — Binary, Decimal, Hex, Octal Free',
+    title: 'Number Base Converter â€” Binary, Decimal, Hex, Octal Free',
     description: 'Convert between decimal, binary, octal, and hexadecimal instantly. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Number%20Base%20Converter&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84', width: 1200, height: 630, alt: 'Number Base Converter — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Number%20Base%20Converter&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84', width: 1200, height: 630, alt: 'Number Base Converter â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Number Base Converter — Free Online', description: 'Convert binary, decimal, hex, octal instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Number%20Base%20Converter&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84'] },
+  twitter: { card: 'summary_large_image', title: 'Number Base Converter â€” Free Online', description: 'Convert binary, decimal, hex, octal instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Number%20Base%20Converter&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
@@ -33,7 +33,7 @@ const faqs = [
   { question: 'Can I convert hexadecimal to decimal?', answer: 'Yes. Select "Hexadecimal" as the input base, enter your hex value (e.g. FF), and get the decimal equivalent instantly.' },
   { question: 'Does it support negative numbers?', answer: 'Yes, negative numbers are supported for decimal input. The converter handles the sign correctly.' },
   { question: 'What is the maximum number I can convert?', answer: 'The converter handles numbers up to JavaScript\'s safe integer limit (2^53 - 1) accurately.' },
-  { question: 'Is it free to use?', answer: 'Completely free — no signup, no account, unlimited conversions.' },
+  { question: 'Is it free to use?', answer: 'Completely free â€” no signup, no account, unlimited conversions.' },
   { question: 'What are hexadecimal numbers used for?', answer: 'Hexadecimal is widely used in programming for memory addresses, color codes (#FF5733), and byte-level data representation.' },
   { question: 'How is binary used in computers?', answer: 'Computers store all data in binary (0s and 1s) at the hardware level. Understanding binary helps with low-level programming, networking, and security.' },
 ]
@@ -46,7 +46,7 @@ const steps = [
 
 const features = [
   { title: 'All 4 Bases At Once', description: 'Decimal, binary, octal, and hexadecimal shown simultaneously.' },
-  { title: 'Instant Conversion', description: 'Results update live as you type — no button press needed.' },
+  { title: 'Instant Conversion', description: 'Results update live as you type â€” no button press needed.' },
   { title: 'Supports Hex Input', description: 'Enter hex values like FF, 1A3F directly without any prefix.' },
   { title: '100% Browser-Based', description: 'No server calls. All math happens locally in your browser.' },
   { title: 'One-Click Copy', description: 'Copy any result with a single click.' },
@@ -99,7 +99,7 @@ export default function NumberBaseConverterPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="converter-tools">
         <ToolHeader
-          title="Number Base Converter — Binary, Decimal, Hex, Octal"
+          title="Number Base Converter â€” Binary, Decimal, Hex, Octal"
           subtitle="Convert numbers between all major bases instantly"
           description="Convert between decimal, binary, octal, and hexadecimal in real-time. Free, no signup, works in browser."
           rating={4.8} reviews="2.8K+ Reviews"
@@ -123,17 +123,17 @@ export default function NumberBaseConverterPage() {
 
         <section className="j2p-seo-section" aria-label="About number-base-converter">
           <div className="j2p-seo-content">
-            <h2 id="about">Number Base Converter — Convert Decimal Binary Hex Octal Free Online</h2>
+            <h2 id="about">Number Base Converter â€” Convert Decimal Binary Hex Octal Free Online</h2>
             <p>Convert numbers between decimal, binary, hexadecimal and octal. Essential for programming, computer science and digital electronics.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function NumberBaseConverterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Number Base Converter" features={features} />

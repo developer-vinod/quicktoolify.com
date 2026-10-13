@@ -158,8 +158,7 @@ export default function TimezoneConverterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Select Time', description: 'Pick a date and time to convert.' },
             { number: '2', title: 'Choose Timezones', description: 'Select source and destination zones.' },

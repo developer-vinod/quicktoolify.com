@@ -158,9 +158,7 @@ export default function SvgToPngPage() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <HowItWorks
+                <HowItWorks
           title="Convert SVG â†” PNG in 3 Steps"
           subtitle="Instant vector and raster conversion"
           steps={[

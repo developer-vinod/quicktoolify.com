@@ -150,8 +150,7 @@ export default function TextCaseConverterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={[
+                <HowItWorks steps={[
           { number: '1', title: 'Enter Text', description: 'Type or paste any text into the input box.' },
           { number: '2', title: 'Choose Case', description: 'Click any of the 12 case format buttons.' },
           { number: '3', title: 'Copy Result', description: 'Click Copy to get your converted text.' },

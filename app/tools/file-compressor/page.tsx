@@ -158,8 +158,7 @@ export default function FileCompressorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Upload Files', description: 'Select one or multiple files to compress.' },
             { number: '2', title: 'Add Password', description: 'Optional: Add password protection.' },

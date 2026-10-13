@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,17 +13,17 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/video-to-mp3-advanced`
 
 export const metadata: Metadata = {
-  title: 'Video to MP3 Converter Advanced — Extract Audio, Trim & Convert Free | QuickToolify',
+  title: 'Video to MP3 Converter Advanced â€” Extract Audio, Trim & Convert Free | QuickToolify',
   description: 'Advanced video to MP3 converter. Extract audio from any video, trim to specific timestamps, choose quality, and download free. No signup, no watermark.',
   keywords: 'video to mp3 converter free, advanced video to mp3, extract audio from video free, mp4 to mp3 high quality, video audio extractor online',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Video to MP3 Converter Advanced — Extract, Trim & Convert Free',
+    title: 'Video to MP3 Converter Advanced â€” Extract, Trim & Convert Free',
     description: 'Extract audio from video with trim controls and quality options. Free, no watermark, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter%20Advanced&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Video to MP3 Converter Advanced — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter%20Advanced&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Video to MP3 Converter Advanced â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Video to MP3 Advanced — Free Online', description: 'Extract audio from video with trim and quality options. Free.', images: ['https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter%20Advanced&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'] },
+  twitter: { card: 'summary_large_image', title: 'Video to MP3 Advanced â€” Free Online', description: 'Extract audio from video with trim and quality options. Free.', images: ['https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter%20Advanced&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
@@ -35,7 +35,7 @@ const faqs = [
   { question: 'Is there a file size limit?', answer: 'Handles video files up to 500MB directly in your browser.' },
   { question: 'Is my video uploaded to a server?', answer: 'No. All processing is 100% browser-based. Your file never leaves your device.' },
   { question: 'Is there a watermark?', answer: 'No watermark on any downloaded audio file.' },
-  { question: 'Is this tool free?', answer: '100% free — no signup, no account, unlimited use.' },
+  { question: 'Is this tool free?', answer: '100% free â€” no signup, no account, unlimited use.' },
 ]
 
 const steps = [
@@ -46,10 +46,10 @@ const steps = [
 
 const features = [
   { title: 'Audio Trimming', description: 'Extract only a specific time range from the video.' },
-  { title: 'Quality Control', description: '64–320kbps to balance file size and audio fidelity.' },
+  { title: 'Quality Control', description: '64â€“320kbps to balance file size and audio fidelity.' },
   { title: 'Stereo & Mono', description: 'Choose stereo for music or mono for speech/podcasts.' },
   { title: 'Volume Normalizer', description: 'Normalize audio volume for consistent output levels.' },
-  { title: '100% Private', description: 'Files never leave your browser — no server upload.' },
+  { title: '100% Private', description: 'Files never leave your browser â€” no server upload.' },
   { title: 'Free & No Watermark', description: 'Completely free, clean audio output, no branding.' },
 ]
 
@@ -99,7 +99,7 @@ export default function VideoToMp3AdvancedPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="audio-tools">
         <ToolHeader
-          title="Video to MP3 Advanced — Extract, Trim & Convert Free"
+          title="Video to MP3 Advanced â€” Extract, Trim & Convert Free"
           subtitle="Advanced audio extraction with trim controls and quality options"
           description="Extract audio from any video with timestamp trimming, quality selection, stereo/mono, and volume normalization. Free, no watermark."
           rating={4.8} reviews="7.4K+ Reviews"
@@ -123,17 +123,17 @@ export default function VideoToMp3AdvancedPage() {
 
         <section className="j2p-seo-section" aria-label="About video-to-mp3-advanced">
           <div className="j2p-seo-content">
-            <h2 id="about">Video To Mp3 Advanced — Free Online Tool</h2>
+            <h2 id="about">Video To Mp3 Advanced â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function VideoToMp3AdvancedPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Video to MP3 Advanced" features={features} />

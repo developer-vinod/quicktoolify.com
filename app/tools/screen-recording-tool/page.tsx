@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,15 +13,15 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/screen-recording-tool`
 
 export const metadata: Metadata = {
-  title: 'Screen Recording Tool — Record Screen Free Online No Install | QuickToolify',
+  title: 'Screen Recording Tool â€” Record Screen Free Online No Install | QuickToolify',
   description: 'Record your screen online for free. No download, no install. Capture screen with audio, download as WebM or MP4. Perfect for tutorials and demos.',
   keywords: 'screen recorder online free, record screen no download, screen recording tool, screen capture online free, record screen with audio',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Screen Recording Tool — Record Screen Free Online No Install',
+    title: 'Screen Recording Tool â€” Record Screen Free Online No Install',
     description: 'Record your screen free online. No download required. Save as WebM or MP4.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Screen%20Recording%20Tool&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC', width: 1200, height: 630, alt: 'Screen Recording Tool — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Screen%20Recording%20Tool&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC', width: 1200, height: 630, alt: 'Screen Recording Tool â€” Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'Screen Recorder Online Free', description: 'Record screen free. No install, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Screen%20Recording%20Tool&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -32,7 +32,7 @@ const faqs = [
   { question: 'Do I need to install anything?', answer: 'No. The tool uses the browser\'s built-in Screen Capture API. No plugins, no extensions, no downloads required.' },
   { question: 'Can I record audio with my screen?', answer: 'Yes. You can capture system audio (tab audio) and/or microphone audio simultaneously while recording your screen.' },
   { question: 'What format is the recorded video saved in?', answer: 'The video is saved as WebM format, which is supported by all modern browsers and can be played in VLC or converted to MP4.' },
-  { question: 'Is there a time limit on recordings?', answer: 'No time limit — record for as long as your browser session allows and your storage permits.' },
+  { question: 'Is there a time limit on recordings?', answer: 'No time limit â€” record for as long as your browser session allows and your storage permits.' },
   { question: 'Is the recording stored on any server?', answer: 'No. Everything happens in your browser. The recording is stored temporarily in browser memory and downloaded directly to your device.' },
   { question: 'Which browsers support screen recording?', answer: 'Chrome, Edge, and Opera support full screen capture. Firefox supports tab and window capture. Safari has limited support.' },
   { question: 'Can I record just one tab?', answer: 'Yes. When prompted to choose what to share, select "This Tab" to record only that browser tab.' },
@@ -45,10 +45,10 @@ const steps = [
 ]
 
 const features = [
-  { title: 'No Install Required', description: 'Works entirely in your browser — no plugins, no extensions.' },
+  { title: 'No Install Required', description: 'Works entirely in your browser â€” no plugins, no extensions.' },
   { title: 'Record with Audio', description: 'Capture system audio and microphone simultaneously.' },
   { title: 'Full Screen or Window', description: 'Choose to record the entire screen, a window, or a single tab.' },
-  { title: '100% Private', description: 'Recording stays in your browser — never uploaded to any server.' },
+  { title: '100% Private', description: 'Recording stays in your browser â€” never uploaded to any server.' },
   { title: 'No Time Limit', description: 'Record for as long as you need without restrictions.' },
   { title: 'Free Forever', description: 'No signup, no cost, no watermark on your recordings.' },
 ]
@@ -99,7 +99,7 @@ export default function ScreenRecordingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="video-tools">
         <ToolHeader
-          title="Screen Recording Tool — Record Screen Free, No Install"
+          title="Screen Recording Tool â€” Record Screen Free, No Install"
           subtitle="Capture your screen with audio directly in the browser"
           description="No plugins or installs needed. Record full screen, window, or tab with audio. Download as WebM instantly."
           rating={4.7} reviews="5.2K+ Reviews"
@@ -123,17 +123,17 @@ export default function ScreenRecordingPage() {
 
         <section className="j2p-seo-section" aria-label="About screen-recording-tool">
           <div className="j2p-seo-content">
-            <h2 id="about">Screen Recording Tool — Free Online Tool</h2>
+            <h2 id="about">Screen Recording Tool â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function ScreenRecordingPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Screen Recorder" features={features} />

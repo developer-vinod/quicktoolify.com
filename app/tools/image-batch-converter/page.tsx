@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageBatchConverterClient from '@/components/ImageBatchConverterClient'
@@ -14,15 +14,15 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/image-batch-converter`
 
 export const metadata: Metadata = {
-  title: 'Image Batch Converter — Convert Multiple Images Free Online | QuickToolify',
-  description: 'Free Image Batch Converter — Convert multiple images at once to JPG, PNG, WebP, AVIF. Process up to 20 images simultaneously. No signup, no watermark, 100% free forever.',
+  title: 'Image Batch Converter â€” Convert Multiple Images Free Online | QuickToolify',
+  description: 'Free Image Batch Converter â€” Convert multiple images at once to JPG, PNG, WebP, AVIF. Process up to 20 images simultaneously. No signup, no watermark, 100% free forever.',
   keywords: 'image batch converter, bulk image converter, convert multiple images online, batch image format converter, bulk jpg to png converter, batch webp converter',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Image Batch Converter — Convert Multiple Images Free Online',
+    title: 'Image Batch Converter â€” Convert Multiple Images Free Online',
     description: 'Convert multiple images to JPG, PNG, WebP at once. Up to 20 images. No signup, no watermark, 100% free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website',
-    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'Image Batch Converter — QuickToolify' }],
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'Image Batch Converter â€” QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'Image Batch Converter Free | QuickToolify', description: 'Convert multiple images to JPG/PNG/WebP at once. No signup, no watermark.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -35,10 +35,10 @@ const faqSchema = {
   mainEntity: [
     { '@type': 'Question', name: 'How do I convert multiple images at once?', acceptedAnswer: { '@type': 'Answer', text: 'Upload multiple images (up to 20), select your target format (JPG, PNG, WebP) and click Convert All. All images convert simultaneously and can be downloaded in a ZIP.' } },
     { '@type': 'Question', name: 'What input formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'Input formats: JPG, PNG, WebP, HEIC, BMP, GIF, TIFF. Output formats: JPG, PNG, WebP. Convert any combination in batch.' } },
-    { '@type': 'Question', name: 'How many images can I convert at once?', acceptedAnswer: { '@type': 'Answer', text: 'Up to 20 images per batch. For larger batches, process in multiple rounds — no daily limits.' } },
-    { '@type': 'Question', name: 'Is there quality loss in batch conversion?', acceptedAnswer: { '@type': 'Answer', text: 'For JPG output, you can set quality (1–100%). PNG and WebP conversions are lossless by default. Quality is maintained across the full batch.' } },
-    { '@type': 'Question', name: 'Can I download all converted images at once?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — download all converted images as a single ZIP archive with one click.' } },
-    { '@type': 'Question', name: 'Is this batch image converter free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account, no watermark, no daily limits. Convert unlimited batches.' } },
+    { '@type': 'Question', name: 'How many images can I convert at once?', acceptedAnswer: { '@type': 'Answer', text: 'Up to 20 images per batch. For larger batches, process in multiple rounds â€” no daily limits.' } },
+    { '@type': 'Question', name: 'Is there quality loss in batch conversion?', acceptedAnswer: { '@type': 'Answer', text: 'For JPG output, you can set quality (1â€“100%). PNG and WebP conversions are lossless by default. Quality is maintained across the full batch.' } },
+    { '@type': 'Question', name: 'Can I download all converted images at once?', acceptedAnswer: { '@type': 'Answer', text: 'Yes â€” download all converted images as a single ZIP archive with one click.' } },
+    { '@type': 'Question', name: 'Is this batch image converter free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes â€” 100% free forever. No account, no watermark, no daily limits. Convert unlimited batches.' } },
   ],
 }
 
@@ -81,17 +81,17 @@ export default function ImageBatchConverterPage() {
 
         <section className="j2p-seo-section" aria-label="About image-batch-converter">
           <div className="j2p-seo-content">
-            <h2 id="about">Image Batch Converter — Free Online Tool</h2>
+            <h2 id="about">Image Batch Converter â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -102,12 +102,11 @@ export default function ImageBatchConverterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           title="How to Batch Convert Images in 3 Steps"
           subtitle="Convert up to 20 images simultaneously"
           steps={[
-            { number: '1', title: 'Upload Multiple Images', description: 'Select up to 20 images at once — drag & drop or click browse. JPG, PNG, WebP, HEIC and more.' },
+            { number: '1', title: 'Upload Multiple Images', description: 'Select up to 20 images at once â€” drag & drop or click browse. JPG, PNG, WebP, HEIC and more.' },
             { number: '2', title: 'Choose Output Format', description: 'Pick your target format: JPG, PNG or WebP. Set quality level for JPG output.' },
             { number: '3', title: 'Convert & Download ZIP', description: 'Click Convert All. Download all converted images in a single ZIP archive instantly.' },
           ]}
@@ -126,20 +125,20 @@ export default function ImageBatchConverterPage() {
           ]}
         />
         <FAQ
-          title="Image Batch Converter — Frequently Asked Questions"
+          title="Image Batch Converter â€” Frequently Asked Questions"
           faqs={[
             { question: 'How do I convert multiple images at once?', answer: 'Upload up to 20 images, select output format, click Convert All. Download all as ZIP.' },
             { question: 'What input formats are supported?', answer: 'JPG, PNG, WebP, HEIC, BMP, GIF, TIFF as input. Output: JPG, PNG, WebP.' },
-            { question: 'How many images per batch?', answer: 'Up to 20 per batch. No daily limits — process multiple batches.' },
-            { question: 'Is there quality loss?', answer: 'For JPG, set quality (1–100%). PNG and WebP are lossless by default.' },
-            { question: 'Can I download all at once?', answer: 'Yes — single ZIP download for all converted images.' },
+            { question: 'How many images per batch?', answer: 'Up to 20 per batch. No daily limits â€” process multiple batches.' },
+            { question: 'Is there quality loss?', answer: 'For JPG, set quality (1â€“100%). PNG and WebP are lossless by default.' },
+            { question: 'Can I download all at once?', answer: 'Yes â€” single ZIP download for all converted images.' },
             { question: 'Is it free?', answer: '100% free. No account, no watermark, no daily limits.' },
           ]}
         />
         <SimpleAdSlots position="between" />
         <SimpleAdSlots position="bottom" />
 
-        <CTABanner title="Explore 240+ Free Online Tools" subtitle="Image tools, PDF tools, developer tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="Image tools, PDF tools, developer tools and more â€” 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

@@ -137,9 +137,7 @@ export default function EpubPdfConverterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <HowItWorks
+                <HowItWorks
           title="Convert EPUB â†” PDF in 3 Steps"
           subtitle="Fast e-book format conversion"
           steps={[

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,17 +13,17 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/qr-code-generator`
 
 export const metadata: Metadata = {
-  title: 'QR Code Generator — Free Online, Download PNG | QuickToolify',
-  description: 'Generate QR codes for URLs, text, WiFi, email, and contact info. Download as PNG instantly. Free QR code generator — no signup, no watermark.',
+  title: 'QR Code Generator â€” Free Online, Download PNG | QuickToolify',
+  description: 'Generate QR codes for URLs, text, WiFi, email, and contact info. Download as PNG instantly. Free QR code generator â€” no signup, no watermark.',
   keywords: 'qr code generator, free qr code maker, generate qr code online, qr code creator no signup',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'QR Code Generator — Free Online, Download PNG',
+    title: 'QR Code Generator â€” Free Online, Download PNG',
     description: 'Generate QR codes for any content. Download PNG instantly. Free, no signup, no watermark.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'QR Code Generator — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'QR Code Generator â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'QR Code Generator — Free Online', description: 'Generate QR codes free. Download PNG instantly. No signup.', images: ['https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81'] },
+  twitter: { card: 'summary_large_image', title: 'QR Code Generator â€” Free Online', description: 'Generate QR codes free. Download PNG instantly. No signup.', images: ['https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
@@ -31,24 +31,24 @@ const faqs = [
   { question: 'How do I generate a QR code?', answer: 'Enter your URL, text, or other content in the input field and the QR code is generated instantly. Click Download to save it as a PNG image.' },
   { question: 'What types of content can I encode?', answer: 'You can encode URLs, plain text, email addresses, phone numbers, WiFi credentials, SMS messages, and vCard contact info.' },
   { question: 'Can I customize the QR code color?', answer: 'Yes. You can change both the foreground (QR dot) color and background color to match your brand.' },
-  { question: 'What size is the downloaded QR code?', answer: 'You can choose output sizes from 128×128 up to 1024×1024 pixels. Larger sizes are better for print materials.' },
-  { question: 'Is there a watermark on generated QR codes?', answer: 'No watermark — ever. QuickToolify QR codes are completely clean and ready to use commercially.' },
-  { question: 'How long do QR codes last?', answer: 'QR codes for static content (plain text, URLs) last forever. The QR code itself never expires — as long as the destination URL exists, it will work.' },
+  { question: 'What size is the downloaded QR code?', answer: 'You can choose output sizes from 128Ã—128 up to 1024Ã—1024 pixels. Larger sizes are better for print materials.' },
+  { question: 'Is there a watermark on generated QR codes?', answer: 'No watermark â€” ever. QuickToolify QR codes are completely clean and ready to use commercially.' },
+  { question: 'How long do QR codes last?', answer: 'QR codes for static content (plain text, URLs) last forever. The QR code itself never expires â€” as long as the destination URL exists, it will work.' },
   { question: 'Can I use the QR codes for commercial use?', answer: 'Yes. All QR codes generated with QuickToolify are free for personal and commercial use with no restrictions.' },
-  { question: 'What is the best QR code size for printing?', answer: 'For business cards use at least 300×300px. For posters or banners, use 600×600px or larger to ensure reliable scanning from a distance.' },
+  { question: 'What is the best QR code size for printing?', answer: 'For business cards use at least 300Ã—300px. For posters or banners, use 600Ã—600px or larger to ensure reliable scanning from a distance.' },
 ]
 
 const steps = [
   { number: '01', title: 'Enter Your Content', description: 'Type or paste a URL, text, email, phone number, or any content you want to encode.' },
   { number: '02', title: 'Customize (Optional)', description: 'Adjust colors, size, and error correction level to suit your needs.' },
-  { number: '03', title: 'Download PNG', description: 'Click Download to save your QR code as a high-quality PNG image — no watermark.' },
+  { number: '03', title: 'Download PNG', description: 'Click Download to save your QR code as a high-quality PNG image â€” no watermark.' },
 ]
 
 const features = [
   { title: 'No Watermark', description: 'Clean QR codes, no watermark, free for personal and commercial use.' },
   { title: 'Custom Colors', description: 'Change foreground and background colors to match your brand.' },
   { title: 'Multiple Sizes', description: 'Download at 128px up to 1024px for any use case.' },
-  { title: 'All Content Types', description: 'URL, text, email, phone, WiFi, vCard — all supported.' },
+  { title: 'All Content Types', description: 'URL, text, email, phone, WiFi, vCard â€” all supported.' },
   { title: 'Instant Generation', description: 'QR code updates in real time as you type.' },
   { title: 'Free Forever', description: 'No signup, no account. Unlimited free QR codes.' },
 ]
@@ -99,7 +99,7 @@ export default function QrCodeGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="file-tools">
         <ToolHeader
-          title="QR Code Generator — Free, No Watermark, Download PNG"
+          title="QR Code Generator â€” Free, No Watermark, Download PNG"
           subtitle="Create QR codes for URLs, text, WiFi, contacts instantly"
           description="Generate custom QR codes with color options. Download high-quality PNG. Free, no signup, no watermark."
           rating={4.9} reviews="12.4K+ Reviews"
@@ -123,17 +123,17 @@ export default function QrCodeGeneratorPage() {
 
         <section className="j2p-seo-section" aria-label="About qr-code-generator">
           <div className="j2p-seo-content">
-            <h2 id="about">Qr Code Generator — Free Online Tool</h2>
+            <h2 id="about">Qr Code Generator â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function QrCodeGeneratorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose QR Code Generator" features={features} />

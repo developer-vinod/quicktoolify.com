@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -87,11 +87,11 @@ const _faqSchema_unit_converter = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: "What is the Free Online Unit Converter?", acceptedAnswer: { '@type': 'Answer', text: "The Free Online Unit Converter is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "What is the Free Online Unit Converter?", acceptedAnswer: { '@type': 'Answer', text: "The Free Online Unit Converter is a free online tool at QuickToolify. Use it instantly â€” no signup, no watermark, no limits. Works in your browser on any device." } },
     { '@type': 'Question', name: "Is the Free Online Unit Converter free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Free Online Unit Converter is free for everyone." } },
     { '@type': 'Question', name: "Do I need to create an account to use the Free Online Unit Converter?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
-    { '@type': 'Question', name: "Is my data safe when using the Free Online Unit Converter?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
-    { '@type': 'Question', name: "Can I use the Free Online Unit Converter on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Free Online Unit Converter is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Is my data safe when using the Free Online Unit Converter?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers â€” 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the Free Online Unit Converter on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Free Online Unit Converter is fully responsive and works on all devices â€” iPhone, Android, tablet, laptop, and desktop." } },
     { '@type': 'Question', name: "Does the Free Online Unit Converter add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Free Online Unit Converter is completely watermark-free. Your results are clean and professional." } }
   ],
 };
@@ -105,7 +105,7 @@ const _howToSchema_unit_converter = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Free Online Unit Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/unit-converter' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Free Online Unit Converter requires.", url: 'https://www.quicktoolify.com/tools/unit-converter' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/unit-converter' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/unit-converter' }
   ],
 };
 
@@ -158,17 +158,17 @@ export default function Page() {
 
         <section className="j2p-seo-section" aria-label="About unit-converter">
           <div className="j2p-seo-content">
-            <h2 id="about">Unit Converter — Convert Length Weight Temperature 1000+ Units Free</h2>
+            <h2 id="about">Unit Converter â€” Convert Length Weight Temperature 1000+ Units Free</h2>
             <p>Convert between 1000+ units across length, weight, temperature, area, volume, speed, pressure and more. Instant results.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -179,21 +179,19 @@ export default function Page() {
           </div>
         </section>
 
-        <HowItWorks />
-
-      <section style={{ maxWidth: '900px', margin: '40px auto', padding: '0 20px' }}>
+              <section style={{ maxWidth: '900px', margin: '40px auto', padding: '0 20px' }}>
         <h2 style={{ fontSize: '28px', fontWeight: 'bold', marginBottom: '20px' }}>Why Use Our Unit Converter?</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginBottom: '30px' }}>
           <div style={{ padding: '20px', background: '#f9f9f9', borderRadius: '8px' }}>
-            <h3>⚡ Instant Results</h3>
+            <h3>âš¡ Instant Results</h3>
             <p>Get accurate conversions instantly without waiting. Our tool processes conversions in real-time.</p>
           </div>
           <div style={{ padding: '20px', background: '#f9f9f9', borderRadius: '8px' }}>
-            <h3>🎯 Multiple Categories</h3>
+            <h3>ðŸŽ¯ Multiple Categories</h3>
             <p>Convert length, weight, temperature, and volume units. Perfect for cooking, travel, and science.</p>
           </div>
           <div style={{ padding: '20px', background: '#f9f9f9', borderRadius: '8px' }}>
-            <h3>🔒 Secure & Private</h3>
+            <h3>ðŸ”’ Secure & Private</h3>
             <p>All conversions happen locally on your device. No data is stored or transmitted.</p>
           </div>
         </div>
@@ -201,7 +199,7 @@ export default function Page() {
 
       <SimpleAdSlots position="middle" />
       <HowItWorks steps={howItWorksSteps} />
-      <FAQ title="Unit Converter   –   FAQ" subtitle="Common questions" faqs={faqItems} />
+      <FAQ title="Unit Converter   â€“   FAQ" subtitle="Common questions" faqs={faqItems} />
       <RelatedTools title="Related Tools" tools={[{ name: 'Currency Converter', description: 'Convert currencies instantly', slug: 'currency-converter' }, { name: 'Temperature Converter', description: 'Convert temperature units', slug: 'unit-converter' }]} />
       {/* Multiplex + In-Article bottom ads */}
 

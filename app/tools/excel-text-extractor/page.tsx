@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ExcelTextExtractorClient from '@/components/ExcelTextExtractorClient'
@@ -14,15 +14,15 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/excel-text-extractor`
 
 export const metadata: Metadata = {
-  title: 'Excel Text Extractor — Extract Text from Excel & CSV Free Online | QuickToolify',
-  description: 'Free Excel Text Extractor — Extract all text content from Excel XLSX and CSV files online. Get plain text output from spreadsheet data instantly. No signup, no watermark, 100% free.',
+  title: 'Excel Text Extractor â€” Extract Text from Excel & CSV Free Online | QuickToolify',
+  description: 'Free Excel Text Extractor â€” Extract all text content from Excel XLSX and CSV files online. Get plain text output from spreadsheet data instantly. No signup, no watermark, 100% free.',
   keywords: 'excel text extractor, extract text from excel, excel to text online, xlsx text extractor, spreadsheet text converter, excel content extractor',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Excel Text Extractor — Extract Text from Excel Free Online',
+    title: 'Excel Text Extractor â€” Extract Text from Excel Free Online',
     description: 'Extract all text from Excel XLSX and CSV files instantly. Plain text output. No signup, 100% free.',
     url: TOOL, siteName: 'QuickToolify', type: 'website',
-    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'Excel Text Extractor — QuickToolify' }],
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'Excel Text Extractor â€” QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'Excel Text Extractor Free | QuickToolify', description: 'Extract text from Excel/CSV files instantly. Plain text output. No signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -35,10 +35,10 @@ const faqSchema = {
   mainEntity: [
     { '@type': 'Question', name: 'How do I extract text from an Excel file online?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your Excel XLSX or CSV file and click Extract. All text content is pulled out as plain text that you can copy or download.' } },
     { '@type': 'Question', name: 'What file formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'Excel XLSX files and CSV (comma-separated values) files are both supported for text extraction.' } },
-    { '@type': 'Question', name: 'Does it extract from multiple sheets?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — for XLSX files with multiple sheets, text is extracted from all sheets and clearly labeled by sheet name.' } },
+    { '@type': 'Question', name: 'Does it extract from multiple sheets?', acceptedAnswer: { '@type': 'Answer', text: 'Yes â€” for XLSX files with multiple sheets, text is extracted from all sheets and clearly labeled by sheet name.' } },
     { '@type': 'Question', name: 'Is the output formatted or plain text?', acceptedAnswer: { '@type': 'Answer', text: 'Output is plain text with cell values separated. Perfect for importing into text editors, NLP tools or content management systems.' } },
     { '@type': 'Question', name: 'Is my spreadsheet data secure?', acceptedAnswer: { '@type': 'Answer', text: 'All processing runs entirely in your browser. Your file is never uploaded to any server. 100% private and GDPR compliant.' } },
-    { '@type': 'Question', name: 'Is this Excel text extractor free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account, no file size limits, no watermark.' } },
+    { '@type': 'Question', name: 'Is this Excel text extractor free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes â€” 100% free forever. No account, no file size limits, no watermark.' } },
   ],
 }
 
@@ -59,7 +59,7 @@ export default function ExcelTextExtractorPage() {
         <ToolHeader
           title="Excel Text Extractor"
           subtitle="Extract Text from Excel & CSV Files Free Online"
-          description="Extract all text content from XLSX and CSV files instantly. Get clean plain text output from spreadsheet data. Browser-based — no server upload, 100% private. No signup, free."
+          description="Extract all text content from XLSX and CSV files instantly. Get clean plain text output from spreadsheet data. Browser-based â€” no server upload, 100% private. No signup, free."
           rating={4.7} reviews="5.6K+ Reviews"
           category="File Tools" categorySlug="file-tools" slug="excel-text-extractor"
           iconBg="#ede9fe" iconColor="#7c3aed"
@@ -81,17 +81,17 @@ export default function ExcelTextExtractorPage() {
 
         <section className="j2p-seo-section" aria-label="About excel-text-extractor">
           <div className="j2p-seo-content">
-            <h2 id="about">Excel Text Extractor — Free Online Tool</h2>
+            <h2 id="about">Excel Text Extractor â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -102,10 +102,9 @@ export default function ExcelTextExtractorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           title="How to Extract Text from Excel in 3 Steps"
-          subtitle="Instant — browser-based, no upload"
+          subtitle="Instant â€” browser-based, no upload"
           steps={[
             { number: '1', title: 'Upload Excel or CSV', description: 'Drag & drop or click to upload your XLSX or CSV file. All processing happens in your browser.' },
             { number: '2', title: 'Click Extract Text', description: 'Press Extract. All text from every cell and sheet is pulled out instantly.' },
@@ -126,20 +125,20 @@ export default function ExcelTextExtractorPage() {
           ]}
         />
         <FAQ
-          title="Excel Text Extractor — Frequently Asked Questions"
+          title="Excel Text Extractor â€” Frequently Asked Questions"
           faqs={[
             { question: 'How do I extract text from Excel online?', answer: 'Upload your XLSX or CSV, click Extract. All cell text is pulled out as plain text instantly.' },
             { question: 'What formats are supported?', answer: 'Excel XLSX files and CSV files are both supported.' },
-            { question: 'Does it extract from multiple sheets?', answer: 'Yes — extracts from all sheets in XLSX files, labeled by sheet name.' },
-            { question: 'Is the output plain text?', answer: 'Yes — plain text with cell values separated. Perfect for text editors, NLP or CMS import.' },
-            { question: 'Is my data secure?', answer: 'Completely. All processing runs in your browser — never sent to any server.' },
+            { question: 'Does it extract from multiple sheets?', answer: 'Yes â€” extracts from all sheets in XLSX files, labeled by sheet name.' },
+            { question: 'Is the output plain text?', answer: 'Yes â€” plain text with cell values separated. Perfect for text editors, NLP or CMS import.' },
+            { question: 'Is my data secure?', answer: 'Completely. All processing runs in your browser â€” never sent to any server.' },
             { question: 'Is it free?', answer: '100% free. No account, no size limits, no watermark.' },
           ]}
         />
         <SimpleAdSlots position="between" />
         <SimpleAdSlots position="bottom" />
 
-        <CTABanner title="Explore 240+ Free Online Tools" subtitle="File tools, Excel tools, PDF tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="File tools, Excel tools, PDF tools and more â€” 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import BarcodeGeneratorClient from '@/components/BarcodeGeneratorClient'
@@ -14,15 +14,15 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/barcode-generator`
 
 export const metadata: Metadata = {
-  title: 'Barcode Generator Free Online — Code128, EAN-13, UPC, QR Codes | QuickToolify',
-  description: 'Free Barcode Generator Online — Generate Code128, EAN-13, EAN-8, UPC-A, Code39 barcodes. Download PNG or SVG. No signup, no watermark, unlimited use, 100% free.',
+  title: 'Barcode Generator Free Online â€” Code128, EAN-13, UPC, QR Codes | QuickToolify',
+  description: 'Free Barcode Generator Online â€” Generate Code128, EAN-13, EAN-8, UPC-A, Code39 barcodes. Download PNG or SVG. No signup, no watermark, unlimited use, 100% free.',
   keywords: 'barcode generator free, barcode maker online, code128 generator, ean13 generator, upc barcode generator, barcode creator, generate barcode online free',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Barcode Generator Free Online — Code128, EAN-13, UPC',
+    title: 'Barcode Generator Free Online â€” Code128, EAN-13, UPC',
     description: 'Generate professional barcodes online free. Code128, EAN-13, UPC, Code39. Download PNG/SVG. No signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Barcode%20Generator%20Free%20Online&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'Barcode Generator Free Online — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Barcode%20Generator%20Free%20Online&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'Barcode Generator Free Online â€” Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'Free Barcode Generator Online | QuickToolify', description: 'Generate Code128, EAN-13, UPC barcodes free. Download PNG/SVG. No signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -37,9 +37,9 @@ const schemas = {
     { '@type': 'Question', name: 'What file formats can I download?', acceptedAnswer: { '@type': 'Answer', text: 'Download as PNG (raster, for printing and digital use) or SVG (vector, for scalable print without quality loss).' } },
     { '@type': 'Question', name: 'Are the generated barcodes scannable?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. All barcodes generated include proper check digits and comply with their respective standards. They can be scanned by any standard barcode scanner.' } },
     { '@type': 'Question', name: 'What is the difference between Code128 and EAN-13?', acceptedAnswer: { '@type': 'Answer', text: 'Code128 stores alphanumeric data and is used for shipping/logistics. EAN-13 stores 13-digit numbers and is the global retail standard for product identification.' } },
-    { '@type': 'Question', name: 'Is this barcode generator really free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account required, no watermark, no daily limits, no hidden fees.' } },
+    { '@type': 'Question', name: 'Is this barcode generator really free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes â€” 100% free forever. No account required, no watermark, no daily limits, no hidden fees.' } },
   ]},
-  howTo: { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to Generate a Barcode Online Free', totalTime: 'PT30S', step: [{ '@type': 'HowToStep', position: 1, name: 'Enter Data', text: 'Type the text or number you want to encode in the barcode.' }, { '@type': 'HowToStep', position: 2, name: 'Choose Barcode Type', text: 'Select format — Code128, EAN-13, UPC-A, or Code39 depending on your use case.' }, { '@type': 'HowToStep', position: 3, name: 'Download PNG or SVG', text: 'Preview your barcode and download as PNG or SVG. Print-ready, scanner-compatible.' }] },
+  howTo: { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to Generate a Barcode Online Free', totalTime: 'PT30S', step: [{ '@type': 'HowToStep', position: 1, name: 'Enter Data', text: 'Type the text or number you want to encode in the barcode.' }, { '@type': 'HowToStep', position: 2, name: 'Choose Barcode Type', text: 'Select format â€” Code128, EAN-13, UPC-A, or Code39 depending on your use case.' }, { '@type': 'HowToStep', position: 3, name: 'Download PNG or SVG', text: 'Preview your barcode and download as PNG or SVG. Print-ready, scanner-compatible.' }] },
   breadcrumb: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'File Tools', item: `${SITE}/category/file-tools` }, { '@type': 'ListItem', position: 3, name: 'Barcode Generator', item: TOOL }] },
 }
 
@@ -55,7 +55,7 @@ export default function BarcodeGeneratorPage() {
       <ToolLayout activeCategorySlug="file-tools">
         <ToolHeader
           title="Barcode Generator Online"
-          subtitle="Free Barcode Maker — Code128, EAN-13, UPC, Code39"
+          subtitle="Free Barcode Maker â€” Code128, EAN-13, UPC, Code39"
           description="Generate professional barcodes online free. Supports Code128, EAN-13, EAN-8, UPC-A, Code39. Download PNG or SVG. No signup, no watermark, unlimited use."
           rating={4.8} reviews="11.2K+ Reviews"
           category="File Tools" categorySlug="file-tools" slug="barcode-generator"
@@ -78,17 +78,17 @@ export default function BarcodeGeneratorPage() {
 
         <section className="j2p-seo-section" aria-label="About barcode-generator">
           <div className="j2p-seo-content">
-            <h2 id="about">Barcode Generator — Free Online Tool</h2>
+            <h2 id="about">Barcode Generator â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -99,10 +99,9 @@ export default function BarcodeGeneratorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           title="How to Generate Barcodes in 3 Steps"
-          subtitle="30 seconds — scanner-ready output"
+          subtitle="30 seconds â€” scanner-ready output"
           steps={[
             { number: '1', title: 'Enter Your Data', description: 'Type the text or number to encode. For EAN-13 use 13 digits, for UPC use 12 digits, for Code128 use any alphanumeric.' },
             { number: '2', title: 'Select Barcode Format', description: 'Choose Code128 (universal), EAN-13/8 (retail Europe), UPC-A (retail USA), or Code39 (logistics).' },
@@ -123,20 +122,20 @@ export default function BarcodeGeneratorPage() {
           ]}
         />
         <FAQ
-          title="Barcode Generator — Frequently Asked Questions"
+          title="Barcode Generator â€” Frequently Asked Questions"
           faqs={[
             { question: 'How do I generate a barcode online for free?', answer: 'Enter your data, select barcode type, adjust size and download PNG or SVG. 100% free, no signup.' },
             { question: 'What barcode formats are supported?', answer: 'Code128 (universal), EAN-13, EAN-8 (European retail), UPC-A (North American retail), Code39 (logistics).' },
             { question: 'Can I use these barcodes in retail?', answer: 'Yes. EAN-13 and UPC-A are retail standards. Generated barcodes include proper check digits and are scanner-compatible.' },
             { question: 'What file formats can I download?', answer: 'PNG (for digital/print use) or SVG (scalable vector, best for large-format printing without quality loss).' },
             { question: 'Are the generated barcodes valid and scannable?', answer: 'Yes. All barcodes include proper check digits per their respective standards and can be scanned by any barcode scanner.' },
-            { question: 'What is Code128 used for?', answer: 'Code128 is the most versatile barcode format — stores alphanumeric data of any length. Used in shipping, logistics, inventory.' },
+            { question: 'What is Code128 used for?', answer: 'Code128 is the most versatile barcode format â€” stores alphanumeric data of any length. Used in shipping, logistics, inventory.' },
           ]}
         />
         <SimpleAdSlots position="between" />
         <SimpleAdSlots position="bottom" />
 
-        <CTABanner title="Explore 240+ Free Online Tools" subtitle="File tools, image tools, PDF tools, developer tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="File tools, image tools, PDF tools, developer tools and more â€” 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

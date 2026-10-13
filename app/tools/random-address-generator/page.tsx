@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,17 +13,17 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/random-address-generator`
 
 export const metadata: Metadata = {
-  title: 'Random Address Generator — Fake Address for Testing Free | QuickToolify',
-  description: 'Generate realistic fake random addresses for testing, forms, and development. US, UK, Canada, and more. Free random address generator — no signup required.',
+  title: 'Random Address Generator â€” Fake Address for Testing Free | QuickToolify',
+  description: 'Generate realistic fake random addresses for testing, forms, and development. US, UK, Canada, and more. Free random address generator â€” no signup required.',
   keywords: 'random address generator, fake address generator, generate fake address online free, test address generator, dummy address generator',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Random Address Generator — Fake Address for Testing Free',
+    title: 'Random Address Generator â€” Fake Address for Testing Free',
     description: 'Generate realistic fake addresses for testing. Multiple countries. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20Address%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random Address Generator — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20Address%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random Address Generator â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Random Address Generator — Free Online', description: 'Generate fake addresses for testing. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Random%20Address%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
+  twitter: { card: 'summary_large_image', title: 'Random Address Generator â€” Free Online', description: 'Generate fake addresses for testing. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Random%20Address%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
@@ -34,13 +34,13 @@ const faqs = [
   { question: 'Can I generate multiple addresses at once?', answer: 'Yes. Set the quantity (up to 50) and the tool generates that many unique addresses at once.' },
   { question: 'What information is included in each address?', answer: 'Each address includes a street number, street name, city, state/province, zip/postal code, and country.' },
   { question: 'Can I copy the addresses?', answer: 'Yes. Copy individual fields or the full formatted address with a single click.' },
-  { question: 'Is this tool free?', answer: '100% free — no signup, no account, no limits.' },
+  { question: 'Is this tool free?', answer: '100% free â€” no signup, no account, no limits.' },
   { question: 'Can I use these addresses for payment testing?', answer: 'For payment gateway testing, use the test addresses provided by your payment provider (like Stripe test cards). These addresses are better suited for UI and form testing.' },
 ]
 
 const steps = [
   { number: '01', title: 'Select Country', description: 'Choose US, UK, Canada, or Australia to get country-appropriate address formats.' },
-  { number: '02', title: 'Set Quantity', description: 'Choose how many addresses to generate (1–50).' },
+  { number: '02', title: 'Set Quantity', description: 'Choose how many addresses to generate (1â€“50).' },
   { number: '03', title: 'Generate & Copy', description: 'Click Generate and copy individual fields or the full address with one click.' },
 ]
 
@@ -99,7 +99,7 @@ export default function RandomAddressGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="random-tools">
         <ToolHeader
-          title="Random Address Generator — Fake Addresses for Testing Free"
+          title="Random Address Generator â€” Fake Addresses for Testing Free"
           subtitle="Generate realistic fake addresses for development and testing"
           description="US, UK, Canada, and Australia address formats. Bulk generate, copy, or export as JSON. Free, no signup."
           rating={4.7} reviews="3.8K+ Reviews"
@@ -123,17 +123,17 @@ export default function RandomAddressGeneratorPage() {
 
         <section className="j2p-seo-section" aria-label="About random-address-generator">
           <div className="j2p-seo-content">
-            <h2 id="about">Random Address Generator — Free Online Tool</h2>
+            <h2 id="about">Random Address Generator â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function RandomAddressGeneratorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Random Address Generator" features={features} />

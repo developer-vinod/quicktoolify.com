@@ -141,9 +141,7 @@ export default function SerpPreviewPage() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <section className="tool-seo-section">
+                <section className="tool-seo-section">
           <div className="tool-seo-inner">
             <h2>Get the Perfect Search Snippet</h2>
             <p>Your search snippet is the first impression users get in Google. A great title and description can dramatically improve click-through rates. Use our SERP preview tool to polish your search listing and keep your text inside recommended character limits.</p>

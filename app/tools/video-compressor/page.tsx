@@ -158,8 +158,7 @@ export default function VideoCompressorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Upload Video', description: 'Click to upload or drag your video file.' },
             { number: '2', title: 'Adjust Quality', description: 'Choose compression level (low, medium, high).' },

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -14,8 +14,8 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/color-picker`
 
 export const metadata: Metadata = {
-  title: 'Color Picker — Free Online HEX, RGB & HSL Color Tool | QuickToolify',
-  description: '✅ Free Online Color Picker: Pick colors and get HEX, RGB, HSL codes instantly. Use eyedropper tool or color wheel. No signup, no watermark, 100% free forever. Best free color picker for designers and developers.',
+  title: 'Color Picker â€” Free Online HEX, RGB & HSL Color Tool | QuickToolify',
+  description: 'âœ… Free Online Color Picker: Pick colors and get HEX, RGB, HSL codes instantly. Use eyedropper tool or color wheel. No signup, no watermark, 100% free forever. Best free color picker for designers and developers.',
   keywords: [
     'color picker',
     'color picker online free',
@@ -34,18 +34,18 @@ export const metadata: Metadata = {
   ].join(', '),
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Color Picker — Free Online HEX, RGB & HSL Color Tool | QuickToolify',
-    description: '✅ Pick colors and get HEX, RGB, and HSL codes instantly with our free online color picker. Eyedropper tool included. No signup, 100% free.',
+    title: 'Color Picker â€” Free Online HEX, RGB & HSL Color Tool | QuickToolify',
+    description: 'âœ… Pick colors and get HEX, RGB, and HSL codes instantly with our free online color picker. Eyedropper tool included. No signup, 100% free.',
     type: 'website',
     url: TOOL,
     siteName: 'QuickToolify',
     locale: 'en_US',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Color%20Picker&category=Color%20Tools&color=%23ec4899&emoji=%F0%9F%8E%A8', width: 1200, height: 630, alt: 'Color Picker — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Color%20Picker&category=Color%20Tools&color=%23ec4899&emoji=%F0%9F%8E%A8', width: 1200, height: 630, alt: 'Color Picker â€” Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Color Picker — Free Online HEX, RGB & HSL Color Tool | QuickToolify',
-    description: '✅ Pick colors and get HEX, RGB, and HSL codes instantly. Eyedropper tool included. No signup, 100% free.',
+    title: 'Color Picker â€” Free Online HEX, RGB & HSL Color Tool | QuickToolify',
+    description: 'âœ… Pick colors and get HEX, RGB, and HSL codes instantly. Eyedropper tool included. No signup, 100% free.',
     images: ['https://www.quicktoolify.com/api/og?title=Color%20Picker&category=Color%20Tools&color=%23ec4899&emoji=%F0%9F%8E%A8'],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -69,9 +69,9 @@ const faqSchema = {
   '@type': 'FAQPage',
   mainEntity: [
     { '@type': 'Question', name: 'What color formats does the color picker support?', acceptedAnswer: { '@type': 'Answer', text: 'Our color picker supports HEX (#RRGGBB), RGB (R, G, B), and HSL (Hue, Saturation, Lightness) formats. Copy any format with one click for web design, CSS, and graphics work.' } },
-    { '@type': 'Question', name: 'Can I use the eyedropper to pick a color from my screen?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! If your browser supports the EyeDropper API (Chrome 95+, Edge 95+, Opera 81+), you can click the eyedropper button and pick any color from anywhere on your screen — including images, websites, and other apps.' } },
+    { '@type': 'Question', name: 'Can I use the eyedropper to pick a color from my screen?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! If your browser supports the EyeDropper API (Chrome 95+, Edge 95+, Opera 81+), you can click the eyedropper button and pick any color from anywhere on your screen â€” including images, websites, and other apps.' } },
     { '@type': 'Question', name: 'How do I convert a HEX color to RGB?', acceptedAnswer: { '@type': 'Answer', text: 'Pick your color using the color wheel or enter a HEX code, and our tool instantly shows the equivalent RGB and HSL values side-by-side. No manual conversion needed.' } },
-    { '@type': 'Question', name: 'Is the color picker free to use?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free. No account, no signup, no limits. Pick as many colors as you need — 100% free forever.' } },
+    { '@type': 'Question', name: 'Is the color picker free to use?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free. No account, no signup, no limits. Pick as many colors as you need â€” 100% free forever.' } },
     { '@type': 'Question', name: 'Which browsers support the eyedropper tool?', acceptedAnswer: { '@type': 'Answer', text: 'The eyedropper API works in Chrome 95+, Edge 95+, and Opera 81+. In other browsers (Safari, Firefox), use the color input wheel to select colors instead.' } },
     { '@type': 'Question', name: 'Can I use this color picker for web design and CSS?', acceptedAnswer: { '@type': 'Answer', text: 'Absolutely. The HEX and RGB values output exactly what CSS needs. Copy HEX for hex color properties, RGB for rgba(), or HSL for hsl() functions. Perfect for Tailwind, Bootstrap, and custom CSS.' } },
     { '@type': 'Question', name: 'Does the color picker save my picked colors?', acceptedAnswer: { '@type': 'Answer', text: 'All processing happens in your browser. Your selected colors are not sent to any server or stored permanently. The color history is local to your current session only.' } },
@@ -105,7 +105,7 @@ const breadcrumbSchema = {
 const faqItems = [
   { question: 'What color formats does the color picker support?', answer: 'HEX (#RRGGBB), RGB (R, G, B), and HSL (Hue, Saturation, Lightness). Copy any format with one click.' },
   { question: 'Can I use the eyedropper to pick a color from my screen?', answer: 'Yes! In Chrome 95+, Edge 95+, and Opera 81+, the eyedropper picks any color from anywhere on screen.' },
-  { question: 'How do I convert a HEX color to RGB?', answer: 'Pick your color or enter a HEX code — RGB and HSL equivalents are shown instantly. No manual conversion needed.' },
+  { question: 'How do I convert a HEX color to RGB?', answer: 'Pick your color or enter a HEX code â€” RGB and HSL equivalents are shown instantly. No manual conversion needed.' },
   { question: 'Is the color picker free?', answer: 'Yes, completely free. No account, no signup, no limits. 100% free forever.' },
   { question: 'Which browsers support the eyedropper tool?', answer: 'Chrome 95+, Edge 95+, and Opera 81+. Safari and Firefox users can use the color wheel input instead.' },
   { question: 'Can I use this for CSS and web design?', answer: 'Absolutely. Copy HEX for hex color properties, RGB for rgba(), or HSL for hsl() in CSS, Tailwind, and Bootstrap.' },
@@ -123,7 +123,7 @@ export default function ColorPickerPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <ToolLayout activeCategorySlug="color-tools">
         <ToolHeader
-          title="Color Picker — Free Online HEX, RGB & HSL Tool"
+          title="Color Picker â€” Free Online HEX, RGB & HSL Tool"
           subtitle="Pick colors and get HEX, RGB, HSL codes instantly. Eyedropper tool included."
           description="Free online color picker for designers and developers. Get exact color codes in HEX, RGB and HSL. No signup, no watermark, 100% free."
           rating={4.8}
@@ -151,17 +151,17 @@ export default function ColorPickerPage() {
 
         <section className="j2p-seo-section" aria-label="About color-picker">
           <div className="j2p-seo-content">
-            <h2 id="about">Color Picker — Pick Any Color Get HEX RGB HSL Free Online</h2>
+            <h2 id="about">Color Picker â€” Pick Any Color Get HEX RGB HSL Free Online</h2>
             <p>Pick any color and get HEX, RGB, HSL and HSV values instantly. Screen color picker, color wheel and manual input supported.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -172,26 +172,24 @@ export default function ColorPickerPage() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <section className="j2p-seo-section" aria-label="About Color Picker">
+                <section className="j2p-seo-section" aria-label="About Color Picker">
           <div className="j2p-seo-content">
-            <h2>Free Online Color Picker — HEX, RGB & HSL Color Codes</h2>
+            <h2>Free Online Color Picker â€” HEX, RGB & HSL Color Codes</h2>
             <p>
               QuickToolify&apos;s <strong>free color picker</strong> lets you select any color and instantly get its <strong>HEX, RGB, and HSL</strong> values.
               Whether you&apos;re a web designer writing CSS, a developer building UI components, or a graphic artist matching brand colors,
-              this tool delivers exact color codes in seconds — no signup, no limits, 100% free.
+              this tool delivers exact color codes in seconds â€” no signup, no limits, 100% free.
             </p>
 
             <h3>When to Use an Online Color Picker</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '🎨', title: 'Web Design & CSS', description: 'Get exact HEX or RGB values for CSS color properties, Tailwind config, or Bootstrap themes.' },
-                { icon: '🖼️', title: 'Brand Color Matching', description: 'Use the eyedropper to capture exact colors from logos, mockups, and brand assets.' },
-                { icon: '📱', title: 'UI/UX Development', description: 'Pick precise colors for mobile app interfaces, dark mode palettes, and design systems.' },
-                { icon: '🎭', title: 'Digital Art', description: 'Get exact color codes from reference images to recreate in Photoshop, Figma, or Canva.' },
-                { icon: '📊', title: 'Data Visualization', description: 'Pick accessible, readable colors for charts, graphs, and infographics.' },
-                { icon: '✍️', title: 'Content Creation', description: 'Match colors from inspiration images for social media posts, thumbnails, and banners.' },
+                { icon: 'ðŸŽ¨', title: 'Web Design & CSS', description: 'Get exact HEX or RGB values for CSS color properties, Tailwind config, or Bootstrap themes.' },
+                { icon: 'ðŸ–¼ï¸', title: 'Brand Color Matching', description: 'Use the eyedropper to capture exact colors from logos, mockups, and brand assets.' },
+                { icon: 'ðŸ“±', title: 'UI/UX Development', description: 'Pick precise colors for mobile app interfaces, dark mode palettes, and design systems.' },
+                { icon: 'ðŸŽ­', title: 'Digital Art', description: 'Get exact color codes from reference images to recreate in Photoshop, Figma, or Canva.' },
+                { icon: 'ðŸ“Š', title: 'Data Visualization', description: 'Pick accessible, readable colors for charts, graphs, and infographics.' },
+                { icon: 'âœï¸', title: 'Content Creation', description: 'Match colors from inspiration images for social media posts, thumbnails, and banners.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -204,18 +202,18 @@ export default function ColorPickerPage() {
             <div className="j2p-compare-table" role="table" aria-label="Competitor comparison">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
-                <div role="columnheader" className="j2p-us-col">QuickToolify ⭐</div>
+                <div role="columnheader" className="j2p-us-col">QuickToolify â­</div>
                 <div role="columnheader">htmlcolorcodes.com</div>
                 <div role="columnheader">w3schools</div>
                 <div role="columnheader">colorpicker.me</div>
               </div>
               {[
-                ['HEX + RGB + HSL output', '✅ All three', '✅', '⚠️ Basic', '✅'],
-                ['Eyedropper (screen pick)', '✅ Supported', '❌', '❌', '❌'],
-                ['No Signup Required', '✅', '✅', '✅', '✅'],
-                ['100% Free Forever', '✅', '✅', '✅', '⚠️ Ads-heavy'],
-                ['Mobile Friendly', '✅ Fully responsive', '⚠️', '✅', '⚠️'],
-                ['Related color tools', '✅ 14+ tools', '❌', '❌', '❌'],
+                ['HEX + RGB + HSL output', 'âœ… All three', 'âœ…', 'âš ï¸ Basic', 'âœ…'],
+                ['Eyedropper (screen pick)', 'âœ… Supported', 'âŒ', 'âŒ', 'âŒ'],
+                ['No Signup Required', 'âœ…', 'âœ…', 'âœ…', 'âœ…'],
+                ['100% Free Forever', 'âœ…', 'âœ…', 'âœ…', 'âš ï¸ Ads-heavy'],
+                ['Mobile Friendly', 'âœ… Fully responsive', 'âš ï¸', 'âœ…', 'âš ï¸'],
+                ['Related color tools', 'âœ… 14+ tools', 'âŒ', 'âŒ', 'âŒ'],
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
                   <div role="cell" className="j2p-ct-feature">{row[0]}</div>
@@ -231,7 +229,7 @@ export default function ColorPickerPage() {
 
         <HowItWorks
           title="How to Pick a Color in 3 Steps"
-          subtitle="Get your HEX, RGB or HSL code in seconds — completely free"
+          subtitle="Get your HEX, RGB or HSL code in seconds â€” completely free"
           steps={[
             { number: '1', title: 'Open Color Picker', description: 'Click the color wheel or use the eyedropper tool to select any color from your screen or palette.' },
             { number: '2', title: 'Select Your Color', description: 'Use sliders, color wheel, or type in a HEX/RGB value to fine-tune to the exact shade you need.' },
@@ -242,8 +240,8 @@ export default function ColorPickerPage() {
         <WhyChoose
           title="Why Use QuickToolify Color Picker?"
           features={[
-            { title: 'Three Formats Instantly', description: 'Get HEX, RGB, and HSL codes simultaneously — no switching between tools or manual conversion.' },
-            { title: 'Screen Eyedropper Tool', description: 'Pick any color from anywhere on your screen in Chrome/Edge — perfect for brand color matching.' },
+            { title: 'Three Formats Instantly', description: 'Get HEX, RGB, and HSL codes simultaneously â€” no switching between tools or manual conversion.' },
+            { title: 'Screen Eyedropper Tool', description: 'Pick any color from anywhere on your screen in Chrome/Edge â€” perfect for brand color matching.' },
             { title: 'No Signup Required', description: 'Open the tool and start picking colors immediately. No account, no email, no friction.' },
             { title: '100% Free Forever', description: 'No daily limits, no premium tier, no credit card. Every feature is free, always.' },
             { title: '100% Private', description: 'All processing runs in your browser. Your color data never leaves your device.' },
@@ -268,7 +266,7 @@ export default function ColorPickerPage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions — Color Picker"
+          title="Frequently Asked Questions â€” Color Picker"
           subtitle="Everything about picking colors online free"
           faqs={faqItems}
         />

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,23 +13,23 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/plagiarism-detector-pro`
 
 export const metadata: Metadata = {
-  title: 'Plagiarism Checker Advanced — Detect Duplicate Content Free | QuickToolify',
+  title: 'Plagiarism Checker Advanced â€” Detect Duplicate Content Free | QuickToolify',
   description: 'Check text for plagiarism and duplicate content instantly. Advanced plagiarism detector for SEO, students, and writers. Free, no signup required.',
   keywords: 'plagiarism checker advanced free, duplicate content checker, plagiarism detector online, check plagiarism free',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Plagiarism Checker Advanced — Detect Duplicate Content Free',
+    title: 'Plagiarism Checker Advanced â€” Detect Duplicate Content Free',
     description: 'Detect plagiarism and duplicate content instantly. Free, no signup required.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F', width: 1200, height: 630, alt: 'Plagiarism Checker Advanced — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F', width: 1200, height: 630, alt: 'Plagiarism Checker Advanced â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Plagiarism Checker — Free Online', description: 'Detect duplicate content instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F'] },
+  twitter: { card: 'summary_large_image', title: 'Plagiarism Checker â€” Free Online', description: 'Detect duplicate content instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [
   { question: 'How does the plagiarism checker work?', answer: 'The tool analyzes your text for sentence patterns, n-gram overlaps, and checks against publicly searchable web content to estimate similarity scores and flag potentially duplicate passages.' },
-  { question: 'Is this plagiarism checker free?', answer: 'Yes — completely free with no signup, no word limits, and no account required.' },
+  { question: 'Is this plagiarism checker free?', answer: 'Yes â€” completely free with no signup, no word limits, and no account required.' },
   { question: 'What is a safe plagiarism score?', answer: 'For academic work, under 10% is generally considered acceptable. For SEO content, aim for 0% duplicate content to avoid Google penalties.' },
   { question: 'Can I check content for SEO duplicate issues?', answer: 'Yes. The tool is designed for both academic plagiarism checking and SEO duplicate content detection to protect your search rankings.' },
   { question: 'What file formats are supported?', answer: 'You can paste text directly or upload .txt and .docx files for checking.' },
@@ -48,7 +48,7 @@ const features = [
   { title: 'SEO & Academic Use', description: 'Designed for both content writers avoiding Google penalties and students checking essays.' },
   { title: 'Sentence-Level Highlights', description: 'Highlights individual sentences that are flagged as potentially duplicate.' },
   { title: 'Similarity Score', description: 'Shows a clear percentage score so you know exactly how much needs rewriting.' },
-  { title: 'No Word Limit', description: 'Check up to 2000 words at once — no artificial restrictions.' },
+  { title: 'No Word Limit', description: 'Check up to 2000 words at once â€” no artificial restrictions.' },
   { title: '100% Private', description: 'Text is never stored or shared. Fully private analysis.' },
   { title: 'Free Forever', description: 'No signup, no credit card, unlimited checks at zero cost.' },
 ]
@@ -99,7 +99,7 @@ export default function PlagiarismDetectorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="text-tools">
         <ToolHeader
-          title="Plagiarism Checker Advanced — Detect Duplicate Content Free"
+          title="Plagiarism Checker Advanced â€” Detect Duplicate Content Free"
           subtitle="Check text for plagiarism and duplicate content instantly"
           description="Advanced plagiarism detection for SEO and academic writing. Highlights duplicate sentences with similarity scores. Free, no signup."
           rating={4.7} reviews="8.3K+ Reviews"
@@ -123,17 +123,17 @@ export default function PlagiarismDetectorPage() {
 
         <section className="j2p-seo-section" aria-label="About plagiarism-detector-pro">
           <div className="j2p-seo-content">
-            <h2 id="about">Plagiarism Detector Pro — Free Online Tool</h2>
+            <h2 id="about">Plagiarism Detector Pro â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function PlagiarismDetectorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Plagiarism Checker" features={features} />

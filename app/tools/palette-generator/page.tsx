@@ -158,8 +158,7 @@ export default function PaletteGeneratorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Generate Palette', description: 'Click to generate new color scheme.' },
             { number: '2', title: 'Customize', description: 'Lock colors or regenerate specific ones.' },

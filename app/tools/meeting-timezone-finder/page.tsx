@@ -174,8 +174,7 @@ export default function MeetingTimeZoneFinderPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           title="How Meeting Time Zone Finder Works"
           steps={[
             { number: '01', title: 'Add Participants', description: 'Enter names and time zones for all meeting participants' },

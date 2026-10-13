@@ -148,9 +148,7 @@ export default function MetaTagAnalyzerPage() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <section className="tool-seo-section">
+                <section className="tool-seo-section">
           <div className="tool-seo-inner">
             <h2>Optimize Your Meta Tags for Higher CTR</h2>
             <p>Meta tags are the first thing users and search engines see in search results. Our <strong>Meta Tag Analyzer</strong> helps you write attention-grabbing titles and descriptions while keeping them within optimal length limits. Use it to improve search result appearance, avoid truncation, and increase click-through rate.</p>

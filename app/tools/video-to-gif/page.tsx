@@ -158,8 +158,7 @@ export default function VideoToGifPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Upload Video', description: 'Select your video file (MP4, WebM, MOV, etc).' },
             { number: '2', title: 'Trim & Customize', description: 'Set start/end times and frame rate (FPS).' },

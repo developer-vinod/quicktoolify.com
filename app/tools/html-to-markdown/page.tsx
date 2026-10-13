@@ -147,9 +147,7 @@ export default function HtmlToMarkdownPage() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <section className="tool-seo-section">
+                <section className="tool-seo-section">
           <div className="tool-seo-inner">
             <h2>Convert HTML to Markdown Fast</h2>
             <p>Use this free tool to convert HTML code to clean Markdown format. It supports headings, paragraphs, links, lists, bold, italic, and inline code so you can reuse content in Markdown editors and static site generators.</p>

@@ -158,8 +158,7 @@ export default function ArchiveExtractorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Upload Archive', description: 'Select your ZIP, RAR, or 7Z file.' },
             { number: '2', title: 'Enter Password', description: 'Optional: enter password if encrypted.' },

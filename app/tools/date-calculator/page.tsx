@@ -158,8 +158,7 @@ export default function DateCalculatorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Select Dates', description: 'Pick two dates or a date and number of days.' },
             { number: '2', title: 'Choose Mode', description: 'Calculate days between or add/subtract days.' },

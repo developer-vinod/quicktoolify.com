@@ -139,9 +139,7 @@ export default function VideoToMp3Page() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <HowItWorks
+                <HowItWorks
           title="How to Extract MP3 from Video"
           subtitle="3 simple steps â€” upload, extract, download"
           steps={[

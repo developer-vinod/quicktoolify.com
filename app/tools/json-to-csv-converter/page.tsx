@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import JSONToCSVConverterClient from '@/components/JSONToCSVConverterClient'
@@ -14,15 +14,15 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/json-to-csv-converter`
 
 export const metadata: Metadata = {
-  title: 'JSON to CSV Converter — Convert JSON to CSV Spreadsheet Free Online | QuickToolify',
-  description: 'Free JSON to CSV Converter — Convert JSON arrays to CSV spreadsheet format instantly. Export JSON data to Excel-compatible CSV. Handles nested objects. No signup, 100% free.',
+  title: 'JSON to CSV Converter â€” Convert JSON to CSV Spreadsheet Free Online | QuickToolify',
+  description: 'Free JSON to CSV Converter â€” Convert JSON arrays to CSV spreadsheet format instantly. Export JSON data to Excel-compatible CSV. Handles nested objects. No signup, 100% free.',
   keywords: 'json to csv converter, convert json to csv online free, json array to csv, json data to spreadsheet, json csv export, json to excel csv',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'JSON to CSV Converter — Convert JSON to CSV Free Online',
+    title: 'JSON to CSV Converter â€” Convert JSON to CSV Free Online',
     description: 'Convert JSON arrays to CSV instantly. Excel-compatible output. Handles nested objects. Free, no signup.',
     url: TOOL, siteName: 'QuickToolify', type: 'website',
-    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'JSON to CSV Converter — QuickToolify' }],
+    images: [{ url: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png', width: 1200, height: 630, alt: 'JSON to CSV Converter â€” QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'JSON to CSV Converter Free | QuickToolify', description: 'Convert JSON arrays to CSV instantly. Excel-compatible. No signup.' },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -35,10 +35,10 @@ const faqSchema = {
   mainEntity: [
     { '@type': 'Question', name: 'How do I convert JSON to CSV online?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your JSON array into the editor and click Convert to CSV. The tool generates a CSV with headers from JSON keys and rows from each object in the array.' } },
     { '@type': 'Question', name: 'What JSON structure is required?', acceptedAnswer: { '@type': 'Answer', text: 'Input should be a JSON array of objects: [{"key": "value"}, ...]. Each object becomes a row in the CSV. All object keys become column headers.' } },
-    { '@type': 'Question', name: 'Can I open the CSV in Excel?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — the generated CSV is fully Excel-compatible. Open it directly in Microsoft Excel, Google Sheets or LibreOffice Calc.' } },
+    { '@type': 'Question', name: 'Can I open the CSV in Excel?', acceptedAnswer: { '@type': 'Answer', text: 'Yes â€” the generated CSV is fully Excel-compatible. Open it directly in Microsoft Excel, Google Sheets or LibreOffice Calc.' } },
     { '@type': 'Question', name: 'How are nested JSON objects handled?', acceptedAnswer: { '@type': 'Answer', text: 'Nested objects are flattened using dot notation (e.g., address.city). For deeply nested structures, consider flattening JSON first for cleaner CSV output.' } },
     { '@type': 'Question', name: 'What about special characters and commas in values?', acceptedAnswer: { '@type': 'Answer', text: 'Values containing commas, quotes or newlines are automatically wrapped in double quotes per CSV RFC 4180 standard. Your data remains intact.' } },
-    { '@type': 'Question', name: 'Is this JSON to CSV converter free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account, no file size limits, no watermark.' } },
+    { '@type': 'Question', name: 'Is this JSON to CSV converter free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes â€” 100% free forever. No account, no file size limits, no watermark.' } },
   ],
 }
 
@@ -81,17 +81,17 @@ export default function JsonToCsvConverterPage() {
 
         <section className="j2p-seo-section" aria-label="About json-to-csv-converter">
           <div className="j2p-seo-content">
-            <h2 id="about">Json To Csv Converter — Free Online Tool</h2>
+            <h2 id="about">Json To Csv Converter â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -102,10 +102,9 @@ export default function JsonToCsvConverterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           title="How to Convert JSON to CSV in 3 Steps"
-          subtitle="Instant — Excel-compatible output"
+          subtitle="Instant â€” Excel-compatible output"
           steps={[
             { number: '1', title: 'Paste Your JSON', description: 'Paste your JSON array into the editor. Format: [{"key": "value"}, ...]' },
             { number: '2', title: 'Click Convert', description: 'Press Convert to CSV. Headers auto-generated from JSON keys, each object becomes a row.' },
@@ -126,11 +125,11 @@ export default function JsonToCsvConverterPage() {
           ]}
         />
         <FAQ
-          title="JSON to CSV Converter — Frequently Asked Questions"
+          title="JSON to CSV Converter â€” Frequently Asked Questions"
           faqs={[
             { question: 'How do I convert JSON to CSV online?', answer: 'Paste JSON array, click Convert. Headers from JSON keys, rows from each object. Instant CSV output.' },
             { question: 'What JSON structure is required?', answer: 'JSON array of objects: [{"key": "value"}, ...]. Each object = one CSV row.' },
-            { question: 'Can I open the CSV in Excel?', answer: 'Yes — fully Excel-compatible. Open directly in Excel, Google Sheets or LibreOffice.' },
+            { question: 'Can I open the CSV in Excel?', answer: 'Yes â€” fully Excel-compatible. Open directly in Excel, Google Sheets or LibreOffice.' },
             { question: 'How are nested objects handled?', answer: 'Flattened using dot notation (address.city). For complex nesting, flatten JSON first.' },
             { question: 'What about special characters?', answer: 'Values with commas, quotes or newlines are auto-quoted per CSV RFC 4180 standard.' },
             { question: 'Is it free?', answer: '100% free. No account, no size limits, no watermark.' },
@@ -139,7 +138,7 @@ export default function JsonToCsvConverterPage() {
         <SimpleAdSlots position="between" />
         <SimpleAdSlots position="bottom" />
 
-        <CTABanner title="Explore 240+ Free Online Tools" subtitle="Developer tools, data converters, file tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
+        <CTABanner title="Explore 240+ Free Online Tools" subtitle="Developer tools, data converters, file tools and more â€” 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>
     </>
   )

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,17 +13,17 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/epoch-converter`
 
 export const metadata: Metadata = {
-  title: 'Epoch Converter — Unix Timestamp to Date Free Online | QuickToolify',
-  description: 'Convert Unix epoch timestamps to human-readable dates and vice versa instantly. Free epoch converter online — no signup, no install required.',
+  title: 'Epoch Converter â€” Unix Timestamp to Date Free Online | QuickToolify',
+  description: 'Convert Unix epoch timestamps to human-readable dates and vice versa instantly. Free epoch converter online â€” no signup, no install required.',
   keywords: 'epoch converter, unix timestamp converter, epoch to date, timestamp to date online free',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Epoch Converter — Unix Timestamp to Date Free Online',
+    title: 'Epoch Converter â€” Unix Timestamp to Date Free Online',
     description: 'Convert Unix epoch timestamps to human-readable dates instantly. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Epoch%20Converter&category=Date%20%26%20Time&color=%23f97316&emoji=%F0%9F%95%90', width: 1200, height: 630, alt: 'Epoch Converter — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Epoch%20Converter&category=Date%20%26%20Time&color=%23f97316&emoji=%F0%9F%95%90', width: 1200, height: 630, alt: 'Epoch Converter â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Epoch Converter — Free Online', description: 'Convert Unix timestamps to dates instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Epoch%20Converter&category=Date%20%26%20Time&color=%23f97316&emoji=%F0%9F%95%90'] },
+  twitter: { card: 'summary_large_image', title: 'Epoch Converter â€” Free Online', description: 'Convert Unix timestamps to dates instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Epoch%20Converter&category=Date%20%26%20Time&color=%23f97316&emoji=%F0%9F%95%90'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
@@ -33,7 +33,7 @@ const faqs = [
   { question: 'Can I convert a date back to epoch?', answer: 'Yes. Select "Date to Epoch" mode, enter your date and time, and the tool outputs the corresponding Unix timestamp in seconds and milliseconds.' },
   { question: 'Does this support millisecond timestamps?', answer: 'Yes. The tool auto-detects whether your input is in seconds (10 digits) or milliseconds (13 digits) and converts accordingly.' },
   { question: 'What timezone does the converter use?', answer: 'Results are shown in both UTC and your local browser timezone for maximum clarity.' },
-  { question: 'Is the epoch converter free?', answer: 'Completely free — no signup, no account, no watermark. Use it unlimited times.' },
+  { question: 'Is the epoch converter free?', answer: 'Completely free â€” no signup, no account, no watermark. Use it unlimited times.' },
   { question: 'What is the maximum Unix timestamp?', answer: 'The 32-bit Unix timestamp overflows on January 19, 2038 (the Year 2038 problem). 64-bit systems extend this far beyond our lifetimes.' },
   { question: 'Can I use this for JavaScript Date objects?', answer: 'Yes. JavaScript\'s Date.now() returns milliseconds. Divide by 1000 for seconds, or use the milliseconds mode directly in this tool.' },
 ]
@@ -45,7 +45,7 @@ const steps = [
 ]
 
 const features = [
-  { title: 'Bidirectional Conversion', description: 'Convert epoch → date and date → epoch with a single tool.' },
+  { title: 'Bidirectional Conversion', description: 'Convert epoch â†’ date and date â†’ epoch with a single tool.' },
   { title: 'Auto-detects Seconds/Ms', description: 'Automatically handles both 10-digit (seconds) and 13-digit (milliseconds) timestamps.' },
   { title: 'UTC + Local Time', description: 'Shows results in both UTC and your local timezone simultaneously.' },
   { title: '100% Browser-Based', description: 'No server involved. All conversion happens instantly in your browser.' },
@@ -100,7 +100,7 @@ export default function EpochConverterPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="date-time-tools">
         <ToolHeader
-          title="Epoch Converter — Unix Timestamp to Date"
+          title="Epoch Converter â€” Unix Timestamp to Date"
           subtitle="Convert Unix timestamps to readable dates instantly"
           description="Convert epoch timestamps to human-readable dates and back. Supports seconds & milliseconds. Free, no signup."
           rating={4.8} reviews="3.1K+ Reviews"
@@ -111,7 +111,7 @@ export default function EpochConverterPage() {
         <EpochConverterClient />
 
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">Epoch</span><span className="j2p-stat-lbl">↔ Date</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Epoch</span><span className="j2p-stat-lbl">â†” Date</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Milliseconds</span><span className="j2p-stat-lbl">Milliseconds</span></div>
           <div className="j2p-stat-div" />
@@ -124,17 +124,17 @@ export default function EpochConverterPage() {
 
         <section className="j2p-seo-section" aria-label="About epoch-converter">
           <div className="j2p-seo-content">
-            <h2 id="about">Epoch Converter — Convert Unix Timestamp to Date Free Online</h2>
+            <h2 id="about">Epoch Converter â€” Convert Unix Timestamp to Date Free Online</h2>
             <p>Convert Unix/Epoch timestamps to human-readable dates and back. Supports seconds and milliseconds with timezone support.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -145,8 +145,7 @@ export default function EpochConverterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Epoch Converter" features={features} />

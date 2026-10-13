@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import BlurImageClient from './blur-imageClient'
@@ -14,8 +14,8 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/blur-image`
 
 export const metadata: Metadata = {
-  title: 'Blur Image Online Free — Pixelate & Hide Sensitive Areas | QuickToolify',
-  description: '✅ Blur or pixelate images online free to hide sensitive information, faces, and private data. Adjust blur intensity, select blur areas. No signup, no watermark, 100% private — browser-based.',
+  title: 'Blur Image Online Free â€” Pixelate & Hide Sensitive Areas | QuickToolify',
+  description: 'âœ… Blur or pixelate images online free to hide sensitive information, faces, and private data. Adjust blur intensity, select blur areas. No signup, no watermark, 100% private â€” browser-based.',
   keywords: [
     'blur image online',
     'blur image free',
@@ -32,18 +32,18 @@ export const metadata: Metadata = {
   ].join(', '),
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Blur Image Online Free — Pixelate & Hide Sensitive Areas | QuickToolify',
-    description: '✅ Blur or pixelate any image area for privacy. Adjust blur intensity. No signup, no watermark, 100% browser-based.',
+    title: 'Blur Image Online Free â€” Pixelate & Hide Sensitive Areas | QuickToolify',
+    description: 'âœ… Blur or pixelate any image area for privacy. Adjust blur intensity. No signup, no watermark, 100% browser-based.',
     type: 'website',
     url: TOOL,
     siteName: 'QuickToolify',
     locale: 'en_US',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Blur%20Image%20Online%20Free&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F', width: 1200, height: 630, alt: 'Blur Image Online Free — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Blur%20Image%20Online%20Free&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F', width: 1200, height: 630, alt: 'Blur Image Online Free â€” Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Blur Image Online Free — Pixelate & Hide Sensitive Areas | QuickToolify',
-    description: '✅ Blur or pixelate images to protect privacy. Adjust intensity. No signup, 100% free.',
+    title: 'Blur Image Online Free â€” Pixelate & Hide Sensitive Areas | QuickToolify',
+    description: 'âœ… Blur or pixelate images to protect privacy. Adjust intensity. No signup, 100% free.',
     images: ['https://www.quicktoolify.com/api/og?title=Blur%20Image%20Online%20Free&category=Image%20Tools&color=%233b82f6&emoji=%F0%9F%96%BC%EF%B8%8F'],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -63,10 +63,10 @@ const appSchema = {
 }
 
 const faqItems = [
-  { question: 'How do I blur part of an image for free?', answer: 'Upload your image on QuickToolify, select the area you want to blur, adjust the blur intensity, and download the result — 100% free, no signup.' },
+  { question: 'How do I blur part of an image for free?', answer: 'Upload your image on QuickToolify, select the area you want to blur, adjust the blur intensity, and download the result â€” 100% free, no signup.' },
   { question: 'Can I blur a face in a photo?', answer: 'Yes. Use the selection tool to draw over a face area, set blur intensity, and apply. The face is blurred while the rest of the image stays clear.' },
   { question: 'What blur effects are available?', answer: 'Gaussian blur and pixelate (mosaic) effects are available. Gaussian blur creates a smooth, soft blur. Pixelate creates a blocky mosaic effect, often used for censoring.' },
-  { question: 'Is my image uploaded to a server?', answer: 'No. All blurring runs entirely in your browser using JavaScript Canvas API. Your image never leaves your device — 100% private and GDPR compliant.' },
+  { question: 'Is my image uploaded to a server?', answer: 'No. All blurring runs entirely in your browser using JavaScript Canvas API. Your image never leaves your device â€” 100% private and GDPR compliant.' },
   { question: 'What image formats can I blur?', answer: 'JPG, JPEG, PNG, and WebP images are all supported. Output is downloaded as PNG to preserve any transparency.' },
   { question: 'Can I blur multiple areas in one image?', answer: 'Yes. You can select and blur multiple regions within the same image before downloading the final result.' },
   { question: 'Is there a file size limit?', answer: 'Images up to 20MB are supported. All processing runs in the browser so performance depends on your device.' },
@@ -87,8 +87,8 @@ const howToSchema = {
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
   step: [
     { '@type': 'HowToStep', position: 1, name: 'Upload Image', text: 'Upload your JPG, PNG or WebP image by dragging & dropping or clicking to browse.', url: TOOL },
-    { '@type': 'HowToStep', position: 2, name: 'Select Blur Area', text: 'Draw a selection rectangle over the area you want to blur — face, text, or any sensitive region.', url: TOOL },
-    { '@type': 'HowToStep', position: 3, name: 'Apply & Download', text: 'Adjust blur intensity and click Apply. Download your blurred image free — no watermark, no signup.', url: TOOL },
+    { '@type': 'HowToStep', position: 2, name: 'Select Blur Area', text: 'Draw a selection rectangle over the area you want to blur â€” face, text, or any sensitive region.', url: TOOL },
+    { '@type': 'HowToStep', position: 3, name: 'Apply & Download', text: 'Adjust blur intensity and click Apply. Download your blurred image free â€” no watermark, no signup.', url: TOOL },
   ],
 }
 
@@ -112,9 +112,9 @@ export default function BlurImagePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <ToolLayout activeCategorySlug="image-tools">
         <ToolHeader
-          title="Blur Image — Pixelate & Hide Sensitive Areas Online Free"
+          title="Blur Image â€” Pixelate & Hide Sensitive Areas Online Free"
           subtitle="Blur faces, text, or any image area for privacy. Adjustable blur intensity."
-          description="Free online image blur tool. Gaussian blur or pixelate effect. 100% browser-based — your image never uploads. No signup, no watermark."
+          description="Free online image blur tool. Gaussian blur or pixelate effect. 100% browser-based â€” your image never uploads. No signup, no watermark."
           rating={4.8}
           reviews="5.3K+ Reviews"
           category="Image Tools"
@@ -140,17 +140,17 @@ export default function BlurImagePage() {
 
         <section className="j2p-seo-section" aria-label="About blur-image">
           <div className="j2p-seo-content">
-            <h2 id="about">Blur Image — Blur or Pixelate Images Free Online</h2>
+            <h2 id="about">Blur Image â€” Blur or Pixelate Images Free Online</h2>
             <p>Blur or pixelate specific areas of any image for privacy. Adjust blur intensity. Perfect for redacting sensitive information.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -161,26 +161,24 @@ export default function BlurImagePage() {
           </div>
         </section>
 
-        <HowItWorks />
-
-        <section className="j2p-seo-section" aria-label="About Blur Image Tool">
+                <section className="j2p-seo-section" aria-label="About Blur Image Tool">
           <div className="j2p-seo-content">
-            <h2>Blur Image Online Free — Pixelate & Censor Any Area</h2>
+            <h2>Blur Image Online Free â€” Pixelate & Censor Any Area</h2>
             <p>
               QuickToolify&apos;s <strong>free image blur tool</strong> lets you blur, pixelate, or censor any part of an image for privacy protection.
               Whether you need to <strong>blur a face in a photo</strong>, hide sensitive text, or censor confidential information,
-              this tool handles it in seconds — entirely in your browser, with no server upload required.
+              this tool handles it in seconds â€” entirely in your browser, with no server upload required.
             </p>
 
             <h3>When Do You Need to Blur an Image?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '👤', title: 'Blur Faces for Privacy', description: 'Protect identity in photos for social media posts, news articles, or public sharing.' },
-                { icon: '📋', title: 'Hide Sensitive Text', description: 'Blur license plates, phone numbers, email addresses, or personal info in screenshots.' },
-                { icon: '🔐', title: 'Censor Confidential Data', description: 'Blur account numbers, passwords, or financial information before sharing screenshots.' },
-                { icon: '📸', title: 'Social Media Compliance', description: 'Some platforms require blurred backgrounds or faces in certain content categories.' },
-                { icon: '🎨', title: 'Artistic Background Blur', description: 'Create a bokeh-style depth-of-field effect to focus attention on the subject.' },
-                { icon: '📰', title: 'Journalism & Reporting', description: 'Standard practice to blur sources, minors, and sensitive locations in press photography.' },
+                { icon: 'ðŸ‘¤', title: 'Blur Faces for Privacy', description: 'Protect identity in photos for social media posts, news articles, or public sharing.' },
+                { icon: 'ðŸ“‹', title: 'Hide Sensitive Text', description: 'Blur license plates, phone numbers, email addresses, or personal info in screenshots.' },
+                { icon: 'ðŸ”', title: 'Censor Confidential Data', description: 'Blur account numbers, passwords, or financial information before sharing screenshots.' },
+                { icon: 'ðŸ“¸', title: 'Social Media Compliance', description: 'Some platforms require blurred backgrounds or faces in certain content categories.' },
+                { icon: 'ðŸŽ¨', title: 'Artistic Background Blur', description: 'Create a bokeh-style depth-of-field effect to focus attention on the subject.' },
+                { icon: 'ðŸ“°', title: 'Journalism & Reporting', description: 'Standard practice to blur sources, minors, and sensitive locations in press photography.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -189,7 +187,7 @@ export default function BlurImagePage() {
               ))}
             </div>
 
-            <h3>Blur Image vs Pixelate — Which Should You Use?</h3>
+            <h3>Blur Image vs Pixelate â€” Which Should You Use?</h3>
             <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
@@ -198,9 +196,9 @@ export default function BlurImagePage() {
               </div>
               {[
                 ['Visual Effect', 'Smooth, soft blur', 'Blocky, mosaic squares'],
-                ['Privacy Level', 'High — unreadable at high intensity', 'Very high — standard censor effect'],
+                ['Privacy Level', 'High â€” unreadable at high intensity', 'Very high â€” standard censor effect'],
                 ['Best For', 'Faces, backgrounds, artistic effect', 'Text, license plates, confidential data'],
-                ['Reversible?', 'No — original data destroyed', 'No — original data destroyed'],
+                ['Reversible?', 'No â€” original data destroyed', 'No â€” original data destroyed'],
               ].map((row, i) => (
                 <div key={i} className={`j2p-ct-row ${i % 2 === 0 ? 'j2p-ct-even' : ''}`} role="row">
                   <div role="cell" className="j2p-ct-feature">{row[0]}</div>
@@ -214,7 +212,7 @@ export default function BlurImagePage() {
 
         <HowItWorks
           title="How to Blur an Image in 3 Steps"
-          subtitle="Censor or blur any image area in seconds — 100% free"
+          subtitle="Censor or blur any image area in seconds â€” 100% free"
           steps={[
             { number: '1', title: 'Upload Image', description: 'Upload your JPG, PNG or WebP image (up to 20MB). Drag & drop or click to browse.' },
             { number: '2', title: 'Select & Blur Area', description: 'Draw a selection over the area to blur. Choose Gaussian blur or pixelate and adjust intensity.' },
@@ -225,7 +223,7 @@ export default function BlurImagePage() {
         <WhyChoose
           title="Why Use QuickToolify to Blur Images?"
           features={[
-            { title: '100% Browser-Based — No Upload', description: 'Your image never leaves your device. All blur processing uses JavaScript Canvas API — completely private.' },
+            { title: '100% Browser-Based â€” No Upload', description: 'Your image never leaves your device. All blur processing uses JavaScript Canvas API â€” completely private.' },
             { title: 'Gaussian Blur & Pixelate Modes', description: 'Choose between smooth Gaussian blur for faces and backgrounds, or blocky pixelate for censoring text and plates.' },
             { title: 'No Signup Required', description: 'Open the tool and start blurring immediately. No account, no email, no registration needed.' },
             { title: 'Select Any Region to Blur', description: 'Draw precise selection boxes over specific areas. Multiple regions can be blurred in one session.' },
@@ -251,7 +249,7 @@ export default function BlurImagePage() {
         <SimpleAdSlots position="between" />
 
         <FAQ
-          title="Frequently Asked Questions — Blur Image"
+          title="Frequently Asked Questions â€” Blur Image"
           subtitle="Everything about blurring and pixelating images online free"
           faqs={faqItems}
         />

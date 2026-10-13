@@ -167,8 +167,7 @@ export default function AudioTrimmerPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Upload Audio', description: 'Select your audio file.' },
             { number: '2', title: 'Set Times', description: 'Choose start and end points.' },

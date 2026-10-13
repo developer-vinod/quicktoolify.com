@@ -158,8 +158,7 @@ export default function SSLCertificateInfoPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Enter Domain', description: 'Type the website domain.' },
             { number: '2', title: 'Check Certificate', description: 'Submit to fetch SSL info.' },

@@ -166,8 +166,7 @@ export default function AudioConverterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Upload Audio', description: 'Select your audio file to convert.' },
             { number: '2', title: 'Choose Format', description: 'Pick target format (MP3, WAV, AAC, etc).' },

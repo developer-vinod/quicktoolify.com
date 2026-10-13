@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,17 +13,17 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/random-string-generator`
 
 export const metadata: Metadata = {
-  title: 'Random String Generator — Free Passwords & Tokens Online | QuickToolify',
+  title: 'Random String Generator â€” Free Passwords & Tokens Online | QuickToolify',
   description: 'Generate random strings, passwords, tokens, and API keys online. Custom length, charset, and quantity. Free, secure, no signup required.',
   keywords: 'random string generator, random password generator, generate random token, secure password generator free',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Random String Generator — Free Passwords & Tokens Online',
+    title: 'Random String Generator â€” Free Passwords & Tokens Online',
     description: 'Generate secure random strings, passwords, and tokens instantly. Free, no signup.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20String%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random String Generator — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20String%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random String Generator â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Random String Generator — Free Online', description: 'Generate secure random strings and passwords free.', images: ['https://www.quicktoolify.com/api/og?title=Random%20String%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
+  twitter: { card: 'summary_large_image', title: 'Random String Generator â€” Free Online', description: 'Generate secure random strings and passwords free.', images: ['https://www.quicktoolify.com/api/og?title=Random%20String%20Generator&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
@@ -32,7 +32,7 @@ const faqs = [
   { question: 'Can I generate multiple random strings at once?', answer: 'Yes. Set the quantity up to 100 and the tool generates that many unique strings simultaneously.' },
   { question: 'Is this tool suitable for generating passwords?', answer: 'Yes. Include uppercase, lowercase, numbers, and symbols for maximum password strength. The tool uses the browser\'s cryptographically secure random number generator.' },
   { question: 'What is the maximum string length?', answer: 'You can generate strings up to 256 characters long.' },
-  { question: 'Can I generate API keys or tokens?', answer: 'Yes. Use hex or alphanumeric mode with lengths of 32–64 characters to generate secure API keys and tokens.' },
+  { question: 'Can I generate API keys or tokens?', answer: 'Yes. Use hex or alphanumeric mode with lengths of 32â€“64 characters to generate secure API keys and tokens.' },
   { question: 'Are the generated strings truly random?', answer: 'Yes. The tool uses window.crypto.getRandomValues(), which is a cryptographically secure random number generator.' },
   { question: 'Is my generated data stored anywhere?', answer: 'No. All generation happens locally in your browser. Nothing is sent to any server.' },
   { question: 'Can I exclude similar-looking characters?', answer: 'Yes. There is an option to exclude ambiguous characters like 0/O, 1/l/I to make strings easier to read and transcribe.' },
@@ -45,7 +45,7 @@ const steps = [
 ]
 
 const features = [
-  { title: 'Cryptographically Secure', description: 'Uses window.crypto.getRandomValues() — suitable for passwords and tokens.' },
+  { title: 'Cryptographically Secure', description: 'Uses window.crypto.getRandomValues() â€” suitable for passwords and tokens.' },
   { title: 'Fully Customizable', description: 'Choose length, charset, quantity, and exclude ambiguous characters.' },
   { title: 'Bulk Generation', description: 'Generate up to 100 unique strings at once.' },
   { title: 'Multiple Presets', description: 'One-click presets for passwords, API keys, UUIDs, and hex tokens.' },
@@ -99,7 +99,7 @@ export default function RandomStringGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="random-tools">
         <ToolHeader
-          title="Random String Generator — Passwords, Tokens & API Keys Free"
+          title="Random String Generator â€” Passwords, Tokens & API Keys Free"
           subtitle="Generate cryptographically secure random strings instantly"
           description="Custom length, charset, and quantity. Perfect for passwords, tokens, API keys. Uses secure browser randomness."
           rating={4.8} reviews="5.6K+ Reviews"
@@ -123,17 +123,17 @@ export default function RandomStringGeneratorPage() {
 
         <section className="j2p-seo-section" aria-label="About random-string-generator">
           <div className="j2p-seo-content">
-            <h2 id="about">Random String Generator — Free Online Tool</h2>
+            <h2 id="about">Random String Generator â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function RandomStringGeneratorPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Random String Generator" features={features} />

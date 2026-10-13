@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -13,17 +13,17 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/random-name-picker`
 
 export const metadata: Metadata = {
-  title: 'Random Name Picker — Free Online Name Selector & Wheel | QuickToolify',
+  title: 'Random Name Picker â€” Free Online Name Selector & Wheel | QuickToolify',
   description: 'Pick random names from your list for contests, giveaways, and classroom activities. Free random name selector with spin wheel animation. No signup required.',
   keywords: 'random name picker, random name selector free, pick random name online, name wheel spinner, giveaway picker free',
   alternates: { canonical: TOOL },
   openGraph: {
-    title: 'Random Name Picker — Free Online Name Selector & Wheel',
+    title: 'Random Name Picker â€” Free Online Name Selector & Wheel',
     description: 'Pick random names from any list. Free spin wheel animation. Perfect for contests and giveaways.',
     type: 'website', url: TOOL, siteName: 'QuickToolify',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20Name%20Picker&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random Name Picker — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Random%20Name%20Picker&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2', width: 1200, height: 630, alt: 'Random Name Picker â€” Free Online Tool at QuickToolify' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Random Name Picker — Free Online', description: 'Pick random names from your list. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Random%20Name%20Picker&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
+  twitter: { card: 'summary_large_image', title: 'Random Name Picker â€” Free Online', description: 'Pick random names from your list. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Random%20Name%20Picker&category=Random%20Tools&color=%23a855f7&emoji=%F0%9F%8E%B2'] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
@@ -34,12 +34,12 @@ const faqs = [
   { question: 'How many names can I add?', answer: 'You can add up to 1000 names. Paste a comma-separated list or one name per line.' },
   { question: 'Is the selection truly random?', answer: 'Yes. The tool uses the browser\'s cryptographically secure Math.random() function for fair selection.' },
   { question: 'Can I use this for classroom activities?', answer: 'Absolutely. Teachers use it to randomly call on students, assign tasks, or split into groups.' },
-  { question: 'Is this tool free?', answer: 'Completely free — no signup, no ads blocking the result, unlimited picks.' },
+  { question: 'Is this tool free?', answer: 'Completely free â€” no signup, no ads blocking the result, unlimited picks.' },
   { question: 'Can I save my name list?', answer: 'The tool remembers your list for the current session. Copy and save your list to reuse it later.' },
 ]
 
 const steps = [
-  { number: '01', title: 'Add Your Names', description: 'Type or paste your list of names — one per line or comma-separated.' },
+  { number: '01', title: 'Add Your Names', description: 'Type or paste your list of names â€” one per line or comma-separated.' },
   { number: '02', title: 'Set Pick Count', description: 'Choose how many names to pick at once (1 to all names).' },
   { number: '03', title: 'Pick & Reveal', description: 'Click the Pick button to randomly select names with a fun reveal animation.' },
 ]
@@ -49,7 +49,7 @@ const features = [
   { title: 'Multi-Pick', description: 'Pick multiple unique winners at once from your list.' },
   { title: 'Remove After Pick', description: 'Automatically removes selected names to prevent duplicates.' },
   { title: 'Up to 1000 Names', description: 'Handles large lists up to 1000 entries with ease.' },
-  { title: 'Fair & Cryptographic', description: 'Every name has an equal chance — uses secure random selection.' },
+  { title: 'Fair & Cryptographic', description: 'Every name has an equal chance â€” uses secure random selection.' },
   { title: 'Free Forever', description: 'No account needed, no watermarks, unlimited picks.' },
 ]
 
@@ -99,7 +99,7 @@ export default function RandomNamePickerPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="random-tools">
         <ToolHeader
-          title="Random Name Picker — Free Online Name Selector"
+          title="Random Name Picker â€” Free Online Name Selector"
           subtitle="Pick random names for contests, giveaways & classrooms"
           description="Add your list of names, set how many to pick, and get a fair random selection. Free, no signup, animated reveal."
           rating={4.9} reviews="7.8K+ Reviews"
@@ -123,17 +123,17 @@ export default function RandomNamePickerPage() {
 
         <section className="j2p-seo-section" aria-label="About random-name-picker">
           <div className="j2p-seo-content">
-            <h2 id="about">Random Name Picker — Free Online Tool</h2>
+            <h2 id="about">Random Name Picker â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -144,8 +144,7 @@ export default function RandomNamePickerPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks steps={steps} />
+                <HowItWorks steps={steps} />
         <SimpleAdSlots position="middle" />
 
         <WhyChoose title="Why Choose Random Name Picker" features={features} />

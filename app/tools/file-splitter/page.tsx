@@ -158,8 +158,7 @@ export default function FileSplitterPage() {
           </div>
         </section>
 
-        <HowItWorks />
-        <HowItWorks
+                <HowItWorks
           steps={[
             { number: '1', title: 'Upload File', description: 'Choose the large file you want to split.' },
             { number: '2', title: 'Pick Part Size', description: 'Set how large each split chunk should be.' },
