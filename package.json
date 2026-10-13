@@ -1,6 +1,6 @@
 {
   "name": "quicktoolify-blog-generator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Automated blog generation system for QuickToolify - 211+ free online tools",
   "scripts": {
