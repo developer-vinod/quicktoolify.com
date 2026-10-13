@@ -190,7 +190,7 @@ const CATEGORY_REDIRECT_MAP: Record<string, string> = {
   'calculator-tools': 'date-time-tools',
   'developer-tools': 'developer-tools',
   'text-tools': 'text-tools',
-  'blog': 'blog',
+  // 'blog' removed — /category/blog should redirect to /blog
 };
 
 // Tools permanently removed (410 Gone)
@@ -352,6 +352,11 @@ export function middleware(request: NextRequest) {
   }
 
   // 3. Handle category redirects (e.g., /image-tools → /category/image-tools)
+  // Handle /category/blog → /blog redirect
+  if (pathname === '/category/blog') {
+    return NextResponse.redirect(new URL('/blog', request.url), { status: 301 })
+  }
+
   const categorySlug = pathname.split('/')[1];
   if (CATEGORY_REDIRECT_MAP[categorySlug]) {
     const newPath = `/category/${CATEGORY_REDIRECT_MAP[categorySlug]}`;

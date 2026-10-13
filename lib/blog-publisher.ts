@@ -181,7 +181,7 @@ export async function publishToWordPress(post: BlogPost): Promise<PublishResult>
     }
 
     // ── Create post ───────────────────────────────────────────────────────────
-    const content = `${post.content}\n\n---\n📖 [Read full article on QuickToolify Blog](${SITE}/blog/${post.slug}) | 🛠️ [Try 240+ Free Tools](${SITE}/tools)`
+    const content = `${mdToHtml(post.content)}\n\n<hr style="border:none;border-top:2px solid #4f46e5;margin:32px 0;" />\n<div style="background:#4f46e5;color:white;padding:20px;border-radius:12px;text-align:center;">\n<p style="margin:0 0 12px;font-size:1.1em;font-weight:bold;">🛠️ Try 240+ Free Tools — No Signup, No Watermark!</p>\n<a href="${SITE}/tools" style="background:white;color:#4f46e5;padding:10px 24px;border-radius:8px;font-weight:bold;text-decoration:none;">🚀 Try Free Tools</a>\n</div>\n<p style="font-size:0.85em;color:#888;text-align:center;margin-top:16px;">Source: <a href="${SITE}/blog/${post.slug}">${SITE}/blog/${post.slug}</a></p>`
     const postBody: Record<string, unknown> = {
       title: post.title,
       content,
