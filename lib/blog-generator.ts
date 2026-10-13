@@ -571,6 +571,108 @@ function calcReadingTime(content: string): string {
  *               If omitted, picks the next unpublished topic automatically.
  * @returns      { success, post } on success or { success: false, error } on failure.
  */
+// ─── Smart Topic Selection — GSC + Trending + Priority ───────────────────────
+/**
+ * Selects the BEST topic to write about based on:
+ * 1. GSC queries at position 5-30 (easiest to rank — already showing)
+ * 2. High-CPC Tier 1 topics (USA/UK audience — better AdSense revenue)
+ * 3. Topics not yet written (deduplicate)
+ * 4. Random from remaining unused topics (fallback)
+ */
+async function getSmartTopic(usedKeywords: string[]): Promise<BlogTopic> {
+  const { getNextTopic, BLOG_TOPICS } = await import('./blog-topics')
+
+  // Filter out already-used topics
+  const available = BLOG_TOPICS.filter(t => !usedKeywords.includes(t.keyword))
+  if (available.length === 0) {
+    console.log('[BlogGen] All topics used — starting over with random selection')
+    return BLOG_TOPICS[Math.floor(Math.random() * BLOG_TOPICS.length)]
+  }
+
+  // Try to get GSC query data — find queries at position 5-30 (easiest to rank)
+  try {
+    const SITE_URL = 'sc-domain:quicktoolify.com'
+    const saJson = process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT_KEY
+    if (saJson) {
+      const sa = JSON.parse(saJson) as { client_email: string; private_key: string }
+      const crypto = await import('crypto')
+      const now = Math.floor(Date.now() / 1000)
+      const payload = {
+        iss: sa.client_email,
+        scope: 'https://www.googleapis.com/auth/webmasters.readonly',
+        aud: 'https://oauth2.googleapis.com/token',
+        iat: now, exp: now + 3600,
+      }
+      const hdr = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url')
+      const bdy = Buffer.from(JSON.stringify(payload)).toString('base64url')
+      const sig = crypto.createSign('RSA-SHA256').update(`${hdr}.${bdy}`).sign(sa.private_key.replace(/\\n/g, '\n'), 'base64url')
+      const jwt = `${hdr}.${bdy}.${sig}`
+      const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }),
+      })
+      const tokenData = await tokenRes.json() as { access_token?: string }
+      if (tokenData.access_token) {
+        const endDate = new Date().toISOString().split('T')[0]
+        const startDate = new Date(Date.now() - 28 * 86400000).toISOString().split('T')[0]
+        const gscRes = await fetch(
+          `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE_URL)}/searchAnalytics/query`,
+          {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${tokenData.access_token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              startDate, endDate,
+              dimensions: ['query'],
+              rowLimit: 50,
+              orderBy: [{ fieldName: 'impressions', sortOrder: 'DESCENDING' }],
+            }),
+          }
+        )
+        const gscData = await gscRes.json() as {
+          rows?: Array<{ keys: string[]; impressions: number; position: number; clicks: number }>
+        }
+
+        if (gscData.rows && gscData.rows.length > 0) {
+          // Find queries at position 5-30 with impressions (low-hanging fruit)
+          const rankableQueries = gscData.rows.filter(r =>
+            r.position >= 5 && r.position <= 30 && r.impressions >= 2
+          )
+
+          console.log(`[BlogGen] GSC: ${gscData.rows.length} queries, ${rankableQueries.length} in position 5-30`)
+
+          // Try to match a GSC query to an available topic
+          for (const q of rankableQueries) {
+            const query = q.keys[0].toLowerCase()
+            const matchedTopic = available.find(t =>
+              query.includes(t.keyword.toLowerCase().split(' ')[0]) ||
+              t.keyword.toLowerCase().includes(query.split(' ')[0]) ||
+              t.titles.some(title => title.toLowerCase().includes(query))
+            )
+            if (matchedTopic) {
+              console.log(`[BlogGen] GSC MATCH: query="${q.keys[0]}" pos=${q.position.toFixed(1)} → topic="${matchedTopic.keyword}"`)
+              return matchedTopic
+            }
+          }
+          console.log('[BlogGen] No GSC query matched available topics — using priority selection')
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('[BlogGen] GSC topic selection failed, using priority fallback:', String(e).slice(0, 100))
+  }
+
+  // Priority order: Tier 1 high-CPC topics first, then Tier 2
+  const tier1Clusters = ['video-tools', 'image-tools', 'pdf-tools', 'seo-tools']
+  const tier1Available = available.filter(t => tier1Clusters.includes(t.cluster))
+  const pool = tier1Available.length > 0 ? tier1Available : available
+
+  // Pick random from priority pool
+  const selected = pool[Math.floor(Math.random() * pool.length)]
+  console.log(`[BlogGen] Smart selection: "${selected.keyword}" (cluster: ${selected.cluster})`)
+  return selected
+}
+
 export async function generateAndSave(
   topic?: string
 ): Promise<{ success: boolean; post?: BlogPost; error?: string }> {
@@ -581,17 +683,16 @@ export async function generateAndSave(
     if (topic) {
       const found = getTopicByKeyword(topic)
       if (!found) {
-        console.warn(`[BlogGen] Topic "${topic}" not found, using random fallback`)
-        // Graceful fallback: use random topic instead of failing
+        console.warn(`[BlogGen] Topic "${topic}" not found, using smart fallback`)
         const usedSlugs = await getAllBlogSlugs().catch(() => [] as string[])
-        selectedTopic = getNextTopic(usedSlugs)
+        selectedTopic = await getSmartTopic(usedSlugs)
       } else {
         selectedTopic = found
       }
     } else {
-      // Fetch already-published keywords from Supabase to avoid repeats
+      // Smart topic selection: GSC data → trending → random
       const usedSlugs = await getAllBlogSlugs().catch(() => [] as string[])
-      selectedTopic = getNextTopic(usedSlugs)
+      selectedTopic = await getSmartTopic(usedSlugs)
     }
 
     // 2. Pick a random title variant from the topic's titles array
