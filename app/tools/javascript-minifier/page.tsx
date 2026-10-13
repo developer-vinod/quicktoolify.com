@@ -1,7 +1,7 @@
 import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
-import JavascriptMinifierClient from '@/components/javascriptminifierclient'
+import JavascriptMinifierClient from './javascriptminifierclient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
