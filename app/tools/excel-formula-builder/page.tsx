@@ -61,7 +61,7 @@ const _breadcrumbSchema_excel_formula_builder = {
 
 export default function ExcelFormulaBuilderPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <ToolLayout activeCategorySlug="excel-tools">

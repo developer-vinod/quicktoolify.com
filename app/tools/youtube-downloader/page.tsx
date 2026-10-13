@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import Link from 'next/link';
 import YouTubeDownloaderClient from './YouTubeDownloaderClient';
 import ToolHeader from '../../../components/ToolHeader';
@@ -9,7 +9,7 @@ import GlobalAds from '@/components/GlobalAds'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
-  title: 'YouTube Video Downloader Free — Fast HD Download (1080p, 720p)',
+  title: 'YouTube Video Downloader Free â€” Fast HD Download (1080p, 720p)',
   description: 'Download YouTube videos in HD 1080p, 720p as MP4, or MP3 audio for free. Fast, secure, no signup, optimized for users in the US, UK, Canada, Australia, Germany, and France.',
   keywords: [
     'free youtube downloader',
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     'youtube downloader canada',
     'youtube downloader australia',
     'youtube downloader deutschland',
-    'téléchargeur youtube gratuit'
+    'tÃ©lÃ©chargeur youtube gratuit'
   ],
   openGraph: {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/youtube-downloader',
-    title: 'YouTube Video Downloader — Free HD Downloads (US, UK, CA, AU)',
+    title: 'YouTube Video Downloader â€” Free HD Downloads (US, UK, CA, AU)',
     description: 'Download YouTube videos in HD for free. Optimized for users in the United States, United Kingdom, Canada, Australia, Germany, and France.',
     images: [
       {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Downloader — Free HD Videos (1080p)',
+    title: 'YouTube Downloader â€” Free HD Videos (1080p)',
     description: 'Free online YouTube downloader for US, UK, CA, AU users. Download MP4 or MP3 in HD quality.',
     images: ['https://www.quicktoolify.com/api/og?title=YouTube%20Video%20Downloader%20Free&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC']
   },
@@ -136,7 +136,7 @@ const faqItems = [
 const _appSchema_youtube_downloader = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'YouTube Video Downloader Free — Fast HD Download (1080p, 720p)',
+  name: 'YouTube Video Downloader Free â€” Fast HD Download (1080p, 720p)',
   url: 'https://www.quicktoolify.com/tools/youtube-downloader',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
@@ -154,13 +154,13 @@ const _appSchema_youtube_downloader = {
 const _howToSchema_youtube_downloader = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: "How to Use YouTube Video Downloader Free — Fast HD Download (1080p, 720p) Free Online",
+  name: "How to Use YouTube Video Downloader Free â€” Fast HD Download (1080p, 720p) Free Online",
   totalTime: 'PT30S',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
   step: [
-    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the YouTube Video Downloader Free — Fast HD Download (1080p, 720p). No signup or installation required.", url: 'https://www.quicktoolify.com/tools/youtube-downloader' },
-    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the YouTube Video Downloader Free — Fast HD Download (1080p, 720p) requires.", url: 'https://www.quicktoolify.com/tools/youtube-downloader' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/youtube-downloader' }
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the YouTube Video Downloader Free â€” Fast HD Download (1080p, 720p). No signup or installation required.", url: 'https://www.quicktoolify.com/tools/youtube-downloader' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the YouTube Video Downloader Free â€” Fast HD Download (1080p, 720p) requires.", url: 'https://www.quicktoolify.com/tools/youtube-downloader' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/youtube-downloader' }
   ],
 };
 
@@ -170,7 +170,7 @@ const _breadcrumbSchema_youtube_downloader = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
     { '@type': 'ListItem', position: 2, name: "Video Tools", item: 'https://www.quicktoolify.com/category/video-tools' },
-    { '@type': 'ListItem', position: 3, name: "YouTube Video Downloader Free — Fast HD Download (1080p, 720p)", item: 'https://www.quicktoolify.com/tools/youtube-downloader' },
+    { '@type': 'ListItem', position: 3, name: "YouTube Video Downloader Free â€” Fast HD Download (1080p, 720p)", item: 'https://www.quicktoolify.com/tools/youtube-downloader' },
   ],
 };
 
@@ -212,7 +212,7 @@ export default function YoutubeDownloaderPage() {
   };
 
   return (
-    <>>
+    <>
       <GlobalAds />
       <script
         type="application/ld+json"
@@ -231,7 +231,7 @@ export default function YoutubeDownloaderPage() {
           iconBg="#fee2e2"
           iconColor="#ef4444"
           title="YouTube Video Downloader"
-          subtitle="Download HD YouTube Videos Free   –   MP4, 1080p, 720p Formats"
+          subtitle="Download HD YouTube Videos Free   â€“   MP4, 1080p, 720p Formats"
           description="Download YouTube videos online in HD quality (1080p, 720p, 480p) as MP4, WebM, or MP3. Fast, secure, and completely free. No sign-up required."
           rating={4.8}
           reviews="2.8K+ Reviews"
@@ -242,7 +242,7 @@ export default function YoutubeDownloaderPage() {
           <div className="container">
             <div className="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6 mb-8 text-center">
               <p className="text-lg text-yellow-900 mb-2">
-                🎉 Check out our new <Link href="/youtube-tools-hub" className="font-bold text-yellow-700 underline hover:text-yellow-800">YouTube Tools Hub</Link> to access all YouTube tools in one place!
+                ðŸŽ‰ Check out our new <Link href="/youtube-tools-hub" className="font-bold text-yellow-700 underline hover:text-yellow-800">YouTube Tools Hub</Link> to access all YouTube tools in one place!
               </p>
             </div>
             <h2>Free YouTube Video Downloader Online</h2>
@@ -282,17 +282,17 @@ export default function YoutubeDownloaderPage() {
 
         <section className="j2p-seo-section" aria-label="About youtube-downloader">
           <div className="j2p-seo-content">
-            <h2 id="about">YouTube Downloader — Download YouTube Videos HD Free Online</h2>
+            <h2 id="about">YouTube Downloader â€” Download YouTube Videos HD Free Online</h2>
             <p>Download YouTube videos in HD 1080p, 720p, 480p or MP3 audio. Fast, no software install, no signup required.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -303,9 +303,9 @@ export default function YoutubeDownloaderPage() {
           </div>
         </section>
 
-                {/* ═══════════════════════════════════════════════════════════════ */}
+                {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* HOW IT WORKS SECTION */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="how-it-works-section">
           <div className="container">
             <h2 className="section-title">How to Download YouTube Videos in 3 Simple Steps</h2>
@@ -313,21 +313,21 @@ export default function YoutubeDownloaderPage() {
             <div className="steps-grid">
               <div className="step-card">
                 <div className="step-number">1</div>
-                <div className="step-icon">📎</div>
+                <div className="step-icon">ðŸ“Ž</div>
                 <h3>Copy YouTube URL</h3>
                 <p>Find your favorite YouTube video and copy the URL from your browser address bar</p>
               </div>
 
               <div className="step-card">
                 <div className="step-number">2</div>
-                <div className="step-icon">📥</div>
+                <div className="step-icon">ðŸ“¥</div>
                 <h3>Paste & Download</h3>
                 <p>Paste the YouTube link into our downloader and click the Download button</p>
               </div>
 
               <div className="step-card">
                 <div className="step-number">3</div>
-                <div className="step-icon">💾</div>
+                <div className="step-icon">ðŸ’¾</div>
                 <h3>Select Quality & Format</h3>
                 <p>Choose your preferred video quality (1080p, 720p, 480p) and format (MP4, WebM, MP3)</p>
               </div>
@@ -335,46 +335,46 @@ export default function YoutubeDownloaderPage() {
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* FEATURES SECTION */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="features-section">
           <div className="container">
             <h2 className="section-title">Why Choose Our YouTube Downloader?</h2>
 
             <div className="features-grid">
               <div className="feature-card">
-                <div className="feature-icon">⚡</div>
+                <div className="feature-icon">âš¡</div>
                 <h3>Lightning Fast</h3>
                 <p>Download videos in seconds, not minutes. Optimized servers ensure fastest speeds</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">🎬</div>
+                <div className="feature-icon">ðŸŽ¬</div>
                 <h3>Multiple Formats</h3>
                 <p>MP4, WebM, 3GP, and MP3 audio. Choose the format that works best for you</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">📱</div>
+                <div className="feature-icon">ðŸ“±</div>
                 <h3>Mobile Friendly</h3>
                 <p>Works perfectly on iPhone, Android, tablets, and all modern devices</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">🔒</div>
+                <div className="feature-icon">ðŸ”’</div>
                 <h3>100% Secure</h3>
                 <p>HTTPS encrypted. We never store your videos or personal data. Completely safe</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">✨</div>
+                <div className="feature-icon">âœ¨</div>
                 <h3>No Sign-up Required</h3>
                 <p>Start downloading immediately. No registration, no ads interruptions, 100% free</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">🌍</div>
+                <div className="feature-icon">ðŸŒ</div>
                 <h3>Works Everywhere</h3>
                 <p>No app installation needed. Use directly from your web browser on any device</p>
               </div>
@@ -382,9 +382,9 @@ export default function YoutubeDownloaderPage() {
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* QUALITY COMPARISON */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="quality-section">
           <div className="container">
             <h2 className="section-title">Video Quality Comparison</h2>
@@ -399,28 +399,28 @@ export default function YoutubeDownloaderPage() {
 
               <div className="table-row">
                 <div><strong>1080p HD</strong></div>
-                <div>1920×1080</div>
+                <div>1920Ã—1080</div>
                 <div>150-400 MB</div>
                 <div>Large screens, crystal clear</div>
               </div>
 
               <div className="table-row">
                 <div><strong>720p HD</strong></div>
-                <div>1280×720</div>
+                <div>1280Ã—720</div>
                 <div>80-200 MB</div>
                 <div>Most popular, good quality</div>
               </div>
 
               <div className="table-row">
                 <div><strong>480p</strong></div>
-                <div>854×480</div>
+                <div>854Ã—480</div>
                 <div>40-100 MB</div>
                 <div>Mobile devices, quick download</div>
               </div>
 
               <div className="table-row">
                 <div><strong>360p</strong></div>
-                <div>640×360</div>
+                <div>640Ã—360</div>
                 <div>20-50 MB</div>
                 <div>Slow internet, smallest size</div>
               </div>
@@ -435,9 +435,9 @@ export default function YoutubeDownloaderPage() {
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* FAQ SECTION */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="faq-section">
           <div className="container">
             <h2 className="section-title">Frequently Asked Questions</h2>
@@ -445,14 +445,14 @@ export default function YoutubeDownloaderPage() {
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* RELATED TOOLS */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <RelatedTools title="Related Tools" tools={relatedTools} />
 
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* SEO CONTENT SECTION */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="seo-content-section">
           <div className="container">
             <h2>About YouTube Video Downloader</h2>

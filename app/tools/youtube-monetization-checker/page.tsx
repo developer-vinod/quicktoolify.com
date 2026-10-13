@@ -1,4 +1,4 @@
-
+﻿
 import { Metadata } from 'next';
 import Link from 'next/link';
 import YouTubeMonetizationCheckerClient from './YouTubeMonetizationCheckerClient';
@@ -10,7 +10,7 @@ import GlobalAds from '@/components/GlobalAds'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
 
 export const metadata: Metadata = {
-  title: 'YouTube Monetization Checker — Verify YouTube Video Monetization (Free)',
+  title: 'YouTube Monetization Checker â€” Verify YouTube Video Monetization (Free)',
   description: 'Check if YouTube videos or channels are monetized. Free tool optimized for users in the US, UK, Canada, Australia, Germany, and France to verify advertiser-friendly guidelines.',
   keywords: [
     'youtube monetization checker',
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     'youtube monetization checker usa',
     'youtube monetization checker uk',
     'youtube monetization checker canada',
-    'youtube monetization prüfer deutsch',
-    'vérificateur monétisation youtube'
+    'youtube monetization prÃ¼fer deutsch',
+    'vÃ©rificateur monÃ©tisation youtube'
   ],
   openGraph: {
     type: 'website',
     url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker',
-    title: 'YouTube Monetization Checker — Free for US, UK, CA, AU, DE, FR',
+    title: 'YouTube Monetization Checker â€” Free for US, UK, CA, AU, DE, FR',
     description: 'Check YouTube video and channel monetization status for free. Optimized for tier-one countries: United States, United Kingdom, Canada, Australia, Germany, France.',
     images: [
       {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'YouTube Monetization Checker — Free Tool',
+    title: 'YouTube Monetization Checker â€” Free Tool',
     description: 'Check if YouTube videos are monetized for free. Optimized for users in tier-one countries.',
     images: ['https://www.quicktoolify.com/api/og?title=YouTube%20Monetization%20Checker&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F']
   },
@@ -118,7 +118,7 @@ const faqItems = [
 const _appSchema_youtube_monetization_checker = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'YouTube Monetization Checker — Verify YouTube Video Monetization (Free)',
+  name: 'YouTube Monetization Checker â€” Verify YouTube Video Monetization (Free)',
   url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
@@ -136,13 +136,13 @@ const _appSchema_youtube_monetization_checker = {
 const _howToSchema_youtube_monetization_checker = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: "How to Use YouTube Monetization Checker — Verify YouTube Video Monetization (Free) Free Online",
+  name: "How to Use YouTube Monetization Checker â€” Verify YouTube Video Monetization (Free) Free Online",
   totalTime: 'PT30S',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
   step: [
-    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the YouTube Monetization Checker — Verify YouTube Video Monetization (Free). No signup or installation required.", url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' },
-    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the YouTube Monetization Checker — Verify YouTube Video Monetization (Free) requires.", url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' }
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the YouTube Monetization Checker â€” Verify YouTube Video Monetization (Free). No signup or installation required.", url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the YouTube Monetization Checker â€” Verify YouTube Video Monetization (Free) requires.", url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' }
   ],
 };
 
@@ -152,7 +152,7 @@ const _breadcrumbSchema_youtube_monetization_checker = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
     { '@type': 'ListItem', position: 2, name: "Online Tools", item: 'https://www.quicktoolify.com/category/youtube-tools' },
-    { '@type': 'ListItem', position: 3, name: "YouTube Monetization Checker — Verify YouTube Video Monetization (Free)", item: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' },
+    { '@type': 'ListItem', position: 3, name: "YouTube Monetization Checker â€” Verify YouTube Video Monetization (Free)", item: 'https://www.quicktoolify.com/tools/youtube-monetization-checker' },
   ],
 };
 
@@ -193,7 +193,7 @@ export default function YouTubeMonetizationCheckerPage() {
   };
 
   return (
-    <>>
+    <>
       <GlobalAds />
       <script
         type="application/ld+json"
@@ -223,7 +223,7 @@ export default function YouTubeMonetizationCheckerPage() {
           <div className="container">
             <div className="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6 mb-8 text-center">
               <p className="text-lg text-yellow-900 mb-2">
-                🎉 Check out our new <Link href="/youtube-tools-hub" className="font-bold text-yellow-700 underline hover:text-yellow-800">YouTube Tools Hub</Link> to access all YouTube tools in one place!
+                ðŸŽ‰ Check out our new <Link href="/youtube-tools-hub" className="font-bold text-yellow-700 underline hover:text-yellow-800">YouTube Tools Hub</Link> to access all YouTube tools in one place!
               </p>
             </div>
             <h2>Free YouTube Monetization Checker Online</h2>
@@ -263,17 +263,17 @@ export default function YouTubeMonetizationCheckerPage() {
 
         <section className="j2p-seo-section" aria-label="About youtube-monetization-checker">
           <div className="j2p-seo-content">
-            <h2 id="about">YouTube Monetization Checker — Check If Channel is Monetized Free</h2>
+            <h2 id="about">YouTube Monetization Checker â€” Check If Channel is Monetized Free</h2>
             <p>Check if any YouTube channel is monetized. View subscriber count, view count and monetization eligibility status instantly.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -284,9 +284,9 @@ export default function YouTubeMonetizationCheckerPage() {
           </div>
         </section>
 
-                {/* ═══════════════════════════════════════════════════════════════ */}
+                {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* HOW IT WORKS SECTION */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="how-it-works-section">
           <div className="container">
             <h2 className="section-title">How to Check YouTube Monetization in 3 Steps</h2>
@@ -294,21 +294,21 @@ export default function YouTubeMonetizationCheckerPage() {
             <div className="steps-grid">
               <div className="step-card">
                 <div className="step-number">1</div>
-                <div className="step-icon">📎</div>
+                <div className="step-icon">ðŸ“Ž</div>
                 <h3>Copy YouTube URL</h3>
                 <p>Copy the URL of the YouTube video or channel you want to check</p>
               </div>
 
               <div className="step-card">
                 <div className="step-number">2</div>
-                <div className="step-icon">🔍</div>
+                <div className="step-icon">ðŸ”</div>
                 <h3>Paste & Check</h3>
                 <p>Paste the YouTube link into our checker and click Check Status</p>
               </div>
 
               <div className="step-card">
                 <div className="step-number">3</div>
-                <div className="step-icon">📊</div>
+                <div className="step-icon">ðŸ“Š</div>
                 <h3>View Results</h3>
                 <p>Get instant results about monetization status and details</p>
               </div>
@@ -316,46 +316,46 @@ export default function YouTubeMonetizationCheckerPage() {
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* FEATURES SECTION */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="features-section">
           <div className="container">
             <h2 className="section-title">Why Use Our Monetization Checker?</h2>
 
             <div className="features-grid">
               <div className="feature-card">
-                <div className="feature-icon">⚡</div>
+                <div className="feature-icon">âš¡</div>
                 <h3>Instant Results</h3>
                 <p>Get monetization status in seconds, no waiting required</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">📺</div>
+                <div className="feature-icon">ðŸ“º</div>
                 <h3>Video & Channel</h3>
                 <p>Check both individual videos and entire YouTube channels</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">📱</div>
+                <div className="feature-icon">ðŸ“±</div>
                 <h3>Mobile Friendly</h3>
                 <p>Works perfectly on iPhone, Android, tablets, and all devices</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">🔒</div>
+                <div className="feature-icon">ðŸ”’</div>
                 <h3>100% Secure</h3>
                 <p>HTTPS encrypted. We never store your personal data</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">✨</div>
+                <div className="feature-icon">âœ¨</div>
                 <h3>No Sign-up Required</h3>
                 <p>Start checking immediately. No registration needed, 100% free</p>
               </div>
 
               <div className="feature-card">
-                <div className="feature-icon">🌍</div>
+                <div className="feature-icon">ðŸŒ</div>
                 <h3>Works Everywhere</h3>
                 <p>No app installation needed. Use directly from your browser</p>
               </div>
@@ -363,9 +363,9 @@ export default function YouTubeMonetizationCheckerPage() {
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* FAQ SECTION */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section className="faq-section">
           <div className="container">
             <h2 className="section-title">Frequently Asked Questions</h2>
@@ -373,9 +373,9 @@ export default function YouTubeMonetizationCheckerPage() {
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         {/* RELATED TOOLS */}
-        {/* ═══════════════════════════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <RelatedTools title="Related Tools" tools={relatedTools} />
 
         <style>{`

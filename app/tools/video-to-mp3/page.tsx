@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import VideoToMp3Client from './VideoToMp3Client'
@@ -15,18 +15,18 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/video-to-mp3`
 
 export const metadata: Metadata = {
-  title: 'Video to MP3 Converter — Extract Audio from Video Online Free | QuickToolify',
+  title: 'Video to MP3 Converter â€” Extract Audio from Video Online Free | QuickToolify',
   description:
     'Extract MP3 audio from MP4, MOV or WEBM videos online free. High quality MP3 output, no signup, no upload required. Convert video to MP3 in your browser in seconds.',
   openGraph: {
-    title: 'Video to MP3 Converter — Extract Audio from Video Online Free',
+    title: 'Video to MP3 Converter â€” Extract Audio from Video Online Free',
     description: 'Convert MP4 to MP3, MOV to MP3 or WEBM to MP3 quickly in your browser. No uploads, private and fast.',
     url: TOOL,
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
     images: [
-      { url: 'https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter%20%C3%A2%E2%82%AC%E2%80%9D%20Extract%20Audio%20from%20Video%20Online%20Free&category=Audio+Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Video to MP3 Converter — Extract Audio from Video Online Free � Free Online Tool at QuickToolify' },
+      { url: 'https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter%20%C3%A2%E2%82%AC%E2%80%9D%20Extract%20Audio%20from%20Video%20Online%20Free&category=Audio+Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Video to MP3 Converter â€” Extract Audio from Video Online Free ï¿½ Free Online Tool at QuickToolify' },
     ],
   },
   alternates: { canonical: TOOL },
@@ -48,25 +48,25 @@ const _faqSchema_video_to_mp3 = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: "What is the Video to MP3 Converter — Extract Audio from Video Online Free?", acceptedAnswer: { '@type': 'Answer', text: "The Video to MP3 Converter — Extract Audio from Video Online Free is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
-    { '@type': 'Question', name: "Is the Video to MP3 Converter — Extract Audio from Video Online Free free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Video to MP3 Converter — Extract Audio from Video Online Free is free for everyone." } },
-    { '@type': 'Question', name: "Do I need to create an account to use the Video to MP3 Converter — Extract Audio from Video Online Free?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
-    { '@type': 'Question', name: "Is my data safe when using the Video to MP3 Converter — Extract Audio from Video Online Free?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
-    { '@type': 'Question', name: "Can I use the Video to MP3 Converter — Extract Audio from Video Online Free on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Video to MP3 Converter — Extract Audio from Video Online Free is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
-    { '@type': 'Question', name: "Does the Video to MP3 Converter — Extract Audio from Video Online Free add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Video to MP3 Converter — Extract Audio from Video Online Free is completely watermark-free. Your results are clean and professional." } }
+    { '@type': 'Question', name: "What is the Video to MP3 Converter â€” Extract Audio from Video Online Free?", acceptedAnswer: { '@type': 'Answer', text: "The Video to MP3 Converter â€” Extract Audio from Video Online Free is a free online tool at QuickToolify. Use it instantly â€” no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "Is the Video to MP3 Converter â€” Extract Audio from Video Online Free free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Video to MP3 Converter â€” Extract Audio from Video Online Free is free for everyone." } },
+    { '@type': 'Question', name: "Do I need to create an account to use the Video to MP3 Converter â€” Extract Audio from Video Online Free?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
+    { '@type': 'Question', name: "Is my data safe when using the Video to MP3 Converter â€” Extract Audio from Video Online Free?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers â€” 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the Video to MP3 Converter â€” Extract Audio from Video Online Free on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Video to MP3 Converter â€” Extract Audio from Video Online Free is fully responsive and works on all devices â€” iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Does the Video to MP3 Converter â€” Extract Audio from Video Online Free add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Video to MP3 Converter â€” Extract Audio from Video Online Free is completely watermark-free. Your results are clean and professional." } }
   ],
 };
 
 const _howToSchema_video_to_mp3 = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: "How to Use Video to MP3 Converter — Extract Audio from Video Online Free Free Online",
+  name: "How to Use Video to MP3 Converter â€” Extract Audio from Video Online Free Free Online",
   totalTime: 'PT30S',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
   step: [
-    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Video to MP3 Converter — Extract Audio from Video Online Free. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/video-to-mp3' },
-    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Video to MP3 Converter — Extract Audio from Video Online Free requires.", url: 'https://www.quicktoolify.com/tools/video-to-mp3' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/video-to-mp3' }
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Video to MP3 Converter â€” Extract Audio from Video Online Free. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/video-to-mp3' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Video to MP3 Converter â€” Extract Audio from Video Online Free requires.", url: 'https://www.quicktoolify.com/tools/video-to-mp3' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/video-to-mp3' }
   ],
 };
 
@@ -76,20 +76,20 @@ const _breadcrumbSchema_video_to_mp3 = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.quicktoolify.com' },
     { '@type': 'ListItem', position: 2, name: "Audio Tools", item: 'https://www.quicktoolify.com/category/audio-tools' },
-    { '@type': 'ListItem', position: 3, name: "Video to MP3 Converter — Extract Audio from Video Online Free", item: 'https://www.quicktoolify.com/tools/video-to-mp3' },
+    { '@type': 'ListItem', position: 3, name: "Video to MP3 Converter â€” Extract Audio from Video Online Free", item: 'https://www.quicktoolify.com/tools/video-to-mp3' },
   ],
 };
 
 export default function VideoToMp3Page() {
   return (
-    <>>
+    <>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
 
       <ToolLayout activeCategorySlug="audio-tools">
         <ToolHeader
           title="Video to MP3 Converter"
-          subtitle="Extract MP3 audio from MP4, MOV or WEBM files — Free & Private"
+          subtitle="Extract MP3 audio from MP4, MOV or WEBM files â€” Free & Private"
           description="Extract high-quality MP3 audio from your video files directly in the browser. No uploads, no signup, unlimited conversions."
           rating={4.8}
           reviews="5K+ Reviews"
@@ -118,17 +118,17 @@ export default function VideoToMp3Page() {
 
         <section className="j2p-seo-section" aria-label="About video-to-mp3">
           <div className="j2p-seo-content">
-            <h2 id="about">Video to MP3 Converter — Extract Audio from Video Free Online</h2>
-            <p>Extract and convert audio from any video file to MP3, WAV or AAC. Browser-based — no upload to server. Fast and free.</p>
+            <h2 id="about">Video to MP3 Converter â€” Extract Audio from Video Free Online</h2>
+            <p>Extract and convert audio from any video file to MP3, WAV or AAC. Browser-based â€” no upload to server. Fast and free.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -143,11 +143,11 @@ export default function VideoToMp3Page() {
 
         <HowItWorks
           title="How to Extract MP3 from Video"
-          subtitle="3 simple steps — upload, extract, download"
+          subtitle="3 simple steps â€” upload, extract, download"
           steps={[
             { number: '1', title: 'Upload Video', description: 'Choose an MP4, MOV or WEBM file from your device.' },
             { number: '2', title: 'Extract Audio', description: 'Our browser-based converter extracts a high-quality MP3.' },
-            { number: '3', title: 'Download MP3', description: 'Save the MP3 file and use it anywhere — podcasts, music, lectures.' },
+            { number: '3', title: 'Download MP3', description: 'Save the MP3 file and use it anywhere â€” podcasts, music, lectures.' },
           ]}
         />
 

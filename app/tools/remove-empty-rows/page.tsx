@@ -59,7 +59,7 @@ const _breadcrumbSchema_remove_empty_rows = {
 
 export default function RemoveEmptyRowsPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <ToolLayout activeCategorySlug="excel-tools">

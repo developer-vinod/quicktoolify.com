@@ -71,7 +71,7 @@ const _howToSchema_remove_duplicates = {
 
 export default function RemoveDuplicatesPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">

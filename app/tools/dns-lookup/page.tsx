@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import DnsLookupClient from './DnsLookupClient';
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
 const faqs = [
   { question: 'What is DNS?', answer: 'DNS (Domain Name System) translates domain names (google.com) into IP addresses. It\'s like the phonebook of the internet.' },
   { question: 'What are DNS records?', answer: 'DNS records are data files that contain routing information for domains. Common types: A (IP address), MX (mail), CNAME (alias), TXT (text), NS (nameserver).' },
-  { question: 'What is an A record?', answer: 'An A record maps a domain name to its IPv4 address. For example: google.com → 142.251.41.14' },
+  { question: 'What is an A record?', answer: 'An A record maps a domain name to its IPv4 address. For example: google.com â†’ 142.251.41.14' },
   { question: 'What is an MX record?', answer: 'MX (Mail Exchange) records specify email servers for a domain. Multiple MX records can set priority levels.' },
-  { question: 'What is a CNAME?', answer: 'CNAME (Canonical Name) creates an alias for another domain. For example: www.example.com → example.com' },
+  { question: 'What is a CNAME?', answer: 'CNAME (Canonical Name) creates an alias for another domain. For example: www.example.com â†’ example.com' },
   { question: 'Why would I check DNS records?', answer: 'Debug email delivery issues, verify domain configuration, check hosting provider, diagnose connectivity problems, or verify domain ownership.' },
   { question: 'Is this tool free?', answer: 'Yes, 100% free. No signup, unlimited lookups, instant results.' },
   { question: 'How fast are results?', answer: 'DNS lookups are typically instant, usually within 1 second.' },
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check your public IP address.', icon: '🌐', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'SSL Certificate Info', slug: 'ssl-certificate-info', description: 'View SSL certificate details.', icon: '🔒', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'HTTP Status Checker', slug: 'http-status-checker', description: 'Check HTTP status codes.', icon: '📊', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Traceroute Tool', slug: 'traceroute-tool', description: 'Trace network path.', icon: '🛣️', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'Port Scanner', slug: 'port-scanner', description: 'Scan open ports.', icon: '🔍', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Whois Lookup', slug: 'ip-whois-lookup', description: 'Find domain ownership.', icon: '📋', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check your public IP address.', icon: 'ðŸŒ', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'SSL Certificate Info', slug: 'ssl-certificate-info', description: 'View SSL certificate details.', icon: 'ðŸ”’', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'HTTP Status Checker', slug: 'http-status-checker', description: 'Check HTTP status codes.', icon: 'ðŸ“Š', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Traceroute Tool', slug: 'traceroute-tool', description: 'Trace network path.', icon: 'ðŸ›£ï¸', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Port Scanner', slug: 'port-scanner', description: 'Scan open ports.', icon: 'ðŸ”', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Whois Lookup', slug: 'ip-whois-lookup', description: 'Find domain ownership.', icon: 'ðŸ“‹', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_dns_lookup = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the DNS Lookup Tool. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/dns-lookup' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the DNS Lookup Tool requires.", url: 'https://www.quicktoolify.com/tools/dns-lookup' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/dns-lookup' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/dns-lookup' }
   ],
 };
 
 export default function DnsLookupPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function DnsLookupPage() {
           iconBg="#dbeafe"
           iconColor="#3b82f6"
           title="DNS Lookup Tool"
-          subtitle="Check DNS Records (A, MX, CNAME, TXT, NS)   –   Free"
+          subtitle="Check DNS Records (A, MX, CNAME, TXT, NS)   â€“   Free"
           description="Instantly look up DNS records for any domain. Check A, MX, CNAME, TXT, NS records. Free DNS record checker, no signup needed."
           rating={4.8}
           reviews="8.2K+ Reviews"
@@ -137,17 +137,17 @@ export default function DnsLookupPage() {
 
         <section className="j2p-seo-section" aria-label="About dns-lookup">
           <div className="j2p-seo-content">
-            <h2 id="about">DNS Lookup — Check DNS Records for Any Domain Free Online</h2>
-            <p>Check DNS records for any domain — A, AAAA, MX, CNAME, TXT, NS and SOA records. Real-time query results.</p>
+            <h2 id="about">DNS Lookup â€” Check DNS Records for Any Domain Free Online</h2>
+            <p>Check DNS records for any domain â€” A, AAAA, MX, CNAME, TXT, NS and SOA records. Real-time query results.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

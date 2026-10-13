@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import VolumeBoosterClient from './VolumeBoosterClient';
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Audio Trimmer', slug: 'audio-trimmer', description: 'Trim audio clips.', icon: '✂️', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Audio Converter', slug: 'audio-converter', description: 'Convert audio formats.', icon: '🎵', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Cut MP3 segments.', icon: '🔪', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Noise Remover', slug: 'noise-remover', description: 'Remove background noise.', icon: '🔇', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'Audio Normalizer', slug: 'audio-normalizer', description: 'Normalize audio levels.', icon: '📊', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from video.', icon: '📥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Audio Trimmer', slug: 'audio-trimmer', description: 'Trim audio clips.', icon: 'âœ‚ï¸', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Audio Converter', slug: 'audio-converter', description: 'Convert audio formats.', icon: 'ðŸŽµ', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Cut MP3 segments.', icon: 'ðŸ”ª', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Noise Remover', slug: 'noise-remover', description: 'Remove background noise.', icon: 'ðŸ”‡', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Audio Normalizer', slug: 'audio-normalizer', description: 'Normalize audio levels.', icon: 'ðŸ“Š', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from video.', icon: 'ðŸ“¥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_volume_booster = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Volume Booster. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/volume-booster' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Volume Booster requires.", url: 'https://www.quicktoolify.com/tools/volume-booster' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/volume-booster' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/volume-booster' }
   ],
 };
 
 export default function VolumeBoosterPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function VolumeBoosterPage() {
           iconBg="#fce7f3"
           iconColor="#ec4899"
           title="Volume Booster"
-          subtitle="Increase Audio Volume Up to 200%   –   Free"
+          subtitle="Increase Audio Volume Up to 200%   â€“   Free"
           description="Boost audio volume instantly. Make quiet audio louder. 50-200% amplification. No quality loss, works with all formats."
           rating={4.5}
           reviews="1.8K+ Reviews"
@@ -137,17 +137,17 @@ export default function VolumeBoosterPage() {
 
         <section className="j2p-seo-section" aria-label="About volume-booster">
           <div className="j2p-seo-content">
-            <h2 id="about">Volume Booster — Increase Audio Volume Free Online</h2>
+            <h2 id="about">Volume Booster â€” Increase Audio Volume Free Online</h2>
             <p>Boost the volume of any audio file by up to 300% without quality loss. Fix quiet recordings, normalize audio levels easily.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

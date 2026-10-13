@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import Mp4ToGifClient from './Mp4ToGifClient'
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=MP4%20to%20GIF%20Converter&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC', width: 1200, height: 630, alt: 'MP4 to GIF Converter — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=MP4%20to%20GIF%20Converter&category=Video%20Tools&color=%23ef4444&emoji=%F0%9F%8E%AC', width: 1200, height: 630, alt: 'MP4 to GIF Converter â€” Free Online Tool at QuickToolify' }],
   },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true },
@@ -46,11 +46,11 @@ const _faqSchema_mp4_to_gif = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: "What is the MP4 to GIF Converter?", acceptedAnswer: { '@type': 'Answer', text: "The MP4 to GIF Converter is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "What is the MP4 to GIF Converter?", acceptedAnswer: { '@type': 'Answer', text: "The MP4 to GIF Converter is a free online tool at QuickToolify. Use it instantly â€” no signup, no watermark, no limits. Works in your browser on any device." } },
     { '@type': 'Question', name: "Is the MP4 to GIF Converter free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The MP4 to GIF Converter is free for everyone." } },
     { '@type': 'Question', name: "Do I need to create an account to use the MP4 to GIF Converter?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
-    { '@type': 'Question', name: "Is my data safe when using the MP4 to GIF Converter?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
-    { '@type': 'Question', name: "Can I use the MP4 to GIF Converter on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The MP4 to GIF Converter is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Is my data safe when using the MP4 to GIF Converter?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers â€” 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the MP4 to GIF Converter on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The MP4 to GIF Converter is fully responsive and works on all devices â€” iPhone, Android, tablet, laptop, and desktop." } },
     { '@type': 'Question', name: "Does the MP4 to GIF Converter add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the MP4 to GIF Converter is completely watermark-free. Your results are clean and professional." } }
   ],
 };
@@ -64,7 +64,7 @@ const _howToSchema_mp4_to_gif = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the MP4 to GIF Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/mp4-to-gif' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the MP4 to GIF Converter requires.", url: 'https://www.quicktoolify.com/tools/mp4-to-gif' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/mp4-to-gif' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/mp4-to-gif' }
   ],
 };
 
@@ -80,14 +80,14 @@ const _breadcrumbSchema_mp4_to_gif = {
 
 export default function Mp4ToGifPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
 
       <ToolLayout activeCategorySlug="video-tools">
         <ToolHeader
           title="MP4 to GIF Converter"
-          subtitle="Convert Videos to Animated GIF   –   Free & Instant"
+          subtitle="Convert Videos to Animated GIF   â€“   Free & Instant"
           description="Turn any video (MP4, WEBM, MOV) into a high-quality animated GIF. Perfect for social media, messaging, and web sharing."
           rating={4.8}
           reviews="2.1K+ Reviews"
@@ -103,7 +103,7 @@ export default function Mp4ToGifPage() {
         <Mp4ToGifClient />
 
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">MP4</span><span className="j2p-stat-lbl">→ GIF</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">MP4</span><span className="j2p-stat-lbl">â†’ GIF</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Custom</span><span className="j2p-stat-lbl">FPS</span></div>
           <div className="j2p-stat-div" />
@@ -116,17 +116,17 @@ export default function Mp4ToGifPage() {
 
         <section className="j2p-seo-section" aria-label="About mp4-to-gif">
           <div className="j2p-seo-content">
-            <h2 id="about">MP4 to GIF Converter — Convert Video to GIF Free Online</h2>
+            <h2 id="about">MP4 to GIF Converter â€” Convert Video to GIF Free Online</h2>
             <p>Convert MP4 and video files to animated GIF. Set frame rate, size and loop settings. Create GIFs for social media, presentations and memes.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -145,7 +145,7 @@ export default function Mp4ToGifPage() {
           steps={[
             { number: '1', title: 'Upload Video', description: 'Choose an MP4, WEBM or MOV file from your device.' },
             { number: '2', title: 'Adjust GIF Settings', description: 'Set frame rate and quality for your animated GIF.' },
-            { number: '3', title: 'Download GIF', description: 'Your GIF is ready instantly   –   share on social media or web.' },
+            { number: '3', title: 'Download GIF', description: 'Your GIF is ready instantly   â€“   share on social media or web.' },
           ]}
         />
 

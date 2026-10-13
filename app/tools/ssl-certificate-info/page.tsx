@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import SSLCertificateInfoClient from './SSLCertificateInfoClient';
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'DNS Lookup', slug: 'dns-lookup', description: 'Check DNS records.', icon: '🌐', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'HTTP Status Checker', slug: 'http-status-checker', description: 'Check HTTP status.', icon: '📊', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check your IP.', icon: '📍', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Website Downtime Detector', slug: 'website-downtime-detector', description: 'Monitor uptime.', icon: '⏰', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'Whois Lookup', slug: 'ip-whois-lookup', description: 'Find domain owner.', icon: '📋', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Port Scanner', slug: 'port-scanner', description: 'Scan open ports.', icon: '🔍', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'DNS Lookup', slug: 'dns-lookup', description: 'Check DNS records.', icon: 'ðŸŒ', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'HTTP Status Checker', slug: 'http-status-checker', description: 'Check HTTP status.', icon: 'ðŸ“Š', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check your IP.', icon: 'ðŸ“', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Website Downtime Detector', slug: 'website-downtime-detector', description: 'Monitor uptime.', icon: 'â°', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Whois Lookup', slug: 'ip-whois-lookup', description: 'Find domain owner.', icon: 'ðŸ“‹', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Port Scanner', slug: 'port-scanner', description: 'Scan open ports.', icon: 'ðŸ”', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_ssl_certificate_info = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the SSL Certificate Info. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/ssl-certificate-info' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the SSL Certificate Info requires.", url: 'https://www.quicktoolify.com/tools/ssl-certificate-info' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/ssl-certificate-info' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/ssl-certificate-info' }
   ],
 };
 
 export default function SSLCertificateInfoPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function SSLCertificateInfoPage() {
           iconBg="#dbeafe"
           iconColor="#3b82f6"
           title="SSL Certificate Info"
-          subtitle="Check SSL Certificate Details   –   Free"
+          subtitle="Check SSL Certificate Details   â€“   Free"
           description="View SSL certificate details, expiry date, issuer, encryption for any domain. Free certificate checker, no signup needed."
           rating={4.7}
           reviews="3.4K+ Reviews"
@@ -137,17 +137,17 @@ export default function SSLCertificateInfoPage() {
 
         <section className="j2p-seo-section" aria-label="About ssl-certificate-info">
           <div className="j2p-seo-content">
-            <h2 id="about">Ssl Certificate Info — Free Online Tool</h2>
+            <h2 id="about">Ssl Certificate Info â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import TimezoneConverterClient from './TimezoneConverterClient';
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { question: 'What is UTC?', answer: 'UTC (Coordinated Universal Time) is the global reference timezone. All other timezones are offsets from UTC (±1 to ±14 hours).' },
+  { question: 'What is UTC?', answer: 'UTC (Coordinated Universal Time) is the global reference timezone. All other timezones are offsets from UTC (Â±1 to Â±14 hours).' },
   { question: 'What is GMT?', answer: 'GMT (Greenwich Mean Time) and UTC are almost identical. GMT doesn\'t adjust for daylight saving time.' },
   { question: 'What is DST?', answer: 'DST (Daylight Saving Time) adjusts clocks forward/backward by 1 hour in spring/fall. Not all regions observe DST.' },
   { question: 'How many timezones are there?', answer: 'There are 24 main timezones, but 38+ are in use accounting for half-hour and quarter-hour offsets.' },
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Date Calculator', slug: 'date-calculator', description: 'Calculate days between dates.', icon: '📅', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Timestamp Converter', slug: 'timestamp-converter', description: 'Convert Unix timestamps.', icon: '⏱️', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'Age Calculator', slug: 'age-calculator-online', description: 'Calculate your exact age.', icon: '👤', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check IP and timezone.', icon: '🌐', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'Unit Converter', slug: 'unit-converter', description: 'Convert various units.', icon: '📏', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Currency Converter', slug: 'currency-converter', description: 'Live exchange rates.', icon: '💱', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Date Calculator', slug: 'date-calculator', description: 'Calculate days between dates.', icon: 'ðŸ“…', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Timestamp Converter', slug: 'timestamp-converter', description: 'Convert Unix timestamps.', icon: 'â±ï¸', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Age Calculator', slug: 'age-calculator-online', description: 'Calculate your exact age.', icon: 'ðŸ‘¤', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'What is My IP', slug: 'what-is-my-ip', description: 'Check IP and timezone.', icon: 'ðŸŒ', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Unit Converter', slug: 'unit-converter', description: 'Convert various units.', icon: 'ðŸ“', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Currency Converter', slug: 'currency-converter', description: 'Live exchange rates.', icon: 'ðŸ’±', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_timezone_converter = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Timezone Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/timezone-converter' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Timezone Converter requires.", url: 'https://www.quicktoolify.com/tools/timezone-converter' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/timezone-converter' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/timezone-converter' }
   ],
 };
 
 export default function TimezoneConverterPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function TimezoneConverterPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="Timezone Converter"
-          subtitle="Convert Time Between Timezones   –   Free World Clock"
+          subtitle="Convert Time Between Timezones   â€“   Free World Clock"
           description="Convert time between timezones worldwide. Check time in multiple cities, schedule meetings across zones. Free, no signup needed."
           rating={4.7}
           reviews="5.6K+ Reviews"
@@ -137,17 +137,17 @@ export default function TimezoneConverterPage() {
 
         <section className="j2p-seo-section" aria-label="About timezone-converter">
           <div className="j2p-seo-content">
-            <h2 id="about">Timezone Converter — Convert Time Between Time Zones Free Online</h2>
+            <h2 id="about">Timezone Converter â€” Convert Time Between Time Zones Free Online</h2>
             <p>Convert time between any two time zones worldwide. DST auto-adjusted. Perfect for scheduling international meetings and travel.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

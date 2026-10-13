@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import CodeGeneratorClient from './CodeGeneratorClient';
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=AI%20Code%20Generator&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F', width: 1200, height: 630, alt: 'AI Code Generator — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=AI%20Code%20Generator&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F', width: 1200, height: 630, alt: 'AI Code Generator â€” Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -53,11 +53,11 @@ const _faqSchema_code_generator = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: "What is the AI Code Generator?", acceptedAnswer: { '@type': 'Answer', text: "The AI Code Generator is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "What is the AI Code Generator?", acceptedAnswer: { '@type': 'Answer', text: "The AI Code Generator is a free online tool at QuickToolify. Use it instantly â€” no signup, no watermark, no limits. Works in your browser on any device." } },
     { '@type': 'Question', name: "Is the AI Code Generator free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The AI Code Generator is free for everyone." } },
     { '@type': 'Question', name: "Do I need to create an account to use the AI Code Generator?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
-    { '@type': 'Question', name: "Is my data safe when using the AI Code Generator?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
-    { '@type': 'Question', name: "Can I use the AI Code Generator on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The AI Code Generator is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Is my data safe when using the AI Code Generator?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers â€” 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the AI Code Generator on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The AI Code Generator is fully responsive and works on all devices â€” iPhone, Android, tablet, laptop, and desktop." } },
     { '@type': 'Question', name: "Does the AI Code Generator add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the AI Code Generator is completely watermark-free. Your results are clean and professional." } }
   ],
 };
@@ -71,7 +71,7 @@ const _howToSchema_code_generator = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the AI Code Generator. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/code-generator' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the AI Code Generator requires.", url: 'https://www.quicktoolify.com/tools/code-generator' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/code-generator' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/code-generator' }
   ],
 };
 
@@ -87,7 +87,7 @@ const _breadcrumbSchema_code_generator = {
 
 export default function CodeGeneratorPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       <script type='application/ld+json' dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
 
@@ -116,7 +116,7 @@ export default function CodeGeneratorPage() {
           <div className='j2p-stat-div' />
           <div className='j2p-stat'><span className='j2p-stat-num'>3 AI Models</span><span className='j2p-stat-lbl'>Qwen, Kiro, Gemini</span></div>
           <div className='j2p-stat-div' />
-          <div className='j2p-stat'><span className='j2p-stat-num'>100%</span><span className='j2p-stat-lbl'>Free · No Limits</span></div>
+          <div className='j2p-stat'><span className='j2p-stat-num'>100%</span><span className='j2p-stat-lbl'>Free Â· No Limits</span></div>
         </div>
 
         <SimpleAdSlots position='between' />
@@ -153,7 +153,7 @@ export default function CodeGeneratorPage() {
           title='Related Developer Tools'
           tools={[
             { name: 'JSON Formatter', slug: 'json-formatter', description: 'Format and validate JSON instantly.', icon: '{}', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-            { name: 'JWT Decoder', slug: 'jwt-decoder', description: 'Decode JWT tokens instantly.', icon: '🔑', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+            { name: 'JWT Decoder', slug: 'jwt-decoder', description: 'Decode JWT tokens instantly.', icon: 'ðŸ”‘', iconBg: '#ede9fe', iconColor: '#7c3aed' },
           ]}
         />
 

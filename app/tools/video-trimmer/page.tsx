@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import VideoTrimmerClient from './VideoTrimmerClient';
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Video Compressor', slug: 'video-compressor', description: 'Reduce video file size.', icon: '📦', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Video to GIF', slug: 'video-to-gif', description: 'Convert videos to GIFs.', icon: '🎬', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'Add Watermark', slug: 'add-watermark-video', description: 'Add logos to videos.', icon: '🏷️', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Video Watermark Remover', slug: 'video-watermark-remover', description: 'Remove watermarks.', icon: '🎞️', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'YouTube Downloader', slug: 'youtube-downloader', description: 'Download videos.', icon: '📥', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert formats.', icon: '🎥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Video Compressor', slug: 'video-compressor', description: 'Reduce video file size.', icon: 'ðŸ“¦', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Video to GIF', slug: 'video-to-gif', description: 'Convert videos to GIFs.', icon: 'ðŸŽ¬', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Add Watermark', slug: 'add-watermark-video', description: 'Add logos to videos.', icon: 'ðŸ·ï¸', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Video Watermark Remover', slug: 'video-watermark-remover', description: 'Remove watermarks.', icon: 'ðŸŽžï¸', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'YouTube Downloader', slug: 'youtube-downloader', description: 'Download videos.', icon: 'ðŸ“¥', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert formats.', icon: 'ðŸŽ¥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_video_trimmer = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Video Trimmer. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/video-trimmer' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Video Trimmer requires.", url: 'https://www.quicktoolify.com/tools/video-trimmer' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/video-trimmer' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/video-trimmer' }
   ],
 };
 
 export default function VideoTrimmerPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function VideoTrimmerPage() {
           iconBg="#cffafe"
           iconColor="#06b6d4"
           title="Video Trimmer"
-          subtitle="Trim and Cut Videos   –   Free Online"
+          subtitle="Trim and Cut Videos   â€“   Free Online"
           description="Trim videos and remove unwanted start and end sections. Fast, free, no signup needed. Perfect for editing clips and creating shorts."
           rating={4.6}
           reviews="2.8K+ Reviews"
@@ -137,17 +137,17 @@ export default function VideoTrimmerPage() {
 
         <section className="j2p-seo-section" aria-label="About video-trimmer">
           <div className="j2p-seo-content">
-            <h2 id="about">Video Trimmer — Free Online Tool</h2>
+            <h2 id="about">Video Trimmer â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

@@ -65,7 +65,7 @@ const _breadcrumbSchema_excel_to_json = {
 
 export default function ExcelToJsonPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <ToolLayout activeCategorySlug="excel-tools">

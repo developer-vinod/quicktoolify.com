@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import VideoToGifClient from './VideoToGifClient';
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Video Compressor', slug: 'video-compressor', description: 'Reduce video file size instantly.', icon: '📦', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Video Trimmer', slug: 'video-trimmer', description: 'Trim and cut video clips.', icon: '✂️', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'GIF to Video', slug: 'gif-to-video-converter', description: 'Convert GIFs back to video.', icon: '🎬', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from videos.', icon: '🎵', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'YouTube Downloader', slug: 'youtube-downloader', description: 'Download YouTube videos as GIF.', icon: '📥', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert between video formats.', icon: '🎞️', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Video Compressor', slug: 'video-compressor', description: 'Reduce video file size instantly.', icon: 'ðŸ“¦', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Video Trimmer', slug: 'video-trimmer', description: 'Trim and cut video clips.', icon: 'âœ‚ï¸', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'GIF to Video', slug: 'gif-to-video-converter', description: 'Convert GIFs back to video.', icon: 'ðŸŽ¬', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from videos.', icon: 'ðŸŽµ', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'YouTube Downloader', slug: 'youtube-downloader', description: 'Download YouTube videos as GIF.', icon: 'ðŸ“¥', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert between video formats.', icon: 'ðŸŽžï¸', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_video_to_gif = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Video to GIF Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/video-to-gif' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Video to GIF Converter requires.", url: 'https://www.quicktoolify.com/tools/video-to-gif' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/video-to-gif' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/video-to-gif' }
   ],
 };
 
 export default function VideoToGifPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function VideoToGifPage() {
           iconBg="#cffafe"
           iconColor="#06b6d4"
           title="Video to GIF Converter"
-          subtitle="Convert Videos to Animated GIFs   –   Free Online"
+          subtitle="Convert Videos to Animated GIFs   â€“   Free Online"
           description="Convert any video to an animated GIF. Trim the video, adjust frame rate, and create perfect GIFs for sharing. No signup, instant results."
           rating={4.8}
           reviews="4.1K+ Reviews"
@@ -124,7 +124,7 @@ export default function VideoToGifPage() {
         <VideoToGifClient />
 
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">MP4</span><span className="j2p-stat-lbl">→ GIF</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">MP4</span><span className="j2p-stat-lbl">â†’ GIF</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Custom</span><span className="j2p-stat-lbl">FPS</span></div>
           <div className="j2p-stat-div" />
@@ -137,17 +137,17 @@ export default function VideoToGifPage() {
 
         <section className="j2p-seo-section" aria-label="About video-to-gif">
           <div className="j2p-seo-content">
-            <h2 id="about">Video to GIF Converter — Convert Video to Animated GIF Free Online</h2>
+            <h2 id="about">Video to GIF Converter â€” Convert Video to Animated GIF Free Online</h2>
             <p>Convert MP4 and video clips to animated GIF. Set frame rate, dimensions and loop count. Perfect for social media and presentations.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

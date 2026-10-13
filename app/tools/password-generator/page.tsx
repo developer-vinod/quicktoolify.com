@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import Script from 'next/script';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
@@ -62,12 +62,12 @@ const faqs = [
 ];
 
 const relatedTools = [
-  { name: 'UUID Generator', slug: 'uuid-generator', description: 'Generate unique UUIDs instantly.', icon: '🆔', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'UUID Generator', slug: 'uuid-generator', description: 'Generate unique UUIDs instantly.', icon: 'ðŸ†”', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
   { name: 'Hash Generator', slug: 'hash-generator', description: 'Generate MD5, SHA-256 hashes.', icon: '#', iconBg: '#fee2e2', iconColor: '#ef4444' },
-  { name: 'Random Number Generator', slug: 'random-number-generator', description: 'Generate random numbers in range.', icon: '🎲', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Base64 Encoder/Decoder', slug: 'base64-encoder', description: 'Encode and decode Base64 strings.', icon: '🔐', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'JWT Decoder', slug: 'jwt-decoder', description: 'Decode JWT tokens securely.', icon: '🔑', iconBg: '#ede9fe', iconColor: '#7c3aed' },
-  { name: 'Word Counter', slug: 'word-counter', description: 'Count words and characters.', icon: '🔢', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Random Number Generator', slug: 'random-number-generator', description: 'Generate random numbers in range.', icon: 'ðŸŽ²', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Base64 Encoder/Decoder', slug: 'base64-encoder', description: 'Encode and decode Base64 strings.', icon: 'ðŸ”', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'JWT Decoder', slug: 'jwt-decoder', description: 'Decode JWT tokens securely.', icon: 'ðŸ”‘', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+  { name: 'Word Counter', slug: 'word-counter', description: 'Count words and characters.', icon: 'ðŸ”¢', iconBg: '#dbeafe', iconColor: '#3b82f6' },
 ];
 
 
@@ -93,11 +93,11 @@ const _faqSchema_password_generator = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: "What is the Set Password Length?", acceptedAnswer: { '@type': 'Answer', text: "The Set Password Length is a free online tool at QuickToolify. Use it instantly — no signup, no watermark, no limits. Works in your browser on any device." } },
+    { '@type': 'Question', name: "What is the Set Password Length?", acceptedAnswer: { '@type': 'Answer', text: "The Set Password Length is a free online tool at QuickToolify. Use it instantly â€” no signup, no watermark, no limits. Works in your browser on any device." } },
     { '@type': 'Question', name: "Is the Set Password Length free to use?", acceptedAnswer: { '@type': 'Answer', text: "Yes, 100% free forever. No hidden charges, no premium plans, no credit card required. The Set Password Length is free for everyone." } },
     { '@type': 'Question', name: "Do I need to create an account to use the Set Password Length?", acceptedAnswer: { '@type': 'Answer', text: "No account needed. Just open the tool and use it immediately. No signup, no login, no registration required." } },
-    { '@type': 'Question', name: "Is my data safe when using the Set Password Length?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers — 100% private and secure." } },
-    { '@type': 'Question', name: "Can I use the Set Password Length on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Set Password Length is fully responsive and works on all devices — iPhone, Android, tablet, laptop, and desktop." } },
+    { '@type': 'Question', name: "Is my data safe when using the Set Password Length?", acceptedAnswer: { '@type': 'Answer', text: "Yes. All processing happens in your browser. Your files and data are never uploaded to our servers â€” 100% private and secure." } },
+    { '@type': 'Question', name: "Can I use the Set Password Length on mobile?", acceptedAnswer: { '@type': 'Answer', text: "Yes! The Set Password Length is fully responsive and works on all devices â€” iPhone, Android, tablet, laptop, and desktop." } },
     { '@type': 'Question', name: "Does the Set Password Length add a watermark?", acceptedAnswer: { '@type': 'Answer', text: "Never. All output from the Set Password Length is completely watermark-free. Your results are clean and professional." } }
   ],
 };
@@ -111,7 +111,7 @@ const _howToSchema_password_generator = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Set Password Length. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/password-generator' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Set Password Length requires.", url: 'https://www.quicktoolify.com/tools/password-generator' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/password-generator' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/password-generator' }
   ],
 };
 
@@ -127,7 +127,7 @@ const _breadcrumbSchema_password_generator = {
 
 export default function PasswordGeneratorPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       <Script
         id="software-schema"
@@ -155,7 +155,7 @@ export default function PasswordGeneratorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.organization) }}
       />
       <ToolLayout activeCategorySlug="random-tools">
-        <ToolHeader slug="password-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Strong Password Generator" subtitle="Generate Secure Random Passwords Free   –   Up to 128 Characters" description="Generate cryptographically secure random passwords. Custom length 4-128 chars. Include uppercase, lowercase, numbers, symbols. Generate up to 50 passwords at once." rating={4.9} reviews="18.4K+ Reviews" />
+        <ToolHeader slug="password-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Strong Password Generator" subtitle="Generate Secure Random Passwords Free   â€“   Up to 128 Characters" description="Generate cryptographically secure random passwords. Custom length 4-128 chars. Include uppercase, lowercase, numbers, symbols. Generate up to 50 passwords at once." rating={4.9} reviews="18.4K+ Reviews" />
         <SimpleAdSlots position="top" />
         <PasswordGeneratorClient />
 
@@ -173,17 +173,17 @@ export default function PasswordGeneratorPage() {
 
         <section className="j2p-seo-section" aria-label="About password-generator">
           <div className="j2p-seo-content">
-            <h2 id="about">Password Generator — Generate Strong Secure Passwords Free Online</h2>
-            <p>Generate cryptographically secure random passwords with custom length and character sets. No passwords stored — 100% private.</p>
+            <h2 id="about">Password Generator â€” Generate Strong Secure Passwords Free Online</h2>
+            <p>Generate cryptographically secure random passwords with custom length and character sets. No passwords stored â€” 100% private.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -196,7 +196,7 @@ export default function PasswordGeneratorPage() {
 
         <HowItWorks />
         <HowItWorks steps={[{ number: '1', title: 'Set Length', description: 'Use the slider to choose password length from 4 to 128 characters.' }, { number: '2', title: 'Choose Characters', description: 'Select uppercase, lowercase, numbers, and symbols to include.' }, { number: '3', title: 'Generate & Copy', description: 'Click Generate and copy your strong password instantly.' }]} />
-        <WhyChoose title="Why Use QuickToolify Password Generator?" features={[{ title: 'Crypto-Secure', description: "Uses browser's crypto.getRandomValues()   –   truly unpredictable passwords." }, { title: 'Up to 128 Chars', description: 'Generate passwords from 4 to 128 characters long.' }, { title: 'Bulk Generate', description: 'Generate up to 50 passwords simultaneously.' }, { title: 'Strength Meter', description: 'Visual indicator shows how strong your generated password is.' }, { title: 'Never Stored', description: 'Passwords never leave your browser. Zero server involvement.' }, { title: 'Free Forever', description: 'No signup, no account, unlimited generations.' }]} />
+        <WhyChoose title="Why Use QuickToolify Password Generator?" features={[{ title: 'Crypto-Secure', description: "Uses browser's crypto.getRandomValues()   â€“   truly unpredictable passwords." }, { title: 'Up to 128 Chars', description: 'Generate passwords from 4 to 128 characters long.' }, { title: 'Bulk Generate', description: 'Generate up to 50 passwords simultaneously.' }, { title: 'Strength Meter', description: 'Visual indicator shows how strong your generated password is.' }, { title: 'Never Stored', description: 'Passwords never leave your browser. Zero server involvement.' }, { title: 'Free Forever', description: 'No signup, no account, unlimited generations.' }]} />
         <SimpleAdSlots position="middle" />
         <FAQ faqs={faqs} />
         <RelatedTools title="Related Tools" tools={relatedTools} />

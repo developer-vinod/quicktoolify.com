@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import HtmlToMarkdownClient from './HtmlToMarkdownClient';
@@ -61,7 +61,7 @@ const schemas = [
 const relatedTools = [
   { name: 'Base64 Encoder/Decoder', slug: 'base64-encoder', description: 'Encode and decode Base64 strings instantly.', icon: '64', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
   { name: 'Binary to Text', slug: 'binary-to-text', description: 'Convert binary code to text and vice versa.', icon: '01', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'URL Encoder/Decoder', slug: 'url-encoder', description: 'Encode and decode URL strings.', icon: '🔗', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'URL Encoder/Decoder', slug: 'url-encoder', description: 'Encode and decode URL strings.', icon: 'ðŸ”—', iconBg: '#fef3c7', iconColor: '#f59e0b' },
 ];
 
 
@@ -74,7 +74,7 @@ const _howToSchema_html_to_markdown = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the HTML to Markdown Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/html-to-markdown' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the HTML to Markdown Converter requires.", url: 'https://www.quicktoolify.com/tools/html-to-markdown' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/html-to-markdown' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/html-to-markdown' }
   ],
 };
 
@@ -90,7 +90,7 @@ const _breadcrumbSchema_html_to_markdown = {
 
 export default function HtmlToMarkdownPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
@@ -113,7 +113,7 @@ export default function HtmlToMarkdownPage() {
         <HtmlToMarkdownClient />
 
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">HTML</span><span className="j2p-stat-lbl">→ Markdown</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">HTML</span><span className="j2p-stat-lbl">â†’ Markdown</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Clean</span><span className="j2p-stat-lbl">Output</span></div>
           <div className="j2p-stat-div" />
@@ -126,17 +126,17 @@ export default function HtmlToMarkdownPage() {
 
         <section className="j2p-seo-section" aria-label="About html-to-markdown">
           <div className="j2p-seo-content">
-            <h2 id="about">HTML to Markdown Converter — Convert HTML to Markdown Free Online</h2>
+            <h2 id="about">HTML to Markdown Converter â€” Convert HTML to Markdown Free Online</h2>
             <p>Convert HTML code to clean Markdown syntax instantly. Perfect for migrating content to GitHub, Jekyll, Hugo or Markdown-based CMS.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

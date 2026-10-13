@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import MetaTagAnalyzerClient from './MetaTagAnalyzerClient';
@@ -15,7 +15,7 @@ const TOOL_URL = `${SITE}/tools/meta-tag-analyzer`;
 
 export const metadata: Metadata = {
   title: 'Meta Tag Analyzer - SEO Title & Description Checker Free | QuickToolify',
-  description: '✅ Meta Tag Analyzer Free Online: Analyze page title, meta description, keywords and tags. Get instant SEO suggestions with a free meta tag analyzer. No signup, 100% free.',
+  description: 'âœ… Meta Tag Analyzer Free Online: Analyze page title, meta description, keywords and tags. Get instant SEO suggestions with a free meta tag analyzer. No signup, 100% free.',
   keywords: [
     'meta tag analyzer',
     'seo title checker',
@@ -27,16 +27,16 @@ export const metadata: Metadata = {
   alternates: { canonical: TOOL_URL },
   openGraph: {
     title: 'Meta Tag Analyzer - Free SEO Tag Checker | QuickToolify',
-    description: '✅ Analyze and improve your page title, description, and keywords for better search visibility. No signup, 100% free.',
+    description: 'âœ… Analyze and improve your page title, description, and keywords for better search visibility. No signup, 100% free.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Meta%20Tag%20Analyzer&category=SEO%20Tools&color=%2310b981&emoji=%F0%9F%93%88', width: 1200, height: 630, alt: 'Meta Tag Analyzer — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Meta%20Tag%20Analyzer&category=SEO%20Tools&color=%2310b981&emoji=%F0%9F%93%88', width: 1200, height: 630, alt: 'Meta Tag Analyzer â€” Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Meta Tag Analyzer - Free SEO Tag Checker',
-    description: '✅ Instantly audit page titles, meta descriptions and keyword tags for SEO performance. No signup, 100% free.',
+    description: 'âœ… Instantly audit page titles, meta descriptions and keyword tags for SEO performance. No signup, 100% free.',
   },
   robots: { index: true, follow: true },
 };
@@ -75,7 +75,7 @@ const _howToSchema_meta_tag_analyzer = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Meta Tag Analyzer. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/meta-tag-analyzer' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Meta Tag Analyzer requires.", url: 'https://www.quicktoolify.com/tools/meta-tag-analyzer' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/meta-tag-analyzer' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/meta-tag-analyzer' }
   ],
 };
 
@@ -91,7 +91,7 @@ const _breadcrumbSchema_meta_tag_analyzer = {
 
 export default function MetaTagAnalyzerPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
@@ -127,17 +127,17 @@ export default function MetaTagAnalyzerPage() {
 
         <section className="j2p-seo-section" aria-label="About meta-tag-analyzer">
           <div className="j2p-seo-content">
-            <h2 id="about">Meta Tag Analyzer — Analyze Meta Tags for Any URL Free Online</h2>
+            <h2 id="about">Meta Tag Analyzer â€” Analyze Meta Tags for Any URL Free Online</h2>
             <p>Analyze meta title, description, Open Graph, Twitter Card and all SEO tags for any URL. Get optimization tips and a score.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -190,9 +190,9 @@ export default function MetaTagAnalyzerPage() {
         <RelatedTools
           title="Related SEO Tools"
           tools={[
-            { name: 'Meta Description Writer', slug: 'meta-description-writer', description: 'Generate high-converting meta descriptions instantly.', icon: '✍️', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-            { name: 'SERP Preview', slug: 'serp-preview', description: 'Preview your search result snippet before publishing.', icon: '🔍', iconBg: '#dbeafe', iconColor: '#2563eb' },
-            { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword usage and density in your content.', icon: '📊', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+            { name: 'Meta Description Writer', slug: 'meta-description-writer', description: 'Generate high-converting meta descriptions instantly.', icon: 'âœï¸', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+            { name: 'SERP Preview', slug: 'serp-preview', description: 'Preview your search result snippet before publishing.', icon: 'ðŸ”', iconBg: '#dbeafe', iconColor: '#2563eb' },
+            { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword usage and density in your content.', icon: 'ðŸ“Š', iconBg: '#ede9fe', iconColor: '#7c3aed' },
           ]}
         />
         {/* Multiplex + In-Article bottom ads */}

@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import AddWatermarkVideoClient from './AddWatermarkVideoClient';
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Video Compressor', slug: 'video-compressor', description: 'Compress video files.', icon: '🎬', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Video Trimmer', slug: 'video-trimmer', description: 'Trim video length.', icon: '✂️', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'Video to GIF', slug: 'video-to-gif', description: 'Convert video to GIF.', icon: '🎞️', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Video Watermark Remover', slug: 'video-watermark-remover', description: 'Remove watermarks from video.', icon: '🧽', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'Video Duration Reducer', slug: 'video-duration-reducer', description: 'Shorten videos.', icon: '⏱️', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert videos to MP4.', icon: '🔁', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Video Compressor', slug: 'video-compressor', description: 'Compress video files.', icon: 'ðŸŽ¬', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Video Trimmer', slug: 'video-trimmer', description: 'Trim video length.', icon: 'âœ‚ï¸', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Video to GIF', slug: 'video-to-gif', description: 'Convert video to GIF.', icon: 'ðŸŽžï¸', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Video Watermark Remover', slug: 'video-watermark-remover', description: 'Remove watermarks from video.', icon: 'ðŸ§½', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Video Duration Reducer', slug: 'video-duration-reducer', description: 'Shorten videos.', icon: 'â±ï¸', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert videos to MP4.', icon: 'ðŸ”', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_add_watermark_video = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Add Watermark to Video. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/add-watermark-video' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Add Watermark to Video requires.", url: 'https://www.quicktoolify.com/tools/add-watermark-video' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/add-watermark-video' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/add-watermark-video' }
   ],
 };
 
 export default function AddWatermarkVideoPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function AddWatermarkVideoPage() {
           iconBg="#ede9fe"
           iconColor="#7c3aed"
           title="Add Watermark to Video"
-          subtitle="Add Text or Image Watermark to Videos   –   Free"
+          subtitle="Add Text or Image Watermark to Videos   â€“   Free"
           description="Add a watermark to your video files online. Batch watermark multiple videos with text or logo overlays in seconds."
           rating={4.7}
           reviews="3.6K+ Reviews"
@@ -137,17 +137,17 @@ export default function AddWatermarkVideoPage() {
 
         <section className="j2p-seo-section" aria-label="About add-watermark-video">
           <div className="j2p-seo-content">
-            <h2 id="about">Add Watermark Video — Free Online Tool</h2>
+            <h2 id="about">Add Watermark Video â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

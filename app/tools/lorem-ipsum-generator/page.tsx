@@ -71,7 +71,7 @@ const _howToSchema_lorem_ipsum_generator = {
 
 export default function LoremIpsumPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">

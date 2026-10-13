@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import AudioTrimmerClient from './AudioTrimmerClient';
@@ -15,7 +15,7 @@ const TOOL_URL = `${SITE}/tools/audio-trimmer`;
 
 export const metadata: Metadata = {
   title: 'Audio Trimmer - Trim and Cut Audio Files Free Online | QuickToolify',
-  description: '✅ Audio Trimmer Free Online: Trim and cut audio files online free. Remove unwanted parts from MP3, WAV, AAC. No signup, instant results, 100% free.',
+  description: 'âœ… Audio Trimmer Free Online: Trim and cut audio files online free. Remove unwanted parts from MP3, WAV, AAC. No signup, instant results, 100% free.',
   keywords: [
     'audio trimmer',
     'trim audio',
@@ -28,16 +28,16 @@ export const metadata: Metadata = {
   alternates: { canonical: TOOL_URL },
   openGraph: {
     title: 'Audio Trimmer - Free Online | QuickToolify',
-    description: '✅ Trim audio files instantly. MP3, WAV, AAC. Free, no signup.',
+    description: 'âœ… Trim audio files instantly. MP3, WAV, AAC. Free, no signup.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Audio%20Trimmer&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Audio Trimmer — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Audio%20Trimmer&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Audio Trimmer â€” Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Audio Trimmer Free Online | QuickToolify',
-    description: '✅ Cut and trim audio files in seconds. Free online.',
+    description: 'âœ… Cut and trim audio files in seconds. Free online.',
     images: ['https://www.quicktoolify.com/api/og?title=Audio%20Trimmer&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'],
   },
   robots: {
@@ -87,12 +87,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Audio Converter', slug: 'audio-converter', description: 'Convert audio formats.', icon: '🎵', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Volume Booster', slug: 'volume-booster', description: 'Increase audio volume.', icon: '🔊', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Cut MP3 segments.', icon: '✂️', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Noise Remover', slug: 'noise-remover', description: 'Remove background noise.', icon: '🔇', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'Audio to Text', slug: 'audio-to-text-converter', description: 'Convert speech to text.', icon: '📝', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from videos.', icon: '📥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Audio Converter', slug: 'audio-converter', description: 'Convert audio formats.', icon: 'ðŸŽµ', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Volume Booster', slug: 'volume-booster', description: 'Increase audio volume.', icon: 'ðŸ”Š', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Cut MP3 segments.', icon: 'âœ‚ï¸', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Noise Remover', slug: 'noise-remover', description: 'Remove background noise.', icon: 'ðŸ”‡', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Audio to Text', slug: 'audio-to-text-converter', description: 'Convert speech to text.', icon: 'ðŸ“', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from videos.', icon: 'ðŸ“¥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -105,13 +105,13 @@ const _howToSchema_audio_trimmer = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Audio Trimmer. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/audio-trimmer' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Audio Trimmer requires.", url: 'https://www.quicktoolify.com/tools/audio-trimmer' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/audio-trimmer' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/audio-trimmer' }
   ],
 };
 
 export default function AudioTrimmerPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -124,7 +124,7 @@ export default function AudioTrimmerPage() {
           iconBg="#fce7f3"
           iconColor="#ec4899"
           title="Audio Trimmer"
-          subtitle="Trim and Cut Audio Files   –   Free Online"
+          subtitle="Trim and Cut Audio Files   â€“   Free Online"
           description="Trim audio files and remove unwanted start and end sections. Fast, free, no signup. MP3, WAV, AAC supported."
           rating={4.6}
           reviews="1.9K+ Reviews"
@@ -146,17 +146,17 @@ export default function AudioTrimmerPage() {
 
         <section className="j2p-seo-section" aria-label="About audio-trimmer">
           <div className="j2p-seo-content">
-            <h2 id="about">Audio Trimmer — Trim and Cut Audio Files Free Online</h2>
+            <h2 id="about">Audio Trimmer â€” Trim and Cut Audio Files Free Online</h2>
             <p>Trim MP3, WAV and audio files to any length. Set exact start and end points. Perfect for ringtones, podcasts and clips.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

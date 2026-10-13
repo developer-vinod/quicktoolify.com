@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SvgPngClient from './SvgPngClient'
@@ -17,16 +17,16 @@ const TOOL = `${SITE}/tools/svg-to-png`
 export const metadata: Metadata = {
   title: 'SVG to PNG & PNG to SVG Converter   -   Free Vector to Ra... | QuickToolify',
   description:
-    'Convert SVG to PNG or PNG to SVG online free. High-quality vector ↔ raster conversion. No upload, browser-based, instant results. Perfect for web design...',
+    'Convert SVG to PNG or PNG to SVG online free. High-quality vector â†” raster conversion. No upload, browser-based, instant results. Perfect for web design...',
   keywords: 'svg to png, png to svg, convert svg to png, vector to raster, svg to png converter, png to svg converter, free svg converter',
   openGraph: {
     title: 'SVG to PNG & PNG to SVG Converter   -   Free Online',
-    description: 'Bidirectional SVG ↔ PNG conversion. No uploads, instant browser-based conversion for web designers.',
+    description: 'Bidirectional SVG â†” PNG conversion. No uploads, instant browser-based conversion for web designers.',
     url: TOOL,
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=SVG%20to%20PNG%20%26%20PNG%20to%20SVG%20Converter&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F', width: 1200, height: 630, alt: 'SVG to PNG & PNG to SVG Converter — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=SVG%20to%20PNG%20%26%20PNG%20to%20SVG%20Converter&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F', width: 1200, height: 630, alt: 'SVG to PNG & PNG to SVG Converter â€” Free Online Tool at QuickToolify' }],
   },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true },
@@ -52,7 +52,7 @@ const faqSchema = {
       name: 'How do I convert SVG to PNG?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Upload your SVG file using our free converter. Set your desired scale/resolution and click Convert. Your PNG downloads instantly   –   no signup needed.',
+        text: 'Upload your SVG file using our free converter. Set your desired scale/resolution and click Convert. Your PNG downloads instantly   â€“   no signup needed.',
       },
     },
     {
@@ -84,7 +84,7 @@ const _howToSchema_svg_to_png = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the SVG to PNG & PNG to SVG Converter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/svg-to-png' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the SVG to PNG & PNG to SVG Converter requires.", url: 'https://www.quicktoolify.com/tools/svg-to-png' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/svg-to-png' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/svg-to-png' }
   ],
 };
 
@@ -100,7 +100,7 @@ const _breadcrumbSchema_svg_to_png = {
 
 export default function SvgToPngPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -108,7 +108,7 @@ export default function SvgToPngPage() {
       <ToolLayout activeCategorySlug="design-tools">
         <ToolHeader
           title="SVG to PNG & PNG to SVG Converter"
-          subtitle="Bidirectional Vector ↔ Raster Conversion   –   Free & Instant"
+          subtitle="Bidirectional Vector â†” Raster Conversion   â€“   Free & Instant"
           description="Convert SVG to PNG or PNG to SVG directly in your browser. No uploads, no signup, 100% private and fast."
           rating={4.9}
           reviews="3.2K+ Reviews"
@@ -124,7 +124,7 @@ export default function SvgToPngPage() {
         <SvgPngClient />
 
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">SVG</span><span className="j2p-stat-lbl">→ PNG</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">SVG</span><span className="j2p-stat-lbl">â†’ PNG</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Custom</span><span className="j2p-stat-lbl">Size</span></div>
           <div className="j2p-stat-div" />
@@ -137,17 +137,17 @@ export default function SvgToPngPage() {
 
         <section className="j2p-seo-section" aria-label="About svg-to-png">
           <div className="j2p-seo-content">
-            <h2 id="about">SVG to PNG Converter — Convert SVG to PNG Free Online in Browser</h2>
+            <h2 id="about">SVG to PNG Converter â€” Convert SVG to PNG Free Online in Browser</h2>
             <p>Convert SVG vector files to PNG images in your browser. Set custom dimensions. Preserves transparency. No upload to server.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -161,12 +161,12 @@ export default function SvgToPngPage() {
         <HowItWorks />
 
         <HowItWorks
-          title="Convert SVG ↔ PNG in 3 Steps"
+          title="Convert SVG â†” PNG in 3 Steps"
           subtitle="Instant vector and raster conversion"
           steps={[
             { number: '1', title: 'Upload File', description: 'Choose SVG or PNG file from your computer.' },
-            { number: '2', title: 'Set Options', description: 'For SVG→PNG, adjust scale resolution. For PNG→SVG, select tracing quality.' },
-            { number: '3', title: 'Download', description: 'Your converted file downloads instantly   –   no signup or watermark.' },
+            { number: '2', title: 'Set Options', description: 'For SVGâ†’PNG, adjust scale resolution. For PNGâ†’SVG, select tracing quality.' },
+            { number: '3', title: 'Download', description: 'Your converted file downloads instantly   â€“   no signup or watermark.' },
           ]}
         />
 

@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import PaletteGeneratorClient from './PaletteGeneratorClient';
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Hex to RGB', slug: 'hex-to-rgb', description: 'Convert hex to RGB.', icon: '🎨', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'RGB to Hex', slug: 'rgb-to-hex', description: 'Convert RGB to hex.', icon: '🎭', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'Color Picker', slug: 'color-picker', description: 'Pick colors from screen.', icon: '🖌️', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Color Contrast Checker', slug: 'contrast-checker', description: 'Check contrast ratio.', icon: '✓', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'Random Color Generator', slug: 'random-color-generator', description: 'Generate random colors.', icon: '🎲', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Gradient Generator', slug: 'gradient-generator', description: 'Create CSS gradients.', icon: '🌈', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Hex to RGB', slug: 'hex-to-rgb', description: 'Convert hex to RGB.', icon: 'ðŸŽ¨', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'RGB to Hex', slug: 'rgb-to-hex', description: 'Convert RGB to hex.', icon: 'ðŸŽ­', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'Color Picker', slug: 'color-picker', description: 'Pick colors from screen.', icon: 'ðŸ–Œï¸', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Color Contrast Checker', slug: 'contrast-checker', description: 'Check contrast ratio.', icon: 'âœ“', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Random Color Generator', slug: 'random-color-generator', description: 'Generate random colors.', icon: 'ðŸŽ²', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Gradient Generator', slug: 'gradient-generator', description: 'Create CSS gradients.', icon: 'ðŸŒˆ', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_palette_generator = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Color Palette Generator. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/palette-generator' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Color Palette Generator requires.", url: 'https://www.quicktoolify.com/tools/palette-generator' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/palette-generator' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/palette-generator' }
   ],
 };
 
 export default function PaletteGeneratorPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function PaletteGeneratorPage() {
           iconBg="#fef3c7"
           iconColor="#f59e0b"
           title="Color Palette Generator"
-          subtitle="Generate Beautiful Color Schemes   –   Free"
+          subtitle="Generate Beautiful Color Schemes   â€“   Free"
           description="Generate stunning color palettes for your designs. Create color schemes that work harmoniously. Free palette generator, no signup needed."
           rating={4.8}
           reviews="6.7K+ Reviews"
@@ -137,17 +137,17 @@ export default function PaletteGeneratorPage() {
 
         <section className="j2p-seo-section" aria-label="About palette-generator">
           <div className="j2p-seo-content">
-            <h2 id="about">Color Palette Generator — Create Beautiful Color Palettes Free Online</h2>
-            <p>Generate beautiful color palettes based on color theory — complementary, triadic, analogous and monochromatic. Download as CSS.</p>
+            <h2 id="about">Color Palette Generator â€” Create Beautiful Color Palettes Free Online</h2>
+            <p>Generate beautiful color palettes based on color theory â€” complementary, triadic, analogous and monochromatic. Download as CSS.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

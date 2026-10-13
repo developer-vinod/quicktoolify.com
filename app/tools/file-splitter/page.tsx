@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FileSplitterClient from './FileSplitterClient';
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { question: 'What is a file splitter?', answer: 'A file splitter divides large files into smaller pieces for easier sharing, storage, or upload.' },
-  { question: 'What size should each part be?', answer: 'Choose a size that matches your storage or sharing requirements. 10MB  –  100MB is common for email and upload limits.' },
+  { question: 'What size should each part be?', answer: 'Choose a size that matches your storage or sharing requirements. 10MB  â€“  100MB is common for email and upload limits.' },
   { question: 'Can I merge the parts later?', answer: 'Yes, use a file merger tool to recombine parts back into the original file.' },
   { question: 'Is this tool free?', answer: 'Yes, the file splitter is free and requires no signup.' },
   { question: 'Can I split any file type?', answer: 'Yes, it works with all file formats including documents, videos, and archives.' },
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'File Merger', slug: 'file-merger', description: 'Merge files back together.', icon: '🔗', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Archive Extractor', slug: 'archive-extractor', description: 'Open archive files.', icon: '📦', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'File Compressor', slug: 'file-compressor', description: 'Compress files to ZIP.', icon: '📁', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Duplicate File Finder', slug: 'duplicate-file-finder', description: 'Find duplicate files.', icon: '🧹', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'PDF Compressor', slug: 'pdf-compressor', description: 'Compress PDF documents.', icon: '📄', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Archive Extractor', slug: 'archive-extractor', description: 'Extract ZIP, RAR, 7Z files.', icon: '🗃️', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'File Merger', slug: 'file-merger', description: 'Merge files back together.', icon: 'ðŸ”—', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Archive Extractor', slug: 'archive-extractor', description: 'Open archive files.', icon: 'ðŸ“¦', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'File Compressor', slug: 'file-compressor', description: 'Compress files to ZIP.', icon: 'ðŸ“', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Duplicate File Finder', slug: 'duplicate-file-finder', description: 'Find duplicate files.', icon: 'ðŸ§¹', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'PDF Compressor', slug: 'pdf-compressor', description: 'Compress PDF documents.', icon: 'ðŸ“„', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Archive Extractor', slug: 'archive-extractor', description: 'Extract ZIP, RAR, 7Z files.', icon: 'ðŸ—ƒï¸', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_file_splitter = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the File Splitter. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/file-splitter' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the File Splitter requires.", url: 'https://www.quicktoolify.com/tools/file-splitter' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/file-splitter' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/file-splitter' }
   ],
 };
 
 export default function FileSplitterPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function FileSplitterPage() {
           iconBg="#eef2ff"
           iconColor="#1d4ed8"
           title="File Splitter"
-          subtitle="Split Large Files Into Smaller Parts   –   Free"
+          subtitle="Split Large Files Into Smaller Parts   â€“   Free"
           description="Split large files into smaller chunks for easier sharing and storage. Free online file splitter tool."
           rating={4.6}
           reviews="2.1K+ Reviews"
@@ -137,17 +137,17 @@ export default function FileSplitterPage() {
 
         <section className="j2p-seo-section" aria-label="About file-splitter">
           <div className="j2p-seo-content">
-            <h2 id="about">File Splitter — Free Online Tool</h2>
+            <h2 id="about">File Splitter â€” Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

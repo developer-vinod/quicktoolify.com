@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import KeywordDensityClient from './KeywordDensityClient';
@@ -15,7 +15,7 @@ const TOOL_URL = `${SITE}/tools/keyword-density-checker`;
 
 export const metadata: Metadata = {
   title: 'Keyword Density Checker - SEO Keyword Usage Tool Free | QuickToolify',
-  description: '✅ Keyword Density Checker Free Online: Check keyword frequency and density in your content. Improve SEO balance with a free keyword density checker. No signup, 100% free.',
+  description: 'âœ… Keyword Density Checker Free Online: Check keyword frequency and density in your content. Improve SEO balance with a free keyword density checker. No signup, 100% free.',
   keywords: [
     'keyword density checker',
     'keyword frequency tool',
@@ -26,16 +26,16 @@ export const metadata: Metadata = {
   alternates: { canonical: TOOL_URL },
   openGraph: {
     title: 'Keyword Density Checker - Free SEO Tool | QuickToolify',
-    description: '✅ Analyze keyword usage in your content and get recommendations for optimal density. No signup, 100% free.',
+    description: 'âœ… Analyze keyword usage in your content and get recommendations for optimal density. No signup, 100% free.',
     url: TOOL_URL,
     siteName: 'QuickToolify',
     type: 'website',
-    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Keyword%20Density%20Checker&category=SEO%20Tools&color=%2310b981&emoji=%F0%9F%93%88', width: 1200, height: 630, alt: 'Keyword Density Checker — Free Online Tool at QuickToolify' }],
+    images: [{ url: 'https://www.quicktoolify.com/api/og?title=Keyword%20Density%20Checker&category=SEO%20Tools&color=%2310b981&emoji=%F0%9F%93%88', width: 1200, height: 630, alt: 'Keyword Density Checker â€” Free Online Tool at QuickToolify' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Keyword Density Checker - Free',
-    description: '✅ Analyze keyword frequency and optimize your content for SEO and readability. No signup, 100% free.',
+    description: 'âœ… Analyze keyword frequency and optimize your content for SEO and readability. No signup, 100% free.',
   },
   robots: { index: true, follow: true },
 };
@@ -74,7 +74,7 @@ const _howToSchema_keyword_density_checker = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Keyword Density Checker. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/keyword-density-checker' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Keyword Density Checker requires.", url: 'https://www.quicktoolify.com/tools/keyword-density-checker' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/keyword-density-checker' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/keyword-density-checker' }
   ],
 };
 
@@ -90,7 +90,7 @@ const _breadcrumbSchema_keyword_density_checker = {
 
 export default function KeywordDensityPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
@@ -126,17 +126,17 @@ export default function KeywordDensityPage() {
 
         <section className="j2p-seo-section" aria-label="About keyword-density-checker">
           <div className="j2p-seo-content">
-            <h2 id="about">Keyword Density Checker — Check Keyword Usage in Content Free Online</h2>
+            <h2 id="about">Keyword Density Checker â€” Check Keyword Usage in Content Free Online</h2>
             <p>Analyze keyword density in any text or webpage. Find overused and underused keywords. Optimize content for target SEO keywords.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -188,9 +188,9 @@ export default function KeywordDensityPage() {
         <RelatedTools
           title="Related SEO Tools"
           tools={[
-            { name: 'Content Optimizer', slug: 'content-optimizer', description: 'Improve content quality for SEO and engagement.', icon: '✍️', iconBg: '#dcfce7', iconColor: '#16a34a' },
-            { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', description: 'Audit your metadata for search performance.', icon: '🛠️', iconBg: '#ede9fe', iconColor: '#7c3aed' },
-            { name: 'Meta Description Writer', slug: 'meta-description-writer', description: 'Generate click-worthy descriptions quickly.', icon: '💬', iconBg: '#fef3c7', iconColor: '#d97706' },
+            { name: 'Content Optimizer', slug: 'content-optimizer', description: 'Improve content quality for SEO and engagement.', icon: 'âœï¸', iconBg: '#dcfce7', iconColor: '#16a34a' },
+            { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', description: 'Audit your metadata for search performance.', icon: 'ðŸ› ï¸', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+            { name: 'Meta Description Writer', slug: 'meta-description-writer', description: 'Generate click-worthy descriptions quickly.', icon: 'ðŸ’¬', iconBg: '#fef3c7', iconColor: '#d97706' },
           ]}
         />
         {/* Multiplex + In-Article bottom ads */}

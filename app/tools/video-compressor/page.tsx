@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import VideoCompressorClient from './VideoCompressorClient';
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Video Trimmer', slug: 'video-trimmer', description: 'Trim and cut video clips instantly.', icon: '✂️', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'Video to GIF', slug: 'video-to-gif', description: 'Convert videos to animated GIFs.', icon: '🎬', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert videos to MP4 format.', icon: '📹', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Video Watermark Remover', slug: 'video-watermark-remover', description: 'Remove watermarks from videos.', icon: '🎞️', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'YouTube Downloader', slug: 'youtube-downloader', description: 'Download YouTube videos in HD.', icon: '📥', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Video Watermark Adder', slug: 'add-watermark-video', description: 'Add text or logo to videos.', icon: '🏷️', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Video Trimmer', slug: 'video-trimmer', description: 'Trim and cut video clips instantly.', icon: 'âœ‚ï¸', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'Video to GIF', slug: 'video-to-gif', description: 'Convert videos to animated GIFs.', icon: 'ðŸŽ¬', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert videos to MP4 format.', icon: 'ðŸ“¹', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Video Watermark Remover', slug: 'video-watermark-remover', description: 'Remove watermarks from videos.', icon: 'ðŸŽžï¸', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'YouTube Downloader', slug: 'youtube-downloader', description: 'Download YouTube videos in HD.', icon: 'ðŸ“¥', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Video Watermark Adder', slug: 'add-watermark-video', description: 'Add text or logo to videos.', icon: 'ðŸ·ï¸', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_video_compressor = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Video Compressor. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/video-compressor' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Video Compressor requires.", url: 'https://www.quicktoolify.com/tools/video-compressor' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/video-compressor' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/video-compressor' }
   ],
 };
 
 export default function VideoCompressorPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function VideoCompressorPage() {
           iconBg="#cffafe"
           iconColor="#06b6d4"
           title="Video Compressor"
-          subtitle="Reduce Video Size Up to 90%   –   Free Online"
+          subtitle="Reduce Video Size Up to 90%   â€“   Free Online"
           description="Compress video files online free. Reduce video size without losing quality. Support MP4, WebM, MOV. Fast, easy, no signup needed."
           rating={4.7}
           reviews="3.2K+ Reviews"
@@ -137,17 +137,17 @@ export default function VideoCompressorPage() {
 
         <section className="j2p-seo-section" aria-label="About video-compressor">
           <div className="j2p-seo-content">
-            <h2 id="about">Video Compressor — Reduce Video File Size Free Online</h2>
+            <h2 id="about">Video Compressor â€” Reduce Video File Size Free Online</h2>
             <p>Compress video files by up to 80% without visible quality loss. Adjust quality settings. Works for MP4, WebM and MOV files.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

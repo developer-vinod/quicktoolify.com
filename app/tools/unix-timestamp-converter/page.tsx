@@ -56,7 +56,7 @@ const _howToSchema_unix_timestamp_converter = {
 
 export default function UnixTimestampPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="date-time-tools">

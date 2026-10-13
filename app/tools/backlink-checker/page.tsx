@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import BacklinkCheckerClient from './BacklinkCheckerClient';
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Website Speed Test', slug: 'page-speed-test', description: 'Test website speed.', icon: '⚡', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'SSL Checker', slug: 'ssl-checker', description: 'Check SSL status.', icon: '🔒', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'SEO Audit Tool', slug: 'seo-audit-tool', description: 'Analyze SEO issues.', icon: '📈', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword density.', icon: '🔍', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', description: 'Audit meta tags.', icon: '📝', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Backlink Audit', slug: 'backlink-audit', description: 'Review backlink profile.', icon: '🧾', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Website Speed Test', slug: 'page-speed-test', description: 'Test website speed.', icon: 'âš¡', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'SSL Checker', slug: 'ssl-checker', description: 'Check SSL status.', icon: 'ðŸ”’', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'SEO Audit Tool', slug: 'seo-audit-tool', description: 'Analyze SEO issues.', icon: 'ðŸ“ˆ', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword density.', icon: 'ðŸ”', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', description: 'Audit meta tags.', icon: 'ðŸ“', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Backlink Audit', slug: 'backlink-audit', description: 'Review backlink profile.', icon: 'ðŸ§¾', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_backlink_checker = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Backlink Checker. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/backlink-checker' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Backlink Checker requires.", url: 'https://www.quicktoolify.com/tools/backlink-checker' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/backlink-checker' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/backlink-checker' }
   ],
 };
 
 export default function BacklinkCheckerPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function BacklinkCheckerPage() {
           iconBg="#ede9fe"
           iconColor="#7c3aed"
           title="Backlink Checker"
-          subtitle="Check Backlinks and Domain Authority   –   Free"
+          subtitle="Check Backlinks and Domain Authority   â€“   Free"
           description="Analyze backlinks to any website for free. Discover referring domains, link quality, and authority metrics instantly."
           rating={4.6}
           reviews="4.3K+ Reviews"
@@ -137,17 +137,17 @@ export default function BacklinkCheckerPage() {
 
         <section className="j2p-seo-section" aria-label="About backlink-checker">
           <div className="j2p-seo-content">
-            <h2 id="about">Backlink Checker — Check Backlinks to Any Website Free Online</h2>
+            <h2 id="about">Backlink Checker â€” Check Backlinks to Any Website Free Online</h2>
             <p>Check backlinks to any website. Analyze domain authority, link profile and referring domains. No signup, 100% free.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

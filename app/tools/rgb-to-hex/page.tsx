@@ -63,7 +63,7 @@ const _howToSchema_rgb_to_hex = {
 
 export default function RgbToHexPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="color-tools">

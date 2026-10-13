@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -14,16 +14,16 @@ const SITE = 'https://www.quicktoolify.com'
 const TOOL = `${SITE}/tools/pdf-page-remover`
 
 export const metadata: Metadata = {
-  title: 'PDF Page Remover — Delete Pages from PDF Free Online | QuickToolify',
-  description: 'Delete specific pages from PDF online FREE. Remove unwanted pages from PDF instantly — no signup, no watermark, 100% free. Best free PDF page remover tool.',
+  title: 'PDF Page Remover â€” Delete Pages from PDF Free Online | QuickToolify',
+  description: 'Delete specific pages from PDF online FREE. Remove unwanted pages from PDF instantly â€” no signup, no watermark, 100% free. Best free PDF page remover tool.',
   keywords: 'delete pages from pdf, pdf page remover, remove pages from pdf free, delete pdf pages online, remove page from pdf free, pdf page deleter free, delete specific pages pdf, remove unwanted pages pdf, pdf page editor free online, delete blank pages pdf free',
   openGraph: {
-    title: 'PDF Page Remover — Delete Pages from PDF Free | QuickToolify',
+    title: 'PDF Page Remover â€” Delete Pages from PDF Free | QuickToolify',
     description: 'Remove specific pages from PDF free. No signup, no watermark. Instant results.',
     url: TOOL, siteName: 'QuickToolify', type: 'website', locale: 'en_US',
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', title: 'PDF Page Remover — Free | QuickToolify', description: 'Delete pages from PDF free. No signup.', images: ['https://www.quicktoolify.com/api/og?title=PDF%20Page%20Remover&category=PDF%20Tools&color=%238b5cf6&emoji=%F0%9F%93%84'] },
+  twitter: { card: 'summary_large_image', title: 'PDF Page Remover â€” Free | QuickToolify', description: 'Delete pages from PDF free. No signup.', images: ['https://www.quicktoolify.com/api/og?title=PDF%20Page%20Remover&category=PDF%20Tools&color=%238b5cf6&emoji=%F0%9F%93%84'] },
   alternates: { canonical: TOOL },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' } },
 }
@@ -41,10 +41,10 @@ const appSchema = {
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: 'How to delete pages from PDF for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF Page Remover. Select the pages to delete and download the cleaned PDF free — no signup, no watermark.' } },
+    { '@type': 'Question', name: 'How to delete pages from PDF for free?', acceptedAnswer: { '@type': 'Answer', text: 'Upload your PDF on QuickToolify PDF Page Remover. Select the pages to delete and download the cleaned PDF free â€” no signup, no watermark.' } },
     { '@type': 'Question', name: 'Can I delete multiple pages at once?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! Select multiple page numbers to remove all at once. The remaining pages are preserved in their original order.' } },
     { '@type': 'Question', name: 'Will removing pages affect the remaining content?', acceptedAnswer: { '@type': 'Answer', text: 'No. All remaining pages keep their original content, formatting, images and text exactly as they were.' } },
-    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs in your browser using pdf-lib and pdfjs-dist. Your PDF never leaves your device — 100% private.' } },
+    { '@type': 'Question', name: 'Is my PDF uploaded to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing runs in your browser using pdf-lib and pdfjs-dist. Your PDF never leaves your device â€” 100% private.' } },
     { '@type': 'Question', name: 'What is the maximum file size?', acceptedAnswer: { '@type': 'Answer', text: 'You can upload PDFs up to 50MB. Unlimited page removals, completely free.' } },
   ],
 }
@@ -62,19 +62,19 @@ const breadcrumbSchema = {
 const _howToSchema_pdf_page_remover = {
   '@context': 'https://schema.org',
   '@type': 'HowTo',
-  name: "How to Use PDF Page Remover — Delete Pages from PDF Free Online Free Online",
+  name: "How to Use PDF Page Remover â€” Delete Pages from PDF Free Online Free Online",
   totalTime: 'PT30S',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '0' },
   step: [
-    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the PDF Page Remover — Delete Pages from PDF Free Online. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/pdf-page-remover' },
-    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the PDF Page Remover — Delete Pages from PDF Free Online requires.", url: 'https://www.quicktoolify.com/tools/pdf-page-remover' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/pdf-page-remover' }
+    { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the PDF Page Remover â€” Delete Pages from PDF Free Online. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/pdf-page-remover' },
+    { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the PDF Page Remover â€” Delete Pages from PDF Free Online requires.", url: 'https://www.quicktoolify.com/tools/pdf-page-remover' },
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/pdf-page-remover' }
   ],
 };
 
 export default function PdfPageRemoverPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -82,7 +82,7 @@ export default function PdfPageRemoverPage() {
       <ToolLayout activeCategorySlug="pdf-tools">
         <ToolHeader
           title="PDF Page Remover"
-          subtitle="Delete Pages from PDF Free Online — Select &amp; Remove Instantly."
+          subtitle="Delete Pages from PDF Free Online â€” Select &amp; Remove Instantly."
           description="Remove specific, blank or unwanted pages from PDF. No signup, no watermark. 100% free PDF page remover."
           rating={4.8} reviews="7.6K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-page-remover"
@@ -103,13 +103,13 @@ export default function PdfPageRemoverPage() {
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">50MB</span><span className="j2p-stat-lbl">Max File Size</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private — No Upload</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">100%</span><span className="j2p-stat-lbl">Private â€” No Upload</span></div>
         </div>
         <SimpleAdSlots position="between" />
         <section className="j2p-seo-section">
           <div className="j2p-seo-content">
-            <h2>PDF Page Remover — Delete Pages from PDF Free Online</h2>
-            <p>QuickToolify&apos;s <strong>free PDF page remover</strong> lets you delete specific pages from PDF documents instantly — in your browser using <strong>pdf-lib</strong>. Remove blank pages, confidential pages or unwanted sections. No signup, no watermark, completely free.</p>
+            <h2>PDF Page Remover â€” Delete Pages from PDF Free Online</h2>
+            <p>QuickToolify&apos;s <strong>free PDF page remover</strong> lets you delete specific pages from PDF documents instantly â€” in your browser using <strong>pdf-lib</strong>. Remove blank pages, confidential pages or unwanted sections. No signup, no watermark, completely free.</p>
             <h3>When Do You Need to Remove PDF Pages?</h3>
             <div className="j2p-usecases-grid">
               {[
@@ -126,7 +126,7 @@ export default function PdfPageRemoverPage() {
                 </div>
               ))}
             </div>
-            <h3>QuickToolify vs Smallpdf vs ILovePDF — Page Remover</h3>
+            <h3>QuickToolify vs Smallpdf vs ILovePDF â€” Page Remover</h3>
             <div className="j2p-compare-table" role="table">
               <div className="j2p-ct-head" role="row">
                 <div role="columnheader">Feature</div>
@@ -175,13 +175,13 @@ export default function PdfPageRemoverPage() {
           ]}
         />
         <SimpleAdSlots position="between" />
-        <FAQ title="Frequently Asked Questions — PDF Page Remover" subtitle="Everything about deleting PDF pages online free"
+        <FAQ title="Frequently Asked Questions â€” PDF Page Remover" subtitle="Everything about deleting PDF pages online free"
           faqs={[
-            { question: 'How to delete pages from PDF for free?', answer: 'Upload your PDF on QuickToolify PDF Page Remover. Select pages to delete and download cleaned PDF free — no signup, no watermark.' },
+            { question: 'How to delete pages from PDF for free?', answer: 'Upload your PDF on QuickToolify PDF Page Remover. Select pages to delete and download cleaned PDF free â€” no signup, no watermark.' },
             { question: 'Can I delete multiple pages at once?', answer: 'Yes! Select multiple page numbers to remove all at once. Remaining pages preserved in original order.' },
             { question: 'Will removing pages affect remaining content?', answer: 'No. All remaining pages keep original content, formatting, images and text.' },
             { question: 'How do I remove blank pages from PDF?', answer: 'Upload your PDF, identify blank page numbers, select them for removal and download the cleaned PDF.' },
-            { question: 'Is my PDF uploaded to a server?', answer: 'No. All processing runs in your browser. Your PDF never leaves your device — 100% private.' },
+            { question: 'Is my PDF uploaded to a server?', answer: 'No. All processing runs in your browser. Your PDF never leaves your device â€” 100% private.' },
             { question: 'What is the maximum file size?', answer: 'You can upload PDFs up to 50MB. Unlimited page removals, completely free.' },
           ]}
         />

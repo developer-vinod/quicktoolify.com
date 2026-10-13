@@ -56,7 +56,7 @@ const _howToSchema_what_is_my_ip = {
 
 export default function WhatIsMyIpPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="web-tools">

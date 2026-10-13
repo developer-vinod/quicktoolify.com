@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import FileCompressorClient from './FileCompressorClient';
@@ -78,12 +78,12 @@ const schemas = [
 ];
 
 const relatedTools = [
-  { name: 'Archive Extractor', slug: 'archive-extractor', description: 'Extract ZIP, RAR, 7Z files.', icon: '📦', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
-  { name: 'File Merger', slug: 'file-merger', description: 'Merge multiple files.', icon: '🔗', iconBg: '#fef3c7', iconColor: '#f59e0b' },
-  { name: 'File Splitter', slug: 'file-splitter', description: 'Split large files.', icon: '✂️', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'PDF Compressor', slug: 'pdf-compressor', description: 'Compress PDF files.', icon: '📄', iconBg: '#fecaca', iconColor: '#dc2626' },
-  { name: 'Image Compressor', slug: 'image-compressor', description: 'Compress images.', icon: '🖼️', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Video Compressor', slug: 'video-compressor', description: 'Compress videos.', icon: '🎬', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Archive Extractor', slug: 'archive-extractor', description: 'Extract ZIP, RAR, 7Z files.', icon: 'ðŸ“¦', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
+  { name: 'File Merger', slug: 'file-merger', description: 'Merge multiple files.', icon: 'ðŸ”—', iconBg: '#fef3c7', iconColor: '#f59e0b' },
+  { name: 'File Splitter', slug: 'file-splitter', description: 'Split large files.', icon: 'âœ‚ï¸', iconBg: '#dbeafe', iconColor: '#3b82f6' },
+  { name: 'PDF Compressor', slug: 'pdf-compressor', description: 'Compress PDF files.', icon: 'ðŸ“„', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Image Compressor', slug: 'image-compressor', description: 'Compress images.', icon: 'ðŸ–¼ï¸', iconBg: '#d1fae5', iconColor: '#10b981' },
+  { name: 'Video Compressor', slug: 'video-compressor', description: 'Compress videos.', icon: 'ðŸŽ¬', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -96,13 +96,13 @@ const _howToSchema_file_compressor = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the File Compressor. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/file-compressor' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the File Compressor requires.", url: 'https://www.quicktoolify.com/tools/file-compressor' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/file-compressor' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/file-compressor' }
   ],
 };
 
 export default function FileCompressorPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
@@ -115,7 +115,7 @@ export default function FileCompressorPage() {
           iconBg="#f5f3ff"
           iconColor="#7c3aed"
           title="File Compressor"
-          subtitle="Compress Files to ZIP Format   –   Free Online"
+          subtitle="Compress Files to ZIP Format   â€“   Free Online"
           description="Compress files to ZIP format instantly. Reduce file size and upload easier. No signup, works with all file types."
           rating={4.6}
           reviews="2.2K+ Reviews"
@@ -137,17 +137,17 @@ export default function FileCompressorPage() {
 
         <section className="j2p-seo-section" aria-label="About file-compressor">
           <div className="j2p-seo-content">
-            <h2 id="about">File Compressor — Compress Files to ZIP Free Online</h2>
+            <h2 id="about">File Compressor â€” Compress Files to ZIP Free Online</h2>
             <p>Compress multiple files into a ZIP archive instantly. Reduce file sizes by up to 90% for easy sharing and storage.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>

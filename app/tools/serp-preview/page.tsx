@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import SerpPreviewClient from './SerpPreviewClient';
@@ -68,7 +68,7 @@ const _howToSchema_serp_preview = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Google SERP Preview Tool. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/serp-preview' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Google SERP Preview Tool requires.", url: 'https://www.quicktoolify.com/tools/serp-preview' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/serp-preview' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/serp-preview' }
   ],
 };
 
@@ -84,7 +84,7 @@ const _breadcrumbSchema_serp_preview = {
 
 export default function SerpPreviewPage() {
   return (
-    <>>
+    <>
       <GlobalAds />
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
@@ -120,17 +120,17 @@ export default function SerpPreviewPage() {
 
         <section className="j2p-seo-section" aria-label="About serp-preview">
           <div className="j2p-seo-content">
-            <h2 id="about">SERP Preview — Preview How Your Page Looks in Google Free Online</h2>
+            <h2 id="about">SERP Preview â€” Preview How Your Page Looks in Google Free Online</h2>
             <p>Preview how your webpage will appear in Google search results. Check title length, meta description and optimize for higher CTR.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: '⚡', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
-                { icon: '🔒', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: '🚫', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: '💯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: '📱', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
-                { icon: '🌐', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
+                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
+                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -183,9 +183,9 @@ export default function SerpPreviewPage() {
         <RelatedTools
           title="Related SEO Tools"
           tools={[
-            { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', description: 'Audit your page metadata for SEO quality.', icon: '🛠️', iconBg: '#ede9fe', iconColor: '#7c3aed' },
-            { name: 'Canonical URL Checker', slug: 'canonical-url-checker', description: 'Validate canonical URLs to prevent duplicate content.', icon: '🔗', iconBg: '#dcfce7', iconColor: '#22c55e' },
-            { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword usage and content balance.', icon: '📊', iconBg: '#fef3c7', iconColor: '#d97706' },
+            { name: 'Meta Tag Analyzer', slug: 'meta-tag-analyzer', description: 'Audit your page metadata for SEO quality.', icon: 'ðŸ› ï¸', iconBg: '#ede9fe', iconColor: '#7c3aed' },
+            { name: 'Canonical URL Checker', slug: 'canonical-url-checker', description: 'Validate canonical URLs to prevent duplicate content.', icon: 'ðŸ”—', iconBg: '#dcfce7', iconColor: '#22c55e' },
+            { name: 'Keyword Density Checker', slug: 'keyword-density-checker', description: 'Analyze keyword usage and content balance.', icon: 'ðŸ“Š', iconBg: '#fef3c7', iconColor: '#d97706' },
           ]}
         />
         {/* Multiplex + In-Article bottom ads */}
