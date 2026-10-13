@@ -1,4 +1,5 @@
 /** @type {import('next').NextConfig} */
+// Build: 2026-10-13 — force rebuild
 const nextConfig = {
   reactStrictMode: true,
 
