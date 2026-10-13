@@ -65,14 +65,62 @@ export async function POST(req: NextRequest) {
   }
 }
 
-// GET — index only recent blog posts (last 7 days)
+// GET — index recent blog posts OR generate new blog post
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   const startTime = Date.now()
+  const mode = req.nextUrl.searchParams.get('mode') || 'index-recent'
 
+  // ── MODE: generate — generate + publish + index a new blog post ──────────
+  if (mode === 'generate') {
+    try {
+      const { generateAndSave } = await import('@/lib/blog-generator')
+      const { publishToAll } = await import('@/lib/blog-publisher')
+      const { submitToIndexNow } = await import('@/lib/auto-indexer')
+
+      // 1. Generate blog post
+      const result = await generateAndSave()
+      if (!result.success || !result.post) {
+        return NextResponse.json({ success: false, error: result.error || 'Generation failed', duration_ms: Date.now() - startTime }, { status: 500 })
+      }
+      const post = result.post
+
+      // 2. Publish to all platforms
+      let publishResults: Array<{ platform: string; success: boolean; url?: string; error?: string }> = []
+      try { publishResults = await publishToAll(post) } catch (e) { console.error('[Generate] publish failed:', e) }
+
+      // 3. IndexNow
+      const SITE = 'https://www.quicktoolify.com'
+      try { await submitToIndexNow([`${SITE}/blog/${post.slug}`]) } catch (e) { console.error('[Generate] IndexNow failed:', e) }
+
+      // 4. Save cross-post logs
+      try {
+        const { createClient } = await import('@supabase/supabase-js')
+        const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
+        const rows = publishResults.filter(r => r.success && r.url).map(r => ({
+          blog_slug: post.slug, platform: r.platform.toLowerCase().replace(/[^a-z0-9]/g,''), success: r.success, url: r.url || null, error: r.error || null,
+        }))
+        if (rows.length > 0) await sb.from('cross_post_logs').insert(rows)
+      } catch (e) { console.error('[Generate] save cross_post_logs failed:', e) }
+
+      const successCount = publishResults.filter(r => r.success).length
+      return NextResponse.json({
+        success: true,
+        duration_ms: Date.now() - startTime,
+        post: { title: post.title, slug: post.slug, url: `${SITE}/blog/${post.slug}` },
+        publish: { success: successCount, failed: publishResults.length - successCount, total: publishResults.length },
+      })
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err)
+      console.error('[Generate] Error:', msg)
+      return NextResponse.json({ success: false, error: msg, duration_ms: Date.now() - startTime }, { status: 500 })
+    }
+  }
+
+  // ── MODE: index-recent (default) — index last 7 days blogs ──────────────
   try {
     const { createClient } = await import('@supabase/supabase-js')
     const supabase = createClient(
@@ -101,7 +149,8 @@ export async function GET(req: NextRequest) {
       totalUrls: result.totalUrls,
       engines: result.results,
     })
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 })
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err)
+    return NextResponse.json({ success: false, error: msg }, { status: 500 })
   }
 }

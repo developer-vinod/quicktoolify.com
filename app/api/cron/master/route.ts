@@ -88,34 +88,34 @@ export async function GET(req: NextRequest) {
     result = await fireBackground('/api/cron/seo-engine?mode=full', secret)
 
   } else if (utcHour === 4) {
-    // 4 AM UTC — Blog generation #1
-    task = 'blog-cron-1'
-    result = await fireBackground('/api/admin/generate?topic=auto&publish=true', secret)
+    // 4 AM UTC — Blog generation #1 (uses existing auto-index GET with mode=generate)
+    task = 'blog-generate-1'
+    result = await fireBackground('/api/admin/auto-index?mode=generate', secret)
 
   } else if (utcHour === 6) {
-    // 6 AM UTC — IndexNow ping for recent posts
+    // 6 AM UTC — IndexNow ping recent posts
     task = 'index-recent'
-    result = await fireBackground('/api/cron/seo-engine?mode=index', secret)
+    result = await fireBackground('/api/admin/auto-index', secret)
 
   } else if (utcHour === 8) {
-    // 8 AM UTC — Bulk index ALL tools + categories
+    // 8 AM UTC — Bulk index all tools via existing bulk-index route
     task = 'bulk-index-all'
     result = await fireBackground('/api/admin/bulk-index', secret)
 
   } else if (utcHour === 10) {
-    // 10 AM UTC — Blog generation #2 (USA morning peak)
-    task = 'blog-cron-2'
-    result = await fireBackground('/api/admin/generate?topic=auto&publish=true', secret)
+    // 10 AM UTC — Blog generation #2
+    task = 'blog-generate-2'
+    result = await fireBackground('/api/admin/auto-index?mode=generate', secret)
 
   } else if (utcHour === 14) {
-    // 2 PM UTC — Blog generation #3 (India afternoon / USA morning)
-    task = 'blog-cron-3'
-    result = await fireBackground('/api/admin/generate?topic=auto&publish=true', secret)
+    // 2 PM UTC — Blog generation #3
+    task = 'blog-generate-3'
+    result = await fireBackground('/api/admin/auto-index?mode=generate', secret)
 
   } else if (utcHour === 16) {
     // 4 PM UTC — Blog generation #4 (USA afternoon peak)
-    task = 'blog-cron-4'
-    result = await fireBackground('/api/admin/generate?topic=auto&publish=true', secret)
+    task = 'blog-generate-4'
+    result = await fireBackground('/api/admin/auto-index?mode=generate', secret)
 
   } else if (utcHour === 2 && utcDay === 3) {
     // Wednesday 2 AM UTC — Deep SEO analysis

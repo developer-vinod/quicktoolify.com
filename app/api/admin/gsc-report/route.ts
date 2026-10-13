@@ -291,6 +291,65 @@ export async function GET(req: NextRequest) {
   const startTime = Date.now()
 
   try {
+
+    // ── SITEMAP FRESH — dynamic sitemap with today's date ──────────────────
+    // Usage: /api/admin/gsc-report?mode=sitemap
+    // Bypasses Vercel CDN cache (this route is never cached)
+    if (mode === 'sitemap') {
+      const { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } = await import('@/lib/sitemap-urls')
+      const { categories } = await import('@/lib/categories')
+      const { getAllBlogsFromSupabase } = await import('@/lib/blog-supabase')
+
+      const today = new Date().toISOString().split('T')[0]
+      const entries: string[] = []
+
+      const u = (loc: string, lastmod: string, freq: string, priority: number) =>
+        `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`
+
+      // Static pages
+      entries.push(u(SITE, today, 'daily', 1.0))
+      entries.push(u(`${SITE}/tools`, today, 'daily', 0.9))
+      entries.push(u(`${SITE}/blog`, today, 'daily', 0.9))
+      entries.push(u(`${SITE}/faq`, today, 'weekly', 0.8))
+      entries.push(u(`${SITE}/about`, today, 'monthly', 0.7))
+      entries.push(u(`${SITE}/contact`, today, 'monthly', 0.7))
+      entries.push(u(`${SITE}/privacy`, today, 'monthly', 0.6))
+      entries.push(u(`${SITE}/terms`, today, 'monthly', 0.6))
+
+      // Categories
+      const seen = new Set<string>()
+      for (const cat of categories) {
+        if (seen.has(cat.slug)) continue
+        seen.add(cat.slug)
+        entries.push(u(`${SITE}/category/${cat.slug}`, today, 'weekly', 0.85))
+      }
+
+      // Tools
+      for (const slug of LIVE_TOOL_SLUGS) {
+        entries.push(u(`${SITE}/tools/${slug}`, today, 'weekly', HIGH_PRIORITY_SLUGS.has(slug) ? 0.95 : 0.85))
+      }
+
+      // Blogs
+      try {
+        const posts = await getAllBlogsFromSupabase()
+        for (const post of posts) {
+          const d = (post.published_at || post.publish_date || today).split('T')[0]
+          entries.push(u(`${SITE}/blog/${post.slug}`, d, 'weekly', 0.8))
+        }
+      } catch { /* continue without blogs */ }
+
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>`
+
+      return new NextResponse(xml, {
+        headers: {
+          'Content-Type': 'application/xml; charset=utf-8',
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+          'X-Sitemap-Date': today,
+          'X-Total-URLs': String(entries.length),
+        },
+      })
+    }
+
     // Single URL inspection
     if (mode === 'inspect' && url) {
       const result = await inspectUrl(url)
