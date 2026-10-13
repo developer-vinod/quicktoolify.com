@@ -4,7 +4,7 @@
     "app/api/blog-generate/route.ts":             { "maxDuration": 10 },
     "app/api/blog-cron/route.ts":                 { "maxDuration": 10 },
     "app/api/admin/generate/route.ts":            { "maxDuration": 10 },
-    "app/api/admin/auto-index/route.ts":          { "maxDuration": 10 },
+    "app/api/admin/auto-index/route.ts":          { "maxDuration": 60 },
     "app/api/admin/index-blogs/route.ts":         { "maxDuration": 10 },
     "app/api/admin/seo-agent/route.ts":           { "maxDuration": 10 },
     "app/api/admin/catchup/route.ts":             { "maxDuration": 10 },
