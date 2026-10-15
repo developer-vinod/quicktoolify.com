@@ -5,6 +5,7 @@ import AgeCalculatorClient from '@/components/AgeCalculatorClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
+import RelatedBlogPosts from '@/components/RelatedBlogPosts'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -135,6 +136,8 @@ export default function AgeCalculatorPage() {
         />
         <SimpleAdSlots position="between" />
         <SimpleAdSlots position="bottom" />
+        <RelatedBlogPosts toolSlug="age-calculator" toolCategory="calculator-tools" />
+
 
         <CTABanner title="Explore 240+ Free Online Tools" subtitle="Calculators, date tools, image tools, PDF tools and more — 100% free, no account required." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>

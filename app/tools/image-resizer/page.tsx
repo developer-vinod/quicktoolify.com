@@ -5,6 +5,7 @@ import ImageResizerClient from './ImageResizerClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
+import RelatedBlogPosts from '@/components/RelatedBlogPosts'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -290,6 +291,8 @@ export default function ImageResizerPage() {
 
 
         <SimpleAdSlots position="bottom" />
+        <RelatedBlogPosts toolSlug="image-resizer" toolCategory="image-tools" />
+
 
 
         <CTABanner

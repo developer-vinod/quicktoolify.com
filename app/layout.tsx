@@ -1,9 +1,19 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import ConditionalLayout from '@/components/ConditionalLayout';
 import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
 import ErrorBoundary from '@/components/ErrorBoundary';
+
+// next/font eliminates render-blocking Google Fonts request — improves LCP/CLS
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  display: 'swap',
+  variable: '--font-inter',
+  preload: true,
+})
 
 const SITE = 'https://www.quicktoolify.com';
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE || process.env.GOOGLE_SITE_VERIFICATION;
@@ -203,7 +213,7 @@ const itemListSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <head>
         <meta charSet="utf-8" />
         {/* ── Google Search Console Verification (HARDCODED FOR RELIABILITY) ── */}

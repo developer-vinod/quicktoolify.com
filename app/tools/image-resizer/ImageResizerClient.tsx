@@ -1,16 +1,16 @@
-'use client'
+﻿'use client'
 import { useState, useCallback, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 
-/* ── Social Media presets ── */
+/* â”€â”€ Social Media presets â”€â”€ */
 const SOCIAL_PLATFORMS: Record<string, { label: string; presets: { label: string; w: number; h: number }[] }> = {
-  facebook:  { label: 'Facebook',    presets: [{ label:'Profile (170×170)', w:170,h:170 },{ label:'Cover (851×315)', w:851,h:315 },{ label:'Post (1200×630)', w:1200,h:630 },{ label:'Story (1080×1920)', w:1080,h:1920 },{ label:'Event Cover (1920×1080)', w:1920,h:1080 }] },
-  instagram: { label: 'Instagram',   presets: [{ label:'Square Post (1080×1080)', w:1080,h:1080 },{ label:'Portrait (1080×1350)', w:1080,h:1350 },{ label:'Landscape (1080×608)', w:1080,h:608 },{ label:'Story (1080×1920)', w:1080,h:1920 },{ label:'Profile (320×320)', w:320,h:320 }] },
-  twitter:   { label: 'Twitter / X', presets: [{ label:'Profile (400×400)', w:400,h:400 },{ label:'Header (1500×500)', w:1500,h:500 },{ label:'In-Stream (1600×900)', w:1600,h:900 }] },
-  youtube:   { label: 'YouTube',     presets: [{ label:'Thumbnail (1280×720)', w:1280,h:720 },{ label:'Channel Art (2560×1440)', w:2560,h:1440 },{ label:'Profile (800×800)', w:800,h:800 }] },
-  linkedin:  { label: 'LinkedIn',    presets: [{ label:'Profile (400×400)', w:400,h:400 },{ label:'Cover (1584×396)', w:1584,h:396 },{ label:'Post (1200×627)', w:1200,h:627 }] },
-  pinterest: { label: 'Pinterest',   presets: [{ label:'Pin (1000×1500)', w:1000,h:1500 },{ label:'Profile (165×165)', w:165,h:165 },{ label:'Board (222×150)', w:222,h:150 }] },
-  whatsapp:  { label: 'WhatsApp',    presets: [{ label:'Profile (500×500)', w:500,h:500 },{ label:'Status (1080×1920)', w:1080,h:1920 }] },
+  facebook:  { label: 'Facebook',    presets: [{ label:'Profile (170Ã—170)', w:170,h:170 },{ label:'Cover (851Ã—315)', w:851,h:315 },{ label:'Post (1200Ã—630)', w:1200,h:630 },{ label:'Story (1080Ã—1920)', w:1080,h:1920 },{ label:'Event Cover (1920Ã—1080)', w:1920,h:1080 }] },
+  instagram: { label: 'Instagram',   presets: [{ label:'Square Post (1080Ã—1080)', w:1080,h:1080 },{ label:'Portrait (1080Ã—1350)', w:1080,h:1350 },{ label:'Landscape (1080Ã—608)', w:1080,h:608 },{ label:'Story (1080Ã—1920)', w:1080,h:1920 },{ label:'Profile (320Ã—320)', w:320,h:320 }] },
+  twitter:   { label: 'Twitter / X', presets: [{ label:'Profile (400Ã—400)', w:400,h:400 },{ label:'Header (1500Ã—500)', w:1500,h:500 },{ label:'In-Stream (1600Ã—900)', w:1600,h:900 }] },
+  youtube:   { label: 'YouTube',     presets: [{ label:'Thumbnail (1280Ã—720)', w:1280,h:720 },{ label:'Channel Art (2560Ã—1440)', w:2560,h:1440 },{ label:'Profile (800Ã—800)', w:800,h:800 }] },
+  linkedin:  { label: 'LinkedIn',    presets: [{ label:'Profile (400Ã—400)', w:400,h:400 },{ label:'Cover (1584Ã—396)', w:1584,h:396 },{ label:'Post (1200Ã—627)', w:1200,h:627 }] },
+  pinterest: { label: 'Pinterest',   presets: [{ label:'Pin (1000Ã—1500)', w:1000,h:1500 },{ label:'Profile (165Ã—165)', w:165,h:165 },{ label:'Board (222Ã—150)', w:222,h:150 }] },
+  whatsapp:  { label: 'WhatsApp',    presets: [{ label:'Profile (500Ã—500)', w:500,h:500 },{ label:'Status (1080Ã—1920)', w:1080,h:1920 }] },
 }
 
 type Tab      = 'bysize' | 'percentage' | 'social'
@@ -65,7 +65,7 @@ export default function ImageResizerClient() {
   const [outputFmt, setOutputFmt]   = useState<'jpg'|'png'|'webp'>('jpg')
   const [quality, setQuality]       = useState(92)
 
-  /* ── load file ── */
+  /* â”€â”€ load file â”€â”€ */
   const handleFile = useCallback((f: File) => {
     setError(null)
     if (!['image/png','image/jpeg','image/jpg','image/webp'].includes(f.type)) {
@@ -86,7 +86,7 @@ export default function ImageResizerClient() {
     img.src = url
   }, [])
 
-  /* ── dimension helpers ── */
+  /* â”€â”€ dimension helpers â”€â”€ */
   const onWidthChange = (v: string) => {
     setWidth(v)
     if (lockRatio && v && !isNaN(Number(v))) {
@@ -116,15 +116,15 @@ export default function ImageResizerClient() {
     setHeight(String(fromPx(p.h, unit)))
   }
 
-  /* ── compute final dims ── */
+  /* â”€â”€ compute final dims â”€â”€ */
   const getFinalDims = (): { w: number; h: number } => {
     if (tab === 'percentage') return { w: Math.round(origW * pct / 100), h: Math.round(origH * pct / 100) }
     if (tab === 'social') { const p = SOCIAL_PLATFORMS[platform].presets[presetIdx]; return { w: p.w, h: p.h } }
     return { w: toPx(Number(width) || origW, unit), h: toPx(Number(height) || origH, unit) }
   }
 
-  /* ── live preview dimensions ──
-     Scale finalW×finalH to fit inside PREVIEW_BOX, showing actual aspect ratio change */
+  /* â”€â”€ live preview dimensions â”€â”€
+     Scale finalWÃ—finalH to fit inside PREVIEW_BOX, showing actual aspect ratio change */
   const getPreviewSize = () => {
     const { w, h } = getFinalDims()
     if (!w || !h) return { pw: PREVIEW_BOX, ph: PREVIEW_BOX }
@@ -137,11 +137,11 @@ export default function ImageResizerClient() {
     return { pw, ph }
   }
 
-  /* ── process ── */
+  /* â”€â”€ process â”€â”€ */
   const handleProcess = () => {
     if (!file) return
     const { w, h } = getFinalDims()
-    if (w < 1 || h < 1 || w > 8000 || h > 8000) { setError('Dimensions must be between 1–8000 px.'); return }
+    if (w < 1 || h < 1 || w > 8000 || h > 8000) { setError('Dimensions must be between 1â€“8000 px.'); return }
     const reader = new FileReader()
     reader.onload = () => {
       sessionStorage.setItem('qt_file_data',   reader.result as string)
@@ -193,7 +193,7 @@ export default function ImageResizerClient() {
             </svg>
             Choose Image File
           </label>
-          <p className="uploader-maxsize">Supports PNG, JPG, WebP · Max 20MB</p>
+          <p className="uploader-maxsize">Supports PNG, JPG, WebP Â· Max 20MB</p>
         </div>
         {error && <p className="uploader-error">{error}</p>}
         <TrustBadges />
@@ -205,13 +205,13 @@ export default function ImageResizerClient() {
     <section className="uploader-section">
       <div className="rs-layout">
 
-        {/* ── LEFT: Live Preview ── */}
+        {/* â”€â”€ LEFT: Live Preview â”€â”€ */}
         <div className="rs-preview-col">
           <p className="rs-preview-label">Live Preview</p>
 
-          {/* Outer box — fixed size, acts as canvas */}
+          {/* Outer box â€” fixed size, acts as canvas */}
           <div className="rs-preview-outer" style={{ width: PREVIEW_BOX, height: PREVIEW_BOX }}>
-            {/* Inner box — scales to show aspect ratio */}
+            {/* Inner box â€” scales to show aspect ratio */}
             <div
               className="rs-preview-inner"
               style={{
@@ -221,8 +221,8 @@ export default function ImageResizerClient() {
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview!} alt="Preview" className="rs-live-img"/>
-              {/* Resize handle dots — visual only */}
+              <img src={preview!} alt="Uploaded image preview — Image Resizer" className="rs-live-img"/>
+              {/* Resize handle dots â€” visual only */}
               <div className="rs-handle rs-handle-br"/>
               <div className="rs-handle rs-handle-r"/>
               <div className="rs-handle rs-handle-b"/>
@@ -233,23 +233,23 @@ export default function ImageResizerClient() {
           <div className="rs-size-badges">
             <div className="rs-badge-orig">
               <span className="rsb-dot rsb-dot-gray"/>
-              <span>Original: {origW}×{origH}px</span>
+              <span>Original: {origW}Ã—{origH}px</span>
             </div>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             <div className={`rs-badge-new ${scalePct > 100 ? 'rsbn-up' : scalePct < 100 ? 'rsbn-down' : 'rsbn-same'}`}>
               <span className="rsb-dot"/>
-              <span>New: {finalW}×{finalH}px</span>
-              <span className="rsb-pct">{scalePct > 100 ? '⬆' : scalePct < 100 ? '⬇' : '='} {scalePct}%</span>
+              <span>New: {finalW}Ã—{finalH}px</span>
+              <span className="rsb-pct">{scalePct > 100 ? 'â¬†' : scalePct < 100 ? 'â¬‡' : '='} {scalePct}%</span>
             </div>
           </div>
 
           <button className="uploader-change-btn" style={{marginTop:'0.6rem', alignSelf:'center'}}
             onClick={() => { setFile(null); setPreview(null) }}>
-            ← Choose different image
+            â† Choose different image
           </button>
         </div>
 
-        {/* ── RIGHT: Settings ── */}
+        {/* â”€â”€ RIGHT: Settings â”€â”€ */}
         <div className="rs-settings-col">
 
           {/* === RESIZE SETTINGS === */}
@@ -265,7 +265,7 @@ export default function ImageResizerClient() {
               ))}
             </div>
 
-            {/* ── By Size ── */}
+            {/* â”€â”€ By Size â”€â”€ */}
             {tab === 'bysize' && (
               <div className="rs-bysize">
                 <div className="rs-wh-row">
@@ -294,7 +294,7 @@ export default function ImageResizerClient() {
               </div>
             )}
 
-            {/* ── As Percentage ── */}
+            {/* â”€â”€ As Percentage â”€â”€ */}
             {tab === 'percentage' && (
               <div className="rs-pct-tab">
                 <label className="rs-label">Size</label>
@@ -315,12 +315,12 @@ export default function ImageResizerClient() {
                   </select>
                 </p>
                 {origW > 0 && (
-                  <div className="rs-pct-result">{Math.round(origW * pct / 100)} × {Math.round(origH * pct / 100)} px</div>
+                  <div className="rs-pct-result">{Math.round(origW * pct / 100)} Ã— {Math.round(origH * pct / 100)} px</div>
                 )}
               </div>
             )}
 
-            {/* ── Social Media ── */}
+            {/* â”€â”€ Social Media â”€â”€ */}
             {tab === 'social' && (
               <div className="rs-social-tab">
                 <div className="rs-field">
@@ -415,7 +415,7 @@ export default function ImageResizerClient() {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
             </svg>
-            Resize Image {finalW > 0 ? `→ ${finalW}×${finalH}px` : ''}
+            Resize Image {finalW > 0 ? `â†’ ${finalW}Ã—${finalH}px` : ''}
           </button>
         </div>
       </div>
@@ -432,7 +432,7 @@ function TrustBadges() {
         <div className="uti-icon uti-green">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <div><p className="uti-title">Secure Processing</p><p className="uti-desc">Runs entirely in your browser — never uploaded</p></div>
+        <div><p className="uti-title">Secure Processing</p><p className="uti-desc">Runs entirely in your browser â€” never uploaded</p></div>
       </div>
       <div className="uploader-trust-item">
         <div className="uti-icon uti-blue">

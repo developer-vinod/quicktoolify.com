@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 
@@ -100,7 +100,7 @@ export default function ImageCompressorClient() {
             </svg>
             Choose Image File
           </label>
-          <p className="uploader-maxsize">Supports PNG, JPG, WebP · Max 20MB</p>
+          <p className="uploader-maxsize">Supports PNG, JPG, WebP Â· Max 20MB</p>
         </div>
         {error && <p className="uploader-error">{error}</p>}
         <TrustBadges />
@@ -117,9 +117,9 @@ export default function ImageCompressorClient() {
           <p className="rs-preview-label">Preview</p>
           <div className="ic-preview-box">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={preview!} alt="Preview" className="ic-preview-img"/>
+            <img src={preview!} alt="Uploaded image preview — Image Compressor" className="ic-preview-img"/>
             <div className="ic-preview-info">
-              <span>{origW} × {origH}px · {(file.size / 1024).toFixed(0)} KB</span>
+              <span>{origW} Ã— {origH}px Â· {(file.size / 1024).toFixed(0)} KB</span>
             </div>
           </div>
 
@@ -144,7 +144,7 @@ export default function ImageCompressorClient() {
 
           <button className="uploader-change-btn" style={{marginTop:'0.5rem',alignSelf:'center'}}
             onClick={() => { setFile(null); setPreview(null) }}>
-            ← Choose different image
+            â† Choose different image
           </button>
         </div>
 
@@ -204,9 +204,9 @@ export default function ImageCompressorClient() {
                 ))}
               </div>
               <p className="ic-fmt-hint">
-                {outputFmt === 'jpg' ? '✓ Best for photos. Smallest file size.' :
-                 outputFmt === 'png' ? '✓ Lossless. Supports transparency.' :
-                 '✓ Modern format. 30% smaller than JPG.'}
+                {outputFmt === 'jpg' ? 'âœ“ Best for photos. Smallest file size.' :
+                 outputFmt === 'png' ? 'âœ“ Lossless. Supports transparency.' :
+                 'âœ“ Modern format. 30% smaller than JPG.'}
               </p>
             </div>
           </div>
@@ -248,7 +248,7 @@ export default function ImageCompressorClient() {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/>
             </svg>
-            Compress Image — Save ~{savings}%
+            Compress Image â€” Save ~{savings}%
           </button>
         </div>
       </div>
@@ -264,7 +264,7 @@ function TrustBadges() {
         <div className="uti-icon uti-green">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <div><p className="uti-title">Secure Processing</p><p className="uti-desc">Runs in your browser — never uploaded</p></div>
+        <div><p className="uti-title">Secure Processing</p><p className="uti-desc">Runs in your browser â€” never uploaded</p></div>
       </div>
       <div className="uploader-trust-item">
         <div className="uti-icon uti-blue">

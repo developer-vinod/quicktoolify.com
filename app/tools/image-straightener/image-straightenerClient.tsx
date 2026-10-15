@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useRef } from 'react';
 import ToolHeader from '@/components/ToolHeader';
@@ -72,7 +72,7 @@ export default function ImageStraightenerClient() {
           {preview && (
             <>
               <div>
-                <label className="block text-sm font-medium mb-2">Rotation: {rotation}°</label>
+                <label className="block text-sm font-medium mb-2">Rotation: {rotation}Â°</label>
                 <input
                   type="range"
                   min="-45"
@@ -84,7 +84,7 @@ export default function ImageStraightenerClient() {
                 />
               </div>
 
-              <img src={preview} alt="Preview" className="max-w-full rounded-lg" style={{ transform: `rotate(${rotation}deg)` }} />
+              <img src={preview} alt="Uploaded image preview — Image Straightener" className="max-w-full rounded-lg" style={{ transform: `rotate(${rotation}deg)` }} />
 
               <button
                 onClick={applyRotation}

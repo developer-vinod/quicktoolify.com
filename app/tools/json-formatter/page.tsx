@@ -5,6 +5,7 @@ import JsonFormatterClient from './JsonFormatterClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
+import RelatedBlogPosts from '@/components/RelatedBlogPosts'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -258,6 +259,8 @@ export default function JsonFormatterPage() {
 
 
         <SimpleAdSlots position="bottom" />
+        <RelatedBlogPosts toolSlug="json-formatter" toolCategory="developer-tools" />
+
 
 
         <CTABanner

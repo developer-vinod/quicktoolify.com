@@ -5,6 +5,7 @@ import ImageCompressorClient from './ImageCompressorClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
+import RelatedBlogPosts from '@/components/RelatedBlogPosts'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -266,6 +267,10 @@ export default function ImageCompressorPage() {
             { name: 'WebP Converter', description: 'Convert WebP to JPG/PNG for free', slug: 'webp-converter' },
           ]}
         />
+
+        <SimpleAdSlots position="between" />
+
+        <RelatedBlogPosts toolSlug="image-compressor" toolCategory="image-tools" />
 
         <SimpleAdSlots position="between" />
 

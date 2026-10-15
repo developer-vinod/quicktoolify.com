@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import GrammarClient from './GrammarClient';
@@ -102,6 +102,8 @@ export default function GrammarPage() {
       {/* Multiplex + In-Article bottom ads */}
 
       <SimpleAdSlots position="bottom" />
+        <RelatedBlogPosts toolSlug="grammar-checker" toolCategory="text-tools" />
+
 
       <CTABanner />
     </ToolLayout>

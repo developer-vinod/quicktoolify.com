@@ -5,6 +5,7 @@ import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
+import RelatedBlogPosts from '@/components/RelatedBlogPosts'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -192,6 +193,8 @@ export default function PdfToJpgPage() {
         {/* Multiplex + In-Article bottom ads */}
 
         <SimpleAdSlots position="bottom" />
+        <RelatedBlogPosts toolSlug="pdf-to-jpg" toolCategory="pdf-tools" />
+
 
         <CTABanner title="Explore 240+ Free AI-Powered Tools" subtitle="PDF tools, image tools and more. No account needed." ctaText="Explore All Free Tools" ctaHref="/" />
       </ToolLayout>

@@ -5,7 +5,8 @@ import ToolHeader from '@/components/ToolHeader';
 import PasswordGeneratorClient from './PasswordGeneratorClient';
 import HowItWorks from '@/components/HowItWorks';
 import WhyChoose from '@/components/WhyChoose';
-import RelatedTools from '@/components/RelatedTools';
+import RelatedTools from '@/components/RelatedTools'
+import RelatedBlogPosts from '@/components/RelatedBlogPosts';
 import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
@@ -202,6 +203,8 @@ export default function PasswordGeneratorPage() {
         {/* Multiplex + In-Article bottom ads */}
 
         <SimpleAdSlots position="bottom" />
+        <RelatedBlogPosts toolSlug="password-generator" toolCategory="security-tools" />
+
 
         <CTABanner />
       </ToolLayout>

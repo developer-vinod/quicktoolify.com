@@ -5,6 +5,7 @@ import VideoToMp3Client from './VideoToMp3Client'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
+import RelatedBlogPosts from '@/components/RelatedBlogPosts'
 import FAQ from '@/components/FAQ'
 import CTABanner from '@/components/CTABanner'
 import SimpleAdSlots from '@/components/SimpleAdSlots'
@@ -162,6 +163,8 @@ export default function VideoToMp3Page() {
         {/* Multiplex + In-Article bottom ads */}
 
         <SimpleAdSlots position="bottom" />
+        <RelatedBlogPosts toolSlug="video-to-mp3" toolCategory="video-tools" />
+
 
         <CTABanner />
       </ToolLayout>
