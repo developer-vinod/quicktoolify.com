@@ -8,6 +8,7 @@ import FAQ from '@/components/FAQ';
 import CTABanner from '@/components/CTABanner';
 import SimpleAdSlots from '@/components/SimpleAdSlots';
 import GlobalAds from '@/components/GlobalAds'
+import RelatedBlogPosts from '@/components/RelatedBlogPosts'
 
 const SITE = 'https://www.quicktoolify.com';
 const TOOL = `${SITE}/tools/grammar-checker`;
