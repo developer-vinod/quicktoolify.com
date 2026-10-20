@@ -1,5 +1,19 @@
 'use client';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
+import { categories as toolCategories } from '@/lib/categories';
+import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls';
+import { HOMEPAGE_FAQS } from '@/lib/homepage-content';
+
+const liveToolSlugs = new Set(LIVE_TOOL_SLUGS);
+const liveToolCount = liveToolSlugs.size;
+const liveCategoryCount = new Set(toolCategories.map((category) => category.slug)).size;
+
+function getCategoryToolCount(slug: string) {
+  const category = toolCategories.find((item) => item.slug === slug);
+  return category
+    ? new Set(category.tools.filter((tool) => tool.isLive && liveToolSlugs.has(tool.slug)).map((tool) => tool.slug)).size
+    : 0;
+}
 import Image from 'next/image';
 
 const categories = [
@@ -21,18 +35,7 @@ const categories = [
   { name: 'File Tools',         sub: 'Split, merge, compress & manage files.',             count: '8+',  color: '#f59e0b', bg: '#fef3c7', slug: 'file-tools',          icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> },
 ];
 
-const faqs = [
-  { question: 'Is QuickToolify really free?',      a: 'Yes! QuickToolify is 100% free forever. No hidden charges, no premium plans, no credit card required. Every single tool is free forever — always.' },
-  { question: 'Do I need to create an account?',   a: 'No account needed. Just open any tool and start using it instantly. No sign-up, no login required.' },
-  { question: 'Do you store my data or files?',    a: 'Never. All files are processed in your browser or deleted immediately after use. We never store your data or files on our servers.' },
-  { question: 'Are the tools safe to use?',        a: 'Absolutely. All tools are secure, private, and safe. Your data is never shared with third parties. Perfect for users in USA, UK, Canada, and Australia.' },
-  { question: 'Can I use QuickToolify on mobile?', answer: 'Yes! QuickToolify is fully responsive and works perfectly on all devices — mobile, tablet, and desktop. Access tools from anywhere in the world.' },
-  { question: 'How fast will I get my results?',   a: 'Results are instant. Most tools deliver output in under 5 seconds, powered by AI for accuracy and speed.' },
-  { question: 'Do you add watermarks to output files?', a: 'No! All tools provide watermark-free outputs. Your files remain clean and professional.' },
-  { question: 'What tools does QuickToolify offer?', a: 'QuickToolify offers 240+ free tools including AI writer, image compressor, PDF converter, background remover, SEO tools, developer tools, text tools, and many more.' },
-  { question: 'Is QuickToolify available worldwide?', a: 'Yes! QuickToolify is available globally. Users from USA, UK, Canada, Australia, and all other countries can access all tools for free.' },
-  { question: 'Can I use QuickToolify for commercial purposes?', a: 'Yes! All tools are free for both personal and commercial use. No restrictions on how you use your results.' },
-];
+const faqs = HOMEPAGE_FAQS;
 
 export default function Sections2() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -70,12 +73,12 @@ export default function Sections2() {
                 <span>QuickToolify</span>
               </div>
               <ul className="pd-list pd-list-check">
-                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 240+ Free Forever AI Tools</li>
-                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> 14+ Powerful Categories</li>
-                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free Forever — No Signup Ever</li>
-                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Instant Results, No Limits</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Browse {liveToolCount} listed tool pages</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Explore {liveCategoryCount} tool categories</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Check each tool for its features and limits</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg> Tools for files, text, images and code</li>
               </ul>
-          <a href="/category/image-tools" className="pd-cta">Get All Tools Free →</a>
+          <a href="/tools" className="pd-cta">Browse All Tools →</a>
             </div>
 
             {/* SaaS Tools */}
@@ -88,7 +91,7 @@ export default function Sections2() {
                 <li>Expensive plans</li>
                 <li>Usage limits</li>
                 <li>Limited features</li>
-                <li>Data not private</li>
+                <li>External services may have different data policies</li>
               </ul>
             </div>
           </div>
@@ -101,14 +104,14 @@ export default function Sections2() {
       <section className="cats-section">
         <div className="container">
           <h2 className="cats-heading">
-            240+ Free Forever Tools Across <span className="sec-purple">14 Categories</span>
+            {liveToolCount} Tool Pages Across <span className="sec-purple">{liveCategoryCount} Categories</span>
           </h2>
-          <p className="cats-sub">Powerful AI tools for every need. All 100% free forever — no signup, no watermark.</p>
+          <p className="cats-sub">Browse tools by category. Open a tool page to see its supported features, usage limits and data handling.</p>
           
           <div className="cats-grid">
             {categories.map((cat, i) => (
-              <>
-                <div key={i} className="cat-card">
+              <Fragment key={cat.slug}>
+                <div className="cat-card">
                   <div className="cat-top">
                     <span className="cat-ico" style={{ background: cat.bg }}>{cat.icon}</span>
                     <div>
@@ -116,7 +119,7 @@ export default function Sections2() {
                       <p className="cat-desc">{cat.sub}</p>
                     </div>
                   </div>
-                  <p className="cat-count" style={{ color: cat.color }}>{cat.count} Tools</p>
+                  <p className="cat-count" style={{ color: cat.color }}>{getCategoryToolCount(cat.slug)} listed tools</p>
                   <a href={`/category/${cat.slug}`} className="cat-btn" style={{ background: cat.color }}>
                     Explore Tools →
                   </a>
@@ -124,18 +127,18 @@ export default function Sections2() {
                 {(i + 1) % 6 === 0 && i !== categories.length - 1 && (
                   <div key={`gap-${i}`} style={{ gridColumn: '1 / -1' }} />
                 )}
-              </>
+              </Fragment>
             ))}
           </div>
 
           {/* Stats strip */}
           <div className="cats-stats">
             {[
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, val: '240+', lbl: 'AI-Powered Tools' },
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>, val: '14+', lbl: 'Powerful Categories' },
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>, val: '0', lbl: 'Signup Required' },
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, val: '0', lbl: 'Watermarks Added' },
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, val: '100%', lbl: 'Free Forever — No Signup' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, val: String(liveToolCount), lbl: 'Listed Tool Pages' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>, val: String(liveCategoryCount), lbl: 'Tool Categories' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>, val: 'Varies', lbl: 'Account requirements' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, val: 'Per tool', lbl: 'Data handling details' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, val: 'Check page', lbl: 'Usage and output terms' },
             ].map((s, i) => (
               <div key={i} className="cats-stat">
                 <span className="cats-stat-ico">{s.icon}</span>
@@ -236,9 +239,9 @@ export default function Sections2() {
           <div className="cta-rocket">🚀</div>
           <div className="cta-text">
             <h2>Ready to Boost Your Productivity?</h2>
-            <p>Join professionals who trust QuickToolify for fast, accurate &amp; <strong>free forever</strong> AI tools — no signup, no watermark, no limits.</p>
+            <p>Choose a tool for your task and review its features, usage limits and data-handling notes.</p>
           </div>
-          <a href="/category/image-tools" className="pd-cta">Explore All Free Forever Tools →</a>
+          <a href="/tools" className="pd-cta">Browse All Tools →</a>
         </div>
       </section>
     </>

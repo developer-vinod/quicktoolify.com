@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import ToolHeader from '@/components/ToolHeader';
 import ToolAdSlots from '@/components/ToolAdSlots';
 
 export default function PageTitleExtractorClient() {
@@ -14,11 +13,7 @@ export default function PageTitleExtractorClient() {
 
   return (
     <>
-      <ToolHeader
-        title="Page Title Extractor"
-        description="Extract page titles from URLs."
-        keyword="page title extractor"
-      />
+
 
       <div className="max-w-4xl mx-auto p-4 space-y-4">
         <div className="grid md:grid-cols-2 gap-4">

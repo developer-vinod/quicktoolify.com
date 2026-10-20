@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import ToolHeader from '@/components/ToolHeader';
 import ToolAdSlots from '@/components/ToolAdSlots';
 
 export default function HtmlMinifierClient() {
@@ -15,11 +14,7 @@ export default function HtmlMinifierClient() {
 
   return (
     <>
-      <ToolHeader
-        title="HTML Minifier"
-        description="Minify HTML code to reduce file size and improve performance."
-        keyword="html minifier"
-      />
+
 
       <div className="max-w-4xl mx-auto p-4 space-y-4">
         <div className="grid md:grid-cols-2 gap-4">

@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import ToolLayout from '@/components/ToolLayout';
-import ToolHeader from '@/components/ToolHeader';
 import HowItWorks from '@/components/HowItWorks';
 import FAQ from '@/components/FAQ';
 import RelatedTools from '@/components/RelatedTools';
@@ -68,14 +67,7 @@ export default function JavaScriptMinifierClient() {
 
   return (
     <ToolLayout>
-      <ToolHeader
-        slug="javascript-minifier"
-        title="JavaScript Minifier"
-        subtitle="Compress JavaScript code"
-        description="Minify your JavaScript code to reduce file size. Remove comments, whitespace, and unnecessary characters. Faster loading and reduced bandwidth usage."
-        reviews="3920"
-        categorySlug="developer-tools"
-      />
+
 
       <SimpleAdSlots position="top" />
 

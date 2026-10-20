@@ -97,3 +97,6 @@ console-google-secret*.json
 *credentials*.json
 *oauth*.json
 google-cloud-key*.json
+
+# Local Google OAuth client credentials
+console-google-secret(29-07-26).json

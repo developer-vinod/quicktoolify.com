@@ -1,17 +1,17 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { categories } from '@/lib/categories'
-import { NativeBanner } from '@/components/AdSlots'
+import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls'
 
 const SITE = 'https://www.quicktoolify.com'
 
 export const metadata: Metadata = {
-  title: 'All 240+ Free Online Tools — Browse by Category | QuickToolify',
-  description: 'Browse all 240+ free online tools on QuickToolify. Image tools, PDF tools, video tools, SEO tools, developer tools, calculators and more. No signup, 100% free.',
+  title: 'Online Tools Directory by Category | QuickToolify',
+  description: 'Browse QuickToolify tools by category, including image, PDF, video, SEO, developer and text utilities. Open a tool page for its features and requirements.',
   alternates: { canonical: `${SITE}/tools` },
   openGraph: {
-    title: 'All 240+ Free Online Tools — QuickToolify',
-    description: 'Browse 240+ free online tools by category. No signup, no cost, instant results.',
+    title: 'Online Tools Directory | QuickToolify',
+    description: 'Browse online tools by category and open each page for supported features and requirements.',
     type: 'website', url: `${SITE}/tools`, siteName: 'QuickToolify',
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'All Free Tools' }],
   },
@@ -36,9 +36,20 @@ function getUniqueCats() {
   })
 }
 
+const liveToolSlugs = new Set(LIVE_TOOL_SLUGS)
+
+function getLiveTools(cat: (typeof categories)[number]) {
+  const seen = new Set<string>()
+  return cat.tools.filter(tool => {
+    if (!tool.isLive || !liveToolSlugs.has(tool.slug) || seen.has(tool.slug)) return false
+    seen.add(tool.slug)
+    return true
+  })
+}
+
 export default function AllToolsPage() {
   const uniqueCats = getUniqueCats()
-  const totalLive = uniqueCats.reduce((acc, cat) => acc + cat.tools.filter(t => t.isLive).length, 0)
+  const totalLive = liveToolSlugs.size
 
   return (
     <>
@@ -48,16 +59,13 @@ export default function AllToolsPage() {
         {/* Hero */}
         <section className="all-tools-hero">
           <div className="all-tools-hero-inner">
-            <h1 className="all-tools-title">All {totalLive}+ Free Online Tools</h1>
+            <h1 className="all-tools-title">Browse {totalLive} Online Tools</h1>
             <p className="all-tools-subtitle">
-              Browse every tool we offer, organized by category.<br />
-              No signup. No cost. No watermark. Instant results.
+              Explore the available tools by category. Open a tool page to check its features, processing method, and any usage requirements.
             </p>
             <div className="all-tools-badges">
-              <span>✅ 100% Free</span>
-              <span>✅ No Signup</span>
-              <span>✅ No Watermark</span>
-              <span>✅ Browser-Based</span>
+              <span>Browse by category</span>
+              <span>Tool details on each page</span>
             </div>
           </div>
         </section>
@@ -71,7 +79,7 @@ export default function AllToolsPage() {
                 <a key={cat.slug} href={`#${cat.slug}`} className="all-tools-cat-chip"
                   style={{ background: cat.bg, color: cat.color }}>
                   {cat.name}
-                  <span>{cat.tools.filter(t => t.isLive).length}</span>
+                  <span>{getLiveTools(cat).length}</span>
                 </a>
               ))}
             </div>
@@ -82,7 +90,7 @@ export default function AllToolsPage() {
         <section className="all-tools-body">
           <div className="all-tools-container">
             {uniqueCats.map((cat) => {
-              const liveTools = cat.tools.filter(t => t.isLive)
+              const liveTools = getLiveTools(cat)
               if (liveTools.length === 0) return null
               return (
                 <div key={cat.slug} id={cat.slug} className="all-tools-cat-section">

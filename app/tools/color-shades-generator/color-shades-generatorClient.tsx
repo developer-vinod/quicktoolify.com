@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import ToolHeader from '@/components/ToolHeader';
 import ToolAdSlots from '@/components/ToolAdSlots';
 
 export default function ColorShadesGeneratorClient() {
@@ -15,11 +14,7 @@ export default function ColorShadesGeneratorClient() {
 
   return (
     <>
-      <ToolHeader
-        title="Color Shades Generator"
-        description="Generate color shades, tints, and variations from a base color."
-        keyword="color shades generator"
-      />
+
 
       <div className="max-w-4xl mx-auto p-4 space-y-4">
         <div className="grid md:grid-cols-2 gap-4">

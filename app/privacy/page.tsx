@@ -2,15 +2,15 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 
 const SITE = 'https://www.quicktoolify.com'
-const LAST_UPDATED = 'July 22, 2026'
+const LAST_UPDATED = 'October 20, 2026'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — QuickToolify',
-  description: 'QuickToolify Privacy Policy. We do not collect personal data, sell your information, or require registration. Learn how we handle your data and files.',
+  description: 'Learn how QuickToolify, Google Analytics, advertising and individual tool providers may process data.',
   alternates: { canonical: `${SITE}/privacy` },
   openGraph: {
     title: 'Privacy Policy — QuickToolify',
-    description: 'QuickToolify does not collect personal data or sell your information. 100% private.',
+    description: 'Information about analytics, advertising and data handling for individual tools.',
     type: 'website', url: `${SITE}/privacy`, siteName: 'QuickToolify',
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Privacy Policy' }],
   },
@@ -19,39 +19,22 @@ export const metadata: Metadata = {
 
 const sections = [
   {
-    title: '1. Information We Do NOT Collect',
-    content: `QuickToolify is designed to work without any personal data collection. We do not:
-• Require you to create an account or register
-• Collect your name, email address, or phone number
-• Store any files you upload or process
-• Track your personal identity across sessions
-• Sell, rent, or share your data with third parties`,
+    title: '1. Data processed by the website and its providers',
+    content: `QuickToolify uses Google Analytics to measure website usage and Google AdSense to serve advertisements. These services may process information through cookies or similar technologies under their own privacy terms. Individual tools may also use additional providers; consult the tool page before submitting data. This policy does not claim that the website is free of tracking or third-party processing.`,
   },
   {
     title: '2. Files You Upload',
-    content: `When you use tools that process files (images, PDFs, audio, video), those files are either:
-• Processed entirely in your browser (client-side) — the file never leaves your device, or
-• Temporarily uploaded to our server for processing and immediately deleted after your session ends.
-
-We do not keep, analyze, or share uploaded files. All server-processed files are automatically deleted within minutes of processing.`,
+    content: `File processing depends on the individual tool. Some tools process data in your browser; others may send inputs to QuickToolify servers or an external provider. The tool page should describe supported inputs and any relevant limits. Do not submit sensitive files unless you have reviewed the processing and retention information for that tool and its providers.`,
   },
   {
     title: '3. Cookies & Local Storage',
-    content: `We use minimal cookies and browser local storage for:
-• Remembering your preferences (e.g., theme, tool settings)
-• Analytics to understand how tools are used (aggregated, anonymous)
-• Ad serving through our advertising partners
-
-We do not use cookies to track you personally or build advertising profiles.`,
+    content: `Google Analytics and Google AdSense may use cookies or similar technologies for analytics and advertising. Their processing is governed by Google's policies and settings. Check the available cookie and advertising controls in your browser and Google account.`,
   },
   {
     title: '4. Analytics',
-    content: `We use Google Analytics 4 to understand how users interact with QuickToolify. This data is:
-• Aggregated and anonymous — we cannot identify individual users
-• Used only to improve the platform and add better tools
-• Subject to Google's Privacy Policy (policies.google.com/privacy)
+    content: `We use Google Analytics 4 to measure website usage. Google may process data under its own policies and settings; QuickToolify cannot promise that analytics data is anonymous or that individual users cannot be distinguished by the provider.
 
-You can opt out of Google Analytics using the Google Analytics Opt-out Browser Add-on.`,
+See Google's Privacy Policy at policies.google.com/privacy and review the analytics controls available in your browser.`,
   },
   {
     title: '5. Advertising',
@@ -63,24 +46,21 @@ We also adhere to the Google Publisher Policies and Google Publisher Restriction
   },
   {
     title: '6. Third-Party Services',
-    content: `QuickToolify uses the following third-party services:
+    content: `QuickToolify may use the following third-party services, depending on the page or tool:
 • Google Analytics — for usage analytics (policies.google.com/privacy)
 • Google AdSense — for displaying advertisements (policies.google.com/technologies/ads)
-• Cloudinary — for server-side image processing (files deleted after processing)
+• Cloudinary — for image delivery and, where used, image processing. Review the relevant tool flow for data handling details.
 • Vercel — for hosting (subject to Vercel's Privacy Policy)
 
 Each service has its own privacy policy which governs their data practices.`,
   },
   {
     title: '7. Children\'s Privacy',
-    content: `QuickToolify does not knowingly collect any data from children under the age of 13. Our tools are general-purpose utilities suitable for all ages. If you believe a child has provided personal information, contact us at privacy@quicktoolify.com and we will delete it immediately.`,
+    content: `QuickToolify is not directed to children under the age of 13. If you believe a child has provided personal information, contact us at privacy@quicktoolify.com so we can review the request.`,
   },
   {
     title: '8. Data Security',
-    content: `While we do not collect personal data, we take security seriously:
-• All connections to QuickToolify are encrypted via HTTPS (TLS)
-• Server-processed files are stored in isolated, temporary storage
-• We regularly review our security practices and third-party integrations`,
+    content: `QuickToolify uses HTTPS for connections to the website. Data handling and retention for server-processed files can vary by tool and provider; check the relevant tool details before submitting data.`,
   },
   {
     title: '9. Changes to This Policy',
@@ -103,10 +83,9 @@ export default function PrivacyPage() {
           <nav className="legal-breadcrumb">
             <Link href="/">Home</Link> <span>›</span> <span>Privacy Policy</span>
           </nav>
-          <div className="legal-badge legal-badge-green">🛡️ Privacy First</div>
           <h1 className="legal-title">Privacy Policy</h1>
           <p className="legal-subtitle">
-            QuickToolify is built with privacy by design. We collect the absolute minimum data needed to run the platform. No account. No personal data. No tracking.
+            QuickToolify uses analytics and advertising services, and individual tools may process inputs differently. Review the notes below and each tool's page before submitting data.
           </p>
           <p className="legal-updated">Last Updated: {LAST_UPDATED}</p>
         </div>
@@ -116,12 +95,12 @@ export default function PrivacyPage() {
           <h2 className="legal-summary-title">⚡ Quick Summary</h2>
           <div className="legal-summary-grid">
             {[
-              { icon: '✅', text: 'No account or signup required' },
-              { icon: '✅', text: 'Files are never stored permanently' },
-              { icon: '✅', text: 'We don\'t sell your data — ever' },
-              { icon: '✅', text: 'Most tools work 100% in your browser' },
-              { icon: '✅', text: 'Anonymous analytics only' },
-              { icon: '✅', text: 'Free ad-supported, non-intrusive' },
+              { icon: 'ℹ️', text: 'Google Analytics measures website usage' },
+              { icon: 'ℹ️', text: 'Google AdSense serves advertisements' },
+              { icon: 'ℹ️', text: 'Data handling varies by tool and provider' },
+              { icon: 'ℹ️', text: 'Review tool details before uploading data' },
+              { icon: 'ℹ️', text: 'Third-party services have their own policies' },
+              { icon: 'ℹ️', text: 'Avoid submitting sensitive files without checking retention details' },
             ].map((item, i) => (
               <div key={i} className="legal-summary-item">
                 <span>{item.icon}</span> <span>{item.text}</span>

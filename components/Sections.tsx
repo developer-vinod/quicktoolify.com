@@ -1,137 +1,30 @@
 "use client";
-import Image from 'next/image';
 import { categories } from '@/lib/categories';
 import Link from 'next/link';
+import Image from 'next/image';
 import { AdAfterHowItWorks } from './HomepageAds';
+import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls';
 
 // deduplicate categories by slug (categories.ts may contain duplicates)
 const uniqueCategories = categories.filter((cat, idx, arr) => arr.findIndex(c => c.slug === cat.slug) === idx)
-const totalTools = categories.reduce((s, c) => s + c.tools.length, 0)
-const totalLiveTools = categories.reduce((s, c) => s + c.tools.filter(t => t.isLive).length, 0)
+const totalTools = new Set(LIVE_TOOL_SLUGS).size
 const totalCategories = uniqueCategories.length
 
 export default function Sections() {
   return (
     <>
       {/* ═══════════════════════════════════════
-          SECTION 1 — COMPARISON TABLE
+          SECTION 1 — QUICK OVERVIEW
       ═══════════════════════════════════════ */}
       <section className="compare-section">
         <div className="container">
-          <div className="sec-tag">WHY QUICKTOOLIFY?</div>
-          <h2 className="sec-heading">Why <span className="sec-purple">QuickToolify</span> Stands Above the Rest</h2>
-          <p className="sec-sub">See how we compare with other popular platforms.</p>
-
-          <div className="compare-table">
-            {/* Header row */}
-            <div className="ct-header">
-              <div className="ct-col ct-feat-col"><span className="ct-feat-title">Features</span></div>
-              <div className="ct-col ct-us">
-                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="ct-logo-img" width={32} height={32} />
-                <span className="ct-brand-name"><span style={{color:'#0f172a'}}>Quick</span><span style={{color:'#7c3aed'}}>Toolify</span></span>
-              </div>
-              <div className="ct-col ct-other">
-                <span className="ct-other-icon">🔧</span> Toolify.ai
-              </div>
-              <div className="ct-col ct-other">SmallSEOTools</div>
-              <div className="ct-col ct-other">iLovePDF</div>
-            </div>
-
-            {/* Feature rows */}
-            {[
-              {
-                feat: 'AI-Powered Tools', sub: 'Smarter, faster & accurate results',
-                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,
-                us: `${totalTools}+ AI Tools`, t: '120+ Tools', s: 'Limited', i: 'Limited',
-                usTick: true, tTick: true, sTick: false, iTick: false,
-              },
-              {
-                feat: '100% Free Forever', sub: 'All tools, no hidden charges, always free',
-                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>,
-                us: 'Free Forever', t: 'Limited Access', s: 'Ads & Limits', i: 'Limited',
-                usTick: true, tTick: false, sTick: false, iTick: false,
-              },
-              {
-                feat: 'No Account Required', sub: 'Use instantly, no sign up',
-                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>,
-                us: 'Yes', t: 'Sign Up Required', s: 'Not Required', i: 'Not Required',
-                usTick: true, tTick: false, sTick: true, iTick: true,
-              },
-              {
-                feat: 'No Data Stored', sub: 'Your files are never saved',
-                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
-                us: 'Never Stored', t: 'May Store Data', s: 'Stored for Some Tools', i: 'Stored',
-                usTick: true, tTick: false, sTick: false, iTick: false,
-              },
-              {
-                feat: 'Instant Delete', sub: 'Files deleted after use',
-                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>,
-                us: 'Instantly', t: 'Manual / Delayed', s: 'Not Always', i: 'Delayed',
-                usTick: true, tTick: false, sTick: false, iTick: false,
-              },
-              {
-                feat: 'Lightning Fast Speed', sub: 'Results delivered in seconds',
-                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,
-                us: 'Instant Results', t: 'Moderate Speed', s: 'Slow at Times', i: 'Average',
-                usTick: true, tTick: false, sTick: false, iTick: false,
-              },
-              {
-                feat: 'Tool Categories', sub: 'Across 14+ powerful categories',
-                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>,
-                us: '14+ Categories', t: '10+ Categories', s: 'Different Niche', i: 'PDF Focused',
-                usTick: true, tTick: true, sTick: false, iTick: false,
-              },
-              {
-                feat: 'Result Quality', sub: 'Faster, precise & reliable',
-                icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>,
-                us: '★★★★★', t: '★★★★☆', s: '★★★☆☆', i: '★★★★☆',
-                usTick: true, tTick: true, sTick: false, iTick: true, isRating: true,
-              },
-            ].map((row, i) => (
-              <div key={i} className={`ct-row ${i % 2 === 0 ? 'ct-row-even' : ''}`}>
-                <div className="ct-col ct-feat-col">
-                  <span className="ct-feat-icon">{row.icon}</span>
-                  <div>
-                    <strong>{row.feat}</strong>
-                    <span>{row.sub}</span>
-                  </div>
-                </div>
-                <div className="ct-col ct-us">
-                  {row.isRating
-                    ? <span className="ct-stars ct-stars-gold">{row.us}</span>
-                    : <><span className="ct-tick ct-tick-purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg></span><span className="ct-val ct-val-bold">{row.us}</span></>
-                  }
-                </div>
-                <div className="ct-col ct-other">
-                  {row.isRating
-                    ? <span className="ct-stars ct-stars-gold">{row.t}</span>
-                    : <><span className={`ct-tick ${row.tTick ? 'ct-tick-gray' : 'ct-tick-empty'}`}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={row.tTick ? '#64748b' : '#cbd5e1'} strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg></span><span className="ct-val">{row.t}</span></>
-                  }
-                </div>
-                <div className="ct-col ct-other">
-                  {row.isRating
-                    ? <span className="ct-stars ct-stars-muted">{row.s}</span>
-                    : <><span className={`ct-tick ${row.sTick ? 'ct-tick-gray' : 'ct-tick-empty'}`}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={row.sTick ? '#64748b' : '#cbd5e1'} strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg></span><span className="ct-val">{row.s}</span></>
-                  }
-                </div>
-                <div className="ct-col ct-other">
-                  {row.isRating
-                    ? <span className="ct-stars ct-stars-muted">{row.i}</span>
-                    : <><span className={`ct-tick ${row.iTick ? 'ct-tick-gray' : 'ct-tick-empty'}`}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={row.iTick ? '#64748b' : '#cbd5e1'} strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg></span><span className="ct-val">{row.i}</span></>
-                  }
-                </div>
-              </div>
-            ))}
-
-            {/* Bottom banner */}
-            <div className="ct-footer">
-              <span className="ct-crown">👑</span>
-              <p>
-                <span className="ct-footer-brand">QuickToolify</span> offers more, costs less, and respects your privacy.<br />
-                That's why professionals trust QuickToolify.
-              </p>
-              <span className="ct-rocket">🚀</span>
-            </div>
+          <div className="sec-tag">QUICK OVERVIEW</div>
+          <h2 className="sec-heading">Tools for <span className="sec-purple">everyday tasks</span></h2>
+          <p className="sec-sub">Browse the directory, choose a tool, and check its page for supported inputs, limits and data handling before use.</p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-slate-200 bg-white p-6"><h3 className="font-semibold">Files and documents</h3><p className="mt-2 text-slate-600">Find tools for common PDF, document and file tasks.</p></div>
+            <div className="rounded-xl border border-slate-200 bg-white p-6"><h3 className="font-semibold">Images and media</h3><p className="mt-2 text-slate-600">Explore image, audio and video tools with their own supported formats.</p></div>
+            <div className="rounded-xl border border-slate-200 bg-white p-6"><h3 className="font-semibold">Text, code and web</h3><p className="mt-2 text-slate-600">Browse utilities for writing, development and website checks.</p></div>
           </div>
         </div>
       </section>
@@ -143,7 +36,7 @@ export default function Sections() {
         <div className="container">
           <div className="sec-tag sec-tag-gold">HOW IT WORKS</div>
           <h2 className="sec-heading">How It Works in <span className="sec-orange">3 Easy Steps</span></h2>
-          <p className="sec-sub">Get started in seconds. No sign-up, no hassle.<br />Just choose a tool, use it, and get instant results.</p>
+          <p className="sec-sub">Choose a tool, follow its instructions, and review its requirements before using it.</p>
 
           <div className="hiw-steps">
             {/* Step 1 */}
@@ -164,7 +57,7 @@ export default function Sections() {
                 </div>
               </div>
               <h3 className="hiw-title">Choose Your Tool</h3>
-                <p className="hiw-desc">Browse {totalTools}+ AI-powered tools across {totalCategories}+ categories and pick the one you need.</p>
+                <p className="hiw-desc">Browse {totalTools} listed tool pages across {totalCategories} categories and choose a task.</p>
             </div>
 
             <div className="hiw-arrow">
@@ -185,7 +78,7 @@ export default function Sections() {
                 <div className="hiw-sparkles">✨</div>
               </div>
               <h3 className="hiw-title">Use and Get Results</h3>
-              <p className="hiw-desc">Enter your input, let AI do the magic, and receive accurate results in seconds.</p>
+              <p className="hiw-desc">Provide the input requested by the selected tool and review its output.</p>
             </div>
 
             <div className="hiw-arrow">
@@ -219,8 +112,8 @@ export default function Sections() {
       <section className="why-section">
         <div className="container">
           <div className="sec-tag">WHY QUICKTOOLIFY?</div>
-          <h2 className="sec-heading">The Smart Choice for <span className="sec-purple">Professionals</span></h2>
-          <p className="sec-sub">Whether you're a developer, student, marketer, or business owner,<br />QuickToolify is built to simplify your work and save your time.</p>
+          <h2 className="sec-heading">A collection of <span className="sec-purple">browser-based utilities</span></h2>
+          <p className="sec-sub">QuickToolify brings common file, image, text, code and web tasks together in one directory.</p>
 
           <div className="why-grid">
             {/* Left big card */}
@@ -228,20 +121,20 @@ export default function Sections() {
               <div className="why-big-icon">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
-              <h3>Enterprise-Grade Security You Can Trust</h3>
-              <p>We care about your privacy. Your data and files are never stored. Every file is instantly deleted after your use is complete. 100% safe and secure.</p>
+              <h3>Check data handling before using a tool</h3>
+              <p>Processing varies by tool. Some work in your browser; others may send input to our servers or an external provider. Review the relevant tool page and Privacy Policy before uploading sensitive information.</p>
               <ul className="why-checklist">
                 <li>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  We Don't Store Any Data or Files
+                  Processing method varies by tool
                 </li>
                 <li>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  Instant Delete After Use Complete
+                  Review tool-specific limits and disclosures
                 </li>
                 <li>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  100% Private &amp; Secure
+                  Read the Privacy Policy
                 </li>
               </ul>
             </div>
@@ -254,13 +147,13 @@ export default function Sections() {
               </div>
               <div className="why-stats-nums">
                 <div className="why-stat">
-                  <strong>100%</strong>
-                  <span>Free Forever</span>
+                  <strong>{totalCategories}</strong>
+                  <span>Tool Categories</span>
                 </div>
                 <div className="why-stat-divider" />
                 <div className="why-stat">
-                  <strong>240+</strong>
-                  <span>Online Tools</span>
+                  <strong>{totalTools}</strong>
+                  <span>Listed Tool Pages</span>
                 </div>
               </div>
             </div>
@@ -271,8 +164,8 @@ export default function Sections() {
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
               </span>
               <div>
-                <h4>Lightning Fast Results</h4>
-                <p>Get AI-powered results in seconds and boost your productivity instantly.</p>
+                <h4>Tool-specific workflows</h4>
+                <p>Each tool page describes the task it supports and the inputs it accepts.</p>
               </div>
             </div>
 
@@ -316,7 +209,7 @@ export default function Sections() {
               From AI writing to image editing, SEO to development tools — everything is here. No searching, just seamless productivity.
             </p>
             <div className="aio-actions">
-              <a href="/category/image-tools" className="btn-explore">Explore All Tools →</a>
+              <a href="/tools" className="btn-explore">Explore All Tools →</a>
               <a href="/category/pdf-tools" className="btn-browse">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
                 View Popular Tools
@@ -357,15 +250,15 @@ export default function Sections() {
               <div className="aio-app-stats">
                 <span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                  {totalTools}+ Tools ({totalLiveTools} live)
+                  {totalTools} listed tools
                 </span>
                 <span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                  {totalCategories}+ Categories
+                  {totalCategories} Categories
                 </span>
                 <span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                  Free Forever
+                  Tool-specific terms
                 </span>
               </div>
             </div>

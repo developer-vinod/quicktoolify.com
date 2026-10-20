@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import ToolHeader from '@/components/ToolHeader';
 import ToolAdSlots from '@/components/ToolAdSlots';
 
 export default function LinkExtractorClient() {
@@ -14,11 +13,7 @@ export default function LinkExtractorClient() {
 
   return (
     <>
-      <ToolHeader
-        title="Link Extractor"
-        description="Extract all links from text or HTML."
-        keyword="link extractor"
-      />
+
 
       <div className="max-w-4xl mx-auto p-4 space-y-4">
         <div className="grid md:grid-cols-2 gap-4">

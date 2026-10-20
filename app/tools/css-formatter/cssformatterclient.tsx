@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import ToolLayout from '@/components/ToolLayout';
-import ToolHeader from '@/components/ToolHeader';
 import HowItWorks from '@/components/HowItWorks';
 import FAQ from '@/components/FAQ';
 import RelatedTools from '@/components/RelatedTools';
@@ -78,14 +77,7 @@ export default function CSSFormatterClient() {
 
   return (
     <ToolLayout>
-      <ToolHeader
-        slug="css-formatter"
-        title="CSS Formatter & Validator"
-        subtitle="Beautify and validate CSS code"
-        description="Format your CSS code with proper indentation, validate syntax, and optionally minify for production. Support for all CSS3 features."
-        reviews="4850"
-        categorySlug="developer-tools"
-      />
+
 
       <SimpleAdSlots position="top" />
 

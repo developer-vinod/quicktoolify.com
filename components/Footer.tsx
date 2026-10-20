@@ -1,14 +1,9 @@
-'use client';
-import { useState } from 'react';
 import Image from 'next/image';
+import { LIVE_TOOL_COUNT, LIVE_CATEGORY_COUNT } from '@/lib/homepage-content';
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-
   return (
     <>
-      {/* Ad placeholder — Google AdSense auto ads will appear here after approval */}
-
       {/* ── CTA BANNER ── */}
       <div className="ft-cta-wrap">
         <div className="container ft-cta-inner">
@@ -22,9 +17,9 @@ export default function Footer() {
           </div>
           <div className="ft-cta-text">
             <h2>Ready to <span className="ft-cta-purple">Boost Your Productivity?</span></h2>
-            <p>Join professionals who trust QuickToolify for fast, accurate &amp; free AI tools.</p>
+            <p>Browse tools for common file, image, text, code and web tasks.</p>
           </div>
-          <a href="/category/image-tools" className="ft-cta-btn">
+        <a href="/tools" className="ft-cta-btn">
             Explore All Tools Now
             <span className="ft-cta-arrow">→</span>
           </a>
@@ -47,14 +42,14 @@ export default function Footer() {
                 </span>
               </a>
               <p className="footer-tagline">
-                Your all-in-one platform for 240+ free AI-powered tools. Faster, safer, and built for everyone.
+                Online tools for common file, image, text, code and web tasks.
               </p>
               <ul className="footer-features">
                 {[
-                  { icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, text: 'AI-Powered & Accurate' },
-                  { icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, text: '100% Free Forever' },
-                  { icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>, text: 'No Account Required' },
-                  { icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, text: 'Instant Delete, Always Safe' },
+                  { icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, text: 'Tools for everyday tasks' },
+                  { icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, text: 'Browse by category' },
+                  { icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>, text: 'Tool-specific requirements' },
+                  { icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, text: 'Read data-handling details' },
                 ].map((f, i) => (
                   <li key={i}>
                     <span className="footer-feat-ico">{f.icon}</span>
@@ -83,9 +78,9 @@ export default function Footer() {
               <h4 className="footer-col-title">Explore</h4>
               <ul className="footer-links">
                 {[
-                  { label: 'All Tools',       href: '/category/image-tools' },
+                  { label: 'All Tools',       href: '/tools' },
                   { label: 'AI Tools',        href: '/category/ai-writer-tools' },
-                  { label: 'By Categories',   href: '/category/image-tools' },
+                  { label: 'By Categories',   href: '/tools' },
                   { label: 'Image Tools',     href: '/category/image-tools' },
                   { label: 'PDF Tools',       href: '/category/pdf-tools' },
                   { label: 'Developer Tools', href: '/category/developer-tools' },
@@ -125,8 +120,7 @@ export default function Footer() {
                   { label: 'FAQs',              href: '/faq' },
                   { label: 'Sitemap',           href: '/sitemap-page' },
                   { label: 'Help Center',       href: '/contact' },
-                  { label: 'Blog',              href: '/' },
-                  { label: 'API Documentation', href: '/' },
+                  { label: 'Blog',              href: '/blog' },
                 ].map((l,i) => (
                   <li key={i}><a href={l.href}>› {l.label}</a></li>
                 ))}
@@ -160,11 +154,11 @@ export default function Footer() {
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
               </div>
-              <h4>Your Privacy, Our Priority</h4>
-              <p>We don't store any of your data or files. All files are instantly deleted after your use completes.</p>
+              <h4>Check data handling</h4>
+              <p>Processing and retention depend on the tool. Read its data-handling notes and our Privacy Policy before submitting sensitive information.</p>
               <div className="fpc-badge">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                100% Safe &amp; Secure
+                Privacy Policy
               </div>
             </div>
 
@@ -173,11 +167,11 @@ export default function Footer() {
           {/* Stats strip */}
           <div className="footer-stats">
             {[
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>, bg: '#eef2ff', val: '240+', lbl: 'Free Tools' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,                bg: '#dcfce7', val: '14+',  lbl: 'Categories' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 0"/><path d="M8 12h8M12 8v8"/></svg>, bg: '#fef3c7', val: '100%', lbl: 'Free Forever' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,                         bg: '#eef2ff', val: '0',    lbl: 'Signup Required' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,          bg: '#fee2e2', val: '0',    lbl: 'Watermarks Added' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>, bg: '#eef2ff', val: String(LIVE_TOOL_COUNT), lbl: 'Listed Tool Pages' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,                bg: '#dcfce7', val: String(LIVE_CATEGORY_COUNT),  lbl: 'Tool Categories' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 0"/><path d="M8 12h8M12 8v8"/></svg>, bg: '#fef3c7', val: 'Varies', lbl: 'Usage limits' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,                         bg: '#eef2ff', val: 'Varies',    lbl: 'Account needs' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,          bg: '#fee2e2', val: 'Per tool',    lbl: 'Data handling' },
             ].map((s, i) => (
               <div key={i} className="footer-stat">
                 <span className="footer-stat-ico" style={{ background: s.bg }}>{s.icon}</span>
@@ -208,19 +202,8 @@ export default function Footer() {
 
             {/* Newsletter */}
             <div className="fb-newsletter">
-              <p className="fb-nl-title">Stay Updated with New Tools &amp; Features</p>
-              <div className="fb-nl-form">
-                <input
-                  type="email"
-                  placeholder="Enter your email address"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  className="fb-nl-input"
-                />
-                <button className="fb-nl-btn" aria-label="Subscribe">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                </button>
-              </div>
+              <p className="fb-nl-title">Read guides and updates</p>
+              <a className="fb-nl-btn" href="/blog" aria-label="Browse the QuickToolify blog">Visit the blog →</a>
             </div>
 
             {/* Email envelope illustration */}

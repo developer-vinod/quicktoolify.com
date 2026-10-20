@@ -6,44 +6,31 @@ import FeaturedBlogs from '../components/FeaturedBlogs'
 import HomepageAds, {
   AdAfterHero,
   AdBetween1and2,
-  AdAfterHowItWorks,
   AdBottom,
 } from '../components/HomepageAds'
+import { HOMEPAGE_FAQS } from '@/lib/homepage-content'
 
 const SITE = 'https://www.quicktoolify.com';
 
 export const metadata: Metadata = {
-  title: '240+ Free Online Tools - AI, PDF, Image, SEO, Developer | QuickToolify - No Signup',
+  title: 'Free Online Tools for Files, Images, Text & Code | QuickToolify',
   description:
-    '✅ QuickToolify: 240+ FREE Online Tools! AI Writing, PDF Converter, Image Compressor, Background Remover, SEO Tools, Developer Tools & more. No signup, no watermark, 100% free forever. Trusted by users in USA, UK, Canada, Australia!',
+    'Explore online tools for common file, image, text, code and web tasks. Browse by category and check each tool page for supported features, limits and data handling.',
   alternates: { canonical: SITE },
-  keywords: [
-    'free online tools', 'online tools free', 'free ai tools', 'free pdf tools',
-    'free image tools', 'image compressor online', 'background remover free',
-    'pdf to word converter free', 'pdf compressor free', 'merge pdf online free',
-    'free seo tools', 'developer tools online', 'free tools no signup',
-    'quicktoolify', 'quicktoolify tools', 'quicktoolify ai', 'quicktoolify pdf',
-    'online tools', 'free online tools no signup', 'ai tools free',
-    'free pdf converter', 'image resizer online free', 'json formatter',
-    'word counter', 'qr code generator', 'video to mp3', 'grammar checker',
-    'file converter', 'text tools', 'calculator tools', 'best free online tools',
-    'online tools for free', 'free tools usa', 'free tools uk', 'free tools canada',
-    'free tools australia', 'no signup tools', 'no watermark tools'
-  ],
   openGraph: {
-    title: '240+ Free Online Tools - AI, PDF, Image, SEO, Developer | QuickToolify',
+    title: 'Free Online Tools for Files, Images, Text & Code | QuickToolify',
     description:
-      '✅ 240+ FREE Online Tools at QuickToolify! AI writing, PDF converter, image compressor, background remover, SEO tools & more. No signup, no watermark, instant results! Trusted globally.',
+      'Explore online tools for common file, image, text, code and web tasks. Check each tool page for supported features and data handling.',
     url: SITE,
     siteName: 'QuickToolify',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify - 240+ Free Online Tools' }],
+    images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'QuickToolify online tools' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '240+ Free Online Tools - AI, PDF, Image, SEO, Developer | QuickToolify',
-    description: '✅ 240+ FREE Online Tools: AI writing, PDF converter, image compressor, background remover, SEO tools & more. No signup, no watermark!',
+    title: 'Free Online Tools for Files, Images, Text & Code | QuickToolify',
+    description: 'Browse online tools for common file, image, text, code and web tasks.',
     images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
 };
@@ -72,96 +59,11 @@ const toolsListSchema = {
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What is QuickToolify?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'QuickToolify is an all-in-one collection of free online tools for AI writing, PDFs, images, SEO, developers, text, converters, files, audio and video.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is QuickToolify really free?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes! QuickToolify is 100% free forever. No hidden charges, no premium plans, no credit card required. Every single tool is free forever — always.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do I need to create an account?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No account needed. Just open any tool and start using it instantly. No sign-up, no login required.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you store my data or files?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Never. All files are processed in your browser or deleted immediately after use. We never store your data or files on our servers.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Are the tools safe to use?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Absolutely. All tools are secure, private, and safe. Your data is never shared with third parties. Perfect for users in USA, UK, Canada, and Australia.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I use QuickToolify on mobile?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes! QuickToolify is fully responsive and works perfectly on all devices — mobile, tablet, and desktop. Access tools from anywhere in the world.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How fast will I get my results?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Results are instant. Most tools deliver output in under 5 seconds, powered by AI for accuracy and speed.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Do you add watermarks to output files?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No! All tools provide watermark-free outputs. Your files remain clean and professional.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'What tools does QuickToolify offer?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'QuickToolify offers 240+ free tools including AI writer, image compressor, PDF converter, background remover, SEO tools, developer tools, text tools, and many more.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Is QuickToolify available worldwide?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes! QuickToolify is available globally. Users from USA, UK, Canada, Australia, and all other countries can access all tools for free.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can I use QuickToolify for commercial purposes?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes! All tools are free for both personal and commercial use. No restrictions on how you use your results.',
-      },
-    },
-  ],
+  mainEntity: HOMEPAGE_FAQS.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
 };
 export default function HomePage() {
   return (
@@ -198,10 +100,7 @@ export default function HomePage() {
         {/* Sections 2 — Pricing, Categories, WhatCanYouDo, FAQ, CTA */}
         <Sections2 />
 
-        {/* ── AD 3: After Sections2 — In-Article native ── */}
-        <AdAfterHowItWorks />
-
-        {/* ── AD 4: Bottom — Multiplex content recommendation grid ── */}
+        {/* ── AD 3: Bottom — Multiplex content recommendation grid ── */}
         <AdBottom />
 
       </main>

@@ -6,6 +6,9 @@ import { getBlogBySlug, getAllBlogSlugs } from '@/lib/blog-supabase'
 import { remark } from 'remark'
 import remarkGfm from 'remark-gfm'
 import remarkHtml from 'remark-html'
+import { categories as toolCategories } from '@/lib/categories'
+import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls'
+import { LIVE_TOOL_COUNT } from '@/lib/homepage-content'
 
 const SITE = 'https://www.quicktoolify.com'
 
@@ -52,7 +55,10 @@ export default async function BlogPostPage({ params }: Props) {
     .use(remarkGfm)
     .use(remarkHtml, { sanitize: false })
     .process(post.content)
+  // The page title is the sole H1; demote any headings embedded in stored markdown.
   const html = processed.toString()
+    .replace(/<h1(?=[\s>])/gi, '<h2')
+    .replace(/<\/h1\s*>/gi, '</h2>')
   const postUrl = `${SITE}/blog/${post.slug}`
   const img = post.featured_image || `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`
   const safeTitle = (post.title || '').replace(/[^\x20-\x7E]/g, '').slice(0, 80)
@@ -81,19 +87,7 @@ export default async function BlogPostPage({ params }: Props) {
     datePublished: post.published_at || post.created_at,
     dateModified: post.published_at || post.created_at,
     // Use Person for better E-E-A-T signals + Organization as fallback
-    author: [
-      {
-        '@type': 'Person',
-        name: 'QuickToolify Team',
-        url: `${SITE}/about`,
-        worksFor: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
-      },
-      {
-        '@type': 'Organization',
-        name: 'QuickToolify',
-        url: SITE,
-      },
-    ],
+    author: { '@type': 'Organization', name: 'QuickToolify', url: `${SITE}/about` },
     publisher: {
       '@type': 'Organization',
       name: 'QuickToolify',
@@ -112,13 +106,7 @@ export default async function BlogPostPage({ params }: Props) {
     inLanguage: 'en-US',
     isAccessibleForFree: true,
     // E-E-A-T: show this content is about a specific topic/tool
-    about: {
-      '@type': 'SoftwareApplication',
-      name: 'QuickToolify Free Online Tools',
-      applicationCategory: 'Utility',
-      url: `${SITE}/tools`,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    },
+    about: { '@type': 'Thing', name: post.category || 'Online tools and guides' },
   }
 
   const breadcrumbSchema = {
@@ -147,7 +135,11 @@ export default async function BlogPostPage({ params }: Props) {
     { name: 'Grammar Checker', slug: 'grammar-checker' },
     { name: 'MP3 Cutter', slug: 'mp3-cutter' },
     { name: 'JSON Formatter', slug: 'json-formatter' },
-  ]
+  ].filter(tool => LIVE_TOOL_SLUGS.includes(tool.slug))
+
+  const uniqueCategories = toolCategories.filter((category, index, list) =>
+    list.findIndex(item => item.slug === category.slug) === index
+  )
 
   return (
     <div className="blog-post-page">
@@ -163,7 +155,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="blog-post-logo-icon">Q</div>
             <div>
               <span className="blog-post-logo-name">QuickToolify</span>
-              <span className="blog-post-logo-sub">240+ Free Online Tools</span>
+              <span className="blog-post-logo-sub">Online tools for everyday tasks</span>
             </div>
           </Link>
           <div className="blog-post-header-nav">
@@ -243,35 +235,17 @@ export default async function BlogPostPage({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: html }}
             />
 
-            {/* Why QuickToolify trust box */}
-            <div className="blog-post-trust">
-              <h3>✅ Why QuickToolify?</h3>
-              <div className="blog-post-trust-grid">
-                {[
-                  { icon: '🆓', title: '100% Free Forever', sub: 'No subscriptions, no hidden charges' },
-                  { icon: '🚀', title: 'No Signup Required', sub: 'Open any tool and use instantly' },
-                  { icon: '🚫', title: 'No Watermark Ever', sub: 'Clean professional output always' },
-                  { icon: '🔒', title: 'Privacy First', sub: 'Files auto-deleted after processing' },
-                  { icon: '💻', title: 'Browser-Based', sub: 'Files never leave your device' },
-                  { icon: '📱', title: 'Works Everywhere', sub: 'Mobile, desktop, all browsers' },
-                ].map((item, i) => (
-                  <div key={i} className="blog-post-trust-item">
-                    <span className="blog-post-trust-icon">{item.icon}</span>
-                    <div>
-                      <p className="blog-post-trust-title">{item.title}</p>
-                      <p className="blog-post-trust-sub">{item.sub}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <aside className="blog-post-trust" aria-label="Tool usage information">
+              <h2>Before using a tool</h2>
+              <p>Features, limits, file handling and output rights vary by tool and provider. Review its page and the Privacy Policy before submitting sensitive data.</p>
+            </aside>
 
             {/* CTA banner */}
             <div className="blog-post-cta">
-              <h3>🛠️ Try 240+ Free Online Tools</h3>
-              <p>No signup. No cost. No watermark. Instant results. 100% free forever.</p>
+              <h3>🛠️ Browse QuickToolify Tools</h3>
+              <p>{LIVE_TOOL_COUNT} listed tool pages for common file, image, text, code and web tasks. Requirements vary by tool.</p>
               <div className="blog-post-cta-btns">
-                <Link href="/tools" className="blog-post-cta-primary">Browse All 240+ Tools →</Link>
+                <Link href="/tools" className="blog-post-cta-primary">Browse All Tools →</Link>
                 <Link href="/" className="blog-post-cta-secondary">QuickToolify Home</Link>
               </div>
             </div>
@@ -296,7 +270,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="blog-sidebar-cta">
                 <div className="blog-sidebar-cta-icon">⚡</div>
                 <h3>Try Free Tools Now</h3>
-                <p>240+ tools — no signup, no cost</p>
+                <p>{LIVE_TOOL_COUNT} listed tool pages</p>
                 <Link href="/tools" className="blog-sidebar-cta-btn">Browse All Tools →</Link>
               </div>
 
@@ -317,16 +291,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="blog-sidebar-widget">
                 <h3 className="blog-sidebar-widget-title">📂 Tool Categories</h3>
                 <div className="blog-sidebar-cats-list">
-                  {[
-                    { name: 'Image Tools', slug: 'image-tools' },
-                    { name: 'PDF Tools', slug: 'pdf-tools' },
-                    { name: 'Video Tools', slug: 'video-tools' },
-                    { name: 'Audio Tools', slug: 'audio-tools' },
-                    { name: 'SEO Tools', slug: 'seo-tools' },
-                    { name: 'Developer Tools', slug: 'developer-tools' },
-                    { name: 'AI & Text Tools', slug: 'text-tools' },
-                    { name: 'Calculator Tools', slug: 'calculator-tools' },
-                  ].map(cat => (
+                  {uniqueCategories.map(cat => (
                     <Link key={cat.slug} href={`/category/${cat.slug}`} className="blog-sidebar-cat-link">
                       {cat.name}
                     </Link>

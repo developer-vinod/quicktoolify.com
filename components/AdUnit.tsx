@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 
 const PUB_ID = 'ca-pub-5889664223485881';
 
@@ -28,8 +28,6 @@ declare global {
  * FIX 2: Single push per mount — not blocked by data-ad-status
  * FIX 3: Retry if adsbygoogle not loaded yet (race condition fix)
  */
-let adCounter = 0
-
 export default function AdUnit({
   slot,
   format = 'auto',
@@ -41,8 +39,9 @@ export default function AdUnit({
   responsive,
 }: AdUnitProps) {
   const fwr = responsive !== undefined ? responsive : fullWidthResponsive
-  // Stable ID — never changes between renders
-  const idRef = useRef(`ads-${slot}-${++adCounter}`)
+  // useId is stable across server rendering and client hydration.
+  const reactId = useId()
+  const idRef = useRef(`ads-${slot}-${reactId.replace(/:/g, '')}`)
   const pushedRef = useRef(false)
 
   useEffect(() => {

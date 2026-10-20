@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import ToolHeader from '@/components/ToolHeader';
 import ToolAdSlots from '@/components/ToolAdSlots';
 
 export default function BlurImageClient() {
@@ -19,16 +18,16 @@ export default function BlurImageClient() {
       img.onload = () => {
         const canvas = canvasRef.current;
         if (!canvas) return;
-        
+
         canvas.width = img.width;
         canvas.height = img.height;
-        
+
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
         ctx.filter = `blur(${blurIntensity}px)`;
         ctx.drawImage(img, 0, 0);
-        
+
         setPreview(canvas.toDataURL());
       };
       img.src = event.target?.result as string;
@@ -46,11 +45,7 @@ export default function BlurImageClient() {
 
   return (
     <>
-      <ToolHeader
-        title="Blur Image"
-        description="Blur or pixelate images online for free. Adjust blur intensity to hide sensitive information. Perfect for privacy and security."
-        keyword="blur image online free"
-      />
+
 
       <div className="max-w-2xl mx-auto p-4 space-y-4">
         <div className="bg-white rounded-lg shadow p-6 space-y-4">

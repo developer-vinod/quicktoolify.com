@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import ToolLayout from '@/components/ToolLayout';
-import ToolHeader from '@/components/ToolHeader';
 import HowItWorks from '@/components/HowItWorks';
 import FAQ from '@/components/FAQ';
 import RelatedTools from '@/components/RelatedTools';
@@ -103,14 +102,7 @@ export default function YAMLParserClient() {
 
   return (
     <ToolLayout>
-      <ToolHeader
-        slug="yaml-parser"
-        title="YAML Parser & Validator"
-        subtitle="Validate YAML configuration files"
-        description="Parse and validate YAML files online. Check syntax errors, convert to JSON, and debug configuration files. Perfect for Docker, Kubernetes, CI/CD pipelines."
-        reviews="2640"
-        categorySlug="developer-tools"
-      />
+
 
       <SimpleAdSlots position="top" />
 

@@ -25,17 +25,17 @@ export default function Hero() {
               <span className="htb-dot" />
               <span className="htb-item">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                Files Auto Deleted
+                Tool-specific data handling
               </span>
             </div>
 
             <h1 className="hero-heading">
-              240+ Free Online<br />
-              <span className="hero-purple">AI, PDF &amp; Image</span> Tools
+              Online Tools for<br />
+              <span className="hero-purple">Files, Text &amp; Images</span>
             </h1>
 
             <p className="hero-tagline">
-              Fast. Smart. Private. <span className="hero-purple">Free Online Tools - No Signup, No Watermark.</span>
+              Tools for everyday tasks, available in your browser.
             </p>
             <p className="hero-sub">
               Compress images, edit PDFs, write with AI, format code, check SEO, convert files and finish daily tasks from one browser-friendly toolkit.
@@ -47,34 +47,34 @@ export default function Hero() {
                 <span className="fp-ico fp-yellow">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d97706" strokeWidth="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                 </span>
-                <div><strong>AI Powered</strong><span>Smart &amp; Accurate</span></div>
+                <div><strong>Multiple categories</strong><span>Files, text, images and code</span></div>
               </div>
               <div className="feat-pill">
                 <span className="fp-ico fp-green">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
                 </span>
-                <div><strong>100% Private</strong><span>Your data is safe</span></div>
+                <div><strong>Tool-specific details</strong><span>See supported inputs and limits</span></div>
               </div>
               <div className="feat-pill">
                 <span className="fp-ico fp-orange">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
                 </span>
-                <div><strong>No Data Stored</strong><span>Instantly deleted</span></div>
+                <div><strong>Data handling notes</strong><span>Review before uploading files</span></div>
               </div>
               <div className="feat-pill">
                 <span className="fp-ico fp-blue">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
                 </span>
-                <div><strong>No Account</strong><span>Just open &amp; use</span></div>
+                <div><strong>Mobile-friendly site</strong><span>Use a supported browser</span></div>
               </div>
             </div>
 
             {/* CTA buttons */}
             <div className="hero-actions">
-              <a href="/category/image-tools" className="btn-explore">
+              <a href="/tools" className="btn-explore">
                 Explore Free Tools
               </a>
-              <a href="/category/pdf-tools" className="btn-browse">
+              <a href="/tools" className="btn-browse">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
                 Browse Tool Categories
               </a>
@@ -86,14 +86,9 @@ export default function Hero() {
 
             {/* Trust row */}
             <div className="hero-trust">
-              <div className="avatar-strip">
-                {[11,12,13,14,15,16,17].map(i => (
-                  <img key={i} className="avatar-img" src={`https://i.pravatar.cc/32?img=${i}`} alt="user" />
-                ))}
-              </div>
               <div className="trust-info">
-                <span className="trust-text">Used by creators worldwide</span>
-                <span className="trust-sub">No signup · No watermark · 100% free</span>
+                <span className="trust-text">Browse tools by category</span>
+                <span className="trust-sub">Check each tool page for requirements and limitations</span>
               </div>
             </div>
 

@@ -8,11 +8,11 @@ const OG_IMAGE = 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/
 
 export const metadata: Metadata = {
   title: 'Free Online Tools Blog — Guides, Tips & Tutorials | QuickToolify',
-  description: 'Expert guides on free online tools: image editing, PDF conversion, video processing, SEO & more. No signup. No cost. Instant results. Updated daily.',
+  description: 'Guides and tutorials about image editing, PDF conversion, video processing, SEO and other online tools.',
   alternates: { canonical: `${SITE}/blog` },
   openGraph: {
     title: 'QuickToolify Blog — Free Tools Guides & Tutorials',
-    description: 'Expert guides on free online tools — image, PDF, video, SEO, developer tools and more. No signup, no cost.',
+    description: 'Guides and tutorials about image, PDF, video, SEO, developer and other online tools.',
     type: 'website',
     url: `${SITE}/blog`,
     siteName: 'QuickToolify',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'QuickToolify Blog — Free Tools Guides & Tutorials',
-    description: 'Expert guides on free online tools — image, PDF, video, SEO & more. No signup, no cost.',
+    description: 'Guides and tutorials about image, PDF, video, SEO and other online tools.',
     images: [OG_IMAGE],
   },
   robots: {
@@ -41,7 +41,7 @@ export default async function BlogPage() {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: 'QuickToolify Blog',
-    description: 'Expert guides on free online tools for image editing, PDF conversion, video processing, SEO and more.',
+    description: 'Guides and tutorials about image editing, PDF conversion, video processing, SEO and more.',
     url: `${SITE}/blog`,
     publisher: {
       '@type': 'Organization',
@@ -98,8 +98,6 @@ export default async function BlogPage() {
           </p>
           <div className="blog-list-stats">
             <span>📝 {posts.length} Articles</span>
-            <span>🆓 Always Free</span>
-            <span>⚡ Updated Daily</span>
           </div>
         </div>
       </section>

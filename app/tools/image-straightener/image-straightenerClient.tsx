@@ -1,7 +1,6 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useRef } from 'react';
-import ToolHeader from '@/components/ToolHeader';
 import ToolAdSlots from '@/components/ToolAdSlots';
 
 export default function ImageStraightenerClient() {
@@ -51,11 +50,7 @@ export default function ImageStraightenerClient() {
 
   return (
     <>
-      <ToolHeader
-        title="Image Straightener"
-        description="Straighten tilted or skewed photos automatically. Fix perspective and rotation instantly. Perfect for crooked photos."
-        keyword="straighten image online"
-      />
+
 
       <div className="max-w-2xl mx-auto p-4 space-y-4">
         <div className="bg-white rounded-lg shadow p-6 space-y-4">

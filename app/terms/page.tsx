@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
+import { LIVE_TOOL_COUNT } from '@/lib/homepage-content'
 
 const SITE = 'https://www.quicktoolify.com'
 const LAST_UPDATED = 'June 23, 2026'
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE}/terms` },
   openGraph: {
     title: 'Terms of Service — QuickToolify',
-    description: 'Terms of Service for QuickToolify — 240+ free online tools platform.',
+    description: 'Terms of Service for QuickToolify and its online tools.',
     type: 'website', url: `${SITE}/terms`, siteName: 'QuickToolify',
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630, alt: 'Terms of Service' }],
   },
@@ -22,11 +23,11 @@ const sections = [
     title: '1. Acceptance of Terms',
     content: `By accessing and using QuickToolify (https://www.quicktoolify.com), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please do not use our services.
 
-These terms apply to all users of the platform, including visitors, registered users, and contributors.`,
+These terms apply to visitors who access or use the platform and its tools.`,
   },
   {
     title: '2. Description of Service',
-    content: `QuickToolify provides 240+ free online tools across categories including PDF, Image, Video, Audio, SEO, Developer, and more. All tools are provided free of charge with no registration required.
+    content: `QuickToolify lists ${LIVE_TOOL_COUNT} online tool pages across categories including PDF, Image, Video, Audio, SEO, Developer, and more. Availability, charges, account requirements, limits, and third-party services can vary by tool; consult its page for current details.
 
 We reserve the right to modify, suspend, or discontinue any tool or service at any time without prior notice.`,
   },
