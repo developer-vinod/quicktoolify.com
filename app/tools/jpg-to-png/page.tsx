@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import JpgToPngUploaderClient from './JpgToPngUploaderClient'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'JPG to PNG Converter — Lossless Quality, Transparent Background, 100% Free',
     description:
-      'Convert JPG to PNG in 1 click. Lossless quality, transparency support. No signup, no watermark. Trusted by 1M+ users worldwide.',
+      'Convert JPG to PNG in 1 click. Lossless quality, transparency support. No signup, no watermark. No signup required.',
     url: TOOL,
     siteName: 'QuickToolify',
     type: 'website',
@@ -65,13 +65,6 @@ const appSchema = {
   operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '22147',
-    bestRating: '5',
-    worstRating: '1',
-  },
   featureList: [
     'JPG to PNG lossless conversion',
     'JPEG to PNG support',
@@ -222,9 +215,7 @@ export default function JpgToPngPage() {
         <ToolHeader
           title="JPG to PNG Converter"
           subtitle="Convert JPG to PNG Online Free — Lossless Quality, Transparent Background Support."
-          description="Convert JPEG to PNG instantly in your browser. High quality, no watermark, no signup. 100% free JPG to PNG converter trusted by 1M+ users."
-          rating={4.9}
-          reviews="22.1K+ Reviews"
+          description="Convert JPEG to PNG instantly in your browser. High quality, no watermark, no signup. 100% free JPG to PNG converter."
           category="Image Tools"
           categorySlug="image-tools"
           slug="jpg-to-png"
@@ -241,13 +232,13 @@ export default function JpgToPngPage() {
         {/* -- TRUST STATS BAR -- */}
         <div className="j2p-stats-bar">
           <div className="j2p-stat">
-            <span className="j2p-stat-num">22K+</span>
-            <span className="j2p-stat-lbl">5-Star Reviews</span>
+            <span className="j2p-stat-num">Instant</span>
+            <span className="j2p-stat-lbl">Results</span>
           </div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat">
-            <span className="j2p-stat-num">1M+</span>
-            <span className="j2p-stat-lbl">Images Converted</span>
+            <span className="j2p-stat-num">Free</span>
+            <span className="j2p-stat-lbl">No Watermark</span>
           </div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat">

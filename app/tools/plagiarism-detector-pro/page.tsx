@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: 'Plagiarism Checker Advanced â€” Detect Duplicate Content Free | QuickToolify',
   description: 'Check text for plagiarism and duplicate content instantly. Advanced plagiarism detector for SEO, students, and writers. Free, no signup required.',
   keywords: 'plagiarism checker advanced free, duplicate content checker, plagiarism detector online, check plagiarism free',
-  alternates: { canonical: TOOL },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/plagiarism-checker-advanced' },
   openGraph: {
     title: 'Plagiarism Checker Advanced â€” Detect Duplicate Content Free',
     description: 'Detect plagiarism and duplicate content instantly. Free, no signup required.',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F', width: 1200, height: 630, alt: 'Plagiarism Checker Advanced â€” Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'Plagiarism Checker â€” Free Online', description: 'Detect duplicate content instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F'] },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [
@@ -68,7 +68,6 @@ const schemas = {
     name: 'Plagiarism Checker - Advanced', url: TOOL, applicationCategory: 'EducationApplication', operatingSystem: 'Web Browser',
     description: 'Free advanced plagiarism checker. Detect duplicate content for SEO and academic writing. Highlights suspicious passages with similarity scores.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '8300', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function PlagiarismDetectorPage() {
           title="Plagiarism Checker Advanced â€” Detect Duplicate Content Free"
           subtitle="Check text for plagiarism and duplicate content instantly"
           description="Advanced plagiarism detection for SEO and academic writing. Highlights duplicate sentences with similarity scores. Free, no signup."
-          rating={4.7} reviews="8.3K+ Reviews"
           category="Text Tools" categorySlug="text-tools"
           slug="plagiarism-detector-pro" iconBg="#fff7ed" iconColor="#ea580c"
         />

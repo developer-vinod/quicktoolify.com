@@ -27,13 +27,6 @@ const _appSchema_markdown_to_html = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -86,7 +79,6 @@ export default function MarkdownToHtmlPage() {
           title="Markdown to HTML Converter"
           subtitle="Free Online Tool — Instant Results"
           description="Use Markdown to HTML Converter free online. No signup, no watermark, 100% free forever. Works on all devices."
-          rating={4.8} reviews="8K+ Reviews"
           category="Developer Tools" categorySlug="developer-tools" slug="markdown-to-html"
           iconBg="#dbeafe" iconColor="#2563eb"
         />

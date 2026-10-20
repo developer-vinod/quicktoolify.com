@@ -112,8 +112,6 @@ export default function PlagiarismCheckerPage() {
           title="Plagiarism Checker"
           subtitle="Detect Duplicate Content & Repeated Text"
           description="Check for plagiarism, duplicate content, and repetitive text in your documents. Free plagiarism detection with instant results."
-          rating={4.6}
-          reviews="420+ Reviews"
           category="Text Tools"
           categorySlug="text-tools"
           slug="plagiarism-checker"

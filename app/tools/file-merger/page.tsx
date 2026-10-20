@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Merge multiple files into one document online for free.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '2700', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function FileMergerPage() {
           title="File Merger"
           subtitle="Merge Multiple Files Into One Document   â€“   Free"
           description="Combine multiple files into a single merged document online. Fast, secure, and free file merger tool."
-          rating={4.6}
-          reviews="2.7K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <FileMergerClient />

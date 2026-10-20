@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import HowItWorks from '@/components/HowItWorks'
@@ -45,7 +45,6 @@ const appSchema = {
   description: 'Free online JWT decoder. Decode JSON Web Tokens and view header, payload, and signature. 100% browser-based, no server upload.',
   applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '11400', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -97,14 +96,13 @@ export default function JwtDecoderPage() {
           title="JWT Decoder"
           subtitle="Decode JWT Token Free Online — View Header, Payload & Signature Instantly"
           description="Paste any JWT token and instantly see the decoded header, payload claims and signature. No signup, 100% browser-based, completely private."
-          rating={4.9} reviews="11.4K+ Reviews"
           category="Developer Tools" categorySlug="developer-tools" slug="jwt-decoder"
           iconBg="#e0e7ff" iconColor="#4f46e5"
         />
         <SimpleAdSlots position="top" />
         <JwtDecoderClient />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">11K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">All Algorithms</span><span className="j2p-stat-lbl">Supported</span></div>
           <div className="j2p-stat-div" />

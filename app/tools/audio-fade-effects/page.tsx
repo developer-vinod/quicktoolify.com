@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online audio fade effects tool. Add smooth fade in and fade out transitions to MP3, WAV, FLAC, and OGG audio files.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '5120', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -85,7 +84,6 @@ export default function AudioFadeEffectsPage() {
           title="Audio Fade In / Out Effects"
           subtitle="Add Professional Fade In & Fade Out Effects to Audio — Free Online."
           description="Apply smooth fade in and fade out transitions to MP3, WAV, FLAC, and OGG audio files. Perfect for podcasts, music, and voiceovers. No signup required."
-          rating={4.7} reviews="5.1K+ Reviews"
           category="Audio Tools" categorySlug="audio-tools" slug="audio-fade-effects"
           iconBg="#fdf4ff" iconColor="#a855f7"
         />
@@ -96,7 +94,7 @@ export default function AudioFadeEffectsPage() {
           actionLabel="Apply Fade Effects" accentColor="#a855f7" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">5.1K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">MP3/WAV</span><span className="j2p-stat-lbl">All Formats</span></div>
           <div className="j2p-stat-div" />

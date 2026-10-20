@@ -29,13 +29,6 @@ const _appSchema_grammar_checker = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '26',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -83,7 +76,7 @@ export default function GrammarPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_grammar_checker) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_grammar_checker) }} />
     <ToolLayout activeCategorySlug='ai-writer-tools'>
-      <ToolHeader title='AI Grammar Checker' subtitle='Fix Grammar & Spelling Instantly' description='Check and fix grammar, spelling, punctuation. 100% free.' rating={4.8} reviews='2.6K+ Reviews' category='AI Writer Tools' categorySlug='ai-writer-tools' slug='grammar-checker' iconBg='#f0fdf4' iconColor='#16a34a' />
+      <ToolHeader title='AI Grammar Checker' subtitle='Fix Grammar & Spelling Instantly' description='Check and fix grammar, spelling, punctuation. 100% free.' category='AI Writer Tools' categorySlug='ai-writer-tools' slug='grammar-checker' iconBg='#f0fdf4' iconColor='#16a34a' />
       <SimpleAdSlots position='top' />
       <GrammarClient />
       <div className='j2p-stats-bar'>

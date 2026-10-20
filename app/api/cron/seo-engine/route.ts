@@ -2,7 +2,8 @@
  * GET /api/cron/seo-engine
  *
  * Master Autonomous SEO Engine — runs daily via Vercel cron.
- * Also callable manually: GET /api/cron/seo-engine?secret=...&mode=...
+ * Also callable manually (Bearer header — query secrets are not accepted):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" /api/cron/seo-engine?mode=...
  *
  * Modes:
  *   ?mode=full      — Full run: GSC analysis + AI fixes + blog + index (default)
@@ -11,11 +12,13 @@
  *   ?mode=analyze   — Analysis + fixes only (no blog generation)
  *
  * Vercel cron schedule: daily at 3 AM UTC (8:30 AM IST)
- * Manual: https://www.quicktoolify.com/api/cron/seo-engine?secret=YOUR_CRON_SECRET
+ * Manual: curl -H "Authorization: Bearer $CRON_SECRET" \
+ *         https://www.quicktoolify.com/api/cron/seo-engine
  */
 
 import { NextRequest, NextResponse } from 'next/server'
 import { runSEOEngine } from '@/lib/seo-engine'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 // 10s max — Vercel Free plan limit.
@@ -24,14 +27,7 @@ export const dynamic = 'force-dynamic'
 // The master cron fires this and moves on — long ops continue until response.
 export const maxDuration = 10
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return (
-    req.headers.get('authorization') === `Bearer ${secret}` ||
-    req.nextUrl.searchParams.get('secret') === secret
-  )
-}
+
 
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {

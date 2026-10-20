@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image', title: 'AI Summary Generator — Free Online | QuickToolify', description: 'Summarize any text free with AI. No signup, instant.', images: ['https://www.quicktoolify.com/api/og?title=AI%20Summary%20Generator&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F'] },
-  alternates: { canonical: TOOL },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/ai-summarizer' },
+  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const appSchema = {
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free AI-powered text summarizer. Generate concise summaries of articles, essays, research papers and documents instantly.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '18760', bestRating: '5', worstRating: '1' },
   featureList: ['AI text summarization', 'Article summarizer', 'Adjustable summary length', 'Bullet-point summaries', 'No signup required', '100% free', 'Instant results', 'No watermark'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -87,7 +86,6 @@ export default function SummaryGeneratorPage() {
           title="AI Summary Generator"
           subtitle="Summarize Any Text with AI Free Online — Instant, Accurate, No Signup"
           description="Generate AI summaries of articles, essays and documents instantly. Adjust length, get bullet points. 100% free, no signup."
-          rating={4.9} reviews="18.7K+ Reviews"
           category="Text Tools" categorySlug="text-tools" slug="summary-generator"
           iconBg="#d1fae5" iconColor="#10b981"
         />
@@ -98,7 +96,7 @@ export default function SummaryGeneratorPage() {
           actionLabel="Generate Summary" accentColor="#10b981" maxMB={5}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">18K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">AI-Powered</span><span className="j2p-stat-lbl">Smart Summarization</span></div>
           <div className="j2p-stat-div" />

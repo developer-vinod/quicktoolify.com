@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free internal link analyzer. Check internal linking structure, find broken links, analyze anchor text distribution and identify linking opportunities.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '3840', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -85,7 +84,6 @@ export default function InternalLinkAnalyzerPage() {
           title="Internal Link Analyzer"
           subtitle="Check Internal Linking Structure Free — Find Broken Links & Optimize SEO."
           description="Analyze internal links on any webpage. Find broken links, check anchor text, identify orphan pages. Improve site navigation and rankings."
-          rating={4.8} reviews="3.8K+ Reviews"
           category="SEO Tools" categorySlug="seo-tools" slug="internal-link-analyzer"
           iconBg="#fce7f3" iconColor="#ec4899"
         />
@@ -96,7 +94,7 @@ export default function InternalLinkAnalyzerPage() {
           actionLabel="Analyze Links" accentColor="#ec4899" maxMB={1}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">3.8K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">All Links</span><span className="j2p-stat-lbl">Full Extraction</span></div>
           <div className="j2p-stat-div" />

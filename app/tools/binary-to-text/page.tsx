@@ -41,7 +41,7 @@ const faqs = [
 ];
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Binary to Text Converter', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Convert binary code to text or text to binary online. Free tool.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '7340', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Binary to Text Converter', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Convert binary code to text or text to binary online. Free tool.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Converter Tools', item: `${SITE}/category/converter-tools` }, { '@type': 'ListItem', position: 3, name: 'Binary to Text Converter', item: TOOL_URL }] },
 ];
@@ -75,7 +75,7 @@ export default function BinaryToTextPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="converter-tools">
-        <ToolHeader slug="binary-to-text" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" title="Binary to Text Converter" subtitle="Convert Binary Code to Text or Text to Binary   â€“   Free Online" description="Convert binary code (0s and 1s) to readable text or convert text to binary. 8-bit ASCII encoding. Instant error detection. Free, no signup." rating={4.7} reviews="7.3K+ Reviews" />
+        <ToolHeader slug="binary-to-text" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" title="Binary to Text Converter" subtitle="Convert Binary Code to Text or Text to Binary   â€“   Free Online" description="Convert binary code (0s and 1s) to readable text or convert text to binary. 8-bit ASCII encoding. Instant error detection. Free, no signup." />
         <SimpleAdSlots position="top" />
         <BinaryToTextClient />
 

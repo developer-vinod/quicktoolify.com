@@ -51,7 +51,12 @@ export default async function RelatedBlogPosts({ toolSlug, toolCategory, posts }
   // Fetch from API if not pre-fetched
   if (!blogPosts.length) {
     try {
-      const res = await fetch('https://www.quicktoolify.com/api/admin/analytics?secret=quicktoolify2024autoindex', {
+      // NOTE: Use Authorization header — never put CRON_SECRET in a URL.
+      // Query-string secrets leak via Vercel access logs, browser history,
+      // and referrer headers. The secret is read from process.env at
+      // runtime (server component), never shipped to the client.
+      const res = await fetch('https://www.quicktoolify.com/api/admin/analytics', {
+        headers: { Authorization: `Bearer ${process.env.CRON_SECRET}` },
         next: { revalidate: 3600 }, // Cache 1 hour
       })
       if (res.ok) {

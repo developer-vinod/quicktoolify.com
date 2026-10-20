@@ -89,3 +89,11 @@ website analysis/
 
 # Google OAuth credential files
 client_secret_*.json
+
+# Google Cloud / service-account credential files (NEVER commit)
+console-google-secret*.json
+*service-account*.json
+*service_account*.json
+*credentials*.json
+*oauth*.json
+google-cloud-key*.json

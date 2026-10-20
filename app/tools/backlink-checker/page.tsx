@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Check backlinks and domain authority for any website free online.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '4300', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function BacklinkCheckerPage() {
           title="Backlink Checker"
           subtitle="Check Backlinks and Domain Authority   â€“   Free"
           description="Analyze backlinks to any website for free. Discover referring domains, link quality, and authority metrics instantly."
-          rating={4.6}
-          reviews="4.3K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <BacklinkCheckerClient />

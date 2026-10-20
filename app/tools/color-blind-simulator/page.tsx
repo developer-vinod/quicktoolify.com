@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Blind Simulator', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7200', bestRating: '5', worstRating: '1' }, description: 'Free color blind simulator. Simulate Protanopia, Deuteranopia, Tritanopia and Achromatopsia color vision to test design accessibility.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Blind Simulator', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free color blind simulator. Simulate Protanopia, Deuteranopia, Tritanopia and Achromatopsia color vision to test design accessibility.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'What types of color blindness can I simulate?', acceptedAnswer: { '@type': 'Answer', text: 'The simulator supports 4 types: Protanopia (red-blind, ~1% of men), Deuteranopia (green-blind, ~1% of men), Tritanopia (blue-yellow blind, rare), and Achromatopsia (complete color blindness, very rare).' } },
     { '@type': 'Question', name: 'How many people have color blindness?', acceptedAnswer: { '@type': 'Answer', text: 'Approximately 1 in 12 men (8%) and 1 in 200 women (0.5%) have some form of color vision deficiency. Deuteranomaly (green weakness) is the most common type.' } },
@@ -56,7 +56,6 @@ export default function ColorBlindSimulatorPage() {
           title="Color Blind Simulator"
           subtitle="Test Colorblindness Vision Online Free"
           description="Simulate all 4 types of color blindness — Protanopia, Deuteranopia, Tritanopia, Achromatopsia. Test your design colors for accessibility. Free, no signup."
-          rating={4.8} reviews="7.2K+ Reviews"
           category="Color Tools" categorySlug="color-tools" slug="color-blind-simulator"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />

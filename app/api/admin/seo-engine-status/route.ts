@@ -11,18 +11,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { runSEOEngine } from '@/lib/seo-engine'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 10
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return (
-    req.headers.get('authorization') === `Bearer ${secret}` ||
-    req.nextUrl.searchParams.get('secret') === secret
-  )
-}
+
 
 // GET — return recent SEO engine logs
 export async function GET(req: NextRequest) {

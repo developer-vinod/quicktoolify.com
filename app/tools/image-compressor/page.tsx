@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageCompressorClient from './ImageCompressorClient'
@@ -72,7 +72,6 @@ const appSchema = {
   operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '18342', bestRating: '5', worstRating: '1' },
   featureList: [
     'Compress JPG online free up to 90%',
     'Compress PNG online free',
@@ -141,8 +140,6 @@ export default function ImageCompressorPage() {
           title="Image Compressor"
           subtitle="Compress Images Online Free   –   Reduce JPG, PNG &amp; WebP Size up to 90%."
           description="Compress image without losing quality. Target file size 50KB, 100KB, 200KB or 1MB. No signup, no watermark. Best TinyPNG alternative   –   100% free."
-          rating={4.9}
-          reviews="18.3K+ Reviews"
           category="Image Tools"
           categorySlug="image-tools"
           slug="image-compressor"
@@ -155,7 +152,7 @@ export default function ImageCompressorPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">18K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Up to 90%</span><span className="j2p-stat-lbl">Size Reduction</span></div>
           <div className="j2p-stat-div" />

@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Convert time between different timezones worldwide instantly.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '5600', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function TimezoneConverterPage() {
           title="Timezone Converter"
           subtitle="Convert Time Between Timezones   â€“   Free World Clock"
           description="Convert time between timezones worldwide. Check time in multiple cities, schedule meetings across zones. Free, no signup needed."
-          rating={4.7}
-          reviews="5.6K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <TimezoneConverterClient />

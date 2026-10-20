@@ -1,5 +1,5 @@
-/**
- * GET /api/admin/gsc-audit?secret=...
+﻿/**
+ * GET /api/admin/gsc-audit
  *
  * Complete Google Search Console audit — checks everything:
  * 1. Sitemaps status
@@ -7,20 +7,19 @@
  * 3. Performance summary
  * 4. Known issues + recommended fixes
  *
+ * Auth: Authorization: Bearer header ONLY (query secrets are not accepted).
+ *
  * Run this to get a full picture of GSC health.
  */
 import { NextRequest, NextResponse } from 'next/server'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 
 const SITE = 'https://www.quicktoolify.com'
 const SITE_URL = 'sc-domain:quicktoolify.com'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return req.headers.get('authorization') === `Bearer ${secret}` || req.nextUrl.searchParams.get('secret') === secret
-}
+
 
 async function getToken(scope: string): Promise<string> {
   let clientEmail: string | undefined
@@ -142,7 +141,7 @@ export async function GET(req: NextRequest) {
     // 3. Inspect key pages — run in parallel with concurrency limit
     const keyPages = [
       '/', '/tools/image-compressor', '/tools/pdf-compressor',
-      '/tools/merge-pdf', '/tools/qr-code-generator',
+      '/tools/merge-pdf', '/tools/qr-code-generator-free',
       '/blog', '/tools/image-background-remover',
       '/tools/text-summarizer', '/tools/video-compressor', '/tools/grammar-checker',
     ]

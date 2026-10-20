@@ -1,29 +1,30 @@
 /**
- * POST /api/admin/db-cleanup
+ * POST /api/admin/db-cleanup   — explicit manual/programmatic cleanup
+ * GET  /api/admin/db-cleanup   — read-only table counts (manual inspection)
+ *                                OR cleanup when called by Vercel Cron
+ *                                (detected via x-vercel-cron-schedule header)
  *
  * Monthly Supabase storage cleanup.
  * Calls the run_monthly_cleanup() SQL function.
  * Falls back to direct DELETEs if the function doesn't exist yet.
  *
  * Triggered by:
- *  - Vercel cron on 1st of every month at 2 AM UTC
- *  - Manual: POST /api/admin/db-cleanup?secret=YOUR_CRON_SECRET
+ *  - Vercel cron: 1st of every month at 2 AM UTC (vercel.json schedule "0 2 1 * *").
+ *    Vercel Cron always sends GET; the GET handler detects the cron via the
+ *    x-vercel-cron-schedule header and delegates to the POST cleanup logic.
+ *  - Manual: POST /api/admin/db-cleanup with Authorization: Bearer $CRON_SECRET
+ *
+ * Auth: Authorization: Bearer header ONLY (no query-string secrets).
  */
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return (
-    req.headers.get('authorization') === `Bearer ${secret}` ||
-    req.nextUrl.searchParams.get('secret') === secret
-  )
-}
+
 
 export async function POST(req: NextRequest) {
   if (!isAuthorized(req)) {
@@ -136,12 +137,26 @@ export async function POST(req: NextRequest) {
   }
 }
 
-// GET — return current table row counts
+// GET — dual-purpose handler.
+// Vercel Cron always sends GET (vercel.json has no method field) plus the
+// headers `user-agent: vercel-cron/1.0` and `x-vercel-cron-schedule`.
+//   • Cron call (x-vercel-cron-schedule present) → runs monthly cleanup.
+//   • Manual call (no cron header, Bearer authed) → read-only table counts.
+// This avoids accidental destructive GETs from manual callers while still
+// letting the Vercel cron trigger cleanup. For an explicit manual cleanup,
+// call POST /api/admin/db-cleanup.
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
+  const isCronInvocation = !!req.headers.get('x-vercel-cron-schedule')
+  if (isCronInvocation) {
+    // Triggered by Vercel Cron — run the monthly cleanup via the POST handler.
+    return POST(req)
+  }
+
+  // Manual call — return read-only table counts (safe, non-destructive).
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -181,5 +196,6 @@ export async function GET(req: NextRequest) {
       not_found_logs: '30 days for count=1 bots',
       blog_posts: '♾️ PERMANENT — never deleted',
     },
+    hint: 'To trigger cleanup manually, use POST /api/admin/db-cleanup. Vercel cron triggers cleanup automatically via GET (x-vercel-cron-schedule header).',
   })
 }

@@ -24,16 +24,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { submitToIndexNow, submitToGoogle } from '@/lib/auto-indexer'
 import { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } from '@/lib/sitemap-urls'
 import { categories } from '@/lib/categories'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 const SITE = 'https://www.quicktoolify.com'
-
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  if (req.headers.get('authorization') === `Bearer ${secret}`) return true
-  if (req.nextUrl.searchParams.get('secret') === secret) return true
-  return false
-}
 
 function getStaticUrls(): string[] {
   return [

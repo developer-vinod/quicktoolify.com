@@ -1,26 +1,87 @@
 # robots.txt for quicktoolify.com
-# Allow search engines, block low-quality crawlers and ads bots
+# Authoritative source: public/robots.txt (Next.js serves this file directly).
+# app/robots.ts is kept as documentation but is NOT served — public/ takes precedence.
 
 User-agent: *
 Allow: /
-Disallow: /qt-controller/
 Disallow: /api/
-Disallow: /*.json$
+Disallow: /admin/
+Disallow: /qt-controller/
+Disallow: /*?*utm_
 Disallow: /*?*sort=
 Disallow: /*?*filter=
-Disallow: /*?*utm_
 Crawl-delay: 2
 
-# High-priority crawlers
+# Google — no crawl delay, full access
 User-agent: Googlebot
 Allow: /
 Crawl-delay: 0
 
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+# Bing
 User-agent: Bingbot
 Allow: /
 Crawl-delay: 1
 
-# Block low-quality crawlers and ad/spam bots
+User-agent: BingPreview
+Allow: /
+
+# Yandex
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: YandexImages
+Allow: /
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+
+# Apple
+User-agent: Applebot
+Allow: /
+
+# ── AI platforms — ALLOW indexing so QuickToolify appears in AI answers ──
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+# ── Block aggressive SEO scrapers ────────────────────────────────────────────
 User-agent: AhrefsBot
 Disallow: /
 
@@ -33,5 +94,5 @@ Disallow: /
 User-agent: MJ12bot
 Disallow: /
 
-# Sitemaps
+# Sitemap
 Sitemap: https://www.quicktoolify.com/sitemap.xml

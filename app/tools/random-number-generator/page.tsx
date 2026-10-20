@@ -34,7 +34,7 @@ const faqs = [
 ];
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Number Generator', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Generate random numbers between any min and max. Custom quantity, no duplicates option.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '14620', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Number Generator', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Generate random numbers between any min and max. Custom quantity, no duplicates option.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Random Tools', item: `${SITE}/category/random-tools` }, { '@type': 'ListItem', position: 3, name: 'Random Number Generator', item: TOOL_URL }] },
 ];
@@ -68,7 +68,7 @@ export default function RandomNumberPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="random-tools">
-        <ToolHeader slug="random-number-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Random Number Generator" subtitle="Generate Random Numbers Free   â€“   Custom Range & Quantity" description="Generate random numbers between any range. Custom min/max, quantity up to 1000, no-duplicate mode, and sort option. Perfect for lotteries, giveaways, and testing." rating={4.8} reviews="14.6K+ Reviews" />
+        <ToolHeader slug="random-number-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Random Number Generator" subtitle="Generate Random Numbers Free   â€“   Custom Range & Quantity" description="Generate random numbers between any range. Custom min/max, quantity up to 1000, no-duplicate mode, and sort option. Perfect for lotteries, giveaways, and testing." />
         <SimpleAdSlots position="top" />
         <RandomNumberClient />
 

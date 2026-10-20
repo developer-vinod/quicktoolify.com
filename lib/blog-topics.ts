@@ -1,4 +1,4 @@
-/**
+﻿/**
  * blog-topics.ts
  * 
  * Master topic database extracted from FAQ PDFs + curated viral titles.
@@ -304,7 +304,7 @@ export const BLOG_TOPICS: BlogTopic[] = [
   // ── QR/Barcode Cluster ────────────────────────────────────────────────────
   {
     keyword: 'qr code generator free',
-    toolSlug: 'qr-code-generator',
+    toolSlug: 'qr-code-generator-free',
     cluster: 'business-tools',
     category: 'Business Tools',
     peakHour: 9,

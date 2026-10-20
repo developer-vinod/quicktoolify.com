@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -66,7 +66,6 @@ const appSchema = {
   description: 'Free online PDF compressor. Reduce PDF file size without losing quality. Browser-based, no upload, no signup.',
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '32450', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -120,7 +119,6 @@ export default function PdfCompressorPage() {
           title="Compress PDF — Free Online PDF Compressor"
           subtitle="Reduce PDF file size without losing quality. No signup, no watermark, unlimited use."
           description="Best free PDF compressor online — browser-based, 100% private, GDPR compliant. Better than Smallpdf &amp; ILovePDF."
-          rating={4.9} reviews="32.4K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-compressor"
           iconBg="#ede9fe" iconColor="#8b5cf6"
         />
@@ -131,7 +129,7 @@ export default function PdfCompressorPage() {
           actionLabel="Compress PDF" accentColor="#8b5cf6" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">32K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Up to 90%</span><span className="j2p-stat-lbl">Size Reduction</span></div>
           <div className="j2p-stat-div" />

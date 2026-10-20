@@ -58,7 +58,7 @@ const relatedTools = [
   { name: 'Random String Generator', slug: 'random-string-generator', description: 'Generate random strings and passwords.', category: 'Random Tools' },
   { name: 'Random Color Generator', slug: 'random-color-generator-palette', description: 'Generate random color palettes.', category: 'Random Tools' },
   { name: 'Random Address Generator', slug: 'random-address-generator', description: 'Generate fake test addresses.', category: 'Random Tools' },
-  { name: 'Countdown Timer', slug: 'countdown-timer-online', description: 'Set a countdown timer online.', category: 'Date & Time Tools' },
+  { name: 'Countdown Timer', slug: 'countdown-timer', description: 'Set a countdown timer online.', category: 'Date & Time Tools' },
   { name: 'Epoch Converter', slug: 'epoch-converter', description: 'Convert Unix timestamps to dates.', category: 'Date & Time Tools' },
 ]
 
@@ -68,7 +68,6 @@ const schemas = {
     name: 'Random Name Picker', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser',
     description: 'Free random name picker. Add your list of names, pick one or multiple winners with an animated reveal. Perfect for contests, giveaways, and classrooms.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '7800', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function RandomNamePickerPage() {
           title="Random Name Picker â€” Free Online Name Selector"
           subtitle="Pick random names for contests, giveaways & classrooms"
           description="Add your list of names, set how many to pick, and get a fair random selection. Free, no signup, animated reveal."
-          rating={4.9} reviews="7.8K+ Reviews"
           category="Random Tools" categorySlug="random-tools"
           slug="random-name-picker" iconBg="#fdf4ff" iconColor="#9333ea"
         />

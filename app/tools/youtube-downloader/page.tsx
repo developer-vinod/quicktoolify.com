@@ -141,13 +141,6 @@ const _appSchema_youtube_downloader = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '28',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -188,13 +181,6 @@ export default function YoutubeDownloaderPage() {
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      ratingCount: '2847',
-      bestRating: '5',
-      worstRating: '1'
     }
   };
 
@@ -233,8 +219,6 @@ export default function YoutubeDownloaderPage() {
           title="YouTube Video Downloader"
           subtitle="Download HD YouTube Videos Free   â€“   MP4, 1080p, 720p Formats"
           description="Download YouTube videos online in HD quality (1080p, 720p, 480p) as MP4, WebM, or MP3. Fast, secure, and completely free. No sign-up required."
-          rating={4.8}
-          reviews="2.8K+ Reviews"
         />
         <SimpleAdSlots position="top" />
 

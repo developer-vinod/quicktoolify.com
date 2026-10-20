@@ -110,8 +110,6 @@ export default function SvgToPngPage() {
           title="SVG to PNG & PNG to SVG Converter"
           subtitle="Bidirectional Vector â†” Raster Conversion   â€“   Free & Instant"
           description="Convert SVG to PNG or PNG to SVG directly in your browser. No uploads, no signup, 100% private and fast."
-          rating={4.9}
-          reviews="3.2K+ Reviews"
           category="Design Tools"
           categorySlug="design-tools"
           slug="svg-to-png"

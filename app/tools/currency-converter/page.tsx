@@ -29,11 +29,6 @@ const appSchema = {
   description: 'Free online currency converter with live exchange rates supporting 150+ currencies worldwide.',
   url: 'https://www.quicktoolify.com/tools/currency-converter',
   applicationCategory: 'FinanceApplication',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '12850',
-  },
 }
 
 const howItWorksSteps = [
@@ -133,8 +128,6 @@ export default function Page() {
         title="Currency Converter"
         subtitle="Convert 150+ currencies with live exchange rates"
         description="Convert any currency with real-time exchange rates. Instant, accurate, completely free."
-        rating={4.9}
-        reviews="12850"
         category="Converter Tools"
         categorySlug="converter-tools"
         slug="currency-converter"

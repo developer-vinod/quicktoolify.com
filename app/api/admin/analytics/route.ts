@@ -7,21 +7,18 @@
  * - Blog indexing status
  * - Top pages
  * 
- * Usage:
- *   https://www.quicktoolify.com/api/admin/analytics?secret=quicktoolify2024autoindex
+ * Usage (Bearer header — query secrets are not accepted because
+ * URLs are logged in Vercel access logs and browser history):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" \
+ *        https://www.quicktoolify.com/api/admin/analytics
  *   Add ?days=30 for last 30 days (default: 7)
  */
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  const auth = req.headers.get('authorization')
-  const query = req.nextUrl.searchParams.get('secret')
-  return auth === `Bearer ${secret}` || query === secret
-}
+
 
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {

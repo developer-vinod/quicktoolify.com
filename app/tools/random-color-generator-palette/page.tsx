@@ -68,7 +68,6 @@ const schemas = {
     name: 'Random Color Generator (Palette)', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser',
     description: 'Free random color palette generator. Get colors in HEX, RGB, HSL. Lock favorites and regenerate. Supports harmony modes for designers and developers.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '6100', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function RandomColorGeneratorPage() {
           title="Random Color Generator â€” Free Palettes in HEX, RGB, HSL"
           subtitle="Generate beautiful random color palettes instantly"
           description="Get random colors in HEX, RGB, and HSL. Lock your favorites and regenerate the rest. Perfect for designers and developers."
-          rating={4.8} reviews="6.1K+ Reviews"
           category="Random Tools" categorySlug="random-tools"
           slug="random-color-generator-palette" iconBg="#fff7ed" iconColor="#ea580c"
         />

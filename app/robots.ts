@@ -1,3 +1,12 @@
+/**
+ * NOTE: This file is NOT served in production.
+ *
+ * Next.js gives a file at public/robots.txt priority over app/robots.ts.
+ * The authoritative robots.txt is public/robots.txt — edit that file instead.
+ *
+ * This file is kept as documentation of intended rules. If you ever remove
+ * public/robots.txt, this route will become active automatically.
+ */
 import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {

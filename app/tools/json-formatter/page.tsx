@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import JsonFormatterClient from './JsonFormatterClient'
@@ -61,7 +61,6 @@ const appSchema = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '9240', bestRating: '5', worstRating: '1' },
   featureList: ['Format & beautify JSON', 'Minify JSON', 'Validate JSON syntax', 'Syntax highlighting', 'Error line detection', 'Copy to clipboard', 'No signup required', '100% browser-based'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -118,8 +117,6 @@ export default function JsonFormatterPage() {
           title="JSON Formatter & Validator"
           subtitle="Format, Beautify, Validate & Minify JSON Online Free   –   Instant Results"
           description="Pretty print JSON with syntax highlighting. Detect errors instantly. No signup, no watermark, 100% browser-based."
-          rating={4.9}
-          reviews="9.2K+ Reviews"
           category="Developer Tools"
           categorySlug="developer-tools"
           slug="json-formatter"
@@ -132,7 +129,7 @@ export default function JsonFormatterPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">9K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Error Detection</span></div>
           <div className="j2p-stat-div" />

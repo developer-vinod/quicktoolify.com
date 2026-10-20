@@ -68,7 +68,6 @@ const schemas = {
     name: 'Random String Generator', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser',
     description: 'Free random string generator. Create secure passwords, tokens, API keys with custom length and charset. Uses cryptographically secure randomness.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '5600', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function RandomStringGeneratorPage() {
           title="Random String Generator â€” Passwords, Tokens & API Keys Free"
           subtitle="Generate cryptographically secure random strings instantly"
           description="Custom length, charset, and quantity. Perfect for passwords, tokens, API keys. Uses secure browser randomness."
-          rating={4.8} reviews="5.6K+ Reviews"
           category="Random Tools" categorySlug="random-tools"
           slug="random-string-generator" iconBg="#f0f9ff" iconColor="#0284c7"
         />

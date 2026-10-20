@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     url: 'https://www.quicktoolify.com/tools/website-downtime-checker',
   },
   alternates: { canonical: 'https://www.quicktoolify.com/tools/website-downtime-checker' },
+  robots: { index: false, follow: true },
 };
 const faqs = [
   {
@@ -101,8 +102,13 @@ export default function WebsiteDowntimeDetectorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <ToolHeader
         title="Website Downtime Detector"
-          subtitle="Check website availability"
+        subtitle="Check website availability"
         description="Instantly check if any website is up or down. Get HTTP status codes and response information to diagnose connectivity issues."
+        category="Web Tools"
+        categorySlug="web-tools"
+        slug="website-downtime-checker"
+        iconBg="#dbeafe"
+        iconColor="#0284c7"
       />
         <SimpleAdSlots position="top" />
       <WebsiteDowntimeDetectorClient />

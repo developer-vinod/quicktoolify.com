@@ -1,28 +1,22 @@
-/**
+﻿/**
  * GET /api/admin/test-livejournal
  * Tests LiveJournal posting with a sample blog post.
  * Local dev only — secured with CRON_SECRET.
  *
- * Usage:
- *   http://localhost:3000/api/admin/test-livejournal?secret=quicktoolify2024autoindex
+ * Usage (Bearer header — query secrets are not accepted because
+ * URLs are logged in Vercel access logs and browser history):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" \
+ *        https://www.quicktoolify.com/api/admin/test-livejournal
  */
 
 import { NextRequest, NextResponse } from 'next/server'
 import { publishToLiveJournal } from '@/lib/blog-publisher'
 import type { BlogPost } from '@/lib/blog-supabase'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export async function GET(req: NextRequest) {
-  // Auth check — accept secret via header OR query param (easy browser testing)
-  const secret = process.env.CRON_SECRET
-  const authHeader = req.headers.get('authorization')
-  const querySecret = req.nextUrl.searchParams.get('secret')
-
-  const isAuthorized =
-    (secret && authHeader === `Bearer ${secret}`) ||
-    (secret && querySecret === secret)
-
-  if (!isAuthorized) {
-    return NextResponse.json({ error: 'Unauthorized — add ?secret=quicktoolify2024autoindex' }, { status: 401 })
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   // Check credentials are set

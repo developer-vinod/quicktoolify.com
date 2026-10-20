@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: 'https://www.quicktoolify.com/tools/port-scanner',
   },
   alternates: { canonical: 'https://www.quicktoolify.com/tools/port-scanner' },
+  robots: { index: false, follow: true },
 }
 
 const faqs = [
@@ -43,13 +44,6 @@ const _appSchema_port_scanner_security_check = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -99,7 +93,7 @@ export default function PortScannerPage() {
         description="Free online port scanner. Identify open ports, running services, and network security vulnerabilities. Fast and accurate."
         category="Web Tools"
         categorySlug="web-tools"
-        slug="port-scanner-security-check"
+        slug="port-scanner"
         iconBg="#dbeafe"
         iconColor="#0284c7"
       />

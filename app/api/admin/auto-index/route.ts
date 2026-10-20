@@ -5,16 +5,11 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { submitUrlsToAllEngines, getAllSiteUrls } from '@/lib/auto-indexer'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  if (req.headers.get('authorization') === `Bearer ${secret}`) return true
-  if (req.nextUrl.searchParams.get('secret') === secret) return true
-  return false
-}
+
 
 export async function POST(req: NextRequest) {
   if (!isAuthorized(req)) {

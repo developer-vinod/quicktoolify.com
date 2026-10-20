@@ -77,7 +77,6 @@ const schemas = [
     url: TOOL,
     description: 'Find the best meeting time across multiple time zones using AI. No signup required.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '5420', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -129,8 +128,6 @@ export default function MeetingTimeZoneFinderPage() {
           title="AI Meeting Time Zone Finder"
           subtitle="Find the Best Meeting Time Across Multiple Time Zones"
           description="Instantly find the optimal meeting time for your global team. Get AI-powered suggestions that work for everyone."
-          rating={4.9}
-          reviews="5.4K+ Reviews"
           category="Date & Time Tools"
           categorySlug="date-time-tools"
           iconBg="#fee2e2"

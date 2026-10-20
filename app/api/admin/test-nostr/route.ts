@@ -1,9 +1,11 @@
-/**
+﻿/**
  * GET /api/admin/test-nostr
  * Tests Nostr NIP-23 long-form article publishing.
  *
- * Usage:
- *   http://localhost:3001/api/admin/test-nostr?secret=YOUR_CRON_SECRET
+ * Usage (Bearer header — query secrets are not accepted because
+ * URLs are logged in Vercel access logs and browser history):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" \
+ *        https://www.quicktoolify.com/api/admin/test-nostr
  *
  * Setup:
  *   1. Generate a private key (run once):
@@ -20,17 +22,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { publishToNostr } from '@/lib/blog-publisher'
 import type { BlogPost } from '@/lib/blog-supabase'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export async function GET(req: NextRequest) {
-  const secret = process.env.CRON_SECRET
-  const querySecret = req.nextUrl.searchParams.get('secret')
-  const authHeader = req.headers.get('authorization')
-
-  const isAuthorized =
-    (secret && authHeader === `Bearer ${secret}`) ||
-    (secret && querySecret === secret)
-
-  if (!isAuthorized) {
+  if (!isAuthorized(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

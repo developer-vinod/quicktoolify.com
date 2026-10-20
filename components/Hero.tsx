@@ -30,7 +30,7 @@ export default function Hero() {
             </div>
 
             <h1 className="hero-heading">
-              200+ Free Online<br />
+              240+ Free Online<br />
               <span className="hero-purple">AI, PDF &amp; Image</span> Tools
             </h1>
 
@@ -92,12 +92,8 @@ export default function Hero() {
                 ))}
               </div>
               <div className="trust-info">
-                <span className="trust-text">Loved by users worldwide</span>
-                <div className="trust-stars-row">
-                  {[1,2,3,4].map(i=><span key={i} className="star-full">★</span>)}
-                  <span className="star-half">★</span>
-                  <span className="trust-score">4.9/5</span>
-                </div>
+                <span className="trust-text">Used by creators worldwide</span>
+                <span className="trust-sub">No signup · No watermark · 100% free</span>
               </div>
             </div>
 

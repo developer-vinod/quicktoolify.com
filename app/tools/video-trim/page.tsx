@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     url: 'https://www.quicktoolify.com/tools/video-trimmer',
   },
   alternates: { canonical: 'https://www.quicktoolify.com/tools/video-trimmer' },
+  robots: { index: false, follow: true },
 };
 const faqs = [
   {
@@ -53,13 +54,6 @@ const _appSchema_video_trim = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -152,7 +146,7 @@ export default function VideoTrimPage() {
             </div>
           </div>
         </section>
-      <FAQ faqList={faqs} />
+      <FAQ faqs={faqs} />
       <SimpleAdSlots position="bottom" />
 
     </ToolLayout>

@@ -29,11 +29,6 @@ const appSchema = {
   description: 'Free online tool to convert text to speech with multiple languages and voice options.',
   url: 'https://www.quicktoolify.com/tools/text-to-speech',
   applicationCategory: 'Utility',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.6',
-    ratingCount: '3840',
-  },
 }
 
 const howItWorksSteps = [
@@ -128,8 +123,6 @@ export default function Page() {
         title="Text to Speech Converter"
         subtitle="Convert text to natural speech with multiple voices"
         description="Transform any text into clear, natural-sounding speech instantly. Choose from multiple voices and languages."
-        rating={4.6}
-        reviews="3840"
         category="Text Tools"
         categorySlug="text-tools"
         slug="text-to-speech"

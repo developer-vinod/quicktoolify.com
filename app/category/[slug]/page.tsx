@@ -91,29 +91,9 @@ const getFAQData = (categoryName: string) => [
 ]
 
 /* ─── Testimonials Data ─────────────────────────────────── */
-const getTestimonials = () => [
-  {
-    name: 'Sarah Johnson',
-    role: 'Graphic Designer',
-    quote: 'Finally, powerful tools without the premium price tag. QuickToolify has become my go-to for quick edits and conversions.',
-    rating: 5,
-    avatar: '👩‍🎨',
-  },
-  {
-    name: 'Mike Chen',
-    role: 'Business Owner',
-    quote: 'Incredible productivity gains. The batch processing feature alone has saved me hours of work every week.',
-    rating: 5,
-    avatar: '👨‍💼',
-  },
-  {
-    name: 'Emma Rodriguez',
-    role: 'Content Creator',
-    quote: 'No watermarks, no limits, completely free. This is exactly what creators need.',
-    rating: 5,
-    avatar: '👩‍🦰',
-  },
-]
+// Testimonials removed — identical fake quotes across all categories hurt credibility.
+// The getTestimonials function is kept as a stub to avoid breaking downstream callers.
+const getTestimonials = () => []
 
 /* ─── Guide Steps ─────────────────────────────────── */
 const getGuideSteps = (categoryName: string) => [

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Hero from '../components/Hero'
 import Sections from '../components/Sections'
 import Sections2 from '../components/Sections2'
+import FeaturedBlogs from '../components/FeaturedBlogs'
 import HomepageAds, {
   AdAfterHero,
   AdBetween1and2,
@@ -185,8 +186,11 @@ export default function HomePage() {
         {/* ── AD 1: After Hero — 300x250 desktop / responsive mobile ── */}
         <AdAfterHero />
 
-        {/* Sections 1 — Compare, HowItWorks, WhyChoose, AllInOne, Blogs */}
+        {/* Sections 1 — Compare, HowItWorks, WhyChoose, AllInOne */}
         <Sections />
+
+        {/* Featured Guides — fetched from Supabase (no hardcoded slugs) */}
+        <FeaturedBlogs />
 
         {/* ── AD 2: After Section1 — Responsive Banner ── */}
         <AdBetween1and2 />

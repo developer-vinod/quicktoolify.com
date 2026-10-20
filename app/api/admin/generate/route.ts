@@ -2,15 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { generateAndSave } from '@/lib/blog-generator'
 import { publishToAll } from '@/lib/blog-publisher'
 import { submitToIndexNow } from '@/lib/auto-indexer'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const maxDuration = 10
-
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return req.headers.get('authorization') === `Bearer ${secret}` ||
-         req.nextUrl.searchParams.get('secret') === secret
-}
 
 async function runGenerate(topic?: string) {
   const startTime = Date.now()

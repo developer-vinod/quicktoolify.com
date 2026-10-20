@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Check SSL certificate details, expiry, issuer, and encryption for any domain.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '3400', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function SSLCertificateInfoPage() {
           title="SSL Certificate Info"
           subtitle="Check SSL Certificate Details   â€“   Free"
           description="View SSL certificate details, expiry date, issuer, encryption for any domain. Free certificate checker, no signup needed."
-          rating={4.7}
-          reviews="3.4K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <SSLCertificateInfoClient />

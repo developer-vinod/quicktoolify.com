@@ -29,11 +29,6 @@ const appSchema = {
   description: 'Free online tool to convert between different units of measurement including length, weight, temperature, and volume.',
   url: 'https://www.quicktoolify.com/tools/unit-converter',
   applicationCategory: 'Utility',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '5420',
-  },
 }
 
 const howItWorksSteps = [
@@ -133,8 +128,6 @@ export default function Page() {
         title="Unit Converter"
         subtitle="Convert between units instantly: length, weight, temperature, volume"
         description="Instantly convert between different units with pinpoint accuracy."
-        rating={4.8}
-        reviews="5420"
         category="Converter Tools"
         categorySlug="converter-tools"
         slug="unit-converter"

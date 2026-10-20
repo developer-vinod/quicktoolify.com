@@ -252,15 +252,27 @@ export const LIVE_TOOL_SLUGS: string[] = [
   // ── Additional Live Tools ─────────────────────────────────────────────────
   'add-watermark-video',
   'age-calculator-online',
-  'email-server-checker',
-  'email-server-status-checker',
-  'port-scanner-security-check',
-  'website-downtime-detector',
-  'video-trim',
+  // The following 4 slugs canonicalize to a different URL — excluded from sitemap.
+  // They are kept as routes (users may have bookmarks/links) but set noindex.
+  //   email-server-status-checker → /tools/email-server-checker
+  //   port-scanner-security-check → /tools/port-scanner
+  //   video-trim                  → /tools/video-trimmer
+  //   website-downtime-detector   → /tools/website-downtime-checker
+  'email-server-checker',       // canonical URL — included
   'robots-txt-generator',
   'generate-sitemap-online',
-  // 'screen-recording-tool' → in TOOLS_GONE (410) → removed from sitemap
-  // 'video-reverser'        → in TOOLS_GONE (410) → removed from sitemap
+  // 'screen-recording-tool' → has a live page (robots.index=true, self-canonical)
+  //   but excluded from sitemap pending resolution — add back or noindex.
+  // 'video-reverser'        → same situation.
+
+  // ── Distinct tools not elsewhere in the sitemap ──────────────────────────
+  // These five have no close twin in the sitemapped list. They are live,
+  // self-canonical, indexable pages with different keyword targets.
+  'ai-landing-copy-generator',  // distinct: landing-page copy generator
+  'random-name-picker',         // distinct: name wheel / picker UX vs generator
+  'video-to-mp3-advanced',      // distinct: adds timestamp trim + quality options
+  'screen-recording-tool',      // live page, self-canonical, indexable
+  'video-reverser',             // live page, self-canonical, indexable
 
   // ── Utility / Misc ───────────────────────────────────────────────────────
   'resume-builder',

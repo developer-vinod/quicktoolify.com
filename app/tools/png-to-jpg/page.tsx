@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -36,7 +36,6 @@ const appSchema = {
   url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '19412', bestRating: '5', worstRating: '1' },
   featureList: ['PNG to JPG conversion', 'Up to 5x smaller file size', 'White background fill for transparent PNGs', 'High quality 92% JPEG encoding', 'Browser-based — 100% private', 'No signup required', 'No watermark', 'Unlimited free conversions'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -91,7 +90,6 @@ export default function PngToJpgPage() {
           title="PNG to JPG Converter"
           subtitle="Convert PNG to JPG Online Free — Up to 5x Smaller File Size."
           description="Convert PNG to JPEG instantly. Smaller file for web, email &amp; social media. No signup, no watermark, 100% free."
-          rating={4.8} reviews="19.4K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="png-to-jpg"
           iconBg="#fef3c7" iconColor="#d97706"
         />
@@ -104,7 +102,7 @@ export default function PngToJpgPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">19K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Up to 5x</span><span className="j2p-stat-lbl">Smaller File Size</span></div>
           <div className="j2p-stat-div" />

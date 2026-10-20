@@ -4,23 +4,20 @@
  * Fetches Google Search Console notifications + coverage issues
  * Uses Search Console API v1 (webmasters scope)
  *
- * Usage:
- *   /api/admin/gsc-messages?secret=...
- *   /api/admin/gsc-messages?secret=...&mode=coverage   (coverage issues breakdown)
- *   /api/admin/gsc-messages?secret=...&mode=all        (everything)
+ * Usage (Bearer header — query secrets are not accepted):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" /api/admin/gsc-messages
+ *   append ?mode=coverage for coverage issues breakdown
+ *   append ?mode=all for everything
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 
 const SITE_URL = 'sc-domain:quicktoolify.com'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return req.headers.get('authorization') === `Bearer ${secret}` || req.nextUrl.searchParams.get('secret') === secret
-}
+
 
 async function getToken(): Promise<string> {
   let clientEmail: string | undefined

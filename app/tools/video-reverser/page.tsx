@@ -55,10 +55,10 @@ const features = [
 
 const relatedTools = [
   { name: 'Screen Recording Tool', slug: 'screen-recording-tool', description: 'Record your screen free online.', category: 'Video Tools' },
-  { name: 'Video to MP3 Converter', slug: 'video-to-mp3-converter', description: 'Extract audio from video files.', category: 'Audio Tools' },
+  { name: 'Video to MP3 Converter', slug: 'video-to-mp3', description: 'Extract audio from video files.', category: 'Audio Tools' },
   { name: 'GIF to Video', slug: 'gif-to-video', description: 'Convert GIF to video format.', category: 'Video Tools' },
   { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert videos to MP4 format.', category: 'Video Tools' },
-  { name: 'MP3 Cutter', slug: 'mp3-cutter-trimmer-online', description: 'Trim and cut MP3 files.', category: 'Audio Tools' },
+  { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Trim and cut MP3 files.', category: 'Audio Tools' },
   { name: 'Audio Effects', slug: 'audio-effects', description: 'Apply effects to audio files.', category: 'Audio Tools' },
 ]
 
@@ -68,7 +68,6 @@ const schemas = {
     name: 'Video Reverser', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
     description: 'Free online video reverser. Reverse any video to play backwards with optional audio reversal. No watermark, no server upload, no signup required.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '4100', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function VideoReverserPage() {
           title="Video Reverser â€” Reverse Video Online Free"
           subtitle="Play any video backwards with optional audio reversal"
           description="Reverse MP4, WebM, or MOV videos in your browser. No watermark, no server upload, no signup required."
-          rating={4.7} reviews="4.1K+ Reviews"
           category="Video Tools" categorySlug="video-tools"
           slug="video-reverser" iconBg="#fef2f2" iconColor="#dc2626"
         />

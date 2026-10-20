@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Increase audio volume online free. Boost quiet audio files up to 200%.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.5', reviewCount: '1800', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -83,7 +82,7 @@ const relatedTools = [
   { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Cut MP3 segments.', icon: 'ðŸ”ª', iconBg: '#dbeafe', iconColor: '#3b82f6' },
   { name: 'Noise Remover', slug: 'noise-remover', description: 'Remove background noise.', icon: 'ðŸ”‡', iconBg: '#fecaca', iconColor: '#dc2626' },
   { name: 'Audio Normalizer', slug: 'audio-normalizer', description: 'Normalize audio levels.', icon: 'ðŸ“Š', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from video.', icon: 'ðŸ“¥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Video to MP3', slug: 'video-to-mp3', description: 'Extract audio from video.', icon: 'ðŸ“¥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -117,8 +116,6 @@ export default function VolumeBoosterPage() {
           title="Volume Booster"
           subtitle="Increase Audio Volume Up to 200%   â€“   Free"
           description="Boost audio volume instantly. Make quiet audio louder. 50-200% amplification. No quality loss, works with all formats."
-          rating={4.5}
-          reviews="1.8K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <VolumeBoosterClient />

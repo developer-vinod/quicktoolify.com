@@ -89,8 +89,6 @@ export default function EpubPdfConverterPage() {
           title="EPUB to PDF & PDF to EPUB Converter"
           subtitle="Convert E-Books Between Formats   â€“   Free & Instant"
           description="Convert EPUB e-books to PDF or PDF documents to EPUB format directly in your browser. Perfect for reading on any device."
-          rating={4.7}
-          reviews="1.8K+ Reviews"
           category="File Converters"
           categorySlug="file-converters"
           slug="epub-pdf-converter"

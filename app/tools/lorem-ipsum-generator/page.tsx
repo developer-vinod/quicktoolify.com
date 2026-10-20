@@ -41,7 +41,7 @@ const faqs = [
 ];
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Lorem Ipsum Generator', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Generate lorem ipsum placeholder text in paragraphs, sentences, words or bytes.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '9640', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Lorem Ipsum Generator', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Generate lorem ipsum placeholder text in paragraphs, sentences, words or bytes.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Text Tools', item: `${SITE}/category/text-tools` }, { '@type': 'ListItem', position: 3, name: 'Lorem Ipsum Generator', item: TOOL_URL }] },
 ];
@@ -75,7 +75,7 @@ export default function LoremIpsumPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">
-        <ToolHeader slug="lorem-ipsum-generator" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Lorem Ipsum Generator" subtitle="Generate Placeholder Text Instantly   â€“   Free Online" description="Generate lorem ipsum placeholder text in paragraphs, sentences, words or exact bytes. Classic 'Lorem ipsum...' start option included. Free, instant, no signup." rating={4.9} reviews="9.6K+ Reviews" />
+        <ToolHeader slug="lorem-ipsum-generator" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Lorem Ipsum Generator" subtitle="Generate Placeholder Text Instantly   â€“   Free Online" description="Generate lorem ipsum placeholder text in paragraphs, sentences, words or exact bytes. Classic 'Lorem ipsum...' start option included. Free, instant, no signup." />
         <SimpleAdSlots position="top" />
         <LoremIpsumClient />
 

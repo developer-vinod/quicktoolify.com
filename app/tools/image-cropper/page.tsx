@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageCropperClient from './ImageCropperClient'
@@ -44,7 +44,6 @@ const appSchema = {
   operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '13924', bestRating: '5', worstRating: '1' },
   featureList: [
     'Crop to exact pixel dimensions',
     'Aspect ratio presets (1:1, 16:9, 4:3, 3:2)',
@@ -113,8 +112,6 @@ export default function ImageCropperPage() {
           title="Image Cropper"
           subtitle="Crop Images Online Free — Any Size, Shape or Aspect Ratio."
           description="Crop photos for Instagram, passport, YouTube. Custom dimensions. No signup, no watermark, 100% free."
-          rating={4.8}
-          reviews="13.9K+ Reviews"
           category="Image Tools"
           categorySlug="image-tools"
           slug="image-cropper"
@@ -127,7 +124,7 @@ export default function ImageCropperPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">13K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">1:1 / 16:9 / 4:3</span><span className="j2p-stat-lbl">Aspect Ratio Presets</span></div>
           <div className="j2p-stat-div" />

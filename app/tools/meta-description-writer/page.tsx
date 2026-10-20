@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import MetaDescriptionClient from './MetaDescriptionClient';
@@ -42,13 +42,6 @@ const _appSchema_meta_description_writer = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '31',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -100,8 +93,6 @@ export default function MetaDescriptionPage() {
         title='AI Meta Description Writer'
         subtitle='Generate SEO-Optimized Meta Descriptions Instantly'
         description='Create compelling meta tags that boost CTR and improve search rankings. AI-powered, 100% free.'
-        rating={4.9}
-        reviews='3.1K+ Reviews'
         category='SEO Tools'
         categorySlug='seo-tools'
         slug='meta-description-writer'

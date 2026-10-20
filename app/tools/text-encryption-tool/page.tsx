@@ -119,8 +119,6 @@ export default function TextEncryptionToolPage() {
           title="Text Encryption Tool"
           subtitle="Encrypt & Decrypt Text Instantly"
           description="Encrypt and decrypt text with Base64 and XOR cipher. Secure your text with multiple encryption methods for safe transmission."
-          rating={4.5}
-          reviews="310+ Reviews"
           category="Text Tools"
           categorySlug="text-tools"
           slug="text-encryption-tool"

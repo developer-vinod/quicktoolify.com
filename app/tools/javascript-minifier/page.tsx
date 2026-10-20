@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import JavascriptMinifierClient from './javascriptminifierclient'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'JavaScript Minifier', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '12400', bestRating: '5', worstRating: '1' } },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'JavaScript Minifier', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I minify JavaScript online?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your JavaScript code and click Minify. The tool removes whitespace, comments and shortens variable names to produce the smallest possible JS file.' } },
     { '@type': 'Question', name: 'What is JavaScript minification?', acceptedAnswer: { '@type': 'Answer', text: 'Minification removes all unnecessary characters from JS code — whitespace, newlines, comments — without changing functionality. Reduces file size by 30–70%.' } },
@@ -46,7 +46,7 @@ export default function JavaScriptMinifierPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="developer-tools">
-        <ToolHeader title="JavaScript Minifier" subtitle="Minify & Compress JS Code Free Online" description="Remove whitespace, comments and minify JavaScript instantly. Reduce JS file size by up to 70% for faster page loads. No signup, 100% free." rating={4.8} reviews="12.4K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="javascript-minifier" iconBg="#dbeafe" iconColor="#2563eb" />
+        <ToolHeader title="JavaScript Minifier" subtitle="Minify & Compress JS Code Free Online" description="Remove whitespace, comments and minify JavaScript instantly. Reduce JS file size by up to 70% for faster page loads. No signup, 100% free." category="Developer Tools" categorySlug="developer-tools" slug="javascript-minifier" iconBg="#dbeafe" iconColor="#2563eb" />
         <SimpleAdSlots position="top" />
         <JavascriptMinifierClient />
 

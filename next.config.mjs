@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+﻿/** @type {import('next').NextConfig} */
 // Build: 2026-10-13 — force rebuild
 const nextConfig = {
   reactStrictMode: true,
@@ -95,7 +95,7 @@ const nextConfig = {
       // Redirect old .html URLs to new tools
       {
         source: '/convert-image-formats-online-free.html',
-        destination: '/tools/image-converter',
+        destination: '/tools/webp-converter',
         permanent: true,
       },
       {
@@ -215,7 +215,7 @@ const nextConfig = {
       },
       {
         source: '/edit-video-online-no-watermark-free.html',
-        destination: '/tools/video-editor',
+        destination: '/tools/video-trimmer',
         permanent: true,
       },
       {
@@ -340,7 +340,7 @@ const nextConfig = {
       },
       {
         source: '/convert-gif-to-avif-online-free.html',
-        destination: '/tools/image-converter',
+        destination: '/tools/webp-converter',
         permanent: true,
       },
       {
@@ -380,7 +380,7 @@ const nextConfig = {
       },
       {
         source: '/png-to-avif-converter.html',
-        destination: '/tools/image-converter',
+        destination: '/tools/webp-converter',
         permanent: true,
       },
       {
@@ -430,12 +430,12 @@ const nextConfig = {
       },
       {
         source: '/video-to-audio-converter-free.html',
-        destination: '/tools/video-to-audio',
+        destination: '/tools/video-to-mp3',
         permanent: true,
       },
       {
         source: '/video-to-audio-converter-free',
-        destination: '/tools/video-to-audio',
+        destination: '/tools/video-to-mp3',
         permanent: true,
       },
       {
@@ -708,7 +708,7 @@ const nextConfig = {
       },
       {
         source: '/audio-equalizer.html',
-        destination: '/tools/audio-equalizer',
+        destination: '/tools/audio-effects',
         permanent: true,
       },
       {

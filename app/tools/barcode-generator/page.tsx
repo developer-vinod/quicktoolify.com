@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Barcode Generator Online', url: TOOL, applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '11200', bestRating: '5', worstRating: '1' }, description: 'Free online barcode generator. Create Code128, EAN-13, EAN-8, UPC-A and Code39 barcodes. Download as PNG or SVG.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Barcode Generator Online', url: TOOL, applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online barcode generator. Create Code128, EAN-13, EAN-8, UPC-A and Code39 barcodes. Download as PNG or SVG.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I generate a barcode online for free?', acceptedAnswer: { '@type': 'Answer', text: 'Enter your data, select barcode type (Code128, EAN-13, UPC, Code39), adjust size and download as PNG or SVG. 100% free, no signup required.' } },
     { '@type': 'Question', name: 'What barcode formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'Code128 (universal alphanumeric), EAN-13 and EAN-8 (European retail), UPC-A (North American retail), and Code39 (alphanumeric for logistics).' } },
@@ -57,7 +57,6 @@ export default function BarcodeGeneratorPage() {
           title="Barcode Generator Online"
           subtitle="Free Barcode Maker â€” Code128, EAN-13, UPC, Code39"
           description="Generate professional barcodes online free. Supports Code128, EAN-13, EAN-8, UPC-A, Code39. Download PNG or SVG. No signup, no watermark, unlimited use."
-          rating={4.8} reviews="11.2K+ Reviews"
           category="File Tools" categorySlug="file-tools" slug="barcode-generator"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />

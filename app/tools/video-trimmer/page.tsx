@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Trim and cut videos online free. Remove unwanted sections instantly.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '2850', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function VideoTrimmerPage() {
           title="Video Trimmer"
           subtitle="Trim and Cut Videos   â€“   Free Online"
           description="Trim videos and remove unwanted start and end sections. Fast, free, no signup needed. Perfect for editing clips and creating shorts."
-          rating={4.6}
-          reviews="2.8K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <VideoTrimmerClient />

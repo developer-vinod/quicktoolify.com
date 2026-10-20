@@ -123,13 +123,6 @@ const _appSchema_youtube_monetization_checker = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '12',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -169,13 +162,6 @@ export default function YouTubeMonetizationCheckerPage() {
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.7',
-      ratingCount: '1248',
-      bestRating: '5',
-      worstRating: '1'
     }
   };
 
@@ -214,8 +200,6 @@ export default function YouTubeMonetizationCheckerPage() {
           title="YouTube Monetization Checker"
           subtitle="Check YouTube Video & Channel Monetization Status Instantly"
           description="Check if a YouTube video or channel is monetized. Free online tool to verify monetization status and advertiser-friendly guidelines."
-          rating={4.7}
-          reviews="1.2K+ Reviews"
         />
         <SimpleAdSlots position="top" />
 

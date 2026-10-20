@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
-const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Image Batch Converter', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '10400', bestRating: '5', worstRating: '1' }, description: 'Free online image batch converter. Convert multiple images to JPG, PNG, WebP simultaneously. Up to 20 images. Browser-based, no upload.' }
+const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Image Batch Converter', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online image batch converter. Convert multiple images to JPG, PNG, WebP simultaneously. Up to 20 images. Browser-based, no upload.' }
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -60,7 +60,6 @@ export default function ImageBatchConverterPage() {
           title="Image Batch Converter"
           subtitle="Convert Multiple Images to JPG, PNG, WebP Free Online"
           description="Convert up to 20 images at once. Select target format, convert all simultaneously and download as ZIP. No signup, no watermark, unlimited batches, 100% free."
-          rating={4.8} reviews="10.4K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="image-batch-converter"
           iconBg="#dcfce7" iconColor="#16a34a"
         />

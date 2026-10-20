@@ -55,9 +55,9 @@ const features = [
 
 const relatedTools = [
   { name: 'Video Reverser', slug: 'video-reverser', description: 'Reverse videos online free.', category: 'Video Tools' },
-  { name: 'Video to MP3 Converter', slug: 'video-to-mp3-converter', description: 'Extract audio from video.', category: 'Audio Tools' },
+  { name: 'Video to MP3 Converter', slug: 'video-to-mp3', description: 'Extract audio from video.', category: 'Audio Tools' },
   { name: 'GIF to Video', slug: 'gif-to-video', description: 'Convert GIF to video format.', category: 'Video Tools' },
-  { name: 'MP3 Cutter', slug: 'mp3-cutter-trimmer-online', description: 'Trim and cut MP3 files.', category: 'Audio Tools' },
+  { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Trim and cut MP3 files.', category: 'Audio Tools' },
   { name: 'Audio to Text', slug: 'audio-to-text', description: 'Transcribe audio to text free.', category: 'Audio Tools' },
   { name: 'File Metadata Extractor', slug: 'file-metadata-extractor', description: 'Extract metadata from files.', category: 'File Tools' },
 ]
@@ -68,7 +68,6 @@ const schemas = {
     name: 'Screen Recording Tool', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
     description: 'Free online screen recorder. No install needed. Record screen with audio, capture full screen or single tab, and download as WebM instantly.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '5200', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function ScreenRecordingPage() {
           title="Screen Recording Tool â€” Record Screen Free, No Install"
           subtitle="Capture your screen with audio directly in the browser"
           description="No plugins or installs needed. Record full screen, window, or tab with audio. Download as WebM instantly."
-          rating={4.7} reviews="5.2K+ Reviews"
           category="Video Tools" categorySlug="video-tools"
           slug="screen-recording-tool" iconBg="#fef2f2" iconColor="#dc2626"
         />

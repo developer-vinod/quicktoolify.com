@@ -42,7 +42,7 @@ const faqs = [
 ];
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'RGB to HEX Converter', applicationCategory: 'DesignApplication', operatingSystem: 'Web', url: TOOL, description: 'Convert RGB color values to HEX codes with sliders and color picker.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7280', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'RGB to HEX Converter', applicationCategory: 'DesignApplication', operatingSystem: 'Web', url: TOOL, description: 'Convert RGB color values to HEX codes with sliders and color picker.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Color Tools', item: `${SITE}/category/color-tools` }, { '@type': 'ListItem', position: 3, name: 'RGB to HEX', item: TOOL }] },
 ];
@@ -67,7 +67,7 @@ export default function RgbToHexPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="color-tools">
-        <ToolHeader slug="rgb-to-hex" title="RGB to HEX Converter" subtitle="Convert RGB Color Values to HEX Code Instantly   â€“   Free Online" description="Use sliders or type RGB values to get the HEX code instantly. Also shows HSL. Visual color picker included." rating={4.8} reviews="7.3K+ Reviews" category="Color Tools" categorySlug="color-tools" iconBg="#fef3c7" iconColor="#f59e0b" />
+        <ToolHeader slug="rgb-to-hex" title="RGB to HEX Converter" subtitle="Convert RGB Color Values to HEX Code Instantly   â€“   Free Online" description="Use sliders or type RGB values to get the HEX code instantly. Also shows HSL. Visual color picker included." category="Color Tools" categorySlug="color-tools" iconBg="#fef3c7" iconColor="#f59e0b" />
         <SimpleAdSlots position="top" />
         <RgbToHexClient />
 

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import CssFormatterClient from './cssformatterclient'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'CSS Formatter', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '10200', bestRating: '5', worstRating: '1' } },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'CSS Formatter', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I format CSS online?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your CSS and click Format. The tool auto-indents properties, adds consistent spacing and organizes selectors for readable, maintainable code.' } },
     { '@type': 'Question', name: 'What is CSS beautification?', acceptedAnswer: { '@type': 'Answer', text: 'CSS beautification reformats minified or poorly written CSS into properly indented, readable code with consistent spacing — making it easier to read and maintain.' } },
@@ -46,7 +46,7 @@ export default function CssFormatterPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="developer-tools">
-        <ToolHeader title="CSS Formatter & Beautifier" subtitle="Format & Beautify CSS Code Free Online" description="Beautify minified or messy CSS instantly. Auto-indent, consistent spacing. Also minify CSS for production. No signup, 100% free." rating={4.8} reviews="10.2K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="css-formatter" iconBg="#dbeafe" iconColor="#2563eb" />
+        <ToolHeader title="CSS Formatter & Beautifier" subtitle="Format & Beautify CSS Code Free Online" description="Beautify minified or messy CSS instantly. Auto-indent, consistent spacing. Also minify CSS for production. No signup, 100% free." category="Developer Tools" categorySlug="developer-tools" slug="css-formatter" iconBg="#dbeafe" iconColor="#2563eb" />
         <SimpleAdSlots position="top" />
         <CssFormatterClient />
 

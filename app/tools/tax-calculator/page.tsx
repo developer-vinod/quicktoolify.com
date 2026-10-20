@@ -106,13 +106,6 @@ const _appSchema_tax_calculator = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -152,13 +145,6 @@ export default function TaxCalculatorPage() {
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.7',
-      ratingCount: '8000',
-      bestRating: '5',
-      worstRating: '1'
     }
   };
 
@@ -196,8 +182,6 @@ export default function TaxCalculatorPage() {
           title="Tax Calculator"
           subtitle="Free Online Income Tax Estimator"
           description="Calculate your estimated income tax for 2026 with support for US, UK, and Canadian tax systems."
-          rating={4.7}
-          reviews="8,000+"
         />
         <SimpleAdSlots position="top" />
 

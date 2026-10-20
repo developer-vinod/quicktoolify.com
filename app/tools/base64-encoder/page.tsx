@@ -41,7 +41,7 @@ const faqs = [
 ];
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Base64 Encoder Decoder', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Encode text to Base64 or decode Base64 strings instantly online.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '11280', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Base64 Encoder Decoder', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Encode text to Base64 or decode Base64 strings instantly online.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Converter Tools', item: `${SITE}/category/converter-tools` }, { '@type': 'ListItem', position: 3, name: 'Base64 Encoder Decoder', item: TOOL_URL }] },
 ];
@@ -75,7 +75,7 @@ export default function Base64Page() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="converter-tools">
-        <ToolHeader slug="base64-encoder" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" title="Base64 Encoder / Decoder" subtitle="Encode & Decode Base64 Strings Instantly   â€“   Free Online" description="Encode text to Base64 or decode Base64 strings back to plain text. Supports UTF-8, Unicode, and emoji. Secure browser-based processing. Free, instant, no signup." rating={4.8} reviews="11.3K+ Reviews" />
+        <ToolHeader slug="base64-encoder" category="Converter Tools" categorySlug="converter-tools" iconBg="#e0e7ff" iconColor="#4f46e5" title="Base64 Encoder / Decoder" subtitle="Encode & Decode Base64 Strings Instantly   â€“   Free Online" description="Encode text to Base64 or decode Base64 strings back to plain text. Supports UTF-8, Unicode, and emoji. Secure browser-based processing. Free, instant, no signup." />
         <SimpleAdSlots position="top" />
         <Base64Client />
 

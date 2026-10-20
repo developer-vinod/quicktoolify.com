@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Duplicate File Finder', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '6300', bestRating: '5', worstRating: '1' }, description: 'Free duplicate file finder. Detect duplicate files by name, size, and hash. Calculate wasted disk space and identify identical files instantly.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Duplicate File Finder', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free duplicate file finder. Detect duplicate files by name, size, and hash. Calculate wasted disk space and identify identical files instantly.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How does the duplicate file finder work?', acceptedAnswer: { '@type': 'Answer', text: 'The tool compares files by name, size, and cryptographic hash. Hash-based detection is the most accurate — identical files always produce identical hashes regardless of filename.' } },
     { '@type': 'Question', name: 'What is the most reliable way to find duplicates?', acceptedAnswer: { '@type': 'Answer', text: 'Hash-based detection is most reliable as it compares actual file content. Two files with different names but identical content will still be detected as duplicates.' } },
@@ -56,7 +56,6 @@ export default function DuplicateFileFinderPage() {
           title="Duplicate File Finder"
           subtitle="Find & Remove Duplicate Files Free Online"
           description="Find duplicate files by name, size, or cryptographic hash. Calculate wasted disk space and identify identical files instantly. Browser-only, no uploads, no signup."
-          rating={4.7} reviews="6.3K+ Reviews"
           category="File Tools" categorySlug="file-tools" slug="duplicate-file-finder"
           iconBg="#ede9fe" iconColor="#7c3aed"
         />

@@ -54,8 +54,8 @@ const features = [
 ]
 
 const relatedTools = [
-  { name: 'Video to MP3 Converter', slug: 'video-to-mp3-converter', description: 'Standard video to MP3 converter.', category: 'Audio Tools' },
-  { name: 'MP3 Cutter', slug: 'mp3-cutter-trimmer-online', description: 'Trim and cut MP3 files online.', category: 'Audio Tools' },
+  { name: 'Video to MP3 Converter', slug: 'video-to-mp3', description: 'Standard video to MP3 converter.', category: 'Audio Tools' },
+  { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Trim and cut MP3 files online.', category: 'Audio Tools' },
   { name: 'Audio Normalizer', slug: 'audio-normalizer', description: 'Normalize audio volume levels.', category: 'Audio Tools' },
   { name: 'Audio Effects', slug: 'audio-effects', description: 'Apply effects to audio files.', category: 'Audio Tools' },
   { name: 'Video Reverser', slug: 'video-reverser', description: 'Reverse videos online free.', category: 'Video Tools' },
@@ -68,7 +68,6 @@ const schemas = {
     name: 'Video to MP3 Converter (Advanced)', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
     description: 'Advanced free video to MP3 converter with audio trimming, quality control, stereo/mono selection, and volume normalization. No watermark, no server upload.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7400', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function VideoToMp3AdvancedPage() {
           title="Video to MP3 Advanced â€” Extract, Trim & Convert Free"
           subtitle="Advanced audio extraction with trim controls and quality options"
           description="Extract audio from any video with timestamp trimming, quality selection, stereo/mono, and volume normalization. Free, no watermark."
-          rating={4.8} reviews="7.4K+ Reviews"
           category="Audio Tools" categorySlug="audio-tools"
           slug="video-to-mp3-advanced" iconBg="#eff6ff" iconColor="#2563eb"
         />

@@ -3,11 +3,17 @@ import { categories } from '@/lib/categories'
 import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 import { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } from '@/lib/sitemap-urls'
 
-// Force dynamic — regenerate on every request so lastmod = today always
+// force-dynamic so this runs on each request (not cached at build time).
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
 const SITE = 'https://www.quicktoolify.com'
+
+// Use a fixed deployment date for static pages and tools.
+// Setting every URL to today() on every request teaches Google to ignore
+// lastmod entirely because the value never correlates with real changes.
+// Update LAST_MAJOR_UPDATE when you ship a significant content change.
+const LAST_MAJOR_UPDATE = '2026-10-14'
 
 function uniqueCategories() {
   const seen = new Set<string>()
@@ -19,14 +25,13 @@ function uniqueCategories() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const today = new Date().toISOString().split('T')[0]
-
+  // Blog posts use their real Supabase publish date (trustworthy timestamp).
   let blogPages: MetadataRoute.Sitemap = []
   try {
     const posts = await getAllBlogsFromSupabase()
     blogPages = posts.map(post => {
-      const rawDate = post.published_at || post.publish_date || today
-      const cleanDate = rawDate ? rawDate.split('T')[0] : today
+      const rawDate = post.published_at || post.publish_date || LAST_MAJOR_UPDATE
+      const cleanDate = rawDate ? rawDate.split('T')[0] : LAST_MAJOR_UPDATE
       return {
         url: `${SITE}/blog/${post.slug}`,
         lastModified: cleanDate,
@@ -35,31 +40,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }
     })
   } catch {
-    // Continue without blogs
+    // Sitemap still works without blog posts if Supabase fails
   }
 
+  // Static pages — use LAST_MAJOR_UPDATE
   const staticPages: MetadataRoute.Sitemap = [
-    { url: SITE,                    lastModified: today, changeFrequency: 'daily',   priority: 1.0 },
-    { url: `${SITE}/tools`,         lastModified: today, changeFrequency: 'daily',   priority: 0.9 },
-    { url: `${SITE}/blog`,          lastModified: today, changeFrequency: 'daily',   priority: 0.9 },
-    { url: `${SITE}/about`,         lastModified: today, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${SITE}/contact`,       lastModified: today, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${SITE}/privacy`,       lastModified: today, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE}/terms`,         lastModified: today, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${SITE}/faq`,           lastModified: today, changeFrequency: 'weekly',  priority: 0.8 },
+    { url: SITE,                    lastModified: LAST_MAJOR_UPDATE, changeFrequency: 'weekly',  priority: 1.0 },
+    { url: `${SITE}/tools`,         lastModified: LAST_MAJOR_UPDATE, changeFrequency: 'weekly',  priority: 0.9 },
+    { url: `${SITE}/blog`,          lastModified: LAST_MAJOR_UPDATE, changeFrequency: 'daily',   priority: 0.9 },
+    { url: `${SITE}/about`,         lastModified: LAST_MAJOR_UPDATE, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE}/contact`,       lastModified: LAST_MAJOR_UPDATE, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE}/privacy`,       lastModified: LAST_MAJOR_UPDATE, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE}/terms`,         lastModified: LAST_MAJOR_UPDATE, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE}/faq`,           lastModified: LAST_MAJOR_UPDATE, changeFrequency: 'monthly', priority: 0.8 },
   ]
 
+  // Category pages
   const categoryPages: MetadataRoute.Sitemap = uniqueCategories().map(cat => ({
     url: `${SITE}/category/${cat.slug}`,
-    lastModified: today,
-    changeFrequency: 'weekly' as const,
+    lastModified: LAST_MAJOR_UPDATE,
+    changeFrequency: 'monthly' as const,
     priority: 0.85,
   }))
 
+  // Tool pages — all had content updated on LAST_MAJOR_UPDATE
   const toolPages: MetadataRoute.Sitemap = LIVE_TOOL_SLUGS.map(slug => ({
     url: `${SITE}/tools/${slug}`,
-    lastModified: today,
-    changeFrequency: 'weekly' as const,
+    lastModified: LAST_MAJOR_UPDATE,
+    changeFrequency: 'monthly' as const,
     priority: HIGH_PRIORITY_SLUGS.has(slug) ? 0.95 : 0.85,
   }))
 

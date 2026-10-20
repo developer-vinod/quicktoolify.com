@@ -4,32 +4,27 @@
  * One-time or scheduled resubmit of ALL published blog posts to search engines.
  * Use this when blogs are not indexed despite being published.
  *
+ * Auth: Authorization: Bearer header ONLY (query secrets are not accepted).
  * Query params:
- *   ?secret=CRON_SECRET  — required auth
- *   ?force=true          — resubmit even if already marked indexed (default: false)
- *   ?limit=100           — max URLs per run (default: 200, Google quota = 200/day)
+ *   ?force=true  — resubmit even if already marked indexed (default: false)
+ *   ?limit=100    — max URLs per run (default: 200, Google quota = 200/day)
  *
  * Run manually:
- *   https://www.quicktoolify.com/api/cron/reindex-blogs?secret=YOUR_SECRET&force=true
+ *   curl -H "Authorization: Bearer $CRON_SECRET" \
+ *        https://www.quicktoolify.com/api/cron/reindex-blogs?force=true
  */
 
 import { NextRequest, NextResponse } from 'next/server'
 import { submitToIndexNow, submitToGoogle } from '@/lib/auto-indexer'
 import { createClient } from '@supabase/supabase-js'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
 const SITE = 'https://www.quicktoolify.com'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return (
-    req.headers.get('authorization') === `Bearer ${secret}` ||
-    req.nextUrl.searchParams.get('secret') === secret
-  )
-}
+
 
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {
@@ -81,7 +76,7 @@ export async function GET(req: NextRequest) {
       message: `All ${posts.length} blogs already marked as indexed. Use ?force=true to resubmit.`,
       total_in_db: posts.length,
       already_indexed: posts.length,
-      suggestion: `Run: /api/cron/reindex-blogs?secret=YOUR_SECRET&force=true`,
+      suggestion: `Run: curl -H "Authorization: Bearer $CRON_SECRET" /api/cron/reindex-blogs?force=true`,
     })
   }
 

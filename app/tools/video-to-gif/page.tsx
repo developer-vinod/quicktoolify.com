@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Convert videos to animated GIFs online free.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '4100', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -81,7 +80,7 @@ const relatedTools = [
   { name: 'Video Compressor', slug: 'video-compressor', description: 'Reduce video file size instantly.', icon: 'ðŸ“¦', iconBg: '#e0e7ff', iconColor: '#4f46e5' },
   { name: 'Video Trimmer', slug: 'video-trimmer', description: 'Trim and cut video clips.', icon: 'âœ‚ï¸', iconBg: '#fef3c7', iconColor: '#f59e0b' },
   { name: 'GIF to Video', slug: 'gif-to-video-converter', description: 'Convert GIFs back to video.', icon: 'ðŸŽ¬', iconBg: '#dbeafe', iconColor: '#3b82f6' },
-  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from videos.', icon: 'ðŸŽµ', iconBg: '#fecaca', iconColor: '#dc2626' },
+  { name: 'Video to MP3', slug: 'video-to-mp3', description: 'Extract audio from videos.', icon: 'ðŸŽµ', iconBg: '#fecaca', iconColor: '#dc2626' },
   { name: 'YouTube Downloader', slug: 'youtube-downloader', description: 'Download YouTube videos as GIF.', icon: 'ðŸ“¥', iconBg: '#d1fae5', iconColor: '#10b981' },
   { name: 'MP4 Converter', slug: 'mp4-converter', description: 'Convert between video formats.', icon: 'ðŸŽžï¸', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
@@ -117,8 +116,6 @@ export default function VideoToGifPage() {
           title="Video to GIF Converter"
           subtitle="Convert Videos to Animated GIFs   â€“   Free Online"
           description="Convert any video to an animated GIF. Trim the video, adjust frame rate, and create perfect GIFs for sharing. No signup, instant results."
-          rating={4.8}
-          reviews="4.1K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <VideoToGifClient />

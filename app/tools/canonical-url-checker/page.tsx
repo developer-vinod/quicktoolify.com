@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import HowItWorks from '@/components/HowItWorks'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online canonical URL checker. Verify canonical tags on any webpage to prevent duplicate content issues and improve SEO rankings.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '6150', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -86,14 +85,13 @@ export default function CanonicalUrlCheckerPage() {
           title="Canonical URL Checker"
           subtitle="Check Canonical URL Tags Free Online — Find Duplicate Content Issues Instantly"
           description="Check canonical tags on any webpage. Verify rel=canonical, spot duplicate content issues, and fix SEO problems. No signup, no watermark, 100% free."
-          rating={4.8} reviews="6.1K+ Reviews"
           category="SEO Tools" categorySlug="seo-tools" slug="canonical-url-checker"
           iconBg="#fce7f3" iconColor="#ec4899"
         />
         <SimpleAdSlots position="top" />
         <CanonicalCheckerClient />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">6K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Any URL</span><span className="j2p-stat-lbl">Supported</span></div>
           <div className="j2p-stat-div" />

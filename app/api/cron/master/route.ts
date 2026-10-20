@@ -1,28 +1,33 @@
 /**
  * GET /api/cron/master
  *
- * Single master cron — replaces all 9 individual crons.
- * Vercel FREE plan allows only 2 cron jobs max.
- * This one cron does everything based on the current hour/day.
+ * Master cron — dispatches to the right task based on the current UTC time.
+ * Vercel FREE plan allows only 2 cron jobs max, so this route consolidates
+ * multiple scheduled tasks into one.
  *
- * Schedule 1: "0 * * * *"  — runs every hour, picks the right task
- * Schedule 2: "0 2 1 * *"  — 1st of month cleanup (kept separate for clarity)
+ * vercel.json configures TWO cron jobs:
+ *   1. /api/cron/master       — "0 3 * * *"  (daily at 03:00 UTC)
+ *   2. /api/admin/db-cleanup  — "0 2 1 * *"  (1st of month at 02:00 UTC)
  *
- * Task routing by UTC hour:
- *   03:00 → SEO Engine full run (GSC analysis + AI fixes + blog + index)
- *   04:00 → Blog generation #1 (IST morning)
- *   06:00 → IndexNow ping for recent posts
- *   08:00 → Full site re-index
- *   10:00 → Blog generation #2 (USA morning)
- *   16:00 → Blog generation #3 (USA afternoon)
- *   Wednesday 02:00 → Deep SEO analysis
- *   Monday 07:00 → Tool pages re-index
+ * Because the master schedule is daily at 03:00 UTC, only the `utcHour === 3`
+ * branch below actually executes from the cron. The other branches
+ * (Wed 02:00, Mon 07:00, 1st-of-month 02:00) are unreachable under the
+ * current schedule and are retained only as documentation of intent in
+ * case the schedule is later changed to hourly. The 1st-of-month 02:00
+ * branch is a no-op because db-cleanup has its own dedicated Vercel cron
+ * (note: Vercel Cron always sends GET; the db-cleanup GET detects cron
+ * calls via the x-vercel-cron-schedule header and delegates to cleanup).
  *
- * Everything runs within 10 seconds per task (Vercel Free limit).
- * Heavy tasks (SEO engine) are fired async and continue after response.
+ * 03:00 UTC branch fires:
+ *   - SEO Engine full run (GSC analysis + AI fixes) via /api/cron/seo-engine
+ *   - Blog generation via /api/admin/auto-index?mode=generate
+ *
+ * Everything runs within 10 seconds per task (Vercel Free plan limit).
+ * Heavy tasks are fired async via fireBackground and continue after response.
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { isAuthorizedHeader } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 // Keep at 10s max for Vercel Free plan compatibility
@@ -31,20 +36,14 @@ export const maxDuration = 10
 
 const SITE = 'https://www.quicktoolify.com'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return (
-    req.headers.get('authorization') === `Bearer ${secret}` ||
-    req.nextUrl.searchParams.get('secret') === secret
-  )
-}
-
 // Fire-and-forget helper — starts the actual work in background
 // Vercel edge waitUntil is not available on Free plan, so we use
 // a self-call pattern: trigger the target route and return immediately
+// NOTE: secret is sent ONLY via Authorization header, never in the URL.
 async function fireBackground(path: string, secret: string): Promise<string> {
-  const url = `${SITE}${path}${path.includes('?') ? '&' : '?'}secret=${secret}`
+  // Strip any ?secret=... that callers may have in the path — never put it in URL
+  const cleanPath = path.replace(/([?&])secret=[^&]*/g, '$1').replace(/[?&]$/, '')
+  const url = `${SITE}${cleanPath}`
   try {
     // Use AbortSignal with 8s timeout — Vercel Free has 10s limit
     const controller = new AbortController()
@@ -68,7 +67,7 @@ async function fireBackground(path: string, secret: string): Promise<string> {
 }
 
 export async function GET(req: NextRequest) {
-  if (!isAuthorized(req)) {
+  if (!isAuthorizedHeader(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -81,56 +80,46 @@ export async function GET(req: NextRequest) {
   let task = 'none'
   let result = 'skipped'
 
-  // Route to the right task based on current UTC hour
+  // Route to the right task based on current UTC hour.
+  // vercel.json runs this route daily at 03:00 UTC ("0 3 * * *").
+  // Only the utcHour === 3 branch executes from that schedule.
+  // The Wed 02:00, Mon 07:00, and 1st-of-month 02:00 branches below are
+  // unreachable under the current schedule and are retained only as
+  // documentation of intent in case the schedule is changed to hourly.
   if (utcHour === 3) {
-    // 3 AM UTC — Full SEO Engine (most important daily task)
-    task = 'seo-engine-full'
-    result = await fireBackground('/api/cron/seo-engine?mode=full', secret)
-
-  } else if (utcHour === 4) {
-    // 4 AM UTC — Blog generation #1 (uses existing auto-index GET with mode=generate)
-    task = 'blog-generate-1'
-    result = await fireBackground('/api/admin/auto-index?mode=generate', secret)
-
-  } else if (utcHour === 6) {
-    // 6 AM UTC — IndexNow ping recent posts
-    task = 'index-recent'
-    result = await fireBackground('/api/admin/auto-index', secret)
-
-  } else if (utcHour === 8) {
-    // 8 AM UTC — Bulk index all tools via existing bulk-index route
-    task = 'bulk-index-all'
-    result = await fireBackground('/api/admin/bulk-index', secret)
-
-  } else if (utcHour === 10) {
-    // 10 AM UTC — Blog generation #2
-    task = 'blog-generate-2'
-    result = await fireBackground('/api/admin/auto-index?mode=generate', secret)
-
-  } else if (utcHour === 14) {
-    // 2 PM UTC — Blog generation #3
-    task = 'blog-generate-3'
-    result = await fireBackground('/api/admin/auto-index?mode=generate', secret)
-
-  } else if (utcHour === 16) {
-    // 4 PM UTC — Blog generation #4 (USA afternoon peak)
-    task = 'blog-generate-4'
-    result = await fireBackground('/api/admin/auto-index?mode=generate', secret)
+    // 3 AM UTC — SEO Engine full run AND blog generation, fired in parallel.
+    // Using Promise.allSettled so that a slow/failing SEO call does not
+    // prevent the blog job from starting. Both get an 8-second window
+    // within the 10-second Vercel Free limit. The 2-second serial delay
+    // was removed — it consumed 20% of the budget before blog even started.
+    task = 'seo-engine-and-blog'
+    const [seoRes, blogRes] = await Promise.allSettled([
+      fireBackground('/api/cron/seo-engine?mode=full', secret),
+      fireBackground('/api/admin/auto-index?mode=generate', secret),
+    ])
+    const seoResult  = seoRes.status  === 'fulfilled' ? seoRes.value  : `❌ ${(seoRes as PromiseRejectedResult).reason}`
+    const blogResult = blogRes.status === 'fulfilled' ? blogRes.value : `❌ ${(blogRes as PromiseRejectedResult).reason}`
+    result = `seo=${seoResult} blog=${blogResult}`
 
   } else if (utcHour === 2 && utcDay === 3) {
-    // Wednesday 2 AM UTC — Deep SEO analysis
+    // Wednesday 2 AM UTC — Deep SEO analysis (UNREACHABLE under daily 03:00 schedule)
     task = 'seo-analyze'
     result = await fireBackground('/api/cron/seo-engine?mode=analyze', secret)
 
   } else if (utcHour === 7 && utcDay === 1) {
-    // Monday 7 AM UTC — Weekly tool pages re-index
+    // Monday 7 AM UTC — Weekly tool pages re-index (UNREACHABLE under daily 03:00 schedule)
     task = 'index-tools'
     result = await fireBackground('/api/cron/index-all?mode=tools', secret)
 
   } else if (utcHour === 2 && utcDate === 1) {
-    // 1st of month 2 AM UTC — Monthly DB cleanup
-    task = 'db-cleanup'
-    result = await fireBackground('/api/admin/db-cleanup', secret)
+    // 1st of month 2 AM UTC — Monthly DB cleanup.
+    // UNREACHABLE under the daily 03:00 master schedule AND a no-op anyway:
+    // db-cleanup has its own dedicated Vercel cron (vercel.json "0 2 1 * *")
+    // which sends GET to /api/admin/db-cleanup directly. Vercel Cron always
+    // sends GET (never POST); the db-cleanup GET handler detects the cron
+    // via x-vercel-cron-schedule header and delegates to the cleanup logic.
+    task = 'db-cleanup-noop'
+    result = 'skipped — db-cleanup has its own dedicated Vercel cron (GET with x-vercel-cron-schedule)'
   }
 
   return NextResponse.json({

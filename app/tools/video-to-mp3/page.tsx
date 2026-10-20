@@ -92,8 +92,6 @@ export default function VideoToMp3Page() {
           title="Video to MP3 Converter"
           subtitle="Extract MP3 audio from MP4, MOV or WEBM files â€” Free & Private"
           description="Extract high-quality MP3 audio from your video files directly in the browser. No uploads, no signup, unlimited conversions."
-          rating={4.8}
-          reviews="5K+ Reviews"
           category="Audio Tools"
           categorySlug="audio-tools"
           slug="video-to-mp3"

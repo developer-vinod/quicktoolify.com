@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free AI art generator. Create oil paintings, watercolor, anime, abstract, and more from text prompts. No signup, no watermark.',
   url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '29750', bestRating: '5', worstRating: '1' },
   featureList: ['12 art styles', 'Oil painting', 'Watercolor', 'Anime style', 'Abstract art', 'Pencil sketch', 'FLUX.1-schnell model', 'No signup', 'No watermark', 'Commercial use'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -86,7 +85,6 @@ export default function AiArtGeneratorPage() {
           title="AI Art Generator"
           subtitle="Create Stunning AI Art from Text   â€“   12 Art Styles Free"
           description="Generate oil paintings, watercolor, anime art, abstract, and more from text. Powered by FLUX AI. No signup, no watermark, 100% free."
-          rating={4.8} reviews="29.7K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="ai-art-generator"
           iconBg="#fdf2f8" iconColor="#ec4899"
         />
@@ -94,7 +92,7 @@ export default function AiArtGeneratorPage() {
         <AiArtGeneratorClient />
 
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">29K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">12</span><span className="j2p-stat-lbl">Art Styles</span></div>
           <div className="j2p-stat-div" />

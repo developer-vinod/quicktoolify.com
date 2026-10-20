@@ -63,7 +63,9 @@ export default function AdminIndexingPage() {
     setStatusLoading(true)
     setStatusResult(null)
     try {
-      const res = await fetch(`/api/admin/gsc-index-status?secret=${encodeURIComponent(secret)}&limit=30`)
+      const res = await fetch('/api/admin/gsc-index-status?limit=30', {
+        headers: { Authorization: `Bearer ${secret}` },
+      })
       const data = await res.json() as Record<string, unknown>
       setStatusResult(data)
     } catch (err) {

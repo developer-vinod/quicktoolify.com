@@ -58,7 +58,6 @@ const appSchema = {
   applicationCategory: 'MultimediaApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '5320', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -115,8 +114,6 @@ export default function BlurImagePage() {
           title="Blur Image â€” Pixelate & Hide Sensitive Areas Online Free"
           subtitle="Blur faces, text, or any image area for privacy. Adjustable blur intensity."
           description="Free online image blur tool. Gaussian blur or pixelate effect. 100% browser-based â€” your image never uploads. No signup, no watermark."
-          rating={4.8}
-          reviews="5.3K+ Reviews"
           category="Image Tools"
           categorySlug="image-tools"
           slug="blur-image"

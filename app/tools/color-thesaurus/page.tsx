@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Thesaurus', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '5400', bestRating: '5', worstRating: '1' }, description: 'Free color thesaurus. Discover color synonyms, shades, tints, and color family variations. Explore the full vocabulary of any color.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Thesaurus', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free color thesaurus. Discover color synonyms, shades, tints, and color family variations. Explore the full vocabulary of any color.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'What is a color thesaurus?', acceptedAnswer: { '@type': 'Answer', text: 'A color thesaurus shows synonyms and related names for colors — like a word thesaurus but for colors. For example, shades of red include crimson, scarlet, carmine, vermillion, and burgundy.' } },
     { '@type': 'Question', name: 'What is the difference between a tint and a shade?', acceptedAnswer: { '@type': 'Answer', text: 'A tint is created by adding white to a color (lighter version). A shade is created by adding black to a color (darker version). Both are listed in the color thesaurus.' } },
@@ -56,7 +56,6 @@ export default function ColorThesaurusPage() {
           title="Color Thesaurus"
           subtitle="Find Color Synonyms & Shades Free Online"
           description="Discover color synonyms, shades, tints and color family variations. Find all the names for any shade of any color. Free, no signup, instant results."
-          rating={4.7} reviews="5.4K+ Reviews"
           category="Color Tools" categorySlug="color-tools" slug="color-thesaurus"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />

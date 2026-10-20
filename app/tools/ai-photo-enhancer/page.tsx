@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free AI-powered photo enhancer. Sharpen blurry photos, remove noise, and upscale resolution 2x. No signup required.',
   applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '11240', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -85,7 +84,6 @@ export default function AiPhotoEnhancerPage() {
           title="AI Photo Enhancer"
           subtitle="Enhance Photo Quality with AI — Sharpen, Denoise & Upscale 2x Free."
           description="Improve photo quality with AI. Fix blurry images, remove noise, upscale resolution 2x. No signup, no watermark, 100% free."
-          rating={4.9} reviews="11.2K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="ai-photo-enhancer"
           iconBg="#dbeafe" iconColor="#3b82f6"
         />
@@ -96,7 +94,7 @@ export default function AiPhotoEnhancerPage() {
           actionLabel="Enhance Photo" accentColor="#3b82f6" maxMB={20}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">11K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">2x</span><span className="j2p-stat-lbl">AI Upscaling</span></div>
           <div className="j2p-stat-div" />

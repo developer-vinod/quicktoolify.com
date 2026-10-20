@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Excel Duplicate Remover', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7100', bestRating: '5', worstRating: '1' }, description: 'Free Excel duplicate row remover. Upload CSV data, preview duplicate rows highlighted, and download a cleaned deduplicated file instantly.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Excel Duplicate Remover', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free Excel duplicate row remover. Upload CSV data, preview duplicate rows highlighted, and download a cleaned deduplicated file instantly.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How does the Excel duplicate remover identify duplicates?', acceptedAnswer: { '@type': 'Answer', text: 'Rows are compared across all columns. If every value in a row matches exactly a previous row, it is marked as a duplicate. The first occurrence is always kept.' } },
     { '@type': 'Question', name: 'Can I preview duplicates before removing them?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — duplicate rows are highlighted before you download the cleaned file. You can review what will be removed before committing to the cleaned dataset.' } },
@@ -56,7 +56,6 @@ export default function ExcelDuplicateRemoverPage() {
           title="Excel Duplicate Remover"
           subtitle="Remove Duplicate Rows from CSV/Excel Free Online"
           description="Remove duplicate rows from CSV files instantly. Preview duplicates before removing. Download clean, deduplicated data. Free, no signup, no watermark."
-          rating={4.8} reviews="7.1K+ Reviews"
           category="File Tools" categorySlug="file-tools" slug="excel-duplicate-remover"
           iconBg="#ede9fe" iconColor="#7c3aed"
         />

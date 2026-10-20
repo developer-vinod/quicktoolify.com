@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import StyleClient from './StyleClient';
@@ -28,13 +28,6 @@ const _appSchema_style_converter = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '23',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -82,7 +75,7 @@ export default function StylePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_style_converter) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_style_converter) }} />
     <ToolLayout activeCategorySlug='text-tools'>
-      <ToolHeader title='AI Style Converter' subtitle='Convert Writing Style Instantly' description='Change text to different writing styles. Professional, casual, formal, creative. 100% free.' rating={4.7} reviews='2.3K+ Reviews' category='Text Tools' categorySlug='text-tools' slug='style-converter' iconBg='#fecaca' iconColor='#dc2626' />
+      <ToolHeader title='AI Style Converter' subtitle='Convert Writing Style Instantly' description='Change text to different writing styles. Professional, casual, formal, creative. 100% free.' category='Text Tools' categorySlug='text-tools' slug='style-converter' iconBg='#fecaca' iconColor='#dc2626' />
       <SimpleAdSlots position='top' />
       <StyleClient />
       <div className='j2p-stats-bar'>

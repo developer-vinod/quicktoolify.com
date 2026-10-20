@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
-const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'JSON to CSV Converter', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '11800', bestRating: '5', worstRating: '1' }, description: 'Free online JSON to CSV converter. Convert JSON arrays to CSV spreadsheet format. Excel-compatible output. Handles nested objects.' }
+const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'JSON to CSV Converter', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online JSON to CSV converter. Convert JSON arrays to CSV spreadsheet format. Excel-compatible output. Handles nested objects.' }
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -60,7 +60,6 @@ export default function JsonToCsvConverterPage() {
           title="JSON to CSV Converter"
           subtitle="Convert JSON Arrays to CSV Spreadsheet Free Online"
           description="Convert JSON data to Excel-compatible CSV instantly. Auto-generates headers from JSON keys. Handles nested objects. Download and open in Excel or Google Sheets. No signup, free."
-          rating={4.8} reviews="11.8K+ Reviews"
           category="Developer Tools" categorySlug="developer-tools" slug="json-to-csv-converter"
           iconBg="#dbeafe" iconColor="#2563eb"
         />

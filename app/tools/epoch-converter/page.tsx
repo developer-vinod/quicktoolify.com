@@ -68,7 +68,6 @@ const schemas = {
     name: 'Epoch Converter', description: 'Free online Unix epoch timestamp converter. Convert between epoch timestamps and human-readable dates instantly. Supports seconds and milliseconds.',
     url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '3100', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -103,7 +102,6 @@ export default function EpochConverterPage() {
           title="Epoch Converter â€” Unix Timestamp to Date"
           subtitle="Convert Unix timestamps to readable dates instantly"
           description="Convert epoch timestamps to human-readable dates and back. Supports seconds & milliseconds. Free, no signup."
-          rating={4.8} reviews="3.1K+ Reviews"
           category="Date & Time Tools" categorySlug="date-time-tools"
           slug="epoch-converter" iconBg="#fef3c7" iconColor="#d97706"
         />

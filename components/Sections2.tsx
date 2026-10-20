@@ -12,7 +12,7 @@ const categories = [
   { name: 'Converter Tools',    sub: 'Convert files, units & formats instantly.',          count: '15+', color: '#7c3aed', bg: '#f5f3ff', slug: 'converter-tools',     icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="1.8"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg> },
   { name: 'Video Tools',        sub: 'Edit, convert & optimize videos easily.',            count: '10+', color: '#06b6d4', bg: '#cffafe', slug: 'video-tools',         icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" strokeWidth="1.8"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> },
   { name: 'Audio Tools',        sub: 'Convert, edit & enhance audio files.',               count: '10+', color: '#ec4899', bg: '#fce7f3', slug: 'audio-tools',         icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ec4899" strokeWidth="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> },
-  { name: 'Unit Converter',     sub: 'Convert between 1000+ units instantly.',             count: '10+', color: '#6366f1', bg: '#e0e7ff', slug: 'unit-converter',      icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" strokeWidth="1.8"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg> },
+  { name: 'Career Tools',       sub: 'Build resumes & advance your career.',                count: '1+',  color: '#3b82f6', bg: '#dbeafe', slug: 'career-tools',        icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg> },
   { name: 'Excel Tools',        sub: 'Simplify Excel tasks & boost productivity.',         count: '10+', color: '#16a34a', bg: '#dcfce7', slug: 'excel-tools',         icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg> },
   { name: 'Color Tools',        sub: 'Pick, convert & create perfect colors.',             count: '10+', color: '#f59e0b', bg: '#fef3c7', slug: 'color-tools',         icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 010 20"/><path d="M2 12h20"/></svg> },
   { name: 'Random Tools',       sub: 'Generate, decide & get random results.',             count: '8+',  color: '#10b981', bg: '#d1fae5', slug: 'random-tools',        icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="1.8"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg> },
@@ -133,8 +133,8 @@ export default function Sections2() {
             {[
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>, val: '240+', lbl: 'AI-Powered Tools' },
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>, val: '14+', lbl: 'Powerful Categories' },
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>, val: '1M+', lbl: 'Happy Users' },
-              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, val: '99%', lbl: 'Satisfaction Rate' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>, val: '0', lbl: 'Signup Required' },
+              { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>, val: '0', lbl: 'Watermarks Added' },
               { icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>, val: '100%', lbl: 'Free Forever — No Signup' },
             ].map((s, i) => (
               <div key={i} className="cats-stat">
@@ -236,7 +236,7 @@ export default function Sections2() {
           <div className="cta-rocket">🚀</div>
           <div className="cta-text">
             <h2>Ready to Boost Your Productivity?</h2>
-            <p>Join 1M+ professionals who trust QuickToolify for fast, accurate &amp; <strong>free forever</strong> AI tools — no signup, no watermark, no limits.</p>
+            <p>Join professionals who trust QuickToolify for fast, accurate &amp; <strong>free forever</strong> AI tools — no signup, no watermark, no limits.</p>
           </div>
           <a href="/category/image-tools" className="pd-cta">Explore All Free Forever Tools →</a>
         </div>

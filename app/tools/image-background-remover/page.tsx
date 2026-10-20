@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageBgUploaderClient from './ImageBgUploaderClient'
@@ -67,7 +67,6 @@ const appSchema = {
   operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '10247', bestRating: '5', worstRating: '1' },
   featureList: [
     'AI background removal powered by remove.bg API',
     'Transparent PNG output',
@@ -134,9 +133,7 @@ export default function ImageBackgroundRemoverPage() {
         <ToolHeader
           title="Image Background Remover"
           subtitle="Remove Background from Image Free — AI-Powered, HD Quality, Instant Result."
-          description="Remove background from photos, products &amp; portraits in seconds. Download transparent PNG free. No signup, no watermark. Trusted by 1M+ users."
-          rating={4.9}
-          reviews="10.2K+ Reviews"
+          description="Remove background from photos, products &amp; portraits in seconds. Download transparent PNG free. No signup, no watermark. No signup, no watermark, instant results."
           category="Image Tools"
           categorySlug="image-tools"
           slug="image-background-remover"
@@ -149,9 +146,9 @@ export default function ImageBackgroundRemoverPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">10K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">1M+</span><span className="j2p-stat-lbl">Backgrounds Removed</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Free</span><span className="j2p-stat-lbl">No Watermark</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">isnet</span><span className="j2p-stat-lbl">AI Model</span></div>
           <div className="j2p-stat-div" />

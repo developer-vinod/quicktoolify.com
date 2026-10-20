@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import RandomEmojiPickerClient from '@/components/RandomEmojiPickerClient'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Emoji Picker', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '5200', bestRating: '5', worstRating: '1' } },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Emoji Picker', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I pick random emojis?', acceptedAnswer: { '@type': 'Answer', text: 'Click "Pick Random Emojis" on QuickToolify. Set the quantity (1–50) and instantly get random emojis. Copy individually or all at once.' } },
     { '@type': 'Question', name: 'What can I use random emojis for?', acceptedAnswer: { '@type': 'Answer', text: 'Social media posts, creative projects, fun presentations, emoji art, decoration, randomizing team icebreakers, and adding personality to text messages.' } },
@@ -46,7 +46,7 @@ export default function RandomEmojiPickerPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="random-tools">
-        <ToolHeader title="Random Emoji Picker" subtitle="Pick Random Emojis Instantly — Free Online" description="Generate random emojis for social media, creative projects and fun. 100+ emojis available. Copy all at once. No signup, 100% free." rating={4.7} reviews="5.2K+ Reviews" category="Random Tools" categorySlug="random-tools" slug="random-emoji-picker" iconBg="#fce7f3" iconColor="#db2777" />
+        <ToolHeader title="Random Emoji Picker" subtitle="Pick Random Emojis Instantly — Free Online" description="Generate random emojis for social media, creative projects and fun. 100+ emojis available. Copy all at once. No signup, 100% free." category="Random Tools" categorySlug="random-tools" slug="random-emoji-picker" iconBg="#fce7f3" iconColor="#db2777" />
         <SimpleAdSlots position="top" />
         <RandomEmojiPickerClient />
 

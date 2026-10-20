@@ -54,7 +54,7 @@ const features = [
 ]
 
 const relatedTools = [
-  { name: 'QR Code Generator', slug: 'qr-code-generator', description: 'Generate QR codes for any content.', category: 'File Tools' },
+  { name: 'QR Code Generator', slug: 'qr-code-generator-free', description: 'Generate QR codes for any content.', category: 'File Tools' },
   { name: 'Epoch Converter', slug: 'epoch-converter', description: 'Convert Unix timestamps to dates.', category: 'Date & Time Tools' },
   { name: 'Image Color Extractor', slug: 'image-color-extractor', description: 'Extract colors from images.', category: 'Image Tools' },
   { name: 'Favicon Generator', slug: 'favicon-generator', description: 'Generate favicons from images.', category: 'Image Tools' },
@@ -68,7 +68,6 @@ const schemas = {
     name: 'File Metadata Extractor', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser',
     description: 'Free online file metadata extractor. View file name, size, type, MIME type, last modified date, and EXIF data instantly. 100% private â€” no uploads.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '2400', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function FileMetadataExtractorPage() {
           title="File Metadata Extractor â€” View File Properties Free"
           subtitle="Extract name, size, type, MIME, EXIF data instantly"
           description="Drop any file to instantly view its metadata. 100% private â€” nothing is uploaded to any server."
-          rating={4.8} reviews="2.4K+ Reviews"
           category="File Tools" categorySlug="file-tools"
           slug="file-metadata-extractor" iconBg="#fdf4ff" iconColor="#9333ea"
         />

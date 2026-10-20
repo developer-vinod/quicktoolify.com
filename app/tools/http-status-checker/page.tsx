@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Check HTTP status codes and response headers for any website instantly.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '4900', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -116,8 +115,6 @@ export default function HttpStatusCheckerPage() {
           title="HTTP Status Checker"
           subtitle="Check HTTP Status Codes and Headers   â€“   Free"
           description="Check HTTP status codes and response headers instantly. See 200, 301, 404, 500 and all HTTP codes. Free, no signup needed."
-          rating={4.7}
-          reviews="4.9K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <HttpStatusCheckerClient />

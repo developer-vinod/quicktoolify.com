@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -45,7 +45,6 @@ const appSchema = {
   description: 'Free JSON-LD schema markup generator. Create structured data for FAQPage, Article, Product, HowTo, LocalBusiness and more schema types.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '9840', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -96,7 +95,6 @@ export default function SchemaGeneratorPage() {
           title="Schema Markup Generator"
           subtitle="Generate JSON-LD Schema Markup Free — Get Rich Snippets in Google."
           description="Create structured data for FAQPage, Article, Product, LocalBusiness & more. Copy JSON-LD code and boost Google CTR. No signup required."
-          rating={4.9} reviews="9.8K+ Reviews"
           category="SEO Tools" categorySlug="seo-tools" slug="schema-generator"
           iconBg="#fce7f3" iconColor="#ec4899"
         />
@@ -107,7 +105,7 @@ export default function SchemaGeneratorPage() {
           actionLabel="Generate Schema" accentColor="#ec4899" maxMB={1}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">9.8K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">15+</span><span className="j2p-stat-lbl">Schema Types</span></div>
           <div className="j2p-stat-div" />

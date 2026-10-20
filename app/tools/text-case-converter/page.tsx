@@ -54,7 +54,6 @@ const schemas = [
     operatingSystem: 'Web', url: TOOL_URL,
     description: 'Convert text to uppercase, lowercase, title case, camelCase, snake_case and more.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '8920', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -110,7 +109,6 @@ export default function TextCaseConverterPage() {
           title="Text Case Converter"
           subtitle="Convert Text to 12 Different Cases   â€“   Free Online"
           description="Convert text to 12 different cases: UPPERCASE, lowercase, Title Case, camelCase, snake_case, kebab-case, PascalCase & more. Free, instant, no signup."
-          rating={4.8} reviews="8.9K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <TextCaseClient />

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -49,7 +49,6 @@ const appSchema = {
   description: 'Free online PDF merger. Combine multiple PDF files into one. Browser-based, no upload, no signup, no watermark.',
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '28340', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -97,7 +96,6 @@ export default function MergePdfPage() {
           title="Merge PDF"
           subtitle="Combine PDF Files Online Free — Instant, No Signup, No Watermark."
           description="Merge multiple PDF files into one PDF document. Unlimited merges. No signup, no watermark. 100% free PDF merger."
-          rating={4.9} reviews="28.3K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="merge-pdf"
           iconBg="#ede9fe" iconColor="#8b5cf6"
         />
@@ -108,7 +106,7 @@ export default function MergePdfPage() {
           actionLabel="Merge PDFs" accentColor="#8b5cf6" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">28K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Unlimited</span><span className="j2p-stat-lbl">Files to Merge</span></div>
           <div className="j2p-stat-div" />

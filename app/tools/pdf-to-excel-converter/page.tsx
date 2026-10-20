@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image', title: 'PDF to Excel Converter — Free Online | QuickToolify', description: 'Convert PDF to Excel free. Extract tables. No signup.', images: ['https://www.quicktoolify.com/api/og?title=PDF%20to%20Excel%20Converter&category=Excel%20Tools&color=%2322c55e&emoji=%F0%9F%93%8A'] },
-  alternates: { canonical: TOOL },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/pdf-to-excel' },
+  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const appSchema = {
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online PDF to Excel converter. Extract tables from PDF and convert to XLSX format. Browser-based, no signup.',
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '14320', bestRating: '5', worstRating: '1' },
   featureList: ['Convert PDF to Excel XLSX', 'Extract tables from PDF', 'Multi-page PDF support', 'Preserve table structure', 'No signup required', 'Browser-based processing', '100% free', 'No watermark'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -87,7 +86,6 @@ export default function PdfToExcelConverterPage() {
           title="PDF to Excel Converter"
           subtitle="Convert PDF to Excel (XLSX) Free Online — Extract Tables Instantly, No Signup"
           description="Extract tables from PDF and convert to Excel XLSX. Accurate, fast, browser-based. No signup, no watermark, 100% free."
-          rating={4.9} reviews="14.3K+ Reviews"
           category="Excel Tools" categorySlug="excel-tools" slug="pdf-to-excel-converter"
           iconBg="#dcfce7" iconColor="#16a34a"
         />
@@ -98,7 +96,7 @@ export default function PdfToExcelConverterPage() {
           actionLabel="Convert to Excel" accentColor="#16a34a" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">14K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Accurate</span><span className="j2p-stat-lbl">Table Extraction</span></div>
           <div className="j2p-stat-div" />

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -47,7 +47,6 @@ const appSchema = {
   description: 'Free online PDF to Word converter. Convert PDF files to editable DOCX with formatting preserved. Browser-based, no upload, no signup.',
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '41200', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -99,7 +98,6 @@ export default function PdfToWordPage() {
           title="PDF to Word Converter"
           subtitle="Convert PDF to Editable Word DOCX Free — Formatting Preserved, Instant."
           description="Convert PDF to editable Word documents instantly. Text, tables and structure preserved. No signup, no watermark. 100% free PDF to Word converter."
-          rating={4.9} reviews="41.2K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-to-word-converter"
           iconBg="#ede9fe" iconColor="#8b5cf6"
         />
@@ -110,7 +108,7 @@ export default function PdfToWordPage() {
           acceptLabel="PDF" actionLabel="Convert to Word" accentColor="#8b5cf6" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">41K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">PDF → DOCX</span><span className="j2p-stat-lbl">Full Conversion</span></div>
           <div className="j2p-stat-div" />

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: 'Video to MP3 Converter â€” Extract Audio from Video Free Online | QuickToolify',
   description: 'Convert video to MP3 online free. Extract audio from MP4, WebM, MOV and more. Choose quality 64â€“320kbps. No signup, no watermark, browser-based.',
   keywords: 'video to mp3 converter free, extract audio from video, mp4 to mp3 online free, convert video to audio online free',
-  alternates: { canonical: TOOL },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/video-to-mp3' },
   openGraph: {
     title: 'Video to MP3 Converter â€” Extract Audio from Video Free Online',
     description: 'Convert any video to MP3. Choose quality 64â€“320kbps. Free, no signup, no watermark.',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'Video to MP3 Converter â€” Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'Video to MP3 Converter â€” Free Online', description: 'Extract audio from video free. No signup.', images: ['https://www.quicktoolify.com/api/og?title=Video%20to%20MP3%20Converter&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'] },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [
@@ -68,7 +68,6 @@ const schemas = {
     name: 'Video to MP3 Converter', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
     description: 'Free video to MP3 converter. Extract audio from MP4, WebM, MOV videos. Choose quality from 64â€“320kbps. No watermark, no upload to server.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '11200', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function VideoToMp3ConverterPage() {
           title="Video to MP3 Converter â€” Extract Audio from Video Free"
           subtitle="Convert MP4, WebM, MOV to MP3 with quality control"
           description="Extract audio from any video file. Choose 64â€“320kbps quality. No watermark, no server upload, no signup."
-          rating={4.8} reviews="11.2K+ Reviews"
           category="Audio Tools" categorySlug="audio-tools"
           slug="video-to-mp3-converter" iconBg="#fdf4ff" iconColor="#9333ea"
         />

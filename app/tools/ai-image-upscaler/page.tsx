@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import AiUpscalerClient from './AiUpscalerClient'
@@ -36,7 +36,6 @@ const appSchema = {
   url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '21342', bestRating: '5', worstRating: '1' },
   featureList: ['2x image upscaling', '4x image upscaling', 'AI-powered sharpening', 'No pixelation', 'JPG, PNG, WebP supported', 'Browser-based   –   no upload', 'No signup', 'No watermark', 'PNG output for lossless quality'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -87,7 +86,6 @@ export default function AiImageUpscalerPage() {
           title="AI Image Upscaler"
           subtitle="Upscale &amp; Enhance Images Free   –   2x or 4x Resolution with AI."
           description="Increase image resolution without pixelation. AI-powered sharpening. No signup, no watermark. 100% free online image upscaler."
-          rating={4.9} reviews="21.3K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="ai-image-upscaler"
           iconBg="#f0fdf4" iconColor="#15803d"
         />
@@ -97,7 +95,7 @@ export default function AiImageUpscalerPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">21K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">2x / 4x</span><span className="j2p-stat-lbl">Upscale Options</span></div>
           <div className="j2p-stat-div" />

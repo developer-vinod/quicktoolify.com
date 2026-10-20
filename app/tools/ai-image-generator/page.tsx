@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import HowItWorks from '@/components/HowItWorks'
@@ -35,7 +35,6 @@ const appSchema = {
   description: 'Free AI image generator powered by FLUX.1. Generate stunning images from text prompts online. No signup, no watermark.',
   applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '18750', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -87,14 +86,13 @@ export default function AIImageGeneratorPage() {
           title="AI Image Generator"
           subtitle="Generate Stunning Images from Text Prompts Free — Powered by FLUX.1 AI"
           description="Create AI art and images from any text description. No signup, no watermark, 100% free. FLUX.1 powered — professional quality."
-          rating={4.9} reviews="18.7K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="ai-image-generator"
           iconBg="#dbeafe" iconColor="#3b82f6"
         />
         <SimpleAdSlots position="top" />
         <AIImageGeneratorClient />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">18K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">FLUX.1</span><span className="j2p-stat-lbl">AI Model</span></div>
           <div className="j2p-stat-div" />

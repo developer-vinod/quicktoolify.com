@@ -27,13 +27,6 @@ const _appSchema_pdf_metadata_editor = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -86,7 +79,6 @@ export default function PdfMetadataEditorPage() {
           title="PDF Metadata Editor"
           subtitle="Free Online Tool — Instant Results"
           description="Use PDF Metadata Editor free online. No signup, no watermark, 100% free forever. Works on all devices."
-          rating={4.8} reviews="8K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-metadata-editor"
           iconBg="#ede9fe" iconColor="#7c3aed"
         />

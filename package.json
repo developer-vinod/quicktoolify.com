@@ -17,7 +17,8 @@
     "daily-blog": "node scripts/schedule-daily-blog-qt.mjs",
     "list-topics": "node scripts/list-blog-topics.mjs",
     "publish-blog": "node scripts/publish-blog-to-main.mjs",
-    "auto-optimize": "node scripts/auto-optimize-cron.js"
+    "auto-optimize": "node scripts/auto-optimize-cron.js",
+    "validate-sitemap": "node scripts/validate-sitemap.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
-const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'File Hash Checker', url: TOOL, applicationCategory: 'SecurityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '9200', bestRating: '5', worstRating: '1' }, description: 'Free online file hash checker. Calculate and verify MD5, SHA-1, SHA-256 and SHA-512 checksums. All processing in browser â€” files never uploaded.' }
+const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'File Hash Checker', url: TOOL, applicationCategory: 'SecurityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online file hash checker. Calculate and verify MD5, SHA-1, SHA-256 and SHA-512 checksums. All processing in browser â€” files never uploaded.' }
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -60,7 +60,6 @@ export default function FileHashCheckerPage() {
           title="File Hash Checker"
           subtitle="Verify MD5, SHA-1, SHA-256, SHA-512 Checksums Free Online"
           description="Calculate and verify file checksums instantly. Confirm file integrity after downloads or before deployments. 100% browser-based â€” your file never leaves your device. No signup, free."
-          rating={4.9} reviews="9.2K+ Reviews"
           category="File Tools" categorySlug="file-tools" slug="file-hash-checker"
           iconBg="#ede9fe" iconColor="#7c3aed"
         />

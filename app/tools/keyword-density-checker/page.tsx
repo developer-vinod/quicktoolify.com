@@ -100,8 +100,6 @@ export default function KeywordDensityPage() {
           title="Keyword Density Checker"
           subtitle="Analyze Keyword Frequency to Improve SEO Content"
           description="Check how often keywords appear in your text and get a density breakdown for better SEO optimization."
-          rating={4.6}
-          reviews="1K+ Reviews"
           category="SEO Tools"
           categorySlug="seo-tools"
           slug="keyword-density-checker"

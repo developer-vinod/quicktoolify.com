@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Check SSL certificate status and HTTPS configuration for any website free online.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '3800', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function SslCheckerPage() {
           title="SSL Checker"
           subtitle="Check SSL Certificate Status for Free"
           description="Check SSL certificate status, expiry, issuer, and HTTPS configuration instantly. Free SSL checker tool."
-          rating={4.7}
-          reviews="3.8K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <SslCheckerClient />

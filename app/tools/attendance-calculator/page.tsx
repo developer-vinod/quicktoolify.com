@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import AttendanceCalculatorClient from '@/components/AttendanceCalculatorClient'
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Attendance Calculator', url: TOOL, applicationCategory: 'EducationApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '6200', bestRating: '5', worstRating: '1' }, description: 'Free attendance calculator. Calculate attendance percentage, check 75% requirement, and see how many days needed to meet the minimum standard.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Attendance Calculator', url: TOOL, applicationCategory: 'EducationApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free attendance calculator. Calculate attendance percentage, check 75% requirement, and see how many days needed to meet the minimum standard.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I calculate my attendance percentage?', acceptedAnswer: { '@type': 'Answer', text: 'Divide the number of days present by total class days and multiply by 100. For example, 60 days present out of 80 total = 75%. Our calculator does this automatically.' } },
     { '@type': 'Question', name: 'Why is 75% the minimum attendance requirement?', acceptedAnswer: { '@type': 'Answer', text: 'Most educational institutions set 75% as the minimum because students who miss more than 25% of classes typically lack sufficient exposure to course material to pass exams.' } },
@@ -56,7 +56,6 @@ export default function AttendanceCalculatorPage() {
           title="Attendance Calculator"
           subtitle="Track Attendance Percentage Free Online"
           description="Calculate your attendance percentage instantly. Check the 75% requirement and see exactly how many more days you need. Free, no signup."
-          rating={4.8} reviews="6.2K+ Reviews"
           category="Calculator Tools" categorySlug="calculator-tools" slug="attendance-calculator"
           iconBg="#fee2e2" iconColor="#ef4444"
         />

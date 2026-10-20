@@ -27,13 +27,6 @@ const _appSchema_random_date_generator = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -86,7 +79,6 @@ export default function RandomDateGeneratorPage() {
           title="Random Date Generator"
           subtitle="Free Online Tool — Instant Results"
           description="Use Random Date Generator free online. No signup, no watermark, 100% free forever. Works on all devices."
-          rating={4.8} reviews="8K+ Reviews"
           category="Random Tools" categorySlug="random-tools" slug="random-date-generator"
           iconBg="#fce7f3" iconColor="#db2777"
         />

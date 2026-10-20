@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free AI-powered landing page copy generator. Create high-converting headlines, hero text, CTAs, and feature sections instantly.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7340', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -85,7 +84,6 @@ export default function AILandingCopyPage() {
           title="AI Landing Page Copy Generator"
           subtitle="Generate High-Converting Landing Page Copy with AI — Free, Instant."
           description="Create headlines, hero text, CTAs, and feature sections in seconds. AI-powered copywriting for any product or service. No signup required."
-          rating={4.8} reviews="7.3K+ Reviews"
           category="AI Writing Tools" categorySlug="ai-writing-tools" slug="ai-landing-copy-generator"
           iconBg="#eff6ff" iconColor="#3b82f6"
         />
@@ -96,7 +94,7 @@ export default function AILandingCopyPage() {
           actionLabel="Generate Landing Copy" accentColor="#3b82f6" maxMB={1}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">7.3K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">10+</span><span className="j2p-stat-lbl">Copy Sections</span></div>
           <div className="j2p-stat-div" />
@@ -169,9 +167,9 @@ export default function AILandingCopyPage() {
             { name: 'AI Blog Outline Generator', description: 'Generate SEO blog outlines with AI', slug: 'ai-blog-outline-generator' },
             { name: 'AI Product Description Writer', description: 'Write product descriptions with AI', slug: 'ai-product-description-writer' },
             { name: 'Grammar Checker', description: 'Check grammar and spelling mistakes', slug: 'grammar-checker' },
-            { name: 'Plagiarism Checker', description: 'Detect duplicate content instantly', slug: 'plagiarism-detector-pro' },
+            { name: 'Plagiarism Checker', description: 'Detect duplicate content instantly', slug: 'plagiarism-checker-advanced' },
             { name: 'AI Paraphrase Tool', description: 'Rewrite and rephrase text with AI', slug: 'paraphrase-tool' },
-            { name: 'AI Summary Generator', description: 'Summarize long content instantly', slug: 'summary-generator' },
+            { name: 'AI Summary Generator', description: 'Summarize long content instantly', slug: 'ai-summarizer' },
           ]}
         />
         <SimpleAdSlots position="between" />

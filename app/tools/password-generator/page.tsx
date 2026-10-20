@@ -20,9 +20,7 @@ const toolProps = {
   toolName: 'Password Generator',
   description: 'Generate secure random passwords. Customize length, uppercase, numbers, and symbols.',
   toolSlug: 'password-generator',
-  rating: 4.8,
-  ratingCount: 18500,
-  lastModified: new Date().toISOString().split('T')[0],
+  lastModified: '2026-10-14',
   howToSteps: [
     { step: 1, title: 'Set Password Length', description: 'Choose desired password length (8-128 characters)' },
     { step: 2, title: 'Select Character Types', description: 'Toggle uppercase, lowercase, numbers, and symbols' },
@@ -80,13 +78,6 @@ const _appSchema_password_generator = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '184',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -156,7 +147,7 @@ export default function PasswordGeneratorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.organization) }}
       />
       <ToolLayout activeCategorySlug="random-tools">
-        <ToolHeader slug="password-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Strong Password Generator" subtitle="Generate Secure Random Passwords Free   â€“   Up to 128 Characters" description="Generate cryptographically secure random passwords. Custom length 4-128 chars. Include uppercase, lowercase, numbers, symbols. Generate up to 50 passwords at once." rating={4.9} reviews="18.4K+ Reviews" />
+        <ToolHeader slug="password-generator" category="Random Tools" categorySlug="random-tools" iconBg="#d1fae5" iconColor="#10b981" title="Strong Password Generator" subtitle="Generate Secure Random Passwords Free   â€“   Up to 128 Characters" description="Generate cryptographically secure random passwords. Custom length 4-128 chars. Include uppercase, lowercase, numbers, symbols. Generate up to 50 passwords at once." />
         <SimpleAdSlots position="top" />
         <PasswordGeneratorClient />
 

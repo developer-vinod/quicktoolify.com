@@ -29,11 +29,6 @@ const appSchema = {
   description: 'Free online tool to convert Unix timestamps to dates and times.',
   url: 'https://www.quicktoolify.com/tools/timestamp-converter',
   applicationCategory: 'Utility',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.7',
-    ratingCount: '3920',
-  },
 }
 
 const howItWorksSteps = [
@@ -128,8 +123,6 @@ export default function Page() {
         title="Unix Timestamp Converter"
         subtitle="Convert timestamps to dates and vice versa instantly"
         description="Quickly convert Unix timestamps to human-readable dates or convert any date to Unix timestamp format."
-        rating={4.7}
-        reviews="3920"
         category="Converter Tools"
         categorySlug="converter-tools"
         slug="timestamp-converter"

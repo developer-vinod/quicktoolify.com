@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import RandomColorGeneratorClient from '@/components/RandomColorGeneratorClient'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Color Generator', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '8100', bestRating: '5', worstRating: '1' } },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Color Generator', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I generate random colors?', acceptedAnswer: { '@type': 'Answer', text: 'Set the quantity (1–50), click Generate. Each click gives you a fresh set of completely random HEX and RGB colors.' } },
     { '@type': 'Question', name: 'What color formats are provided?', acceptedAnswer: { '@type': 'Answer', text: 'HEX format (e.g., #FF5733) and RGB equivalent (e.g., rgb(255, 87, 51)) for each generated color.' } },
@@ -46,7 +46,7 @@ export default function RandomColorGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="color-tools">
-        <ToolHeader title="Random Color Generator" subtitle="Generate Random HEX & RGB Colors Free Online" description="Generate unlimited random colors in HEX and RGB formats. Bulk generate up to 50 colors. Download as CSS variables. No signup, 100% free." rating={4.8} reviews="8.1K+ Reviews" category="Color Tools" categorySlug="color-tools" slug="random-color-generator" iconBg="#fef3c7" iconColor="#f59e0b" />
+        <ToolHeader title="Random Color Generator" subtitle="Generate Random HEX & RGB Colors Free Online" description="Generate unlimited random colors in HEX and RGB formats. Bulk generate up to 50 colors. Download as CSS variables. No signup, 100% free." category="Color Tools" categorySlug="color-tools" slug="random-color-generator" iconBg="#fef3c7" iconColor="#f59e0b" />
         <SimpleAdSlots position="top" />
         <RandomColorGeneratorClient />
 

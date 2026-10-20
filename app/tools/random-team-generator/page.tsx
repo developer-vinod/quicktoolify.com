@@ -58,7 +58,7 @@ const relatedTools = [
   { name: 'Random String Generator', slug: 'random-string-generator', description: 'Generate random strings and passwords.', category: 'Random Tools' },
   { name: 'Random Color Generator', slug: 'random-color-generator-palette', description: 'Generate random color palettes.', category: 'Random Tools' },
   { name: 'Random Address Generator', slug: 'random-address-generator', description: 'Generate fake test addresses.', category: 'Random Tools' },
-  { name: 'Countdown Timer', slug: 'countdown-timer-online', description: 'Set a countdown timer online.', category: 'Date & Time Tools' },
+  { name: 'Countdown Timer', slug: 'countdown-timer', description: 'Set a countdown timer online.', category: 'Date & Time Tools' },
   { name: 'Epoch Converter', slug: 'epoch-converter', description: 'Convert Unix timestamps to dates.', category: 'Date & Time Tools' },
 ]
 
@@ -68,7 +68,6 @@ const schemas = {
     name: 'Random Team Generator', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser',
     description: 'Free random team generator. Split any list of people into balanced teams instantly. Set team count or size. Perfect for sports, projects, and classrooms.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '4900', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function RandomTeamGeneratorPage() {
           title="Random Team Generator â€” Split People Into Teams Free"
           subtitle="Randomly divide any group into balanced teams"
           description="Enter names, set team count or size, and get perfectly balanced random teams. Shuffle again anytime. Free, no signup."
-          rating={4.8} reviews="4.9K+ Reviews"
           category="Random Tools" categorySlug="random-tools"
           slug="random-team-generator" iconBg="#f0fdf4" iconColor="#16a34a"
         />

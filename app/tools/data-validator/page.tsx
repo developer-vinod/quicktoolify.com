@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Data Validator', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '6800', bestRating: '5', worstRating: '1' }, description: 'Free data validator. Validate CSV data, email formats, data types, and check for missing values. Ensure data quality before import or analysis.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Data Validator', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free data validator. Validate CSV data, email formats, data types, and check for missing values. Ensure data quality before import or analysis.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'What types of data can I validate?', acceptedAnswer: { '@type': 'Answer', text: 'The data validator checks email addresses, numeric ranges, string formats, required fields, and CSV structure. It automatically maps field names to appropriate validation rules.' } },
     { '@type': 'Question', name: 'How does the data validator detect errors?', acceptedAnswer: { '@type': 'Answer', text: 'Field names are mapped to validation rules automatically. Email columns get email format validation, age columns get numeric range validation, and required fields are checked for empty values.' } },
@@ -56,7 +56,6 @@ export default function DataValidatorPage() {
           title="Data Validator"
           subtitle="Validate JSON, CSV & Data Formats Free Online"
           description="Validate JSON, CSV, email formats, data types and check for missing values online. Ensure data quality before import or analysis. Free, no signup."
-          rating={4.7} reviews="6.8K+ Reviews"
           category="Developer Tools" categorySlug="developer-tools" slug="data-validator"
           iconBg="#dbeafe" iconColor="#2563eb"
         />

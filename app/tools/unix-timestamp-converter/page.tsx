@@ -35,7 +35,7 @@ const faqs = [
 ];
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Unix Timestamp Converter', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', url: TOOL, description: 'Convert Unix timestamp to date/time or date to timestamp with live current time.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '14820', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Unix Timestamp Converter', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web', url: TOOL, description: 'Convert Unix timestamp to date/time or date to timestamp with live current time.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Date & Time Tools', item: `${SITE}/category/date-time-tools` }, { '@type': 'ListItem', position: 3, name: 'Unix Timestamp Converter', item: TOOL }] },
 ];
@@ -60,7 +60,7 @@ export default function UnixTimestampPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="date-time-tools">
-        <ToolHeader slug="unix-timestamp-converter" title="Unix Timestamp Converter" subtitle="Convert Unix Timestamp to Date/Time   –   Free Online Tool" description="Instantly convert Unix timestamps to human-readable dates in Local, UTC, ISO 8601 format. Also convert dates to timestamps. Includes live current timestamp." rating={4.9} reviews="14.8K+ Reviews" category="Date & Time Tools" categorySlug="date-time-tools" iconBg="#fee2e2" iconColor="#ef4444" />
+        <ToolHeader slug="unix-timestamp-converter" title="Unix Timestamp Converter" subtitle="Convert Unix Timestamp to Date/Time   –   Free Online Tool" description="Instantly convert Unix timestamps to human-readable dates in Local, UTC, ISO 8601 format. Also convert dates to timestamps. Includes live current timestamp." category="Date & Time Tools" categorySlug="date-time-tools" iconBg="#fee2e2" iconColor="#ef4444" />
         <SimpleAdSlots position="top" />
         <UnixTimestampClient />
 

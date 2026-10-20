@@ -94,8 +94,6 @@ export default function SerpPreviewPage() {
           title="Google SERP Preview"
           subtitle="Simulate Your Search Result Snippet Before Publishing"
           description="Preview your page title, URL, and meta description exactly as they will appear in Google search results."
-          rating={4.7}
-          reviews="1.2K+ Reviews"
           category="SEO Tools"
           categorySlug="seo-tools"
           slug="serp-preview"

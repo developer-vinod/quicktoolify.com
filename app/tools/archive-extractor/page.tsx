@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Extract ZIP, RAR, 7Z, TAR, GZIP files online free.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '5200', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function ArchiveExtractorPage() {
           title="Archive Extractor"
           subtitle="Extract ZIP, RAR, 7Z Files   â€“   Free Online"
           description="Extract any archive file online free. ZIP, RAR, 7Z, TAR, GZIP. No software, instant extraction, no signup needed."
-          rating={4.8}
-          reviews="5.2K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <FileExtractorClient />

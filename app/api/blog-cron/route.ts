@@ -3,13 +3,7 @@ import { generateAndSave } from '@/lib/blog-generator'
 import { publishToAll } from '@/lib/blog-publisher'
 import { submitToIndexNow } from '@/lib/auto-indexer'
 import { createClient } from '@supabase/supabase-js'
-
-function isAuthorized(req: NextRequest): boolean {
-  const auth = req.headers.get('authorization')
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return auth === `Bearer ${secret}` || req.nextUrl.searchParams.get('secret') === secret
-}
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 // Save cross-platform publish results to Supabase cross_post_logs
 async function saveCrossPostLogs(

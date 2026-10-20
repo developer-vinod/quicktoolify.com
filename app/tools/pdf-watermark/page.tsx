@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online PDF watermark tool. Add text or image watermarks to PDF documents. Browser-based, no upload, no signup.',
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '8920', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -83,7 +82,6 @@ export default function PdfWatermarkPage() {
           title="Add Watermark to PDF"
           subtitle="Add Text Watermark to PDF Free Online   â€“   Custom, Instant, No Signup."
           description="Protect your PDF with custom text watermarks. Adjust opacity, size, color and position. No signup, 100% free."
-          rating={4.8} reviews="8.9K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-watermark"
           iconBg="#ede9fe" iconColor="#8b5cf6"
         />
@@ -94,7 +92,7 @@ export default function PdfWatermarkPage() {
           actionLabel="Add Watermark" accentColor="#8b5cf6" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">8.9K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Custom Text</span><span className="j2p-stat-lbl">Watermark Options</span></div>
           <div className="j2p-stat-div" />

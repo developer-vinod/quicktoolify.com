@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Split large files online into smaller parts for free.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '2100', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function FileSplitterPage() {
           title="File Splitter"
           subtitle="Split Large Files Into Smaller Parts   â€“   Free"
           description="Split large files into smaller chunks for easier sharing and storage. Free online file splitter tool."
-          rating={4.6}
-          reviews="2.1K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <FileSplitterClient />

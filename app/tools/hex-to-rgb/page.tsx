@@ -43,7 +43,7 @@ const faqs = [
 ];
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'HEX to RGB Converter', applicationCategory: 'DesignApplication', operatingSystem: 'Web', url: TOOL, description: 'Convert HEX color codes to RGB, HSL instantly with color picker.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '8640', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'HEX to RGB Converter', applicationCategory: 'DesignApplication', operatingSystem: 'Web', url: TOOL, description: 'Convert HEX color codes to RGB, HSL instantly with color picker.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to Convert HEX to RGB', totalTime: 'PT5S', step: [{ '@type': 'HowToStep', position: 1, name: 'Enter HEX', text: 'Type or paste your HEX color code into the input field.' }, { '@type': 'HowToStep', position: 2, name: 'View Results', text: 'Instantly see RGB, HSL, and all color formats.' }, { '@type': 'HowToStep', position: 3, name: 'Copy Value', text: 'Click Copy next to any format to copy it to clipboard.' }] },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Color Tools', item: `${SITE}/category/color-tools` }, { '@type': 'ListItem', position: 3, name: 'HEX to RGB', item: TOOL }] },
@@ -55,7 +55,7 @@ export default function HexToRgbPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="color-tools">
-        <ToolHeader slug="hex-to-rgb" title="HEX to RGB Converter" subtitle="Convert HEX Color Codes to RGB, HSL Instantly   â€“   Free Online" description="Enter any HEX color code and instantly get RGB, HSL values. Includes visual color picker and 15 preset colors. Perfect for web designers and developers." rating={4.9} reviews="8.6K+ Reviews" category="Color Tools" categorySlug="color-tools" iconBg="#fef3c7" iconColor="#f59e0b" />
+        <ToolHeader slug="hex-to-rgb" title="HEX to RGB Converter" subtitle="Convert HEX Color Codes to RGB, HSL Instantly   â€“   Free Online" description="Enter any HEX color code and instantly get RGB, HSL values. Includes visual color picker and 15 preset colors. Perfect for web designers and developers." category="Color Tools" categorySlug="color-tools" iconBg="#fef3c7" iconColor="#f59e0b" />
         <SimpleAdSlots position="top" />
         <HexToRgbClient />
 

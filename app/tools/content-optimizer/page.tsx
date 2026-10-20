@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import ContentOptimizerClient from './ContentOptimizerClient';
@@ -43,13 +43,6 @@ const _appSchema_content_optimizer = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '25',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -101,8 +94,6 @@ export default function ContentOptimizerPage() {
         title='AI Content Optimizer'
         subtitle='Improve Your Content for SEO & Engagement'
         description='Transform your writing with AI-powered optimization. Better readability, stronger SEO, higher engagement. 100% free.'
-        rating={4.7}
-        reviews='2.5K+ Reviews'
         category='Text Tools'
         categorySlug='text-tools'
         slug='content-optimizer'

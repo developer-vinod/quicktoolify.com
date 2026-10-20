@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageResizerClient from './ImageResizerClient'
@@ -71,7 +71,6 @@ const appSchema = {
   operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '15748', bestRating: '5', worstRating: '1' },
   featureList: [
     'Resize JPG online free',
     'Resize PNG online free',
@@ -143,8 +142,6 @@ export default function ImageResizerPage() {
           title="Image Resizer"
           subtitle="Resize Images Online Free   –   JPG, PNG, WebP to Any Size Instantly."
           description="Resize in pixels, cm or inches. 30+ social media presets. Aspect ratio lock. Target file size 50KB-1MB. No signup, no watermark. 100% free."
-          rating={4.9}
-          reviews="15.7K+ Reviews"
           category="Image Tools"
           categorySlug="image-tools"
           slug="image-resizer"
@@ -157,7 +154,7 @@ export default function ImageResizerPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">15K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">30+</span><span className="j2p-stat-lbl">Social Media Presets</span></div>
           <div className="j2p-stat-div" />

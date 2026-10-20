@@ -1,4 +1,4 @@
-/**
+﻿/**
  * GET /api/admin/gsc-report
  *
  * Google Search Console API — fetch real data:
@@ -9,13 +9,16 @@
  * Auth: uses service account (quicktoolify@quicktoolify-472607.iam.gserviceaccount.com)
  * which has Owner access in Search Console.
  *
- * Usage:
- *   /api/admin/gsc-report?secret=quicktoolify2024autoindex
- *   /api/admin/gsc-report?secret=...&mode=performance&days=28
- *   /api/admin/gsc-report?secret=...&mode=inspect&url=/tools/image-compressor
+ * Usage (Bearer header — query secrets are not accepted because
+ * URLs are logged in Vercel access logs and browser history):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" \
+ *        https://www.quicktoolify.com/api/admin/gsc-report
+ *   Append ?mode=performance&days=28 for performance report
+ *   Append ?mode=inspect&url=/tools/image-compressor for URL inspection
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 // Force dynamic — never cache this route
 export const dynamic = 'force-dynamic'
@@ -23,14 +26,7 @@ export const dynamic = 'force-dynamic'
 const SITE_URL = 'sc-domain:quicktoolify.com' // Search Console property
 const SITE = 'https://www.quicktoolify.com'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return (
-    req.headers.get('authorization') === `Bearer ${secret}` ||
-    req.nextUrl.searchParams.get('secret') === secret
-  )
-}
+
 
 // ── Get Google OAuth token from service account ───────────────────────────────
 async function getServiceAccountToken(scopes: string[]): Promise<string> {
@@ -366,7 +362,7 @@ export async function GET(req: NextRequest) {
         '/tools/pdf-compressor',
         '/tools/image-background-remover',
         '/tools/merge-pdf',
-        '/tools/qr-code-generator',
+        '/tools/qr-code-generator-free',
         '/tools/grammar-checker',
         '/tools/pdf-to-word-converter',
         '/tools/ai-image-generator',

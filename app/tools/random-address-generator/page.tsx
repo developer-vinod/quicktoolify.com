@@ -68,7 +68,6 @@ const schemas = {
     name: 'Random Address Generator', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser',
     description: 'Free random address generator for testing and development. Generate realistic fake addresses for US, UK, Canada, and Australia. Bulk generation and JSON export.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '3800', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function RandomAddressGeneratorPage() {
           title="Random Address Generator â€” Fake Addresses for Testing Free"
           subtitle="Generate realistic fake addresses for development and testing"
           description="US, UK, Canada, and Australia address formats. Bulk generate, copy, or export as JSON. Free, no signup."
-          rating={4.7} reviews="3.8K+ Reviews"
           category="Random Tools" categorySlug="random-tools"
           slug="random-address-generator" iconBg="#f0f9ff" iconColor="#0284c7"
         />

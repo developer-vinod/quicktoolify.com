@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -36,7 +36,6 @@ const appSchema = {
   url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '24612', bestRating: '5', worstRating: '1' },
   featureList: ['JPG to PDF conversion', 'PNG to PDF conversion', 'WebP to PDF conversion', 'Full resolution output', 'Browser-based — no upload', 'No signup', 'No watermark'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -87,7 +86,6 @@ export default function ImageToPdfPage() {
           title="Image to PDF Converter"
           subtitle="Convert JPG, PNG &amp; WebP to PDF Online Free — High Quality, Instant."
           description="JPG to PDF, PNG to PDF in seconds. Full resolution output. No signup, no watermark. 100% free image to PDF converter."
-          rating={4.9} reviews="24.6K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="image-to-pdf"
           iconBg="#fee2e2" iconColor="#ef4444"
         />
@@ -100,7 +98,7 @@ export default function ImageToPdfPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">24K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">JPG/PNG/WebP</span><span className="j2p-stat-lbl">Formats Supported</span></div>
           <div className="j2p-stat-div" />

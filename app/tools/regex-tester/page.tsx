@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import RegexTesterClient from './RegexTesterClient'
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Regex Tester', description: 'Free online regular expression tester. Test regex patterns with real-time match highlighting and replace mode.', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '7120', bestRating: '5', worstRating: '1' }, creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Regex Tester', description: 'Free online regular expression tester. Test regex patterns with real-time match highlighting and replace mode.', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How to test a regular expression online?', acceptedAnswer: { '@type': 'Answer', text: 'Enter your regex pattern in the pattern field, paste your test string, and matches are highlighted in real-time. Free, no signup required.' } },
     { '@type': 'Question', name: 'What are regex flags?', acceptedAnswer: { '@type': 'Answer', text: 'Regex flags modify matching behavior: g (global - find all matches), i (case-insensitive), m (multiline - ^ and $ match line boundaries), s (dotAll - . matches newline), u (unicode), y (sticky).' } },
@@ -58,11 +58,11 @@ export default function RegexTesterPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="developer-tools">
-        <ToolHeader title="Regex Tester" subtitle="Test Regular Expressions Online Free   –   Real-time Match Highlighting" description="Test regex patterns with real-time highlighting. Match + Replace modes. Quick patterns for email, URL, phone, IP. No signup." rating={4.9} reviews="7.1K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="regex-tester" iconBg="#e0e7ff" iconColor="#4f46e5" />
+        <ToolHeader title="Regex Tester" subtitle="Test Regular Expressions Online Free   –   Real-time Match Highlighting" description="Test regex patterns with real-time highlighting. Match + Replace modes. Quick patterns for email, URL, phone, IP. No signup." category="Developer Tools" categorySlug="developer-tools" slug="regex-tester" iconBg="#e0e7ff" iconColor="#4f46e5" />
         <SimpleAdSlots position="top" />
         <RegexTesterClient />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">7.1K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Real-time</span><span className="j2p-stat-lbl">Match Highlighting</span></div>
           <div className="j2p-stat-div" />

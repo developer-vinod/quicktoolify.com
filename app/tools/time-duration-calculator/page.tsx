@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import TimeDurationCalculatorClient from '@/components/TimeDurationCalculatorClient'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Time Duration Calculator', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7600', bestRating: '5', worstRating: '1' } },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Time Duration Calculator', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I calculate time between two dates?', acceptedAnswer: { '@type': 'Answer', text: 'Enter your start date/time and end date/time, then click Calculate. The result shows exact days, hours, minutes and seconds between them.' } },
     { '@type': 'Question', name: 'How do I calculate total work hours?', acceptedAnswer: { '@type': 'Answer', text: 'Enter your shift start time and end time. The calculator shows total hours and minutes worked, including across midnight shifts.' } },
@@ -46,7 +46,7 @@ export default function TimeDurationCalculatorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="date-time-tools">
-        <ToolHeader title="Time Duration Calculator" subtitle="Calculate Exact Time Between Two Dates" description="Calculate days, hours, minutes and seconds between any two dates or times. Perfect for work hours, project timelines and event planning. Free, no signup." rating={4.8} reviews="7.6K+ Reviews" category="Date & Time Tools" categorySlug="date-time-tools" slug="time-duration-calculator" iconBg="#fee2e2" iconColor="#ef4444" />
+        <ToolHeader title="Time Duration Calculator" subtitle="Calculate Exact Time Between Two Dates" description="Calculate days, hours, minutes and seconds between any two dates or times. Perfect for work hours, project timelines and event planning. Free, no signup." category="Date & Time Tools" categorySlug="date-time-tools" slug="time-duration-calculator" iconBg="#fee2e2" iconColor="#ef4444" />
         <SimpleAdSlots position="top" />
         <TimeDurationCalculatorClient />
 

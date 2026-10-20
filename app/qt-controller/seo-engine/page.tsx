@@ -46,7 +46,9 @@ export default function SEOEnginePage() {
     setLoading(true);
     try {
       const s = getSecret();
-      const r = await fetch(`/api/admin/seo-engine-status?secret=${s}&limit=14`);
+      const r = await fetch('/api/admin/seo-engine-status?limit=14', {
+        headers: { Authorization: `Bearer ${s}` },
+      });
       const d = await r.json();
       if (d.success) { setLogs(d.logs || []); setStats(d.stats); }
       else setError(d.message || d.error || 'Failed to load');
@@ -58,9 +60,12 @@ export default function SEOEnginePage() {
     setRunning(true); setRunResult(null); setError('');
     try {
       const s = getSecret();
-      const r = await fetch(`/api/admin/seo-engine-status?secret=${s}`, {
+      const r = await fetch('/api/admin/seo-engine-status', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${s}`,
+        },
         body: JSON.stringify({ mode: runMode }),
       });
       const d = await r.json();
@@ -75,7 +80,9 @@ export default function SEOEnginePage() {
     setDbLoading(true);
     try {
       const s = getSecret();
-      const r = await fetch(`/api/admin/db-cleanup?secret=${s}`);
+      const r = await fetch('/api/admin/db-cleanup', {
+        headers: { Authorization: `Bearer ${s}` },
+      });
       const d = await r.json();
       if (d.success) setDbCounts(d.table_counts);
     } catch {}
@@ -87,7 +94,10 @@ export default function SEOEnginePage() {
     setCleanupRunning(true); setCleanupResult(null);
     try {
       const s = getSecret();
-      const r = await fetch(`/api/admin/db-cleanup?secret=${s}`, { method: 'POST' });
+      const r = await fetch('/api/admin/db-cleanup', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${s}` },
+      });
       const d = await r.json();
       setCleanupResult(d);
       if (d.success) loadDbCounts();
@@ -269,15 +279,12 @@ export default function SEOEnginePage() {
             {/* Cron Schedule Card */}
             <div style={{ ...S.card }}>
               <h3 style={{ fontWeight: 700, fontSize: '0.95rem', color: '#111827', marginBottom: 12 }}>⏰ Auto Schedule (Vercel Cron)</h3>
+              <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: 8, padding: '8px 12px', fontSize: '0.72rem', color: '#92400e', marginBottom: 12 }}>
+                ⚠️ Vercel Free plan allows max 2 cron jobs. Only the entries below are actually scheduled.
+              </div>
               {[
-                { time: '3:00 AM UTC', label: 'Full SEO Engine', color: '#6366f1', active: true },
-                { time: '4:00 AM UTC', label: 'Blog Generation #1', color: '#f97316', active: true },
-                { time: '6:00 AM UTC', label: 'Index-only Ping', color: '#0ea5e9', active: true },
-                { time: '8:00 AM UTC', label: 'Full Site Re-index', color: '#10b981', active: true },
-                { time: '10:00 AM UTC', label: 'Blog Generation #2', color: '#f97316', active: true },
-                { time: '4:00 PM UTC', label: 'Blog Generation #3', color: '#f97316', active: true },
-                { time: 'Wed 2:00 AM UTC', label: 'Deep Analysis + Fixes', color: '#8b5cf6', active: true },
-                { time: 'Mon 7:00 AM UTC', label: 'Tool Pages Re-index', color: '#14b8a6', active: true },
+                { time: '3:00 AM UTC daily', label: 'SEO Engine + Blog (master cron)', color: '#6366f1', active: true },
+                { time: '2:00 AM UTC, 1st of month', label: 'DB Storage Cleanup', color: '#10b981', active: true },
               ].map(c => (
                 <div key={c.label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 0', borderBottom: '1px solid #f3f4f6' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -287,6 +294,9 @@ export default function SEOEnginePage() {
                   <span style={{ fontSize: '0.72rem', color: '#9ca3af', fontFamily: 'monospace' }}>{c.time}</span>
                 </div>
               ))}
+              <div style={{ marginTop: 10, fontSize: '0.7rem', color: '#9ca3af' }}>
+                To add Blog #2, Site Re-index etc., upgrade to Vercel Pro (more cron slots) or add entries to vercel.json.
+              </div>
             </div>
 
             {/* Setup Status */}

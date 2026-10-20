@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image', title: 'Text Summarizer Pro — Free Online | QuickToolify', description: 'Summarize text with ratio control. No signup, free.', images: ['https://www.quicktoolify.com/api/og?title=Text%20Summarizer%20Pro&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F'] },
-  alternates: { canonical: TOOL },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/ai-summarizer' },
+  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const appSchema = {
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Advanced free text summarizer with adjustable compression ratio. Summarize any text to a specific percentage of its original length.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '9430', bestRating: '5', worstRating: '1' },
   featureList: ['Adjustable compression ratio', 'Sentence scoring algorithm', 'Keyword extraction', 'Multiple summary modes', 'No signup required', '100% free', 'Instant results', 'No watermark'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -87,7 +86,6 @@ export default function TextSummarizerProPage() {
           title="Text Summarizer Pro"
           subtitle="Advanced Text Summarizer with Adjustable Compression Ratio — Free Online"
           description="Summarize text to any compression ratio. Sentence scoring, keyword extraction. No signup, 100% free."
-          rating={4.9} reviews="9.4K+ Reviews"
           category="Text Tools" categorySlug="text-tools" slug="text-summarizer-pro"
           iconBg="#d1fae5" iconColor="#10b981"
         />
@@ -98,7 +96,7 @@ export default function TextSummarizerProPage() {
           actionLabel="Summarize Pro" accentColor="#10b981" maxMB={5}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">9K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">10%-90%</span><span className="j2p-stat-lbl">Compression Range</span></div>
           <div className="j2p-stat-div" />

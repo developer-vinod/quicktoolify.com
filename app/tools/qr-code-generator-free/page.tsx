@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import QRCodeGeneratorClient from './qrcodegeneratorclient'
@@ -50,7 +50,6 @@ const appSchema = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '7850', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -101,8 +100,6 @@ export default function QRCodeGeneratorPage() {
         title="QR Code Generator"
         subtitle="Create custom QR codes free"
         description="Generate QR codes for URLs, WiFi, vCards, SMS. Download high-quality images instantly."
-        rating={4.9}
-        reviews="7.9K+ Reviews"
         category="File Tools"
         categorySlug="file-tools"
         slug="qr-code-generator-free"

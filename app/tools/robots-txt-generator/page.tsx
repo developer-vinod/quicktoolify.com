@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import HowItWorks from '@/components/HowItWorks'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online robots.txt generator. Create custom robots.txt files to control search engine crawling for any website.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7320', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -86,14 +85,13 @@ export default function RobotsTxtGeneratorPage() {
           title="Robots.txt Generator"
           subtitle="Create robots.txt File Free Online — Control Search Engine Crawling Instantly"
           description="Generate a perfect robots.txt file for your website. Control Googlebot, Bingbot and all crawlers. Add sitemap, disallow rules. No signup required."
-          rating={4.8} reviews="7.3K+ Reviews"
           category="SEO Tools" categorySlug="seo-tools" slug="robots-txt-generator"
           iconBg="#fce7f3" iconColor="#ec4899"
         />
         <SimpleAdSlots position="top" />
         <RobotsTxtGeneratorClient />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">7K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">All Bots</span><span className="j2p-stat-lbl">Supported</span></div>
           <div className="j2p-stat-div" />

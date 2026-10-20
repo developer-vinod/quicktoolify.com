@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
-const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'PNR Status Checker', url: TOOL, applicationCategory: 'TravelApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '14200', bestRating: '5', worstRating: '1' }, description: 'Free Indian Railways PNR status checker. Enter 10-digit PNR and instantly get seat confirmation, coach, berth and journey details.' }
+const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'PNR Status Checker', url: TOOL, applicationCategory: 'TravelApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free Indian Railways PNR status checker. Enter 10-digit PNR and instantly get seat confirmation, coach, berth and journey details.' }
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -60,7 +60,6 @@ export default function PnrStatusCheckerPage() {
           title="PNR Status Checker"
           subtitle="Check Indian Railway Train PNR Status Free Online"
           description="Enter your 10-digit PNR number and instantly get seat confirmation, coach, berth number and complete journey details. Real-time status from Indian Railways. No signup, 100% free."
-          rating={4.8} reviews="14.2K+ Reviews"
           category="Web Tools" categorySlug="web-tools" slug="pnr-status-checker"
           iconBg="#dbeafe" iconColor="#2563eb"
         />

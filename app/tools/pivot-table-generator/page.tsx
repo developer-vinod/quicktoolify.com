@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
-const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Pivot Table Generator', url: TOOL, applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '6100', bestRating: '5', worstRating: '1' }, description: 'Free online pivot table generator. Create pivot tables from CSV data. No Excel needed. Summarize by categories and dimensions instantly.' }
+const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Pivot Table Generator', url: TOOL, applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online pivot table generator. Create pivot tables from CSV data. No Excel needed. Summarize by categories and dimensions instantly.' }
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -60,7 +60,6 @@ export default function PivotTableGeneratorPage() {
           title="Pivot Table Generator"
           subtitle="Create Pivot Tables from CSV Data Free Online"
           description="Summarize and analyze CSV data with pivot tables â€” no Excel required. Group by categories, aggregate values (sum, count, avg). Export results as CSV. No signup, 100% free."
-          rating={4.7} reviews="6.1K+ Reviews"
           category="File Tools" categorySlug="file-tools" slug="pivot-table-generator"
           iconBg="#ede9fe" iconColor="#7c3aed"
         />

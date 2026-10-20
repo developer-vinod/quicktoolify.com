@@ -60,7 +60,6 @@ const appSchema = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7640', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -126,8 +125,6 @@ export default function ColorPickerPage() {
           title="Color Picker â€” Free Online HEX, RGB & HSL Tool"
           subtitle="Pick colors and get HEX, RGB, HSL codes instantly. Eyedropper tool included."
           description="Free online color picker for designers and developers. Get exact color codes in HEX, RGB and HSL. No signup, no watermark, 100% free."
-          rating={4.8}
-          reviews="7.6K+ Reviews"
           category="Color Tools"
           categorySlug="color-tools"
           slug="color-picker"

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import YamlParserClient from './yamlparserclient'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'YAML Parser & Validator', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7800', bestRating: '5', worstRating: '1' } },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'YAML Parser & Validator', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I validate YAML online?', acceptedAnswer: { '@type': 'Answer', text: 'Paste your YAML into the editor and click Parse/Validate. The tool instantly detects syntax errors with line numbers and descriptions.' } },
     { '@type': 'Question', name: 'Can I convert YAML to JSON?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — the YAML parser can convert valid YAML to JSON output. Use the Convert to JSON option after parsing.' } },
@@ -46,7 +46,7 @@ export default function YamlParserPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="developer-tools">
-        <ToolHeader title="YAML Parser & Validator" subtitle="Parse & Validate YAML Free Online" description="Parse, validate and convert YAML to JSON. Instant syntax error detection with line numbers. Used for Kubernetes, Docker, GitHub Actions configs. No signup, 100% free." rating={4.8} reviews="7.8K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="yaml-parser" iconBg="#dbeafe" iconColor="#2563eb" />
+        <ToolHeader title="YAML Parser & Validator" subtitle="Parse & Validate YAML Free Online" description="Parse, validate and convert YAML to JSON. Instant syntax error detection with line numbers. Used for Kubernetes, Docker, GitHub Actions configs. No signup, 100% free." category="Developer Tools" categorySlug="developer-tools" slug="yaml-parser" iconBg="#dbeafe" iconColor="#2563eb" />
         <SimpleAdSlots position="top" />
         <YamlParserClient />
 

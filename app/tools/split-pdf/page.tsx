@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -35,7 +35,6 @@ const appSchema = {
   description: 'Free online PDF splitter. Split PDF into separate pages or extract specific pages. Browser-based, no upload, no signup.',
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '19870', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -83,7 +82,6 @@ export default function SplitPdfPage() {
           title="Split PDF"
           subtitle="Split PDF Pages Online Free — Extract Any Page Instantly."
           description="Split PDF into separate pages or extract specific pages. Unlimited splits. No signup, no watermark. 100% free PDF splitter."
-          rating={4.8} reviews="19.8K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="split-pdf"
           iconBg="#ede9fe" iconColor="#8b5cf6"
         />
@@ -94,7 +92,7 @@ export default function SplitPdfPage() {
           actionLabel="Split PDF" accentColor="#8b5cf6" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">19K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">All Pages</span><span className="j2p-stat-lbl">Extracted Separately</span></div>
           <div className="j2p-stat-div" />

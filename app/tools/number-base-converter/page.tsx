@@ -58,7 +58,7 @@ const relatedTools = [
   { name: 'JWT Decoder', slug: 'jwt-decoder', description: 'Decode JWT tokens instantly.', category: 'Developer Tools' },
   { name: 'JSON Formatter', slug: 'json-formatter', description: 'Format and validate JSON.', category: 'Developer Tools' },
   { name: 'Random String Generator', slug: 'random-string-generator', description: 'Generate random strings and passwords.', category: 'Random Tools' },
-  { name: 'CSV to JSON Converter', slug: 'csv-to-json-converter-online', description: 'Convert CSV to JSON instantly.', category: 'Converter Tools' },
+  { name: 'CSV to JSON Converter', slug: 'csv-to-json-converter', description: 'Convert CSV to JSON instantly.', category: 'Converter Tools' },
   { name: 'File Metadata Extractor', slug: 'file-metadata-extractor', description: 'Extract metadata from files.', category: 'File Tools' },
 ]
 
@@ -68,7 +68,6 @@ const schemas = {
     name: 'Number Base Converter', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser',
     description: 'Free online number base converter. Convert between decimal, binary, octal, and hexadecimal instantly. No signup required.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '2800', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function NumberBaseConverterPage() {
           title="Number Base Converter â€” Binary, Decimal, Hex, Octal"
           subtitle="Convert numbers between all major bases instantly"
           description="Convert between decimal, binary, octal, and hexadecimal in real-time. Free, no signup, works in browser."
-          rating={4.8} reviews="2.8K+ Reviews"
           category="Converter Tools" categorySlug="converter-tools"
           slug="number-base-converter" iconBg="#f0fdf4" iconColor="#16a34a"
         />

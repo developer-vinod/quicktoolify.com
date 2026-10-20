@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Document Merger', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7900', bestRating: '5', worstRating: '1' }, description: 'Free document merger. Combine PDF, DOCX, and TXT files online with drag-and-drop reordering. All processing in browser, no uploads.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Document Merger', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free document merger. Combine PDF, DOCX, and TXT files online with drag-and-drop reordering. All processing in browser, no uploads.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'What document formats can I merge?', acceptedAnswer: { '@type': 'Answer', text: 'The document merger supports PDF (portable documents), DOCX (Microsoft Word), and TXT (plain text) files. You can merge documents of the same format or combine different file types.' } },
     { '@type': 'Question', name: 'Can I change the order of documents before merging?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — use the drag-and-drop interface to reorder documents before merging. Documents are combined in the order displayed.' } },
@@ -56,7 +56,6 @@ export default function DocumentMergerPage() {
           title="Document Merger"
           subtitle="Merge Documents Free Online — Combine Files Instantly"
           description="Merge PDF, DOCX and TXT files online with drag-and-drop reordering. Combine multiple documents into one. Browser-only, no uploads, no signup."
-          rating={4.8} reviews="7.9K+ Reviews"
           category="File Tools" categorySlug="file-tools" slug="document-merger"
           iconBg="#ede9fe" iconColor="#7c3aed"
         />

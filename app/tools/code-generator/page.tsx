@@ -45,7 +45,6 @@ const appSchema = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '3200', bestRating: '5', worstRating: '1' },
 };
 
 
@@ -96,8 +95,6 @@ export default function CodeGeneratorPage() {
           title='AI Code Generator'
           subtitle='Generate TypeScript, React & JavaScript Code Instantly'
           description='Generate React components, TypeScript functions, API routes & more with AI. No API keys, no signup, 100% free.'
-          rating={4.9}
-          reviews='3.2K+ Reviews'
           category='Developer Tools'
           categorySlug='developer-tools'
           slug='code-generator'
@@ -110,7 +107,7 @@ export default function CodeGeneratorPage() {
 
         {/* Stats Bar */}
         <div className='j2p-stats-bar'>
-          <div className='j2p-stat'><span className='j2p-stat-num'>3K+</span><span className='j2p-stat-lbl'>5-Star Reviews</span></div>
+          <div className='j2p-stat'><span className='j2p-stat-num'>Instant</span><span className='j2p-stat-lbl'>Results</span></div>
           <div className='j2p-stat-div' />
           <div className='j2p-stat'><span className='j2p-stat-num'>Instant</span><span className='j2p-stat-lbl'>Generation</span></div>
           <div className='j2p-stat-div' />

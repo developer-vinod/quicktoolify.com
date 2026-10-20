@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import AudioBatchConverterClient from '@/components/AudioBatchConverterClient'
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Audio Batch Converter', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '5800', bestRating: '5', worstRating: '1' }, description: 'Free online audio batch converter. Convert multiple audio files between MP3, WAV, AAC, OGG, and FLAC formats simultaneously in your browser.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Audio Batch Converter', url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online audio batch converter. Convert multiple audio files between MP3, WAV, AAC, OGG, and FLAC formats simultaneously in your browser.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'Which audio formats can I batch convert?', acceptedAnswer: { '@type': 'Answer', text: 'Our batch converter supports MP3, WAV, AAC, OGG, and FLAC. Convert any of these formats to any other format in bulk.' } },
     { '@type': 'Question', name: 'How many files can I convert at once?', acceptedAnswer: { '@type': 'Answer', text: 'You can add multiple audio files and convert them all at once. The tool processes each file and lets you download all converted files.' } },
@@ -56,7 +56,6 @@ export default function AudioBatchConverterPage() {
           title="Audio Batch Converter"
           subtitle="Convert Multiple Audio Files Free Online"
           description="Batch convert multiple audio files between MP3, WAV, AAC, OGG, and FLAC formats in your browser. No uploads, no signup, no watermark."
-          rating={4.7} reviews="5.8K+ Reviews"
           category="Audio Tools" categorySlug="audio-tools" slug="audio-batch-converter"
           iconBg="#ffedd5" iconColor="#ea580c"
         />

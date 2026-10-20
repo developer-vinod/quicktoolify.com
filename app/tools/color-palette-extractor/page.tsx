@@ -27,13 +27,6 @@ const _appSchema_color_palette_extractor = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -86,7 +79,6 @@ export default function ColorPaletteExtractorPage() {
           title="Color Palette Extractor"
           subtitle="Free Online Tool — Instant Results"
           description="Use Color Palette Extractor free online. No signup, no watermark, 100% free forever. Works on all devices."
-          rating={4.8} reviews="8K+ Reviews"
           category="Color Tools" categorySlug="color-tools" slug="color-palette-extractor"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />

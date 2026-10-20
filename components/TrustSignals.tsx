@@ -12,9 +12,9 @@ interface TrustSignalsProps {
 }
 
 export default function TrustSignals({
-  users = '1M+',
-  rating = 4.9,
-  reviews = '12.5K+',
+  users = '–',
+  rating = 0,
+  reviews = '–',
   features = ['100% Free', 'No Signup', 'No Watermark', 'SSL Encrypted'],
   className = '',
 }: TrustSignalsProps) {

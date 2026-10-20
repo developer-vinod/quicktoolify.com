@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import BusinessDaysCalculatorClient from '@/components/BusinessDaysCalculatorClient'
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Business Days Calculator', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7400', bestRating: '5', worstRating: '1' }, description: 'Free business days calculator. Count working days between two dates excluding weekends. Great for project timelines, shipping, and deadlines.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Business Days Calculator', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free business days calculator. Count working days between two dates excluding weekends. Great for project timelines, shipping, and deadlines.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'What are business days?', acceptedAnswer: { '@type': 'Answer', text: 'Business days are weekdays — Monday through Friday. Saturdays and Sundays are excluded. Public holidays may also be excluded depending on your region.' } },
     { '@type': 'Question', name: 'How do I count business days between two dates?', acceptedAnswer: { '@type': 'Answer', text: 'Select your start and end dates in the calculator. It automatically counts only Monday–Friday days between them, skipping weekends.' } },
@@ -56,7 +56,6 @@ export default function BusinessDaysCalculatorPage() {
           title="Business Days Calculator"
           subtitle="Count Working Days Between Dates Free Online"
           description="Count business days between any two dates, excluding weekends. Perfect for project deadlines, delivery estimates, and timeline planning. Free, no signup."
-          rating={4.8} reviews="7.4K+ Reviews"
           category="Calculator Tools" categorySlug="calculator-tools" slug="business-days-calculator"
           iconBg="#fee2e2" iconColor="#ef4444"
         />

@@ -155,13 +155,7 @@ const softwarePlatformSchema = {
     availability: 'https://schema.org/InStock',
     description: 'All 240+ tools completely free — no subscription, no trial, no paywall',
   },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '125000',
-    bestRating: '5',
-    worstRating: '1',
-  },
+  // aggregateRating removed — values were not backed by a real review source.
   featureList: [
     '240+ free online tools',
     'No signup or account required',

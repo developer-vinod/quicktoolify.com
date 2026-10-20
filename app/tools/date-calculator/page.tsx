@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Calculate days between dates, add/subtract days. Free date calculator online.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '3100', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function DateCalculatorPage() {
           title="Date Calculator"
           subtitle="Calculate Days Between Dates   â€“   Free"
           description="Calculate days between two dates, add/subtract days, find past/future dates. Free date math calculator, no signup needed."
-          rating={4.6}
-          reviews="3.1K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <DateCalculatorClient />

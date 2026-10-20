@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free image color extractor. Upload any image and extract the top dominant colors with HEX, RGB and HSL values. Perfect for designers.',
   applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '6230', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -85,7 +84,6 @@ export default function ImageColorExtractorPage() {
           title="Image Color Extractor"
           subtitle="Extract Dominant Colors from Any Image Free — HEX, RGB, HSL Codes."
           description="Upload any image and instantly extract the top dominant colors with HEX, RGB and HSL values. Perfect for designers and developers."
-          rating={4.8} reviews="6.2K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="image-color-extractor"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />
@@ -96,7 +94,7 @@ export default function ImageColorExtractorPage() {
           actionLabel="Extract Colors" accentColor="#f59e0b" maxMB={10}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">6K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">12 Colors</span><span className="j2p-stat-lbl">Dominant Colors</span></div>
           <div className="j2p-stat-div" />

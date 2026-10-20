@@ -250,17 +250,17 @@ export default function Sections() {
             <div className="why-stats-card">
               <div className="why-stats-top">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-                <span>Loved by Professionals</span>
+                <span>Built for Everyone</span>
               </div>
               <div className="why-stats-nums">
                 <div className="why-stat">
-                  <strong>99%</strong>
-                  <span>Satisfaction Rate</span>
+                  <strong>100%</strong>
+                  <span>Free Forever</span>
                 </div>
                 <div className="why-stat-divider" />
                 <div className="why-stat">
-                  <strong>1M+</strong>
-                  <span>Happy Users</span>
+                  <strong>240+</strong>
+                  <span>Online Tools</span>
                 </div>
               </div>
             </div>
@@ -374,61 +374,7 @@ export default function Sections() {
         </div>
       </section>
 
-      {/* Featured Blogs Section */}
-      <section className="py-8 bg-gradient-to-b from-white to-gray-50">
-        <div className="container">
-          <div className="flex items-center justify-between mb-10">
-            <div>
-              <h2 className="text-4xl font-extrabold text-gray-900">📚 Featured Guides</h2>
-              <p className="text-gray-600 mt-2 text-lg">Free tutorials to help you work faster</p>
-            </div>
-            <Link href="/blog" className="text-orange-600 font-semibold hover:text-orange-700">
-              View All Articles →
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'How to Compress Images Without Losing Quality',
-                excerpt: 'Learn the best free tools to optimize images for your website while keeping them sharp and fast loading.',
-                category: 'Image Tools',
-                slug: 'compress-images-free-online-guide',
-                img: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'
-              },
-              {
-                title: 'PDF to Word Conversion: The Complete Free Guide',
-                excerpt: 'Convert your PDFs to editable Word documents for free with no watermark and no sign up required.',
-                category: 'PDF Tools',
-                slug: 'pdf-to-word-converter-guide',
-                img: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'
-              },
-              {
-                title: 'Top 10 Free SEO Tools Every Content Creator Needs',
-                excerpt: 'Boost your content ranking with these 100% free SEO tools for research, optimization, and analysis.',
-                category: 'SEO Tools',
-                slug: 'top-10-free-seo-tools',
-                img: 'https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png'
-              }
-            ].map((blog) => (
-              <Link key={blog.slug} href={`/blog/${blog.slug}`} className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all group">
-                <div className="p-4">
-                  <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl h-32 flex items-center justify-center mb-4">
-                    <Image src={blog.img} alt={blog.title} width={80} height={80} className="object-contain" />
-                  </div>
-                  <span className="inline-block px-3 py-1 bg-orange-100 text-orange-800 text-xs font-semibold rounded-full mb-3">
-                    {blog.category}
-                  </span>
-                  <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-orange-600 transition-colors">
-                    {blog.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm line-clamp-3">{blog.excerpt}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Featured Blogs — injected from page.tsx as {featuredBlogs} to avoid hardcoded slugs */}
 
     </>
   );

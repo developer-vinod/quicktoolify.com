@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online PDF to Excel converter. Extract text and tables from PDF to XLSX spreadsheet. Browser-based, no upload, no signup.',
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '9840', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -83,7 +82,6 @@ export default function PdfToExcelPage() {
           title="PDF to Excel Converter"
           subtitle="Convert PDF to Excel Spreadsheet Free Online   â€“   Extract Tables Instantly."
           description="Extract text and tables from PDF to Excel XLSX. No signup, no watermark. 100% free PDF to Excel converter."
-          rating={4.7} reviews="9.8K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-to-excel"
           iconBg="#ede9fe" iconColor="#8b5cf6"
         />
@@ -94,7 +92,7 @@ export default function PdfToExcelPage() {
           actionLabel="Convert to Excel" accentColor="#8b5cf6" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">9.8K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">XLSX Output</span><span className="j2p-stat-lbl">Excel Compatible</span></div>
           <div className="j2p-stat-div" />

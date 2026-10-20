@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import HeicToJpgClient from './HeicToJpgClient'
@@ -36,7 +36,6 @@ const appSchema = {
   url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '28537', bestRating: '5', worstRating: '1' },
   featureList: ['HEIC to JPG conversion', 'HEIF to JPG conversion', 'No software installation needed', 'Works on Windows, Mac, Android', 'Full quality preserved', 'Browser-based — 100% private', 'No signup required', 'No watermark', 'Unlimited free conversions'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -91,7 +90,6 @@ export default function HeicToJpgPage() {
           title="HEIC to JPG Converter"
           subtitle="Convert iPhone HEIC to JPG Free — Fast, High Quality, No Software Needed."
           description="Convert HEIC/HEIF to JPG, PNG or WebP instantly. Works on Windows 10/11, Android &amp; Mac. No installation, no signup, 100% free."
-          rating={4.9} reviews="28.5K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="heic-to-jpg"
           iconBg="#fce7f3" iconColor="#db2777"
         />
@@ -100,7 +98,7 @@ export default function HeicToJpgPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">28K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">JPG/PNG/WebP</span><span className="j2p-stat-lbl">Output Formats</span></div>
           <div className="j2p-stat-div" />

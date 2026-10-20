@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import Link from 'next/link'
 import { NativeBanner } from '@/components/AdSlots'
 
@@ -70,8 +70,8 @@ const principles = [
   {
     emoji: '🛡️',
     title: 'Privacy First',
-    desc: 'No account needed. No email collection. No personal data stored. Your files are yours — we process and forget.',
-    badge: 'Zero data collection',
+    desc: 'No account needed. No email collection. Files you upload are processed and not retained after your session. We use analytics to understand aggregate usage and improve the platform.',
+    badge: 'Files deleted after use',
   },
   {
     emoji: '📱',
@@ -91,8 +91,8 @@ const whyCards = [
   {
     emoji: '🔒',
     title: 'Privacy by Design',
-    desc: 'We do not store your files permanently. Files processed on our server are auto-deleted after use. No tracking, no data selling.',
-    badge: 'Auto-delete after processing',
+    desc: 'We do not retain uploaded files after processing — files are deleted after use. We use privacy-respecting analytics to measure aggregate site performance, not individual user behaviour.',
+    badge: 'Files deleted after processing',
   },
   {
     emoji: '🌍',
@@ -107,10 +107,10 @@ const useCases = [
     emoji: '🎓',
     title: 'Students & Academic',
     desc: 'Complete toolkit for academic success. Research, write, format, and present like a professional scholar.',
-    users: '50K+ students worldwide',
+    users: 'Great for students worldwide',
     tools: [
       { name: 'PDF to Word Converter', slug: 'pdf-to-word-converter', label: 'Convert research papers instantly' },
-      { name: 'AI Text Summarizer', slug: 'text-summarizer-pro', label: 'Condense long articles quickly' },
+      { name: 'AI Text Summarizer', slug: 'ai-summarizer', label: 'Condense long articles quickly' },
       { name: 'Grammar Checker', slug: 'grammar-checker', label: 'Perfect your assignments' },
       { name: 'Word Counter', slug: 'word-counter', label: 'Track your writing progress' },
     ],
@@ -119,7 +119,7 @@ const useCases = [
     emoji: '✍️',
     title: 'Content Creators',
     desc: 'Scale your content production with professional-grade tools. From ideation to publishing, we have you covered.',
-    users: '25K+ creators monthly',
+    users: 'Great for content creators',
     tools: [
       { name: 'Background Remover', slug: 'background-remover', label: 'Create stunning visuals' },
       { name: 'AI Blog Generator', slug: 'article-generate', label: 'Never run out of ideas' },
@@ -131,7 +131,7 @@ const useCases = [
     emoji: '👨‍💻',
     title: 'Developers & IT',
     desc: 'Essential utilities that every developer needs. From code formatting to security testing, streamline your workflow.',
-    users: '30K+ developers trusted',
+    users: 'Great for developers & IT teams',
     tools: [
       { name: 'JSON Formatter', slug: 'json-formatter', label: 'Clean up API responses' },
       { name: 'Base64 Encoder', slug: 'base64-encoder-decoder', label: 'Encode/decode data securely' },

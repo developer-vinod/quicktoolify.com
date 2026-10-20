@@ -1,33 +1,29 @@
 /**
  * GET /api/cron/index-all
  *
- * Vercel Cron job — runs daily to submit ALL site URLs to search engines.
- * Auth: Vercel sends CRON_SECRET automatically as Authorization header in production.
- *       Also accepts ?secret=CRON_SECRET query param for manual triggers.
+ * Submits ALL site URLs to search engines.
+ * Auth: Authorization: Bearer header ONLY (query secrets are not accepted).
+ *       Manual: curl -H "Authorization: Bearer $CRON_SECRET" /api/cron/index-all
  *
  * Submits to:
  *   - IndexNow → Bing + Yandex + Seznam (batch, instant)
  *   - Google Indexing API → up to 200 URLs/day (prioritises new/unindexed)
  *
- * Schedule: daily at 06:00 UTC (see vercel.json)
+ * Schedule: NOT directly scheduled in vercel.json. The master cron
+ * (/api/cron/master, daily at 03:00 UTC) can call this route via its
+ * Monday 07:00 UTC branch, but that branch is UNREACHABLE under the
+ * current daily 03:00 schedule. Trigger manually, or add a vercel.json
+ * cron entry if daily site-wide indexing is needed.
  */
 
 import { NextRequest, NextResponse } from 'next/server'
 import { submitUrlsToAllEngines, getAllSiteUrls } from '@/lib/auto-indexer'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  // Vercel Cron sends Authorization: Bearer <CRON_SECRET> automatically
-  const authHeader = req.headers.get('authorization')
-  if (authHeader === `Bearer ${secret}`) return true
-  // Manual trigger via query param
-  if (req.nextUrl.searchParams.get('secret') === secret) return true
-  return false
-}
+
 
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {

@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import RandomEmailGeneratorClient from '@/components/RandomEmailGeneratorClient'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Email Generator', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '6800', bestRating: '5', worstRating: '1' } },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Email Generator', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'What is a random email generator used for?', acceptedAnswer: { '@type': 'Answer', text: 'Software testing, form validation, QA testing, UI testing, creating dummy test data and development without using real email addresses.' } },
     { '@type': 'Question', name: 'Are these emails functional?', acceptedAnswer: { '@type': 'Answer', text: 'No — these are randomly generated email addresses for testing purposes only. They are not real mailboxes and cannot receive emails.' } },
@@ -46,7 +46,7 @@ export default function RandomEmailGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="random-tools">
-        <ToolHeader title="Random Email Generator" subtitle="Generate Fake Emails for Testing — Free Online" description="Generate random fake email addresses for software testing, form validation and QA. Bulk generate up to 50 emails. Copy all at once. No signup, 100% free." rating={4.7} reviews="6.8K+ Reviews" category="Random Tools" categorySlug="random-tools" slug="random-email-generator" iconBg="#fce7f3" iconColor="#db2777" />
+        <ToolHeader title="Random Email Generator" subtitle="Generate Fake Emails for Testing — Free Online" description="Generate random fake email addresses for software testing, form validation and QA. Bulk generate up to 50 emails. Copy all at once. No signup, 100% free." category="Random Tools" categorySlug="random-tools" slug="random-email-generator" iconBg="#fce7f3" iconColor="#db2777" />
         <SimpleAdSlots position="top" />
         <RandomEmailGeneratorClient />
 

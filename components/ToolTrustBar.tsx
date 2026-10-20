@@ -65,7 +65,7 @@ export default function ToolTrustBar() {
       ),
       bg: '#cffafe',
       label: 'Used Worldwide',
-      sub: '1M+ users globally',
+      sub: 'Used globally',
     },
     {
       icon: (

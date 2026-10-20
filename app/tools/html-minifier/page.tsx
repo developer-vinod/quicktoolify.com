@@ -1,4 +1,4 @@
-import ToolLayout from '@/components/ToolLayout';
+﻿import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import HtmlMinifierClient from './html-minifierClient';
 import HowItWorks from '@/components/HowItWorks';
@@ -27,13 +27,6 @@ const _appSchema_html_minifier = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -86,7 +79,6 @@ export default function HtmlMinifierPage() {
           title="HTML Minifier"
           subtitle="Minify HTML Code Free — Reduce File Size Instantly"
           description="Remove whitespace, comments and redundant characters from HTML. Reduce file size up to 30% for faster page loads and better Core Web Vitals. No signup, 100% free."
-          rating={4.8} reviews="10.2K+ Reviews"
           category="Developer Tools" categorySlug="developer-tools" slug="html-minifier"
           iconBg="#dbeafe" iconColor="#2563eb"
         />

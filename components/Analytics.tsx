@@ -1,7 +1,7 @@
 'use client';
 
 import Script from 'next/script';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { onCLS, onFID, onFCP, onLCP, onTTFB } from 'web-vitals';
 
@@ -10,12 +10,47 @@ const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || 'G-YOUR_GA4_ID';
 
 /**
  * Client-side analytics component:
- * - GA4 + GTM via Google Tag Manager
+ * - GA4 via gtag (fires page_view on every client-side navigation)
  * - Web Vitals monitoring (CLS, FID, FCP, LCP, TTFB)
- * - Custom traffic tracking to Supabase
+ * - Custom traffic tracking to Supabase (bot-filtered)
  */
 export default function Analytics() {
   const pathname = usePathname();
+
+  // ── GA4 page_view on client-side navigation ───────────────────────────────
+  // gtag('config') in the inline Script below fires only on hard load.
+  // Next.js App Router uses client-side navigation — subsequent route
+  // changes do NOT reload the page and do NOT re-fire the config call.
+  // We send an explicit page_view event here on every pathname change
+  // to ensure GA4 receives one event per navigation.
+  //
+  // The first mount is skipped because gtag('config') in the inline
+  // script already sends a page_view for the initial route. Without
+  // skipping it, the initial load would be double-counted.
+  //
+  // IMPORTANT: GA4 Enhanced Measurement "Page views" may also send
+  // page_view events via the gtag SDK. Check GA4 > Admin > Data Streams
+  // > Enhanced Measurement to see if "Page changes based on browser
+  // history events" is enabled. If it is, you may get duplicate events.
+  // Disable that toggle and rely on this manual tracking instead.
+  const firstRender = useRef(true)
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    if (
+      typeof window !== 'undefined' &&
+      window.gtag &&
+      GA4_ID &&
+      GA4_ID !== 'G-YOUR_GA4_ID'
+    ) {
+      window.gtag('event', 'page_view', {
+        page_path: pathname,
+        page_location: window.location.href,
+      })
+    }
+  }, [pathname])
 
   // Track traffic to Supabase on page load
   useEffect(() => {

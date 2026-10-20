@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ResumeBuilderClient from './ResumeBuilderClient';
 import ToolHeader from '@/components/ToolHeader';
 import ToolLayout from '@/components/ToolLayout';
@@ -74,13 +74,6 @@ const appSchema = {
     priceCurrency: 'USD',
     availability: 'https://schema.org/InStock',
   },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '5240',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 };
 
@@ -146,8 +139,6 @@ export default function ResumeBuilderPage() {
           title="Resume Builder & CV Maker — Free Online"
           subtitle="Create Professional Resumes & CVs in Minutes — US, UK, CA, AU Templates"
           description="Build a professional resume or CV with our free online builder. ATS-friendly templates, PDF download, no signup, no watermark — 100% free forever."
-          rating={4.9}
-          reviews="5.2K+ Reviews"
         />
         <SimpleAdSlots position="top" />
 

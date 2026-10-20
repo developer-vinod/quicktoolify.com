@@ -105,13 +105,6 @@ const _appSchema_ai_essay_writer = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -151,13 +144,6 @@ export default function AiEssayWriterPage() {
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock'
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      ratingCount: '15000',
-      bestRating: '5',
-      worstRating: '1'
     }
   };
 
@@ -195,8 +181,6 @@ export default function AiEssayWriterPage() {
           title="AI Essay Writer"
           subtitle="Free Essay Generator"
           description="Generate high-quality essays for free with our AI essay writer. Perfect for students to learn and get inspiration."
-          rating={4.8}
-          reviews="15,000+"
         />
         <SimpleAdSlots position="top" />
 

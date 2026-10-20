@@ -1,36 +1,47 @@
 # Vercel Environment Variables Setup
-# Go to: https://vercel.com/dashboard → Your Project → Settings → Environment Variables
-# Add ALL of these. Select: Production + Preview + Development for each.
 
-## ── REQUIRED (already have these) ──────────────────────────────────────────
+> ⚠️ **ROTATE ALL SECRETS LISTED BELOW — THEY WERE PREVIOUSLY COMMITTED TO SOURCE.**
+>
+> Previous revisions of this file contained real production secret values.
+> Treat every secret in this list as **compromised** and rotate it in Vercel:
+>
+> 1. `CRON_SECRET` — used to authenticate all cron/admin API routes via
+>    `Authorization: Bearer <CRON_SECRET>`. Rotate, then update any local
+>    `.env.local` and any external callers (e.g. Vercel Cron schedules).
+> 2. `SUPABASE_SERVICE_ROLE_KEY` — server-side Supabase key that **bypasses
+>    Row-Level Security**. Rotate in the Supabase dashboard → Project
+>    Settings → API → Service Role Key, then update in Vercel.
+> 3. `ADMIN_ACCESS_CODE` — admin panel access code. Rotate and update in
+>    Vercel.
+> 4. `INDEXNOW_KEY` — by design this is public (verified by a key file at
+>    the site root in `public/`), so it does not need rotation unless you
+>    also change the key file.
+>
+> `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are
+> public-by-design values and do not require rotation.
+>
+> Go to: https://vercel.com/dashboard → Your Project → Settings →
+> Environment Variables. Add ALL of these. Select:
+> Production + Preview + Development for each.
 
-NEXT_PUBLIC_SUPABASE_URL=https://jlfrejkhoqduedzzngma.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpsZnJlamtob3FkdWVkenpuZ21hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU4MTk4NTEsImV4cCI6MjA5MTM5NTg1MX0.tImntq0yFhihqWJG03eU2FjsCFpTbF1dB72IwzsLWx4
+## ── REQUIRED ──────────────────────────────────────────────────────────────
 
-# NEW — Supabase service role key (for server-side DB writes)
-SUPABASE_SERVICE_ROLE_KEY=vcp_3Je8W6aJzOb53AdqTZlcYi6VqQnfceoEWXsFxYeMfnk4cPmP5N0Vw9OV
+NEXT_PUBLIC_SUPABASE_URL=<your-supabase-project-url>
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-supabase-anon-key>
 
-# Cron secret (authenticates all cron jobs)
-CRON_SECRET=quicktoolify2024autoindex
+# Supabase service role key (for server-side DB writes — keep SECRET)
+SUPABASE_SERVICE_ROLE_KEY=<rotate-me-in-supabase-dashboard>
+
+# Cron secret (authenticates all cron jobs — sent as Authorization: Bearer)
+CRON_SECRET=<generate-a-new-high-entropy-secret>
 
 # IndexNow key (key file already in public/)
-INDEXNOW_KEY=d2834c24d85ea03c343c96ee20346c0e
+INDEXNOW_KEY=<your-indexnow-key>
 
 # Admin panel access code
-ADMIN_ACCESS_CODE=quicktoolify2024secure
+ADMIN_ACCESS_CODE=<rotate-me>
 
 ## ── SITE URL ────────────────────────────────────────────────────────────────
 
 NEXT_PUBLIC_SITE_URL=https://www.quicktoolify.com
 
-## ── AD QUALITY FILTER ───────────────────────────────────────────────────────
-# Keep false until you have 10k+ daily users and ads running
-BLOCK_TIER3_ADS=false
-
-## ── AI KEYS (add these too for blog generation) ─────────────────────────────
-GROQ_API_KEY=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
-GOOGLE_GEMINI_API_KEY=AQ.Ab8RN6LOfDfuEWabvPIUbsfCTZA8HWpEpZqklHi5MeD8XMKoCw
-
-## ── AFTER ADDING ALL VARS → Redeploy once ───────────────────────────────────
-# Vercel Dashboard → Deployments → ... → Redeploy
-# Or push any small commit to trigger auto-deploy

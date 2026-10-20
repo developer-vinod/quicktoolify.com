@@ -1,4 +1,4 @@
-/**
+﻿/**
  * QUICKTOOLIFY — MASTER DATA FILE
  * Used by auto-blog-ganrate-quicktoolify for:
  * - 211 tool references in AI blog generation
@@ -137,7 +137,7 @@ export const ALL_TOOLS = {
     { name: 'PDF to Text', slug: 'pdf-to-text-converter', keyword: 'extract text from pdf' },
     { name: 'PDF to Word', slug: 'pdf-to-word-converter', keyword: 'convert pdf to docx' },
     { name: 'Word to PDF', slug: 'word-to-pdf-converter', keyword: 'convert docx to pdf' },
-    { name: 'PDF to Excel', slug: 'pdf-to-excel-converter', keyword: 'convert pdf to excel' },
+    { name: 'PDF to Excel', slug: 'pdf-to-excel', keyword: 'convert pdf to excel' },
     { name: 'PDF to PowerPoint', slug: 'pdf-to-ppt-converter', keyword: 'convert pdf to ppt' },
     { name: 'PDF to PNG', slug: 'pdf-to-png-converter', keyword: 'convert pdf to png' },
     { name: 'Unlock PDF', slug: 'pdf-unlocker', keyword: 'remove pdf password' },

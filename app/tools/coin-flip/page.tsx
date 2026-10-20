@@ -29,11 +29,6 @@ const appSchema = {
   description: 'Free online coin flipper to make quick random decisions. 50/50 heads or tails.',
   url: 'https://www.quicktoolify.com/tools/coin-flip',
   applicationCategory: 'Game',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    ratingCount: '7821',
-  },
 }
 
 const howItWorksSteps = [
@@ -133,8 +128,6 @@ export default function Page() {
         title="Coin Flip"
         subtitle="Flip a coin online for instant random decisions"
         description="Make quick decisions with a free online coin flipper. Heads or tails? Track flip statistics instantly."
-        rating={4.9}
-        reviews="7821"
         category="Random Tools"
         categorySlug="random-tools"
         slug="coin-flip"

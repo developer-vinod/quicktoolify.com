@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free favicon generator. Create ICO and PNG favicons in all sizes (16x16, 32x32, 48x48, 64x64, 128x128, 192x192, 512x512) from any image.',
   applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7420', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -85,7 +84,6 @@ export default function FaviconGeneratorPage() {
           title="Favicon Generator"
           subtitle="Create Favicon from Image Free — All Sizes, ICO & PNG, No Signup."
           description="Generate favicons in all sizes from any image. ICO, PNG, Apple touch icon & PWA icons. Free download, no watermark."
-          rating={4.8} reviews="7.4K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="favicon-generator"
           iconBg="#dbeafe" iconColor="#3b82f6"
         />
@@ -96,7 +94,7 @@ export default function FaviconGeneratorPage() {
           actionLabel="Generate Favicon" accentColor="#3b82f6" maxMB={5}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">7K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">8 Sizes</span><span className="j2p-stat-lbl">All Favicon Sizes</span></div>
           <div className="j2p-stat-div" />

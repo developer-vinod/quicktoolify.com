@@ -29,11 +29,6 @@ const appSchema = {
   description: 'Free online tool to check color contrast ratios and ensure WCAG accessibility compliance.',
   url: 'https://www.quicktoolify.com/tools/contrast-checker',
   applicationCategory: 'DesignApplication',
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '5280',
-  },
 }
 
 const howItWorksSteps = [
@@ -133,8 +128,6 @@ export default function Page() {
         title="Color Contrast Checker"
         subtitle="Verify WCAG AA and AAA accessibility compliance instantly"
         description="Check color contrast ratios to ensure your website meets WCAG accessibility standards for inclusive design."
-        rating={4.8}
-        reviews="5280"
         category="Color Tools"
         categorySlug="color-tools"
         slug="contrast-checker"

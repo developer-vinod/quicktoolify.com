@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import AgeCalculatorClient from '@/components/AgeCalculatorClient'
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Age Calculator', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '15200', bestRating: '5', worstRating: '1' }, description: 'Free online age calculator. Calculate exact age in years, months, days, hours and seconds from date of birth. Find days until next birthday.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Age Calculator', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online age calculator. Calculate exact age in years, months, days, hours and seconds from date of birth. Find days until next birthday.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I calculate my exact age?', acceptedAnswer: { '@type': 'Answer', text: 'Enter your date of birth and click Calculate. The calculator shows your exact age in years, months, days, hours, minutes and seconds instantly.' } },
     { '@type': 'Question', name: 'How old am I if I was born in [year]?', acceptedAnswer: { '@type': 'Answer', text: 'Enter your birth year in the age calculator. It automatically computes your current age based on today\'s date, accounting for leap years and month differences.' } },
@@ -57,7 +57,6 @@ export default function AgeCalculatorPage() {
           title="Age Calculator"
           subtitle="Calculate Exact Age Online — Years, Months, Days, Hours"
           description="Find your exact age from date of birth in seconds. Calculates years, months, days, hours and next birthday countdown. No signup, 100% free."
-          rating={4.9} reviews="15.2K+ Reviews"
           category="Calculator Tools" categorySlug="calculator-tools" slug="age-calculator"
           iconBg="#fee2e2" iconColor="#ef4444"
         />

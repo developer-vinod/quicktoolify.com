@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
-const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Excel Text Extractor', url: TOOL, applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '5600', bestRating: '5', worstRating: '1' }, description: 'Free online Excel text extractor. Extract all text from XLSX and CSV files. Get plain text output instantly.' }
+const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Excel Text Extractor', url: TOOL, applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online Excel text extractor. Extract all text from XLSX and CSV files. Get plain text output instantly.' }
 
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -60,7 +60,6 @@ export default function ExcelTextExtractorPage() {
           title="Excel Text Extractor"
           subtitle="Extract Text from Excel & CSV Files Free Online"
           description="Extract all text content from XLSX and CSV files instantly. Get clean plain text output from spreadsheet data. Browser-based â€” no server upload, 100% private. No signup, free."
-          rating={4.7} reviews="5.6K+ Reviews"
           category="File Tools" categorySlug="file-tools" slug="excel-text-extractor"
           iconBg="#ede9fe" iconColor="#7c3aed"
         />

@@ -27,13 +27,6 @@ const _appSchema_text_diff_checker = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -86,7 +79,6 @@ export default function TextDiffCheckerPage() {
           title="Text Diff Checker"
           subtitle="Free Online Tool — Instant Results"
           description="Use Text Diff Checker free online. No signup, no watermark, 100% free forever. Works on all devices."
-          rating={4.8} reviews="8K+ Reviews"
           category="Text Tools" categorySlug="text-tools" slug="text-diff-checker"
           iconBg="#ffedd5" iconColor="#ea580c"
         />

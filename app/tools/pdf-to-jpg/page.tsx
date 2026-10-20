@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -35,7 +35,6 @@ const appSchema = {
   description: 'Free online PDF to JPG converter. Extract PDF pages as high-quality JPG images. Browser-based, no upload, no signup.',
   applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '22150', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -87,7 +86,6 @@ export default function PdfToJpgPage() {
           title="PDF to JPG Converter"
           subtitle="Convert PDF to JPG Images Free Online   –   High Quality, Instant."
           description="Extract PDF pages as high-quality JPG images. No signup, no watermark. 100% free PDF to JPG converter."
-          rating={4.9} reviews="22.1K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-to-jpg"
           iconBg="#ede9fe" iconColor="#8b5cf6"
         />
@@ -98,7 +96,7 @@ export default function PdfToJpgPage() {
           actionLabel="Convert to JPG" accentColor="#8b5cf6" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">22K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">2x Scale</span><span className="j2p-stat-lbl">High Resolution</span></div>
           <div className="j2p-stat-div" />

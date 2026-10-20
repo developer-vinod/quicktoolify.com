@@ -1,9 +1,11 @@
-/**
+﻿/**
  * GET /api/admin/test-telegraph
  * Tests Telegra.ph publishing with a sample blog post.
  *
- * Usage:
- *   http://localhost:3001/api/admin/test-telegraph?secret=YOUR_CRON_SECRET
+ * Usage (Bearer header — query secrets are not accepted because
+ * URLs are logged in Vercel access logs and browser history):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" \
+ *        https://www.quicktoolify.com/api/admin/test-telegraph
  *
  * First run: creates a new anonymous account and logs TELEGRAPH_ACCESS_TOKEN.
  * Save that token to your .env.local to reuse the same Telegraph account.
@@ -12,17 +14,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { publishToTelegraph } from '@/lib/blog-publisher'
 import type { BlogPost } from '@/lib/blog-supabase'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export async function GET(req: NextRequest) {
-  const secret = process.env.CRON_SECRET
-  const querySecret = req.nextUrl.searchParams.get('secret')
-  const authHeader = req.headers.get('authorization')
-
-  const isAuthorized =
-    (secret && authHeader === `Bearer ${secret}`) ||
-    (secret && querySecret === secret)
-
-  if (!isAuthorized) {
+  if (!isAuthorized(req)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

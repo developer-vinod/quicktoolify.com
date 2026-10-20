@@ -35,7 +35,7 @@ const faqs = [
 ];
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'What is My IP Address', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL, description: 'Find your public IP address with city, country, ISP, timezone instantly.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '21540', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'What is My IP Address', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL, description: 'Find your public IP address with city, country, ISP, timezone instantly.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Web Tools', item: `${SITE}/category/web-tools` }, { '@type': 'ListItem', position: 3, name: 'What is My IP', item: TOOL }] },
 ];
@@ -60,7 +60,7 @@ export default function WhatIsMyIpPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="web-tools">
-        <ToolHeader slug="what-is-my-ip" title="What is My IP Address?" subtitle="Find Your Public IP Address, Location, ISP & Timezone Instantly" description="Instantly detect your public IP address with city, country, ISP/organization, timezone and GPS coordinates. Free, no signup needed." rating={4.9} reviews="21.5K+ Reviews" category="Web Tools" categorySlug="web-tools" iconBg="#dbeafe" iconColor="#3b82f6" />
+        <ToolHeader slug="what-is-my-ip" title="What is My IP Address?" subtitle="Find Your Public IP Address, Location, ISP & Timezone Instantly" description="Instantly detect your public IP address with city, country, ISP/organization, timezone and GPS coordinates. Free, no signup needed." category="Web Tools" categorySlug="web-tools" iconBg="#dbeafe" iconColor="#3b82f6" />
         <SimpleAdSlots position="top" />
         <WhatIsMyIpClient />
 

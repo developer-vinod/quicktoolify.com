@@ -11,7 +11,10 @@
  * 6. Updates indexed_at in Supabase for blog posts
  *
  * Cron: runs daily at 6 AM UTC
- * Manual: GET /api/admin/seo-agent?secret=quicktoolify2024autoindex
+ * Manual (Bearer header — query secrets are not accepted because
+ * URLs are logged in Vercel access logs and browser history):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" \
+ *        https://www.quicktoolify.com/api/admin/seo-agent
  *
  * Query params:
  *   ?mode=full     — submit all URLs (default: only new/changed)
@@ -23,17 +26,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { submitToIndexNow, submitToGoogle } from '@/lib/auto-indexer'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 const SITE = 'https://www.quicktoolify.com'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return (
-    req.headers.get('authorization') === `Bearer ${secret}` ||
-    req.nextUrl.searchParams.get('secret') === secret
-  )
-}
+
 
 // ── Fetch all sitemap URLs ────────────────────────────────────────────────────
 async function getSitemapUrls(): Promise<string[]> {

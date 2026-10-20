@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import WorldClockClient from '@/components/WorldClockClient'
@@ -28,7 +28,6 @@ const appSchema = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'World Clock', url: TOOL,
   applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '8900', bestRating: '5', worstRating: '1' },
   description: 'Free online world clock. Check current time in 200+ cities worldwide. Real-time updates every second. No signup required.',
 }
 const faqSchema = {
@@ -76,7 +75,6 @@ export default function WorldClockPage() {
           title="World Clock"
           subtitle="Current Time in Any City Worldwide — Free Online"
           description="Check real-time current time in New York, London, Tokyo, Dubai, Sydney, Mumbai and 200+ cities. Accurate to the second. Perfect for remote teams and international scheduling."
-          rating={4.8} reviews="8.9K+ Reviews"
           category="Date & Time Tools" categorySlug="date-time-tools" slug="world-clock"
           iconBg="#fee2e2" iconColor="#ef4444"
         />

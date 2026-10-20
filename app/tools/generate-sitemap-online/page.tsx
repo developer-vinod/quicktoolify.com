@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import HowItWorks from '@/components/HowItWorks'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online XML sitemap generator. Create a complete sitemap.xml for any domain to improve SEO and search engine indexing.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '9240', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -86,14 +85,13 @@ export default function GenerateSitemapOnlinePage() {
           title="XML Sitemap Generator"
           subtitle="Generate XML Sitemap Online Free — Create sitemap.xml in Seconds"
           description="Generate a complete XML sitemap for any website. Add your domain, get a ready-to-upload sitemap.xml. No signup, no watermark, 100% free."
-          rating={4.9} reviews="9.2K+ Reviews"
           category="SEO Tools" categorySlug="seo-tools" slug="generate-sitemap-online"
           iconBg="#fce7f3" iconColor="#ec4899"
         />
         <SimpleAdSlots position="top" />
         <GenerateSitemapClient />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">9K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">All Sites</span><span className="j2p-stat-lbl">Supported</span></div>
           <div className="j2p-stat-div" />

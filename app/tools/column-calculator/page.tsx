@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Column Calculator', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '5100', bestRating: '5', worstRating: '1' }, description: 'Free column calculator. Paste any list of numbers to calculate sum, average, minimum, maximum, and count instantly. Perfect for spreadsheet data analysis.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Column Calculator', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free column calculator. Paste any list of numbers to calculate sum, average, minimum, maximum, and count instantly. Perfect for spreadsheet data analysis.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I calculate the sum of a column online?', acceptedAnswer: { '@type': 'Answer', text: 'Copy your column of numbers from Excel or any spreadsheet, paste them into the calculator (one number per line), and instantly see the sum along with average, min, max, and count.' } },
     { '@type': 'Question', name: 'Does the column calculator handle negative numbers?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, negative numbers are fully supported. All calculations — sum, average, min, max — work correctly with both positive and negative values.' } },
@@ -56,7 +56,6 @@ export default function ColumnCalculatorPage() {
           title="Column Calculator"
           subtitle="Sum Column Online Free — Instant Spreadsheet Statistics"
           description="Paste any column of numbers and instantly get sum, average, min, max and count. Works with Excel and Google Sheets data. Free, no signup."
-          rating={4.7} reviews="5.1K+ Reviews"
           category="Calculator Tools" categorySlug="calculator-tools" slug="column-calculator"
           iconBg="#fee2e2" iconColor="#ef4444"
         />

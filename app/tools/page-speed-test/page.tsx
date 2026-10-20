@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Test website speed and Core Web Vitals metrics for free.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '5200', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function PageSpeedTestPage() {
           title="Website Speed Test"
           subtitle="Test Page Speed and Core Web Vitals   â€“   Free"
           description="Analyze website loading speed, Core Web Vitals, and performance metrics instantly. Free speed test tool."
-          rating={4.7}
-          reviews="5.2K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <PageSpeedTestClient />

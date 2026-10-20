@@ -68,7 +68,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Trim and cut audio files online free.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '1950', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -92,7 +91,7 @@ const relatedTools = [
   { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Cut MP3 segments.', icon: 'âœ‚ï¸', iconBg: '#dbeafe', iconColor: '#3b82f6' },
   { name: 'Noise Remover', slug: 'noise-remover', description: 'Remove background noise.', icon: 'ðŸ”‡', iconBg: '#fecaca', iconColor: '#dc2626' },
   { name: 'Audio to Text', slug: 'audio-to-text-converter', description: 'Convert speech to text.', icon: 'ðŸ“', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from videos.', icon: 'ðŸ“¥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Video to MP3', slug: 'video-to-mp3', description: 'Extract audio from videos.', icon: 'ðŸ“¥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -126,8 +125,6 @@ export default function AudioTrimmerPage() {
           title="Audio Trimmer"
           subtitle="Trim and Cut Audio Files   â€“   Free Online"
           description="Trim audio files and remove unwanted start and end sections. Fast, free, no signup. MP3, WAV, AAC supported."
-          rating={4.6}
-          reviews="1.9K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <AudioTrimmerClient />

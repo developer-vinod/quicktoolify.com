@@ -1,19 +1,18 @@
 /**
- * GET  /api/admin/gsc-removals?secret=... — list all removal requests
- * POST /api/admin/gsc-removals?secret=...&action=cancel&id=REQUEST_ID — cancel a removal
+ * GET  /api/admin/gsc-removals — list all removal requests
+ * POST /api/admin/gsc-removals?action=cancel&id=REQUEST_ID — cancel a removal
+ *
+ * Auth: Authorization: Bearer header ONLY (query secrets are not accepted).
  *
  * Used to cancel the "temporarily removed" quicktoolify.com/ request
  * which is blocking pages from appearing in Google Search.
  */
 import { NextRequest, NextResponse } from 'next/server'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return req.headers.get('authorization') === `Bearer ${secret}` || req.nextUrl.searchParams.get('secret') === secret
-}
+
 
 async function getToken(scope: string): Promise<string> {
   let clientEmail: string | undefined

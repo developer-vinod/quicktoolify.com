@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Name Finder', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '6500', bestRating: '5', worstRating: '1' }, description: 'Free color name finder. Identify any color by HEX code or search by name. Database of 1000+ named colors with nearest match algorithm.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Name Finder', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free color name finder. Identify any color by HEX code or search by name. Database of 1000+ named colors with nearest match algorithm.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I find the name of a color from its HEX code?', acceptedAnswer: { '@type': 'Answer', text: 'Enter the HEX code in the color finder. It searches through 1000+ named colors and returns the closest matching name with the exact HEX code for that named color.' } },
     { '@type': 'Question', name: 'How many color names are in the database?', acceptedAnswer: { '@type': 'Answer', text: 'The database contains 1000+ named colors including CSS standard names, web colors, design system colors, and common color names like "Sky Blue", "Coral", "Lavender" and more.' } },
@@ -56,7 +56,6 @@ export default function ColorNameFinderPage() {
           title="Color Name Finder"
           subtitle="Find Color Names by HEX Code Free Online"
           description="Find the name of any color from its HEX code. 1000+ named colors in database. Search by name or enter HEX to get the nearest color name instantly. Free, no signup."
-          rating={4.7} reviews="6.5K+ Reviews"
           category="Color Tools" categorySlug="color-tools" slug="color-name-finder"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />

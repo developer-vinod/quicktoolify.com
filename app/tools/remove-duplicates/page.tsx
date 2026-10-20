@@ -41,7 +41,7 @@ const faqs = [
 ];
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Remove Duplicate Lines', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Remove duplicate lines from text instantly. Free online tool.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '6240', bestRating: '5' } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Remove Duplicate Lines', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', url: TOOL_URL, description: 'Remove duplicate lines from text instantly. Free online tool.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Text Tools', item: `${SITE}/category/text-tools` }, { '@type': 'ListItem', position: 3, name: 'Remove Duplicate Lines', item: TOOL_URL }] },
 ];
@@ -75,7 +75,7 @@ export default function RemoveDuplicatesPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="text-tools">
-        <ToolHeader slug="remove-duplicates" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Remove Duplicate Lines" subtitle="Remove Duplicate Lines from Text Instantly   â€“   Free Online" description="Paste any text and instantly remove all duplicate lines. Options for case sensitivity, trim whitespace, sort output, and remove empty lines. Free, no signup." rating={4.8} reviews="6.2K+ Reviews" />
+        <ToolHeader slug="remove-duplicates" category="Text Tools" categorySlug="text-tools" iconBg="#d1fae5" iconColor="#10b981" title="Remove Duplicate Lines" subtitle="Remove Duplicate Lines from Text Instantly   â€“   Free Online" description="Paste any text and instantly remove all duplicate lines. Options for case sensitivity, trim whitespace, sort output, and remove empty lines. Free, no signup." />
         <SimpleAdSlots position="top" />
         <RemoveDuplicatesClient />
 

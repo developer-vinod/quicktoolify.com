@@ -9,10 +9,10 @@
  *   - Reasons for non-indexing (crawled not indexed, redirect, etc.)
  *   - Last crawl date per URL
  *
- * Usage:
- *   GET /api/admin/gsc-index-status?secret=<CRON_SECRET>
- *   GET /api/admin/gsc-index-status?secret=<CRON_SECRET>&limit=50
- *   GET /api/admin/gsc-index-status?secret=<CRON_SECRET>&type=not-indexed
+ * Usage (Bearer header — query secrets are not accepted):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" /api/admin/gsc-index-status
+ *   append ?limit=50 to cap results
+ *   append ?type=not-indexed to filter
  *
  * Requires: GOOGLE_INDEXING_SERVICE_ACCOUNT_KEY (same service account as indexing)
  *   The service account must be added as Owner in GSC Settings → Users & Permissions.
@@ -20,17 +20,10 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 const SITE = 'https://www.quicktoolify.com'
 const SITE_URL = 'sc-domain:quicktoolify.com'
-
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  if (req.headers.get('authorization') === `Bearer ${secret}`) return true
-  if (req.nextUrl.searchParams.get('secret') === secret) return true
-  return false
-}
 
 async function getGSCToken(): Promise<string> {
   let clientEmail: string | undefined

@@ -1,4 +1,4 @@
-import { Metadata } from 'next';
+﻿import { Metadata } from 'next';
 import ToolLayout from '@/components/ToolLayout';
 import ToolHeader from '@/components/ToolHeader';
 import ParaphraseClient from './ParaphraseClient';
@@ -28,13 +28,6 @@ const _appSchema_paraphrase_tool = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '22',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -82,7 +75,7 @@ export default function ParaphrasePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_howToSchema_paraphrase_tool) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(_breadcrumbSchema_paraphrase_tool) }} />
     <ToolLayout activeCategorySlug='text-tools'>
-      <ToolHeader title='AI Paraphrase Tool' subtitle='Rewrite & Rephrase Text Instantly' description='Rewrite text while maintaining meaning. 100% free.' rating={4.6} reviews='2.2K+ Reviews' category='Text Tools' categorySlug='text-tools' slug='paraphrase-tool' iconBg='#fce7f3' iconColor='#ec4899' />
+      <ToolHeader title='AI Paraphrase Tool' subtitle='Rewrite & Rephrase Text Instantly' description='Rewrite text while maintaining meaning. 100% free.' category='Text Tools' categorySlug='text-tools' slug='paraphrase-tool' iconBg='#fce7f3' iconColor='#ec4899' />
       <SimpleAdSlots position='top' />
       <ParaphraseClient />
       <div className='j2p-stats-bar'>

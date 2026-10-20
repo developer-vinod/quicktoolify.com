@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Add text or image watermarks to video files online free.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '3600', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function AddWatermarkVideoPage() {
           title="Add Watermark to Video"
           subtitle="Add Text or Image Watermark to Videos   â€“   Free"
           description="Add a watermark to your video files online. Batch watermark multiple videos with text or logo overlays in seconds."
-          rating={4.7}
-          reviews="3.6K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <AddWatermarkVideoClient />

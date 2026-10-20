@@ -101,8 +101,6 @@ export default function MetaTagAnalyzerPage() {
           title="Meta Tag Analyzer"
           subtitle="Audit Page Titles, Descriptions & SEO Tags Instantly"
           description="Check meta title length, meta description length, keyword tags and SEO quality with a fast, free analyzer."
-          rating={4.8}
-          reviews="1.8K+ Reviews"
           category="SEO Tools"
           categorySlug="seo-tools"
           slug="meta-tag-analyzer"

@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Compress files to ZIP format online free. Reduce file size instantly.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.6', reviewCount: '2200', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function FileCompressorPage() {
           title="File Compressor"
           subtitle="Compress Files to ZIP Format   â€“   Free Online"
           description="Compress files to ZIP format instantly. Reduce file size and upload easier. No signup, works with all file types."
-          rating={4.6}
-          reviews="2.2K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <FileCompressorClient />

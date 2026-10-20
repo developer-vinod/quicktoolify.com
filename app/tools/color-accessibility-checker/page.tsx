@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Accessibility Checker', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '8100', bestRating: '5', worstRating: '1' }, description: 'Free WCAG color accessibility checker. Test color contrast ratios for AA and AAA compliance. Essential for accessible web design.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Accessibility Checker', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free WCAG color accessibility checker. Test color contrast ratios for AA and AAA compliance. Essential for accessible web design.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'What is WCAG color contrast?', acceptedAnswer: { '@type': 'Answer', text: 'WCAG (Web Content Accessibility Guidelines) defines minimum contrast ratios between text and background colors to ensure readability for people with visual impairments. AA requires 4.5:1, AAA requires 7:1.' } },
     { '@type': 'Question', name: 'What is the minimum contrast ratio for accessibility?', acceptedAnswer: { '@type': 'Answer', text: 'WCAG AA requires 4.5:1 for normal text and 3:1 for large text (18pt+ or 14pt+ bold). WCAG AAA requires 7:1 for normal text and 4.5:1 for large text.' } },
@@ -56,7 +56,6 @@ export default function ColorAccessibilityCheckerPage() {
           title="Color Accessibility Checker"
           subtitle="WCAG Color Contrast Tool Free Online"
           description="Check WCAG AA & AAA color contrast compliance instantly. Ensure your text and background color combinations are accessible to everyone. Free, no signup."
-          rating={4.9} reviews="8.1K+ Reviews"
           category="Color Tools" categorySlug="color-tools" slug="color-accessibility-checker"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />

@@ -7,28 +7,25 @@
  *
  * Also marks indexed_at in Supabase if column exists.
  *
- * Usage:
- *   https://www.quicktoolify.com/api/admin/index-blogs?secret=quicktoolify2024autoindex
+ * Usage (Bearer header — query secrets are not accepted because
+ * URLs are logged in Vercel access logs and browser history):
+ *   curl -H "Authorization: Bearer $CRON_SECRET" \
+ *        https://www.quicktoolify.com/api/admin/index-blogs
  *   Add ?force=true to resubmit already-indexed posts
  */
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { submitToIndexNow, submitToGoogle } from '@/lib/auto-indexer'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 const SITE = 'https://www.quicktoolify.com'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  const auth = req.headers.get('authorization')
-  const query = req.nextUrl.searchParams.get('secret')
-  return auth === `Bearer ${secret}` || query === secret
-}
+
 
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {
-    return NextResponse.json({ error: 'Unauthorized — add ?secret=CRON_SECRET' }, { status: 401 })
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
   const startTime = Date.now()

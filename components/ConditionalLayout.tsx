@@ -3,7 +3,6 @@
 import { usePathname } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import StickyLeftAd from '@/components/StickyLeftAd';
 import GlobalAds from '@/components/GlobalAds';
 
 export default function ConditionalLayout({ children }: { children: React.ReactNode }) {
@@ -18,9 +17,7 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
       <Header />
       {children}
       <Footer />
-      {/* Ad #6: Sticky 160x600 — fixed left edge, always visible on scroll */}
-      <StickyLeftAd />
-      {/* Ads #1,2,3,7: Social Bar, Vignette, In-Page Push, Popunder — all pages */}
+      {/* GlobalAds renders nothing — Auto Ads via layout.tsx */}
       <GlobalAds />
     </>
   );

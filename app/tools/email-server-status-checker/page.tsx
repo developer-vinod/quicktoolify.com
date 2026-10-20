@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: 'https://www.quicktoolify.com/tools/email-server-checker',
   },
   alternates: { canonical: 'https://www.quicktoolify.com/tools/email-server-checker' },
+  robots: { index: false, follow: true },
 }
 
 const faqs = [
@@ -43,13 +44,6 @@ const _appSchema_email_server_status_checker = {
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    ratingCount: '2500',
-    bestRating: '5',
-    worstRating: '1',
-  },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: 'https://www.quicktoolify.com' },
 };
 
@@ -99,7 +93,7 @@ export default function EmailServerCheckerPage() {
         description="Verify email server health, check MX records, and diagnose email deliverability issues instantly."
         category="Web Tools"
         categorySlug="web-tools"
-        slug="email-server-status-checker"
+        slug="email-server-checker"
         iconBg="#dbeafe"
         iconColor="#3b82f6"
       />

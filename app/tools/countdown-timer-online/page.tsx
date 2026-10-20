@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     images: [{ url: `https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`, width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image', title: 'Countdown Timer Online Free | QuickToolify', description: 'Free countdown timer with alarm. No signup needed.', images: ['https://www.quicktoolify.com/api/og?title=Countdown%20Timer%20Online&category=Developer%20Tools&color=%236366f1&emoji=%E2%9A%99%EF%B8%8F'] },
-  alternates: { canonical: TOOL },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/countdown-timer' },
+  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const appSchema = {
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online countdown timer with alarm. Set hours, minutes, seconds for workouts, cooking, meetings, and productivity sessions.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '12400', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -85,7 +84,6 @@ export default function CountdownTimerOnlinePage() {
           title="Countdown Timer Online"
           subtitle="Free Online Countdown Timer with Alarm — Set Hours, Minutes, Seconds."
           description="Set a live countdown timer for workouts, cooking, meetings, or pomodoro sessions. Alarm sounds when time is up. No signup required."
-          rating={4.9} reviews="12.4K+ Reviews"
           category="Utility Tools" categorySlug="utility-tools" slug="countdown-timer-online"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />
@@ -96,7 +94,7 @@ export default function CountdownTimerOnlinePage() {
           actionLabel="Start Timer" accentColor="#f59e0b" maxMB={1}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">12.4K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Alarm</span><span className="j2p-stat-lbl">Sound Alert</span></div>
           <div className="j2p-stat-div" />

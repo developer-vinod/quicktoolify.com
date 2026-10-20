@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import HashGeneratorClient from './HashGeneratorClient'
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = [
-  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Hash Generator', description: 'Free online hash generator. Generate MD5, SHA-1, SHA-256 and SHA-512 hashes from any text string.', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '6780', bestRating: '5', worstRating: '1' }, creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE } },
+  { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Hash Generator', description: 'Free online hash generator. Generate MD5, SHA-1, SHA-256 and SHA-512 hashes from any text string.', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE } },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'What is a hash?', acceptedAnswer: { '@type': 'Answer', text: 'A hash is a fixed-length string generated from input data using a mathematical algorithm. The same input always produces the same hash, but even a tiny change produces a completely different hash.' } },
     { '@type': 'Question', name: 'What is MD5 used for?', acceptedAnswer: { '@type': 'Answer', text: 'MD5 is used for checksums, file integrity verification and non-security data fingerprinting. It is not recommended for password hashing or security due to known vulnerabilities.' } },
@@ -58,11 +58,11 @@ export default function HashGeneratorPage() {
       <GlobalAds />
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />)}
       <ToolLayout activeCategorySlug="developer-tools">
-        <ToolHeader title="Hash Generator" subtitle="Generate MD5, SHA-1, SHA-256 & SHA-512 Hashes Online Free" description="Hash any text instantly. All 4 algorithms at once. Real-time results, 100% browser-based, no signup." rating={4.9} reviews="6.8K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="hash-generator" iconBg="#e0e7ff" iconColor="#4f46e5" />
+        <ToolHeader title="Hash Generator" subtitle="Generate MD5, SHA-1, SHA-256 & SHA-512 Hashes Online Free" description="Hash any text instantly. All 4 algorithms at once. Real-time results, 100% browser-based, no signup." category="Developer Tools" categorySlug="developer-tools" slug="hash-generator" iconBg="#e0e7ff" iconColor="#4f46e5" />
         <SimpleAdSlots position="top" />
         <HashGeneratorClient />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">6.8K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">MD5+SHA1+256+512</span><span className="j2p-stat-lbl">All Algorithms</span></div>
           <div className="j2p-stat-div" />

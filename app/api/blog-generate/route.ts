@@ -2,14 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { generateAndSave } from '@/lib/blog-generator'
 import { publishToAll, type PublishResult } from '@/lib/blog-publisher'
 import { indexSingleUrl } from '@/lib/auto-indexer'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 // Secure this endpoint with CRON_SECRET
-function isAuthorized(req: NextRequest): boolean {
-  const auth = req.headers.get('authorization')
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return auth === `Bearer ${secret}`
-}
 
 export async function POST(req: NextRequest) {
   if (!isAuthorized(req)) {

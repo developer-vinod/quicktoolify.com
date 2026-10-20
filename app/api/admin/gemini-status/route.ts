@@ -8,13 +8,9 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
-function isAuthorized(req: NextRequest): boolean {
-  const auth = req.headers.get('authorization')
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return auth === `Bearer ${secret}`
-}
+
 
 function getAllGeminiKeys(): Array<{ label: string; key: string }> {
   const keys: Array<{ label: string; key: string }> = []

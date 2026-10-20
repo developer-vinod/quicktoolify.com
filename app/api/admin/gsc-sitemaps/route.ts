@@ -1,20 +1,19 @@
 /**
- * GET  /api/admin/gsc-sitemaps?secret=... — list all sitemaps
- * POST /api/admin/gsc-sitemaps?secret=...&action=delete&sitemap=URL — delete sitemap
- * POST /api/admin/gsc-sitemaps?secret=...&action=submit&sitemap=URL — submit sitemap
+ * GET  /api/admin/gsc-sitemaps — list all sitemaps
+ * POST /api/admin/gsc-sitemaps?action=delete&sitemap=URL — delete sitemap
+ * POST /api/admin/gsc-sitemaps?action=submit&sitemap=URL — submit sitemap
+ *
+ * Auth: Authorization: Bearer header ONLY (query secrets are not accepted).
  */
 import { NextRequest, NextResponse } from 'next/server'
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 export const dynamic = 'force-dynamic'
 
 const SITE_URL = 'sc-domain:quicktoolify.com'
 const SITE = 'https://www.quicktoolify.com'
 
-function isAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET
-  if (!secret) return false
-  return req.headers.get('authorization') === `Bearer ${secret}` || req.nextUrl.searchParams.get('secret') === secret
-}
+
 
 async function getToken(): Promise<string> {
   let clientEmail: string | undefined

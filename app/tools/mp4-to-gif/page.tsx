@@ -89,8 +89,6 @@ export default function Mp4ToGifPage() {
           title="MP4 to GIF Converter"
           subtitle="Convert Videos to Animated GIF   â€“   Free & Instant"
           description="Turn any video (MP4, WEBM, MOV) into a high-quality animated GIF. Perfect for social media, messaging, and web sharing."
-          rating={4.8}
-          reviews="2.1K+ Reviews"
           category="Video Tools"
           categorySlug="video-tools"
           slug="mp4-to-gif"

@@ -118,8 +118,6 @@ export default function TextSentimentAnalyzerPage() {
           title="Text Sentiment Analyzer"
           subtitle="Detect Emotional Tone & Sentiment"
           description="Analyze text sentiment and emotional tone with AI. Get detailed insights about positive, negative, neutral, or mixed sentiments."
-          rating={4.8}
-          reviews="650+ Reviews"
           category="Text Tools"
           categorySlug="text-tools"
           slug="text-sentiment-analyzer"

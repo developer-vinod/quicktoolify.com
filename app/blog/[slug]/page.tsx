@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -143,9 +143,9 @@ export default async function BlogPostPage({ params }: Props) {
     { name: 'Background Remover', slug: 'image-background-remover' },
     { name: 'PDF to Word', slug: 'pdf-to-word-converter' },
     { name: 'AI Image Generator', slug: 'ai-image-generator' },
-    { name: 'QR Code Generator', slug: 'qr-code-generator' },
+    { name: 'QR Code Generator', slug: 'qr-code-generator-free' },
     { name: 'Grammar Checker', slug: 'grammar-checker' },
-    { name: 'MP3 Cutter', slug: 'mp3-cutter-trimmer-online' },
+    { name: 'MP3 Cutter', slug: 'mp3-cutter' },
     { name: 'JSON Formatter', slug: 'json-formatter' },
   ]
 

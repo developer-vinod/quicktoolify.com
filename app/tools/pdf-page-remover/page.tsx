@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online PDF page remover. Delete specific pages from PDF documents. Browser-based, no upload, no signup.',
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7640', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -84,7 +83,6 @@ export default function PdfPageRemoverPage() {
           title="PDF Page Remover"
           subtitle="Delete Pages from PDF Free Online â€” Select &amp; Remove Instantly."
           description="Remove specific, blank or unwanted pages from PDF. No signup, no watermark. 100% free PDF page remover."
-          rating={4.8} reviews="7.6K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="pdf-page-remover"
           iconBg="#ede9fe" iconColor="#8b5cf6"
         />
@@ -95,7 +93,7 @@ export default function PdfPageRemoverPage() {
           actionLabel="Remove Pages" accentColor="#8b5cf6" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">7.6K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Multi-Page</span><span className="j2p-stat-lbl">Delete at Once</span></div>
           <div className="j2p-stat-div" />

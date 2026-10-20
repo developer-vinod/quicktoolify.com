@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import UrlEncoderClient from './UrlEncoderClient'
@@ -45,7 +45,6 @@ const appSchema = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '6180', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -100,8 +99,6 @@ export default function UrlEncoderPage() {
           title="URL Encoder & Decoder"
           subtitle="Encode & Decode URLs Online Free   –   Percent-Encoding Instantly"
           description="Encode special characters in URLs. Decode %20, %26, %3D and all percent-encoded strings. No signup, 100% free."
-          rating={4.8}
-          reviews="6.2K+ Reviews"
           category="Developer Tools"
           categorySlug="developer-tools"
           slug="url-encoder"
@@ -113,7 +110,7 @@ export default function UrlEncoderPage() {
         <UrlEncoderClient />
 
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">6K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Real-time Encoding</span></div>
           <div className="j2p-stat-div" />

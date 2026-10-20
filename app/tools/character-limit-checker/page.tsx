@@ -119,8 +119,6 @@ export default function CharacterLimitCheckerPage() {
           title="Character Limit Checker"
           subtitle="Validate Text Length & Character Counts"
           description="Check character count and validate against platform limits for Twitter, LinkedIn, Instagram, email, and more."
-          rating={4.6}
-          reviews="550+ Reviews"
           category="Text Tools"
           categorySlug="text-tools"
           slug="character-limit-checker"

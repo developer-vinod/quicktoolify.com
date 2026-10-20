@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Compress video files online free. Reduce video size up to 90% without losing quality.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '3200', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function VideoCompressorPage() {
           title="Video Compressor"
           subtitle="Reduce Video Size Up to 90%   â€“   Free Online"
           description="Compress video files online free. Reduce video size without losing quality. Support MP4, WebM, MOV. Fast, easy, no signup needed."
-          rating={4.7}
-          reviews="3.2K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <VideoCompressorClient />

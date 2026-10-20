@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     description: 'Convert CSV to JSON online free. No signup, no watermark. Supports custom delimiters.',
     images: ['https://www.quicktoolify.com/api/og?title=CSV%20to%20JSON%20Converter%20Online&category=Converter%20Tools&color=%2306b6d4&emoji=%F0%9F%94%84'],
   },
-  alternates: { canonical: TOOL },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/csv-to-json-converter' },
   robots: {
-    index: true,
+    index: false,
     follow: true,
     googleBot: {
       index: true,
@@ -97,7 +97,6 @@ const appSchema = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '5200', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -201,8 +200,6 @@ export default function CsvToJsonConverterOnlinePage() {
           title="CSV to JSON Converter Online"
           subtitle="Free, Instant CSV to JSON â€” No Signup Required"
           description="Paste CSV data or upload a file and get instant JSON output. Supports custom delimiters and header row toggle. 100% browser-based."
-          rating={4.8}
-          reviews="5.2K+ Reviews"
           category="Converter Tools"
           categorySlug="converter-tools"
           slug="csv-to-json-converter-online"

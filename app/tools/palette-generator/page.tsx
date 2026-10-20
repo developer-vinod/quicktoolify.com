@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Generate beautiful color palettes and schemes online free.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '6700', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function PaletteGeneratorPage() {
           title="Color Palette Generator"
           subtitle="Generate Beautiful Color Schemes   â€“   Free"
           description="Generate stunning color palettes for your designs. Create color schemes that work harmoniously. Free palette generator, no signup needed."
-          rating={4.8}
-          reviews="6.7K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <PaletteGeneratorClient />

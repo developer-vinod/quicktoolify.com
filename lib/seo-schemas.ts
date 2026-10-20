@@ -10,8 +10,6 @@ interface ToolSchemaProps {
   toolName: string;
   description: string;
   toolSlug: string;
-  rating?: number;
-  ratingCount?: number;
   howToSteps?: Array<{ step: number; title: string; description: string }>;
   faqs?: Array<{ question: string; answer: string }>;
   author?: string;
@@ -23,11 +21,13 @@ export function generateSoftwareApplicationSchema(props: ToolSchemaProps) {
     toolName,
     description,
     toolSlug,
-    rating = 4.9,
-    ratingCount = 12400,
-    lastModified = new Date().toISOString().split('T')[0],
+    lastModified = '2026-10-14',
     author = 'QuickToolify Team',
   } = props;
+
+  // aggregateRating intentionally omitted: the rating values are not backed
+  // by a verified review platform. Including fabricated ratings violates
+  // Google's structured data guidelines and risks rich-snippet penalties.
 
   return {
     '@context': 'https://schema.org',
@@ -43,13 +43,6 @@ export function generateSoftwareApplicationSchema(props: ToolSchemaProps) {
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/OnlineOnly',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: rating.toString(),
-      ratingCount,
-      bestRating: '5',
-      worstRating: '1',
     },
     author: {
       '@type': 'Organization',

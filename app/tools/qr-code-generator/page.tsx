@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: 'QR Code Generator â€” Free Online, Download PNG | QuickToolify',
   description: 'Generate QR codes for URLs, text, WiFi, email, and contact info. Download as PNG instantly. Free QR code generator â€” no signup, no watermark.',
   keywords: 'qr code generator, free qr code maker, generate qr code online, qr code creator no signup',
-  alternates: { canonical: TOOL },
+  alternates: { canonical: 'https://www.quicktoolify.com/tools/qr-code-generator-free' },
   openGraph: {
     title: 'QR Code Generator â€” Free Online, Download PNG',
     description: 'Generate QR codes for any content. Download PNG instantly. Free, no signup, no watermark.',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'QR Code Generator â€” Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'QR Code Generator â€” Free Online', description: 'Generate QR codes free. Download PNG instantly. No signup.', images: ['https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81'] },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [
@@ -68,7 +68,6 @@ const schemas = {
     name: 'QR Code Generator', url: TOOL, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web Browser',
     description: 'Free QR code generator. Create QR codes for URLs, text, WiFi, email, and contacts. Download as PNG with custom colors. No signup, no watermark.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '12400', bestRating: '5', worstRating: '1' },
     creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
   },
   faq: {
@@ -102,7 +101,6 @@ export default function QrCodeGeneratorPage() {
           title="QR Code Generator â€” Free, No Watermark, Download PNG"
           subtitle="Create QR codes for URLs, text, WiFi, contacts instantly"
           description="Generate custom QR codes with color options. Download high-quality PNG. Free, no signup, no watermark."
-          rating={4.9} reviews="12.4K+ Reviews"
           category="File Tools" categorySlug="file-tools"
           slug="qr-code-generator" iconBg="#f0fdf4" iconColor="#16a34a"
         />

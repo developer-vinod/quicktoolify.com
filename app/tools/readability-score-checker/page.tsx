@@ -120,8 +120,6 @@ export default function ReadabilityScoreCheckerPage() {
           title="Readability Score Checker"
           subtitle="Analyze Content Difficulty & Reading Level"
           description="Check readability score, grade level, and reading ease. Get detailed metrics and suggestions to improve content accessibility."
-          rating={4.7}
-          reviews="380+ Reviews"
           category="Text Tools"
           categorySlug="text-tools"
           slug="readability-score-checker"

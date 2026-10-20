@@ -67,7 +67,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Convert audio between MP3, WAV, AAC, OGG, FLAC formats online free.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', reviewCount: '2100', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -91,7 +90,7 @@ const relatedTools = [
   { name: 'MP3 Cutter', slug: 'mp3-cutter', description: 'Cut MP3 files.', icon: 'ðŸŽµ', iconBg: '#dbeafe', iconColor: '#3b82f6' },
   { name: 'Audio to Text', slug: 'audio-to-text-converter', description: 'Convert speech to text.', icon: 'ðŸ“', iconBg: '#fecaca', iconColor: '#dc2626' },
   { name: 'Noise Remover', slug: 'noise-remover', description: 'Remove background noise.', icon: 'ðŸ”‡', iconBg: '#d1fae5', iconColor: '#10b981' },
-  { name: 'Video to MP3', slug: 'video-to-mp3-converter', description: 'Extract audio from videos.', icon: 'ðŸ“¥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
+  { name: 'Video to MP3', slug: 'video-to-mp3', description: 'Extract audio from videos.', icon: 'ðŸ“¥', iconBg: '#e9d5ff', iconColor: '#a855f7' },
 ];
 
 
@@ -125,8 +124,6 @@ export default function AudioConverterPage() {
           title="Audio Converter"
           subtitle="Convert Audio Between MP3, WAV, AAC, OGG, FLAC   â€“   Free"
           description="Convert audio files between multiple formats. MP3, WAV, AAC, OGG, FLAC, M4A, OPUS. Fast, free, no signup needed."
-          rating={4.7}
-          reviews="2.1K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <AudioConverterClient />

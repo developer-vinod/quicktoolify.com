@@ -22,7 +22,7 @@ export default function Footer() {
           </div>
           <div className="ft-cta-text">
             <h2>Ready to <span className="ft-cta-purple">Boost Your Productivity?</span></h2>
-            <p>Join 1M+ professionals who trust QuickToolify for fast, accurate &amp; free AI tools.</p>
+            <p>Join professionals who trust QuickToolify for fast, accurate &amp; free AI tools.</p>
           </div>
           <a href="/category/image-tools" className="ft-cta-btn">
             Explore All Tools Now
@@ -173,11 +173,11 @@ export default function Footer() {
           {/* Stats strip */}
           <div className="footer-stats">
             {[
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>, bg: '#eef2ff', val: '1M+',  lbl: 'Happy Users' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,                bg: '#dcfce7', val: '240+', lbl: 'AI-Powered Tools' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>, bg: '#eef2ff', val: '240+', lbl: 'Free Tools' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,                bg: '#dcfce7', val: '14+',  lbl: 'Categories' },
               { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.8"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 0"/><path d="M8 12h8M12 8v8"/></svg>, bg: '#fef3c7', val: '100%', lbl: 'Free Forever' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,                         bg: '#eef2ff', val: '10X',  lbl: 'Faster Results' },
-              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,          bg: '#fee2e2', val: '99%',  lbl: 'Satisfaction Rate' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" strokeWidth="1.8"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>,                         bg: '#eef2ff', val: '0',    lbl: 'Signup Required' },
+              { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,          bg: '#fee2e2', val: '0',    lbl: 'Watermarks Added' },
             ].map((s, i) => (
               <div key={i} className="footer-stat">
                 <span className="footer-stat-ico" style={{ background: s.bg }}>{s.icon}</span>

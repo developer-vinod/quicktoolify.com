@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import WebpConverterClient from './WebpConverterClient'
@@ -36,7 +36,6 @@ const appSchema = {
   url: TOOL, applicationCategory: 'MultimediaApplication', operatingSystem: 'Web Browser',
   browserRequirements: 'Requires JavaScript. Works in Chrome, Firefox, Safari, Edge.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '17823', bestRating: '5', worstRating: '1' },
   featureList: ['WebP to JPG conversion', 'WebP to PNG conversion', 'JPG to WebP conversion', 'PNG to WebP conversion', '25-34% smaller WebP files', 'Browser-based   –   100% private', 'No signup required', 'No watermark', 'Unlimited free conversions'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -91,7 +90,6 @@ export default function WebpConverterPage() {
           title="WebP Converter"
           subtitle="Convert WebP to JPG, PNG   –   or JPG/PNG to WebP. Free &amp; Instant."
           description="Best free WebP image converter. 25-34% smaller files. No signup, no watermark, 100% free. Works on all devices."
-          rating={4.8} reviews="17.8K+ Reviews"
           category="Image Tools" categorySlug="image-tools" slug="webp-converter"
           iconBg="#e0f2fe" iconColor="#0284c7"
         />
@@ -100,7 +98,7 @@ export default function WebpConverterPage() {
 
         {/* Stats Bar */}
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">17K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">WebP↔JPG↔PNG</span><span className="j2p-stat-lbl">All Directions</span></div>
           <div className="j2p-stat-div" />

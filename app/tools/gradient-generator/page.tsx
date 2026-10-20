@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'CSS Gradient Generator', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '9400', bestRating: '5', worstRating: '1' }, description: 'Free online CSS gradient generator. Create linear and radial gradients with custom colors, directions and stops. Copy CSS code instantly.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'CSS Gradient Generator', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online CSS gradient generator. Create linear and radial gradients with custom colors, directions and stops. Copy CSS code instantly.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I create a CSS gradient online?', acceptedAnswer: { '@type': 'Answer', text: 'Use QuickToolify CSS Gradient Generator â€” pick your colors, set direction/angle, add color stops. The CSS code is generated live. Copy and paste into your stylesheet.' } },
     { '@type': 'Question', name: 'What is a linear gradient in CSS?', acceptedAnswer: { '@type': 'Answer', text: 'A linear gradient transitions between colors along a straight line. Example: background: linear-gradient(90deg, #ff6b6b, #4ecdc4). The angle controls direction.' } },
@@ -56,7 +56,6 @@ export default function GradientGeneratorPage() {
           title="CSS Gradient Generator"
           subtitle="Create Beautiful CSS Gradients Free Online"
           description="Generate stunning linear & radial CSS gradients with custom colors, angles and stops. Copy-ready CSS code instantly. No signup, no watermark."
-          rating={4.8} reviews="9.4K+ Reviews"
           category="Color Tools" categorySlug="color-tools" slug="gradient-generator"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />

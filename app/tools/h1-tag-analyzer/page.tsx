@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free H1 tag analyzer. Check any webpage for missing, duplicate or multiple H1 tags. Analyze full heading structure for SEO optimization.',
   applicationCategory: 'WebApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '4320', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -85,7 +84,6 @@ export default function H1TagAnalyzerPage() {
           title="H1 Tag Analyzer"
           subtitle="Check H1 Tags for SEO Free — Find Missing, Duplicate & Multiple H1s."
           description="Analyze any webpage's heading structure. Find missing H1, duplicate H1s, optimize for better Google rankings. No signup needed."
-          rating={4.8} reviews="4.3K+ Reviews"
           category="SEO Tools" categorySlug="seo-tools" slug="h1-tag-analyzer"
           iconBg="#fce7f3" iconColor="#ec4899"
         />
@@ -96,7 +94,7 @@ export default function H1TagAnalyzerPage() {
           actionLabel="Analyze H1 Tags" accentColor="#ec4899" maxMB={1}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">4.3K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">H1-H6</span><span className="j2p-stat-lbl">Full Heading Check</span></div>
           <div className="j2p-stat-div" />

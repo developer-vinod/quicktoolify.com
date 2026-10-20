@@ -58,7 +58,6 @@ const schemas = [
     operatingSystem: 'Web', url: TOOL_URL,
     description: 'Free online word counter. Count words, characters, sentences, paragraphs and reading time instantly.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '12480', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -110,7 +109,6 @@ export default function WordCounterPage() {
           title="Word Counter"
           subtitle="Count Words, Characters, Sentences & Paragraphs Instantly   â€“   Free Online"
           description="Count words, characters, sentences & paragraphs instantly. Get reading time, speaking time, and keyword frequency analysis   â€“   free, no signup."
-          rating={4.9} reviews="12.5K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <WordCounterClient />

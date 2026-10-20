@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import UuidGeneratorClient from './UuidGeneratorClient'
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
-const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'UUID Generator', description: 'Free online UUID v1 and v4 generator. Bulk generate up to 100 UUIDs instantly.', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '5430', bestRating: '5', worstRating: '1' }, creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE } }
+const appSchema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'UUID Generator', description: 'Free online UUID v1 and v4 generator. Bulk generate up to 100 UUIDs instantly.', url: TOOL, applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE } }
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
   { '@type': 'Question', name: 'What is a UUID?', acceptedAnswer: { '@type': 'Answer', text: 'UUID (Universally Unique Identifier) is a 128-bit identifier formatted as 8-4-4-4-12 hexadecimal digits. Example: 550e8400-e29b-41d4-a716-446655440000. UUIDs are used as unique keys in databases and distributed systems.' } },
   { '@type': 'Question', name: 'What is the difference between UUID v1 and v4?', acceptedAnswer: { '@type': 'Answer', text: 'UUID v1 is time-based   –   it uses the current timestamp and MAC address. UUID v4 is random   –   generated using a cryptographically random number generator. v4 is preferred for most use cases as it does not expose timestamp or machine info.' } },
@@ -62,11 +62,11 @@ export default function UuidGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <ToolLayout activeCategorySlug="developer-tools">
-        <ToolHeader title="UUID Generator" subtitle="Generate UUID v1 & v4 Online Free   –   Bulk Up to 100 UUIDs" description="Cryptographically random UUID generation. Uppercase, no-dashes options. No signup, 100% free." rating={4.9} reviews="5.4K+ Reviews" category="Developer Tools" categorySlug="developer-tools" slug="uuid-generator" iconBg="#e0e7ff" iconColor="#4f46e5" />
+        <ToolHeader title="UUID Generator" subtitle="Generate UUID v1 & v4 Online Free   –   Bulk Up to 100 UUIDs" description="Cryptographically random UUID generation. Uppercase, no-dashes options. No signup, 100% free." category="Developer Tools" categorySlug="developer-tools" slug="uuid-generator" iconBg="#e0e7ff" iconColor="#4f46e5" />
         <SimpleAdSlots position="top" />
         <UuidGeneratorClient />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">5K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">v1 + v4</span><span className="j2p-stat-lbl">Both Versions</span></div>
           <div className="j2p-stat-div" />

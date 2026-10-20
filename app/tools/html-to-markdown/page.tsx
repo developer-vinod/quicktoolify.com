@@ -100,8 +100,6 @@ export default function HtmlToMarkdownPage() {
           title="HTML to Markdown Converter"
           subtitle="Convert HTML Code to Markdown Instantly"
           description="Turn HTML into Markdown quickly for documentation, blogs, and static site content. Free online conversion tool."
-          rating={4.8}
-          reviews="1.1K+ Reviews"
           category="Converter Tools"
           categorySlug="converter-tools"
           slug="html-to-markdown"

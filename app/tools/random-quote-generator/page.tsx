@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import RandomQuoteGeneratorClient from '@/components/RandomQuoteGeneratorClient'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Quote Generator', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.7', ratingCount: '6400', bestRating: '5', worstRating: '1' } },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Random Quote Generator', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I get a random motivational quote?', acceptedAnswer: { '@type': 'Answer', text: 'Click "Generate Quote" on QuickToolify Random Quote Generator. Get an instant random quote from famous authors and thinkers.' } },
     { '@type': 'Question', name: 'Are these real quotes from famous people?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — quotes are from renowned philosophers, authors, entrepreneurs and leaders including Steve Jobs, Einstein, Roosevelt, Mandela and more.' } },
@@ -46,7 +46,7 @@ export default function RandomQuoteGeneratorPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.howTo) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
       <ToolLayout activeCategorySlug="random-tools">
-        <ToolHeader title="Random Quote Generator" subtitle="Get Inspirational Quotes Instantly — Free Online" description="Generate random motivational and inspirational quotes from famous authors, thinkers and leaders. Perfect for social media, daily motivation and creative projects. Free, no signup." rating={4.7} reviews="6.4K+ Reviews" category="Random Tools" categorySlug="random-tools" slug="random-quote-generator" iconBg="#fce7f3" iconColor="#db2777" />
+        <ToolHeader title="Random Quote Generator" subtitle="Get Inspirational Quotes Instantly — Free Online" description="Generate random motivational and inspirational quotes from famous authors, thinkers and leaders. Perfect for social media, daily motivation and creative projects. Free, no signup." category="Random Tools" categorySlug="random-tools" slug="random-quote-generator" iconBg="#fce7f3" iconColor="#db2777" />
         <SimpleAdSlots position="top" />
         <RandomQuoteGeneratorClient />
 

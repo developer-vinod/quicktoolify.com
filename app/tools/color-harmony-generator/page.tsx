@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Harmony Generator', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '8800', bestRating: '5', worstRating: '1' }, description: 'Free color harmony generator. Create complementary, analogous, triadic and tetradic color schemes based on color theory principles. Export HEX codes instantly.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Color Harmony Generator', url: TOOL, applicationCategory: 'DesignApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free color harmony generator. Create complementary, analogous, triadic and tetradic color schemes based on color theory principles. Export HEX codes instantly.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'What is a color harmony?', acceptedAnswer: { '@type': 'Answer', text: 'A color harmony is a set of colors that look pleasing together based on their relationship on the color wheel. Common harmonies include complementary, analogous, triadic, and tetradic schemes.' } },
     { '@type': 'Question', name: 'What is the difference between complementary and analogous colors?', acceptedAnswer: { '@type': 'Answer', text: 'Complementary colors are opposite each other on the color wheel (high contrast). Analogous colors are adjacent on the wheel (low contrast, harmonious). Both create pleasing palettes for different design purposes.' } },
@@ -56,7 +56,6 @@ export default function ColorHarmonyGeneratorPage() {
           title="Color Harmony Generator"
           subtitle="Create Color Schemes & Palettes Free Online"
           description="Generate complementary, analogous, triadic & tetradic color harmonies based on color theory. Copy-ready HEX codes for any design project. Free, no signup."
-          rating={4.8} reviews="8.8K+ Reviews"
           category="Color Tools" categorySlug="color-tools" slug="color-harmony-generator"
           iconBg="#fef3c7" iconColor="#f59e0b"
         />

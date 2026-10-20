@@ -59,7 +59,6 @@ const schemas = [
     url: TOOL_URL,
     description: 'Check DNS records (A, MX, CNAME, TXT, NS) for any domain instantly.',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '8200', bestRating: '5' },
   },
   {
     '@context': 'https://schema.org',
@@ -117,8 +116,6 @@ export default function DnsLookupPage() {
           title="DNS Lookup Tool"
           subtitle="Check DNS Records (A, MX, CNAME, TXT, NS)   â€“   Free"
           description="Instantly look up DNS records for any domain. Check A, MX, CNAME, TXT, NS records. Free DNS record checker, no signup needed."
-          rating={4.8}
-          reviews="8.2K+ Reviews"
         />
         <SimpleAdSlots position="top" />
         <DnsLookupClient />

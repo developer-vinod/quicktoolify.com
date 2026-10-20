@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import SqlFormatterClient from './SqlFormatterClient'
@@ -45,7 +45,6 @@ const appSchema = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7320', bestRating: '5', worstRating: '1' },
   featureList: ['Format SQL queries', 'Keyword uppercasing', 'Syntax highlighting', 'MySQL/PostgreSQL/SQLite support', 'Minify SQL', 'Copy to clipboard', 'No signup required'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -101,8 +100,6 @@ export default function SqlFormatterPage() {
           title="SQL Formatter & Beautifier"
           subtitle="Format, Beautify & Prettify SQL Queries Online Free   –   Instant Results"
           description="Format SQL with proper indentation and keyword uppercasing. MySQL, PostgreSQL, SQLite supported. No signup, 100% free."
-          rating={4.8}
-          reviews="7.3K+ Reviews"
           category="Developer Tools"
           categorySlug="developer-tools"
           slug="sql-formatter"
@@ -114,7 +111,7 @@ export default function SqlFormatterPage() {
         <SqlFormatterClient />
 
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">7K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">MySQL/PG/SQLite</span><span className="j2p-stat-lbl">All Dialects</span></div>
           <div className="j2p-stat-div" />

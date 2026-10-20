@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online PDF unlocker. Remove password protection from PDF files instantly. Browser-based, your files stay private.',
   applicationCategory: 'BusinessApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '16320', bestRating: '5', worstRating: '1' },
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
 
@@ -86,7 +85,6 @@ export default function UnlockPdfPage() {
           title="Unlock PDF"
           subtitle="Remove PDF Password Free Online   –   Instant, Private &amp; Secure."
           description="Remove password protection from PDF files instantly. Browser-based   –   your files never leave your device. No signup, no watermark. 100% free."
-          rating={4.8} reviews="16.3K+ Reviews"
           category="PDF Tools" categorySlug="pdf-tools" slug="unlock-pdf"
           iconBg="#ede9fe" iconColor="#8b5cf6"
         />
@@ -97,7 +95,7 @@ export default function UnlockPdfPage() {
           actionLabel="Unlock PDF" accentColor="#8b5cf6" maxMB={50}
         />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">16K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Password Removal</span></div>
           <div className="j2p-stat-div" />

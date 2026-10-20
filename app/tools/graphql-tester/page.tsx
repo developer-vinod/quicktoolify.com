@@ -1,7 +1,7 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
-import ImageToolUploaderClient from '@/components/ImageToolUploaderClient'
+import GraphqlTesterClient from './GraphqlTesterClient'
 import HowItWorks from '@/components/HowItWorks'
 import WhyChoose from '@/components/WhyChoose'
 import RelatedTools from '@/components/RelatedTools'
@@ -34,7 +34,6 @@ const appSchema = {
   description: 'Free online GraphQL tester. Test queries, mutations and subscriptions against any GraphQL endpoint. Browser-based, no signup.',
   applicationCategory: 'DeveloperApplication', operatingSystem: 'Web Browser',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', ratingCount: '6120', bestRating: '5', worstRating: '1' },
   featureList: ['Test GraphQL queries', 'Run mutations', 'Set custom headers', 'Inspect JSON response', 'Schema introspection', 'No signup required', '100% browser-based', 'Free forever'],
   creator: { '@type': 'Organization', name: 'QuickToolify', url: SITE },
 }
@@ -87,20 +86,13 @@ export default function GraphqlTesterPage() {
           title="GraphQL Query Tester"
           subtitle="Test GraphQL Queries & Mutations Free Online — Instant Results, No Signup"
           description="Run GraphQL queries, mutations, and inspect responses against any endpoint. Browser-based, no signup, 100% free."
-          rating={4.9} reviews="6.1K+ Reviews"
           category="Developer Tools" categorySlug="developer-tools" slug="graphql-tester"
           iconBg="#e0e7ff" iconColor="#4f46e5"
         />
         <SimpleAdSlots position="top" />
-        <ImageToolUploaderClient
-          toolSlug="graphql-tester" toolName="GraphQL Tester"
-          outputExt="json" acceptTypes="text/plain,application/json" acceptLabel="JSON / Text"
-          actionLabel="Test GraphQL" accentColor="#4f46e5" maxMB={10}
-        />
+        <GraphqlTesterClient />
         <div className="j2p-stats-bar">
-          <div className="j2p-stat"><span className="j2p-stat-num">6K+</span><span className="j2p-stat-lbl">5-Star Reviews</span></div>
-          <div className="j2p-stat-div" />
-          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Query Execution</span></div>
+          <div className="j2p-stat"><span className="j2p-stat-num">Instant</span><span className="j2p-stat-lbl">Results</span></div>
           <div className="j2p-stat-div" />
           <div className="j2p-stat"><span className="j2p-stat-num">Queries + Mutations</span><span className="j2p-stat-lbl">Both Supported</span></div>
           <div className="j2p-stat-div" />

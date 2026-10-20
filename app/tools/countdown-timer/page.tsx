@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+﻿import { Metadata } from 'next'
 import ToolLayout from '@/components/ToolLayout'
 import ToolHeader from '@/components/ToolHeader'
 import CountdownTimerClient from '@/components/CountdownTimerClient'
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 }
 
 const schemas = {
-  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Countdown Timer Online', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '7200', bestRating: '5', worstRating: '1' }, description: 'Free online countdown timer. Set countdown to any date — live days, hours, minutes, seconds display.' },
+  app: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Countdown Timer Online', url: TOOL, applicationCategory: 'UtilityApplication', operatingSystem: 'Web Browser', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Free online countdown timer. Set countdown to any date — live days, hours, minutes, seconds display.' },
   faq: { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
     { '@type': 'Question', name: 'How do I set a countdown timer online?', acceptedAnswer: { '@type': 'Answer', text: 'Enter your target date and time, then click Start. The countdown shows live days, hours, minutes and seconds remaining until your event.' } },
     { '@type': 'Question', name: 'Is this countdown timer free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — 100% free forever. No account, no app install, no ads that block the timer. Works directly in your browser.' } },
@@ -56,7 +56,6 @@ export default function CountdownTimerPage() {
           title="Countdown Timer Online"
           subtitle="Free Live Event Countdown Clock"
           description="Count down to any future date in real-time. Perfect for events, birthdays, holidays, deadlines and launches. No signup, no watermark."
-          rating={4.8} reviews="7.2K+ Reviews"
           category="Date & Time Tools" categorySlug="date-time-tools" slug="countdown-timer"
           iconBg="#fee2e2" iconColor="#ef4444"
         />

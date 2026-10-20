@@ -562,6 +562,71 @@ function calcReadingTime(content: string): string {
   return `${minutes} min read`
 }
 
+// ─── Quality Gate ─────────────────────────────────────────────────────────────
+
+/**
+ * Validates a generated blog post before it is saved to Supabase and published.
+ *
+ * Checks implemented:
+ *   1. Required fields present (title, slug, content, excerpt)
+ *   2. Minimum content length (800 words — rejects empty/stub responses)
+ *   3. Title uniqueness — slug must not already exist in Supabase
+ *   4. At least one internal link to quicktoolify.com is present
+ *   5. No placeholder/fallback content from the AI
+ *
+ * Returns null when all checks pass, or a string describing the failure.
+ * Does NOT add fabricated claims, sources, or author credentials.
+ */
+async function validatePost(post: BlogPost): Promise<string | null> {
+  // 1. Required fields
+  if (!post.title?.trim()) return 'title is empty'
+  if (!post.slug?.trim())  return 'slug is empty'
+  if (!post.excerpt?.trim()) return 'excerpt is empty'
+  if (!post.content?.trim()) return 'content is empty'
+
+  // 2. Minimum word count — guards against stub/truncated AI responses
+  const wordCount = post.content.trim().split(/\s+/).length
+  if (wordCount < 800) {
+    return `content too short (${wordCount} words, minimum 800)`
+  }
+
+  // 3. No obvious placeholder text from the AI
+  const placeholders = [
+    '[insert', '[add ', '[your ', '{{', 'PLACEHOLDER',
+    'lorem ipsum', 'TODO:', 'FIXME:', '...\n...',
+  ]
+  const lowerContent = post.content.toLowerCase()
+  for (const p of placeholders) {
+    if (lowerContent.includes(p.toLowerCase())) {
+      return `content contains placeholder text: "${p}"`
+    }
+  }
+
+  // 4. At least one internal link to the site
+  if (!post.content.includes('quicktoolify.com')) {
+    return 'content missing internal link to quicktoolify.com'
+  }
+
+  // 5. Slug uniqueness check via Supabase
+  try {
+    const existingSlugs = await getAllBlogSlugs()
+    // Strip year-month suffix for base comparison
+    const base = post.slug.replace(/-\d{4}-\d{2}(-[a-z0-9]{4})?$/, '')
+    const isDuplicate = existingSlugs.some(s => {
+      const existingBase = s.replace(/-\d{4}-\d{2}(-[a-z0-9]{4})?$/, '')
+      return existingBase === base
+    })
+    if (isDuplicate) {
+      return `slug "${post.slug}" (base: "${base}") already published this topic`
+    }
+  } catch {
+    // If Supabase check fails, log but don't block — duplicate-key retry handles it
+    console.warn('[QualityGate] Could not check slug uniqueness — proceeding')
+  }
+
+  return null // all checks passed
+}
+
 // ─── Main Export ──────────────────────────────────────────────────────────────
 
 /**
@@ -746,7 +811,14 @@ export async function generateAndSave(
 
     console.log(`[BlogGen] Saving: "${post.title}" (${calcReadingTime(finalContent)})`)
 
-    // 7. Save to Supabase — retry with random suffix if slug already exists
+    // 7. Quality gate — validate before saving or publishing
+    const qualityError = await validatePost(post)
+    if (qualityError) {
+      console.warn(`[BlogGen] Quality gate failed: ${qualityError}`)
+      return { success: false, error: `Quality gate: ${qualityError}` }
+    }
+
+    // 8. Save to Supabase — retry with random suffix if slug already exists
     let saveResult = await saveBlogToSupabase(post)
     if (!saveResult.success && saveResult.error?.includes('duplicate key')) {
       // Add random 4-char suffix to guarantee uniqueness
