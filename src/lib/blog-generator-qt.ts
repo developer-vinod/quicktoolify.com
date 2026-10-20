@@ -58,9 +58,9 @@ function generateBlogTopics(): string[] {
   }
   
   // General SEO topics
-  topics.push('211 Free Online Tools - Complete QuickToolify Guide');
+  topics.push('Free Online Tools - Complete QuickToolify Guide');
   topics.push('Best Free Tools Website 2026 - All Categories');
-  topics.push('QuickToolify Review - 200+ Free Tools Tested');
+  topics.push('QuickToolify Review - Free Tools Tested');
   topics.push('Free vs Paid Tools - When to use each');
   topics.push('Productivity Tools - Essential Set for 2026');
   
@@ -82,14 +82,14 @@ function getRandomTool(): any {
 function generateBlogPrompt(topic: string): string {
   const relevantKeywords = VIRAL_KEYWORDS.slice(0, 5).join(', ');
   
-  return `You are an expert SEO content writer for QuickToolify — a platform with 211+ free online tools.
+  return `You are an expert SEO content writer for QuickToolify — a platform with free online tools.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 BUSINESS INFO
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 - Name: QuickToolify
 - Website: https://www.quicktoolify.com
-- Tools: 211 free online tools (Image, SEO, PDF, Code, Converters, etc.)
+- Tools: free online tools (Image, SEO, PDF, Code, Converters, etc.)
 - USP: 100% free, no signup required, no watermarks, ad-supported
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

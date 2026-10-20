@@ -107,6 +107,7 @@ export default function VideoTrimPage() {
         description="Trim videos online with precise start and end time controls. Perfect for editing clips, removing unwanted sections, and creating highlights."
         category="Video Tools"
         categorySlug="video-tools"
+        slug="video-trimmer"
       />
         <SimpleAdSlots position="top" />
       <VideoTrimClient />

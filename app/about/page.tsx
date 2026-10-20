@@ -1,17 +1,22 @@
 ﻿import { Metadata } from 'next'
 import Link from 'next/link'
 import { NativeBanner } from '@/components/AdSlots'
+import { LIVE_TOOL_COUNT, LIVE_CATEGORY_COUNT } from '@/lib/homepage-content'
+import { categories } from '@/lib/categories'
+import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls'
+
+const liveToolSlugs = new Set(LIVE_TOOL_SLUGS)
 
 const SITE = 'https://www.quicktoolify.com'
 
 
 export const metadata: Metadata = {
   title: 'About QuickToolify — Free AI Tools Platform Made in India',
-  description: 'QuickToolify is a free online tools platform built in India, serving users worldwide. 240+ tools across 15 categories — no signup, no cost, no limits. Built by Vinod Goswami.',
+  description: 'QuickToolify is an online tools platform built in India, with tools for common file, image, text, code and web tasks.',
   alternates: { canonical: `${SITE}/about` },
   openGraph: {
     title: 'About QuickToolify — Free AI Tools Platform Made in India',
-    description: '240+ free online tools. No signup, no cost, no limits. Built in India by Vinod Goswami.',
+    description: 'Online tools for common file, image, text, code and web tasks. Built in India by Vinod Goswami.',
     type: 'website',
     url: `${SITE}/about`,
     siteName: 'QuickToolify',
@@ -20,7 +25,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'About QuickToolify — Free AI Tools Platform',
-    description: '240+ free tools. No signup. Made in India.',
+    description: 'Online tools for everyday tasks. Made in India.',
     images: [`https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304370/quicktoolify-logo_atqlqo.png`],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
@@ -48,10 +53,10 @@ const personSchema = {
 }
 
 const stats = [
-  { value: '240+', label: 'Free Tools' },
-  { value: '15', label: 'Categories' },
-  { value: '0', label: 'Signup Required' },
-  { value: '100%', label: 'Free Forever' },
+  { value: String(LIVE_TOOL_COUNT), label: 'Listed Tool Pages' },
+  { value: String(LIVE_CATEGORY_COUNT), label: 'Categories' },
+  { value: 'Varies', label: 'Account requirements' },
+  { value: 'Per tool', label: 'Usage terms' },
 ]
 
 const principles = [
@@ -63,21 +68,21 @@ const principles = [
   },
   {
     emoji: '🆓',
-    title: 'Free Forever Promise',
-    desc: 'All 240+ tools on QuickToolify are completely free. No hidden charges, no premium tiers, no subscription traps. We sustain through non-intrusive ads.',
-    badge: 'No paywalls ever',
+    title: 'Tool availability and usage',
+    desc: 'Many tools are available without charge. Availability, usage limits and any third-party requirements can vary by tool; check its page for details.',
+    badge: 'Check each tool page',
   },
   {
     emoji: '🛡️',
     title: 'Privacy First',
-    desc: 'No account needed. No email collection. Files you upload are processed and not retained after your session. We use analytics to understand aggregate usage and improve the platform.',
-    badge: 'Files deleted after use',
+    desc: 'QuickToolify uses analytics and advertising services. File and input processing varies by tool and may involve QuickToolify servers or external providers; review the relevant tool page and Privacy Policy.',
+    badge: 'Data handling varies by tool',
   },
   {
     emoji: '📱',
-    title: 'Works Everywhere',
-    desc: 'Whether you are on a phone in Mumbai or a laptop in New York, QuickToolify works perfectly on all devices and browsers.',
-    badge: 'Fully responsive',
+    title: 'Built for common tasks',
+    desc: 'The website is designed for mobile and desktop browsers. Individual tools may have specific device, browser or regional requirements.',
+    badge: 'Check tool requirements',
   },
 ]
 
@@ -85,20 +90,20 @@ const whyCards = [
   {
     emoji: '⚡',
     title: 'Lightning Fast Processing',
-    desc: 'Our tools are optimized for speed. Most operations complete in under a second directly in your browser — no waiting, no queues.',
-    badge: 'Browser-based processing',
+    desc: 'Processing time depends on the task, input size, device, network and any external provider used by the tool.',
+    badge: 'Processing varies by tool',
   },
   {
     emoji: '🔒',
-    title: 'Privacy by Design',
-    desc: 'We do not retain uploaded files after processing — files are deleted after use. We use privacy-respecting analytics to measure aggregate site performance, not individual user behaviour.',
-    badge: 'Files deleted after processing',
+    title: 'Tool-specific data handling',
+    desc: 'QuickToolify uses analytics and advertising services. Processing varies by tool and may involve QuickToolify servers or external providers; read the tool page and Privacy Policy before submitting data.',
+    badge: 'Review before submitting data',
   },
   {
     emoji: '🌍',
     title: 'Built for Everyone',
-    desc: 'Works on any device, any browser, anywhere in the world. No downloads, no registration, no limitations.',
-    badge: 'Mobile & desktop friendly',
+    desc: 'The website is designed for mobile and desktop browsers. Individual tools may have specific device, browser or regional requirements.',
+    badge: 'Check tool requirements',
   },
 ]
 
@@ -121,8 +126,8 @@ const useCases = [
     desc: 'Scale your content production with professional-grade tools. From ideation to publishing, we have you covered.',
     users: 'Great for content creators',
     tools: [
-      { name: 'Background Remover', slug: 'background-remover', label: 'Create stunning visuals' },
-      { name: 'AI Blog Generator', slug: 'article-generate', label: 'Never run out of ideas' },
+      { name: 'Background Remover', slug: 'image-background-remover', label: 'Create transparent images' },
+      { name: 'Article Generator', slug: 'article-generator', label: 'Draft structured articles' },
       { name: 'AI Image Generator', slug: 'ai-image-generator', label: 'Generate images with AI' },
       { name: 'Image Resizer', slug: 'image-resizer', label: 'Optimize for all platforms' },
     ],
@@ -134,23 +139,11 @@ const useCases = [
     users: 'Great for developers & IT teams',
     tools: [
       { name: 'JSON Formatter', slug: 'json-formatter', label: 'Clean up API responses' },
-      { name: 'Base64 Encoder', slug: 'base64-encoder-decoder', label: 'Encode/decode data securely' },
+      { name: 'Base64 Encoder', slug: 'base64-encoder', label: 'Encode or decode Base64 text' },
       { name: 'JWT Decoder', slug: 'jwt-decoder', label: 'Decode JWT tokens instantly' },
       { name: 'Random String Generator', slug: 'random-string-generator', label: 'Generate passwords & tokens' },
     ],
   },
-]
-
-const categories = [
-  { emoji: '📄', name: 'PDF Tools', count: '15+', slug: 'pdf-tools' },
-  { emoji: '🖼️', name: 'Image Tools', count: '20+', slug: 'image-tools' },
-  { emoji: '🎬', name: 'Video Tools', count: '10+', slug: 'video-tools' },
-  { emoji: '📝', name: 'Text Tools', count: '25+', slug: 'text-tools' },
-  { emoji: '👨‍💻', name: 'Developer Tools', count: '35+', slug: 'developer-tools' },
-  { emoji: '🧮', name: 'Calculators', count: '20+', slug: 'calculator-tools' },
-  { emoji: '🔐', name: 'Security Tools', count: '10+', slug: 'security-tools' },
-  { emoji: '🚀', name: 'SEO Tools', count: '15+', slug: 'seo-tools' },
-  { emoji: '📂', name: 'File Tools', count: '10+', slug: 'file-tools' },
 ]
 
 const skills = ['Full-Stack Development', 'React', 'Node.js', 'PHP', 'REST API', 'E-Commerce', 'Web Security', 'Google Analytics']
@@ -170,7 +163,7 @@ export default function AboutPage() {
             <h1 className="about-hero-title">About QuickToolify</h1>
             <p className="about-hero-sub">
               A free online tools platform built in India, serving users worldwide.<br />
-              240+ tools across 15 categories — no signup, no cost, no limits.
+              {LIVE_TOOL_COUNT} listed tool pages across {LIVE_CATEGORY_COUNT} categories. Requirements and limits can vary by tool.
             </p>
 
             {/* Stats */}
@@ -193,17 +186,17 @@ export default function AboutPage() {
           <div className="about-container">
             <h2 className="about-section-title">Our Story</h2>            <div className="about-story-card">
               <p>
-                QuickToolify was created with one simple goal — to give everyone access to powerful online tools for free.
+                QuickToolify was created to bring online utilities for everyday tasks together in one place.
                 I saw how people struggled with expensive software subscriptions just to do basic tasks like converting a PDF,
                 resizing an image, or calculating an EMI.
               </p>
               <p>
-                So I built QuickToolify — a platform where anyone, anywhere in the world can use 240+ professional-grade tools
-                without paying a single rupee or creating an account. Whether you are a student, a freelancer, a small business
+                So I built QuickToolify — a platform where visitors can browse {LIVE_TOOL_COUNT} listed tool pages for common tasks.
+                Whether you are a student, a freelancer, a small business
                 owner, or a developer — these tools are for you.
               </p>
               <p className="about-story-tagline">
-                Built in India. Used by the world. Free forever. 🇮🇳❤️
+                Built in India. Tool features and requirements are explained on their individual pages. 🇮🇳❤️
               </p>
             </div>
           </div>
@@ -295,7 +288,7 @@ export default function AboutPage() {
         <section className="about-section about-usecases">
           <div className="about-container">
             <h2 className="about-section-title">Built for Every User</h2>
-            <p className="about-section-sub">QuickToolify serves millions across different use cases.</p>
+            <p className="about-section-sub">QuickToolify organises tools for different use cases.</p>
             <div className="about-usecase-grid">
               {useCases.map((u, i) => (
                 <div key={i} className="about-usecase-card">
@@ -329,14 +322,14 @@ export default function AboutPage() {
         {/* ── Explore Categories ── */}
         <section className="about-section about-categories">
           <div className="about-container">
-            <h2 className="about-section-title">Explore Our 240+ Free Tools</h2>
-            <p className="about-section-sub">Organized into 15 categories for easy access.</p>
+            <h2 className="about-section-title">Explore Our Tools</h2>
+            <p className="about-section-sub">Browse {LIVE_TOOL_COUNT} listed tool pages across {LIVE_CATEGORY_COUNT} categories.</p>
             <div className="about-cat-grid">
               {categories.map((c, i) => (
                 <Link key={i} href={`/category/${c.slug}`} className="about-cat-card">
-                  <span className="about-cat-emoji">{c.emoji}</span>
+                  <span className="about-cat-emoji">📂</span>
                   <span className="about-cat-name">{c.name}</span>
-                  <span className="about-cat-count">{c.count} tools</span>
+                  <span className="about-cat-count">{new Set(c.tools.filter((tool) => tool.isLive && liveToolSlugs.has(tool.slug)).map((tool) => tool.slug)).size} listed tools</span>
                 </Link>
               ))}
             </div>
@@ -349,10 +342,10 @@ export default function AboutPage() {
         {/* ── CTA ── */}
         <section className="about-cta">
           <div className="about-container">
-            <h2 className="about-cta-title">Start Using Free Tools Now</h2>
-            <p className="about-cta-sub">No registration. No credit card. No limits. Just 240+ free tools ready to use right now.</p>
+            <h2 className="about-cta-title">Browse QuickToolify Tools</h2>
+            <p className="about-cta-sub">Browse the directory and check each tool page for its requirements, limits and data handling.</p>
             <div className="about-cta-btns">
-              <Link href="/" className="about-cta-primary">Browse All Tools</Link>
+              <Link href="/tools" className="about-cta-primary">Browse All Tools</Link>
               <Link href="/contact" className="about-cta-secondary">Contact Us</Link>
             </div>
             <p className="about-cta-flag">🇮🇳 Made in India with ❤️ for the world</p>

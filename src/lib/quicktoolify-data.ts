@@ -1,7 +1,7 @@
 /**
  * QUICKTOOLIFY — MASTER DATA FILE
  * Used by auto-blog-ganrate-quicktoolify for:
- * - 211 tool references in AI blog generation
+ * - tool references in AI blog generation
  * - Internal backlinks to tool pages
  * - SEO keywords from tool database
  * - Topic generation based on tools catalog
@@ -44,7 +44,7 @@ export const SITE_URLS = {
 // ─── BUSINESS INFO ───────────────────────────────────────────────────────────
 export const BUSINESS = {
   name:     'QuickToolify',
-  tagline:  '211+ Free Online Tools — SEO, Image, PDF, Code, Converters & More',
+  tagline:  'Free Online Tools — SEO, Image, PDF, Code, Converters & More',
   website:  'https://www.quicktoolify.com',
   email:    'support@quicktoolify.com',
   social: {
@@ -75,7 +75,7 @@ export const TOOL_CATEGORIES = [
   'Excel Tools',
 ];
 
-// ─── ALL 211 TOOLS (organized by category) ───────────────────────────────────
+// ─── ALL TOOLS (organized by category) ───────────────────────────────────
 export const ALL_TOOLS = {
   'Image Tools': [
     { name: 'Image Background Remover', slug: 'image-background-remover', keyword: 'remove background from image free' },
@@ -350,7 +350,7 @@ export const ALL_TOOLS = {
 export const VIRAL_KEYWORDS = [
   'free online tools',
   'best free tools website',
-  '211 tools in one place',
+  'tools in one place',
   'productivity tools free',
   'image editing tools free',
   'seo tools free online',
