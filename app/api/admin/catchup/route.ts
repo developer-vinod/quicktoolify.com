@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { generateAndSave } from '@/lib/blog-generator';
 import { publishToAll } from '@/lib/blog-publisher';
 
+export const maxDuration = 10
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();

@@ -20,6 +20,8 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls'
+
+export const maxDuration = 60
 import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
 const SITE = 'https://www.quicktoolify.com'

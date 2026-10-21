@@ -1,25 +1,4 @@
 {
-  "functions": {
-    "api/remove-background":       { "maxDuration": 10 },
-    "api/blog-generate":           { "maxDuration": 10 },
-    "api/blog-cron":               { "maxDuration": 10 },
-    "api/admin/generate":          { "maxDuration": 10 },
-    "api/admin/auto-index":        { "maxDuration": 60 },
-    "api/admin/index-blogs":       { "maxDuration": 10 },
-    "api/admin/seo-agent":         { "maxDuration": 10 },
-    "api/admin/catchup":           { "maxDuration": 10 },
-    "api/cron/index-all":          { "maxDuration": 60 },
-    "api/cron/reindex-blogs":      { "maxDuration": 10 },
-    "api/cron/seo-engine":         { "maxDuration": 10 },
-    "api/cron/master":             { "maxDuration": 10 },
-    "api/admin/seo-engine-status": { "maxDuration": 10 },
-    "api/admin/db-cleanup":        { "maxDuration": 10 },
-    "api/admin/generate-all":      { "maxDuration": 60 },
-    "api/admin/bulk-index":        { "maxDuration": 60 },
-    "api/admin/gsc-index-status":  { "maxDuration": 60 },
-    "api/sitemap-fresh":           { "maxDuration": 30 },
-    "api/admin/gsc-messages":      { "maxDuration": 60 }
-  },
   "crons": [
     {
       "path": "/api/cron/master",

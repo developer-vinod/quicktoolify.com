@@ -5,6 +5,8 @@ import { submitToIndexNow } from '@/lib/auto-indexer'
 import { createClient } from '@supabase/supabase-js'
 import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
+export const maxDuration = 10
+
 // Save cross-platform publish results to Supabase cross_post_logs
 async function saveCrossPostLogs(
   slug: string,

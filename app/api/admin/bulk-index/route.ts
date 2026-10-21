@@ -22,6 +22,8 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { submitToIndexNow, submitToGoogle } from '@/lib/auto-indexer'
+
+export const maxDuration = 60
 import { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } from '@/lib/sitemap-urls'
 import { categories } from '@/lib/categories'
 import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'

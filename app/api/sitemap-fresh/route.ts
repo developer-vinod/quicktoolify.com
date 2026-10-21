@@ -9,6 +9,8 @@
  */
 import { NextResponse } from 'next/server'
 import { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } from '@/lib/sitemap-urls'
+
+export const maxDuration = 30
 import { categories } from '@/lib/categories'
 import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 

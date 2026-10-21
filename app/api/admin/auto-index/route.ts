@@ -7,6 +7,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { submitUrlsToAllEngines, getAllSiteUrls } from '@/lib/auto-indexer'
 import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
+export const maxDuration = 60
 export const dynamic = 'force-dynamic'
 
 

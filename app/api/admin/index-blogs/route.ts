@@ -16,6 +16,8 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+
+export const maxDuration = 10
 import { submitToIndexNow, submitToGoogle } from '@/lib/auto-indexer'
 import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 

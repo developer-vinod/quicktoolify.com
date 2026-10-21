@@ -13,6 +13,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
+export const maxDuration = 60
+
 export const dynamic = 'force-dynamic'
 
 const SITE_URL = 'sc-domain:quicktoolify.com'

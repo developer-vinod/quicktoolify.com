@@ -4,6 +4,8 @@ import { publishToAll, type PublishResult } from '@/lib/blog-publisher'
 import { indexSingleUrl } from '@/lib/auto-indexer'
 import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
 
+export const maxDuration = 10
+
 // Secure this endpoint with CRON_SECRET
 
 export async function POST(req: NextRequest) {
