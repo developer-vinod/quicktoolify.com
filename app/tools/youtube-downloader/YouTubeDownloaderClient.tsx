@@ -127,7 +127,7 @@ export default function YouTubeDownloaderClient() {
           margin-bottom: 30px;
         }
 
-        .yd-header h1 {
+        .yd-header h2 {
           font-size: 28px;
           color: #1a1a2e;
           margin: 0 0 10px 0;
@@ -264,7 +264,7 @@ export default function YouTubeDownloaderClient() {
             padding: 25px;
           }
 
-          .yd-header h1 {
+          .yd-header h2 {
             font-size: 22px;
           }
 
@@ -276,7 +276,7 @@ export default function YouTubeDownloaderClient() {
 
       <div className="yd-card">
         <div className="yd-header">
-          <h1>🎬 YouTube Video Downloader</h1>
+          <h2>🎬 YouTube Video Downloader</h2>
           <p>Download HD videos in MP4, WebM, and Audio formats instantly</p>
         </div>
 

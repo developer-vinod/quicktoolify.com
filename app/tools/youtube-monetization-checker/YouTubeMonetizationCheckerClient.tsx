@@ -164,7 +164,7 @@ export default function YouTubeMonetizationCheckerClient() {
           margin-bottom: 30px;
         }
 
-        .ymc-header h1 {
+        .ymc-header h2 {
           font-size: 28px;
           color: #1a1a2e;
           margin: 0 0 10px 0;
@@ -397,7 +397,7 @@ export default function YouTubeMonetizationCheckerClient() {
             padding: 25px;
           }
 
-          .ymc-header h1 {
+          .ymc-header h2 {
             font-size: 22px;
           }
 
@@ -409,7 +409,7 @@ export default function YouTubeMonetizationCheckerClient() {
 
       <div className="ymc-card">
         <div className="ymc-header">
-          <h1>💰 YouTube Monetization Checker</h1>
+          <h2>💰 YouTube Monetization Checker</h2>
           <p>Check if YouTube videos or channels are monetized instantly</p>
         </div>
 
