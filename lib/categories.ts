@@ -252,10 +252,11 @@ export const categories: Category[] = [
     desc: 'Convert, trim & enhance audio files online free. MP3, WAV, AAC & more.',
     color: '#ec4899',
     bg: '#fce7f3',
-    count: '20',
+    count: '21',
     tools: [
       { name: 'Audio Trimmer',   slug: 'audio-trimmer',   desc: 'Trim audio files. Cut unwanted parts from start or end.',                            isLive: true, keyword: 'trim audio online free' },
       { name: 'Audio Converter', slug: 'audio-converter', desc: 'Convert audio between MP3, WAV, AAC, OGG, FLAC formats.',                           isLive: true, keyword: 'convert audio format free online' },
+      { name: 'M4A to MP3 Converter', slug: 'm4a-to-mp3-converter', desc: 'Convert M4A audio to MP3 in your browser. Choose bitrate; no upload.', isLive: true, badge: 'NEW', keyword: 'm4a to mp3 converter free online' },
       { name: 'Volume Booster',  slug: 'volume-booster',  desc: 'Increase audio volume. Boost quiet audio files.',                                   isLive: true, keyword: 'increase audio volume free' },
       { name: 'Audio to Text Converter', slug: 'audio-to-text-converter-pro', desc: 'Convert speech to text with AI for MP3, WAV and M4A files.', isLive: true, badge: 'NEW', keyword: 'audio to text converter free' },
       { name: 'Audio Splitter', slug: 'audio-splitter', desc: 'Split audio files into multiple parts by time.', isLive: true, badge: 'NEW', keyword: 'audio splitter online' },

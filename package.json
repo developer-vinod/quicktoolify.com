@@ -21,10 +21,12 @@
     "validate-sitemap": "node scripts/validate-sitemap.mjs"
   },
   "dependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@ffmpeg/util": "0.12.2",
     "@google/generative-ai": "^0.21.0",
     "@imgly/background-removal": "^1.7.0",
     "@next/bundle-analyzer": "^14.2.5",
-    "@sentry/nextjs": "^7.108.0",
     "@supabase/supabase-js": "^2.105.3",
     "@types/ws": "8.18.1",
     "@vercel/analytics": "^1.2.2",

@@ -216,6 +216,7 @@ export const LIVE_TOOL_SLUGS: string[] = [
   'audio-trimmer',
   'mp3-cutter',
   'audio-converter',
+  'm4a-to-mp3-converter',
   'noise-remover',
   'audio-normalizer',
   'audio-splitter',
