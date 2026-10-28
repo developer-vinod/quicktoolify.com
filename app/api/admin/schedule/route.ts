@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers';
 
 const weeklySchedule = [
   { day: 'Monday', contentType: 'SEO Guide', platforms: ['Website', 'LinkedIn'], priority: 'high' },
@@ -12,7 +13,10 @@ const weeklySchedule = [
 
 const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   const today = new Date();
   const dayName = days[today.getDay()];
   const todaySchedule = weeklySchedule.find(s => s.day === dayName) || weeklySchedule[1];

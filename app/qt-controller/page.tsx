@@ -89,20 +89,20 @@ export default function AdminPage() {
 
   async function checkLinkedinStatus() {
     setLinkedinLoading(true);
-    try { const r = await fetch('/api/admin/linkedin-test'); setLinkedinStatus(await r.json()); }
+    try { const r = await fetch('/api/admin/linkedin-test', { credentials: 'same-origin' }); setLinkedinStatus(await r.json()); }
     catch (e: any) { setLinkedinStatus({ configured: false, error: e.message }); }
     setLinkedinLoading(false);
   }
   async function testLinkedinDryRun() {
     setLinkedinTestLoading(true); setLinkedinTestResult(null);
-    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: true }) }); setLinkedinTestResult(await r.json()); }
+    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: true }) }); setLinkedinTestResult(await r.json()); }
     catch (e: any) { setLinkedinTestResult({ success: false, error: e.message }); }
     setLinkedinTestLoading(false);
   }
   async function testLinkedinRealPost() {
     if (!confirm('This will publish a real TEST post on your LinkedIn. Continue?')) return;
     setLinkedinTestLoading(true); setLinkedinTestResult(null);
-    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: false }) }); setLinkedinTestResult(await r.json()); }
+    try { const r = await fetch('/api/admin/linkedin-test', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dry_run: false }) }); setLinkedinTestResult(await r.json()); }
     catch (e: any) { setLinkedinTestResult({ success: false, error: e.message }); }
     setLinkedinTestLoading(false);
   }
@@ -110,7 +110,8 @@ export default function AdminPage() {
     setGenerating(true); setGenResult(null); setGenError('');
     if (mode === 'custom' && !topic.trim()) { setGenError('Please enter a custom topic or switch to AI mode.'); setGenerating(false); return; }
     try {
-      const r = await fetch('/api/admin/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: topic.trim() || undefined, mode }) });
+      const r = await fetch('/api/admin/generate', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: topic.trim() || undefined, mode }) });
+      if (r.status === 401) { setGenError('Session expired. Please log out and log in again.'); setGenerating(false); return; }
       const d = await r.json();
       if (d.success) { setGenResult(d); setTopic(''); loadBlogs(); } else setGenError(d.message || 'Generation failed');
     } catch (e: any) { setGenError(e.message); }
@@ -120,7 +121,8 @@ export default function AdminPage() {
     setGeneratingAll(true); setGenAllResult(null); setGenError('');
     if (mode === 'custom' && !topic.trim()) { setGenError('Please enter a custom topic or switch to AI mode.'); setGeneratingAll(false); return; }
     try {
-      const r = await fetch('/api/admin/generate-all', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: topic.trim() || undefined, mode }) });
+      const r = await fetch('/api/admin/generate-all', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: topic.trim() || undefined, mode }) });
+      if (r.status === 401) { setGenError('Session expired. Please log out and log in again.'); setGeneratingAll(false); return; }
       const d = await r.json();
       if (d.success) { setGenAllResult(d); setTopic(''); loadBlogs(); } else setGenError(d.message || 'Generation failed');
     } catch (e: any) { setGenError(e.message); }
@@ -128,45 +130,45 @@ export default function AdminPage() {
   }
   async function runCatchup(count: number) {
     setCatchupLoading(true); setCatchupResult([]);
-    try { const r = await fetch('/api/admin/catchup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ count }) }); const d = await r.json(); setCatchupResult(d.success ? d.results || [] : [{ error: d.message }]); }
+    try { const r = await fetch('/api/admin/catchup', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ count }) }); const d = await r.json(); setCatchupResult(d.success ? d.results || [] : [{ error: d.message }]); }
     catch (e: any) { setCatchupResult([{ error: e.message }]); }
     setCatchupLoading(false);
   }
-  async function loadSchedule() { const r = await fetch('/api/admin/schedule'); const d = await r.json(); if (d.success) setScheduleData(d); }
+  async function loadSchedule() { const r = await fetch('/api/admin/schedule', { credentials: 'same-origin' }); const d = await r.json(); if (d.success) setScheduleData(d); }
   async function loadBlogs() {
     setBlogsLoading(true);
-    const r = await fetch('/api/admin/blogs'); const d = await r.json();
+    const r = await fetch('/api/admin/blogs', { credentials: 'same-origin' }); const d = await r.json();
     if (d.blogs) setBlogs(d.blogs); setBlogsLoading(false);
   }
   async function deleteBlog(id: string) {
     if (!confirm('Delete this blog?')) return;
-    await fetch('/api/admin/blogs', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    await fetch('/api/admin/blogs', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
     loadBlogs();
   }
-  async function loadLogs() { setLogsLoading(true); const r = await fetch('/api/admin/logs'); const d = await r.json(); if (d.logs) setLogs(d.logs); setLogsLoading(false); }
-  async function load404Logs() { setNotFoundLoading(true); const r = await fetch('/api/admin/404-logs'); const d = await r.json(); if (d.logs) setNotFoundLogs(d.logs); setNotFoundLoading(false); }
-  async function loadTraffic() { setTrafficLoading(true); const r = await fetch(`/api/admin/traffic?days=${trafficDays}`); const d = await r.json(); if (d.stats) setTrafficStats(d.stats); if (d.logs) setTrafficLogs(d.logs); setTrafficLoading(false); }
-  async function loadAdminAccessLogs() { setAdminAccessLoading(true); const r = await fetch('/api/admin/access-logs'); const d = await r.json(); if (d.logs) setAdminAccessLogs(d.logs); setAdminAccessLoading(false); }
+  async function loadLogs() { setLogsLoading(true); const r = await fetch('/api/admin/logs', { credentials: 'same-origin' }); const d = await r.json(); if (d.logs) setLogs(d.logs); setLogsLoading(false); }
+  async function load404Logs() { setNotFoundLoading(true); const r = await fetch('/api/admin/404-logs', { credentials: 'same-origin' }); const d = await r.json(); if (d.logs) setNotFoundLogs(d.logs); setNotFoundLoading(false); }
+  async function loadTraffic() { setTrafficLoading(true); const r = await fetch(`/api/admin/traffic?days=${trafficDays}`, { credentials: 'same-origin' }); const d = await r.json(); if (d.stats) setTrafficStats(d.stats); if (d.logs) setTrafficLogs(d.logs); setTrafficLoading(false); }
+  async function loadAdminAccessLogs() { setAdminAccessLoading(true); const r = await fetch('/api/admin/access-logs', { credentials: 'same-origin' }); const d = await r.json(); if (d.logs) setAdminAccessLogs(d.logs); setAdminAccessLoading(false); }
   async function loadTrendingQueries() {
     setTrendingLoading(true);
-    try { const r = await fetch(`/api/admin/trending?days=${trendingDays}&country=${trendingCountry}`); const d = await r.json(); if (d.success) setTrendingQueries(d.trends || []); } catch {}
+    try { const r = await fetch(`/api/admin/trending?days=${trendingDays}&country=${trendingCountry}`, { credentials: 'same-origin' }); const d = await r.json(); if (d.success) setTrendingQueries(d.trends || []); } catch {}
     setTrendingLoading(false);
   }
   async function refreshTrendingQueries() {
     setTrendingLoading(true);
-    try { const r = await fetch('/api/admin/trending', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: trendingCountry, autoGenerate: false }) }); const d = await r.json(); if (d.success) setTrendingQueries(d.trends || []); } catch {}
+    try { const r = await fetch('/api/admin/trending', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: trendingCountry, autoGenerate: false }) }); const d = await r.json(); if (d.success) setTrendingQueries(d.trends || []); } catch {}
     setTrendingLoading(false);
   }
   async function runAutoOptimization() {
     if (!confirm(`Run automatic SEO optimization for ${trendingCountry}?`)) return;
     setTrendingLoading(true);
-    try { const r = await fetch('/api/admin/auto-optimize', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: trendingCountry }) }); const d = await r.json(); if (d.success) { alert(`✅ Optimization complete! Fetched ${d.trendsCount} trends and optimized ${d.optimizedPagesCount} pages.`); loadTrendingQueries(); } else alert('❌ ' + d.message); } catch { alert('❌ Error'); }
+    try { const r = await fetch('/api/admin/auto-optimize', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ country: trendingCountry }) }); const d = await r.json(); if (d.success) { alert(`✅ Optimization complete! Fetched ${d.trendsCount} trends and optimized ${d.optimizedPagesCount} pages.`); loadTrendingQueries(); } else alert('❌ ' + d.message); } catch { alert('❌ Error'); }
     setTrendingLoading(false);
   }
   async function generateVideo() {
     if (!videoStudioTopic.trim()) { setVideoStudioError('Please enter a topic.'); return; }
     setVideoStudioLoading(true); setVideoStudioScript(null); setVideoStudioError('');
-    try { const r = await fetch('/api/admin/video-generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: videoStudioTopic.trim(), toolName: videoStudioToolName.trim() || undefined, toolSlug: videoStudioToolSlug.trim() || undefined }) }); const d = await r.json(); if (d.success) { setVideoStudioScript(d.script); setVideoStudioClips(d.videoClips || []); } else setVideoStudioError(d.message || 'Failed'); } catch (e: any) { setVideoStudioError(e.message); }
+    try { const r = await fetch('/api/admin/video-generate', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic: videoStudioTopic.trim(), toolName: videoStudioToolName.trim() || undefined, toolSlug: videoStudioToolSlug.trim() || undefined }) }); const d = await r.json(); if (d.success) { setVideoStudioScript(d.script); setVideoStudioClips(d.videoClips || []); } else setVideoStudioError(d.message || 'Failed'); } catch (e: any) { setVideoStudioError(e.message); }
     setVideoStudioLoading(false);
   }
 

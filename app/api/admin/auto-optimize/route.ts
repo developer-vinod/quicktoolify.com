@@ -1,8 +1,12 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { fetchTrendingQueries, saveTrendingQueriesToSupabase } from '@/lib/trending-content';
 import { generateSEOMetadataForQuery, saveOptimizedPage, createOptimizationTask, updateTaskStatus } from '@/lib/seo-optimizer';
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers';
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
+  if (!isAuthorized(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await request.json();
     const { country = 'US', autoGeneratePages = false } = body;

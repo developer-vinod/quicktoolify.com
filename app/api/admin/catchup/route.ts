@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateAndSave } from '@/lib/blog-generator';
 import { publishToAll } from '@/lib/blog-publisher';
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers';
 
 export const maxDuration = 10
 
 export async function POST(request: NextRequest) {
+  if (!isAuthorized(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await request.json();
     const count = Math.min(body.count || 1, 3); // Max 3 at a time

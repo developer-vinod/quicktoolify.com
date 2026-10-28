@@ -12,12 +12,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [showCode, setShowCode] = useState(false);
 
   useEffect(() => {
-    const stored = sessionStorage.getItem('admin_authed');
-    // Always allow access in development
-    if (stored === '1' || process.env.NODE_ENV === 'development') {
+    let active = true;
+    if (process.env.NODE_ENV === 'development') {
       setAuthed(true);
+      setChecking(false);
+      return () => { active = false; };
     }
-    setChecking(false);
+
+    fetch('/api/admin/verify', { credentials: 'same-origin', cache: 'no-store' })
+      .then((res) => { if (active && res.ok) setAuthed(true); })
+      .catch(() => {})
+      .finally(() => { if (active) setChecking(false); });
+
+    return () => { active = false; };
   }, []);
 
   async function handleLogin(e: React.FormEvent) {
@@ -32,7 +39,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       });
       const data = await res.json();
       if (data.success) {
-        sessionStorage.setItem('admin_authed', '1');
         setAuthed(true);
       } else {
         setError('Invalid access code. Please try again.');
@@ -45,8 +51,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   function handleLogout() {
-    sessionStorage.removeItem('admin_authed');
     setAuthed(false);
+    void fetch('/api/admin/verify', { method: 'DELETE', credentials: 'same-origin' });
   }
 
   if (checking) {

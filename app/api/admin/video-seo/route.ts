@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers';
 
 export const maxDuration = 30;
 
@@ -287,6 +288,9 @@ ${toolName} free, ${toolName} without signup, ${toolName} no watermark, ${toolNa
 
 // ─── POST handler ─────────────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const body = await req.json();
     const { toolName, toolSlug, category, scenes, voiceoverScript } = body as {

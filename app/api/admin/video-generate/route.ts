@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateVideoScript } from '@/lib/video-generator';
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers';
 
 export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const { topic, toolName, toolSlug } = await req.json() as {
       topic: string; toolName?: string; toolSlug?: string;

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers';
 
 export const maxDuration = 60;
 
@@ -97,6 +98,9 @@ async function uploadToCloudinary(
 
 // ─── POST handler ─────────────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const payload = await req.json() as ExportPayload;
     const { videoBase64, thumbnailBase64, thumbnailVertBase64, meta } = payload;

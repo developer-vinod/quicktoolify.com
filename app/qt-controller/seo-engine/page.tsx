@@ -17,8 +17,6 @@ interface Stats {
   last_run: string; gsc_connected: boolean;
 }
 
-const CRON_SECRET = process.env.NEXT_PUBLIC_CRON_SECRET || '';
-
 export default function SEOEnginePage() {
   const [logs, setLogs] = useState<SEOLog[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
@@ -27,27 +25,33 @@ export default function SEOEnginePage() {
   const [runMode, setRunMode] = useState<'full' | 'blog' | 'index' | 'analyze'>('full');
   const [runResult, setRunResult] = useState<any>(null);
   const [error, setError] = useState('');
-  const [secretInput, setSecretInput] = useState('');
   const [authed, setAuthed] = useState(false);
   const [dbCounts, setDbCounts] = useState<Record<string, number> | null>(null);
   const [dbLoading, setDbLoading] = useState(false);
   const [cleanupRunning, setCleanupRunning] = useState(false);
   const [cleanupResult, setCleanupResult] = useState<any>(null);
 
-  function getSecret() { return secretInput || sessionStorage.getItem('cron_secret') || ''; }
-
   useEffect(() => {
-    const stored = sessionStorage.getItem('admin_authed');
-    if (stored === '1') { setAuthed(true); loadData(); }
-    else setLoading(false);
+    let active = true;
+    fetch('/api/admin/verify', { credentials: 'same-origin', cache: 'no-store' })
+      .then((res) => {
+        if (!active) return;
+        if (res.ok) {
+          setAuthed(true);
+          void loadData();
+        } else {
+          setLoading(false);
+        }
+      })
+      .catch(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   async function loadData() {
     setLoading(true);
     try {
-      const s = getSecret();
       const r = await fetch('/api/admin/seo-engine-status?limit=14', {
-        headers: { Authorization: `Bearer ${s}` },
+        credentials: 'same-origin',
       });
       const d = await r.json();
       if (d.success) { setLogs(d.logs || []); setStats(d.stats); }
@@ -59,13 +63,12 @@ export default function SEOEnginePage() {
   async function runEngine() {
     setRunning(true); setRunResult(null); setError('');
     try {
-      const s = getSecret();
       const r = await fetch('/api/admin/seo-engine-status', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${s}`,
         },
+        credentials: 'same-origin',
         body: JSON.stringify({ mode: runMode }),
       });
       const d = await r.json();
@@ -79,9 +82,8 @@ export default function SEOEnginePage() {
   async function loadDbCounts() {
     setDbLoading(true);
     try {
-      const s = getSecret();
       const r = await fetch('/api/admin/db-cleanup', {
-        headers: { Authorization: `Bearer ${s}` },
+        credentials: 'same-origin',
       });
       const d = await r.json();
       if (d.success) setDbCounts(d.table_counts);
@@ -93,10 +95,9 @@ export default function SEOEnginePage() {
     if (!confirm('Run monthly cleanup? This will delete old traffic logs, trending data, and tasks per the retention policy. Blog posts are NEVER deleted.')) return;
     setCleanupRunning(true); setCleanupResult(null);
     try {
-      const s = getSecret();
       const r = await fetch('/api/admin/db-cleanup', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${s}` },
+        credentials: 'same-origin',
       });
       const d = await r.json();
       setCleanupResult(d);
@@ -109,18 +110,8 @@ export default function SEOEnginePage() {
     <div style={{ minHeight: '100vh', background: '#f4f6fb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'system-ui' }}>
       <div style={{ background: '#fff', borderRadius: 16, padding: 32, maxWidth: 360, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', border: '1px solid #e8ecf4' }}>
         <h1 style={{ fontSize: '1.2rem', fontWeight: 700, marginBottom: 8 }}>🤖 SEO Engine</h1>
-        <p style={{ color: '#6b7280', fontSize: '0.85rem', marginBottom: 20 }}>Enter your CRON_SECRET to access.</p>
-        <input type="password" placeholder="CRON_SECRET" value={secretInput}
-          onChange={e => setSecretInput(e.target.value)}
-          style={{ width: '100%', padding: '10px 14px', borderRadius: 10, border: '2px solid #e5e7eb', fontSize: '0.9rem', marginBottom: 12, outline: 'none', boxSizing: 'border-box' }}
-        />
-        <button onClick={() => { sessionStorage.setItem('cron_secret', secretInput); setAuthed(true); loadData(); }}
-          style={{ width: '100%', padding: 12, borderRadius: 10, border: 'none', background: '#f97316', color: '#fff', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer' }}>
-          Access Dashboard →
-        </button>
-        <p style={{ marginTop: 12, fontSize: '0.75rem', color: '#9ca3af', textAlign: 'center' }}>
-          Or <a href="/qt-controller" style={{ color: '#6366f1' }}>go to main admin panel</a>
-        </p>
+        <p style={{ color: '#6b7280', fontSize: '0.85rem', marginBottom: 20 }}>Log in through the main admin panel to access this page.</p>
+        <a href="/qt-controller" style={{ color: '#6366f1' }}>Go to main admin panel</a>
       </div>
     </div>
   );
