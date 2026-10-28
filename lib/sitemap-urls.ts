@@ -176,11 +176,11 @@ export const LIVE_TOOL_SLUGS: string[] = [
   'password-generator',
   'what-is-my-ip',
   'dns-lookup',
-  'port-scanner',
+  // Excluded pending a real server-side scanning implementation.
   // ssl-checker already listed above under SEO Tools — removed duplicate
   'traceroute-tool',
   'ip-whois-lookup',
-  'website-downtime-checker',
+  // Excluded pending a real server-side check (browser fetches are CORS-limited).
 
   // ── File Tools ───────────────────────────────────────────────────────────
   'file-compressor',
@@ -200,7 +200,7 @@ export const LIVE_TOOL_SLUGS: string[] = [
 
   // ── Video Tools ──────────────────────────────────────────────────────────
   'video-to-mp3',
-  'video-trimmer',
+  // Excluded until the page performs actual video trimming instead of returning the original file.
   'video-compressor',
   'video-to-gif',
   'mp4-to-gif',

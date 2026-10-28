@@ -172,25 +172,19 @@ export async function getAllBlogsFromSupabase(): Promise<BlogPost[]> {
   try {
     const supabase = getClient()
 
-    // Try ordering by published_at first (new column), fall back to publish_date
-    let { data, error } = await supabase
+    // Only public posts belong in page output or the sitemap. If this query
+    // fails (including a missing status column), fail closed instead of
+    // returning drafts through an unfiltered fallback.
+    const { data, error } = await supabase
       .from('blog_posts')
       .select('*')
       .eq('status', 'published')
       .order('publish_date', { ascending: false })
 
-    if (error) {
-      // Try without status filter (in case status column is different)
-      const res = await supabase
-        .from('blog_posts')
-        .select('*')
-        .order('created_at', { ascending: false })
-      data = res.data
-      error = res.error
-    }
-
     if (error || !data) return []
-    return data.map((row: Record<string, unknown>) => fromDbRow(row))
+    return data
+      .map((row: Record<string, unknown>) => fromDbRow(row))
+      .filter(post => post.status === 'published' && post.slug.trim().length > 0)
   } catch {
     return []
   }
@@ -206,6 +200,7 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | null> {
       .from('blog_posts')
       .select('*')
       .eq('slug', slug)
+      .eq('status', 'published')
       .single()
     if (error || !data) return null
     return fromDbRow(data as Record<string, unknown>)
@@ -223,8 +218,9 @@ export async function getAllBlogSlugs(): Promise<string[]> {
     const { data, error } = await supabase
       .from('blog_posts')
       .select('slug')
+      .eq('status', 'published')
     if (error || !data) return []
-    return data.map((b: { slug: string }) => b.slug)
+    return [...new Set(data.map((b: { slug: string }) => b.slug).filter(slug => typeof slug === 'string' && slug.trim()))]
   } catch {
     return []
   }

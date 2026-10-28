@@ -117,7 +117,15 @@ function analyzeToolPage (slug) {
   try { content = readFileSync(filePath, 'utf8') }
   catch { return { exists: false } }
 
-  const isNoindex = /index:\s*false/.test(content)
+  // Read the general robots directive separately from the nested Googlebot
+  // directive so an index:false in one cannot be mistaken for the other.
+  const robotsPrefix = content.match(/robots\s*:\s*\{([\s\S]*?)(?=googleBot\s*:|\})/)?.[1] ?? ''
+  const robotsIndex = robotsPrefix.match(/\bindex\s*:\s*(true|false)/)?.[1]
+  const googleBotBody = content.match(/googleBot\s*:\s*\{([\s\S]{0,300}?)\}/)?.[1] ?? ''
+  const googleBotIndex = googleBotBody.match(/\bindex\s*:\s*(true|false)/)?.[1]
+  const isNoindex = robotsIndex === 'false' || googleBotIndex === 'false'
+  // A Googlebot-specific `index:true` conflicts with a general noindex.
+  const googleBotIndexConflict = robotsIndex === 'false' && googleBotIndex === 'true'
 
   // Canonical: literal string or TOOL_URL variable pattern
   let canonical = null
@@ -135,7 +143,7 @@ function analyzeToolPage (slug) {
 
   const expectedCanonical = `${SITE}/tools/${slug}`
   const isSelfCanonical   = canonical === expectedCanonical
-  return { exists: true, isNoindex, canonical, isSelfCanonical, expectedCanonical }
+  return { exists: true, isNoindex, googleBotIndexConflict, canonical, isSelfCanonical, expectedCanonical }
 }
 
 /** Return all sub-directories of TOOLS_DIR that have a page.tsx. */
@@ -185,7 +193,9 @@ for (const slug of slugSet) {
     noRouteList.push(slug); failures++; continue
   }
   if (info.isNoindex)               { noindexList.push(slug);   failures++ }
-  if (info.canonical && !info.isSelfCanonical) {
+  if (!info.canonical) {
+    crossCanonList.push(`${slug}  →  missing or unrecognized canonical`); failures++
+  } else if (!info.isSelfCanonical) {
     crossCanonList.push(`${slug}  →  ${info.canonical}`);        failures++
   }
 }
@@ -319,6 +329,46 @@ if (existsSync(blogDynamicRoute)) {
   console.log('         Validate blog content at runtime after deployment.')
 } else {
   fail('Dynamic blog route app/blog/[slug]/page.tsx is MISSING.')
+}
+
+// ──────────────────────────────────────────────────────────────────────────────
+// SECTION 5 — Noindex routes and crawler-directive consistency
+// ──────────────────────────────────────────────────────────────────────────────
+// These are intentional noindex pages (alias routes, demo pages, etc.).
+// Listed here so any accidental addition to LIVE_TOOL_SLUGS is immediately
+// caught by the Section 1 noindex check above.
+// Noindex routes outside the sitemap are informational; contradictory
+// Googlebot index directives are failures because they can undermine noindex.
+// ──────────────────────────────────────────────────────────────────────────────
+console.log('\n── 5. Noindex tool routes outside LIVE_TOOL_SLUGS (informational) ──')
+
+const noindexOutsideSitemap = []
+const googleBotIndexConflicts = []
+for (const routeSlug of allRoutes) {
+  const info = analyzeToolPage(routeSlug)
+  if (!info.exists) continue
+  if (info.googleBotIndexConflict) googleBotIndexConflicts.push(routeSlug)
+  if (slugSet.has(routeSlug) || !info.isNoindex) continue // noindex routes outside sitemap
+  noindexOutsideSitemap.push({ slug: routeSlug, canonical: info.canonical ?? '(none)', isSelfCanonical: info.isSelfCanonical })
+}
+
+if (googleBotIndexConflicts.length) {
+  fail('Googlebot index=true conflicts with robots.index=false on:')
+  googleBotIndexConflicts.forEach(s => console.log('     ' + s))
+} else {
+  pass('Googlebot and general noindex directives are consistent.')
+}
+
+if (noindexOutsideSitemap.length === 0) {
+  pass('No noindex tool routes found outside LIVE_TOOL_SLUGS.')
+} else {
+  console.log(`   ℹ️  ${noindexOutsideSitemap.length} noindex route(s) correctly excluded from sitemap:`)
+  for (const { slug, canonical, isSelfCanonical } of noindexOutsideSitemap) {
+    const canonNote = isSelfCanonical ? '(self-canonical, noindex)' : `(cross-canonical → ${canonical})`
+    console.log(`      ${slug}  ${canonNote}`)
+  }
+  console.log('   These are intentional. If any should be indexed, add them to LIVE_TOOL_SLUGS')
+  console.log('   AND remove robots.index=false from their page.tsx first.')
 }
 
 // ──────────────────────────────────────────────────────────────────────────────

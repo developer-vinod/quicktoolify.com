@@ -29,16 +29,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let blogPages: MetadataRoute.Sitemap = []
   try {
     const posts = await getAllBlogsFromSupabase()
-    blogPages = posts.map(post => {
+    const publishedPosts = posts.filter(post => post.status === 'published' && post.slug.trim().length > 0)
+    blogPages = [...new Map(publishedPosts.map(post => {
       const rawDate = post.published_at || post.publish_date || LAST_MAJOR_UPDATE
       const cleanDate = rawDate ? rawDate.split('T')[0] : LAST_MAJOR_UPDATE
-      return {
+      return [`${SITE}/blog/${post.slug}`, {
         url: `${SITE}/blog/${post.slug}`,
         lastModified: cleanDate,
         changeFrequency: 'weekly' as const,
         priority: 0.8,
-      }
-    })
+      }] as const
+    }))].map(([, page]) => page)
   } catch {
     // Sitemap still works without blog posts if Supabase fails
   }
