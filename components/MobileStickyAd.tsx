@@ -3,8 +3,8 @@
 import AdUnit from '@/components/AdUnit';
 import { useEffect, useState } from 'react';
 
-// Use In-Feed slot for mobile sticky — different from DisplayAd to avoid conflicts
-const SLOT = '1370950622';
+// Dedicated AdSense unit: MobileStickyAd (responsive horizontal placement)
+const SLOT = '8992543867';
 
 /**
  * MobileStickyAd — Sticky bottom banner on mobile (≤768px).
@@ -25,6 +25,7 @@ export default function MobileStickyAd() {
 
   return (
     <div
+      className="mobile-sticky-ad"
       aria-label="Advertisement"
       style={{
         position: 'fixed', bottom: 0, left: 0, right: 0,

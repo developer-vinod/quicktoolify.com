@@ -3,19 +3,18 @@
 import AdUnit from '@/components/AdUnit';
 import { useEffect, useState } from 'react';
 
-// Using Display ad slot (responsive) — works as vertical unit too
-// This slot serves whatever size AdSense deems best for this placement
-const SLOT = '2084432349';
+// Dedicated AdSense unit: StickyLeftAd (responsive vertical placement)
+const SLOT = '2610260503';
 
 /**
- * StickyLeftAd — Fixed left skyscraper (desktop only, ≥1400px viewport)
+ * StickyLeftAd — Fixed left skyscraper on very wide desktops (≥1740px).
  * Uses responsive display slot — AdSense auto-sizes to 160x600 or 300x600
  */
 export default function StickyLeftAd() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const check = () => setShow(window.innerWidth >= 1400);
+    const check = () => setShow(window.innerWidth >= 1740);
     check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);

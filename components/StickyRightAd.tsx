@@ -3,17 +3,17 @@
 import AdUnit from '@/components/AdUnit';
 import { useEffect, useState } from 'react';
 
-// Using In-Article slot for right sticky — different from left to avoid conflict
-const SLOT = '9057868952';
+// Dedicated AdSense unit: StickyRightAd (responsive vertical placement)
+const SLOT = '5244870541';
 
 /**
- * StickyRightAd — Fixed right skyscraper (desktop only, ≥1400px viewport)
+ * StickyRightAd — Fixed right skyscraper on very wide desktops (≥1740px).
  */
 export default function StickyRightAd() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const check = () => setShow(window.innerWidth >= 1400);
+    const check = () => setShow(window.innerWidth >= 1740);
     check();
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);

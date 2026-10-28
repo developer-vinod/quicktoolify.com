@@ -188,7 +188,7 @@ const itemListSchema = {
   itemListElement: [
     { '@type': 'ListItem', position: 1,  name: 'Image Tools — 20+ free tools',      url: `${SITE}/category/image-tools` },
     { '@type': 'ListItem', position: 2,  name: 'PDF Tools — 15+ free tools',        url: `${SITE}/category/pdf-tools` },
-    { '@type': 'ListItem', position: 3,  name: 'Video Tools — 12+ free tools',      url: `${SITE}/category/video-tools` },
+    { '@type': 'ListItem', position: 3,  name: 'Video Tools — 17+ free tools',      url: `${SITE}/category/video-tools` },
     { '@type': 'ListItem', position: 4,  name: 'Audio Tools — 17+ free tools',      url: `${SITE}/category/audio-tools` },
     { '@type': 'ListItem', position: 5,  name: 'SEO Tools — 15+ free tools',        url: `${SITE}/category/seo-tools` },
     { '@type': 'ListItem', position: 6,  name: 'Developer Tools — 25+ free tools',  url: `${SITE}/category/developer-tools` },
