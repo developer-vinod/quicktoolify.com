@@ -73,12 +73,14 @@ const relatedTools = [
     iconBg: '#dbeafe',
     iconColor: '#3b82f6'
   },
+  // youtube-tools-hub removed — page lives at /youtube-tools-hub (not /tools/youtube-tools-hub)
+  // and is noindex; linking here generated a 404.
   {
-    slug: 'youtube-tools-hub',
-    name: 'YouTube Tools Hub',
-    description: 'All your YouTube tools in one place',
-    iconBg: '#fee2e2',
-    iconColor: '#ef4444'
+    slug: 'currency-converter',
+    name: 'Currency Converter',
+    description: 'Convert between 150+ currencies with live rates',
+    iconBg: '#d1fae5',
+    iconColor: '#10b981'
   }
 ];
 
@@ -118,7 +120,7 @@ const _howToSchema_tax_calculator = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the Tax Calculator. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/tax-calculator' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the Tax Calculator requires.", url: 'https://www.quicktoolify.com/tools/tax-calculator' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/tax-calculator' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/tax-calculator' }
   ],
 };
 
@@ -211,17 +213,17 @@ export default function TaxCalculatorPage() {
 
         <section className="j2p-seo-section" aria-label="About tax-calculator">
           <div className="j2p-seo-content">
-            <h2 id="about">Tax Calculator â€” Calculate Income Tax Free Online | India 2024-25</h2>
+            <h2 id="about">Tax Calculator — Calculate Income Tax Free Online | India 2024-25</h2>
             <p>Calculate income tax under old and new tax regimes for India. Updated for 2024-25 tax slabs. Get exact tax liability and savings.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
-                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
-                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: '\u26A1', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
+                { icon: '\uD83D\uDD12', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: '\uD83D\uDEAB', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: '\uD83D\uDCAF', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: '\uD83D\uDCF1', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
+                { icon: '\uD83C\uDF10', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -242,7 +244,7 @@ export default function TaxCalculatorPage() {
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                   1
                 </div>
-                <div className="text-4xl mb-4">ðŸŒ</div>
+                <div className="text-4xl mb-4">{"\uD83C\uDF0D"}</div>
                 <h3 className="text-xl font-bold mb-2">Select Country</h3>
                 <p className="text-slate-600">Choose which country you want to calculate taxes for.</p>
               </div>
@@ -250,7 +252,7 @@ export default function TaxCalculatorPage() {
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                   2
                 </div>
-                <div className="text-4xl mb-4">ðŸ’µ</div>
+                <div className="text-4xl mb-4">{"\uD83D\uDCB5"}</div>
                 <h3 className="text-xl font-bold mb-2">Enter Income</h3>
                 <p className="text-slate-600">Enter your gross annual income for the year 2026.</p>
               </div>
@@ -258,7 +260,7 @@ export default function TaxCalculatorPage() {
                 <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                   3
                 </div>
-                <div className="text-4xl mb-4">ðŸ“Š</div>
+                <div className="text-4xl mb-4">{"\uD83D\uDCCA"}</div>
                 <h3 className="text-xl font-bold mb-2">Get Estimate</h3>
                 <p className="text-slate-600">Instantly see your estimated tax liability and effective rate.</p>
               </div>

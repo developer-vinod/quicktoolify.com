@@ -79,7 +79,6 @@ export default function StylePage() {
       <SimpleAdSlots position='top' />
       <StyleClient />
       <div className='j2p-stats-bar'>
-        <div className='j2p-stat'><span className='j2p-stat-num'>2.3K+</span><span className='j2p-stat-lbl'>Reviews</span></div>
         <div className='j2p-stat-div' />
         <div className='j2p-stat'><span className='j2p-stat-num'>Multiple</span><span className='j2p-stat-lbl'>Styles</span></div>
         <div className='j2p-stat-div' />

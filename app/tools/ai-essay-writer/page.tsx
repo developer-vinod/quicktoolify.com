@@ -72,12 +72,14 @@ const relatedTools = [
     iconBg: '#dbeafe',
     iconColor: '#3b82f6'
   },
+  // youtube-tools-hub removed — page lives at /youtube-tools-hub (not /tools/youtube-tools-hub)
+  // and is noindex; linking here generated a 404.
   {
-    slug: 'youtube-tools-hub',
-    name: 'YouTube Tools Hub',
-    description: 'All your YouTube tools in one place',
-    iconBg: '#fee2e2',
-    iconColor: '#ef4444'
+    slug: 'ai-content-generator',
+    name: 'AI Content Generator',
+    description: 'Generate articles, blogs and product descriptions with AI',
+    iconBg: '#fef3c7',
+    iconColor: '#f59e0b'
   }
 ];
 
@@ -117,7 +119,7 @@ const _howToSchema_ai_essay_writer = {
   step: [
     { '@type': 'HowToStep', position: 1, name: "Open the Tool", text: "Visit QuickToolify and open the AI Essay Writer. No signup or installation required.", url: 'https://www.quicktoolify.com/tools/ai-essay-writer' },
     { '@type': 'HowToStep', position: 2, name: "Input Your Data", text: "Upload your file or enter your text/URL depending on what the AI Essay Writer requires.", url: 'https://www.quicktoolify.com/tools/ai-essay-writer' },
-    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output â€” free, no watermark.", url: 'https://www.quicktoolify.com/tools/ai-essay-writer' }
+    { '@type': 'HowToStep', position: 3, name: "Get Results", text: "Results are generated instantly. Download or copy your output — free, no watermark.", url: 'https://www.quicktoolify.com/tools/ai-essay-writer' }
   ],
 };
 
@@ -210,17 +212,17 @@ export default function AiEssayWriterPage() {
 
         <section className="j2p-seo-section" aria-label="About ai-essay-writer">
           <div className="j2p-seo-content">
-            <h2 id="about">Ai Essay Writer â€” Free Online Tool</h2>
+            <h2 id="about">Ai Essay Writer — Free Online Tool</h2>
             <p>Use this free online tool instantly. No signup, no watermark, 100% free forever. Works on all devices.</p>
             <h3 id="usecases">Why Use This Tool?</h3>
             <div className="j2p-usecases-grid">
               {[
-                { icon: 'âš¡', title: 'Instant Results', description: 'Get results in seconds â€” no waiting, no processing queue, no delays.' },
-                { icon: 'ðŸ”’', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
-                { icon: 'ðŸš«', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
-                { icon: 'ðŸ’¯', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
-                { icon: 'ðŸ“±', title: 'All Devices', description: 'Works on desktop, tablet and mobile â€” iPhone, Android, any browser.' },
-                { icon: 'ðŸŒ', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
+                { icon: '\u26A1', title: 'Instant Results', description: 'Get results in seconds — no waiting, no processing queue, no delays.' },
+                { icon: '\uD83D\uDD12', title: '100% Private', description: 'All processing happens in your browser. Files never leave your device.' },
+                { icon: '\uD83D\uDEAB', title: 'No Signup', description: 'Open the tool and use it immediately. No account or registration needed.' },
+                { icon: '\uD83D\uDCAF', title: 'Always Free', description: 'Not a trial, not freemium. 100% free forever with no hidden charges.' },
+                { icon: '\uD83D\uDCF1', title: 'All Devices', description: 'Works on desktop, tablet and mobile — iPhone, Android, any browser.' },
+                { icon: '\uD83C\uDF10', title: 'No Install', description: 'Pure browser-based tool. No software download or installation required.' },
               ].map((uc, i) => (
                 <div key={i} className="j2p-usecase-card">
                   <span className="j2p-uc-icon">{uc.icon}</span>
@@ -241,7 +243,7 @@ export default function AiEssayWriterPage() {
                 <div className="w-12 h-12 bg-gradient-to-r from-amber-500 to-yellow-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                   1
                 </div>
-                <div className="text-4xl mb-4">ðŸ“</div>
+                <div className="text-4xl mb-4">{"\uD83D\uDCDD"}</div>
                 <h3 className="text-xl font-bold mb-2">Enter Topic</h3>
                 <p className="text-slate-600">Tell us what your essay should be about.</p>
               </div>
@@ -249,7 +251,7 @@ export default function AiEssayWriterPage() {
                 <div className="w-12 h-12 bg-gradient-to-r from-amber-500 to-yellow-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                   2
                 </div>
-                <div className="text-4xl mb-4">âœï¸</div>
+                <div className="text-4xl mb-4">{"\u270D\uFE0F"}</div>
                 <h3 className="text-xl font-bold mb-2">Choose Options</h3>
                 <p className="text-slate-600">Select essay type, tone, and word count.</p>
               </div>
@@ -257,7 +259,7 @@ export default function AiEssayWriterPage() {
                 <div className="w-12 h-12 bg-gradient-to-r from-amber-500 to-yellow-600 text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
                   3
                 </div>
-                <div className="text-4xl mb-4">ðŸŽ‰</div>
+                <div className="text-4xl mb-4">{"\uD83C\uDF89"}</div>
                 <h3 className="text-xl font-bold mb-2">Get Essay</h3>
                 <p className="text-slate-600">Generate your essay in seconds!</p>
               </div>

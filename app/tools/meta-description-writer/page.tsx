@@ -105,7 +105,6 @@ export default function MetaDescriptionPage() {
 
       {/* Stats Bar */}
       <div className='j2p-stats-bar'>
-        <div className='j2p-stat'><span className='j2p-stat-num'>3.1K+</span><span className='j2p-stat-lbl'>Reviews</span></div>
         <div className='j2p-stat-div' />
         <div className='j2p-stat'><span className='j2p-stat-num'>150-160</span><span className='j2p-stat-lbl'>Characters</span></div>
         <div className='j2p-stat-div' />

@@ -106,7 +106,6 @@ export default function ContentOptimizerPage() {
 
       {/* Stats Bar */}
       <div className='j2p-stats-bar'>
-        <div className='j2p-stat'><span className='j2p-stat-num'>2.5K+</span><span className='j2p-stat-lbl'>Reviews</span></div>
         <div className='j2p-stat-div' />
         <div className='j2p-stat'><span className='j2p-stat-num'>Instant</span><span className='j2p-stat-lbl'>Optimization</span></div>
         <div className='j2p-stat-div' />
