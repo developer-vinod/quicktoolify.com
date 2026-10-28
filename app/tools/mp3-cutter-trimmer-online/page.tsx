@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://www.quicktoolify.com/api/og?title=MP3%20Cutter%20Online%20Free&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5', width: 1200, height: 630, alt: 'MP3 Cutter Online Free â€” Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'MP3 Cutter Online Free', description: 'Trim and cut MP3 files instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=MP3%20Cutter%20Online%20Free&category=Audio%20Tools&color=%23f59e0b&emoji=%F0%9F%8E%B5'] },
-  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [

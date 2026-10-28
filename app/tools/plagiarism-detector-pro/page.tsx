@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F', width: 1200, height: 630, alt: 'Plagiarism Checker Advanced â€” Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'Plagiarism Checker â€” Free Online', description: 'Detect duplicate content instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=Plagiarism%20Checker%20Advanced&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F'] },
-  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [

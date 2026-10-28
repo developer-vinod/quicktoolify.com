@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://www.quicktoolify.com/api/og?title=IP%20WHOIS%20Lookup&category=Web%20Tools&color=%230ea5e9&emoji=%F0%9F%8C%90', width: 1200, height: 630, alt: 'IP WHOIS Lookup â€” Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'IP WHOIS Lookup â€” Free Online', description: 'Look up IP location, ISP, ASN instantly. Free, no signup.', images: ['https://www.quicktoolify.com/api/og?title=IP%20WHOIS%20Lookup&category=Web%20Tools&color=%230ea5e9&emoji=%F0%9F%8C%90'] },
-  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [

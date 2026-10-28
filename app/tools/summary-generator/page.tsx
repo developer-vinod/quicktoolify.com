@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title: 'AI Summary Generator — Free Online | QuickToolify', description: 'Summarize any text free with AI. No signup, instant.', images: ['https://www.quicktoolify.com/api/og?title=AI%20Summary%20Generator&category=Text%20Tools&color=%2314b8a6&emoji=%E2%9C%8D%EF%B8%8F'] },
   alternates: { canonical: 'https://www.quicktoolify.com/tools/ai-summarizer' },
-  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const appSchema = {

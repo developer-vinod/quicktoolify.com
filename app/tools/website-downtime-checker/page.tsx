@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: 'https://www.quicktoolify.com/tools/website-downtime-checker',
   },
   alternates: { canonical: 'https://www.quicktoolify.com/tools/website-downtime-checker' },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 }
 
 const faqs = [

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: 'https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81', width: 1200, height: 630, alt: 'QR Code Generator â€” Free Online Tool at QuickToolify' }],
   },
   twitter: { card: 'summary_large_image', title: 'QR Code Generator â€” Free Online', description: 'Generate QR codes free. Download PNG instantly. No signup.', images: ['https://www.quicktoolify.com/api/og?title=QR%20Code%20Generator&category=File%20Tools&color=%2384cc16&emoji=%F0%9F%93%81'] },
-  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const faqs = [

@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     url: 'https://www.quicktoolify.com/tools/port-scanner',
   },
   alternates: { canonical: 'https://www.quicktoolify.com/tools/port-scanner' },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
 };
 const faqs = [
   {

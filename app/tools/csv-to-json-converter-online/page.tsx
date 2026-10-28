@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     index: false,
     follow: true,
     googleBot: {
-      index: true,
+      index: false,
       follow: true,
       'max-snippet': -1,
       'max-image-preview': 'large',

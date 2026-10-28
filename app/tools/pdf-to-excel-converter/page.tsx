@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title: 'PDF to Excel Converter — Free Online | QuickToolify', description: 'Convert PDF to Excel free. Extract tables. No signup.', images: ['https://www.quicktoolify.com/api/og?title=PDF%20to%20Excel%20Converter&category=Excel%20Tools&color=%2322c55e&emoji=%F0%9F%93%8A'] },
   alternates: { canonical: 'https://www.quicktoolify.com/tools/pdf-to-excel' },
-  robots: { index: false, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true, 'max-snippet': -1, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 }
 
 const appSchema = {
