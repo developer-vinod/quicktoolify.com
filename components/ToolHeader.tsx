@@ -76,7 +76,6 @@ export default function ToolHeader({
             <div className="th-title-block">
               <div className="th-title-line">
                 <h1 className="th-title">{title}</h1>
-                <span className="th-ai-badge">AI Powered</span>
               </div>
               {subtitle ? <p className="th-subtitle">{subtitle}</p> : null}
               {description && <p className="th-desc">{description}</p>}

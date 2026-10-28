@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     images: ['https://www.quicktoolify.com/og-youtube-hub.jpg']
   },
   robots: {
-    index: true,
+    index: false,
     follow: true
   },
   alternates: {
@@ -116,8 +116,6 @@ export default function YouTubeToolsHubPage() {
           title="YouTube Tools Hub"
           subtitle="All Your Favorite YouTube Tools in One Place"
           description="Free online YouTube tools optimized for users in the US, UK, Canada, Australia, Germany, and France."
-          rating={4.8}
-          reviews="10,000+"
         />
         <SimpleAdSlots position="top" />
 

@@ -14,28 +14,14 @@ interface CategoryTestimonialsProps {
 }
 
 export default function CategoryTestimonials({ testimonials, categoryColor }: CategoryTestimonialsProps) {
-  const aggregateRating = {
-    '@context': 'https://schema.org',
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    reviewCount: '2143',
-    bestRating: '5',
-    worstRating: '1',
-  };
+  if (testimonials.length === 0) return null
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aggregateRating) }} />
-      
       <section className="cat-testimonials-section">
         <div className="container">
           <div className="cat-testimonials-header">
             <h2 className="cat-testimonials-title">Trusted by Millions</h2>
-            <div className="cat-rating-badge" style={{ borderColor: categoryColor }}>
-              <span className="cat-rating-stars">★★★★★</span>
-              <span className="cat-rating-text">4.8/5</span>
-              <span className="cat-rating-count">(2,143 reviews)</span>
-            </div>
           </div>
 
           <div className="cat-testimonials-grid">

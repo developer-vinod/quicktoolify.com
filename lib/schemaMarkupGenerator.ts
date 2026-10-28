@@ -35,12 +35,12 @@ export function generateToolSchema(tool: {
       'availability': 'https://schema.org/InStock',
       'url': toolUrl
     },
-    'aggregateRating': {
+    ...(tool.rating !== undefined && tool.reviews ? { 'aggregateRating': {
       '@type': 'AggregateRating',
-      'ratingValue': tool.rating || 4.9,
-      'reviewCount': parseInt(tool.reviews?.replace(/[^\d]/g, '') || '12500'),
-      'ratingCount': parseInt(tool.reviews?.replace(/[^\d]/g, '') || '12500')
-    },
+      'ratingValue': tool.rating,
+      'reviewCount': parseInt(tool.reviews.replace(/[^\d]/g, ''), 10),
+      'ratingCount': parseInt(tool.reviews.replace(/[^\d]/g, ''), 10)
+    } } : {}),
     'author': {
       '@type': 'Organization',
       '@id': `${baseUrl}/#organization`,
