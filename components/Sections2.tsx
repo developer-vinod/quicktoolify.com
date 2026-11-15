@@ -1,20 +1,15 @@
 'use client';
 import { Fragment, useState } from 'react';
-import { categories as toolCategories } from '@/lib/categories';
-import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls';
-import { HOMEPAGE_FAQS } from '@/lib/homepage-content';
-
-const liveToolSlugs = new Set(LIVE_TOOL_SLUGS);
-const liveToolCount = liveToolSlugs.size;
-const liveCategoryCount = new Set(toolCategories.map((category) => category.slug)).size;
-
-function getCategoryToolCount(slug: string) {
-  const category = toolCategories.find((item) => item.slug === slug);
-  return category
-    ? new Set(category.tools.filter((tool) => tool.isLive && liveToolSlugs.has(tool.slug)).map((tool) => tool.slug)).size
-    : 0;
-}
+import { HOMEPAGE_FAQS } from '@/lib/homepage-faqs';
 import Image from 'next/image';
+
+interface Sections2Props {
+  liveToolCount: number;
+  liveCategoryCount: number;
+  categoryToolCounts: Record<string, number>;
+}
+
+const faqs = HOMEPAGE_FAQS;
 
 const categories = [
   { name: 'AI Writer Tools',    sub: 'Write, rewrite & generate content with AI.',          count: '15+', color: '#b91c1c', bg: '#fee2e2', slug: 'ai-writer-tools',    icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
@@ -35,9 +30,7 @@ const categories = [
   { name: 'File Tools',         sub: 'Split, merge, compress & manage files.',             count: '8+',  color: '#b45309', bg: '#fef3c7', slug: 'file-tools',          icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" strokeWidth="1.8"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> },
 ];
 
-const faqs = HOMEPAGE_FAQS;
-
-export default function Sections2() {
+export default function Sections2({ liveToolCount, liveCategoryCount, categoryToolCounts }: Sections2Props) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
@@ -119,7 +112,7 @@ export default function Sections2() {
                       <p className="cat-desc">{cat.sub}</p>
                     </div>
                   </div>
-                  <p className="cat-count" style={{ color: cat.color }}>{getCategoryToolCount(cat.slug)} listed tools</p>
+                  <p className="cat-count" style={{ color: cat.color }}>{categoryToolCounts[cat.slug] || 0} listed tools</p>
                   <a href={`/category/${cat.slug}`} className="cat-btn" style={{ background: cat.color }}>
                     Explore Tools →
                   </a>

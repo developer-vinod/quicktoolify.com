@@ -1,13 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { categories } from '@/lib/categories';
 
 interface RelatedTool {
   name: string;
   slug: string;
   description: string;
   category?: string;
+}
+
+interface SimpleTool {
+  slug: string;
+  name: string;
+  desc?: string;
+  isLive?: boolean;
 }
 
 /**
@@ -112,11 +118,13 @@ function LinkCard({ tool, position }: LinkCardProps) {
  * Breadcrumb component with internal links
  */
 export function BreadcrumbNavigation({ 
-  category, 
+  category,
+  categoryName,
   toolName, 
   toolSlug 
 }: { 
-  category: string; 
+  category: string;
+  categoryName?: string;
   toolName: string; 
   toolSlug: string;
 }) {
@@ -128,7 +136,7 @@ export function BreadcrumbNavigation({
         </li>
         <li>
           <Link href={`/category/${category}`}>
-            {getCategoryName(category)}
+            {categoryName || category}
           </Link>
         </li>
         <li aria-current="page">{toolName}</li>
@@ -139,28 +147,21 @@ export function BreadcrumbNavigation({
 
 /**
  * Category related tools component
- * Shows other tools in the same category with internal links
+ * Shows other tools in the same category with internal links.
+ * Pass relatedTools as a prop (computed server-side) to avoid bundling categories.ts.
  */
 export function CategoryRelatedTools({ 
-  category, 
-  currentToolSlug,
-  limit = 5 
+  categoryName,
+  relatedTools,
 }: { 
-  category: string; 
-  currentToolSlug: string;
-  limit?: number;
+  categoryName?: string;
+  relatedTools?: SimpleTool[];
 }) {
-  const categoryData = categories.find(c => c.slug === category);
-  
-  if (!categoryData) return null;
-
-  const relatedTools = categoryData.tools
-    .filter(t => t.slug !== currentToolSlug && t.isLive)
-    .slice(0, limit);
+  if (!relatedTools || relatedTools.length === 0) return null;
 
   return (
     <div className="category-related-section">
-      <h3>More Free {categoryData.name}</h3>
+      <h3>More Free {categoryName || 'Tools'}</h3>
       <div className="tools-grid">
         {relatedTools.map(tool => (
           <Link 
@@ -169,7 +170,7 @@ export function CategoryRelatedTools({
             className="tool-link-card"
           >
             <h4>{tool.name}</h4>
-            <p>{tool.desc}</p>
+            {tool.desc && <p>{tool.desc}</p>}
             <span className="link-arrow">Explore →</span>
           </Link>
         ))}
@@ -179,11 +180,11 @@ export function CategoryRelatedTools({
 }
 
 /**
- * Helper function to get friendly category name
+ * Helper function to get friendly category name — now a simple pass-through.
+ * @deprecated Pass categoryName directly as a prop instead.
  */
-function getCategoryName(slug: string): string {
-  const category = categories.find(c => c.slug === slug);
-  return category?.name || slug;
+export function getCategoryName(slug: string): string {
+  return slug;
 }
 
 // Styles (add to globals.css)

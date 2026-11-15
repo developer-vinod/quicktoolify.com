@@ -8,9 +8,32 @@ import HomepageAds, {
   AdBetween1and2,
   AdBottom,
 } from '../components/HomepageAds'
-import { HOMEPAGE_FAQS } from '@/lib/homepage-content'
+import { HOMEPAGE_FAQS } from '@/lib/homepage-faqs'
+import { categories } from '@/lib/categories'
+import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls'
 
 const SITE = 'https://www.quicktoolify.com';
+
+// ── Server-side precomputation ─────────────────────────────────────────────
+// These values are computed on the server and passed as props to client
+// components, avoiding the need to ship categories.ts (55KB) and
+// sitemap-urls.ts (12KB) to the client bundle.
+const liveToolSlugs = new Set(LIVE_TOOL_SLUGS);
+const liveToolCount = liveToolSlugs.size;
+const uniqueCategories = categories.filter(
+  (cat, idx, arr) => arr.findIndex((c) => c.slug === cat.slug) === idx
+);
+const liveCategoryCount = uniqueCategories.length;
+
+// Per-category live tool count map
+const categoryToolCounts: Record<string, number> = {};
+for (const cat of uniqueCategories) {
+  categoryToolCounts[cat.slug] = new Set(
+    cat.tools
+      .filter((t) => t.isLive && liveToolSlugs.has(t.slug))
+      .map((t) => t.slug)
+  ).size;
+}
 
 export const metadata: Metadata = {
   title: 'Free Online Tools for Files, Images, Text & Code | QuickToolify',
@@ -89,7 +112,10 @@ export default function HomePage() {
         <AdAfterHero />
 
         {/* Sections 1 — Compare, HowItWorks, WhyChoose, AllInOne */}
-        <Sections />
+        <Sections
+          liveToolCount={liveToolCount}
+          liveCategoryCount={liveCategoryCount}
+        />
 
         {/* Featured Guides — fetched from Supabase (no hardcoded slugs) */}
         <FeaturedBlogs />
@@ -98,7 +124,11 @@ export default function HomePage() {
         <AdBetween1and2 />
 
         {/* Sections 2 — Pricing, Categories, WhatCanYouDo, FAQ, CTA */}
-        <Sections2 />
+        <Sections2
+          liveToolCount={liveToolCount}
+          liveCategoryCount={liveCategoryCount}
+          categoryToolCounts={categoryToolCounts}
+        />
 
         {/* ── AD 3: Bottom — Multiplex content recommendation grid ── */}
         <AdBottom />

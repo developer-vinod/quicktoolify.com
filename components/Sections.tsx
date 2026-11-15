@@ -1,16 +1,14 @@
 "use client";
-import { categories } from '@/lib/categories';
 import Link from 'next/link';
 import Image from 'next/image';
 import { AdAfterHowItWorks } from './HomepageAds';
-import { LIVE_TOOL_SLUGS } from '@/lib/sitemap-urls';
 
-// deduplicate categories by slug (categories.ts may contain duplicates)
-const uniqueCategories = categories.filter((cat, idx, arr) => arr.findIndex(c => c.slug === cat.slug) === idx)
-const totalTools = new Set(LIVE_TOOL_SLUGS).size
-const totalCategories = uniqueCategories.length
+interface SectionsProps {
+  liveToolCount: number;
+  liveCategoryCount: number;
+}
 
-export default function Sections() {
+export default function Sections({ liveToolCount: totalTools, liveCategoryCount: totalCategories }: SectionsProps) {
   return (
     <>
       {/* ═══════════════════════════════════════

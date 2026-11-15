@@ -1,6 +1,7 @@
 import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import Script from 'next/script';
 import ConditionalLayout from '@/components/ConditionalLayout';
 import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
@@ -233,10 +234,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://www.google.com" />
         <link rel="dns-prefetch" href="https://www.bing.com" />
         <link rel="dns-prefetch" href="https://yandex.com" />
-        {/* ── Google AdSense — Auto Ads ── */}
-        <script
-          async
+        {/* ── Google AdSense — Auto Ads (deferred until after interactive) ── */}
+        <Script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5889664223485881"
+          strategy="afterInteractive"
           crossOrigin="anonymous"
         />
         {/* ── Google AdSense preconnect (ready for AdSense approval) ── */}
