@@ -797,6 +797,31 @@ const nextConfig = {
         destination: 'https://www.quicktoolify.com/:path*',
         permanent: true,
       },
+      // ── ilovemypdf.com → quicktoolify.com (old domain redirect) ──────────
+      // Redirect root domain: ilovemypdf.com → quicktoolify.com
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'ilovemypdf.com',
+          },
+        ],
+        destination: 'https://www.quicktoolify.com/:path*',
+        permanent: true,
+      },
+      // Redirect www: www.ilovemypdf.com → quicktoolify.com
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.ilovemypdf.com',
+          },
+        ],
+        destination: 'https://www.quicktoolify.com/:path*',
+        permanent: true,
+      },
     ];
   },
 
@@ -826,6 +851,10 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           // Permissions policy — disable unnecessary browser features
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+          // HSTS — force HTTPS for 1 year, include subdomains
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+          // COOP — prevent cross-origin window access (XSS protection)
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
           // Content Security Policy — allow ad networks, analytics, and fonts
           { key: 'Content-Security-Policy', value: "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: data: blob:; script-src-elem 'self' 'unsafe-inline' 'unsafe-eval' https://pagead2.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https: data: blob:; img-src 'self' data: https: https://res.cloudinary.com https://images.pexels.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: data: blob:; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https: data: blob:; object-src 'none'; base-uri 'self'; form-action 'self';" },
         ],

@@ -36,7 +36,7 @@ export default function Footer() {
             {/* Col 1 — Brand */}
             <div className="footer-brand-col">
               <a href="/" className="footer-brand">
-                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="footer-logo" width={32} height={32} />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="footer-logo" width={32} height={32} loading="lazy" />
                 <span className="footer-brand-name">
                   <span className="fb-quick">Quick</span><span className="fb-toolify">Toolify</span>
                 </span>
@@ -75,12 +75,12 @@ export default function Footer() {
 
             {/* Col 2 — Explore */}
             <div className="footer-nav-col">
-              <h4 className="footer-col-title">Explore</h4>
+              <h3 className="footer-col-title">Explore</h3>
               <ul className="footer-links">
                 {[
                   { label: 'All Tools',       href: '/tools' },
                   { label: 'AI Tools',        href: '/category/ai-writer-tools' },
-                  { label: 'By Categories',   href: '/tools' },
+                  { label: 'By Categories',   href: '/#categories' },
                   { label: 'Image Tools',     href: '/category/image-tools' },
                   { label: 'PDF Tools',       href: '/category/pdf-tools' },
                   { label: 'Developer Tools', href: '/category/developer-tools' },
@@ -92,7 +92,7 @@ export default function Footer() {
 
             {/* Col 3 — Categories */}
             <div className="footer-nav-col">
-              <h4 className="footer-col-title">Categories</h4>
+              <h3 className="footer-col-title">Categories</h3>
               <ul className="footer-links">
                 {[
                   { label: 'AI Writer Tools',  href: '/category/ai-writer-tools',  icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> },
@@ -113,7 +113,7 @@ export default function Footer() {
 
             {/* Col 4 — Resources */}
             <div className="footer-nav-col">
-              <h4 className="footer-col-title">Resources</h4>
+              <h3 className="footer-col-title">Resources</h3>
               <ul className="footer-links">
                 {[
                   { label: 'All Tools',         href: '/tools' },
@@ -129,7 +129,7 @@ export default function Footer() {
 
             {/* Col 5 — Company */}
             <div className="footer-nav-col">
-              <h4 className="footer-col-title">Company</h4>
+              <h3 className="footer-col-title">Company</h3>
               <ul className="footer-links">
                 {[
                   { label: 'About Us',           href: '/about' },
@@ -154,7 +154,7 @@ export default function Footer() {
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3"><polyline points="20 6 9 17 4 12"/></svg>
                 </div>
               </div>
-              <h4>Check data handling</h4>
+              <h3>Check data handling</h3>
               <p>Processing and retention depend on the tool. Read its data-handling notes and our Privacy Policy before submitting sensitive information.</p>
               <div className="fpc-badge">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -192,7 +192,7 @@ export default function Footer() {
             {/* Brand */}
             <div className="fb-brand-wrap">
               <a href="/" className="footer-brand">
-                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="footer-logo" width={32} height={32} />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="footer-logo" width={32} height={32} loading="lazy" />
                 <span className="footer-brand-name">
                   <span className="fb-quick">Quick</span><span className="fb-toolify">Toolify</span>
                 </span>

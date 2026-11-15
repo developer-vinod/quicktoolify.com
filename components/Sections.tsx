@@ -222,7 +222,7 @@ export default function Sections() {
             <div className="aio-app-card">
               {/* App header */}
               <div className="aio-app-header">
-                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="aio-app-logo" width={32} height={32} />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="aio-app-logo" width={32} height={32} loading="lazy" />
                 <span className="aio-app-brand"><span style={{color:'#0f172a'}}>Quick</span><span style={{color:'#7c3aed'}}>Toolify</span></span>
               </div>
               {/* Search */}

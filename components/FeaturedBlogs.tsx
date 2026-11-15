@@ -64,6 +64,7 @@ export default async function FeaturedBlogs() {
                     width={80}
                     height={80}
                     className="object-contain"
+                    loading="lazy"
                   />
                 </div>
                 <span className="inline-block px-3 py-1 bg-orange-100 text-orange-800 text-xs font-semibold rounded-full mb-3">
