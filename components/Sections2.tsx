@@ -69,7 +69,7 @@ export default function Sections2() {
             <div className="pd-card pd-card-hero">
               <div className="pd-best-value">BEST VALUE</div>
               <div className="pd-hero-brand">
-                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="" className="pd-logo" width={32} height={32} />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify logo" className="pd-logo" width={32} height={32} />
                 <span>QuickToolify</span>
               </div>
               <ul className="pd-list pd-list-check">

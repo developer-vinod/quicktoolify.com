@@ -96,11 +96,11 @@ export default function DataValidatorClient() {
           }}>
             <div style={{ padding: '15px', backgroundColor: '#dcfce7', borderRadius: '4px' }}>
               <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#16a34a' }}>{validCount}</div>
-              <div style={{ fontSize: '14px', color: '#666' }}>Valid Records</div>
+              <div style={{ fontSize: '14px', color: '#374151' }}>Valid Records</div>
             </div>
             <div style={{ padding: '15px', backgroundColor: '#fee2e2', borderRadius: '4px' }}>
               <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#dc2626' }}>{invalidCount}</div>
-              <div style={{ fontSize: '14px', color: '#666' }}>Invalid Records</div>
+              <div style={{ fontSize: '14px', color: '#374151' }}>Invalid Records</div>
             </div>
           </div>
 

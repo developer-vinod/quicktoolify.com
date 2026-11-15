@@ -44,9 +44,9 @@ export default function FAQ({
             const isOpen = openIndex === i
             return (
               <div key={i} className={`faq-tool-item ${isOpen ? 'faq-tool-item-open' : ''}`}>
-                <button className="faq-tool-q" onClick={() => toggle(i)}>
+                <button className="faq-tool-q" onClick={() => toggle(i)} aria-expanded={isOpen}>
                   <span>{faq.question}</span>
-                  <span className={`faq-tool-chevron ${isOpen ? 'faq-tool-chevron-open' : ''}`}>
+                  <span className={`faq-tool-chevron ${isOpen ? 'faq-tool-chevron-open' : ''}`} aria-hidden="true">
                     {isOpen
                       ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 15l-6-6-6 6"/></svg>
                       : <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M6 9l6 6 6-6"/></svg>
@@ -87,9 +87,9 @@ export default function FAQ({
             const isOpen = openIndex === idx
             return (
               <div key={idx} className={`faq-tool-item ${isOpen ? 'faq-tool-item-open' : ''}`}>
-                <button className="faq-tool-q" onClick={() => toggle(idx)}>
+                <button className="faq-tool-q" onClick={() => toggle(idx)} aria-expanded={isOpen}>
                   <span>{faq.question}</span>
-                  <span className={`faq-tool-chevron ${isOpen ? 'faq-tool-chevron-open' : ''}`}>
+                  <span className={`faq-tool-chevron ${isOpen ? 'faq-tool-chevron-open' : ''}`} aria-hidden="true">
                     {isOpen
                       ? <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M18 15l-6-6-6 6"/></svg>
                       : <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M6 9l6 6 6-6"/></svg>

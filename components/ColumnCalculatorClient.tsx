@@ -65,23 +65,23 @@ export default function ColumnCalculatorClient() {
           gap: '15px'
         }}>
           <div style={{ padding: '15px', backgroundColor: '#fef3c7', borderRadius: '4px', border: '1px solid #fcd34d' }}>
-            <div style={{ fontSize: '12px', color: '#666', marginBottom: '5px' }}>SUM</div>
+            <div style={{ fontSize: '12px', color: '#374151', marginBottom: '5px' }}>SUM</div>
             <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#f59e0b' }}>{results.sum.toFixed(2)}</div>
           </div>
           <div style={{ padding: '15px', backgroundColor: '#fef3c7', borderRadius: '4px', border: '1px solid #fcd34d' }}>
-            <div style={{ fontSize: '12px', color: '#666', marginBottom: '5px' }}>AVERAGE</div>
+            <div style={{ fontSize: '12px', color: '#374151', marginBottom: '5px' }}>AVERAGE</div>
             <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#f59e0b' }}>{results.avg.toFixed(2)}</div>
           </div>
           <div style={{ padding: '15px', backgroundColor: '#fef3c7', borderRadius: '4px', border: '1px solid #fcd34d' }}>
-            <div style={{ fontSize: '12px', color: '#666', marginBottom: '5px' }}>MIN</div>
+            <div style={{ fontSize: '12px', color: '#374151', marginBottom: '5px' }}>MIN</div>
             <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#f59e0b' }}>{results.min.toFixed(2)}</div>
           </div>
           <div style={{ padding: '15px', backgroundColor: '#fef3c7', borderRadius: '4px', border: '1px solid #fcd34d' }}>
-            <div style={{ fontSize: '12px', color: '#666', marginBottom: '5px' }}>MAX</div>
+            <div style={{ fontSize: '12px', color: '#374151', marginBottom: '5px' }}>MAX</div>
             <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#f59e0b' }}>{results.max.toFixed(2)}</div>
           </div>
           <div style={{ padding: '15px', backgroundColor: '#fef3c7', borderRadius: '4px', border: '1px solid #fcd34d' }}>
-            <div style={{ fontSize: '12px', color: '#666', marginBottom: '5px' }}>COUNT</div>
+            <div style={{ fontSize: '12px', color: '#374151', marginBottom: '5px' }}>COUNT</div>
             <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#f59e0b' }}>{results.count}</div>
           </div>
         </div>

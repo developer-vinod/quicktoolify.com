@@ -99,8 +99,9 @@ export default function RandomColorClient() {
               <div className="flex-1 flex flex-col items-center justify-center p-3 gap-1" style={{ backgroundColor: hex }}>
                 <button onClick={() => toggleLock(i)}
                   className={`text-lg transition-transform hover:scale-110 ${locked[i] ? 'opacity-100' : 'opacity-40 hover:opacity-70'}`}
-                  title={locked[i] ? 'Locked' : 'Click to lock'}>
-                  {locked[i] ? '🔒' : '🔓'}
+                  aria-label={locked[i] ? 'Unlock this color' : 'Lock this color'}
+                  aria-pressed={locked[i]}>
+                  <span aria-hidden="true">{locked[i] ? '🔒' : '🔓'}</span>
                 </button>
               </div>
               {/* Values */}

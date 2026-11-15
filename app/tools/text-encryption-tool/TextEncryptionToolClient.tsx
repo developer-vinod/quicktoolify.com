@@ -77,11 +77,11 @@ export default function TextEncryptionToolClient() {
       <div className="jf-wrapper">
         <div className="jf-toolbar">
           <div className="jf-toolbar-left">
-            <select value={encryptionType} onChange={(e) => setEncryptionType(e.target.value)} className="jf-btn" style={{ padding: '8px 12px' }}>
+            <select aria-label="Encryption type" value={encryptionType} onChange={(e) => setEncryptionType(e.target.value)} className="jf-btn" style={{ padding: '8px 12px' }}>
               <option value="base64">Base64</option>
               <option value="xor">XOR Cipher</option>
             </select>
-            <select value={method} onChange={(e) => setMethod(e.target.value as any)} className="jf-btn" style={{ padding: '8px 12px', marginLeft: '8px' }}>
+            <select aria-label="Encryption method" value={method} onChange={(e) => setMethod(e.target.value as any)} className="jf-btn" style={{ padding: '8px 12px', marginLeft: '8px' }}>
               <option value="encrypt">Encrypt</option>
               <option value="decrypt">Decrypt</option>
             </select>

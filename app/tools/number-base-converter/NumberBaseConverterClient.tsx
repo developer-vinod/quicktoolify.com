@@ -93,7 +93,7 @@ export default function NumberBaseConverterClient() {
               )}
             </div>
             <p className="font-mono text-base font-bold text-gray-800 break-all min-h-[1.5rem]">
-              {results[b] || <span className="text-gray-300">—</span>}
+              {results[b] || <span className="text-gray-500">—</span>}
             </p>
           </div>
         ))}
