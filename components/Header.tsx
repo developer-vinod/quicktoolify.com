@@ -84,7 +84,7 @@ export default function Header() {
 
           {/* ── Logo ── */}
           <Link href="/" className="brand">
-            <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="brand-logo-img" width={36} height={36} priority />
+            <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="" className="brand-logo-img" width={36} height={36} priority />
             <span className="brand-name">
               <span className="brand-quick">Quick</span><span className="brand-toolify">Toolify</span>
             </span>

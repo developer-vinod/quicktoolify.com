@@ -36,7 +36,7 @@ export default function Footer() {
             {/* Col 1 — Brand */}
             <div className="footer-brand-col">
               <a href="/" className="footer-brand">
-                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="footer-logo" width={32} height={32} loading="lazy" />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="" className="footer-logo" width={32} height={32} loading="lazy" />
                 <span className="footer-brand-name">
                   <span className="fb-quick">Quick</span><span className="fb-toolify">Toolify</span>
                 </span>
@@ -192,7 +192,7 @@ export default function Footer() {
             {/* Brand */}
             <div className="fb-brand-wrap">
               <a href="/" className="footer-brand">
-                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="footer-logo" width={32} height={32} loading="lazy" />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="" className="footer-logo" width={32} height={32} loading="lazy" />
                 <span className="footer-brand-name">
                   <span className="fb-quick">Quick</span><span className="fb-toolify">Toolify</span>
                 </span>
