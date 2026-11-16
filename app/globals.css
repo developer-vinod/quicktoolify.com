@@ -535,16 +535,19 @@ button, input { font: inherit; }
   width: 260px; height: 260px;
   border: 1.5px solid rgba(139,92,246,0.3);
   animation: ring-pulse 3s ease-out infinite;
+  will-change: transform, opacity;
 }
 .or-2 {
   width: 320px; height: 320px;
   border: 1px solid rgba(99,102,241,0.2);
   animation: ring-pulse 3s ease-out infinite 1s;
+  will-change: transform, opacity;
 }
 .or-3 {
   width: 390px; height: 390px;
   border: 1px solid rgba(139,92,246,0.12);
   animation: ring-pulse 3s ease-out infinite 2s;
+  will-change: transform, opacity;
 }
 @keyframes ring-pulse {
   0%   { transform:scale(0.85); opacity:0.8; }
@@ -566,11 +569,9 @@ button, input { font: inherit; }
     drop-shadow(0 0 30px rgba(139,92,246,0.6))
     drop-shadow(0 0 60px rgba(99,102,241,0.35))
     drop-shadow(0 24px 48px rgba(99,102,241,0.45));
-  animation: orb-glow 4s ease-in-out infinite;
-}
-@keyframes orb-glow {
-  0%,100% { filter: drop-shadow(0 0 28px rgba(139,92,246,0.55)) drop-shadow(0 0 55px rgba(99,102,241,0.3)) drop-shadow(0 24px 48px rgba(99,102,241,0.4)); }
-  50%      { filter: drop-shadow(0 0 50px rgba(139,92,246,0.85)) drop-shadow(0 0 90px rgba(99,102,241,0.5)) drop-shadow(0 32px 60px rgba(99,102,241,0.6)); }
+  will-change: transform;
+  /* orb-glow animation removed — non-composited filter animation
+     causes Lighthouse "Avoid non-composited animations" warning */
 }
 
 /* ── PEDESTAL ── */
@@ -594,6 +595,7 @@ button, input { font: inherit; }
   width: 200px; height: 30px; border-radius: 50%; margin-top: 4px;
   background: radial-gradient(ellipse, rgba(139,92,246,0.35) 0%, transparent 70%);
   animation: ped-glow-pulse 4s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 @keyframes ped-glow-pulse {
   0%,100% { opacity:0.8; transform:scaleX(1); }

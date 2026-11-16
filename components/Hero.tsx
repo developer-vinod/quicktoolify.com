@@ -211,7 +211,7 @@ export default function Hero() {
               <div className="orb-ring or-2" />
               <div className="orb-ring or-1" />
               <div className="orb-float">
-                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="orb-img" width={120} height={120} priority />
+                <Image src="https://res.cloudinary.com/dtjqllrqa/image/upload/f_auto,q_auto,w_120/v1782304371/logo_jzbmgs.png" alt="QuickToolify" className="orb-img" width={120} height={120} priority fetchPriority="high" />
               </div>
             </div>
 

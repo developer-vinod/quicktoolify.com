@@ -226,6 +226,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="apple-touch-icon" href="https://res.cloudinary.com/dtjqllrqa/image/upload/v1782304369/apple-touch-icon_chwywa.png" />
         <link rel="manifest" href="/manifest.json" />
 
+        {/* ── LCP critical image preload — hero orb logo ── */}
+        <link
+          rel="preload"
+          as="image"
+          href="https://res.cloudinary.com/dtjqllrqa/image/upload/f_auto,q_auto,w_120/v1782304371/logo_jzbmgs.png"
+          crossOrigin="anonymous"
+        />
+
         {/* ── Performance: preconnect to key servers ── */}
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://api.cloudinary.com" />
