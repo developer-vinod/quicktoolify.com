@@ -242,10 +242,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://www.google.com" />
         <link rel="dns-prefetch" href="https://www.bing.com" />
         <link rel="dns-prefetch" href="https://yandex.com" />
-        {/* ── Google AdSense — Auto Ads (deferred until after interactive) ── */}
+        {/* ── Google AdSense — Auto Ads (lazy loaded after page idle) ── */}
         <Script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5889664223485881"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           crossOrigin="anonymous"
         />
         {/* ── Google AdSense preconnect (ready for AdSense approval) ── */}

@@ -21,10 +21,10 @@ interface DisplayAdProps {
 }
 
 const styleMap: Record<string, React.CSSProperties> = {
-  top:     { margin: '12px 0 20px', textAlign: 'center', minHeight: 90 },
-  sidebar: { margin: '16px 0',      textAlign: 'center' },
-  bottom:  { margin: '24px 0 8px',  textAlign: 'center', minHeight: 90 },
-  between: { margin: '20px 0',      textAlign: 'center', minHeight: 90 },
+  top:     { margin: '12px 0 20px', textAlign: 'center', minHeight: 100, contain: 'layout' },
+  sidebar: { margin: '16px 0',      textAlign: 'center', minHeight: 250, contain: 'layout' },
+  bottom:  { margin: '24px 0 8px',  textAlign: 'center', minHeight: 100, contain: 'layout' },
+  between: { margin: '20px 0',      textAlign: 'center', minHeight: 100, contain: 'layout' },
 };
 
 export default function DisplayAd({ position = 'top', className = '' }: DisplayAdProps) {

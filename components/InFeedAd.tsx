@@ -28,7 +28,7 @@ export default function InFeedAd({ className = '' }: InFeedAdProps) {
     <div
       aria-label="Advertisement"
       className={className}
-      style={{ overflow: 'hidden' }}  // variable height as required by AdSense
+      style={{ overflow: 'hidden', minHeight: 100, contain: 'layout' }}
     >
       <AdUnit
         slot={SLOT}

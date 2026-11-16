@@ -27,7 +27,7 @@ export default function InArticleAd({ className = '' }: InArticleAdProps) {
     <div
       aria-label="Advertisement"
       className={className}
-      style={{ margin: '24px 0', overflow: 'hidden' }}
+      style={{ margin: '24px 0', overflow: 'hidden', minHeight: 120, contain: 'layout' }}
     >
       <AdUnit
         slot={SLOT}
