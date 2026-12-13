@@ -2,7 +2,11 @@ import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+// Lazy init — avoid top-level createClient('') which throws at build time
+const getSupabase = () => {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return null;
+  return createClient(SUPABASE_URL, SUPABASE_KEY);
+};
 
 const TIER1_KEYWORD_CATEGORIES = [
   'image compressor', 'pdf converter', 'background remover', 'ai writer',
@@ -73,6 +77,8 @@ export async function fetchTrendingQueries(countryCode: string = 'US'): Promise<
 
 export async function saveTrendingQueriesToSupabase(trends: TrendingQuery[]) {
   if (!SUPABASE_URL || !SUPABASE_KEY) return false;
+  const supabase = getSupabase();
+  if (!supabase) return false;
   try {
     const { error } = await supabase
       .from('trending_queries')

@@ -2,7 +2,11 @@ import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+// Lazy init — avoid top-level createClient('') which throws at build time
+const getSupabase = () => {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return null;
+  return createClient(SUPABASE_URL, SUPABASE_KEY);
+};
 
 interface SEOMetadata {
   title: string;
@@ -52,6 +56,8 @@ export async function saveOptimizedPage(data: {
   country: string;
 }): Promise<boolean> {
   try {
+    const supabase = getSupabase();
+    if (!supabase) return false;
     const { error } = await supabase
       .from('seo_optimized_pages')
       .upsert({
@@ -80,6 +86,8 @@ export async function saveOptimizedPage(data: {
 
 export async function createOptimizationTask(taskType: string, country: string = 'US') {
   try {
+    const supabase = getSupabase();
+    if (!supabase) return null;
     const { data, error } = await supabase
       .from('optimization_tasks')
       .insert({
@@ -104,6 +112,8 @@ export async function createOptimizationTask(taskType: string, country: string =
 
 export async function updateTaskStatus(taskId: string, status: string, results?: any, errorMessage?: string) {
   try {
+    const supabase = getSupabase();
+    if (!supabase) return false;
     const updateData: any = {
       status: status,
       updated_at: new Date().toISOString()

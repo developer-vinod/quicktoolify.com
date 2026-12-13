@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server'
 import { logTrafficToSupabase } from '@/lib/blog-supabase'
 
+// ── CPU Throttle ──────────────────────────────────────────────────────────────
+// Log only 1-in-5 real user visits to cut Vercel serverless invocations by ~80%.
+// Analytics trends stay accurate; individual counts are sampled.
+// Increase SAMPLE_RATE back to 1 if you need exact counts (and are on Pro plan).
+const SAMPLE_RATE = 5 // log 1 in every N requests
+
 // ── Bot / Crawler User-Agent patterns to block ────────────────────────────────
 // These are known bots, scrapers, headless browsers and datacenter crawlers.
 // Blocking them keeps analytics clean and protects AdSense CPM quality score.
@@ -100,6 +106,11 @@ export async function POST(request: Request) {
     // ── Bot Check — silently drop bot requests ────────────────────────────────
     if (isBotRequest(userAgent, country, referer, screenWidth)) {
       return NextResponse.json({ success: true, skipped: 'bot' })
+    }
+
+    // ── Sample Rate — log only 1-in-N to reduce Vercel CPU invocations ───────
+    if (Math.random() * SAMPLE_RATE >= 1) {
+      return NextResponse.json({ success: true, skipped: 'sampled' })
     }
 
     // Detect device type

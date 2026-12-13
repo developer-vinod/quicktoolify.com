@@ -21,6 +21,9 @@ npm-debug.log*
 .env.test.local
 .env.production.local
 .env.production
+.env.backup*
+vercel-production-env.txt
+vercel-env-export.txt
 
 # IDE
 .vscode/
@@ -100,3 +103,4 @@ google-cloud-key*.json
 
 # Local Google OAuth client credentials
 console-google-secret(29-07-26).json
+.env*

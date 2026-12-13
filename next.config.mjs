@@ -892,11 +892,13 @@ const nextConfig = {
         ],
       },
 
-      // Cache sitemap & robots — short cache so Google always gets fresh sitemap with today's date
+      // Sitemap — cache for 6 hours matching ISR revalidate in app/sitemap.ts.
+      // max-age=0 was forcing Googlebot to trigger a fresh Supabase-reading serverless
+      // function on every crawl hit, consuming Vercel Hobby CPU budget rapidly.
       {
         source: '/sitemap.xml',
         headers: [
-          { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+          { key: 'Cache-Control', value: 'public, max-age=21600, stale-while-revalidate=43200' },
           { key: 'X-Robots-Tag', value: 'noindex' },
         ],
       },

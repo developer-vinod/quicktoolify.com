@@ -3,9 +3,10 @@ import { categories } from '@/lib/categories'
 import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 import { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } from '@/lib/sitemap-urls'
 
-// force-dynamic so this runs on each request (not cached at build time).
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+// ISR — regenerate sitemap at most once per 6 hours.
+// force-dynamic was consuming Vercel CPU on every Googlebot crawl + Supabase query each time.
+// 6-hour cache is plenty fresh for Google; blog posts added in between will appear on next revalidation.
+export const revalidate = 21600 // 6 hours
 
 const SITE = 'https://www.quicktoolify.com'
 

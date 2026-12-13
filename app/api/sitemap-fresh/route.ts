@@ -11,11 +11,11 @@ import { NextResponse } from 'next/server'
 import { LIVE_TOOL_SLUGS, HIGH_PRIORITY_SLUGS } from '@/lib/sitemap-urls'
 
 export const maxDuration = 30
+// ISR — was force-dynamic causing Supabase query on every hit.
+// 6-hour cache matches main sitemap.ts revalidation window.
+export const revalidate = 21600
 import { categories } from '@/lib/categories'
 import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
-
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
 
 const SITE = 'https://www.quicktoolify.com'
 
@@ -75,7 +75,7 @@ export async function GET() {
   return new NextResponse(xml, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'no-store, no-cache, must-revalidate',
+      'Cache-Control': 'public, max-age=21600, stale-while-revalidate=43200',
       'X-Sitemap-Date': today,
       'X-Total-URLs': String(entries.length),
     },

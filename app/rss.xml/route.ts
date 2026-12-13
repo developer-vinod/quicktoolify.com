@@ -3,8 +3,9 @@ import { getAllBlogsFromSupabase } from '@/lib/blog-supabase'
 
 const SITE = 'https://www.quicktoolify.com'
 
-export const dynamic = 'force-dynamic'
-export const revalidate = 3600 // 1 hour cache
+// ISR — force-dynamic overrides revalidate, causing a Supabase call on every RSS reader hit.
+// Removing force-dynamic lets the 1-hour revalidate actually work.
+export const revalidate = 3600 // 1 hour ISR cache
 
 function escapeXml(str: string): string {
   return str
