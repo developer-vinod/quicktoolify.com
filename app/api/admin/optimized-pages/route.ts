@@ -4,13 +4,18 @@ import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers';
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+// Lazy init — avoid top-level createClient('') which throws at build time
+const getSupabase = () => createClient(SUPABASE_URL, SUPABASE_KEY);
 
 export async function GET(request: NextRequest) {
   if (!isAuthorized(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    return NextResponse.json({ success: false, message: 'Supabase not configured' }, { status: 500 });
+  }
   try {
+    const supabase = getSupabase();
     const { searchParams } = new URL(request.url);
     const country = searchParams.get('country') || 'US';
     const limit = parseInt(searchParams.get('limit') || '50');
@@ -38,7 +43,11 @@ export async function DELETE(request: NextRequest) {
   if (!isAuthorized(request)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    return NextResponse.json({ success: false, message: 'Supabase not configured' }, { status: 500 });
+  }
   try {
+    const supabase = getSupabase();
     const body = await request.json();
     const { id } = body;
 
