@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { onCLS, onFID, onFCP, onLCP, onTTFB } from 'web-vitals';
+import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
 
 // GA4 Measurement ID from environment variable
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || 'G-YOUR_GA4_ID';
@@ -167,6 +168,9 @@ export default function Analytics() {
 
   return (
     <>
+      {/* Vercel Web Analytics */}
+      <VercelAnalytics />
+
       {/* GA4 measurement script */}
       {GA4_ID && GA4_ID !== 'G-YOUR_GA4_ID' && (
         <>
