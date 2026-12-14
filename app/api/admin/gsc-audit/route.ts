@@ -1,8 +1,7 @@
-// deploy trigger: 2026-12-14 05:12
 /**
  * GET /api/admin/gsc-audit
  *
- * Complete Google Search Console audit — checks everything:
+ * Complete Google Search Console audit ï¿½ checks everything:
  * 1. Sitemaps status
  * 2. Key pages index status (10 important pages)
  * 3. Performance summary
@@ -139,7 +138,7 @@ export async function GET(req: NextRequest) {
       rows?: Array<{ keys: string[]; clicks: number; impressions: number; ctr: number; position: number }>
     }
 
-    // 3. Inspect key pages — run in parallel with concurrency limit
+    // 3. Inspect key pages ï¿½ run in parallel with concurrency limit
     const keyPages = [
       '/', '/tools/image-compressor', '/tools/pdf-compressor',
       '/tools/merge-pdf', '/tools/qr-code-generator-free',
@@ -164,7 +163,7 @@ export async function GET(req: NextRequest) {
 
     // 4. Issues analysis
     const issues = []
-    if (sitemaps.some(s => s.errors > 0)) issues.push({ severity: 'HIGH', issue: 'Sitemap has errors', fix: 'Fix date format in sitemap — already deployed in latest commit' })
+    if (sitemaps.some(s => s.errors > 0)) issues.push({ severity: 'HIGH', issue: 'Sitemap has errors', fix: 'Fix date format in sitemap ï¿½ already deployed in latest commit' })
     if (unknownToGoogle > 5) issues.push({ severity: 'HIGH', issue: `${unknownToGoogle} key pages unknown to Google`, fix: 'Wait 48-72h for new sitemap to be crawled. URLs submitted via IndexNow already.' })
     if (crawledNotIndexed > 0) issues.push({ severity: 'MEDIUM', issue: `${crawledNotIndexed} pages crawled but not indexed`, fix: 'Add more unique content. Google finds content thin or similar to other pages.' })
     issues.push({ severity: 'INFO', issue: 'Temporary removal: quicktoolify.com (non-www)', fix: 'Auto-expires Sep 2026. Does NOT affect www.quicktoolify.com pages.' })
@@ -190,7 +189,7 @@ export async function GET(req: NextRequest) {
       sitemaps: {
         count: sitemaps.length,
         list: sitemaps,
-        status: sitemaps.length === 1 && sitemaps[0].errors === 0 ? '? Clean — 1 sitemap, no errors' : `?? ${sitemaps.length} sitemaps, check errors`,
+        status: sitemaps.length === 1 && sitemaps[0].errors === 0 ? '? Clean ï¿½ 1 sitemap, no errors' : `?? ${sitemaps.length} sitemaps, check errors`,
       },
 
       page_indexing: {
@@ -203,7 +202,7 @@ export async function GET(req: NextRequest) {
 
       search_performance: {
         period: 'Last 28 days',
-        status: (perfData.rows?.length || 0) > 0 ? 'Has data' : 'No data yet — pages not indexed',
+        status: (perfData.rows?.length || 0) > 0 ? 'Has data' : 'No data yet ï¿½ pages not indexed',
         top_queries: (perfData.rows || []).slice(0, 10).map(r => ({
           query: r.keys[0],
           impressions: r.impressions,
