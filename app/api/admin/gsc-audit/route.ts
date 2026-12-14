@@ -1,15 +1,8 @@
-/**
+﻿/**
  * GET /api/admin/gsc-audit
  *
- * Complete Google Search Console audit � checks everything:
- * 1. Sitemaps status
- * 2. Key pages index status (10 important pages)
- * 3. Performance summary
- * 4. Known issues + recommended fixes
- *
- * Auth: Authorization: Bearer header ONLY (query secrets are not accepted).
- *
- * Run this to get a full picture of GSC health.
+ * GSC Audit — checks sitemaps, index status, performance.
+ * Auth: Authorization: Bearer <CRON_SECRET>
  */
 import { NextRequest, NextResponse } from 'next/server'
 import { isAuthorizedHeader as isAuthorized } from '@/lib/auth-helpers'
@@ -19,11 +12,10 @@ export const dynamic = 'force-dynamic'
 const SITE = 'https://www.quicktoolify.com'
 const SITE_URL = 'sc-domain:quicktoolify.com'
 
-
-
-async function getToken(scope: string): Promise<string> {
+async function getGSCToken(scope: string): Promise<string> {
   let clientEmail: string | undefined
   let privateKey: string | undefined
+
   const saJson = process.env.GOOGLE_INDEXING_SERVICE_ACCOUNT_KEY
   if (saJson) {
     try {
@@ -41,36 +33,32 @@ async function getToken(scope: string): Promise<string> {
   const payload = { iss: clientEmail, scope, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }
   const hdr = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url')
   const bdy = Buffer.from(JSON.stringify(payload)).toString('base64url')
-  const sig = crypto.createSign('RSA-SHA256').update(`${hdr}.${bdy}`).sign(privateKey, 'base64url')
-  const jwt = `${hdr}.${bdy}.${sig}`
+  const sig = crypto.createSign('RSA-SHA256').update(${hdr}.).sign(privateKey, 'base64url')
+  const jwt = ${hdr}..
+
   const res = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }),
   })
   const data = await res.json() as { access_token?: string; error?: string }
-  if (!data.access_token) throw new Error(`Token: ${data.error}`)
+  if (!data.access_token) throw new Error(Token error: )
   return data.access_token
 }
 
 async function inspectUrl(token: string, path: string) {
-  const url = path.startsWith('http') ? path : `${SITE}${path}`
+  const url = path.startsWith('http') ? path : ${SITE}
   const res = await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: Bearer , 'Content-Type': 'application/json' },
     body: JSON.stringify({ inspectionUrl: url, siteUrl: SITE_URL }),
     signal: AbortSignal.timeout(10000),
   })
   const data = await res.json() as {
     inspectionResult?: {
       indexStatusResult?: {
-        verdict: string
-        coverageState: string
-        lastCrawlTime?: string
-        indexingState: string
-        robotsTxtState: string
-        sitemap?: string[]
-        googleCanonical?: string
+        verdict: string; coverageState: string; lastCrawlTime?: string
+        indexingState: string; robotsTxtState: string; sitemap?: string[]; googleCanonical?: string
       }
       mobileUsabilityResult?: { verdict: string }
     }
@@ -92,15 +80,15 @@ async function inspectUrl(token: string, path: string) {
 
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const startTime = Date.now()
+  const t0 = Date.now()
 
   try {
-    const token = await getToken('https://www.googleapis.com/auth/webmasters')
+    const token = await getGSCToken('https://www.googleapis.com/auth/webmasters')
 
     // 1. Sitemaps
     const smRes = await fetch(
-      `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE_URL)}/sitemaps`,
-      { headers: { Authorization: `Bearer ${token}` } }
+      https://www.googleapis.com/webmasters/v3/sites//sitemaps,
+      { headers: { Authorization: Bearer  } }
     )
     const smData = await smRes.json() as {
       sitemap?: Array<{
@@ -119,17 +107,16 @@ export async function GET(req: NextRequest) {
       warnings: s.warnings || 0,
     }))
 
-    // 2. Performance (last 28 days)
+    // 2. Performance last 28 days
     const perfRes = await fetch(
-      `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE_URL)}/searchAnalytics/query`,
+      https://www.googleapis.com/webmasters/v3/sites//searchAnalytics/query,
       {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        headers: { Authorization: Bearer , 'Content-Type': 'application/json' },
         body: JSON.stringify({
           startDate: new Date(Date.now() - 28 * 86400000).toISOString().split('T')[0],
           endDate: new Date().toISOString().split('T')[0],
-          dimensions: ['query'],
-          rowLimit: 25,
+          dimensions: ['query'], rowLimit: 25,
           orderBy: [{ fieldName: 'impressions', sortOrder: 'DESCENDING' }],
         }),
       }
@@ -138,89 +125,43 @@ export async function GET(req: NextRequest) {
       rows?: Array<{ keys: string[]; clicks: number; impressions: number; ctr: number; position: number }>
     }
 
-    // 3. Inspect key pages � run in parallel with concurrency limit
+    // 3. Inspect 10 key pages
     const keyPages = [
-      '/', '/tools/image-compressor', '/tools/pdf-compressor',
-      '/tools/merge-pdf', '/tools/qr-code-generator-free',
-      '/blog', '/tools/image-background-remover',
-      '/tools/text-summarizer', '/tools/video-compressor', '/tools/grammar-checker',
+      '/', '/tools/image-compressor', '/tools/pdf-compressor', '/tools/merge-pdf',
+      '/tools/qr-code-generator-free', '/blog', '/tools/image-background-remover',
+      '/tools/grammar-checker', '/tools/word-counter', '/tools/text-to-speech',
     ]
-
-    // Inspect 5 at a time to stay within timeout
     const inspections: Awaited<ReturnType<typeof inspectUrl>>[] = []
     for (let i = 0; i < keyPages.length; i += 5) {
-      const batch = keyPages.slice(i, i + 5)
-      const batchResults = await Promise.allSettled(batch.map(p => inspectUrl(token, p)))
-      for (const r of batchResults) {
-        if (r.status === 'fulfilled') inspections.push(r.value)
-        else inspections.push({ url: '', verdict: 'ERROR', coverage: String(r.reason), last_crawled: '', in_sitemap: false, indexing: '', robots: '', mobile: '', canonical: '' })
+      const results = await Promise.allSettled(keyPages.slice(i, i + 5).map(p => inspectUrl(token, p)))
+      for (const r of results) {
+        inspections.push(r.status === 'fulfilled' ? r.value
+          : { url: '', verdict: 'ERROR', coverage: String((r as PromiseRejectedResult).reason), last_crawled: '', in_sitemap: false, indexing: '', robots: '', mobile: '', canonical: '' })
       }
     }
 
     const indexed = inspections.filter(i => i.verdict === 'PASS').length
     const crawledNotIndexed = inspections.filter(i => i.coverage?.includes('Crawled')).length
-    const unknownToGoogle = inspections.filter(i => i.coverage?.includes('unknown')).length
-
-    // 4. Issues analysis
-    const issues = []
-    if (sitemaps.some(s => s.errors > 0)) issues.push({ severity: 'HIGH', issue: 'Sitemap has errors', fix: 'Fix date format in sitemap � already deployed in latest commit' })
-    if (unknownToGoogle > 5) issues.push({ severity: 'HIGH', issue: `${unknownToGoogle} key pages unknown to Google`, fix: 'Wait 48-72h for new sitemap to be crawled. URLs submitted via IndexNow already.' })
-    if (crawledNotIndexed > 0) issues.push({ severity: 'MEDIUM', issue: `${crawledNotIndexed} pages crawled but not indexed`, fix: 'Add more unique content. Google finds content thin or similar to other pages.' })
-    issues.push({ severity: 'INFO', issue: 'Temporary removal: quicktoolify.com (non-www)', fix: 'Auto-expires Sep 2026. Does NOT affect www.quicktoolify.com pages.' })
-    if ((perfData.rows || []).length === 0) issues.push({ severity: 'HIGH', issue: 'Zero impressions in GSC', fix: 'Normal for new sites. Once Google crawls sitemap (48-72h), impressions will start appearing.' })
-
-    // 5. Action plan
-    const actionPlan = [
-      { priority: 1, status: 'DONE ?', action: 'Fix sitemap date format (76 errors)', done: true },
-      { priority: 2, status: 'DONE ?', action: 'Remove 9 bad/old sitemaps', done: true },
-      { priority: 3, status: 'DONE ?', action: 'Submit fresh sitemap with 339 URLs', done: true },
-      { priority: 4, status: 'DONE ?', action: 'Submit all URLs to IndexNow (Bing/Yandex)', done: true },
-      { priority: 5, status: 'DONE ?', action: 'Submit 50 URLs to Google Indexing API', done: true },
-      { priority: 6, status: 'WAITING ?', action: 'Google crawls new sitemap (48-72 hours)', done: false },
-      { priority: 7, status: 'WAITING ?', action: 'Pages start appearing in Google Search (1-2 weeks)', done: false },
-      { priority: 8, status: 'TODO ??', action: 'Cancel non-www temporary removal in GSC manually', done: false },
-    ]
+    const unknownToGoogle = inspections.filter(i => i.coverage?.toLowerCase().includes('unknown') || i.verdict === 'NEUTRAL').length
 
     return NextResponse.json({
       audit_date: new Date().toISOString().split('T')[0],
-      duration_ms: Date.now() - startTime,
-      overall_health: indexed > 3 ? 'GOOD' : crawledNotIndexed > 0 ? 'IMPROVING' : 'NEEDS_ATTENTION',
-
-      sitemaps: {
-        count: sitemaps.length,
-        list: sitemaps,
-        status: sitemaps.length === 1 && sitemaps[0].errors === 0 ? '? Clean � 1 sitemap, no errors' : `?? ${sitemaps.length} sitemaps, check errors`,
-      },
-
-      page_indexing: {
-        checked: inspections.length,
-        fully_indexed: indexed,
-        crawled_not_indexed: crawledNotIndexed,
-        unknown_to_google: unknownToGoogle,
-        pages: inspections,
-      },
-
+      duration_ms: Date.now() - t0,
+      overall_health: indexed > 5 ? 'GOOD' : indexed > 2 ? 'IMPROVING' : 'NEEDS_ATTENTION',
+      sitemaps: { count: sitemaps.length, list: sitemaps },
+      page_indexing: { checked: inspections.length, fully_indexed: indexed, crawled_not_indexed: crawledNotIndexed, unknown_to_google: unknownToGoogle, pages: inspections },
       search_performance: {
         period: 'Last 28 days',
-        status: (perfData.rows?.length || 0) > 0 ? 'Has data' : 'No data yet � pages not indexed',
-        top_queries: (perfData.rows || []).slice(0, 10).map(r => ({
-          query: r.keys[0],
-          impressions: r.impressions,
-          clicks: r.clicks,
-          position: r.position.toFixed(1),
+        total_clicks: perfData.rows?.reduce((a, r) => a + r.clicks, 0) || 0,
+        total_impressions: perfData.rows?.reduce((a, r) => a + r.impressions, 0) || 0,
+        top_queries: (perfData.rows || []).slice(0, 15).map(r => ({
+          query: r.keys[0], impressions: r.impressions, clicks: r.clicks, ctr: (r.ctr * 100).toFixed(1) + '%', position: r.position.toFixed(1),
         })),
       },
-
-      issues,
-      action_plan: actionPlan,
-
-      summary: `${indexed}/10 key pages indexed. Sitemap: ${sitemaps[0]?.submitted || 0} URLs submitted. Next step: wait 48-72h for Google to crawl fresh sitemap.`,
+      summary: ${indexed}/10 key pages indexed.  URLs in sitemap.  total clicks last 28 days.,
     }, { headers: { 'Cache-Control': 'no-store' } })
 
   } catch (err) {
-    return NextResponse.json({
-      error: err instanceof Error ? err.message : String(err),
-      duration_ms: Date.now() - startTime,
-    }, { status: 500 })
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err), duration_ms: Date.now() - t0 }, { status: 500 })
   }
 }
