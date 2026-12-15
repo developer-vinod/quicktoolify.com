@@ -149,9 +149,9 @@ export default function AnalyticsPage() {
         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
           {[7,14,30].map(d => (
             <button key={d} onClick={() => setDays(d)}
-              style={{ padding: '6px 14px', borderRadius: 8, border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 600,
+              style={{ padding: '6px 14px', borderRadius: 8, cursor: 'pointer', fontSize: 13, fontWeight: 600,
                 background: days === d ? '#6366f1' : '#fff', color: days === d ? '#fff' : '#6b7280',
-                border: days === d ? 'none' : '1px solid #e5e7eb' }}>
+                border: days === d ? '1px solid #6366f1' : '1px solid #e5e7eb' }}>
               {d}d
             </button>
           ))}
