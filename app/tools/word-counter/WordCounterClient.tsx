@@ -3,6 +3,35 @@ import { useState, useCallback } from 'react';
 
 const SAMPLE = `QuickToolify is your ultimate destination for free online tools. Whether you need to compress images, convert PDFs, remove backgrounds, or generate AI art — everything is here. No signup, no watermark, 100% free forever. Our AI-powered tools deliver instant results with enterprise-grade security. Your files are never stored and deleted immediately after use.`;
 
+// Flesch Reading Ease score
+function fleschScore(text: string): { score: number; label: string; color: string } {
+  const words = text.split(/\s+/).filter(Boolean);
+  const sentences = text.split(/[.!?]+/).filter(s => s.trim());
+  if (!words.length || !sentences.length) return { score: 0, label: 'N/A', color: '#94a3b8' };
+  const syllables = words.reduce((sum, word) => {
+    return sum + Math.max(1, word.toLowerCase().replace(/[^aeiou]/g, '').length);
+  }, 0);
+  const asl = words.length / sentences.length;
+  const asw = syllables / words.length;
+  const score = Math.round(206.835 - 1.015 * asl - 84.6 * asw);
+  const clamped = Math.max(0, Math.min(100, score));
+  if (clamped >= 70) return { score: clamped, label: 'Easy', color: '#16a34a' };
+  if (clamped >= 50) return { score: clamped, label: 'Standard', color: '#d97706' };
+  return { score: clamped, label: 'Difficult', color: '#dc2626' };
+}
+
+// Simple sentiment
+function sentiment(text: string): { label: string; color: string; emoji: string } {
+  const pos = ['great','good','excellent','amazing','wonderful','fantastic','love','best','beautiful','happy','positive','success','perfect','brilliant','outstanding','superb','awesome','enjoy','helpful','free'];
+  const neg = ['bad','terrible','horrible','awful','hate','worst','ugly','fail','error','problem','issue','broken','slow','difficult','hard','poor','wrong','dead','failed','crash'];
+  const words = text.toLowerCase().split(/\W+/);
+  const p = words.filter(w => pos.includes(w)).length;
+  const n = words.filter(w => neg.includes(w)).length;
+  if (p > n * 1.5) return { label: 'Positive', color: '#16a34a', emoji: '😊' };
+  if (n > p * 1.5) return { label: 'Negative', color: '#dc2626', emoji: '😟' };
+  return { label: 'Neutral', color: '#6366f1', emoji: '😐' };
+}
+
 export default function WordCounterClient() {
   const [text, setText] = useState('');
   const [copied, setCopied] = useState(false);
@@ -117,6 +146,54 @@ export default function WordCounterClient() {
           </div>
         </div>
       )}
+
+      {/* Readability + Sentiment */}
+      {text.trim().length > 50 && (() => {
+        const flesch = fleschScore(text);
+        const sent   = sentiment(text);
+        const avgWL  = s.words > 0 ? (s.charsNoSpace / s.words).toFixed(1) : '0';
+        const density = s.words > 0 ? ((s.unique / s.words) * 100).toFixed(0) : '0';
+        return (
+          <div style={{ marginTop: 20, padding: 16, background: '#f8fafc', borderRadius: 12, border: '1px solid #e5e7eb' }}>
+            <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 12, color: '#1e293b' }}>📊 Text Analysis</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10 }}>
+              {/* Readability */}
+              <div style={{ padding: 12, background: '#fff', borderRadius: 8, border: '1px solid #e5e7eb', textAlign: 'center' }}>
+                <div style={{ fontSize: 24, fontWeight: 800, color: flesch.color }}>{flesch.score}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: flesch.color }}>{flesch.label}</div>
+                <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>Readability (Flesch)</div>
+              </div>
+              {/* Sentiment */}
+              <div style={{ padding: 12, background: '#fff', borderRadius: 8, border: '1px solid #e5e7eb', textAlign: 'center' }}>
+                <div style={{ fontSize: 24 }}>{sent.emoji}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: sent.color }}>{sent.label}</div>
+                <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>Sentiment</div>
+              </div>
+              {/* Vocab density */}
+              <div style={{ padding: 12, background: '#fff', borderRadius: 8, border: '1px solid #e5e7eb', textAlign: 'center' }}>
+                <div style={{ fontSize: 24, fontWeight: 800, color: '#6366f1' }}>{density}%</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: '#6366f1' }}>Vocab Density</div>
+                <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>Unique / Total</div>
+              </div>
+              {/* Avg word length */}
+              <div style={{ padding: 12, background: '#fff', borderRadius: 8, border: '1px solid #e5e7eb', textAlign: 'center' }}>
+                <div style={{ fontSize: 24, fontWeight: 800, color: '#0891b2' }}>{avgWL}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, color: '#0891b2' }}>Avg Word Length</div>
+                <div style={{ fontSize: 10, color: '#94a3b8', marginTop: 2 }}>Characters</div>
+              </div>
+            </div>
+            {/* Readability bar */}
+            <div style={{ marginTop: 12 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#64748b', marginBottom: 4 }}>
+                <span>Very Difficult</span><span>Standard</span><span>Very Easy</span>
+              </div>
+              <div style={{ height: 8, background: 'linear-gradient(to right, #ef4444, #f59e0b, #16a34a)', borderRadius: 4, position: 'relative' }}>
+                <div style={{ position: 'absolute', top: -3, width: 14, height: 14, background: '#1e293b', borderRadius: '50%', border: '2px solid #fff', boxShadow: '0 1px 4px rgba(0,0,0,0.3)', left: `calc(${Math.min(100,Math.max(0,flesch.score))}% - 7px)`, transition: 'left 0.5s ease' }}/>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
