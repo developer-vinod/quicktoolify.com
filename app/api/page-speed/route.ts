@@ -31,13 +31,34 @@ export async function GET(req: NextRequest) {
   if (!url) return NextResponse.json({ error: 'URL required' }, { status: 400 });
 
   const apiKey = process.env.GOOGLE_API_KEY_1 || process.env.NEXT_PUBLIC_GOOGLE_SEARCH_CONSOLE;
-  const apiUrl = `${PSI_API}?url=${encodeURIComponent(url)}&strategy=${strategy}&category=performance&category=accessibility&category=seo&category=best-practices${apiKey ? `&key=${apiKey}` : ''}`;
+  // Try multiple keys if first fails quota
+  const apiKeys = [
+    process.env.GOOGLE_API_KEY_1, process.env.GOOGLE_API_KEY_2,
+    process.env.GOOGLE_API_KEY_3, process.env.GOOGLE_API_KEY_4,
+    process.env.GOOGLE_API_KEY_5,
+  ].filter(Boolean) as string[];
+
+  const apiUrl = `${PSI_API}?url=${encodeURIComponent(url)}&strategy=${strategy}&category=performance&category=accessibility&category=seo&category=best-practices`;
 
   try {
-    const r = await fetch(apiUrl, { signal: AbortSignal.timeout(25000) });
-    if (!r.ok) {
-      const err = await r.json();
-      return NextResponse.json({ error: err.error?.message || 'PSI API error' }, { status: r.status });
+    // Try each API key until one works (quota rotation)
+    let r: Response | null = null;
+    let lastError = '';
+
+    for (const key of [...apiKeys, '']) {
+      const keyParam = key ? `&key=${key}` : '';
+      try {
+        r = await fetch(`${apiUrl}${keyParam}`, { signal: AbortSignal.timeout(25000) });
+        if (r.status !== 429 && r.status !== 403) break; // success or non-quota error
+        lastError = `Key quota exceeded`;
+      } catch (e: any) {
+        lastError = e.message;
+      }
+    }
+
+    if (!r || !r.ok) {
+      const err = r ? await r.json() : { error: { message: lastError } };
+      return NextResponse.json({ error: err.error?.message || 'PSI API error' }, { status: r?.status || 500 });
     }
     const data = await r.json();
 
