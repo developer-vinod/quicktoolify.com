@@ -33,8 +33,8 @@ async function getGSCToken(scope: string): Promise<string> {
   const payload = { iss: clientEmail, scope, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }
   const hdr = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url')
   const bdy = Buffer.from(JSON.stringify(payload)).toString('base64url')
-  const sig = crypto.createSign('RSA-SHA256').update(${hdr}.).sign(privateKey, 'base64url')
-  const jwt = ${hdr}..
+  const sig = crypto.createSign('RSA-SHA256').update(`${hdr}.${bdy}`).sign(privateKey, 'base64url')
+  const jwt = `${hdr}.${bdy}.${sig}`
 
   const res = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
@@ -42,15 +42,15 @@ async function getGSCToken(scope: string): Promise<string> {
     body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }),
   })
   const data = await res.json() as { access_token?: string; error?: string }
-  if (!data.access_token) throw new Error(Token error: )
+  if (!data.access_token) throw new Error(`Token error: ${data.error}`)
   return data.access_token
 }
 
 async function inspectUrl(token: string, path: string) {
-  const url = path.startsWith('http') ? path : ${SITE}
+  const url = path.startsWith('http') ? path : `${SITE}${path}`
   const res = await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
     method: 'POST',
-    headers: { Authorization: Bearer , 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ inspectionUrl: url, siteUrl: SITE_URL }),
     signal: AbortSignal.timeout(10000),
   })
@@ -87,8 +87,8 @@ export async function GET(req: NextRequest) {
 
     // 1. Sitemaps
     const smRes = await fetch(
-      https://www.googleapis.com/webmasters/v3/sites//sitemaps,
-      { headers: { Authorization: Bearer  } }
+      `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE_URL)}/sitemaps`,
+      { headers: { Authorization: `Bearer ${token}` } }
     )
     const smData = await smRes.json() as {
       sitemap?: Array<{
@@ -109,10 +109,10 @@ export async function GET(req: NextRequest) {
 
     // 2. Performance last 28 days
     const perfRes = await fetch(
-      https://www.googleapis.com/webmasters/v3/sites//searchAnalytics/query,
+      `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITE_URL)}/searchAnalytics/query`,
       {
         method: 'POST',
-        headers: { Authorization: Bearer , 'Content-Type': 'application/json' },
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           startDate: new Date(Date.now() - 28 * 86400000).toISOString().split('T')[0],
           endDate: new Date().toISOString().split('T')[0],
@@ -144,24 +144,37 @@ export async function GET(req: NextRequest) {
     const crawledNotIndexed = inspections.filter(i => i.coverage?.includes('Crawled')).length
     const unknownToGoogle = inspections.filter(i => i.coverage?.toLowerCase().includes('unknown') || i.verdict === 'NEUTRAL').length
 
+    const totalClicks = perfData.rows?.reduce((a, r) => a + r.clicks, 0) || 0
+    const totalImpressions = perfData.rows?.reduce((a, r) => a + r.impressions, 0) || 0
+
     return NextResponse.json({
       audit_date: new Date().toISOString().split('T')[0],
       duration_ms: Date.now() - t0,
       overall_health: indexed > 5 ? 'GOOD' : indexed > 2 ? 'IMPROVING' : 'NEEDS_ATTENTION',
       sitemaps: { count: sitemaps.length, list: sitemaps },
-      page_indexing: { checked: inspections.length, fully_indexed: indexed, crawled_not_indexed: crawledNotIndexed, unknown_to_google: unknownToGoogle, pages: inspections },
+      page_indexing: {
+        checked: inspections.length,
+        fully_indexed: indexed,
+        crawled_not_indexed: crawledNotIndexed,
+        unknown_to_google: unknownToGoogle,
+        pages: inspections,
+      },
       search_performance: {
         period: 'Last 28 days',
-        total_clicks: perfData.rows?.reduce((a, r) => a + r.clicks, 0) || 0,
-        total_impressions: perfData.rows?.reduce((a, r) => a + r.impressions, 0) || 0,
+        total_clicks: totalClicks,
+        total_impressions: totalImpressions,
         top_queries: (perfData.rows || []).slice(0, 15).map(r => ({
-          query: r.keys[0], impressions: r.impressions, clicks: r.clicks, ctr: (r.ctr * 100).toFixed(1) + '%', position: r.position.toFixed(1),
+          query: r.keys[0], impressions: r.impressions, clicks: r.clicks,
+          ctr: (r.ctr * 100).toFixed(1) + '%', position: r.position.toFixed(1),
         })),
       },
-      summary: ${indexed}/10 key pages indexed.  URLs in sitemap.  total clicks last 28 days.,
+      summary: `${indexed}/10 key pages indexed. ${sitemaps[0]?.submitted || 0} URLs in sitemap. ${totalClicks} total clicks last 28 days.`,
     }, { headers: { 'Cache-Control': 'no-store' } })
 
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err), duration_ms: Date.now() - t0 }, { status: 500 })
+    return NextResponse.json({
+      error: err instanceof Error ? err.message : String(err),
+      duration_ms: Date.now() - t0,
+    }, { status: 500 })
   }
 }
