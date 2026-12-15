@@ -9,14 +9,35 @@ import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
 // GA4 Measurement ID from environment variable
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || 'G-YOUR_GA4_ID';
 
+// FingerprintJS — get stable visitor ID (browser fingerprint, no login needed)
+// Lazy loaded only once per session, stored in sessionStorage
+async function getVisitorId(): Promise<string | null> {
+  try {
+    const cached = sessionStorage.getItem('qt_visitor_id');
+    if (cached) return cached;
+
+    // Dynamic import — loads only in browser, no SSR
+    const FingerprintJS = await import('@fingerprintjs/fingerprintjs');
+    const fp = await FingerprintJS.load();
+    const result = await fp.get();
+    const visitorId = result.visitorId;
+    sessionStorage.setItem('qt_visitor_id', visitorId);
+    return visitorId;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Client-side analytics component:
  * - GA4 via gtag (fires page_view on every client-side navigation)
+ * - FingerprintJS for unique visitor ID (bot detection + accurate analytics)
  * - Web Vitals monitoring (CLS, FID, FCP, LCP, TTFB)
  * - Custom traffic tracking to Supabase (bot-filtered)
  */
 export default function Analytics() {
   const pathname = usePathname();
+
 
   // ── GA4 page_view on client-side navigation ───────────────────────────────
   // gtag('config') in the inline Script below fires only on hard load.
@@ -77,6 +98,9 @@ export default function Analytics() {
         try {
           const url = new URL(window.location.href);
           
+          // Get FingerprintJS visitor ID for accurate unique visitor tracking
+          const visitorId = await getVisitorId();
+
           // Get more detailed referrer info
           let refererSource = 'direct';
           let refererMedium = 'direct';
@@ -87,7 +111,6 @@ export default function Analytics() {
               const referrerUrl = new URL(referrer);
               const referrerHost = referrerUrl.hostname.replace('www.', '');
               
-              // Classify referral sources
               const socialDomains = [
                 'facebook.com', 'fb.com', 'instagram.com', 'twitter.com', 'x.com',
                 'linkedin.com', 'reddit.com', 'pinterest.com', 'youtube.com',
@@ -109,8 +132,8 @@ export default function Analytics() {
                 refererSource = referrerHost;
                 refererMedium = 'referral';
               }
-            } catch (e) {
-              // Invalid referrer URL, default to direct
+            } catch {
+              // Invalid referrer URL
             }
           }
           
@@ -127,11 +150,12 @@ export default function Analytics() {
               utm_content: url.searchParams.get('utm_content'),
               user_agent: window.navigator.userAgent,
               screen_width: window.screen.width,
-              screen_height: window.screen.height
+              screen_height: window.screen.height,
+              visitor_id: visitorId,         // FingerprintJS unique ID
             })
           });
-        } catch (e) {
-          // Silently fail - don't break user experience
+        } catch {
+          // Silently fail
         }
       };
       
