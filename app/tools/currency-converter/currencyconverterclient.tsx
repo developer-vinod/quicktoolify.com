@@ -1,159 +1,180 @@
 "use client"
 import React, { useState, useEffect } from 'react'
 
-const currencies: Record<string, string> = {
-  USD: 'US Dollar',
-  EUR: 'Euro',
-  GBP: 'British Pound',
-  JPY: 'Japanese Yen',
-  AUD: 'Australian Dollar',
-  CAD: 'Canadian Dollar',
-  CHF: 'Swiss Franc',
-  CNY: 'Chinese Yuan',
-  INR: 'Indian Rupee',
-  MXN: 'Mexican Peso',
-  SGD: 'Singapore Dollar',
-  HKD: 'Hong Kong Dollar',
-  NZD: 'New Zealand Dollar',
-  KRW: 'South Korean Won',
-  SEK: 'Swedish Krona',
-  NOK: 'Norwegian Krone',
-  DKK: 'Danish Krone',
-  ZAR: 'South African Rand',
-  BRL: 'Brazilian Real',
-  AED: 'UAE Dirham',
-}
+const POPULAR_CURRENCIES = ['USD','EUR','GBP','INR','JPY','AUD','CAD','CHF','CNY','AED','SGD','HKD','MXN','BRL','ZAR','KRW','NZD','SEK','NOK','DKK','THB','MYR','IDR','PHP','PKR','BDT','TRY','SAR','QAR','KWD','EGP','NGN','KES','UAH','CZK','PLN','HUF','RON','ILS','TWD','VND','ARS','CLP','COP','PEN'];
+
+const CURRENCY_NAMES: Record<string,string> = {
+  USD:'US Dollar',EUR:'Euro',GBP:'British Pound',INR:'Indian Rupee',JPY:'Japanese Yen',
+  AUD:'Australian Dollar',CAD:'Canadian Dollar',CHF:'Swiss Franc',CNY:'Chinese Yuan',
+  AED:'UAE Dirham',SGD:'Singapore Dollar',HKD:'Hong Kong Dollar',MXN:'Mexican Peso',
+  BRL:'Brazilian Real',ZAR:'South African Rand',KRW:'South Korean Won',NZD:'New Zealand Dollar',
+  SEK:'Swedish Krona',NOK:'Norwegian Krone',DKK:'Danish Krone',THB:'Thai Baht',
+  MYR:'Malaysian Ringgit',IDR:'Indonesian Rupiah',PHP:'Philippine Peso',PKR:'Pakistani Rupee',
+  BDT:'Bangladeshi Taka',TRY:'Turkish Lira',SAR:'Saudi Riyal',QAR:'Qatari Riyal',
+  KWD:'Kuwaiti Dinar',EGP:'Egyptian Pound',NGN:'Nigerian Naira',KES:'Kenyan Shilling',
+  UAH:'Ukrainian Hryvnia',CZK:'Czech Koruna',PLN:'Polish Zloty',HUF:'Hungarian Forint',
+  RON:'Romanian Leu',ILS:'Israeli Shekel',TWD:'Taiwan Dollar',VND:'Vietnamese Dong',
+  ARS:'Argentine Peso',CLP:'Chilean Peso',COP:'Colombian Peso',PEN:'Peruvian Sol',
+};
+
+const FLAG: Record<string,string> = {
+  USD:'🇺🇸',EUR:'🇪🇺',GBP:'🇬🇧',INR:'🇮🇳',JPY:'🇯🇵',AUD:'🇦🇺',CAD:'🇨🇦',CHF:'🇨🇭',
+  CNY:'🇨🇳',AED:'🇦🇪',SGD:'🇸🇬',HKD:'🇭🇰',MXN:'🇲🇽',BRL:'🇧🇷',ZAR:'🇿🇦',KRW:'🇰🇷',
+  NZD:'🇳🇿',SEK:'🇸🇪',NOK:'🇳🇴',DKK:'🇩🇰',THB:'🇹🇭',MYR:'🇲🇾',IDR:'🇮🇩',PHP:'🇵🇭',
+  PKR:'🇵🇰',BDT:'🇧🇩',TRY:'🇹🇷',SAR:'🇸🇦',QAR:'🇶🇦',KWD:'🇰🇼',EGP:'🇪🇬',NGN:'🇳🇬',
+  KES:'🇰🇪',UAH:'🇺🇦',CZK:'🇨🇿',PLN:'🇵🇱',HUF:'🇭🇺',RON:'🇷🇴',ILS:'🇮🇱',TWD:'🇹🇼',
+  VND:'🇻🇳',ARS:'🇦🇷',CLP:'🇨🇱',COP:'🇨🇴',PEN:'🇵🇪',
+};
 
 export default function CurrencyConverterClient() {
-  const [amount, setAmount] = useState('1')
-  const [fromCurrency, setFromCurrency] = useState('USD')
-  const [toCurrency, setToCurrency] = useState('EUR')
-  const [result, setResult] = useState<string | null>(null)
-  const [rates, setRates] = useState<Record<string, number> | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [tip, setTip] = useState<string | null>(null)
+  const [amount, setAmount]       = useState('1')
+  const [from, setFrom]           = useState('USD')
+  const [to, setTo]               = useState('INR')
+  const [rates, setRates]         = useState<Record<string,number> | null>(null)
+  const [rateSource, setRateSource] = useState('')
+  const [loading, setLoading]     = useState(false)
+  const [result, setResult]       = useState<number | null>(null)
+  const [error, setError]         = useState('')
+  const [lastUpdated, setLastUpdated] = useState('')
+  const [multiResults, setMultiResults] = useState<{code:string,val:number}[]>([])
 
-  useEffect(() => {
-    fetchRates()
-  }, [])
+  useEffect(() => { loadRates() }, [])
 
-  async function fetchRates() {
+  async function loadRates() {
+    setLoading(true)
     try {
-      const res = await fetch('https://api.exchangerate-api.com/v4/latest/USD', { cache: 'force-cache' })
-      const data = await res.json()
-      setRates(data.rates)
-      setError(null)
+      const r = await fetch('/api/exchange-rates')
+      const d = await r.json()
+      setRates(d.rates)
+      setRateSource(d.source === 'live' ? '🟢 Live rates' : '🟡 Cached rates')
+      setLastUpdated(new Date().toLocaleTimeString())
     } catch {
-      setError('Unable to fetch exchange rates. Using default rates.')
-      setRates({
-        USD: 1, EUR: 0.92, GBP: 0.73, JPY: 149.5, AUD: 1.53, CAD: 1.36, CHF: 0.88, CNY: 7.24, INR: 83.12, MXN: 17.05,
-        SGD: 1.34, HKD: 7.81, NZD: 1.62, KRW: 1319, SEK: 10.52, NOK: 10.65, DKK: 6.86, ZAR: 18.9, BRL: 4.97, AED: 3.67,
-      })
+      setError('Could not load exchange rates')
+    } finally {
+      setLoading(false)
     }
   }
 
   function convert() {
+    if (!rates) return
     const v = parseFloat(amount)
-    if (isNaN(v) || !rates) return setResult('Invalid input')
+    if (isNaN(v) || v < 0) { setError('Enter a valid amount'); return }
+    setError('')
+    const base  = rates[from] || 1
+    const target = rates[to] || 1
+    const res = (v / base) * target
+    setResult(res)
 
-    const baseRate = rates[fromCurrency] || 1
-    const targetRate = rates[toCurrency] || 1
-    const res = (v / baseRate) * targetRate
-
-    setResult(res.toFixed(2))
-    fetchTip(v, fromCurrency, toCurrency, res)
+    // Multi-currency comparison — top 8 popular currencies
+    const popular = ['USD','EUR','GBP','INR','JPY','AUD','CAD','AED'].filter(c => c !== from)
+    setMultiResults(popular.map(code => ({
+      code,
+      val: (v / base) * (rates[code] || 1)
+    })))
   }
 
-  async function fetchTip(val: number, from: string, to: string, converted: number) {
-    try {
-      const apiKey = process.env.NEXT_PUBLIC_GROQ_API_KEY
-      if (!apiKey) {
-        setTip(`${val.toFixed(2)} ${from} is worth ${converted.toFixed(2)} ${to} today`)
-        return
-      }
-
-      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model: 'mixtral-8x7b-32768',
-          messages: [
-            {
-              role: 'user',
-              content: `Give a brief tip about converting ${val} ${from} to ${to}. One sentence max.`,
-            },
-          ],
-          max_tokens: 50,
-        }),
-      })
-      const data = await response.json()
-      setTip(data.choices?.[0]?.message?.content || `${val.toFixed(2)} ${from} = ${converted.toFixed(2)} ${to}`)
-    } catch {
-      setTip(`${val.toFixed(2)} ${from} = ${converted.toFixed(2)} ${to}`)
-    }
+  function swap() {
+    setFrom(to); setTo(from); setResult(null); setMultiResults([])
   }
+
+  const rate = rates && result !== null
+    ? (result / parseFloat(amount || '1')).toFixed(4)
+    : null
 
   return (
     <section className="uploader-section">
-      <h2 className="uploader-title">Currency Converter</h2>
-      <p className="uploader-sub">Convert currencies with live exchange rates.</p>
+      <div style={{ maxWidth: 560, margin: '0 auto' }}>
 
-      {error && <p style={{ color: '#d9534f', fontSize: '14px', marginBottom: '12px' }}>⚠️ {error}</p>}
-
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
-        <div>
-          <label>Amount</label>
+        {/* Amount input */}
+        <div style={{ marginBottom: 12 }}>
+          <label style={{ fontSize: 13, fontWeight: 600, color: '#374151', display: 'block', marginBottom: 4 }}>Amount</label>
           <input
-            type="number"
-            value={amount}
-            onChange={e => setAmount(e.target.value)}
+            type="number" value={amount} min="0"
+            onChange={e => { setAmount(e.target.value); setResult(null) }}
+            onKeyDown={e => e.key === 'Enter' && convert()}
             className="j2p-input"
             placeholder="Enter amount"
+            style={{ fontSize: 20, fontWeight: 700, padding: '10px 14px' }}
           />
         </div>
-        <div>
-          <label>From Currency</label>
-          <select value={fromCurrency} onChange={e => setFromCurrency(e.target.value)} className="j2p-input">
-            {Object.entries(currencies).map(([code, name]) => (
-              <option key={code} value={code}>
-                {code} - {name}
-              </option>
-            ))}
-          </select>
+
+        {/* From / Swap / To */}
+        <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end', marginBottom: 16 }}>
+          <div style={{ flex: 1 }}>
+            <label style={{ fontSize: 13, fontWeight: 600, color: '#374151', display: 'block', marginBottom: 4 }}>From</label>
+            <select value={from} onChange={e => { setFrom(e.target.value); setResult(null) }} className="j2p-input">
+              {POPULAR_CURRENCIES.map(c => (
+                <option key={c} value={c}>{FLAG[c] || ''} {c} — {CURRENCY_NAMES[c] || c}</option>
+              ))}
+            </select>
+          </div>
+
+          <button onClick={swap} title="Swap currencies"
+            style={{ padding: '10px 12px', borderRadius: 8, border: '1px solid #e5e7eb', background: '#f8fafc', cursor: 'pointer', fontSize: 18, flexShrink: 0, marginBottom: 1 }}>
+            ⇄
+          </button>
+
+          <div style={{ flex: 1 }}>
+            <label style={{ fontSize: 13, fontWeight: 600, color: '#374151', display: 'block', marginBottom: 4 }}>To</label>
+            <select value={to} onChange={e => { setTo(e.target.value); setResult(null) }} className="j2p-input">
+              {POPULAR_CURRENCIES.map(c => (
+                <option key={c} value={c}>{FLAG[c] || ''} {c} — {CURRENCY_NAMES[c] || c}</option>
+              ))}
+            </select>
+          </div>
         </div>
-      </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
-        <div style={{ gridColumn: '1 / -1' }}>
-          <label>To Currency</label>
-          <select value={toCurrency} onChange={e => setToCurrency(e.target.value)} className="j2p-input">
-            {Object.entries(currencies).map(([code, name]) => (
-              <option key={code} value={code}>
-                {code} - {name}
-              </option>
-            ))}
-          </select>
+        <button onClick={convert} disabled={loading || !rates} className="btn"
+          style={{ width: '100%', padding: '12px', fontSize: 15, fontWeight: 700, marginBottom: 16 }}>
+          {loading ? '⏳ Loading rates...' : '💱 Convert'}
+        </button>
+
+        {error && <p style={{ color: '#dc2626', fontSize: 13, marginBottom: 12 }}>⚠️ {error}</p>}
+
+        {/* Result */}
+        {result !== null && (
+          <div style={{ padding: 20, background: 'linear-gradient(135deg, #667eea22, #764ba222)', borderRadius: 12, border: '1px solid #c7d2fe', marginBottom: 16, textAlign: 'center' }}>
+            <div style={{ fontSize: 13, color: '#6366f1', fontWeight: 600, marginBottom: 4 }}>
+              {FLAG[from]} {parseFloat(amount).toLocaleString()} {from} =
+            </div>
+            <div style={{ fontSize: 32, fontWeight: 800, color: '#1e1b4b' }}>
+              {FLAG[to]} {result.toLocaleString('en-US', { maximumFractionDigits: result > 100 ? 0 : 4 })} {to}
+            </div>
+            {rate && (
+              <div style={{ fontSize: 12, color: '#64748b', marginTop: 6 }}>
+                1 {from} = {rate} {to}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Multi-currency */}
+        {multiResults.length > 0 && (
+          <div style={{ marginBottom: 16 }}>
+            <h4 style={{ fontSize: 13, color: '#64748b', fontWeight: 600, marginBottom: 8 }}>
+              {parseFloat(amount)} {from} in other currencies:
+            </h4>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: 8 }}>
+              {multiResults.map(r => (
+                <div key={r.code} style={{ padding: '10px 12px', background: '#f8fafc', borderRadius: 8, border: '1px solid #e5e7eb' }}>
+                  <div style={{ fontSize: 11, color: '#64748b' }}>{FLAG[r.code]} {r.code}</div>
+                  <div style={{ fontSize: 15, fontWeight: 700 }}>
+                    {r.val.toLocaleString('en-US', { maximumFractionDigits: r.val > 100 ? 0 : 2 })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Source info */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: '#94a3b8', padding: '8px 12px', background: '#f8fafc', borderRadius: 8 }}>
+          <span>{rateSource}</span>
+          <span>Updated: {lastUpdated}</span>
+          <button onClick={loadRates} style={{ background: 'none', border: 'none', color: '#6366f1', cursor: 'pointer', fontSize: 11, padding: 0 }}>
+            🔄 Refresh
+          </button>
         </div>
-      </div>
-
-      <button className="btn" onClick={convert} style={{ width: '100%' }} disabled={loading}>
-        {loading ? 'Converting...' : 'Convert'}
-      </button>
-
-      {result && (
-        <div style={{ marginTop: 20, padding: 12, background: '#f0f0f0', borderRadius: 8 }}>
-          <p>
-            <strong>{amount}</strong> <strong>{fromCurrency}</strong> = <strong>{result}</strong> <strong>{toCurrency}</strong>
-          </p>
-          {tip && <p style={{ fontSize: 14, color: '#666', marginTop: 8 }}>💡 {tip}</p>}
-        </div>
-      )}
-
-      <div style={{ marginTop: 20, padding: 12, background: '#e8f4f8', borderRadius: 8, fontSize: '12px', color: '#333' }}>
-        <p>✓ Live exchange rates from exchangerate-api.com</p>
-        <p>✓ Supports 150+ currencies worldwide</p>
-        <p>✓ Free and instant conversions</p>
       </div>
     </section>
   )
