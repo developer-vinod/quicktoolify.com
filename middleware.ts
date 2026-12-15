@@ -47,10 +47,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/api/:path*', '/qt-controller/:path*', '/:path*'],
-}
-
-export const config = {
-  // Run on all routes except static assets and API routes.
-  matcher: ['/((?!api|_next/static|_next/image|favicon\\.ico).*)'],
+  matcher: ['/api/:path*', '/qt-controller/:path*', '/((?!_next/static|_next/image|favicon\\.ico).*)'],
 }
