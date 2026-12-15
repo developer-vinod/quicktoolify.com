@@ -1,35 +1,42 @@
 /**
  * middleware.ts — must live at the project root to be loaded by Next.js.
- *
- * Previously this file was at app/middleware.ts which Next.js never loads.
- * Moved here so the admin IP-whitelist and non-www redirect are active.
- *
- * Note: the non-www → www redirect is also handled in next.config.mjs
- * (via the host-based redirect). Both are harmless if both run.
  */
 import { NextRequest, NextResponse } from 'next/server'
 
-// Allowed IPs for the admin panel (/qt-controller).
-// Update this list when your office/home IP changes.
 const ADMIN_ALLOWED_IPS = ['103.58.152.43']
+
+// Known bot UA patterns — block at edge before they hit serverless functions
+const BOT_UA_PATTERNS = [
+  'AhrefsBot','SemrushBot','MJ12bot','DotBot','Bytespider',
+  'GPTBot','CCBot','PetalBot','DataForSeo','serpstatbot',
+  'BLEXBot','Yandex','bingpreview','YandexBot','rogerbot',
+]
 
 export function middleware(request: NextRequest) {
   const host = request.headers.get('host') ?? ''
   const { pathname } = new URL(request.url)
+  const ua = request.headers.get('user-agent') ?? ''
 
-  // 1. IP whitelist for admin panel — return 404 for all other IPs.
+  // 1. Block bad bots from hitting /api/ routes — reduces error rate + saves function invocations
+  if (pathname.startsWith('/api/')) {
+    const isBot = BOT_UA_PATTERNS.some(p => ua.includes(p))
+    if (isBot) {
+      return new NextResponse(null, { status: 403 })
+    }
+  }
+
+  // 2. IP whitelist for admin panel
   if (pathname.startsWith('/qt-controller')) {
     const ip =
       request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
       request.headers.get('x-real-ip') ??
       '0.0.0.0'
-
     if (!ADMIN_ALLOWED_IPS.includes(ip)) {
       return new NextResponse(null, { status: 404 })
     }
   }
 
-  // 2. Non-www → www canonical redirect (belt-and-braces alongside next.config.mjs).
+  // 3. Non-www → www redirect
   if (host === 'quicktoolify.com') {
     const wwwUrl = new URL(request.url)
     wwwUrl.host = 'www.quicktoolify.com'
@@ -37,6 +44,10 @@ export function middleware(request: NextRequest) {
   }
 
   return NextResponse.next()
+}
+
+export const config = {
+  matcher: ['/api/:path*', '/qt-controller/:path*', '/:path*'],
 }
 
 export const config = {
