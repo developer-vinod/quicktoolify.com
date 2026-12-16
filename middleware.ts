@@ -28,20 +28,20 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // 2. Return 404 (not 401) for admin routes from non-admin IPs
-  // This prevents 401s from inflating Vercel error rate
+  // 2. Return 404 (not 401) for admin API routes from unknown IPs without Bearer token
+  // This prevents 401s from random bots inflating Vercel error rate
   if (pathname.startsWith('/api/admin/') || pathname.startsWith('/api/cron/')) {
     const ip =
       request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
       request.headers.get('x-real-ip') ??
       '0.0.0.0'
-    // Allow Vercel cron (no IP), allowed admin IPs, localhost
-    const isVercelCron = request.headers.get('x-vercel-cron') === '1'
-    const isAllowedIP = ADMIN_ALLOWED_IPS.includes(ip) || ip === '::1' || ip === '127.0.0.1'
-    const hasAuth = request.headers.get('authorization')?.startsWith('Bearer ')
-    // Allow if: has Bearer token (cron/API calls) OR allowed IP OR Vercel cron
-    if (!hasAuth && !isAllowedIP && !isVercelCron) {
-      // Return 404 instead of 401 — bots get confused, Vercel doesn't count as error
+    const isVercelCron  = request.headers.get('x-vercel-cron') === '1'
+    const isAllowedIP   = ADMIN_ALLOWED_IPS.includes(ip) || ip === '::1' || ip === '127.0.0.1'
+    const hasBearer     = request.headers.get('authorization')?.startsWith('Bearer ')
+    const hasAdminCookie = request.cookies.get('qt_admin_session')?.value
+
+    // Block if: no auth at all AND unknown IP AND not Vercel cron
+    if (!hasBearer && !hasAdminCookie && !isAllowedIP && !isVercelCron) {
       return new NextResponse(null, { status: 404 })
     }
   }
