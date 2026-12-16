@@ -144,6 +144,7 @@ export async function POST(request: Request) {
         ip,
         country,
         device_type: deviceType,
+        ...(body.visitor_id ? { visitor_id: body.visitor_id } : {}),
       })
     } catch (logError) {
       console.error('[Traffic] Supabase log failed:', logError)
