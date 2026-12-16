@@ -3,7 +3,10 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 
-const ADMIN_ALLOWED_IPS = ['103.58.152.43']
+const ADMIN_ALLOWED_IPS = [
+  '103.58.152.43',   // original IP
+  '223.236.96.140',  // current IP (Dec 2026)
+]
 
 // Known bot UA patterns — block at edge before they hit serverless functions
 const BOT_UA_PATTERNS = [
