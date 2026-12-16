@@ -205,8 +205,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 color: 'rgba(255,255,255,0.45)', marginBottom: 8,
                 letterSpacing: '0.07em', textTransform: 'uppercase',
               }}>
-                Access Code
+                Enter 24-Character Security Token
               </label>
+              <div style={{ marginBottom: 6, fontSize: '0.7rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '0.03em' }}>
+                Format: XXXX-XXXX-XXXX-XXXX-XXXX-XXXX
+              </div>
               <div style={{ position: 'relative', marginBottom: error ? 12 : 20 }}>
                 <span style={{
                   position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)',
@@ -220,8 +223,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   type={showCode ? 'text' : 'password'}
                   value={accessCode}
                   onChange={(e) => { setAccessCode(e.target.value); setError(''); }}
-                  placeholder="••••••••••••"
-                  autoComplete="current-password"
+                  placeholder="e.g. A3F2-KP91-XM84-NQ72-BV56-TH38"
+                  autoComplete="off"
+                  spellCheck={false}
                   style={{
                     width: '100%',
                     paddingLeft: 42, paddingRight: 44, paddingTop: 13, paddingBottom: 13,
