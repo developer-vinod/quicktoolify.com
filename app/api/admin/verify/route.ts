@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
         httpOnly: true,
         secure: req.nextUrl.protocol === 'https:',
         sameSite: 'strict',
-        path: '/api/admin',
+        path: '/',          // accessible to all routes including /qt-controller/*
         maxAge: 8 * 60 * 60,
       });
       response.headers.set('Cache-Control', 'no-store');
@@ -82,7 +82,7 @@ export async function DELETE() {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'strict',
-    path: '/api/admin',
+    path: '/',
     maxAge: 0,
   });
   response.headers.set('Cache-Control', 'no-store');

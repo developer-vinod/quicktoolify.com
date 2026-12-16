@@ -60,7 +60,14 @@ export default function VisitorsPage() {
   async function loadStats() {
     setLoading(true); setError('');
     try {
-      const r = await fetch(`/api/admin/traffic?days=${days}`, { credentials: 'same-origin' });
+      const r = await fetch(`/api/admin/traffic?days=${days}`, {
+        credentials: 'include',  // send session cookie
+      });
+      if (r.status === 401) {
+        setError('Session expired — please login again');
+        setLoading(false);
+        return;
+      }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       if (d.stats) setStats(d.stats);
