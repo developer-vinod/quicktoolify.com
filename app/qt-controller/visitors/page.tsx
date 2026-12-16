@@ -60,11 +60,17 @@ export default function VisitorsPage() {
   async function loadStats() {
     setLoading(true); setError('');
     try {
+      // Use same-origin credentials — works because visitors page is on same domain
       const r = await fetch(`/api/admin/traffic?days=${days}`, {
-        credentials: 'include',  // send session cookie
+        credentials: 'same-origin',
       });
       if (r.status === 401) {
-        setError('Session expired — please login again');
+        setError('Session expired — please logout and login again');
+        setLoading(false);
+        return;
+      }
+      if (r.status === 404) {
+        setError('Access denied — make sure you are logged in');
         setLoading(false);
         return;
       }

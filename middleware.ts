@@ -28,6 +28,24 @@ export function middleware(request: NextRequest) {
     }
   }
 
+  // 2. Return 404 (not 401) for admin routes from non-admin IPs
+  // This prevents 401s from inflating Vercel error rate
+  if (pathname.startsWith('/api/admin/') || pathname.startsWith('/api/cron/')) {
+    const ip =
+      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+      request.headers.get('x-real-ip') ??
+      '0.0.0.0'
+    // Allow Vercel cron (no IP), allowed admin IPs, localhost
+    const isVercelCron = request.headers.get('x-vercel-cron') === '1'
+    const isAllowedIP = ADMIN_ALLOWED_IPS.includes(ip) || ip === '::1' || ip === '127.0.0.1'
+    const hasAuth = request.headers.get('authorization')?.startsWith('Bearer ')
+    // Allow if: has Bearer token (cron/API calls) OR allowed IP OR Vercel cron
+    if (!hasAuth && !isAllowedIP && !isVercelCron) {
+      // Return 404 instead of 401 — bots get confused, Vercel doesn't count as error
+      return new NextResponse(null, { status: 404 })
+    }
+  }
+
   // 2. IP whitelist for admin panel
   if (pathname.startsWith('/qt-controller')) {
     const ip =
