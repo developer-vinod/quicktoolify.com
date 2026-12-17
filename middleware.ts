@@ -5,7 +5,9 @@ import { NextRequest, NextResponse } from 'next/server'
 
 const ADMIN_ALLOWED_IPS = [
   '103.58.152.43',   // original IP
-  '223.236.96.140',  // current IP (Dec 2026)
+  '223.236.96.140',  // desktop IP
+  '223.236.96.136',  // mobile IP
+  '223.236.96.0/24', // full range (same ISP)
 ]
 
 // Known bot UA patterns — block at edge before they hit serverless functions
@@ -52,7 +54,15 @@ export function middleware(request: NextRequest) {
       request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
       request.headers.get('x-real-ip') ??
       '0.0.0.0'
-    if (!ADMIN_ALLOWED_IPS.includes(ip)) {
+    // Check exact IP or /24 subnet match
+    const allowed = ADMIN_ALLOWED_IPS.some(allowed => {
+      if (allowed.endsWith('/24')) {
+        const subnet = allowed.replace('/24', '').split('.').slice(0,3).join('.')
+        return ip.startsWith(subnet + '.')
+      }
+      return ip === allowed
+    })
+    if (!allowed) {
       return new NextResponse(null, { status: 404 })
     }
   }
