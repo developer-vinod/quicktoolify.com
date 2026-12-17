@@ -2,9 +2,16 @@ import { createClient } from '@supabase/supabase-js'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
+// Service role key — bypasses RLS for server-side admin queries
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || supabaseKey
 
 function getClient() {
   return createClient(supabaseUrl, supabaseKey)
+}
+
+// Admin client — bypasses RLS, use only in server-side API routes
+function getAdminClient() {
+  return createClient(supabaseUrl, supabaseServiceKey)
 }
 
 /**
@@ -314,7 +321,7 @@ export async function logTrafficToSupabase(
 export async function getAllTrafficLogs(limit = 100): Promise<TrafficLog[]> {
   if (!supabaseUrl || !supabaseKey) return []
   try {
-    const supabase = getClient()
+    const supabase = getAdminClient() // use service role to bypass RLS
     const { data, error } = await supabase
       .from('traffic_logs')
       .select('*')
@@ -328,7 +335,7 @@ export async function getAllTrafficLogs(limit = 100): Promise<TrafficLog[]> {
 export async function getTrafficStats(days = 7): Promise<Record<string, unknown> | null> {
   if (!supabaseUrl || !supabaseKey) return null
   try {
-    const supabase = getClient()
+    const supabase = getAdminClient() // use service role to bypass RLS
     const since = new Date()
     since.setDate(since.getDate() - days)
     const { data, error } = await supabase
