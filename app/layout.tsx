@@ -6,6 +6,7 @@ import ConditionalLayout from '@/components/ConditionalLayout';
 import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import AdSenseScript from '@/components/AdSenseScript';
 
 // next/font eliminates render-blocking Google Fonts request — improves LCP/CLS
 const inter = Inter({
@@ -248,14 +249,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
         <link rel="dns-prefetch" href="https://adservice.google.com" />
-        {/* ── Google AdSense — afterInteractive (loads after hydration, before idle) ── */}
-        {/* lazyOnload was missing viewable impressions on fast-scroll pages.         */}
-        {/* afterInteractive loads as soon as React hydrates — better fill rate.      */}
-        <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5889664223485881"
-          strategy="afterInteractive"
-          crossOrigin="anonymous"
-        />
+        {/* ── Google AdSense — skip on admin pages ── */}
+        <AdSenseScript />
 
         {/* ── Theme color for mobile browsers ── */}
         <meta name="theme-color" content="#4f46e5" />

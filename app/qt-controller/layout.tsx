@@ -366,6 +366,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <>
       <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+      <meta name="google" content="nopagereadaloud" />
+      {/* Block Google Vignette + all auto ads on admin panel */}
+      <meta name="google-adsense-account" content="none" />
       <div style={{ position: 'relative' }}>
         {/* Logout button — fixed top-right, overlays the page header */}
         <button
