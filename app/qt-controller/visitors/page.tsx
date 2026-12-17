@@ -22,6 +22,8 @@ interface RecentVisit {
   created_at: string;
 }
 
+const PAGE_SIZE = 15;
+
 export default function VisitorsPage() {
   const [stats, setStats]       = useState<VisitorStat | null>(null);
   const [recent, setRecent]     = useState<RecentVisit[]>([]);
@@ -29,6 +31,7 @@ export default function VisitorsPage() {
   const [days, setDays]         = useState(7);
   const [error, setError]       = useState('');
   const [tab, setTab]           = useState<'overview'|'recent'|'fingerprint'>('overview');
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Fingerprint stats from sessionStorage of current browser
   const [myFingerprint, setMyFingerprint] = useState<string>('');
@@ -229,12 +232,21 @@ export default function VisitorsPage() {
       )}
 
       {/* ── RECENT VISITS TAB ── */}
-      {tab === 'recent' && (
+      {tab === 'recent' && (() => {
+        const totalPages = Math.ceil(recent.length / PAGE_SIZE);
+        const paginated  = recent.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+        return (
         <div style={{ background: '#fff', borderRadius: 12, border: '1px solid #e5e7eb', overflow: 'hidden' }}>
-          <div style={{ padding: '12px 16px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: 13, fontWeight: 700 }}>Recent Visits ({recent.length})</span>
+          {/* Header */}
+          <div style={{ padding: '12px 16px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            <span style={{ fontSize: 13, fontWeight: 700 }}>
+              Recent Visits ({recent.length}) · Page {currentPage}/{totalPages}
+            </span>
             <span style={{ fontSize: 11, color: '#94a3b8' }}>{totalWithFp} with Fingerprint ID</span>
           </div>
+
+          {/* Table */}
           <div style={{ overflowX: 'auto' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
               <thead>
@@ -245,7 +257,7 @@ export default function VisitorsPage() {
                 </tr>
               </thead>
               <tbody>
-                {recent.slice(0,50).map((visit, i) => (
+                {paginated.map((visit, i) => (
                   <tr key={visit.id || i} style={{ borderBottom: '1px solid #f8fafc' }}
                     onMouseEnter={e => (e.currentTarget as HTMLTableRowElement).style.background = '#f8fafc'}
                     onMouseLeave={e => (e.currentTarget as HTMLTableRowElement).style.background = ''}>
@@ -272,8 +284,62 @@ export default function VisitorsPage() {
               </tbody>
             </table>
           </div>
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div style={{ padding: '12px 16px', borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+              <span style={{ fontSize: 11, color: '#94a3b8' }}>
+                Showing {(currentPage-1)*PAGE_SIZE+1}–{Math.min(currentPage*PAGE_SIZE, recent.length)} of {recent.length}
+              </span>
+              <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
+                {/* First */}
+                <button onClick={() => setCurrentPage(1)} disabled={currentPage === 1}
+                  style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #e5e7eb', background: '#fff', cursor: currentPage===1?'default':'pointer', fontSize: 11, color: currentPage===1?'#d1d5db':'#374151' }}>
+                  «
+                </button>
+                {/* Prev */}
+                <button onClick={() => setCurrentPage(p => Math.max(1, p-1))} disabled={currentPage === 1}
+                  style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid #e5e7eb', background: '#fff', cursor: currentPage===1?'default':'pointer', fontSize: 11, color: currentPage===1?'#d1d5db':'#374151' }}>
+                  ‹ Prev
+                </button>
+                {/* Page numbers */}
+                {Array.from({length: Math.min(5, totalPages)}, (_, idx) => {
+                  let page: number;
+                  if (totalPages <= 5) {
+                    page = idx + 1;
+                  } else if (currentPage <= 3) {
+                    page = idx + 1;
+                  } else if (currentPage >= totalPages - 2) {
+                    page = totalPages - 4 + idx;
+                  } else {
+                    page = currentPage - 2 + idx;
+                  }
+                  return (
+                    <button key={page} onClick={() => setCurrentPage(page)}
+                      style={{ padding: '4px 10px', borderRadius: 6, fontSize: 11, fontWeight: 600, cursor: 'pointer',
+                        border: 'none',
+                        background: currentPage === page ? '#6366f1' : '#f8fafc',
+                        color: currentPage === page ? '#fff' : '#374151' }}>
+                      {page}
+                    </button>
+                  );
+                })}
+                {/* Next */}
+                <button onClick={() => setCurrentPage(p => Math.min(totalPages, p+1))} disabled={currentPage === totalPages}
+                  style={{ padding: '4px 10px', borderRadius: 6, border: '1px solid #e5e7eb', background: '#fff', cursor: currentPage===totalPages?'default':'pointer', fontSize: 11, color: currentPage===totalPages?'#d1d5db':'#374151' }}>
+                  Next ›
+                </button>
+                {/* Last */}
+                <button onClick={() => setCurrentPage(totalPages)} disabled={currentPage === totalPages}
+                  style={{ padding: '4px 8px', borderRadius: 6, border: '1px solid #e5e7eb', background: '#fff', cursor: currentPage===totalPages?'default':'pointer', fontSize: 11, color: currentPage===totalPages?'#d1d5db':'#374151' }}>
+                  »
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      )}
+        );
+      })()}
 
       {/* ── MY FINGERPRINT TAB ── */}
       {tab === 'fingerprint' && (
