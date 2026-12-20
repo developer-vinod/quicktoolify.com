@@ -10974,3 +10974,12 @@ mark.regex-match { background: #fef08a; color: #713f12; border-radius: 2px; padd
   margin: 0;
   line-height: 1.5;
 }
+
+/* ── Adsterra Responsive Ad Helpers ─────────────────────────────────── */
+.ad-desktop-only { display: block; }
+.ad-mobile-only  { display: none; }
+
+@media (max-width: 768px) {
+  .ad-desktop-only { display: none; }
+  .ad-mobile-only  { display: block; }
+}
