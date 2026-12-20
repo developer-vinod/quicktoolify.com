@@ -1,26 +1,28 @@
 'use client';
 
-import DisplayAd   from '@/components/DisplayAd';
-import InArticleAd from '@/components/InArticleAd';
-import InFeedAd    from '@/components/InFeedAd';
-import MultiplexAd from '@/components/MultiplexAd';
+import AdsterraNativeBanner from '@/components/AdsterraNativeBanner';
 
 interface SimpleAdSlotsProps {
   position: 'top' | 'middle' | 'bottom' | 'between';
 }
 
 /**
- * SimpleAdSlots — Smart ad selector per position.
+ * SimpleAdSlots — Adsterra Native Banner at all positions.
+ * Switched from AdSense to Adsterra — better India CPM, faster approval.
  *
- * top      → Display Ad (responsive, above tool — highest viewability)
- * between  → In-Article Ad (between sections — native, high CTR)
- * middle   → In-Feed Ad (blends with content grid — high engagement)
- * bottom   → Multiplex Ad (content recommendation grid — high RPM)
+ * top      → Native Banner above tool
+ * between  → Native Banner between sections
+ * middle   → Native Banner mid-page
+ * bottom   → Native Banner at bottom
  */
 export default function SimpleAdSlots({ position }: SimpleAdSlotsProps) {
-  if (position === 'top')     return <DisplayAd position="top" />;
-  if (position === 'between') return <InArticleAd />;
-  if (position === 'middle')  return <InFeedAd />;
-  if (position === 'bottom')  return <MultiplexAd />;
+  // Native Banner at top and between — highest visibility
+  if (position === 'top' || position === 'between') {
+    return <AdsterraNativeBanner />;
+  }
+  // Middle and bottom — also native banner
+  if (position === 'middle' || position === 'bottom') {
+    return <AdsterraNativeBanner />;
+  }
   return null;
 }

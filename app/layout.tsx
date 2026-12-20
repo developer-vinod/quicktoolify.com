@@ -243,13 +243,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://www.google.com" />
         <link rel="dns-prefetch" href="https://www.bing.com" />
         <link rel="dns-prefetch" href="https://yandex.com" />
-        {/* ── Google AdSense preconnect — before script load ── */}
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
-        <link rel="preconnect" href="https://googleads.g.doubleclick.net" />
-        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
-        <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
-        <link rel="dns-prefetch" href="https://adservice.google.com" />
-        {/* ── Google AdSense — skip on admin pages ── */}
+        {/* ── Adsterra preconnect — faster ad load ── */}
+        <link rel="dns-prefetch" href="https://bicea.org" />
+        <link rel="dns-prefetch" href="https://afders.org" />
+        {/* ── Adsterra scripts loaded via AdSenseScript component ── */}
         <AdSenseScript />
 
         {/* ── Theme color for mobile browsers ── */}
