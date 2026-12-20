@@ -20,7 +20,6 @@ export default function AdsterraNativeBanner({ className = '' }: { className?: s
         id={`adsterra-native-${id}`}
         strategy="lazyOnload"
         src={`https://bicea.org/21/${id}`}
-        fetchPriority="high"
         data-cfasync="false"
       />
       <div id={`container-${id}`} />
