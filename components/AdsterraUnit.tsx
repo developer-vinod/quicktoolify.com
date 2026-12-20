@@ -1,15 +1,14 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-// All Adsterra banner keys for quicktoolify.com
 const AD_KEYS: Record<string, string> = {
-  '728x90':  '4f22110b23539aa8545bdc4af62dbe47',  // Leaderboard — header/footer
-  '300x250': 'e47928d3c730444390ade2bdbbd2ba07',  // Medium Rectangle — sidebar/inline
-  '160x300': 'fe047140a967c56eee41aa7b301ba509',  // Half Page — sidebar
-  '160x600': 'a3ca3f48e5849a4068fb64286f5619be',  // Wide Skyscraper — sidebar
-  '468x60':  'd22f45e1e6e7f910e37e1864d9a1590b',  // Banner — between sections
-  '320x50':  'c58ef0fd279e9400f9a596e69bc83225',  // Mobile Banner — mobile only
+  '728x90':  '4f22110b23539aa8545bdc4af62dbe47',
+  '300x250': 'e47928d3c730444390ade2bdbbd2ba07',
+  '160x300': 'fe047140a967c56eee41aa7b301ba509',
+  '160x600': 'a3ca3f48e5849a4068fb64286f5619be',
+  '468x60':  'd22f45e1e6e7f910e37e1864d9a1590b',
+  '320x50':  'c58ef0fd279e9400f9a596e69bc83225',
 };
 
 const AD_SIZES: Record<string, { width: number; height: number }> = {
@@ -26,27 +25,19 @@ interface AdsterraUnitProps {
   className?: string;
 }
 
-/**
- * AdsterraUnit — renders a specific Adsterra banner by size.
- *
- * Usage:
- *   <AdsterraUnit size="728x90" />   ← Leaderboard
- *   <AdsterraUnit size="300x250" />  ← Medium Rectangle
- *   <AdsterraUnit size="320x50" />   ← Mobile Banner
- */
 export default function AdsterraUnit({ size, className = '' }: AdsterraUnitProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const injectedRef  = useRef(false);
+  const [hasContent, setHasContent] = useState(false);
 
-  const key    = AD_KEYS[size];
-  const dim    = AD_SIZES[size];
+  const key = AD_KEYS[size];
+  const dim = AD_SIZES[size];
   const scriptSrc = `//www.highperformanceformat.com/${key}/invoke.js`;
 
   useEffect(() => {
     if (!containerRef.current || injectedRef.current || !key) return;
     injectedRef.current = true;
 
-    // Set atOptions then inject invoke script
     const optScript = document.createElement('script');
     optScript.type = 'text/javascript';
     optScript.text = `
@@ -61,10 +52,32 @@ export default function AdsterraUnit({ size, className = '' }: AdsterraUnitProps
     containerRef.current.appendChild(optScript);
 
     const invokeScript = document.createElement('script');
-    invokeScript.type   = 'text/javascript';
-    invokeScript.async  = true;
-    invokeScript.src    = scriptSrc;
+    invokeScript.type  = 'text/javascript';
+    invokeScript.async = true;
+    invokeScript.src   = scriptSrc;
+
+    // Show space only when iframe loads successfully
+    invokeScript.onload = () => {
+      // Check after short delay if iframe was injected
+      setTimeout(() => {
+        if (containerRef.current) {
+          const iframe = containerRef.current.querySelector('iframe');
+          if (iframe) setHasContent(true);
+        }
+      }, 1500);
+    };
+
     containerRef.current.appendChild(invokeScript);
+
+    // Fallback: check for iframe after 3 seconds
+    const timer = setTimeout(() => {
+      if (containerRef.current) {
+        const iframe = containerRef.current.querySelector('iframe');
+        if (iframe) setHasContent(true);
+      }
+    }, 3000);
+
+    return () => clearTimeout(timer);
   }, [key, dim.height, dim.width, scriptSrc]);
 
   if (!key) return null;
@@ -79,9 +92,11 @@ export default function AdsterraUnit({ size, className = '' }: AdsterraUnitProps
         justifyContent: 'center',
         alignItems: 'center',
         width: '100%',
-        minHeight: dim.height,
+        // No blank space when inactive — only reserve space when ad loads
+        minHeight: hasContent ? dim.height : 0,
         overflow: 'hidden',
         contain: 'layout',
+        transition: 'min-height 0.3s ease',
       }}
     />
   );
