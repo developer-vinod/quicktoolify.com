@@ -7,6 +7,7 @@ import ConditionalAds from '@/components/ConditionalAds';
 import Analytics from '@/components/Analytics';
 import ErrorBoundary from '@/components/ErrorBoundary';
 import AdSenseScript from '@/components/AdSenseScript';
+import CookieConsent from '@/components/CookieConsent';
 
 // next/font eliminates render-blocking Google Fonts request — improves LCP/CLS
 const inter = Inter({
@@ -323,6 +324,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ConditionalLayout>{children}</ConditionalLayout>
           <ConditionalAds />
         </ErrorBoundary>
+
+        {/* DPDP Act 2023 Cookie Consent Banner */}
+        <CookieConsent />
 
         {/* Ads loaded via GlobalAds component in ConditionalLayout */}
       </body>
